@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 61.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The shelf, the front doors and the dossier say what the tree does"
+description = "every command, environment, path, count and measurement the review found wrong corrected against the tree"
+verify = "`docs-currency-check`, `docs-map-hygiene-check`, `governance-currency`, `dreams-hygiene-check` and the seven generators' `--check` exit 0, and the Pages site's `pages-check` exits 0 with the dossier's section numbers intact"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does"

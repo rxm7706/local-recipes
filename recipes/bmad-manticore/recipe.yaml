@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.0.0"
+
+package:
+  name: bmad-manticore
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-manticore/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: f96ed20a13cc9d21a89685af125e8661b95551dbd2c2bd7a3cf9feff0a9543ca
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  run:
+    - python >=3.10
+
+tests:
+  - script:
+      - if: not win
+        then:
+          - bmad-manticore-install --help
+          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills"
+          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-agent"
+          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-setup"
+          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-braindump"
+          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-cut"
+          - test -f "${CONDA_PREFIX}/share/bmad-manticore/skills/module.yaml"
+          - test -f "${CONDA_PREFIX}/share/bmad-manticore/.claude-plugin/marketplace.json"
+          - test -f "${CONDA_PREFIX}/share/bmad-manticore/docs/user-guide.md"
+      - if: win
+        then:
+          - bmad-manticore-install.bat --help
+          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\skills" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\skills\mc-agent" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\.claude-plugin\marketplace.json" exit 1
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-manticore
+  repository: https://github.com/bmad-code-org/bmad-manticore
+  license: MIT
+  license_file: LICENSE
+  summary: BMad Manticore — AI video production pipeline packaged as an installable BMad Method module (15 mc-* skills)
+  description: |
+    BMad Manticore is an AI video production pipeline for content creators,
+    distributed as an installable BMad Method module / Claude Code plugin
+    marketplace. It orchestrates the path from a spoken brain dump to a
+    rendered, graphics-rich video: script drafting in the creator's own words
+    under a quote-or-cut contract, a word-level cut plan over raw footage,
+    preview renders at every stage, brand-themed motion-graphics overlays,
+    CTA placement, a title/thumbnail package, and an offered final-quality
+    render — with approval gates at every taste decision and an editor
+    timeline export written alongside at every step.
+
+    This package ships the module content: the 15 ``mc-*`` skills (mc-agent,
+    mc-setup, mc-new, mc-braindump, mc-outline, mc-script, mc-cut, mc-beats,
+    mc-graphics, mc-assets, mc-audio, mc-package, mc-pipeline, mc-retro,
+    mc-stream-pack), the module manifest, the plugin marketplace manifest,
+    and the user guide.
+
+    After installation, run ``bmad-manticore-install`` in your project
+    directory to copy the skills into ``.claude/skills/`` so Claude Code can
+    discover them (or pass an explicit destination directory).
+
+    The skills orchestrate external tools that this package does NOT install:
+    the pipeline's own prerequisites are uv, ffmpeg, node, and git, plus
+    whichever optional transcription / generation / motion-graphics engines
+    you opt into during ``mc-setup``. Install those separately.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-manticore
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-manticore
+  cfe-purls:
+    - pkg:conda/bmad-manticore@${{ version }}?channel=conda-forge
+    - "pkg:github/bmad-code-org/bmad-manticore@v${{ version }}"
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-manticore
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-manticore
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-generated-by-version: 8.79.1
+  cfe-generated-at-datetime: "2026-07-26T00:00:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2026-12-12T03:51:34Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Packaged in the 2026-07-26 agent-CLI wave alongside caveman / codegraph /
+#    # headroom-ai. Same shape as the sibling bmad-code-org content bundles
+#    # (bmad-utility-skills, bmad-labs-skills): a noarch:generic skills payload
+#    # under share/<name>/ plus a Python installer entry point.
+# context:
+#    # Snapshot of main at c9bcf759 (head as of the 2026-08-21 BMAD 6.11.0
+#    # sweep). Upstream renumbered past 2.0.0 without tagging it — "Release
+#    # 3.0.0" / "Release 3.1.0" commits landed 2026-07-27, CHANGELOG says
+#    # "3.1.0 - Unreleased", latest tag is still v1.0.1, and there is NO
+#    # package.json (the version of record is marketplace.json, now 3.1.0).
+#    # The prior local 2.0.0.dev0 snapshot will never correspond to an
+#    # upstream release; superseded by 3.1.0.dev0 (conda ordering safe:
+#    # 2.0.0.dev0 < 3.1.0.dev0 < 3.1.0). 3.x drops mc-ograf (skills set is
+#    # now 15 mc-*) and adds skills/module-help.csv. Switch to the tag
+#    # archive once upstream cuts a 3.x tag.
+#    # 2026-12-11 (steward Story 164.6, the move to BMAD v7): flipped to the
+#    # v4.0.0 tag archive, dropping context.commit (G109: the awaited tag came
+#    # as 4.0.0, tagged 2026-10-17, upstream's latest; its CHANGELOG says 3.0.0
+#    # and 3.1.0 shipped on main untagged and 4.0.0 includes them).
+#    # marketplace.json reads 4.0.0; still no package.json, so no bin map.
+#    # Layout unchanged for this build: skills/ holds the same 15 mc-* skills
+#    # plus module.yaml and module-help.csv, docs/user-guide.md is present, and
+#    # LICENSE is still MIT. 4.0.0 adds DaVinci Resolve Studio scripts inside
+#    # the skills (an optional editor the creator installs). sha256 hashed from
+#    # the tag archive. Version moved, so build.number stays 0 (G113).
+# build:
+#    # Only skills/ + .claude-plugin/ + README.md + docs/user-guide.md are
+#    # packaged. docs/assets/ is 11 MB of marketing media (banner JPEGs and an
+#    # MP4) against 1.2 MB of actual skill content — ~10x package bloat for no
+#    # functional gain, so it is deliberately excluded.
+# about:
+#    # Upstream ships its own LICENSE (MIT, Copyright (c) 2026 Brian Madison),
+#    # so license_file resolves from the extracted archive — canonical
+#    # License-File pattern (1), no vendored copy needed. This is the
+#    # difference from bmad-utility-skills, which vendors LICENSE because
+#    # upstream has none (and is therefore submission-held).
+# requirements:
+#    # python is required only by the bmad-manticore-install entry point.
+#    # The pipeline's real runtime prerequisites (uv, ffmpeg, node, git) are
+#    # NOT declared: the skills are markdown instructions executed by a coding
+#    # agent, and the tool set is chosen per-project during mc-setup. Pinning
+#    # them here would force an 11-dep install on a documentation payload.
+####

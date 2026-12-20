@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ansible-lint
+  version: "26.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 790d08ff6ee56525244677411c90a17b374245d3913bc6a462b5d913ece6d615
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - ansible-lint = ansiblelint.__main__:main
+
+requirements:
+  host:
+    - python 3.10.*
+    - pip
+    - setuptools
+    - setuptools_scm
+    - setuptools_scm_git_archive
+  run:
+    - python >=${{ python_min }}
+    - ansible-core >=2.12.0
+    - ansible-compat >=24.10.0
+    - black >=22.8.0
+    - filelock >=3.3.0
+    - jsonschema >=4.10.0
+    - packaging >=21.3
+    - pathspec <1.1.0,>=1.0.3
+    - pyyaml >=5.4.1
+    - requests >=2.31.0
+    - rich >=12.0.0
+    - ruamel.yaml >=0.18.5
+    - subprocess-tee >=0.4.1
+    - yamllint >=1.38.0
+    - wcmatch >=8.5.0
+    - importlib-metadata
+    - distro
+
+tests:
+  - python:
+      imports:
+        - ansiblelint
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Checks playbooks for practices and behaviour that could potentially be improved
+  description: |
+    Ansible Lint is a commandline tool for linting playbooks. Use it to detect behaviors and practices that could potentially be improved.
+    The tool is used by the Ansible Galaxy project to lint and calculate quality scores for content contributed to the Galaxy Hub.
+    The project was originally started by @willthames, and has since been transferred to the Ansible project team.
+  homepage: https://github.com/ansible/ansible-lint
+  repository: https://github.com/ansible/ansible-lint
+  documentation: https://docs.ansible.com/ansible-lint/
+
+extra:
+  recipe-maintainers:
+    - knightdave
+    - tschoonj
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ansible-lint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ansible-lint
+  cfe-purls:
+    - pkg:conda/ansible-lint@${{ version }}?channel=conda-forge
+    - pkg:pypi/ansible-lint@${{ version }}
+  cfe-upstream-repo: https://github.com/ansible/ansible-lint
+  cfe-upstream-homepage: https://github.com/ansible/ansible-lint
+  cfe-import-names: [ansiblelint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

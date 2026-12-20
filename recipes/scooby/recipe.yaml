@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.1"
+
+package:
+  name: scooby
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5f/69/6a7c4845133ea0999d5a7a37499991871bb9d2402ba71a758b9c5c35cf49/scooby-0.12.1.tar.gz
+  sha256: c4e403160b809c57bbb457d11d6cd31bd2ac8c40929febe2ac08ac865e251fb3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools_scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - scooby
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/banesullivan/scooby
+  license: MIT
+  license_file: LICENSE
+  summary: A Great Dane turned Python environment detective
+  description: |
+    A Great Dane turned Python environment detective
+  repository: https://github.com/banesullivan/scooby
+
+extra:
+  recipe-maintainers:
+    - banesullivan
+    - prisae
+    - akaszynski
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scooby
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: scooby
+  cfe-purls:
+    - pkg:conda/scooby@${{ version }}?channel=conda-forge
+    - pkg:pypi/scooby@${{ version }}
+  cfe-upstream-repo: https://github.com/banesullivan/scooby
+  cfe-upstream-homepage: https://github.com/banesullivan/scooby
+  cfe-import-names: [scooby]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/scooby-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.11.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:05:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:14:29Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:04:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm -setuptools)
+####

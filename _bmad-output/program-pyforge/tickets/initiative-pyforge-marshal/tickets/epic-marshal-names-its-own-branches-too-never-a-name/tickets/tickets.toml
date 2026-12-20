@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 61.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every local-branch read names the full ref"
+description = "marshal to ask git for `refs/heads/<branch>` everywhere it reads one of its own branches"
+verify = "each reads the branch, never the tag, and the heal's push succeeds"
+covers = ["MARSHL-CAP-271", "MARSHL-REQ-217"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "61-1-every-local-branch-read-names-the-full-ref"

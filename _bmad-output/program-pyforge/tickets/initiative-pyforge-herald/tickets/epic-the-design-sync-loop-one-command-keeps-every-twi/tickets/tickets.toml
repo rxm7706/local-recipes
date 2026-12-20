@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The account is enumerated and reconciled against the registry"
+description = "`herald deck status` lists every project the account returns with `linked` / `mirrored` / `excluded (<reason>)` / `untwinned`, and no project is absent from the report"
+verify = "`herald deck status` lists every project the account returns with `linked` / `mirrored` / `excluded (<reason>)` / `untwinned`, and no project is absent from the report"
+covers = []
+after = ["21.10"]
+hitl = false
+risk = "low"
+v6_key = "23-1-the-account-is-enumerated-and-reconciled-against-the-registry"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every presentation has a local twin; design systems are mirrored as libraries"
+description = "the fourteen decks, `agentic-sdlc`, `six-quarter-roadmap` and `llm-knowledge-bases` all resolve through `registry.read`, the three mirrors match Design byte-for-byte, and a second pull writes nothing"
+verify = "the fourteen decks, `agentic-sdlc`, `six-quarter-roadmap` and `llm-knowledge-bases` all resolve through `registry.read`, the three mirrors match Design byte-for-byte, and a second pull writes nothing"
+covers = []
+after = ["23.1"]
+hitl = false
+risk = "low"
+v6_key = "23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The `.potx` path — template-filled PowerPoints, and every derived file stamped"
+description = "a `.potx` deck yields a genuinely editable PPTX from its template, a Marp deck yields exactly what 21.5 yields, and the stamps make a stale derived file detectable without opening it"
+verify = "a `.potx` deck yields a genuinely editable PPTX from its template, a Marp deck yields exactly what 21.5 yields, and the stamps make a stale derived file detectable without opening it"
+covers = ["HERALD-CAP-33"]
+after = ["21.5"]
+hitl = false
+risk = "low"
+v6_key = "23-3-the-potx-path-template-filled-powerpoints-and-every-derived-file-stamped"
+
+[[entry]]
+id = 4
+type = "story"
+title = "PowerPoints push back, and every push proves itself"
+description = "read-back is byte-identical for 100% of pushed files, the etag is recorded in the README ledger and bridge state, and a second push pushes nothing"
+verify = "read-back is byte-identical for 100% of pushed files, the etag is recorded in the README ledger and bridge state, and a second push pushes nothing"
+covers = []
+after = ["23.3"]
+hitl = false
+risk = "low"
+v6_key = "23-4-powerpoints-push-back-and-every-push-proves-itself"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The family is browsable and downloadable on Pages"
+description = "each family page shows the poster, the Infographic Deck and the Executive Summary in view, offers the PPTX(s) and Marp sources as downloads, stamps each with its etag and tree, and `site-check` passes"
+verify = "each family page shows the poster, the Infographic Deck and the Executive Summary in view, offers the PPTX(s) and Marp sources as downloads, stamps each with its etag and tree, and `site-check` passes"
+covers = ["HERALD-CAP-35"]
+after = ["23.3"]
+hitl = false
+risk = "low"
+v6_key = "23-5-the-family-is-browsable-and-downloadable-on-pages"
+
+[[entry]]
+id = 6
+type = "story"
+title = "One command, idempotent, reported"
+description = "two consecutive runs leave the second reporting every deck `unchanged` with zero writes to git or Design"
+verify = "two consecutive runs leave the second reporting every deck `unchanged` with zero writes to git or Design"
+covers = ["HERALD-CAP-36"]
+after = ["21.3", "21.5", "23.1", "23.2", "23.3", "23.4", "23.5"]
+hitl = false
+risk = "low"
+v6_key = "23-6-one-command-idempotent-reported"

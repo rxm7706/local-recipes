@@ -1,0 +1,64 @@
+# One [[entry]] per `### Story 102.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Pages workflow is steward's and fires only on the published inputs"
+description = "the Pages workflow on steward's surface as `pages.yml`, firing only when a published input changes, with a shallow sparse checkout"
+verify = "a test parses the workflow and asserts the trigger, the cron and the absence of `pull_request`; `git log --follow` reaches the pre-rename history; the registry rows read `workflow: .github/workflows/pages.yml` with ids, switch and `stuck_rules` unchanged and `python scripts/ci_surface_gates.py --check` exits 0; `pixi-version-check` exits 0 with the `pages.yml setup-pixi` site; `pixi run --frozen -"
+covers = ["STEWRD-CAP-168"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "102-1-the-pages-workflow-is-steward-s-and-fires-only-on-the-published-inputs"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One Pages workflow in upstream shape builds on every change and deploys only what changed"
+description = "one workflow in BMAD-METHOD `docs.yaml`'s shape — build on `pull_request` and `push`, deploy on `main` only when the built tree changed — with the PR twin folded in and the registry rows renamed"
+verify = "a workflow test asserts the two identical `paths:` lists, the one cron, the deploy `if:` (fragment first, then the event and `changed` terms), `cancel-in-progress` true on `build` and false on `deploy`; `tree_hash` is byte-stable and ignores `build.json` and footer-listed files; `decide_deploy` is false only on an equal hash with the flag on; the stamp script prints `tree_hash=` and `changed=` and"
+covers = ["STEWRD-CAP-168"]
+after = ["102.1"]
+hitl = false
+risk = "low"
+v6_key = "102-2-one-pages-workflow-in-upstream-shape-builds-on-every-change-and-deploys-only-what-changed"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`steward pages build|deploy|status` replaces `deploy dashboard` and `deploy status`"
+description = "a `pages` duty that builds the artifact by the build task, triggers the one workflow and reads the live site, the last run and the registry verdict, with the old verbs and their git plumbing deleted"
+verify = "fake-subprocess fixtures assert each verb's argv and that a refusal makes no call; `steward deploy dashboard` and `deploy status` are argparse usage errors; `grep` finds none of the deleted functions under `src/`; `len(DUTIES) == 30` in both assertions and `restore` stays index 13; `steward pages` with no verb names the three verbs; `deploy static` and `deploy perimeter` tests pass"
+covers = ["STEWRD-CAP-2", "STEWRD-CAP-166", "STEWRD-CAP-168"]
+after = ["102.2"]
+hitl = false
+risk = "low"
+v6_key = "102-3-steward-pages-build-deploy-status-replaces-deploy-dashboard-and-deploy-status"
+notes = ["needs: atlas:30.1"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "The Pages build mounts atlas's Kedro-Viz export from a workflow artifact and tolerates its absence"
+description = "the Pages build to pull atlas's newest `kedro-viz-export` artifact into the mount and carry on when there is none"
+verify = "`newest_export_run` on recorded JSON picks the newest success with an unexpired artifact and returns `None` for none, failed runs or an expired one; a fake `gh` run with an artifact records the download argv and exports `present`; one without exports `absent` and no download; a `gh` API error fails the step naming the argv, never `absent`; a workflow test finds `actions: read` on `build` only and "
+covers = ["STEWRD-CAP-168"]
+after = ["102.2"]
+hitl = false
+risk = "low"
+v6_key = "102-4-the-pages-build-mounts-atlas-s-kedro-viz-export-from-a-workflow-artifact-and-tolerates-its-absence"
+notes = ["needs: atlas:30.1", "needs: herald:42.2"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "`configure-pages` is authoritative on every host and the artifact ships as a release asset"
+description = "the build to take its host from `actions/configure-pages` with no flag step, and each deploy from `main` to publish the deployed bytes as `pages-site.zip` on a release"
+verify = "a workflow test finds no `export_pages_host_env.py` step, `SITE_URL` from `steps.pages.outputs.base_url`, `contents: write` on `deploy` only, and the asset step after `deploy-pages` with its two gates; the how-to has no `pages_second_host`, names `gh release download pages-site -p pages-site.zip` and `build.json`, and `docs-site-validate` exits 0; `pages-site` matches no protected-refs pattern and"
+covers = ["STEWRD-CAP-168"]
+after = ["102.2"]
+hitl = false
+risk = "low"
+v6_key = "102-5-configure-pages-is-authoritative-on-every-host-and-the-artifact-ships-as-a-release-asset"
+notes = ["needs: herald:42.3"]

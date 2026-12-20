@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "6.4.1"
+
+package:
+  name: neo4j
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/neo4j/neo4j-${{ version }}.tar.gz
+  sha256: fac99b7cb9679b93ef97dc23f22a3f0e7c3feb2db223eddfd2521f27005cfeaf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pytz
+
+tests:
+  - python:
+      imports:
+        - neo4j
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://neo4j.com/
+  license: Apache-2.0 AND Python-2.0
+  license_file: LICENSE.txt
+  summary: Neo4j Bolt driver for Python
+  description: |
+    Neo4j Bolt driver for Python
+  repository: https://github.com/neo4j/neo4j-python-driver
+
+extra:
+  recipe-maintainers:
+    - pvanheus
+    - thebestnom
+    - xylar
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: neo4j-python-driver
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: neo4j
+  cfe-purls:
+    - pkg:conda/neo4j-python-driver@${{ version }}?channel=conda-forge
+    - pkg:pypi/neo4j@${{ version }}
+  cfe-upstream-repo: https://github.com/neo4j/neo4j-python-driver
+  cfe-upstream-homepage: https://neo4j.com/
+  cfe-import-names: [neo4j]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/neo4j-python-driver-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:45:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:00:49Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:46:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 6.2.0 -> 6.4.1; maintainers added: rxm7706
+####

@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The hygiene/verification catalog stays a maintained, current artifact"
+description = "it returns a match or confirms genuine novelty,"
+verify = "it returns a match or confirms genuine novelty,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-1-the-hygiene-verification-catalog-stays-a-maintained-current-artifact"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The exemplar standard conformance table is refreshed and re-verified"
+description = "the table is corrected to the live state, and every other column (companions,"
+verify = "the table is corrected to the live state, and every other column (companions,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-2-the-exemplar-standard-conformance-table-is-refreshed-and-re-verified"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Chain completeness parses capability ids, not a bare substring match"
+description = "it reports the real 7-capability gap instead of"
+verify = "it reports the real 7-capability gap instead of"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-3-chain-completeness-parses-capability-ids-not-a-bare-substring-match"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Dream chain gap count surfaces in the ambient ATTENTION block"
+description = "its"
+verify = "its"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-dream-chain-gap-count-surfaces-in-the-ambient-attention-block"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The spec surface baseline write race is closed"
+description = "the race is closed (locked,"
+verify = "the race is closed (locked,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-5-the-spec-surface-baseline-write-race-is-closed"

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: urllib3-secure-extra
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/urllib3-secure-extra-${{ version }}.tar.gz
+  sha256: ee9409cbfeb4b8609047be4c32fb4317870c602767e53fd8a41005ebe6a41dff
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - urllib3_secure_extra
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Marker library to detect whether urllib3 was installed with the deprecated [secure] extra
+  license: MIT
+  license_file: LICENSE
+  homepage: https://pypi.org/project/urllib3-secure-extra/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: urllib3-secure-extra
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: urllib3-secure-extra
+  cfe-purls:
+    - pkg:conda/urllib3-secure-extra@${{ version }}?channel=conda-forge
+    - pkg:pypi/urllib3-secure-extra@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/urllib3-secure-extra/
+  cfe-import-names: [urllib3_secure_extra]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:49Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:49Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

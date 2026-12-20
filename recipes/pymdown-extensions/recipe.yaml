@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pymdown-extensions
+  version: "14.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pymdown_extensions/pymdown_extensions-${{ version }}.tar.gz
+  sha256: d2bc372f0e6ebd9b47ceaca2ff135caa52332852fa75179a6bdc69d8bd9ab326
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - hatchling >=0.21.1
+  run:
+    - python >=${{ python_min }}
+    - markdown >=3.6
+    - pyyaml
+
+tests:
+  - python:
+      imports:
+        - pymdownx
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE.md
+  summary: Extension pack for Python Markdown.
+  homepage: https://github.com/facelessuser/pymdown-extensions
+  repository: https://github.com/facelessuser/pymdown-extensions
+  documentation: https://facelessuser.github.io/pymdown-extensions/
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - monaldoj
+    - ewels
+    - maxibor
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pymdown-extensions
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pymdown-extensions
+  cfe-purls:
+    - pkg:conda/pymdown-extensions@${{ version }}?channel=conda-forge
+    - pkg:pypi/pymdown-extensions@${{ version }}
+  cfe-upstream-repo: https://github.com/facelessuser/pymdown-extensions
+  cfe-upstream-homepage: https://github.com/facelessuser/pymdown-extensions
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pymdown-extensions-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:53:59Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:54:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 11.0.1 -> 14.0; maintainers added: rxm7706
+####

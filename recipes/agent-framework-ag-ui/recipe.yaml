@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0rc3"
+
+package:
+  name: agent-framework-ag-ui
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/agent-framework-ag-ui/agent_framework_ag_ui-${{ version }}.tar.gz
+  sha256: 847f1153be3a5911211ab1eac7255a4fa29299e068f266f45861d0df8e8494ea
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - agent-framework-core <2,>=1.6.0
+    - ag-ui-protocol <0.2,>=0.1.16
+    - fastapi <0.133.1,>=0.115.0
+    - uvicorn <0.42.0,>=0.30.0
+
+tests:
+  - python:
+      imports:
+        - agent_framework.ag_ui
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: |
+    AG-UI protocol integration for Agent Framework
+  homepage: https://pypi.org/project/agent-framework-ag-ui/
+  repository: https://github.com/microsoft/agent-framework
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: agent-framework-ag-ui
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: agent-framework-ag-ui
+  cfe-purls:
+    - pkg:conda/agent-framework-ag-ui@${{ version }}?channel=conda-forge
+    - pkg:pypi/agent-framework-ag-ui@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/agent-framework
+  cfe-upstream-homepage: https://pypi.org/project/agent-framework-ag-ui/
+  cfe-import-names: [agent_framework.ag_ui]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:17Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:17Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

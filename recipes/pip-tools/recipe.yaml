@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.7.0"
+
+package:
+  name: pip-tools
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/8f/8f/53ebc1c4a2f9bc9c8a8dbc8d6c4ae3b5a07f7ac2bee78ee237c2c4e05de3/pip_tools-7.7.0.tar.gz
+  sha256: 210a8939ee5ad30734731a804a57dae35ba1fe0541175a289798e95948c624b9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - python-build >=1.0.0
+    - click >=8
+    - pip >=22.2
+    - pyproject_hooks
+    - typing_extensions >=4.6.0
+    - tomli
+    - setuptools
+    - wheel
+
+    - build >=1.0.0
+    - pyproject-hooks
+    - typing-extensions >=4.6.0
+tests:
+  - python:
+      imports:
+        - piptools
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jazzband/pip-tools/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: pip-tools keeps your pinned dependencies fresh.
+  description: |
+    pip-tools keeps your pinned dependencies fresh.
+  documentation: https://pip-tools.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - marcelotrevisani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pip-tools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pip-tools
+  cfe-purls:
+    - pkg:conda/pip-tools@${{ version }}?channel=conda-forge
+    - pkg:pypi/pip-tools@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jazzband/pip-tools/
+  cfe-import-names: [piptools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pip-tools-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-7.6.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:18:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:09:56Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm -hatchling; run -pyproject-hooks -tomli -typing-extensions)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm -hatchling; run -build -pyproject-hooks -tomli -typing-extensions)
+####

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "python3 .agents/hooks/pre-shell.py",
+        "type": "command"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python3 .agents/hooks/pre-shell.py",
+        "type": "command",
+        "matcher": "Write|StrReplace|Delete|MCP:|submit_pr|prepare_submission_branch|migrate_to_v1"
+      }
+    ]
+  },
+  "$comment": [
+    "Cursor half of the Guild session guardrails (steward Story 63.3,",
+    "spec-pyforge-steward CAP-5) -- the SAME script as Claude Code's",
+    "`.agents/hooks/pre-shell.py` (registered there via .claude/settings.json's",
+    "PreToolUse hooks), not a copy. The closed deny list + one-line reasons",
+    "live in docs/governance/guild-roster.json's `session_denials`.",
+    "",
+    "`beforeShellExecution` and `preToolUse` both truly deny (permission: deny).",
+    "`preToolUse` fires before Write (a create and an edit alike), StrReplace,",
+    "Delete and MCP:<tool> calls (captured live from cursor-agent 2026.10.22 on",
+    "2026-11-30, steward Story 156.5; the scrubbed payloads are",
+    "tests/scripts/fixtures/cursor_hooks/), so the file-write rules and the MCP",
+    "submission rule deny before the call lands; it replaces the post-hoc",
+    "afterFileEdit warn this file registered when Cursor had no before-edit",
+    "event (checked 2026-09-20). Cursor also runs the hooks it imports from",
+    ".claude/settings.json with its own preToolUse payload; the script reads",
+    "both, and denies (fails closed) a payload it does not recognise on a",
+    "gated tool. Force-tracked: `.cursor/` is otherwise gitignored (see",
+    ".gitignore's own comment on that pattern)."
+  ]
+}

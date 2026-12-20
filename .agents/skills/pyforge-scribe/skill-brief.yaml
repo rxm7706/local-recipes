@@ -1,0 +1,107 @@
+name: pyforge-scribe
+version: 0.1.4
+source_type: source
+source_repo: src/shared/packages/pyforge-scribe
+source_authority: internal
+language: python
+description: >
+  Direct-capture CLI for checked-in team memory. Agents use the scribe CLI
+  (capture, graph compile, recall, index, catalog bmad-estate) rather than
+  importing pyforge.scribe internals.
+doc_urls:
+  - url: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
+    label: scribe public contract (verbs, MCP tools, flag, exit codes)
+forge_tier: Forge
+created: '2026-08-25'
+created_by: skf-create-skill
+# Station source is not a bundled skill script or asset: agents use the CLI (the ruling of 2026-11-18,
+# steward Story 126.5, applied to scribe by steward Story 134.3). Without these the detector copies source into the skill.
+scripts_intent: none
+assets_intent: none
+scope:
+  type: specific-modules
+  include:
+    - src/pyforge/scribe/cli.py
+    - src/pyforge/scribe/__init__.py
+    - src/pyforge/scribe/capture.py
+    - src/pyforge/scribe/compile.py
+    - src/pyforge/scribe/recall.py
+    - src/pyforge/scribe/graph_store_plugins.py
+    - src/pyforge/scribe/catalog.py
+    - src/pyforge/scribe/models.py
+    - src/pyforge/scribe/graph_store_plane.py
+    - README.md
+  exclude:
+    - tests/**
+    - '**/__pycache__/**'
+  notes: >
+    spec-pyforge-unifying-strategy:CAP-15 proof compile for a station with no skill on origin/main.
+    Public contract is the scribe CLI (AD-7). Portal django-scribe is out of scope.
+    Scope widened 2026-11-01 (steward Story 29.4, EGM audit RUL-CL2): catalog.py
+    is the scribe catalog command's module; recompiled in place at 0.1.0.
+    Recompiled in place at 0.1.0 on 2026-11-12 (steward Story 29.5, EGM audit
+    2026-11-05): models.py (GraphNode and its staleness docstring) and
+    graph_store_plane.py (the atlas-owner plane plugin) join the scope, and the
+    station contract (contract.md) is a doc source. Carry: the staleness rule
+    compares against the store's compiled_at, the compile clock (CAP-11), and
+    recall withholds at recall time without setting GraphNode.stale (CAP-26),
+    from the models.py and compile.py docstrings scribe Story 33.2 corrected
+    (SCR-R-F3); the Key API table narrowed to the nine CLI verbs and
+    metadata.json exports equal to that documented set (SCR-R-F1); index build
+    with no --target walks the named list; index move-list retired with CAP-34;
+    the three graph-store owners; what the station MCP runner runs (scribe
+    recall only) and does not run.
+    Regenerated 2026-11-25 (steward Story 136.10, DW-steward-136-4-1). Carry:
+    generated text cites canopy:FR-13, canopy:FR-11,
+    spec-pyforge-unifying-strategy:CAP-15 and
+    spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Updated 2026-11-28 (scribe Story 38.1; DW-scribe-37-3-1, EGM sample S45 and
+    S47, after scribe Stories 37.3 and 37.4).
+    Carry: capture appends each record's index line under `## Entries` in a hub
+    under .agents/memory/hubs/ (--hub, default the type's own hub) and never
+    writes MEMORY.md; --description is refused blank or past 120 characters;
+    scribe and pyforge scribe are one command tree through pyforge-core's
+    dispatcher (contract.md); catalog bmad-estate reads only the .agents/skills/
+    directories git lists, and --write leaves identical bytes untouched.
+    Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
+    the description says "Do not use to author station personas; the persona
+    (bmad-agent-scribe) consults this skill", never "Do not use for station
+    personas": the persona loads this skill.
+    Re-anchored in place 2026-12-12 at 0.1.3 (after scribe Story 44.3,
+    spec-pyforge-scribe CAP-32): 24 exports moved in catalog.py, none of the
+    documented ones added or removed. Carry: catalog bmad-estate reads
+    skills-lock.json, the module records (bmod.toml) and the git-listed
+    SKILL.md files of .agents/skills/, never the v6 manifest or help table;
+    scribe Story 44.11 rebuilds the signatures and the prose that still
+    describe the earlier reader.
+    Updated 2026-12-17 as 0.1.4 (scribe Story 44.11, spec-pyforge-scribe CAP-2,
+    CAP-16, CAP-32 and CAP-4, after Stories 44.1 to 44.7 and 44.12). No export
+    of the nine CLI verbs was added or removed. Carry: the contract is cited at
+    its place in the initiative's ticket tree (contract.md, doc_urls), never at
+    a v6 planning path; compile reads the planning store as the BMAD v7
+    ticket tree through pyforge.core.planning_store and joins plans through
+    core's ticket rows; a recall --scope admits the station's initiative;
+    catalog.py's readers are the v7 ones: read_lock reads the tracked
+    skills-lock.json, read_skf Skill Forge's own record of its install,
+    read_skills the SKILL.md of each skill folder git lists in the one real
+    tree .agents/skills/ (never a harness folder of links), read_records each
+    folder's bmod.toml, read_installed(records, lock) the modules, and
+    read_help(records, skills) each module skill's phase and sequence from its
+    own record; the catalog never reads a v6 manifest or help table. The
+    skill is a real folder under .agents/skills/ and the harness folders hold
+    only links to it; the persona bmad-agent-scribe reads its config through
+    resolve_config.py. Layout of the body, so that skill-check passes the compiled skill
+    (500 lines, 5000 tokens, as whitespace-split words): Quick Start holds the entry points, the
+    environments and one table line per verb with its gotcha, and keeps the [MANUAL] blocks; the
+    verb-by-verb prose (capture, compile, staleness, recall, index, catalog, call paths) is a
+    Tier-2 section, `## Full CLI Contracts`, beside `## Full API Reference` and `## Full Type
+    Definitions`; skf-shard-body.py moves what the budget needs to references/, each linked from
+    the body. Reshaped in place at 0.1.4 on 2026-12-17 (scribe Story 44.11), which had not left
+    its lane: no export was added, moved or removed.
+  rationale:
+    recommended: specific-modules
+    chosen: specific-modules
+    accepted_recommendation: true
+    heuristic: station-package-cli
+    reason: Package __init__ exports only __version__; CLI is the authoring surface.
+    recorded: '2026-08-25'

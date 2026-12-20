@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dbt-teradata
+  version: "1.12.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/Teradata/dbt-teradata/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 9f8c4e5b3b6a402cac9a3649aec5423b3e36538c0fc57d0200da6ff16413f47c
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python ${{ python_min }}.*
+    - dbt-adapters >=1.20.0
+    - dbt-common >=1.37.2,<2.0
+    - teradatasql >=20.00.00.10
+    - pandas >=1.5
+
+tests:
+  - python:
+      imports:
+        - dbt.adapters.teradata
+        - dbt.include.teradata
+      pip_check: true
+  - script:
+      # test_python_compatibility.py execs the real setup.py and asserts it
+      # enforces the upstream Python <3.15 ceiling;
+      # the build.script step above removes that ceiling on purpose, so this
+      # test no longer applies here.
+      - python -m pytest -c pytest.ini tests/unit -v --ignore=tests/unit/test_python_compatibility.py
+    requirements:
+      run:
+        - pytest >=7,<8
+        - dbt-core >=1.11.0,<2.0
+        - numpy
+        - jinja2
+        - setuptools
+    files:
+      source:
+        - tests/__init__.py
+        - tests/teradata_cleanup.py
+        - tests/unit/
+        - dbt/include/teradata/macros/
+        - setup.py
+        - README.md
+      recipe:
+        - pytest.ini
+
+about:
+  homepage: https://github.com/Teradata/dbt-teradata
+  summary: The Teradata adapter plugin for dbt (data build tool)
+  description: |
+    dbt-teradata registers the `teradata` connection type for dbt (data build
+    tool), letting dbt projects build, test, snapshot, and document models
+    against Teradata Vantage with the same workflow used for other dbt
+    warehouses. It layers Teradata-specific behavior -- NOPI/PI table
+    options, OTF/datalake catalog materializations, ANSI/BTET transaction
+    modes, and pandas-backed Python model execution over `teradatasql` --
+    onto the `dbt-adapters`/`dbt-common` abstractions shared with dbt-core.
+    dbt-core itself is not pulled in as a dependency and must be installed
+    separately.
+  license: Apache-2.0
+  license_file: LICENSE
+  documentation: https://pypi.org/project/dbt-teradata/
+  repository: https://github.com/Teradata/dbt-teradata
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-teradata
+  cfe-upstream-registry: github
+  cfe-upstream-name: dbt-teradata
+  cfe-purls:
+    - pkg:conda/dbt-teradata@${{ version }}?channel=conda-forge
+    - pkg:github/dbt-teradata@${{ version }}
+  cfe-upstream-repo: https://github.com/Teradata/dbt-teradata
+  cfe-upstream-homepage: https://github.com/Teradata/dbt-teradata
+  cfe-import-names: [dbt.adapters.teradata, dbt.include.teradata]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:19:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

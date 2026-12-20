@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 123.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every steward capability names the modules that realize it and the tests that prove it"
+description = "one companion, `oracle-map.md`, that maps each capability to the modules that realize it, where its proof runs and the tests that prove it, held by a meta-test"
+verify = "the map test exits 0 and fires on a capability with no row, a glob matching nothing, a proof value against the marker and an unnamed test module; every capability has a proof value; control-plane's four test modules are on the cutover rows"
+covers = ["STEWRD-CAP-181", "STEWRD-REQ-54"]
+after = ["120.5", "121.1", "121.2", "121.3", "121.6", "121.7", "123.2"]
+hitl = false
+risk = "low"
+v6_key = "123-1-every-steward-capability-names-the-modules-that-realize-it-and-the-tests-that-prove-it"
+notes = ["waited on 122.2 (archived Deps, archive-v6/epics.md:9576); kept as a note by ruling (eg)"]
+[[entry]]
+id = 2
+type = "story"
+title = "One steward module names this root's layout and repository, and prove-landed reads doctor through its command"
+description = "the packages directory and this checkout's repository identity named in one module, `root_layout.py`, and every verdict another station owns read through that station's command"
+verify = "the portability test exits 0 and fires on a planted path constant, slug, cross-station import and stale exception; no path constant or slug is left outside `root_layout.py`; no `from pyforge.<another station>` import is left anywhere in steward's source; the values are unchanged; prove-landed keeps its verdict"
+covers = ["STEWRD-CAP-182", "CORE-CAP-13", "STEWRD-REQ-55"]
+after = ["121.2", "123.3"]
+hitl = false
+risk = "low"
+v6_key = "123-2-one-steward-module-names-this-root-s-layout-and-repository-and-prove-landed-reads-doctor-through-its-command"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Estate plan refuses when its pixi dry run fails, and the share-tree tests say where they run"
+description = "a failed pixi dry run to refuse with exit 3, the share-tree tests' skip reason to name the environment they read, and session check's bmad-method finding to take `bmad-drift-check`'s verdict everywhere"
+verify = "the refusal tests select at least three cases; `--due` keeps exit 1 for overdue only, and a failed pixi with an overdue refresh is the refusal; a green dry run is unchanged; the two share-tree tests pass where the Guild env exists; session.py imports no `pyforge.doctor` module and finding (2) fails when the drift command exits 1; DW-steward-119-2 reads `status: resolved` naming Story 123.3"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "123-3-estate-plan-refuses-when-its-pixi-dry-run-fails-and-the-share-tree-tests-say-where-they-run"

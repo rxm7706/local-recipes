@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CFE refuses a copyleft -only licence whose LICENSE grants any later version"
+description = "CFE to catch an `-only` identifier whose LICENSE text grants \"any later version\""
+verify = "`--check-source` exits non-zero on a `GPL-3.0-only` fixture whose LICENSE says \"any later version\" and names"
+covers = ["MASON-CAP-33", "MASON-REQ-55"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-cfe-refuses-a-copyleft-only-licence-whose-license-grants-any-later-version"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CFE's recipe generator asks instead of guessing"
+description = "`recipe-generator.py` to tell me which choices it could not settle, with the options and the default it took"
+verify = "a fixture with no `[build-system]` table, two top-level packages, no licence metadata and an unparseable"
+covers = ["MASON-CAP-33", "MASON-REQ-55"]
+after = ["23.1"]
+hitl = false
+risk = "low"
+v6_key = "23-2-cfe-s-recipe-generator-asks-instead-of-guessing"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A negative corpus proves each CFE check keeps rejecting its defect"
+description = "a corpus of recipes that must stay rejected, each tied to the rule that rejects it"
+verify = "every fixture is rejected by its named rule, and a parametrized test fails for any fixture that passes every"
+covers = ["MASON-CAP-33", "MASON-REQ-55"]
+after = ["23.1", "22.2"]
+hitl = false
+risk = "low"
+v6_key = "23-3-a-negative-corpus-proves-each-cfe-check-keeps-rejecting-its-defect"

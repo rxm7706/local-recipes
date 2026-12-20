@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.59.0"
+
+package:
+  name: patchright-python
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python/archive/v${{ version }}.tar.gz
+  sha256: 0ffe984fb6a85d6daf13aaf973510ea9fa7bfbfac7d5cb11eaea4e6fd5daf68b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }},<4
+    - playwright-python >=${{ version }}
+
+tests:
+  - python:
+      imports:
+        - playwright
+      pip_check: true
+      python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  summary: Undetected Python version of the Playwright testing and automation library.
+  homepage: https://pypi.org/project/patchright/
+  license: Apache-2.0
+  license_file: LICENSE
+  repository: https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: patchright-python
+  cfe-upstream-registry: github
+  cfe-upstream-name: patchright-python
+  cfe-purls:
+    - pkg:conda/patchright-python@${{ version }}?channel=conda-forge
+    - pkg:github/patchright-python@${{ version }}
+  cfe-upstream-repo: https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python
+  cfe-upstream-homepage: https://pypi.org/project/patchright/
+  cfe-import-names: [playwright]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.36.0"
+
+package:
+  name: pandera
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/67/ca/452239887ed5435116f91e089e182501c59604007a12954131d7d508df10/pandera-0.36.0.tar.gz
+  sha256: 70194c6c9c8e3e950d62d9018d1fa6ba2b4371d1abc62c124574173f71432d80
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - packaging >=20.0
+    - pydantic
+    - typeguard
+    - typing_extensions
+    - typing_inspect >=0.6.0
+
+    - typing-extensions
+    - typing-inspect >=0.6.0
+tests:
+  - python:
+      imports:
+        - pandera
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pandera-dev/pandera
+  license: MIT
+  license_file: LICENSE.txt
+  summary: A light-weight and flexible data validation and testing tool for statistical data objects.
+  description: |
+    A light-weight and flexible data validation and testing tool for statistical data objects.
+  documentation: https://pandera.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - cosmicBboy
+    - fhoehle
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pandera
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pandera
+  cfe-purls:
+    - pkg:conda/pandera@${{ version }}?channel=conda-forge
+    - pkg:pypi/pandera@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pandera-dev/pandera
+  cfe-import-names: [pandera]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pandera-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:10:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:00:27Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -packaging -pydantic -python -typeguard -typing-extensions -typing-inspect)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -packaging -pydantic -python -typeguard -typing-extensions -typing-inspect)
+####

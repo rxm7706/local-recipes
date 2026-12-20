@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.4.0"
+
+package:
+  name: pypdf
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5e/89/98266e12558e369c07befa926722c66d96b5316754a96e257229ba05a860/pypdf-7.4.0.tar.gz
+  sha256: dc7965d25055a11ede1fc1ea5c2a737505c46eb747f702f45b2c696eeaa524ec
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+  run:
+    - typing_extensions >=4.0
+
+    - typing-extensions >=4.0
+tests:
+  - python:
+      imports:
+        - pypdf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pypdf/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files
+  description: |
+    A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files
+  repository: https://github.com/py-pdf/pypdf
+  documentation: https://pypdf.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - MartinThoma
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pypdf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pypdf
+  cfe-purls:
+    - pkg:conda/pypdf@${{ version }}?channel=conda-forge
+    - pkg:pypi/pypdf@${{ version }}
+  cfe-upstream-repo: https://github.com/py-pdf/pypdf
+  cfe-upstream-homepage: https://pypi.org/project/pypdf/
+  cfe-import-names: [pypdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pypdf-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:30:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:58:03Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -flit-core -pip -python; run -python -typing-extensions)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -flit-core -pip -python; run -python -typing-extensions)
+####

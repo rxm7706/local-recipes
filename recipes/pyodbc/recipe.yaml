@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyodbc
+  version: "5.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 7a78873cac66b2857bf490a24a3e3aada24f839534e97c67e177f691e7d701ac
+  patches:
+    - if: unix
+      then: 0001-Add-sys.prefix-include-to-include_dirs.patch
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: unix
+      then: unixodbc
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - pyodbc
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: DB API Module for ODBC
+  description: |
+    pyodbc is a Python DB API 2 module for ODBC. This project provides an
+    up-to-date, convenient interface to ODBC using native data types like
+    datetime and decimal.
+  homepage: https://github.com/mkleehammer/pyodbc
+  repository: https://github.com/mkleehammer/pyodbc
+  documentation: http://mkleehammer.github.io/pyodbc/
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyodbc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyodbc
+  cfe-purls:
+    - pkg:conda/pyodbc@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyodbc@${{ version }}
+  cfe-upstream-repo: https://github.com/mkleehammer/pyodbc
+  cfe-upstream-homepage: https://github.com/mkleehammer/pyodbc
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyodbc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:56:58Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 5.3.0 -> 5.5.0; maintainers added: rxm7706
+####

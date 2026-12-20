@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Configurable policy (the ConfigLoader)"
+description = "to tune the gate per-repo without editing the tool"
+verify = "config resolves with per-key precedence (pyproject wins; conflicts surfaced to stderr, never fail the build) and CLI flags override (FR-30)."
+covers = ["WARDEN-REQ-19", "WARDEN-REQ-30"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-configurable-policy"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Auditable expiring waivers"
+description = "to file an auditable, time-boxed exception for a finding"
+verify = "a `.warden-waivers.yaml` stanza (reason + authorizer + expiry — FR24) is emitted via `safe_dump` for the human to commit — the tool never writes the repo (NFR-S4); the reason round-trips safely (no YAML injection). And a valid waiver → status `bypassed`, exit 0, `review_required: true`."
+covers = ["WARDEN-REQ-24", "WARDEN-REQ-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-auditable-expiring-waivers"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Waiver expiry + warn-only adoption on-ramp"
+description = "expired waivers to re-block and a warn-only first-run mode"
+verify = "the finding re-blocks (exit 1) and applied/expired waivers are flagged for review (FR25). *(Waiver expiry changes the input rung; `verdict.py` still owns the projection.)*"
+covers = ["WARDEN-REQ-23", "WARDEN-REQ-25", "WARDEN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-waiver-expiry-warn-only-adoption-on-ramp"

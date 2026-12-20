@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mkdocs-autorefs
+  version: "1.4.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 856f75b327b7717923ce06267094650689a510a748c48657f5333965950c2788
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - pdm-backend
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - mkdocs >=1.1
+    - markdown >=3.3
+    - markupsafe >=2.0.1
+    - pymdown-extensions
+    # - Markdown >=3.3
+    # - Markdown >=3.3
+    # - Markdown >=3.3
+    # - Markdown >=3.3
+
+tests:
+  - python:
+      imports:
+        - mkdocs_autorefs
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    files:
+      source:
+        - tests
+
+about:
+  summary: Automatically link across pages in MkDocs.
+  license: ISC
+  license_file: LICENSE
+  homepage: https://github.com/mkdocstrings/autorefs
+
+extra:
+  recipe-maintainers:
+    - bandersen23
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkdocs-autorefs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mkdocs-autorefs
+  cfe-purls:
+    - pkg:conda/mkdocs-autorefs@${{ version }}?channel=conda-forge
+    - pkg:pypi/mkdocs-autorefs@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mkdocstrings/autorefs
+  cfe-import-names: [mkdocs_autorefs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mkdocs-autorefs-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:00:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 75.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Doctor warns once per drifted deck"
+description = "the `deck-currency` source to raise one warning per drifted deck"
+verify = "each drifted deck is one `deck-currency-drift` WARN whose message leads with the deck, its finding count and its first finding by surface and line, and whose evidence carries the script, the root, the deck, its finding count and its findings (the first 20)"
+covers = ["DOCTOR-CAP-101"]
+after = ["74.1"]
+hitl = false
+risk = "low"
+v6_key = "75-1-doctor-warns-once-per-drifted-deck"

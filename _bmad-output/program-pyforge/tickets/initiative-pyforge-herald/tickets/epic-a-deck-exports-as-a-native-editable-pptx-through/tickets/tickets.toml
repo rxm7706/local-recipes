@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A deck exports as a native, editable pptx through pptxgenjs-plus"
+description = "`herald deck pptx-native <slug>` to write a native `.pptx` whose slides are real text, tables and notes"
+verify = "`pixi run -e pyforge-guild herald deck pptx-native <slug>` exits 0 on a fixture deck and writes `<slug>-deck-native-<date>.pptx`; python-pptx reads it back with one slide per Marp slide, titles and bullet text as text frames, tables as table graphic frames, speaker notes in each notes slide, and no picture shape standing in for a slide; a second run on a later date leaves one version of the kind; "
+covers = ["HERALD-CAP-57", "HERALD-REQ-43"]
+after = ["28.2"]
+hitl = false
+risk = "low"
+v6_key = "32-1-a-deck-exports-as-a-native-editable-pptx-through-pptxgenjs-plus"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The native pptx export carries every speaker note and every text block"
+description = "every speaker note, multi-line ones included, and every paragraph, list, heading, table and code block on a slide to reach the native `.pptx`"
+verify = "a fixture deck rendered and read back with python-pptx carries each slide's full notes (multi-line, several per slide) and every block's text in a text frame or table cell, in order; `<!-- _class: … -->` and `<!-- paginate: false -->` are not notes; no picture shape stands in for text"
+covers = ["HERALD-CAP-57", "HERALD-REQ-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-2-the-native-pptx-export-carries-every-speaker-note-and-every-text-block"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The native pptx export takes its fonts, colours and spacing from the design tokens"
+description = "the native `.pptx` to take every face, size, colour and margin from the Modernist design tokens"
+verify = "a fixture deck read back with python-pptx shows Archivo (the heading and body families from `theme.json`), sizes of `--type-title`, `--type-body` and `--type-small` scaled to the slide, `palette.text` text on a `palette.bg` background, and a title offset of `--pad-x` scaled; a render with mutated tokens follows the mutation"
+covers = ["HERALD-CAP-57", "HERALD-REQ-43", "HERALD-CAP-7"]
+after = ["32.2"]
+hitl = false
+risk = "low"
+v6_key = "32-3-the-native-pptx-export-takes-its-fonts-colours-and-spacing-from-the-design-tokens"

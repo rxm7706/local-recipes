@@ -1,0 +1,11 @@
+--- a/pyproject.toml	2026-12-08 19:29:25.119324459 -0600
++++ b/pyproject.toml	2026-12-08 19:29:25.119342092 -0600
+@@ -57,7 +57,7 @@
+     "psycopg2-binary",
+     "pydantic>=2.0.0",
+     "requests>=2.32.0",
+-    "apache-hamilton>=1.90.0",
++    "sf-hamilton>=1.43.0",
+     "typer",
+ ]
+ 

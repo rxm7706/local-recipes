@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.9.0"
+
+package:
+  name: db-dtypes
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/db-dtypes/db_dtypes-${{ version }}.tar.gz
+  sha256: 52bbe6131b9920ead9e5e8def8f9ab6c3a6c05076d4947ff7e18101ef04f1fdc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy <=2.2.6,>=1.24.0
+    - packaging >=24.2.0
+    - pandas <4.0.0,>=1.5.3
+    - pyarrow >=13.0.0
+
+tests:
+  - python:
+      imports:
+        - db_dtypes
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/db-dtypes
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Pandas Data Types for SQL systems (BigQuery, Spanner)
+  description: |
+    Pandas Data Types for SQL systems (BigQuery, Spanner)
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - tswast
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: db-dtypes
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: db-dtypes
+  cfe-purls:
+    - pkg:conda/db-dtypes@${{ version }}?channel=conda-forge
+    - pkg:pypi/db-dtypes@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/db-dtypes
+  cfe-import-names: [db_dtypes]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/db-dtypes-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:58:50Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:37:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:59:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.7.1 -> 1.9.0; maintainers added: rxm7706
+####

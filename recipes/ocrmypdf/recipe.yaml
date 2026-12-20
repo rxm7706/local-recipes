@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ocrmypdf
+  version: "17.15.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/ocrmypdf/ocrmypdf-${{ version }}.tar.gz
+  sha256: fc3cd70ef14bd4b555cd96debb2aabebb657b0b46067f447c2165f6d0a3ebd18
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - ocrmypdf = ocrmypdf.__main__:run
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<4
+    - deprecation >=2.1.0
+    - fpdf2 >=2.8.0
+    - img2pdf >=0.5
+    - packaging >=20
+    - pdfminer-six >=20260107
+    - pillow-heif
+    - pngquant
+    - pikepdf >=10
+    - pypdfium2 >=5.0.0
+    - pillow >=10.0.1
+    - pydantic >=2.12.5
+    - pluggy >=1
+    - rich >=13
+    - tesseract
+    - uharfbuzz >=0.53.2
+
+tests:
+  - python:
+      imports:
+        - ocrmypdf
+        - ocrmypdf._exec
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - tests/resources/linn.pdf
+        - tests/resources/graph_ocred.pdf
+    script:
+      - ocrmypdf --help
+      - ocrmypdf --version
+      - ocrmypdf --mode force --output-type pdf tests/resources/linn.pdf /tmp/ocr_output.pdf
+      - test -s /tmp/ocr_output.pdf
+      - ocrmypdf --mode skip --optimize 3 --output-type pdf tests/resources/graph_ocred.pdf /tmp/opt_output.pdf
+      - test -s /tmp/opt_output.pdf
+
+about:
+  summary: OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched
+  license: MPL-2.0
+  license_file: LICENSE
+  repository: https://github.com/ocrmypdf/OCRmyPDF
+  homepage: https://github.com/jbarlow83/OCRmyPDF
+
+extra:
+  recipe-maintainers:
+    - izahn
+    - carlodri
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ocrmypdf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ocrmypdf
+  cfe-purls:
+    - pkg:conda/ocrmypdf@${{ version }}?channel=conda-forge
+    - pkg:pypi/ocrmypdf@${{ version }}
+  cfe-upstream-repo: https://github.com/ocrmypdf/OCRmyPDF
+  cfe-upstream-homepage: https://github.com/jbarlow83/OCRmyPDF
+  cfe-import-names: [ocrmypdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ocrmypdf-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T13:36:14Z
+  cfe-generated-by-version: 8.99.9
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:21:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 17.10.0 -> 17.13.0
+####

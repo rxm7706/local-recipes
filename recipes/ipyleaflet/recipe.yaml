@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.20.0"
+
+package:
+  name: ipyleaflet
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/ipyleaflet/ipyleaflet-${{ version }}.tar.gz
+  sha256: 098f317dd63c4bcac5176d5b78d40d5758c623f7cd013f0d0c9d7a70cefcdb34
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - branca >=0.5.0
+    - ipywidgets <9,>=7.6.0
+    - jupyter-leaflet <0.21,>=0.20
+    - traittypes <3,>=0.2.1
+    - xyzservices >=2021.8.1
+
+tests:
+  - python:
+      imports:
+        - ipyleaflet
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jupyter-widgets/ipyleaflet
+  license: MIT
+  license_file: LICENSE
+  summary: A Jupyter widget for dynamic Leaflet maps
+  description: |
+    A Jupyter widget for dynamic Leaflet maps
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+    - ellisonbg
+    - jasongrout
+    - martinRenou
+    - davidbrochart
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ipyleaflet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ipyleaflet
+  cfe-purls:
+    - pkg:conda/ipyleaflet@${{ version }}?channel=conda-forge
+    - pkg:pypi/ipyleaflet@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jupyter-widgets/ipyleaflet
+  cfe-import-names: [ipyleaflet]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ipyleaflet-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.20.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:00:39Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:00:39Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

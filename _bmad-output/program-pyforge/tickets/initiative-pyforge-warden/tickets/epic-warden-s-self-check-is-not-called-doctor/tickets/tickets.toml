@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden's self-check is --self-check, and --doctor is its old spelling"
+description = "the self-check called `--self-check`"
+verify = "both run the same self-check with the same exit code and stdout, and only `--doctor` prints one line on stderr saying it is renamed"
+covers = ["WARDEN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-warden-s-self-check-is-self-check-and-doctor-is-its-old-spelling"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Warden's --doctor is gone, and --self-check is the one spelling"
+description = "one spelling of the self-check"
+verify = "`warden scan --doctor` is an unrecognized argument (exit 2) and `--self-check` runs the self-check"
+covers = ["WARDEN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-2-warden-s-doctor-is-gone-and-self-check-is-the-one-spelling"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The warden station skill documents --self-check"
+description = "the skill to name `scan --self-check`"
+verify = "the skill names `scan --self-check` and no `--doctor`"
+covers = ["WARDEN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-3-the-warden-station-skill-documents-self-check"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The warden station skill cites the schema's urn and the parser's prog"
+description = "every fact it states to carry a citation that points at it"
+verify = "`report.py:192` (the schema version) and `report.py:193` (`TOOL_NAME`) are confirmed, and `data/report-schema.json:3` and `cli.py:446` are cited"
+covers = ["WARDEN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-4-the-warden-station-skill-cites-the-schema-s-urn-and-the-parser-s-prog"

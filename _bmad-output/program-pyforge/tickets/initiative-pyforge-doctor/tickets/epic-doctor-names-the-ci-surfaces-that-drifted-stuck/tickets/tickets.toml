@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Doctor names every CI surface that drifted, stuck or outlived its review date"
+description = "`fleet-picture` to name each CI surface steward reports as drifted, stuck or past its review date, and to say so when it cannot read the report"
+verify = "each `drift` row is one `ci-pause-drift` WARN, each `stuck` row one `ci-pause-stuck` WARN, and each row whose `review_days_left` is below 0 one `ci-pause-overdue` WARN whatever its verdict, each naming the surface, switch, owner and steward's `detail`; a report with nothing to name is one OK row; a report the source cannot read (exit 3, exit 127, a timeout, a payload without `rows`) is one `ci-pau"
+covers = ["DOCTOR-CAP-89", "STEWRD-CAP-166", "DOCTOR-REQ-22"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-1-doctor-names-every-ci-surface-that-drifted-stuck-or-outlived-its-review-date"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The fleet-picture meta-test names every probe `main()` calls"
+description = "that meta-test to fail by name whenever `main()` calls a probe `_PROBES` does not list"
+verify = "a new test reads `scripts/fleet_picture.py` with `ast` and asserts that `_PROBES` lists the module-level `*_findings` and `*_staleness` functions `main()` calls, each once and in `main()`'s call order, naming each missing probe (\"stub them here\") and each extra one"
+covers = ["DOCTOR-CAP-89"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-3-the-fleet-picture-meta-test-names-every-probe-main-calls"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The ci-pause relay keeps steward's reason"
+description = "each ci-pause finding to carry steward's reason ahead of the switch and the owner, on every rule whose row carries one, and a hung steward read to reach me as its own warning"
+verify = "each `ci-pause-drift`, `ci-pause-stuck` and `ci-pause-overdue` finding whose row carries a non-empty `detail` names it right after the surface and the rule, before the switch and the owner (`CI surface '<id>' drifted: <detail> (switch …, owner …)`), and a row without one reads as today; a `stuck` row shows a `detail` as soon as steward sends one (latent today, the Spec's open question); on every f"
+covers = ["DOCTOR-CAP-89"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-4-the-ci-pause-relay-keeps-steward-s-reason"

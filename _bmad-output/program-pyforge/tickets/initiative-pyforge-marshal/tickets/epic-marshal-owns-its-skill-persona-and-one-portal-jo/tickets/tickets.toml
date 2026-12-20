@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for marshal"
+description = "a marshal SKF skill from `pyforge-marshal/` and a `bmad-agent-marshal` persona"
+verify = "SKF compiles from `src/shared/packages/pyforge-marshal/` if missing"
+covers = ["MARSHL-REQ-64", "MARSHL-REQ-65"]
+after = ["26.1"]
+hitl = false
+risk = "low"
+v6_key = "27-1-skf-domain-skill-and-bmad-persona-for-marshal"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — list loop homes"
+description = "`/stations/marshal/` to list provisioned loop homes"
+verify = "homes list via PortalClient only"
+covers = ["MARSHL-REQ-10"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-2-first-portal-slice-list-loop-homes"

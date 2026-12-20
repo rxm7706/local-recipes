@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.6.1"
+
+package:
+  name: sqlparse
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sqlparse/sqlparse-${{ version }}.tar.gz
+  sha256: ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - sqlparse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/andialbrecht/sqlparse
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A non-validating SQL parser.
+  description: |
+    A non-validating SQL parser.
+  repository: https://github.com/andialbrecht/sqlparse
+  documentation: https://sqlparse.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - thewchan
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlparse
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlparse
+  cfe-purls:
+    - pkg:conda/sqlparse@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlparse@${{ version }}
+  cfe-upstream-repo: https://github.com/andialbrecht/sqlparse
+  cfe-upstream-homepage: https://github.com/andialbrecht/sqlparse
+  cfe-import-names: [sqlparse]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlparse-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:23:10Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:04:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:23:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.6.0 -> 0.6.1; maintainers added: rxm7706
+####

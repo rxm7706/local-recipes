@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: coveralls
+  version: "4.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: dab364025ba80cbb95ce56c6fc62cd9172d7fd637060ea235dde99d9b46a4494
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - coveralls = coveralls.cli:main
+      - python-coveralls = coveralls.cli:main
+
+requirements:
+  host:
+    - pip
+    - poetry-core >=1.0.0
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - coverage >=5.0,<8.0,!=6.0.*,!=6.1,!=6.1.1
+    - requests >=1.0.0,<3.0.0
+    - typer >=0.12.0,<1.0.0
+    # From coverage[toml]
+    - tomli
+
+tests:
+  - python:
+      imports:
+        - coveralls
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - coveralls --help
+      - python-coveralls --help
+
+about:
+  license: MIT
+  license_file: LICENSE.rst
+  summary: Show coverage stats online via coveralls.io
+  description: |
+    coveralls.io is a service for publishing your coverage stats online. This
+    package provides seamless integration with coverage.py (and thus py.test,
+    nosetests, etc...) in your Python projects.
+  homepage: https://github.com/coveralls-clients/coveralls-python
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - thekevjames
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: coveralls
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: coveralls
+  cfe-purls:
+    - pkg:conda/coveralls@${{ version }}?channel=conda-forge
+    - pkg:pypi/coveralls@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/coveralls-clients/coveralls-python
+  cfe-import-names: [coveralls]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:23Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:23Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

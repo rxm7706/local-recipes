@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Upload runs the real engines, async"
+description = "a Celery job calls the EXISTING warden/atlas engines (keys-not-blobs — blobs"
+verify = "a Celery job calls the EXISTING warden/atlas engines (keys-not-blobs — blobs"
+covers = ["WARDEN-REQ-47"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-upload-runs-the-real-engines-async"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Results render with derived progress"
+description = "SBOM + vuln/license/currency reports render byte-equal to"
+verify = "SBOM + vuln/license/currency reports render byte-equal to"
+covers = ["WARDEN-REQ-47"]
+after = ["8.1"]
+hitl = false
+risk = "low"
+v6_key = "8-2-results-render-with-derived-progress"

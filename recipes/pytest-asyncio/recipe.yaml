@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.5.0"
+
+package:
+  name: pytest-asyncio
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz
+  sha256: 92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - backports-asyncio-runner <2,>=1.1
+    - pytest <10,>=8.4
+    - typing_extensions >=4.12
+
+    - typing-extensions >=4.12
+tests:
+  - python:
+      imports:
+        - pytest_asyncio
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-asyncio
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Pytest support for asyncio
+  description: |
+    Pytest support for asyncio
+  repository: https://github.com/pytest-dev/pytest-asyncio
+  documentation: https://pytest-asyncio.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-asyncio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-asyncio
+  cfe-purls:
+    - pkg:conda/pytest-asyncio@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-asyncio@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest-asyncio
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-asyncio
+  cfe-import-names: [pytest_asyncio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-asyncio-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:28:34Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm; run -backports-asyncio-runner)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm; run -backports-asyncio-runner)
+####

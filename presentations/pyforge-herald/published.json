@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "d5963fd85779a02c3cf434707e769d88657d45b1bca7082a631a0494df05a4f0",
+      "source": "presentations/pyforge-herald/project/PyForge Herald Infographic standalone.html",
+      "url": "https://claude.ai/artifact/DveYbUNuWsBTqMJyuEFVot",
+      "version": "1795945163-dfb8"
+    }
+  ]
+}

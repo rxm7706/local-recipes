@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.28"
+
+package:
+  name: pyxdg
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pyxdg/pyxdg-${{ version }}.tar.gz
+  sha256: 3267bb3074e934df202af2ee0868575484108581e6f3cb006af1da35395e88b4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - xdg
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://freedesktop.org/wiki/Software/pyxdg
+  license: LGPL-2.0-only
+  summary: PyXDG contains implementations of freedesktop.org standards in python.
+  description: |
+    PyXDG contains implementations of freedesktop.org standards in python.
+
+extra:
+  recipe-maintainers:
+    - marcelotrevisani
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyxdg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyxdg
+  cfe-purls:
+    - pkg:conda/pyxdg@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyxdg@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://freedesktop.org/wiki/Software/pyxdg
+  cfe-import-names: [xdg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyxdg-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.28
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T04:38:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:38:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:32:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

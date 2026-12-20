@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 71.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The front door names the environment a roster station runs in"
+description = "the front door to tell me warden is a real station that runs in `-e pyforge-warden`, and how to run it there"
+verify = "each is refused as not installed in this environment, naming `-e pyforge-warden` / `-e pyforge-atlas` /"
+covers = ["CORE-CAP-11", "MARSHL-REQ-226"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "71-1-the-front-door-names-the-environment-a-roster-station-runs-in"

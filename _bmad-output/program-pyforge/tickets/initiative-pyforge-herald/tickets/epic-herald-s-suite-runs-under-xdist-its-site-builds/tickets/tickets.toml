@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 58.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's suite runs under xdist, its site builds in one worker"
+description = "herald's halves to run under xdist with every module that builds the site in one group, and the live half's CI job in two shards"
+verify = "each half passes with the passed and skipped counts it had, the live half takes under 210 s alone on 16 threads (its builds, about 180 s, still run in turn in the one tree), the package half under 25 s, and herald's coverage gate passes on the merged reports"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "58-1-herald-s-suite-runs-under-xdist-its-site-builds-in-one-worker"
+notes = ["needs: steward:124.1", "needs: steward:124.2"]

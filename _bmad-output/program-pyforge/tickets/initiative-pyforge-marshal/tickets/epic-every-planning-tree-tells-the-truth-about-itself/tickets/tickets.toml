@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dead scaffolding is archived, never deleted"
+description = "dead test scaffolding, the hollow `sprint-status.yaml` stub and orphaned single files moved into a mirrored `archive/` path"
+verify = "`tests/`/`pytest.ini`/`playwright.config.ts` are absent"
+covers = ["MARSHL-CAP-67", "MARSHL-CAP-68", "MARSHL-CAP-71"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-dead-scaffolding-is-archived-never-deleted"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Templated fiction is replaced with real content"
+description = "the fabricated `test-architecture.md`, the `[role]`/`[responsibilities]` README placeholders and the drifted `project-context.md` files regenerated against live ground truth"
+verify = "Genesis's `test-architecture.md` makes no claim its own PRD/architecture contradicts"
+covers = ["MARSHL-CAP-69", "MARSHL-CAP-70", "MARSHL-CAP-72"]
+after = ["41.1"]
+hitl = false
+risk = "low"
+v6_key = "41-2-templated-fiction-is-replaced-with-real-content"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Stale pointers and off-convention layouts are corrected"
+description = "the `PROJECTS.md` Dream pointers, CLAUDE.md's sync-section path, and two off-convention directory shapes fixed"
+verify = "both Dream"
+covers = ["MARSHL-CAP-73", "MARSHL-CAP-74"]
+after = ["41.1"]
+hitl = false
+risk = "low"
+v6_key = "41-3-stale-pointers-and-off-convention-layouts-are-corrected"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The currency detector is fixed before its data is caught up"
+description = "the zero-grace currency check given a 2-day window first, and only then the genuinely stale pairs re-stamped"
+verify = "`_FEEDS_GRACE_DAYS = 2` is live in the currency loop and the 0–1 day findings"
+covers = []
+after = ["41.3"]
+hitl = false
+risk = "low"
+v6_key = "41-4-the-currency-detector-is-fixed-before-its-data-is-caught-up"

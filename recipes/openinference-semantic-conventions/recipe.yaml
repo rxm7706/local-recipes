@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1.48"
+
+package:
+  name: openinference-semantic-conventions
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openinference-semantic-conventions/openinference_semantic_conventions-${{ version }}.tar.gz
+  sha256: 609f4a2a7cdc14b30dddefe44416d89f0df501fe799aed150b1f19f913b1fdcd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - openinference.semconv
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Arize-ai/openinference/tree/main/python/openinference-semantic-conventions
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenInference Semantic Conventions
+  description: |
+    OpenInference Semantic Conventions
+
+extra:
+  recipe-maintainers:
+    - michaelschiff
+    - mikeldking
+    - RogerHYang
+    - axiomofjoy
+    - anticorrelator
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openinference-semantic-conventions
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openinference-semantic-conventions
+  cfe-purls:
+    - pkg:conda/openinference-semantic-conventions@${{ version }}?channel=conda-forge
+    - pkg:pypi/openinference-semantic-conventions@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Arize-ai/openinference/tree/main/python/openinference-semantic-conventions
+  cfe-import-names: [openinference.semconv]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openinference-semantic-conventions-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.1.32
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:27:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:27:54Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:41:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

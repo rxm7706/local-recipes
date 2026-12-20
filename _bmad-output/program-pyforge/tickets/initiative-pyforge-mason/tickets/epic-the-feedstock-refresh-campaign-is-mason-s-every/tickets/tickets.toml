@@ -1,0 +1,277 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Track A's Wave H refreshes the sole-maintainer recipes the first waves missed"
+description = "every local recipe behind one of them at its feedstock's published version"
+verify = "every recipe in the live scope is at its feedstock's published version, and passes `validate_recipe`,"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-track-a-s-wave-h-refreshes-the-sole-maintainer-recipes-the-first-waves-missed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Track B refreshes the co-maintained recipes and keeps every other maintainer's work"
+description = "each co-maintained local recipe at its feedstock's published version, with a mirror where none exists"
+verify = "every recipe in the live scope is at its feedstock's published version, passes `validate_recipe`,"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work"
+
+[[entry]]
+id = 3
+type = "story"
+title = "CFE gains a tracked bulk recipe-refresh driver that the refresh waves run through"
+description = "one tracked conda-forge-expert driver that refreshes a wave of recipes from a manifest"
+verify = "see the plan's criteria"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-3-cfe-gains-a-tracked-bulk-recipe-refresh-driver-that-the-refresh-waves-run-through"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Wave 0's leftover recipes end repaired or carry a recorded reason"
+description = "the 14 recipes Wave 0 could not repair either repaired or recorded with a reason deeper than the driver's"
+verify = "each recipe ends `repaired` or `already-clean`, or stays `needs-review` with a reason deeper than Wave 0's."
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Track B batch 1 refreshes airflow-code-editor through django-countries"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3", "25.15"]
+hitl = false
+risk = "low"
+v6_key = "25-5-track-b-batch-1-refreshes-airflow-code-editor-through-django-countries"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Track B batch 2 refreshes django-fsm-log through import-linter"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-6-track-b-batch-2-refreshes-django-fsm-log-through-import-linter"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Track B batch 3 refreshes jhub-apps through niquests"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-7-track-b-batch-3-refreshes-jhub-apps-through-niquests"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Track B batch 4 refreshes ocrmypdf through pysqlite3"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-8-track-b-batch-4-refreshes-ocrmypdf-through-pysqlite3"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Track B batch 5 refreshes redshift_connector through zxing-cpp"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-9-track-b-batch-5-refreshes-redshift-connector-through-zxing-cpp"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Track B batch 6 refreshes OpenTelemetry's core packages and exporters"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-10-track-b-batch-6-refreshes-opentelemetry-s-core-packages-and-exporters"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Track B batch 7 refreshes OpenTelemetry instrumentation from distro through httpx"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-11-track-b-batch-7-refreshes-opentelemetry-instrumentation-from-distro-through-httpx"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Track B batch 8 refreshes OpenTelemetry instrumentation from mysql through wsgi"
+description = "each local recipe at its feedstock's published version, with every other maintainer's work kept"
+verify = "each recipe ends `refreshed` (its published version, with a green linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.3"]
+hitl = false
+risk = "low"
+v6_key = "25-12-track-b-batch-8-refreshes-opentelemetry-instrumentation-from-mysql-through-wsgi"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Wave F mirrors the two co-maintained feedstocks that have no local recipe"
+description = "a local mirror of each, taken from the feedstock's own recipe, with every other maintainer kept"
+verify = "each mirror passes `validate_recipe`, `optimize_recipe`, `check_dependencies`, `scan_for_vulnerabilities` and"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-13-wave-f-mirrors-the-two-co-maintained-feedstocks-that-have-no-local-recipe"
+
+[[entry]]
+id = 14
+type = "story"
+title = "Wave F's other 18 packages are built by their feedstock's own mirror"
+description = "each output those feedstocks publish built at its published version by the feedstock's own local mirror"
+verify = "each of the 18 is declared by its feedstock's mirror at the published version, and no `recipes/<output>/`"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = ["25.7", "25.13", "25.15"]
+hitl = false
+risk = "low"
+v6_key = "25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror"
+
+[[entry]]
+id = 15
+type = "story"
+title = "Six duplicate recipe directories retire into recipes/langflow and recipes/dbt"
+description = "each package built by one local recipe, the mirror of the feedstock that publishes it"
+verify = "a parse of every recipe in `recipes/` finds each of the eight `langflow-suite` outputs declared by"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow"
+
+[[entry]]
+id = 16
+type = "story"
+title = "Three dbt adapter recipes are re-mirrored from their own feedstocks"
+description = "each adapter's local recipe to be a mirror of its own feedstock, not a copy of `dbt-core`'s"
+verify = "each recipe ends `re-mirrored` (gates clean, and a green isolated linux-64 build or a recorded G95 block or"
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-16-three-dbt-adapter-recipes-are-re-mirrored-from-their-own-feedstocks"
+
+[[entry]]
+id = 17
+type = "story"
+title = "Epic 25's recipes carry the build records their stories claim"
+description = "each recipe it names to carry `cfe-local-build-*` fields its own build wrote"
+verify = "every `cfe-local-build-*` field of each recipe is written by its own build, never by hand, and each recipe ends"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-17-epic-25-s-recipes-carry-the-build-records-their-stories-claim"
+
+[[entry]]
+id = 18
+type = "story"
+title = "Wave A's no-refresh recipes are re-bucketed live from the atlas"
+description = "the recipes Wave A bucketed as needing no refresh re-derived live from the atlas, by feedstock and by each output's own version"
+verify = "the story spec records the live count before any refresh, and every recipe with its bucket and the reason; a"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas"
+
+[[entry]]
+id = 19
+type = "story"
+title = "The recipes that still record a failed build get their own build"
+description = "every in-scope recipe that still records a failed build rebuilt, and Track A run through the tracked driver"
+verify = "the build stamps come from the CFE tools, never by hand, the `report.json` ends every recipe in the ruled outcome set, and `grep -l 'cfe-local-build-status: failed'` over the scope matches none"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build"
+
+[[entry]]
+id = 20
+type = "story"
+title = "refresh-wave records what a build did"
+description = "`refresh-wave` to stamp a clean build with an unsolvable test environment as G95, and to stamp nothing when every variant is skipped"
+verify = "the first stamps `build-clean-test-blocked` when an artifact exists, and the second reports `skipped`, stamps nothing and does not fail the run"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-20-refresh-wave-records-what-a-build-did"
+
+[[entry]]
+id = 21
+type = "story"
+title = "refresh-wave keeps build logs, render-checks first and renders URL expressions"
+description = "`refresh-wave` to keep each build's log, to report a recipe that fails to render before it spends a build, and to render a URL expression"
+verify = "every build leaves a log in the report directory, each recipe that fails `rattler-build --render-only` ends `needs-review` with its error and spends no build, and a `${{ name[0] }}`-style URL renders as rattler-build renders it"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-21-refresh-wave-keeps-build-logs-render-checks-first-and-renders-url-expressions"
+
+[[entry]]
+id = 22
+type = "story"
+title = "The in-scope recipes take back what the identity mirror dropped"
+description = "every in-scope recipe to carry its feedstock's dependencies and no unexplained patch file"
+verify = "each dependency the feedstock lists and no note explains is restored, and each patch file nothing names is reconnected or deleted with a dated reason"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = ["25.21"]
+hitl = false
+risk = "low"
+v6_key = "25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped"
+
+[[entry]]
+id = 23
+type = "story"
+title = "reactpy-django retires"
+description = "the local-only `reactpy-django` recipe gone, with the patch that waited on that decision"
+verify = "`recipes/reactpy-django/` is removed, nothing in the repo depends on it, and `reactpy`'s v2 patch file goes with its reason"
+covers = ["MASON-CAP-35", "MASON-REQ-57"]
+after = ["25.22"]
+hitl = false
+risk = "low"
+v6_key = "25-23-reactpy-django-retires"

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 52.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The six accumulated violations are cleared"
+description = "the six CAP-5/CAP-7 violations on `main` cleared the way CAP-5 and CAP-6 prescribe"
+verify = "`pixi run --frozen -e pyforge-core pyforge-core-test` → 0 failed, and `pyforge-marshal-test`,"
+covers = ["CORE-CAP-6", "CORE-CAP-9", "MARSHL-REQ-209"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "52-1-the-six-accumulated-violations-are-cleared"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The conformance suite is a PR gate"
+description = "`pyforge-core-test` — the whole `tests/` tree, meta-tests included — to run on every PR that touches `src/shared/packages/**` and inside `pr-preflight`"
+verify = "the lane is green on `main` at merge, and a fixture branch introducing a second `subprocess.run` implementation"
+covers = ["CORE-CAP-8"]
+after = ["52.1"]
+hitl = false
+risk = "low"
+v6_key = "52-2-the-conformance-suite-is-a-pr-gate"

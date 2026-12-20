@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.18.0"
+
+package:
+  name: awswrangler
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/awswrangler/awswrangler-${{ version }}.tar.gz
+  sha256: 0ee68e98a67fc8e26c76a5451474aed295a4e81253052bf5d175c49996b16398
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - uv
+  run:
+    - python >=${{ python_min }}
+    - boto3 <2,>=1.20.32
+    - botocore <2,>=1.23.32
+    - numpy <3.0,>=1.26
+    - packaging <27.0,>=21.1
+    - pandas <4.0.0,>=1.2.0
+    - pyarrow <26.0.0,>=8.0.0
+    - setuptools
+    - typing_extensions <5,>=4.4.0
+
+tests:
+  - python:
+      imports:
+        - awswrangler
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://aws-sdk-pandas.readthedocs.io/
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Pandas on AWS.
+  description: |
+    Pandas on AWS.
+  repository: https://github.com/aws/aws-sdk-pandas
+  documentation: https://aws-sdk-pandas.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - cnfait
+    - malachi-constant
+    - nicolas-geniteau
+    - maximerihouey
+    - ncolomer
+    - igorborgest
+    - jaidisido
+    - kukushking
+    - BastianZim
+    - EthanBunce
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: awswrangler
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: awswrangler
+  cfe-purls:
+    - pkg:conda/awswrangler@${{ version }}?channel=conda-forge
+    - pkg:pypi/awswrangler@${{ version }}
+  cfe-upstream-repo: https://github.com/aws/aws-sdk-pandas
+  cfe-upstream-homepage: https://aws-sdk-pandas.readthedocs.io/
+  cfe-import-names: [awswrangler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/awswrangler-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.17.1
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T00:47:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:11:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:09:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +uv; run pin typing-extensions (typing_extensions <5,>=4.4.0 vs typing-extensions >=4.4.0,<5.0.0))
+####

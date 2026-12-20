@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 77.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "deferred-work-check holds a resolution line to the evidence its verdict needs"
+description = "its resolution line to cite the file, the commit or the command that proves it"
+verify = "a fixture ledger with a bare \"re-checked against the tree\" resolution line FAILs as `resolution-line-uncited`, naming the row, its verdict and what is missing, and the evidence-carrying lines of commit `7782858300` pass"
+covers = ["DOCTOR-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs"
+
+[[entry]]
+id = 2
+type = "story"
+title = "a resolved row's fix survives the branch and a test-only row touches only tests"
+description = "a row whose fix a later commit reverted, or a test-only row that changed production code, to fail the pull request"
+verify = "`python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437` FAILs naming the three reverted fixes and the scope of `DW-marshal-87-14`, and a tiny-git-repo fixture takes a surviving hunk, a reverted hunk, an out-of-scope test-only row, a re-cited row, a reopened row and a planning-only closure each to its verdict"
+covers = ["DOCTOR-CAP-102"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests"

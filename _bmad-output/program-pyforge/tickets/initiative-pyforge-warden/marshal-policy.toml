@@ -1,0 +1,428 @@
+# Marshal project-policy layer for pyforge-warden.
+#
+# The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
+# invocation flags, last wins. Found by convention at
+# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# still overrides the lookup.
+#
+# WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
+# `.bmad-loop/policy.toml` a derived artifact (AD-12/AD-35) and untracked it, closing
+# the F-1 cross-project bleed. But nothing reachable RENDERED it: the writer's only
+# callers were its own tests, `marshal config` merely printed, and no pixi task called
+# either. Merging that story then DELETED the file from pyforge-marshal's own loop
+# home, leaving it with no policy at all -- the exact state 1.10's SEQUENCING (hard)
+# note forbade. A derived artifact needs a governed SOURCE; this is that source.
+#
+# Only keys that differ from Marshal's built-in defaults appear here. Deliberately
+# ABSENT:
+#   * `worktree_seed_paths` -- generated from the project slug, so restating it would
+#     create a second truth that could drift.
+#   (`model_tier_map` lives at file end — Story 33.6 / FR-51.)
+#
+# gate_mode: unattended (operator direction, 2026-07-26). This is the HUMAN approval
+# gate ONLY -- the independent reviewer still runs on every story.
+gate_mode = "none"
+
+# harness_preference (Story 22.8, FR-193 CAP-8): cursor-only while Claude Code
+# is spend-limited (2026-09-01 Epic 28 + atlas drain on composer-2.5-fast).
+# Mirrors pyforge-marshal's and pyforge-atlas's own override -- this station
+# never got it, so its dispatches inherited the repo-default `harness_preference`
+# (claude-first) while still resolving `model_tier_map`'s composer-2.5-fast (a
+# Cursor-only model name), a pairing Claude Code's CLI refuses outright. Found
+# live 2026-09-10 when 12.1's dispatch failed identically at launch.
+# 2026-10-03 (operator ruling): cursor-only, on composer-2.5-fast, the setup marshal (#1757) and steward (#1770)
+# run. Flip the harness line and the tier map together.
+harness_preference = ["cursor"]
+
+
+# verify_commands: THIS station's own suite. Every home except atlas and warden was
+# cloned from warden's and inherited `pyforge-warden-test`, so a story here would have
+# gone green on warden's tests while this station's own never ran.
+verify_commands = [
+  "pixi run --frozen -e pyforge-warden pyforge-warden-test",
+]
+
+
+# epic_surfaces (AD-27): station-wide default for every currently-declared
+# epic (2026-08-31, fleet-uniformity pass). Without an entry, effective_surface
+# falls back to an EMPTY tuple -- MRS-GATE-007 fires on every changed path,
+# unconditionally (see dispatch_verify.py's plain dict .get(epic, ()) lookup,
+# no wildcard/default key support). This station had no [epic_surfaces] block
+# at all until now. Same stopgap pattern as pyforge-atlas/-marshal/-scribe.
+[epic_surfaces]
+"1" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"2" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"3" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"4" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"5" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"6" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"7" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"8" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"9" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"10" = [
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+
+"11" = [  # two advisory lenses (spec-bmad-suite-lifecycle warden relays), added 2026-09-06
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  ".agents/skills/bmad-agent-warden/**",
+  "AGENTS.md",
+  # Story 11.3 (2026-10-07, fix): engines.py and tea_advisory.py are co-governed by spec-pyforge-core, whose
+  # memlog lives under pyforge-marshal -- every Spec memlog, for the co-governor reconcile
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"12" = [  # A promotion gate that has seen what it ships (spec-golden-path-conda-blind-spot, reminted CAP-18..22), added 2026-09-28:
+  # Epics 12 and 13 were minted without an entry, so MRS-GATE-007 would fire on every path a follow-up touches;
+  # both mirror the station-wide default of Epics 1-10
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"13" = [  # The TEA advisory reviews the diff from the remote-tracking ref (spec-pyforge-warden CAP-23), added 2026-09-28
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+
+"14" = [  # The fix-PR actuator finishes the fix on the estate's repos (spec-pyforge-warden CAP-24), added 2026-09-28
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  # the flag key in the one tree (spec-feature-flag-governance:CAP-1)
+  "src/platform/config/flags.json",
+  # pyforge.core.flags.read_boolean, if steward Story 75.1 has not landed -- in exactly 75.1's shape (spec-pyforge-core co-governs)
+  "src/shared/packages/pyforge-core/src/pyforge/core/**",
+  "src/shared/packages/pyforge-core/tests/**",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"15" = [  # SAST joins as an optional plugin: opengrep (spec-pyforge-warden CAP-25), added 2026-09-28
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  # the opengrep run-dependency in the warden feature
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "src/platform/config/flags.json",
+  "src/shared/packages/pyforge-core/src/pyforge/core/**",
+  "src/shared/packages/pyforge-core/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"16" = [  # Warden scans the enterprise fleet on GitHub Enterprise (spec-pyforge-warden CAP-26), added 2026-09-28
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  # 16.1-16.3: the fleet lives in django-warden (spine 2026-09-28 Decision 2); its tests live under src/platform/tests/
+  "src/shared/packages/django-warden/**",
+  "src/platform/tests/**",
+  # the covering Liquibase changesets for the new django-warden migrations
+  "src/platform/db/changelog/**",
+  "src/platform/db/sqlmigrate-map.yaml",
+  "src/platform/config/flags.json",
+  # 2026-10-11 (operator rulings; Story 16.1 re-scoped, Story 16.5 minted): 16.1 adds `.warden/` to .gitignore (the
+  # gitignored target config and exports), and both stories add overlay rows for their flag keys
+  ".gitignore",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/src/pyforge/core/**",
+  "src/shared/packages/pyforge-core/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"17" = [  # Phase 4+5 of the deferral burn-down: warden's open medium and low deferrals (fix, no CAP), added 2026-10-03.
+  # The default surface, restated because a declared entry replaces it outright, plus what Story 17.1's rows
+  # reach outside the package: the portal slice and its host tests, the warden ledger, and every Spec
+  # memlog (co-governor reconciles).
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/django-warden/**",
+  "src/platform/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"18" = [  # The leak guard forbids the listed terms everywhere and the organisation's name in warden's files (fix under
+  # spec-pyforge-warden CAP-26; Story 18.1), added 2026-10-11. The default surface, restated because a declared entry
+  # replaces it outright, plus the guard's platform test file, the terms reader in django-warden, the warden ledger and
+  # every Spec memlog (both code files are on spec-pyforge-unifying-strategy's surface: the co-governor reconcile).
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/platform/tests/test_warden_*.py",
+  "src/shared/packages/django-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"25" = [  # The warden chain says what the code does (cutover readiness 2026-11-10; spec-pyforge-warden CAP-27, CAP-29),
+  # added 2026-11-10. The default surface, restated because a declared entry replaces it outright, plus the planning
+  # files Stories 25.1-25.4 own: the Spec folder, PRD, spine, brief, epics, Dream, Story Coverage Matrix, deferred-work
+  # ledger, retro and readiness report; Story 25.3's README, docstring, project config and PROJECTS.md row.
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/retros/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-*.md",
+  "_bmad-output/projects/pyforge-warden/.bmad-config.toml",
+  "_bmad-output/PROJECTS.md",
+  "docs/dreams/pyforge-warden.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"26" = [  # Warden's public contract is one companion, held by a test (spec-pyforge-warden CAP-28), added 2026-11-10:
+  # contract.md and proof-map.md in the Spec folder, their three meta-tests, and Story 26.2's own deferred-work rows.
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"27" = [  # Warden's live-tree readers run as their own half (relay of spec-pyforge-steward:CAP-175), added 2026-11-10:
+  # the package pyproject.toml's live_tree marker and the marked or split test modules (all under the package).
+  "src/shared/packages/pyforge-warden/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/projects/pyforge-warden/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"28" = [  # The upload and the job views answer only to the warden role (spec-pyforge-warden CAP-16), added 2026-11-24
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/platform/tests/test_warden_portal_upload_gate.py",
+  "src/shared/packages/django-warden/src/django_warden_fabric/views.py",
+]
+"29" = [  # The web face and the actuator fail honestly and leave nothing behind (spec-pyforge-warden CAP-12, CAP-16,
+  # CAP-17, CAP-24, CAP-29; DW-warden-review-2026-11-24-1), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/platform/tests/test_warden_fleet_proposal_recovery.py",
+  "src/platform/tests/test_warden_fleet_proposal_stale_portal.py",
+  "src/platform/tests/test_warden_portal_job_outcomes.py",
+  "src/shared/packages/django-warden/src/django_warden_fabric/proposals.py",
+  "src/shared/packages/django-warden/src/django_warden_fabric/tasks.py",
+  "src/shared/packages/django-warden/src/django_warden_fabric/templates/warden_fabric/fleet_proposals.html",
+  "src/shared/packages/django-warden/src/django_warden_fabric/views.py",
+  "src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py",
+  "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py",
+  "src/shared/packages/pyforge-warden/tests/unit/test_actuator.py",
+  "src/shared/packages/pyforge-warden/tests/unit/test_actuator_github_client.py",
+  "src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py",
+]
+"30" = [  # Warden's verdict takes its exit codes from the declaration (spec-pyforge-steward:CAP-184), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/sprint-status-ledger.yaml",
+  "docs/dreams/pyforge-warden.md",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py",
+  "src/shared/packages/pyforge-warden/tests/meta/test_verdict_reads_the_exit_declaration.py",
+]
+
+# model_tier_map (FR-51, Story 33.6): difficulty class -> {stage: model}.
+# Must stay LAST in this file (TOML table scoping).
+# context (Story 28.34, token-economy CAP-3): this station declares NO
+# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (spin reference
+# wiring) both landed 2026-09-10/20, so the two layers this file used to
+# hold declared-off (wire, structure-graph) are no longer blocked. Per
+# policy-defaults.toml's own composition rule (declaring ANY part of
+# [context] here wholesale-replaces the 5-layer default for this station),
+# the fix is to declare nothing and inherit the clean repo-wide default:
+# all 4 harness-agnostic layers on, wire auto-resolved per harness.
+
+# 2026-09-13 (spec-cursor-native-tier-map / Story 33.15): Cursor Ultra
+# ladder as explicit {harness, model} tables so a Cursor id cannot land
+# on claude --model (fails-safe CAP-1). Unattended drain stays off until
+# 28.29 is separately proven. This IDE drives the wave.
+# 2026-10-03 (operator ruling, see harness_preference above): Cursor on composer-2.5-fast for dev and review in the
+# heavy and medium tiers (an undeclared difficulty resolves to medium on dispatch); easy keeps composer-2.5.
+[model_tier_map.heavy]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.medium]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.easy]
+dev = { harness = "cursor", model = "composer-2.5" }
+

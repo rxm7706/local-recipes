@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-filer
+  version: "3.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-filer/django_filer-${{ version }}.tar.gz
+  sha256: 455ad0abfc16772e547f67f2c97e9efd2257e2686fd8526cefd499b862527304
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django >=3.2
+    - django_polymorphic <5.0
+    - typing-extensions
+    - py-svg-hush
+    - easy-thumbnails
+    # https://github.com/django-cms/django-filer/blob/master/setup.py#L10C1-L10C28
+    # pip requirement is easy-thumbnails[svg] requiring svglib and reportlab
+    # https://github.com/SmileyChris/easy-thumbnails/blob/master/setup.py#L39
+    - svglib >=1.5.1,<1.6.dev0
+
+tests:
+  - python:
+      imports:
+        - filer
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: File and Image Management Application for django
+  description: A file management application for django that makes handling of files and images a breeze.
+  homepage: https://github.com/divio/django-filer
+  repository: https://github.com/divio/django-filer
+  documentation: https://django-filer.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - darynwhite
+    - cshaley
+    - sannykr
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-filer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-filer
+  cfe-upstream-homepage: https://github.com/divio/django-filer
+  cfe-import-names: [filer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-filer-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:27:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

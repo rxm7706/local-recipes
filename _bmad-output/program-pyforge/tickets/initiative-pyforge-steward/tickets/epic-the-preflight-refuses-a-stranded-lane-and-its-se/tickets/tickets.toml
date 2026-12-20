@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 107.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A stranded preflight lane is refused, and pr-preflight-lanes resolves under pixi"
+description = "a run that would strand a lane on a dependency it leaves out to stop at once and tell me why, and the serial reference task to resolve under pixi"
+verify = "the run exits 2 before any install or lane, journaling nothing, and names on stderr each stranded lane, why it runs (its selection verdict's reason, the fast-core reason, or the pause of a lane `--ignore-ci-pauses` re-added), each missing dependency, that nothing in CI runs the lane with it, and the fixes (make the CI step run `pixi run <task>`, or add one where no step runs the lane, or drop the "
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "107-1-a-stranded-preflight-lane-is-refused-and-pr-preflight-lanes-resolves-under-pixi"

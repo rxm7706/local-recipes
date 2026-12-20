@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.3"
+
+recipe:
+  name: human_readable
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/human_readable/human_readable-${{ version }}.tar.gz
+  sha256: 3f811fd56ee8669572cb2ec9f852b53ee0700748e53c3695731ffd9ab4fc524b
+
+build:
+  number: 0
+  noarch: python
+
+outputs:
+  - package:
+      name: human_readable
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - hatch-vcs
+        - pip
+      run:
+        - python >=${{ python_min }}
+    tests:
+      - python:
+          imports:
+            - human_readable
+      - requirements:
+          run:
+            - pip
+            - python ${{ python_min }}.*
+        script:
+          - pip check
+
+  - package:
+      name: human-readable
+    build:
+      noarch: generic
+    requirements:
+      run:
+        - ${{ pin_subpackage("human_readable", exact=True) }}
+    tests:
+      - python:
+          imports:
+            - human_readable
+
+about:
+  summary: Human Readable
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/staticdev/human-readable
+
+extra:
+  feedstock-name: human_readable
+  recipe-maintainers:
+    - delucchi-cmu
+    - staticdev
+    - hombit
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: human_readable
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: human_readable
+  cfe-purls:
+    - pkg:conda/human_readable@${{ version }}?channel=conda-forge
+    - pkg:pypi/human-readable@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/staticdev/human-readable
+  cfe-import-names: [human_readable]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

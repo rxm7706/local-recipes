@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.12.1"
+
+package:
+  name: agent-framework-core
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/agent-framework-core/agent_framework_core-${{ version }}.tar.gz
+  sha256: 98131b69870253083c007d5d06a329ea85095db0865f07fc55c10466aa736cf5
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core <4.0,>=3.11
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions <5,>=4.15.0
+    - pydantic <3,>=2
+    - python-dotenv <2,>=1
+    - opentelemetry-api <2,>=1.39.0
+
+tests:
+  - python:
+      imports:
+        - agent_framework
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: |
+    Microsoft Agent Framework for building AI Agents with Python. This is the core package that has all the core abstractions and implementations.
+  homepage: https://pypi.org/project/agent-framework-core/
+  repository: https://github.com/microsoft/agent-framework
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: agent-framework-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: agent-framework-core
+  cfe-purls:
+    - pkg:conda/agent-framework-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/agent-framework-core@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/agent-framework
+  cfe-upstream-homepage: https://pypi.org/project/agent-framework-core/
+  cfe-import-names: [agent_framework]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

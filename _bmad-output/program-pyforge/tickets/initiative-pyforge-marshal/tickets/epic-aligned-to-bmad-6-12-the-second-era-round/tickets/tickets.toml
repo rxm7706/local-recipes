@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The retired-ID guard follows the 6.12 shim roster"
+description = "`bmad-checkpoint-preview`"
+verify = "`bmad-checkpoint-preview`"
+covers = ["MARSHL-CAP-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-1-the-retired-id-guard-follows-the-6-12-shim-roster"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The project-context surface follows 6.12 (D1)"
+description = "every consumer of the eight"
+verify = "every consumer of the eight"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-2-the-project-context-surface-follows-6-12-d1"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Documentation pointers follow 6.12"
+description = "CLAUDE.md"
+verify = "CLAUDE.md"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-3-documentation-pointers-follow-6-12"
+
+[[entry]]
+id = 4
+type = "story"
+title = "bmad-loop's repo skills match the installed package — by test"
+description = "`bmad-loop-setup` reads `module_version: 0.11.1` (the one-line drift; `-resolve` and"
+verify = "`bmad-loop-setup` reads `module_version: 0.11.1` (the one-line drift; `-resolve` and"
+covers = ["MARSHL-CAP-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-4-bmad-loops-repo-skills-match-the-installed-package-by-test"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Every live caller follows the shim retirement"
+description = "the two dead file-path citations (`chain.py`, `marshal-policy.toml` — citing skill directories that moved under the 6.12 rename) resolve to real files, and the present-tense docstring/prose hits (`cli/spin.py` + its test mirror, two spots in `docs/dreams/README.md`) lead with the live skill id `bmad-build-auto`"
+verify = "the two dead file-path citations (`chain.py`, `marshal-policy.toml` — citing skill directories that moved under the 6.12 rename) resolve to real files, and the present-tense docstring/prose hits (`cli/spin.py` + its test mirror, two spots in `docs/dreams/README.md`) lead with the live skill id `bmad-build-auto`"
+covers = ["MARSHL-CAP-44"]
+after = ["30.1"]
+hitl = false
+risk = "low"
+v6_key = "30-5-every-live-caller-follows-the-shim-retirement"

@@ -1,0 +1,157 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Run identity and the journal writer"
+description = "every run to have a Marshal-owned identity and an append-only journal written safely"
+verify = "Marshal mints it at `intent` time, before any spawn — globally unique, `<slug>-<utc-compact>-<random>`, sortable chronologically within a slug but not across the fleet; fleet-wide chronology sorts on `ts`, never on the id (AD-25)"
+covers = ["MARSHL-REQ-18"]
+after = ["1.1", "1.5"]
+hitl = false
+risk = "low"
+v6_key = "3-1-run-identity-and-the-journal-writer"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The journal fold — one producer for accumulating run state"
+description = "all run state derived from one fold over the journal"
+verify = "it produces run state — story transitions, gate verdicts, escalations, deferrals, consumption, supervisor actions, frozen surfaces, attempt counts, effective gate mode"
+covers = ["MARSHL-REQ-18"]
+after = ["3.1"]
+hitl = false
+risk = "low"
+v6_key = "3-2-the-journal-fold-one-producer-for-accumulating-run-state"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Detached launch with scoped story selection"
+description = "runs and resumes to detach by default"
+verify = "the harness process is detached from the invoking shell's session and lifetime, and the command returns promptly with the Marshal run id (AD-22)"
+covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]
+after = ["1.7", "3.1"]
+hitl = false
+risk = "low"
+v6_key = "3-3-detached-launch-with-scoped-story-selection"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Supervisor process lifecycle"
+description = "a watcher attached to every run that the run itself cannot switch off"
+verify = "it runs as a separate OS process, parented to neither the agent session nor the invoking shell (AD-9)"
+covers = ["MARSHL-REQ-11"]
+after = ["3.1", "3.3"]
+hitl = false
+risk = "low"
+v6_key = "3-4-supervisor-process-lifecycle"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Idle-strand detection"
+description = "a session that stopped producing output but did not exit to be caught in minutes, not at a 4M-token cap"
+verify = "it is measured from observable session output — pane content and log modification time — never from the agent's self-report"
+covers = ["MARSHL-REQ-12"]
+after = ["3.4"]
+hitl = false
+risk = "low"
+v6_key = "3-5-idle-strand-detection"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Budget ceilings and the heaviest-story advisory"
+description = "a hard ceiling on every run and a warning before I launch something that will not fit"
+verify = "approaching emits a warning and breaching stops the unit with a named reason, never a silent defer"
+covers = ["MARSHL-REQ-13", "MARSHL-REQ-14"]
+after = ["3.5"]
+hitl = false
+risk = "low"
+v6_key = "3-6-budget-ceilings-and-the-heaviest-story-advisory"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Escalation, deferral, and resume"
+description = "undecidable situations to pause the run and reach me, and resolved ones to resume safely"
+verify = "the run pauses and no story proceeds past an unresolved escalation"
+covers = ["MARSHL-REQ-15", "MARSHL-REQ-16", "MARSHL-REQ-17"]
+after = ["3.4", "3.2"]
+hitl = false
+risk = "low"
+v6_key = "3-7-escalation-deferral-and-resume"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Stage-bound durability, and fleet-launch wiring *(added 2026-08-01 — FR-61 / AD-46)*"
+description = "the supervisor to push a run's work at its own stage boundaries rather than on a timer, with the fallback watcher on by default"
+verify = "the supervisor pushes the affected station and per-story branches at that boundary, never on a wall-clock interval alone"
+covers = ["MARSHL-REQ-19", "MARSHL-CAP-90"]
+after = ["3.4", "3.1"]
+hitl = false
+risk = "low"
+v6_key = "3-8-stage-bound-durability-and-fleet-launch-wiring"
+
+[[entry]]
+id = 9
+type = "story"
+title = "A retired story branch is not a push failure"
+description = "the durability signal to stop reporting failure on its own success path"
+verify = "it does not attempt the push and does not register `MRS-SUPV-008`"
+covers = ["MARSHL-REQ-20"]
+after = ["3.8"]
+hitl = false
+risk = "low"
+v6_key = "3-9-a-retired-story-branch-is-not-a-push-failure"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Unpushed work is measured by tip, never by name"
+description = "`unpushed-work-check` to compare tips rather than branch names"
+verify = "it is reported as unpushed work, with the count of commits the remote lacks"
+covers = ["MARSHL-REQ-21", "MARSHL-CAP-89"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-10-unpushed-work-is-measured-by-tip-never-by-name"
+
+[[entry]]
+id = 11
+type = "story"
+title = "A story's declared difficulty actually picks its model *(added 2026-08-11 — FR-182)*"
+description = "a project's declared model tiers and a story's declared difficulty to actually change which model runs it"
+verify = "the rendered `policy.toml` differs from the undeclared baseline in exactly the mapped"
+covers = ["MARSHL-REQ-32"]
+after = ["1.3", "6.1"]
+hitl = false
+risk = "low"
+v6_key = "3-11-a-storys-declared-difficulty-actually-picks-its-model"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A struggling retry runs under a stronger model *(added 2026-08-11 — FR-183)*"
+description = "a story that keeps failing its attempts or review cycles to get a stronger model without me hand-editing `policy.toml` and relaunching"
+verify = "it runs under a model at least as strong as its already-resolved tier — a floor-raise"
+covers = ["MARSHL-REQ-33", "MARSHL-CAP-20"]
+after = ["3.11", "3.6", "3.7"]
+hitl = false
+risk = "low"
+v6_key = "3-12-a-struggling-retry-runs-under-a-stronger-model"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The parallel-fan-out clamp is surfaced, not silent *(added 2026-08-11 — FR-184)*"
+description = "to be told when `bmad_loop`'s own unbuilt parallel scheduler silently clamps my request"
+verify = "a registered finding/advisory names the clamp and its cause — `bmad_loop` 0.9.0's own"
+covers = ["MARSHL-REQ-34", "MARSHL-CAP-123", "MARSHL-CAP-124", "MARSHL-CAP-125"]
+after = ["3.3", "6.8"]
+hitl = false
+risk = "low"
+v6_key = "3-13-the-parallel-fan-out-clamp-is-surfaced-not-silent"

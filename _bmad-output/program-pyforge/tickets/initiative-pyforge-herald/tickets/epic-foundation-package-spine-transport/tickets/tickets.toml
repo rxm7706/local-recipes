@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Package scaffold for pyforge herald"
+description = "Package scaffold for pyforge herald"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-package-scaffold-for-pyforge-herald"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Transport port primary mcp client adapter the transport spike"
+description = "Transport port primary mcp client adapter the transport spike"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-transport-port-primary-mcp-client-adapter-the-transport-spike"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Fallback transport adapter"
+description = "Fallback transport adapter"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-fallback-transport-adapter"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Bridge core skeleton state errors determinism boundary"
+description = "Bridge core skeleton state errors determinism boundary"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-bridge-core-skeleton-state-errors-determinism-boundary"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Registry module readme design project"
+description = "Registry module readme design project"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-registry-module-readme-design-project"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Herald deck seed slug"
+description = "Herald deck seed slug"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-herald-deck-seed-slug"

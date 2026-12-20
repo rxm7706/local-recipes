@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The adoption register governs wiring"
+description = "the row changes first and `steward suite pipeline-truth`'s `wired` column agrees with the register for 13/13 (disagreement is a finding on the register)"
+verify = "the row changes first and `steward suite pipeline-truth`'s `wired` column agrees with the register for 13/13 (disagreement is a finding on the register)"
+covers = ["STEWRD-CAP-30"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-1-the-adoption-register-governs-wiring"
+
+[[entry]]
+id = 2
+type = "story"
+title = "utility-skills is provisioned and its ten skills have wielders"
+description = "ten `bmad-os-*` dirs land, `--list-modules` reports the module installed, the retired-ID guard and integrity meta-tests stay green, and `DW-FU-15-3-4` (the `_CIS_SKILL_NAMES`-style allowlist unasserted) gains a live-tree assertion for this module"
+verify = "ten `bmad-os-*` dirs land, `--list-modules` reports the module installed, the retired-ID guard and integrity meta-tests stay green, and `DW-FU-15-3-4` (the `_CIS_SKILL_NAMES`-style allowlist unasserted) gains a live-tree assertion for this module"
+covers = ["STEWRD-CAP-31", "STEWRD-CAP-32"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-2-utility-skills-is-provisioned-and-its-ten-skills-have-wielders"
+
+[[entry]]
+id = 3
+type = "story"
+title = "TEA is provisioned and `tea-test-review` is a pixi task"
+description = "the nine `bmad-testarch-*` workflows and the Murat agent land, the AD-9 roster gains `[modules.tea]` with TEA's `module.yaml` answers — `test_artifacts` (84 references) pointed at each station's `planning-artifacts/` per its `.bmad-config.toml` — so `render_skill.py` renders `bmad-testarch-test-design` on the first try (the acceptance test), `--list-modules` reports TEA installed, and a pixi task `tea-test-review` wraps `tea-test-review --base origin/main --min-score <N>` taking `N` as an argument (default 80; marshal 31.3 supplies the calibrated value — AD-4 argument/value split)"
+verify = "the nine `bmad-testarch-*` workflows and the Murat agent land, the AD-9 roster gains `[modules.tea]` with TEA's `module.yaml` answers — `test_artifacts` (84 references) pointed at each station's `planning-artifacts/` per its `.bmad-config.toml` — so `render_skill.py` renders `bmad-testarch-test-design` on the first try (the acceptance test), `--list-modules` reports TEA installed, and a pixi task "
+covers = ["STEWRD-CAP-31", "STEWRD-CAP-33"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-3-tea-is-provisioned-and-tea-test-review-is-a-pixi-task"
+
+[[entry]]
+id = 4
+type = "story"
+title = "bmad-builder is provisioned beside skf, with the cleanup-legacy guard proven"
+description = "`bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
+verify = "`bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
+covers = ["STEWRD-CAP-31"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-4-bmad-builder-is-provisioned-beside-skf-with-the-cleanup-legacy-guard-proven"
+
+[[entry]]
+id = 5
+type = "story"
+title = "labs-skills arrive by name and by consent"
+description = "the four dirs exist, the register's provisioning-path cell equals the wrapper invocation, each has a register row naming its wielder (atlas 24.1, herald 18.3, marshal 31.6, steward), and a meta-test reds any additional `bmad-labs` skill dir"
+verify = "the four dirs exist, the register's provisioning-path cell equals the wrapper invocation, each has a register row naming its wielder (atlas 24.1, herald 18.3, marshal 31.6, steward), and a meta-test reds any additional `bmad-labs` skill dir"
+covers = ["STEWRD-CAP-35"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-5-labs-skills-arrive-by-name-and-by-consent"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Herald's manticore studio has a root and a proven native path"
+description = "the fifteen `mc-*` skills exist in the studio, this repo's `_bmad/` and `_bmad-output/` are byte-identical before and after (a checksum recorded in the story), and the register row carries the root"
+verify = "the fifteen `mc-*` skills exist in the studio, this repo's `_bmad/` and `_bmad-output/` are byte-identical before and after (a checksum recorded in the story), and the register row carries the root"
+covers = ["STEWRD-CAP-34"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-6-heralds-manticore-studio-has-a-root-and-a-proven-native-path"
+
+[[entry]]
+id = 7
+type = "story"
+title = "skf is pinned to `v2.1.0` and suite:CAP-7 is exercised live"
+description = "the apply argv carries `--pin skf=v2.1.0`, the unit test asserts it, and the next live apply (Session 2 step 9, the `--no-shims` retirement) exercises suite:CAP-7's restore → own-installer → verify path against the pinned source"
+verify = "the apply argv carries `--pin skf=v2.1.0`, the unit test asserts it, and the next live apply (Session 2 step 9, the `--no-shims` retirement) exercises suite:CAP-7's restore → own-installer → verify path against the pinned source"
+covers = ["STEWRD-CAP-15", "STEWRD-CAP-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-7-skf-is-pinned-to-v2-1-0-and-suite-cap-7-is-exercised-live"
+
+[[entry]]
+id = 8
+type = "story"
+title = "CIS is re-provisioned to the packaged revision"
+description = "`git diff --stat -- '.claude/skills/bmad-cis-*'` shows exactly those 10 files / 15 lines, nothing else moves, and the retired-ID guard stays green"
+verify = "`git diff --stat -- '.claude/skills/bmad-cis-*'` shows exactly those 10 files / 15 lines, nothing else moves, and the retired-ID guard stays green"
+covers = ["STEWRD-CAP-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-8-cis-is-re-provisioned-to-the-packaged-revision"
+
+[[entry]]
+id = 9
+type = "story"
+title = "pipeline-truth's installed stage reads the applied core, and `wired` is a declared per-class predicate"
+description = "it reads `_bmad/_config/manifest.yaml` `installation.version` (the applied core), falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
+verify = "it reads `_bmad/_config/manifest.yaml` `installation.version` (the applied core), falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
+covers = ["STEWRD-CAP-21", "STEWRD-CAP-37"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-9-pipeline-truths-installed-stage-reads-the-applied-core-and-wired-is-a-declared-per-class-predicate"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The release cadence is one verified runbook"
+description = "no step reads \"improvised\"; the `@next` rehearsal recipe in the runbook matches 14.10's recorded invocation verbatim; the runbook never claims the rehearsal as the live proof that flips `spec-bmad-method-core-upgrade` to `shipped` (AD-7: the mechanism and its findings live in core-upgrade's chain)"
+verify = "no step reads \"improvised\"; the `@next` rehearsal recipe in the runbook matches 14.10's recorded invocation verbatim; the runbook never claims the rehearsal as the live proof that flips `spec-bmad-method-core-upgrade` to `shipped` (AD-7: the mechanism and its findings live in core-upgrade's chain)"
+covers = ["STEWRD-CAP-37"]
+after = ["14.10"]
+hitl = false
+risk = "low"
+v6_key = "46-10-the-release-cadence-is-one-verified-runbook"

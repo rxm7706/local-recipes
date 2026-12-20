@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.0.1"
+
+package:
+  name: request-id
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/request-id/request-id-${{ version }}.tar.gz
+  sha256: 4adf1dc880085571454667ee4dba36a12b720eea5dbbfbbbd840c5a24268b4f7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - webob
+
+tests:
+  - python:
+      imports:
+        - request_id
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/mmerickel/request_id
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Attach a unique identifier to every WSGI request.
+  description: |
+    Attach a unique identifier to every WSGI request.
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: request-id
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: request-id
+  cfe-purls:
+    - pkg:conda/request-id@${{ version }}?channel=conda-forge
+    - pkg:pypi/request-id@${{ version }}
+  cfe-upstream-repo: https://github.com/mmerickel/request_id
+  cfe-upstream-homepage: https://github.com/mmerickel/request_id
+  cfe-import-names: [request_id]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:27:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+# Q (build-backend): Which PEP 517 build backend should the recipe list in host requirements?
+#   options: setuptools, hatchling, flit-core, poetry-core, pdm-backend, scikit-build-core, maturin
+#   default taken: setuptools
+# Q (python-min): Could not parse python_requires '>=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*'; use conda-forge floor or declare a floor?
+#   options: 3.11
+#   default taken: 3.11
+####

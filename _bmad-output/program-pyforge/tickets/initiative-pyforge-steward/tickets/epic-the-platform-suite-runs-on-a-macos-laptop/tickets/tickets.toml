@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 128.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The platform suite and its checks run on a macOS laptop"
+description = "the environment also solves for macOS, carries the `host-tools` git, the station CLI's tracked-recipe lookup finds the host environment's git first, and the promotion tests read the scanned environment's Python version"
+verify = "Platform CI's `checks` job (system checks, ruff, ruff format, mypy, the policy suite, the sqlmigrate extraction) and its suite run green on macOS from `-e platform-ci-test`, apart from the herald browser check where no Playwright Chromium is installed; no other environment's pins move"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "128-1-the-platform-suite-and-its-checks-run-on-a-macos-laptop"

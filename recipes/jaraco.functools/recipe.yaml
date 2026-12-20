@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.6.0"
+
+package:
+  name: jaraco.functools
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jaraco.functools/jaraco_functools-${{ version }}.tar.gz
+  sha256: 880c577ec9720b3a052d5bc611fb9f2269b3d87902ef42440df443b88e443280
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - more-itertools
+
+tests:
+  - python:
+      imports:
+        - jaraco.functools
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/jaraco.functools/
+  license: MIT
+  license_file: LICENSE
+  summary: Functools like those found in stdlib
+  description: |
+    Functools like those found in stdlib
+  repository: https://github.com/jaraco/jaraco.functools
+
+extra:
+  recipe-maintainers:
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jaraco.functools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jaraco-functools
+  cfe-purls:
+    - pkg:conda/jaraco.functools@${{ version }}?channel=conda-forge
+    - pkg:pypi/jaraco-functools@${{ version }}
+  cfe-upstream-repo: https://github.com/jaraco/jaraco.functools
+  cfe-upstream-homepage: https://pypi.org/project/jaraco.functools/
+  cfe-import-names: [jaraco.functools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jaraco.functools-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:12:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:12:05Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:45:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

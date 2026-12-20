@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 58.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A station's real MCP tool is reachable through a deployed cluster"
+description = "an agent calling `/stations/<name>/mcp` to reach that station's real tool implementation, not the identity stub"
+verify = "the sidecar discovers marshal's"
+covers = ["STEWRD-CAP-73"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "58-1-a-stations-real-mcp-tool-is-reachable-through-a-deployed-cluster"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A station with no real app keeps the slice-1 stub, unchanged"
+description = "every station without a real in-process MCP app to keep answering exactly as slice 1 shipped it"
+verify = "`spec-mcp-era-isolation`'s CAP-1..3 acceptance (dual-era handshake, protocol-version"
+covers = ["STEWRD-CAP-74"]
+after = ["58.1"]
+hitl = false
+risk = "low"
+v6_key = "58-2-a-station-with-no-real-app-keeps-the-slice-1-stub-unchanged"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The one unproven run-state row flips to PASS"
+description = "`spec-run-state-one-publisher`'s last unproven verification row closed"
+verify = "`spec-run-state-one-publisher/verification-2026-09-12.md` records it `PASS` with the live"
+covers = ["STEWRD-CAP-75"]
+after = ["58.1"]
+hitl = false
+risk = "low"
+v6_key = "58-3-the-one-unproven-run-state-row-flips-to-pass"

@@ -1,0 +1,411 @@
+name: Detectors
+
+# Runs the repo-scope detector suite on every PR and every push to main.
+#
+# WHY THIS FILE DID NOT EXIST UNTIL 2026-07-31, which is the point of it: this
+# repo had NINE detectors, seven pixi tasks, three rows on the dashboard, and
+# ZERO automatic invocations. `EXEMPLAR-STANDARD.md` says of `dream_chain_check`
+# that it "exits non-zero so it gates CI" — it gated nothing, because nothing
+# ran it. Every green anyone reported was hand-run, by whoever remembered.
+#
+# The cost was not theoretical. PR #170 broke `spec_surface_check` (it changed a
+# file governed by spec-pyforge-genesis without moving that Spec's memlog) and
+# merged green, because the only check that ran was the staged-recipes linter.
+#
+# WHAT RUNS. `detectors-ci` = the scope=repo subset, discovered from the
+# filesystem by scripts/detectors.py rather than listed here — a second
+# hand-written list in this file would reproduce the exact defect the registry
+# exists to prevent, and would omit the next detector somebody adds.
+#
+# WHAT DOES NOT RUN, and why it is not an oversight: the scope=runtime pair
+# (dashboard-drift-check, loop-stall-check) reads gitignored Tier-3 sprint
+# feeds, tmux, and ~/.bmad-loops. None of that exists on a runner. Those
+# detectors observe what the factory DID, and the factory has no durable
+# observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
+# here is that gap, surfacing as a deployment constraint.
+#
+# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH FOUR SCOPED
+# EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
+# (1) Story 12.2, pyforge-mason, 2026-08-27: `cfe_rebuild_guard_check`. The
+# CFE-rebuild campaign's re-scope gate named CI enforcement as pre-condition (a)
+# for continuing to slice 2, and SPEC.md's CAP-3 promises a detector that
+# "fails CI". (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's
+# durability verdict on Marshal's row — `ledger-regression`. Charter §6 makes
+# Doctor the judge of Marshal so Marshal never grades itself, and §5 assumes
+# the judge's verdict is the one with force; but this sweep was advisory while
+# marshal's own coverage gate (coverage-gates.yml) blocks, so the judge
+# annotated and the judged station's gate red the PR. The ruling reverses that
+# for exactly ONE row, not fleet-wide. (3) Operator ruling D1 of 2026-11-29
+# (the harness-parity and burn-down-gates effort, steward Story 155.1): the
+# deferral burn-down of PR #2460 wrote 365 resolution lines that cite nothing
+# and reverted fixes while their rows stayed resolved, and every gate it met
+# was local and skippable. Three Doctor sources block on every pull request:
+# `deferred-work` (a resolution line carries its verdict's evidence, doctor
+# Story 77.1), `hunk-survival` (a resolved row's fix survives the branch and a
+# test-only row touches only tests, doctor Story 77.2) and `burn-down-audit` (a
+# burn-down story reads done only with its independent audit written, doctor
+# Story 78.3). (4) Operator ruling
+# D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
+# full preflight's receipt, the `pyforge/preflight-full` commit status, on the
+# pull request's head. Two more Doctor sources block, each from the day its count is
+# zero (doctor Stories 84.3 and 84.4, DOCTOR-CAP-107, operator ruling (au) of 2026-12-07):
+# `ticket-trace` (no coverage gap in any initiative) and `spec-lint` (no finding of
+# v7's specification linter in a ticket file), steps that follow the three of (3). One more Doctor source blocks
+# (doctor Story 86.1, DOCTOR-CAP-110, operator ruling (ek) of 2026-12-19, principle P5): `id-mint-collision` (no
+# capability, requirement, Epic or Story id that this branch adds is held with other text by another branch), after the
+# fetch of the remote's branch heads that precedes it.
+# Every other
+# detector's findings still surface as GitHub warning annotations and a job
+# summary; the advisory sweep itself always succeeds, so their findings never
+# block a merge.
+#
+# State that plainly rather than letting the green tick imply more than it means:
+# this is FAST FEEDBACK, not a gate. archive/docs/dreams/fidelity-enforcement.md holds
+# that "a contract that nothing can fail against is a plan", and by its own test
+# an advisory check is the weaker thing. It is still a large step up from what
+# preceded it — nothing ran these at all, and PR #170 merged a real
+# spec_surface_check break unnoticed — but it is deliberately short of a gate,
+# and the Dream records that as an open decision rather than a settled one.
+#
+# To make it gate later: delete the `|| true`, drop the annotation plumbing, and
+# let the runner's exit code stand (0 pass · 1 findings · 2 could-not-run — 2
+# being "could not look", which must never read as success).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: detectors-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
+jobs:
+  # tests/scripts is the detectors' own test suite (scripts/detectors.py's
+  # Doctor-registry integration, the spec-surface / deferred-work / mirror /
+  # bmad-switch scripts). Until 2026-09-05 no workflow ran it and 24 stale
+  # tests had rotted on main unnoticed. It runs in the `pyforge-ci` env the
+  # `pyforge-doctor-scripts-test` task was written for, which is stdlib-only
+  # (steward Story 103.3; the definition is the comment above `pyforge-ci = …`
+  # in pixi.toml): it composes the `python` feature but not `spec-kit`, so no
+  # runtime library is importable there. Each tests/scripts file that needs one
+  # skips there on its module-level `pytest.importorskip`, and the job's later
+  # steps run those files where their libraries are declared.
+  scripts-suite:
+    # ci-surfaces: detectors.scripts-suite
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
+    runs-on: ubuntu-latest
+    # steward Story 160.1: the stdlib part keeps two workers; on PR #2488 four ran slower than its two-worker median in
+    # both samples, while the library part ran faster on four.
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: ${{ matrix.part == 'stdlib' && '2' || '4' }}
+    # 25, not 15 (doctor Story 47.1): GitHub cancelled this job at 15 minutes on main 8d04520770
+    # (run 38523258032: tests/scripts 8m00s, then the aggregate step cancelled 6m41s in) and on PRs #2204 and #2205.
+    timeout-minutes: 25
+    # Steward Story 117.21 (STEWRD-CAP-175): two runners side by side, each with the steps of its part.
+    # The steps below are the job's whole list, as before; each runs on the runner whose part its `if:` names, with the
+    # environments that part needs. The four suites ran one after another, 168 s on a warm PR (#2406).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: stdlib
+            environments: pyforge-ci
+          - part: library
+            environments: pyforge-doctor pyforge-guild
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The rebuild-guard and mason-surface tests walk real history
+          # (806cb63046..HEAD) and diff each commit against its parents; on a
+          # shallow clone the PR's synthetic merge commit has no parents, reads
+          # as a root commit that 'touches' the whole tree, and both suites go red.
+          fetch-depth: 0
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: ${{ matrix.environments }}
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - name: tests/scripts (pyforge-doctor-scripts-test)
+        if: matrix.part == 'stdlib'
+        run: pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test
+      # The detector-aggregate tests that load Doctor's dispatch table, and the
+      # verdict-writer tests that import its citation predicate (doctor Story 41.1),
+      # run for real here, where Doctor's run-deps are declared (doctor Story 38.5).
+      # In the step above, both skip there: the verdict-writer file on its
+      # module-level importorskip of PyYAML, in either collection order, and the
+      # dispatch tests on PyYAML and jsonschema, which pyforge-ci does not carry
+      # (steward Story 103.3, closing doctor DW-doctor-47-1-1).
+      # pr-preflight runs the same task (doctor Story 39.1): every step in this job must be a
+      # `pixi run --frozen -e <env> <task>` that pr-preflight also runs, or
+      # doctor's test_preflight_mirrors_scripts_suite.py reds.
+      - name: tests/scripts/test_detectors_doctor_sources.py + test_apply_verification_verdicts.py (pyforge-doctor-aggregate-scripts-test)
+        if: matrix.part == 'library'
+        run: pixi run --frozen -e pyforge-doctor pyforge-doctor-aggregate-scripts-test
+      # The other tests/scripts files that need PyYAML, jsonschema or ruamel.yaml,
+      # which skip in the first step, run here in pyforge-guild, which declares them
+      # (steward Story 103.3). pr-preflight runs the same task.
+      - name: tests/scripts files that need a library (scripts-lib-test)
+        if: matrix.part == 'library'
+        run: pixi run --frozen -e pyforge-guild scripts-lib-test
+      # Every pyforge-* package declares what it imports, in both manifests (AUD-ATLAS-010): the
+      # dependency-completeness test ran on no PR until steward Story 71.14, so atlas 37.7's undeclared
+      # numpy reached main. pr-preflight runs the same task, in the same env.
+      - name: tests/packaging (pyforge-deps-test)
+        if: matrix.part == 'stdlib'
+        run: pixi run --frozen -e pyforge-ci pyforge-deps-test
+
+  detectors:
+    # ci-surfaces: detectors.detectors
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
+    runs-on: ubuntu-latest
+    # 12 minutes of detectors plus the receipt step's bounded wait (PREFLIGHT_RECEIPT_WAIT, 600 s; Story 156.2).
+    timeout-minutes: 25
+    # statuses: read lets the last step read the pull request head's commit statuses (the preflight receipt).
+    permissions:
+      contents: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # story_status_check reads commit SUBJECTS on main to confirm a `done`
+          # story is backed by a real merge; a shallow clone silently narrows
+          # what it can see and would let a false green through.
+          fetch-depth: 0
+
+      # pixi FIRST (operator decision 2026-09-04, PR #1043): the dedicated
+      # `detectors` environment in the root workspace -- pyforge-doctor (+ its
+      # run-deps), ruamel.yaml for the CFE catalog generator, playwright-python
+      # for the layout gate -- installed from pixi.lock with `locked: true`, so
+      # the detectors run on exactly the versions pixi.toml pins and there is no
+      # second, hand-maintained dependency list to drift (the 2026-09-04 ruamel
+      # gap was that drift). It is small on purpose: the `local-recipes` env is
+      # ~1102 packages / ~9.8 GB, a poor trade for a suite that finishes in
+      # seconds.
+      #
+      # pip is the FALLBACK, not a second primary: if setup-pixi cannot run
+      # (action outage, a runner without the binary, a lock the manifest has
+      # outgrown), the job says so with a visible warning and installs the same
+      # packages with pip so the detectors still run. The fallback is the old
+      # path verbatim; it exists so a pixi problem never reads as "no findings".
+      # The estate's Python, declared once in pixi.toml (steward Story 148.3). Used by the pip fallback only --
+      # the pixi env carries the same interpreter.
+      - uses: ./.github/actions/setup-estate-python
+
+      - name: Set up pixi (primary)
+        id: pixi
+        continue-on-error: true
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: detectors
+          locked: true
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+
+      - name: Choose the interpreter (pixi, else pip)
+        id: py
+        run: |
+          if [ "${{ steps.pixi.outcome }}" = "success" ] \
+             && pixi run --frozen -e detectors python -c "import pyforge.doctor, yaml, ruamel.yaml" >/dev/null 2>&1; then
+            echo "cmd=pixi run --frozen -e detectors python" >> "$GITHUB_OUTPUT"
+            echo "mode=pixi" >> "$GITHUB_OUTPUT"
+            echo "Detectors run in the locked pixi 'detectors' environment."
+          else
+            echo "cmd=python" >> "$GITHUB_OUTPUT"
+            echo "mode=pip" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Detectors::pixi unavailable (setup-pixi outcome: ${{ steps.pixi.outcome }}) -- falling back to pip. Findings below are real, but the environment is not the locked one."
+          fi
+
+      - name: Install detector dependencies (pip fallback)
+        if: steps.py.outputs.mode == 'pip'
+        run: |
+          python -m pip install --quiet pyyaml playwright "ruamel.yaml>=0.18.17"
+          python -m pip install --quiet ./src/shared/packages/pyforge-core
+          python -m pip install --quiet ./src/shared/packages/pyforge-doctor
+
+      # check_layout drives headless Chrome. ubuntu-latest ships google-chrome,
+      # which the detector prefers via channel="chrome" before falling back to a
+      # playwright-managed chromium. If neither resolves, check_layout reports
+      # UNKNOWN and the runner exits 2 -- surfaced as a warning here, rather than
+      # quietly skipping the one check that asserts the bar LOOKS right.
+      - name: Verify a browser is present for the layout gate
+        run: |
+          which google-chrome || which chromium || \
+            ${{ steps.py.outputs.cmd }} -m playwright install --with-deps chromium
+
+      # Registry integrity is reported first and separately, so a hole in the
+      # registry reads as "the registry is wrong" rather than as a finding from
+      # some detector.
+      - name: Registry integrity
+        run: ${{ steps.py.outputs.cmd }} scripts/detectors.py --list || true
+
+      - name: Run repo-scope detectors
+        run: |
+          set +e
+          ${{ steps.py.outputs.cmd }} scripts/detectors.py --scope repo --jobs auto 2>&1 | tee detectors.out
+          rc=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "## Detectors — repo scope"
+            echo
+            echo '```'
+            sed -n '1,40p' detectors.out
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # One annotation per detector that reported, so findings are visible on
+          # the PR without opening the log. Advisory: the step still exits 0.
+          grep -E '^\s+(✗|\?) ' detectors.out | while read -r line; do
+            echo "::warning title=Detector::${line}"
+          done || true
+
+          case "$rc" in
+            0) echo "All repo-scope detectors passed." ;;
+            1) echo "::warning title=Detectors::Findings reported (advisory — not blocking). See the job summary." ;;
+            2) echo "::warning title=Detectors::A detector COULD NOT RUN — unknown, not green. See the job summary." ;;
+            *) echo "::warning title=Detectors::Runner exited ${rc}." ;;
+          esac
+          exit 0
+
+      # Story 12.2 (pyforge-mason, spec-conda-forge-expert-rebuild CAP-3 /
+      # re-scope pre-condition (a)): cfe_rebuild_guard_check ALONE is blocking.
+      # This deliberately re-runs the one detector after the advisory sweep
+      # (which already surfaced its findings as annotations) and lets its exit
+      # code stand: 0 clean · 1 findings · 2 could-not-run — and 2 must never
+      # read as success, so ANY non-zero reds this job. Scoped on purpose: the
+      # 2026-07-31 advisory posture for every OTHER repo-scope detector is
+      # unchanged (see the header comment above).
+      - name: CFE rebuild guard (blocking — Story 12.2)
+        run: ${{ steps.py.outputs.cmd }} scripts/cfe_rebuild_guard_check.py
+
+      # Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16, the inverted force
+      # ratio): Doctor's durability verdict on Marshal's row is blocking. Same
+      # shape as the step above — the source re-runs after the advisory sweep
+      # and its exit code stands. It projects through pyforge.doctor.verdict,
+      # whose frozen domain is {0, 2, 130}: 0 ok (warn included), 2 FAIL — there
+      # is no 1, and 2 here means a real regression, not "could not run" (see
+      # CLAUDE.md § Health / status on the two surfaces' inverted 2).
+      #
+      # Why `ledger-regression` and not the `marshal-durability` category:
+      # both are Doctor's verdict on the same 2026-08-08 incident class (a
+      # sync destroying 96 `done` markers while printing success), but
+      # `marshal-durability` compares the WORKING TREE against HEAD — on a
+      # runner those are the same commit, so it can observe nothing — while
+      # `ledger-regression` compares origin/main..HEAD (first-parent fallback
+      # on a push to main), the form its own docstring says was designed to
+      # run in CI. fetch-depth: 0 above is what makes that range resolvable.
+      # Scoped on purpose: ledger-direction and every other Marshal-row source
+      # stay advisory; widening is a further ruling, not a drift.
+      - name: Doctor's durability verdict on Marshal (blocking — ruling 2026-09-14)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources ledger-regression
+
+      # Operator ruling D1 of 2026-11-29 (steward Story 155.1): the citation rule
+      # and hunk survival block every pull request. Same shape as the two steps
+      # above -- each source re-runs after the advisory sweep and its exit code
+      # stands, projected through pyforge.doctor.verdict ({0, 2, 130}: 0 ok, warn
+      # included; 2 a FAIL). Neither is gated on a path filter or a ledger diff: a
+      # branch that resolves no row is judged too, and passes.
+      #
+      # `deferred-work` FAILs a `resolution:` line dated on or after its cutoff
+      # that lacks the evidence its verdict needs (resolution-line-uncited; doctor
+      # Story 77.1, DOCTOR-CAP-29), beside the source's other
+      # durability checks.
+      - name: A resolution line carries its evidence (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources deferred-work
+
+      # `hunk-survival` judges each row resolved in merge-base(origin/main,
+      # HEAD)..HEAD (HEAD^..HEAD on a push to main): its fix still stands at HEAD,
+      # and a test-only row's commit touches test paths only (doctor Story 77.2,
+      # DOCTOR-CAP-102). Plain git; fetch-depth: 0 above makes the
+      # range resolvable. `--fail-unevaluable` (doctor Story 78.2,
+      # DW-doctor-cursor-pilot-2026-11-30-3) makes a range it cannot read, or a
+      # gather that raised, one hunk-survival-unevaluable FAIL here, so a checkout
+      # that lost its base reds the step instead of passing it on a WARN; the
+      # advisory sweep and hunk-survival-check run the source without it.
+      - name: A resolved row's fix survives the branch (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival --fail-unevaluable
+
+      # `burn-down-audit` (doctor Story 78.3, DOCTOR-CAP-103): a story
+      # spec whose context: lists docs/how-to/run-a-deferral-burn-down.md is a
+      # burn-down story, and one that reads done FAILs without an ## Audit table
+      # holding a complete row, the independent audit the how-to's step 7 asks for
+      # (DW-doctor-cursor-pilot-2026-11-30-4). Same shape as the two steps above,
+      # under ruling D1: no path filter, no ledger-diff gate. Tracked files only.
+      - name: A burn-down story reads done only with its audit written (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources burn-down-audit
+
+      # Doctor Stories 84.3 and 84.4 (DOCTOR-CAP-107, DOCTOR-REQ-40; operator ruling (au) of
+      # 2026-12-07, 'After the merge; gates flip when clean'): the coverage trace and the specification linter fail a
+      # pull request once the rewrite of converted history has brought each count to zero, nothing exempted or
+      # baselined (STEWRD-CAP-200). Same shape as the steps above: each source re-runs after the
+      # advisory sweep and its exit code stands, projected through pyforge.doctor.verdict ({0, 2, 130}: 2 a FAIL).
+      # `--fail-unevaluable` makes a script or a linter that gives no report a FAIL here, not the
+      # `-unavailable` WARN the sweep keeps, so a runner that lost the planning store cannot pass the step. No path
+      # filter: a branch that touches no ticket is judged too, and passes only on a clean tree.
+      - name: The coverage trace reports no gap (blocking — DOCTOR-CAP-107, ruling (au) of 2026-12-07)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources ticket-trace --fail-unevaluable
+
+      - name: The specification linter reports no finding (blocking — DOCTOR-CAP-107, ruling (au) of 2026-12-07)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources spec-lint --fail-unevaluable
+
+      # Doctor Story 86.1 (DOCTOR-CAP-110; operator ruling (ek) of 2026-12-19, principle P5): on 2026-12-19 two side
+      # sessions minted one capability id on two branches and nothing saw it before a merge would have. `id-mint-collision`
+      # lists the capability, requirement, Epic and Story ids this branch adds over the merge base with origin/main and
+      # reads the same files with `git show` at the tip of every other local and remote-tracking branch that origin/main
+      # does not contain, this branch does not contain, and that is newer than 30 days; the same id with other text is a
+      # FAIL naming the id, both branches and both texts. The source fetches nothing, so the job fetches first: the heads
+      # of the remote's branches, into refs/remotes/origin, at the history the checkout above holds -- never `--depth=1`,
+      # which in a clone of full depth marks each fetched tip a shallow root and cuts the history that the steps above
+      # and the source's own merge bases (a tip's, with origin/main, is what that branch added) read.
+      - name: Fetch the remote's branch heads (for id-mint-collision — DOCTOR-CAP-110, ruling (ek) of 2026-12-19)
+        run: git fetch --no-tags --prune origin '+refs/heads/*:refs/remotes/origin/*'
+
+      # Same shape as the steps above: the source re-runs after the advisory sweep and its exit code stands, projected
+      # through pyforge.doctor.verdict ({0, 2, 130}: 2 a FAIL). `--fail-unevaluable` makes an unresolvable origin/main, a
+      # store file this branch cannot be read from, and no readable branch while this branch adds an id one FAIL here,
+      # so a runner that lost the branch heads cannot pass the step; the sweep and `id-mint-collision-check` keep the
+      # `-unevaluable` WARN. A branch that adds no id passes at once, with no other branch read. No path filter.
+      - name: An id two branches mint carries one text (blocking — DOCTOR-CAP-110, ruling (ek) of 2026-12-19)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources id-mint-collision --fail-unevaluable
+
+      # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
+      # CAP-159): a pull request's head carries the full preflight's receipt. A full
+      # `pr-preflight` that exits 0 on a clean tree posts the commit status
+      # `pyforge/preflight-full` on the exact HEAD it ran; the pre-push hook runs it
+      # before the push, so a detached waiter posts once the push lands. This step
+      # runs LAST, waits up to PREFLIGHT_RECEIPT_WAIT seconds for that status on
+      # pull_request.head.sha (never the merge ref), passes at once on a
+      # recipes-only diff, and exits 1 at the bound. A receipt posted later needs
+      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`. Story 157.3
+      # (CAP-159): only a description of the receipt's shape counts, `pr-preflight
+      # full run <run_id> head <that head> lanes <n> proved <k> unjudged <m>`; any
+      # other success status of the context is quoted in a ::warning::. Story 71.15
+      # (CAP-159, ruling (co)): the script takes the context from the event's
+      # pull_request.base.ref, the pull request's own base -- a PR into main needs
+      # `pyforge/preflight-full` (a run against main); a PR into another branch
+      # takes `pyforge/preflight-full:<that branch>` (a run with
+      # PYFORGE_PREFLIGHT_BASE set to it) or the main one. A base-qualified receipt
+      # never satisfies a PR into main. No env of this step names the base.
+      - name: The pull request's head carries the full preflight's receipt (blocking — ruling D3, 2026-11-29)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_RECEIPT_WAIT: "600"
+        run: python3 scripts/preflight_receipt_check.py

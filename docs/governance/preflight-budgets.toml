@@ -1,0 +1,148 @@
+# Per-lane preflight budgets (STEWRD-CAP-175 / Stories 117.5 and 117.15).
+#
+# [lanes] is each lane's wall seconds inside a full preflight. preflight-budget warns
+# when a lane's median of the last five green runs exceeds 1.5× its budget; a lane
+# with no row inherits [defaults] by run mode.
+#
+# [work] is each lane's CPU seconds: what its processes used, measured as the lane is
+# reaped and journaled as `cpu_seconds`. The run reads both tables to order and size
+# the lanes its own journal has no green run of (a fresh worktree): seconds rank a
+# lane, work sizes an xdist lane's share of the cores. Neither table moves a verdict.
+#
+# Re-measured 2026-11-26 (steward Story 117.15, then Story 117.22) from full preflights of all fifty
+# lanes on one machine (8 cores, 16 threads; TMPDIR off tmpfs), each lane's median.
+# The second measurement follows Stories 117.19 to 117.22, herald 59.1 and doctor
+# 67.1, which moved herald's live half (its builds side by side), steward's and
+# doctor's live halves, and every lane an agent session starts (bytecode).
+# The values before it were medians of 2026-10-27 and 2026-11-12, taken before
+# Stories 117.14 to 117.16, mason 48.1, doctor 66.1 and herald 58.1 moved the lanes
+# they name.
+#
+# Steward Story 117.54 (2026-12-05) dropped two rows that named no lane of a full run,
+# `test-ci@local-recipes` (taken out of the full run by Story 117.8) and
+# `lint-types@pyforge-guild` (an aggregate whose tasks are lanes of their own), and added
+# rows for the three lanes that had none: `test-ci@cfe` (Story 117.48),
+# `platform-ci-local-test@pyforge-guild` (Story 153.2) and `preflight-prove-rows@pyforge-guild`
+# (Story 157.2). Their values are one measured full-scope run's, run 2aba248a on bd879d4d63
+# (48 of 53 lanes, every workflow that watches pixi.toml fired; 16 threads; TMPDIR off tmpfs),
+# each lane's seconds and cpu_seconds rounded, at least 1. That run gave `test-ci@cfe` two
+# xdist workers; `preflight-prove-rows` resolved no fixed row there.
+# steward's tests/meta/test_preflight_budget_keys.py fails when a row names no lane of a full
+# run, or a lane of a full run is missing from [lanes] or from [work].
+#
+# CHANGING THIS FILE IS A GOVERNANCE ACT — same convention as
+# coverage-thresholds.toml beside it.
+
+[defaults]
+single_station = 90
+full = 240
+
+[lanes]
+"pyforge-steward-test@pyforge-steward" = 126
+"pyforge-steward-live-test@pyforge-steward" = 174
+"pyforge-doctor-test@pyforge-doctor" = 53
+"pyforge-doctor-live-test@pyforge-doctor" = 102
+"detectors-ci@pyforge-guild" = 130
+"ruff@pyforge-guild" = 1
+"ruff-format@pyforge-guild" = 1
+"mypy@pyforge-guild" = 34
+"mypy@pyforge-foundry-full" = 59
+"target-version-check@pyforge-guild" = 1
+"precommit-config-check@pyforge-guild" = 1
+"test-ci-meta@pyforge-guild" = 101
+"pyforge-core-package-test@pyforge-core" = 13
+"pyforge-core-live-test@pyforge-core" = 48
+"pyforge-testing-kit-package-test@pyforge-testing-kit" = 4
+"pyforge-testing-kit-live-test@pyforge-testing-kit" = 2
+"pyforge-atlas-test@pyforge-atlas" = 143
+"pyforge-atlas-live-test@pyforge-atlas" = 116
+"pyforge-herald-test@pyforge-herald" = 37
+"pyforge-herald-live-test@pyforge-herald" = 112
+"pyforge-marshal-test@pyforge-marshal" = 164
+"pyforge-marshal-live-test@pyforge-marshal" = 131
+"pyforge-mason-test@pyforge-mason" = 23
+"pyforge-mason-live-test@pyforge-mason" = 11
+"pyforge-scribe-test@pyforge-scribe" = 10
+"pyforge-scribe-live-test@pyforge-scribe" = 7
+"pyforge-warden-test@pyforge-warden" = 99
+"pyforge-warden-live-test@pyforge-warden" = 21
+"pyforge-atlas-coverage-gate@pyforge-atlas" = 1
+"pyforge-doctor-coverage-gate@pyforge-doctor" = 1
+"pyforge-herald-coverage-gate@pyforge-herald" = 1
+"pyforge-marshal-coverage-gate@pyforge-marshal" = 1
+"pyforge-mason-coverage-gate@pyforge-mason" = 1
+"pyforge-scribe-coverage-gate@pyforge-scribe" = 1
+"pyforge-steward-coverage-gate@pyforge-steward" = 1
+"pyforge-warden-coverage-gate@pyforge-warden" = 1
+"docs-site-install@site" = 12
+"pages-build@site" = 14
+"pages-check@site" = 3
+"docs-site-validate-links@site" = 1
+"docs-site-validate-sidebar-order@site" = 1
+"docs-site-validate-sidebar@site" = 1
+"docs-map-render-test@pyforge-guild" = 1
+"docs-gen-test@pyforge-guild" = 2
+"scripts-lib-test@pyforge-guild" = 119
+"pyforge-doctor-scripts-test@pyforge-ci" = 119
+"pyforge-doctor-aggregate-scripts-test@pyforge-doctor" = 10
+"pyforge-deps-test@pyforge-ci" = 13
+"steward-share-tree-test@pyforge-guild" = 1
+"scribe-plane-and-portal-test@pyforge-foundry-full" = 4
+"test-ci@cfe" = 103
+"platform-ci-local-test@pyforge-guild" = 124
+"preflight-prove-rows@pyforge-guild" = 1
+
+[work]
+"detectors-ci@pyforge-guild" = 166
+"test-ci-meta@pyforge-guild" = 193
+"ruff@pyforge-guild" = 2
+"ruff-format@pyforge-guild" = 2
+"mypy@pyforge-guild" = 34
+"target-version-check@pyforge-guild" = 1
+"precommit-config-check@pyforge-guild" = 1
+"mypy@pyforge-foundry-full" = 60
+"steward-share-tree-test@pyforge-guild" = 1
+"scribe-plane-and-portal-test@pyforge-foundry-full" = 4
+"pyforge-doctor-scripts-test@pyforge-ci" = 215
+"pyforge-doctor-aggregate-scripts-test@pyforge-doctor" = 8
+"docs-map-render-test@pyforge-guild" = 1
+"docs-gen-test@pyforge-guild" = 2
+"scripts-lib-test@pyforge-guild" = 223
+"pyforge-deps-test@pyforge-ci" = 12
+"docs-site-install@site" = 10
+"pyforge-core-package-test@pyforge-core" = 12
+"pyforge-core-live-test@pyforge-core" = 47
+"pyforge-testing-kit-package-test@pyforge-testing-kit" = 4
+"pyforge-testing-kit-live-test@pyforge-testing-kit" = 2
+"pyforge-atlas-test@pyforge-atlas" = 235
+"pyforge-atlas-live-test@pyforge-atlas" = 204
+"pyforge-doctor-test@pyforge-doctor" = 92
+"pyforge-doctor-live-test@pyforge-doctor" = 216
+"pyforge-herald-test@pyforge-herald" = 41
+"pyforge-herald-live-test@pyforge-herald" = 621
+"pyforge-marshal-test@pyforge-marshal" = 566
+"pyforge-marshal-live-test@pyforge-marshal" = 207
+"pyforge-mason-test@pyforge-mason" = 15
+"pyforge-mason-live-test@pyforge-mason" = 11
+"pyforge-scribe-test@pyforge-scribe" = 9
+"pyforge-scribe-live-test@pyforge-scribe" = 6
+"pyforge-steward-test@pyforge-steward" = 164
+"pyforge-steward-live-test@pyforge-steward" = 346
+"pyforge-warden-test@pyforge-warden" = 202
+"pyforge-warden-live-test@pyforge-warden" = 34
+"pyforge-atlas-coverage-gate@pyforge-atlas" = 2
+"pyforge-doctor-coverage-gate@pyforge-doctor" = 1
+"pyforge-herald-coverage-gate@pyforge-herald" = 1
+"pyforge-marshal-coverage-gate@pyforge-marshal" = 2
+"pyforge-mason-coverage-gate@pyforge-mason" = 2
+"pyforge-scribe-coverage-gate@pyforge-scribe" = 2
+"pyforge-steward-coverage-gate@pyforge-steward" = 1
+"pyforge-warden-coverage-gate@pyforge-warden" = 1
+"pages-build@site" = 20
+"pages-check@site" = 3
+"docs-site-validate-links@site" = 1
+"docs-site-validate-sidebar-order@site" = 1
+"docs-site-validate-sidebar@site" = 1
+"test-ci@cfe" = 171
+"platform-ci-local-test@pyforge-guild" = 270
+"preflight-prove-rows@pyforge-guild" = 1

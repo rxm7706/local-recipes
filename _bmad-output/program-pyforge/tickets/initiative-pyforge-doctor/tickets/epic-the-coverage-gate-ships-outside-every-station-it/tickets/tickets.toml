@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The evaluator and the thresholds move out of marshal's package, together"
+description = "no `pyforge.<station>` module is the evaluator of any station's CI gate"
+verify = "no `pyforge.<station>` module is the evaluator of any station's CI gate"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-the-evaluator-and-the-thresholds-move-out-of-marshal-s-package-together"
+
+[[entry]]
+id = 2
+type = "story"
+title = "An import-linter contract catches the class structurally"
+description = "reintroducing the shape fails a test rather than waiting for a future audit"
+verify = "reintroducing the shape fails a test rather than waiting for a future audit"
+covers = []
+after = ["24.1"]
+hitl = false
+risk = "low"
+v6_key = "24-2-an-import-linter-contract-catches-the-class-structurally"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The surfaces are reconciled so no file is governed twice or not at all"
+description = "`spec-surface` reports no `ungoverned`"
+verify = "`spec-surface` reports no `ungoverned`"
+covers = []
+after = ["24.1"]
+hitl = false
+risk = "low"
+v6_key = "24-3-the-surfaces-are-reconciled-so-no-file-is-governed-twice-or-not-at-all"

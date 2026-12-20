@@ -1,0 +1,350 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 1.7.1
+
+recipe:
+  name: libglvnd-split
+  version: ${{  version  }}
+
+source:
+  url: https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v${{  version  }}/libglvnd-v${{  version  }}.tar.bz2
+  sha256: a5bf26f16ca07af2241a19e4852f073c6fcda182966ed6d18a80f3cc0806faad
+  patches:
+    - libglvnd_look_for_egl_icd_in_system_location.patch
+
+build:
+  skip: not linux
+  number: 0
+
+outputs:
+  - package:
+      name: libglvnd
+    build:
+      files:
+        - "lib/libGLdispatch.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libGLdispatch.so.0
+
+  - package:
+      name: libglvnd-devel
+    build:
+      files:
+        - lib/libGLdispatch.so
+        - lib/pkgconfig/libglvnd.pc
+        - include/glvnd
+    requirements:
+      run_exports:
+        - ${{  pin_subpackage('libglvnd', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+    tests:
+      - script:
+          - pkg-config --print-errors libglvnd
+          - test -f $PREFIX/include/glvnd/GLdispatchABI.h
+          - test -f $PREFIX/include/glvnd/libeglabi.h
+          - test -f $PREFIX/include/glvnd/libglxabi.h
+        requirements:
+          run:
+            - pkgconf
+
+  - package:
+      name: libopengl
+    build:
+      files:
+        - "lib/libOpenGL.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libOpenGL.so.0
+
+  - package:
+      name: libopengl-devel
+    build:
+      files:
+        - lib/libOpenGL.so
+        - lib/pkgconfig/opengl.pc
+    requirements:
+      run_exports:
+        - ${{  pin_subpackage('libopengl', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libopengl', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libopengl', exact=true)  }}
+    tests:
+      - script:
+          - pkg-config --print-errors opengl
+        requirements:
+          run:
+            - pkg-config
+
+  - package:
+      name: libglx
+    build:
+      files:
+        - "lib/libGLX.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+        - xorg-libx11
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libGLX.so.0
+
+  - package:
+      name: libglx-devel
+    build:
+      files:
+        - lib/libGLX.so
+        - lib/pkgconfig/glx.pc
+        - include/GL/glx.h
+        - include/GL/glxext.h
+    requirements:
+      ignore_run_exports:
+        from_package:
+          # Only need the headers during development build
+          - xorg-libxext
+      run_exports:
+        - ${{  pin_subpackage('libglx', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglx', exact=true)  }}
+        - xorg-libx11
+        - xorg-libxext
+        - xorg-xorgproto
+      run:
+        - ${{  pin_subpackage('libglx', exact=true)  }}
+        - xorg-xorgproto
+    tests:
+      - script:
+          - pkg-config --print-errors glx
+          - test -f $PREFIX/include/GL/glx.h
+          - test -f $PREFIX/include/GL/glxext.h
+        requirements:
+          run:
+            - pkg-config
+
+  - package:
+      name: libgl
+    build:
+      files:
+        - "lib/libGL.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+        - ${{  pin_subpackage('libglx', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+        - ${{  pin_subpackage('libglx', exact=true)  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libGL.so.1
+
+  - package:
+      name: libgl-devel
+    build:
+      files:
+        - lib/libGL.so
+        - lib/pkgconfig/gl.pc
+        - include/GL/gl.h
+        - include/GL/glcorearb.h
+        - include/GL/glext.h
+        - include/KHR/khrplatform.h
+    requirements:
+      run_exports:
+        - ${{  pin_subpackage('libgl', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libgl', exact=true)  }}
+        - ${{  pin_subpackage('libglx-devel', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libgl', exact=true)  }}
+        - ${{  pin_subpackage('libglx-devel', exact=true)  }}
+    tests:
+      - script:
+          - pkg-config --print-errors gl
+          - test -f $PREFIX/include/GL/gl.h
+          - test -f $PREFIX/include/GL/glcorearb.h
+          - test -f $PREFIX/include/GL/glext.h
+          - test -f $PREFIX/include/KHR/khrplatform.h
+        requirements:
+          run:
+            - pkg-config
+
+  - package:
+      name: libegl
+    build:
+      files:
+        - "lib/libEGL.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libEGL.so.1
+
+  - package:
+      name: libegl-devel
+    build:
+      files:
+        - lib/libEGL.so
+        - lib/pkgconfig/egl.pc
+        - include/EGL
+    requirements:
+      ignore_run_exports:
+        from_package:
+          # Only need the headers during development build
+          - libgl-devel
+          - xorg-libx11
+      run_exports:
+        - ${{  pin_subpackage('libegl', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libegl', exact=true)  }}
+        - ${{  pin_subpackage('libgl-devel', exact=true)  }}
+        - xorg-libx11
+      run:
+        - ${{  pin_subpackage('libegl', exact=true)  }}
+        - ${{  pin_subpackage('libgl-devel', exact=true)  }}
+        - xorg-libx11
+    tests:
+      - script:
+          - pkg-config --print-errors egl
+          - test -f $PREFIX/include/EGL/egl.h
+          - test -f $PREFIX/include/EGL/eglext.h
+          - test -f $PREFIX/include/EGL/eglplatform.h
+        requirements:
+          run:
+            - pkg-config
+
+  - package:
+      name: libgles
+    build:
+      files:
+        - "lib/libGLESv1_CM.so.*"
+        - "lib/libGLESv2.so.*"
+    requirements:
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libglvnd', exact=true)  }}
+    tests:
+      - script:
+          # Shared libraries (change in any SOVER means we need to react on run-export)
+          - test -f $PREFIX/lib/libGLESv1_CM.so.1
+          - test -f $PREFIX/lib/libGLESv2.so.2
+
+  - package:
+      name: libgles-devel
+    build:
+      files:
+        - lib/libGLESv1_CM.so
+        - lib/libGLESv2.so
+        - lib/pkgconfig/glesv1_cm.pc
+        - lib/pkgconfig/glesv2.pc
+        - include/GLES
+        - include/GLES2
+        - include/GLES3
+    requirements:
+      ignore_run_exports:
+        from_package:
+          # Only need the headers during development build
+          - libegl-devel
+          - libgl-devel
+      run_exports:
+        - ${{  pin_subpackage('libgles', upper_bound="x")  }}
+      build:
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage('libgles', exact=true)  }}
+        - ${{  pin_subpackage('libegl-devel', exact=true)  }}
+        - ${{  pin_subpackage('libgl-devel', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libgles', exact=true)  }}
+        - ${{  pin_subpackage('libegl-devel', exact=true)  }}
+        - ${{  pin_subpackage('libgl-devel', exact=true)  }}
+    tests:
+      - script:
+          - pkg-config --print-errors glesv1_cm
+          - pkg-config --print-errors glesv2
+          - test -f $PREFIX/include/GLES/egl.h
+          - test -f $PREFIX/include/GLES/gl.h
+          - test -f $PREFIX/include/GLES/glext.h
+          - test -f $PREFIX/include/GLES/glplatform.h
+          - test -f $PREFIX/include/GLES2/gl2.h
+          - test -f $PREFIX/include/GLES2/gl2ext.h
+          - test -f $PREFIX/include/GLES2/gl2platform.h
+          - test -f $PREFIX/include/GLES3/gl3.h
+          - test -f $PREFIX/include/GLES3/gl31.h
+          - test -f $PREFIX/include/GLES3/gl32.h
+          - test -f $PREFIX/include/GLES3/gl3ext.h
+          - test -f $PREFIX/include/GLES3/gl3platform.h
+        requirements:
+          run:
+            - pkg-config
+
+about:
+  homepage: https://gitlab.freedesktop.org/glvnd/libglvnd
+  license: LicenseRef-libglvnd
+  license_file: README.md
+  summary: GL Vendor-Neutral Dispatch library
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libglvnd
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libglvnd-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  feedstock-name: libglvnd
+  recipe-maintainers:
+    - ehfd
+    - traversaro
+    - hmaarrfk
+    - h-vetinari
+    - isuruf

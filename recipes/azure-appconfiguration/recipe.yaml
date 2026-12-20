@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-appconfiguration
+  version: 1.9.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 399677f56348e9107d7a97a7e47db6723c7d2c617fedbea6881eda7b8eed995b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - azure-core >=1.37.0
+    - isodate >=0.6.1
+    - typing_extensions >=4.6.0
+tests:
+  - python:
+      imports:
+        - azure.appconfiguration
+        - azure.appconfiguration._generated
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Microsoft App Configuration Data Library for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/appconfiguration/azure-appconfiguration
+
+extra:
+  recipe-maintainers:
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-appconfiguration
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-appconfiguration
+  cfe-purls:
+    - pkg:conda/azure-appconfiguration@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-appconfiguration@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/appconfiguration/azure-appconfiguration
+  cfe-import-names: [azure.appconfiguration, azure.appconfiguration._generated]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

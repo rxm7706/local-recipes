@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+context:
+  name: scramp
+  version: "1.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/1f/10/a32f434a66d8c0b3c09a9e314213591017d2a96ec3bd2568717669e582c9/scramp-1.5.0.tar.gz
+  sha256: 21b88a54bc4b656f57de9f0f6be531ca99f7efe49220bbd083b84cf88748e395
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - versioningit
+  run:
+    - python >=${{ python_min }},<4.0
+    - asn1crypto >=1.5.1
+
+tests:
+  - python:
+      imports:
+        - scramp
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - python -c "import scramp; print(scramp.__version__)"
+
+about:
+  homepage: https://codeberg.org/tlocke/scramp
+  license: MIT
+  license_file: LICENSE
+  summary: A pure-Python implementation of the SCRAM authentication protocol
+  description: |
+    A Python implementation of the SCRAM authentication protocol defined by
+    RFC 5802 and RFC 7677.
+
+extra:
+  recipe-maintainers:
+    - nicolas-geniteau
+    - maximerihouey
+    - ncolomer
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scramp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: scramp
+  cfe-purls:
+    - pkg:conda/scramp@${{ version }}?channel=conda-forge
+    - pkg:pypi/scramp@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://codeberg.org/tlocke/scramp
+  cfe-import-names: [scramp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/scramp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:57:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

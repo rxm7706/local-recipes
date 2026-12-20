@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0"
+  python_min: "3.12"
+
+package:
+  name: momepy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/momepy/momepy-${{ version }}.tar.gz
+  sha256: 7bc2289a4b2d97f2c1267a9ee318cf1c94998e7098d1c6ad6c662a01bc3d9fe6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }}
+    - geopandas >=1.1
+    - libpysal >=4.12.1
+    - networkx >=3.4
+    - numpy >=2.0
+    - packaging
+    - pandas >=2.3
+    - shapely >=2.1
+    - tqdm >=4.67
+
+tests:
+  - python:
+      imports:
+        - momepy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://momepy.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Urban Morphology Measuring Toolkit
+  description: |
+    Urban Morphology Measuring Toolkit
+  repository: https://github.com/pysal/momepy
+
+extra:
+  recipe-maintainers:
+    - knaaptime
+    - martinfleis
+    - jGaboardi
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: momepy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: momepy
+  cfe-purls:
+    - pkg:conda/momepy@${{ version }}?channel=conda-forge
+    - pkg:pypi/momepy@${{ version }}
+  cfe-upstream-repo: https://github.com/pysal/momepy
+  cfe-upstream-homepage: http://momepy.org
+  cfe-import-names: [momepy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/momepy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:43:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:43:46Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:31:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

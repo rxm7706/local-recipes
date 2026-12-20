@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# Prior to conda-forge, Copyright 2014-2018 Peter Williams and collaborators.
+# This file is licensed under a 3-clause BSD license; see LICENSE.txt.
+schema_version: 1
+
+context:
+  name: at-spi2-core
+  version: 2.58.3
+  version_majmin: ${{ (version | split('.'))[:2] | join('.') }}
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://download.gnome.org/sources/${{ name }}/${{ version_majmin }}/${{ name }}-${{ version }}.tar.xz
+  sha256: b0fabea6c9742eda8c9c675f9b8c1d1babba1da82da03ea1103710233717c1b0
+
+build:
+  number: 1
+  skip: not linux
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - gettext
+    - meson
+    - ninja
+    - pkgconf
+    - pthread-stubs
+    - setuptools  # needed for gobject-introspection, for now
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then: dbus
+    - if: build_platform != target_platform
+      then: glib
+    - if: build_platform != target_platform
+      then: gobject-introspection
+    - if: build_platform != target_platform
+      then: libxml2-devel
+    - if: build_platform != target_platform
+      then: xorg-libx11
+    - if: build_platform != target_platform
+      then: xorg-libxi
+    - if: build_platform != target_platform
+      then: xorg-libxtst
+    - if: build_platform != target_platform
+      then: zlib
+  host:
+    - dbus
+    - glib
+    - gobject-introspection
+    - libxml2-devel
+    - xorg-libx11
+    - xorg-libxi
+    - xorg-libxtst
+    - zlib
+  run:
+    - xorg-libx11
+    - xorg-libxi
+    - xorg-libxtst
+  run_exports:
+    - ${{ pin_subpackage('at-spi2-core', upper_bound='x.x') }}
+  ignore_run_exports:
+    from_package:
+      - zlib
+
+tests:
+  - script:
+      - test -f $PREFIX/include/at-spi-2.0/atspi/atspi.h
+      - test -f $PREFIX/lib/libatspi${SHLIB_EXT}
+      - test -f $PREFIX/lib/girepository-1.0/Atspi-2.0.typelib
+      - test -f $PREFIX/share/gir-1.0/Atk-1.0.gir
+
+about:
+  license: LGPL-2.1-or-later
+  license_file: COPYING
+  summary: D-Bus-based implementation of AT-SPI accessibility framework
+  description: |
+    This package includes the protocol definitions for the new D-Bus at-spi.
+
+    Also included is the daemon necessary for forwarding device events and
+    registering accessible applicaitions.
+  homepage: http://www.gtk.org/
+  repository: https://gitlab.gnome.org/GNOME/at-spi2-core
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: at-spi2-core
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/at-spi2-core-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:01:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ryanvolz
+    - stuarteberg
+    - tschoonj

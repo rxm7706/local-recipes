@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: postgrest
+  version: "2.31.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 2f395d84b2ee34fc57622ff2f711df603e2ede625f98e5015240741888f7bd0c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.8.3,<0.9.0
+  run:
+    - python >=${{ python_min }}
+    - deprecation >=2.1.0
+    - httpx >=0.26.0,<0.28
+    - pydantic >=1.9.0,<3
+    - strenum >=0.4.9
+    - yarl >=1.20.1
+
+tests:
+  - python:
+      imports:
+        - postgrest
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: PostgREST client for Python. This library provides an ORM interface to PostgREST
+  description: PostgREST client for Python. This library provides an ORM interface to PostgREST
+  homepage: https://github.com/supabase/supabase-py/tree/main/src/postgrest
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - J0
+    - anand2312
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: postgrest
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: postgrest
+  cfe-purls:
+    - pkg:conda/postgrest@${{ version }}?channel=conda-forge
+    - pkg:pypi/postgrest@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/supabase/supabase-py/tree/main/src/postgrest
+  cfe-import-names: [postgrest]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

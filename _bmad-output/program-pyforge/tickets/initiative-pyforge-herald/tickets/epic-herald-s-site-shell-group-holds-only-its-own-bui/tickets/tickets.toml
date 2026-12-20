@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 63.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's site-shell group holds only its own build"
+description = "a test that builds a site of its own to take no module fixture of its module"
+verify = "the `shell` group holds one build, and a guard reds any test of a builder module that takes one of its module fixtures and starts a build of its own"
+covers = ["STEWRD-CAP-175"]
+after = ["60.1"]
+hitl = false
+risk = "low"
+v6_key = "63-1-herald-s-site-shell-group-holds-only-its-own-build"

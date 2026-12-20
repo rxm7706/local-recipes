@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.1.0"
+
+package:
+  name: optuna
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/optuna/optuna-${{ version }}.tar.gz
+  sha256: 6a4eed79680fdb4f0a70e9a9a59530ae8e9e976db1362e4660de1fdd89434e67
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.1.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - alembic >=1.5.0
+    - colorlog
+    - numpy
+    - packaging >=20.0
+    - sqlalchemy >=1.4.2
+    - tqdm
+    - PyYAML
+
+tests:
+  - python:
+      imports:
+        - optuna
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://optuna.org/
+  license: MIT
+  license_file: LICENSE
+  summary: A hyperparameter optimization framework
+  description: |
+    A hyperparameter optimization framework
+  documentation: https://optuna.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - eukaryo
+    - y0z
+    - nabenabe0928
+    - c-bata
+    - contramundum53
+    - g-votte
+    - himkt
+    - HideakiImamura
+    - hvy
+    - iwiwi
+    - knshnb
+    - not522
+    - sile
+    - smly
+    - toshihikoyanase
+    - ytsmiling
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: optuna
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: optuna
+  cfe-purls:
+    - pkg:conda/optuna@${{ version }}?channel=conda-forge
+    - pkg:pypi/optuna@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://optuna.org/
+  cfe-import-names: [optuna]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/optuna-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.9.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:06:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:29:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:00:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -setuptools -wheel; run pin pyyaml (pyyaml vs PyYAML))
+####

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-exporter-jaeger-proto-grpc
+  version: "1.21.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-jaeger-proto-grpc/opentelemetry_exporter_jaeger_proto_grpc-${{ version }}.tar.gz
+  sha256: 359ceb15b72e798881b4b7b2afdcbc189aef3a0508944856ac70d74968574ed7
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - googleapis-common-protos <1.60.0,~=1.52
+    - grpcio <2.0.0,>=1.0.0
+    - opentelemetry-api ~=1.3
+    - opentelemetry-sdk ~=1.11
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.exporter
+        - opentelemetry.exporter.jaeger
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script: {}
+
+about:
+  summary: Jaeger Protobuf Exporter for OpenTelemetry
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-jaeger-proto-grpc
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-exporter-jaeger-proto-grpc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-exporter-jaeger-proto-grpc
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-jaeger-proto-grpc
+  cfe-import-names: [opentelemetry, opentelemetry.exporter, opentelemetry.exporter.jaeger]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-exporter-jaeger-proto-grpc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T05:59:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

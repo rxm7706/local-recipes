@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.4.5"
+
+package:
+  name: tzlocal
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d8/89/2bd035df331499589fc92e59375c17c6cea6a500453b2c5f6a6ec9572825/tzlocal-5.4.5.tar.gz
+  sha256: ba976898bad27945178c9ca25c222c19e322b30c10342b9f40b46714f70d2d5f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+  run:
+    - --unix
+    - --win
+    - python-tzdata
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - tzlocal
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/tzlocal/
+  license: MIT
+  license_file: LICENSE.txt
+  summary: tzinfo object for the local timezone
+  description: |
+    tzinfo object for the local timezone
+
+extra:
+  recipe-maintainers:
+    - ericdill
+    - licode
+    - tacaswell
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tzlocal
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tzlocal
+  cfe-purls:
+    - pkg:conda/tzlocal@${{ version }}?channel=conda-forge
+    - pkg:pypi/tzlocal@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/tzlocal/
+  cfe-import-names: [tzlocal]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tzlocal-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:44:12Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:00:17Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:27:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +--unix +--win +python-tzdata)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +--unix +--win +python-tzdata)
+####

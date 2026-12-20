@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.7.2"
+
+package:
+  name: gradio-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gradio-client/gradio_client-${{ version }}.tar.gz
+  sha256: 5b568b8189b86cfdacab39fecc2ee66900348cdd83a1c0bb968a98c83eafc198
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-requirements-txt
+    - hatch-fancy-pypi-readme >=22.5.0
+  run:
+    - python >=${{ python_min }}
+    - fsspec
+    - httpx >=0.24.1
+    - huggingface_hub >=0.19.3,<2.0
+    - packaging
+    - typing_extensions ~=4.0
+
+tests:
+  - python:
+      imports:
+        - gradio_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/gradio-app/gradio
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python library for easily interacting with trained machine learning models
+  description: |
+    Python library for easily interacting with trained machine learning models
+
+extra:
+  recipe-maintainers:
+    - abidlabs
+    - Sclare87
+    - jeongseok-meta
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gradio-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gradio-client
+  cfe-purls:
+    - pkg:conda/gradio-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/gradio-client@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gradio-app/gradio
+  cfe-import-names: [gradio_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gradio-client-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.6.0
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:16:00Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:24:13Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:16:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # blocker: missing-license-file
+#    # blocker: missing-license-file
+#    # blocker: missing-license-file
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.6.0 -> 2.7.2; maintainers added: jeongseok-meta, rxm7706
+####

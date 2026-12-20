@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dossier reads the A→B cutover as control-plane fact"
+description = "the dossier's Estate, Foundation, Synthesis and Verified sections to state where the cutover stands, each claim tied to evidence"
+verify = "the Estate section states A (`local-recipes`: control plane, oracle, root of record until the flip, never archived) and B (`python-foundry`: lasting root, engines rebuilt from Frame + Spec), the modes with \"never `move`\", and the four campaign verbs each with a done / not-done line; SBOM claims are labelled A-side; the Verified section cites, per claim, `docs/foundry/capability-ledger.yaml`, B's `"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact"

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.70.2"
+
+package:
+  name: tqdm
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz
+  sha256: ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - toml
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+  run:
+    - --unix
+    - --win
+    - colorama
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - tqdm
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://tqdm.github.io
+  license: MPL-2.0 AND MIT
+  license_file: LICENSE
+  summary: Fast, Extensible Progress Meter
+  description: |
+    Fast, Extensible Progress Meter
+
+extra:
+  recipe-maintainers:
+    - casperdcl
+    - pmlandwehr
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tqdm
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tqdm
+  cfe-purls:
+    - pkg:conda/tqdm@${{ version }}?channel=conda-forge
+    - pkg:pypi/tqdm@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://tqdm.github.io
+  cfe-import-names: [tqdm]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tqdm-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-12-15T23:42:23Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:44:43Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:22:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm +toml; run +--unix +--win +colorama)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm +toml; run +--unix +--win +colorama)
+####

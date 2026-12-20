@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.4.0"
+
+package:
+  name: autoflake
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/autoflake/autoflake-${{ version }}.tar.gz
+  sha256: ef7c496d9bce9d2cef049f24e482d1d3090c37fbd44e5e85dfb00db3c78ee16c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - pyflakes >=3.0.0
+    - tomli >=2.0.1
+
+tests:
+  - python:
+      imports:
+        - autoflake
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://www.github.com/PyCQA/autoflake
+  license: MIT
+  license_file: LICENSE
+  summary: Removes unused imports and unused variables
+  description: |
+    Removes unused imports and unused variables
+
+extra:
+  recipe-maintainers:
+    - pmgrafe
+    - asford
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: autoflake
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: autoflake
+  cfe-purls:
+    - pkg:conda/autoflake@${{ version }}?channel=conda-forge
+    - pkg:pypi/autoflake@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://www.github.com/PyCQA/autoflake
+  cfe-import-names: [autoflake]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/autoflake-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.3.3
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:43:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:08:57Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T00:44:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.3.3 -> 2.4.0; maintainers added: rxm7706
+####

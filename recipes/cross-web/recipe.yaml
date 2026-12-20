@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.0"
+
+package:
+  name: cross-web
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cross-web/cross_web-${{ version }}.tar.gz
+  sha256: c6be38ebcf62454e7dd53012b47950c853175b8388d29e0e88c941669b4d57a5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >=4.14.0
+
+tests:
+  - python:
+      imports:
+        - cross_web
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/usecross/cross-web
+  license: MIT
+  license_file: LICENSE
+  summary: A library for working with web frameworks
+  description: |
+    A library for working with web frameworks
+  repository: https://github.com/usecross/cross-web
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cross-web
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cross-web
+  cfe-purls:
+    - pkg:conda/cross-web@${{ version }}?channel=conda-forge
+    - pkg:pypi/cross-web@${{ version }}
+  cfe-upstream-repo: https://github.com/usecross/cross-web
+  cfe-upstream-homepage: https://github.com/usecross/cross-web
+  cfe-import-names: [cross_web]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cross-web-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:40:12Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:32:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:11:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -python -typing-extensions)
+####

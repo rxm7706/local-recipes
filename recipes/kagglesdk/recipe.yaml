@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.1.39"
+
+package:
+  name: kagglesdk
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/kagglesdk/kagglesdk-${{ version }}.tar.gz
+  sha256: 9cc0130ff7d0c69134924fd6a745292a53f2d4ce2cc3b419465fb752ebb39e22
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - protobuf
+    - requests
+
+tests:
+  - python:
+      imports:
+        - kagglesdk
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Kaggle/kagglesdk
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Bindings to access kaggle's external-facing APIs
+  description: |
+    Bindings to access kaggle's external-facing APIs
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kagglesdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kagglesdk
+  cfe-purls:
+    - pkg:conda/kagglesdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/kagglesdk@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Kaggle/kagglesdk
+  cfe-import-names: [kagglesdk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kagglesdk-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:01:40Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:49:58Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:02:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.1.37 -> 0.1.39; maintainers added: rxm7706
+####

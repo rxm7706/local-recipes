@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 2.3
+
+package:
+  name: distutils-activate-mingw
+  version: 2.3
+
+build:
+  number: 6
+  skip:
+    - not win
+  python_version_independent: true
+
+requirements:
+  host:
+    - python ${{  python_min  }}.*
+    - setuptools
+  run:
+    - python >=${{  python_min  }}
+    - setuptools
+
+tests:
+  requires:
+    - gcc_${{  target_platform  }}
+  files:
+    - spam.c
+
+outputs:
+  - name: distutils-activate-mingw
+
+  - name: libpython
+    requirements:
+      - distutils-activate-mingw
+
+about:
+  homepage: https://github.com/conda-forge/libpython-feedstock
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A mingw-w64 import library for python??.dll (on Windows)
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libpython
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libpython-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:19Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  feedstock-name: libpython
+  recipe-maintainers:
+    - chrisburr
+    - isuruf

@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Full pixi wiring, distribution, and repo-gate compliance"
+description = "Genesis wired into the workspace exactly like `pyforge-warden`"
+verify = "the engine dependency the S-7.6 spike adopted (Copier `>=9.17,<10` if it passed)"
+covers = ["MARSHL-REQ-144"]
+after = ["7.1", "11.6"]
+hitl = false
+risk = "low"
+v6_key = "12-1-full-pixi-wiring-distribution-and-repo-gate-compliance"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The `local-recipes` empty-plan oracle (CRITICAL)"
+description = "the source repo to be the regression test for the model manifest"
+verify = "the resulting plan has zero actions (SC-02)"
+covers = []
+after = ["10.6", "11.1", "11.2"]
+hitl = false
+risk = "low"
+v6_key = "12-2-the-local-recipes-empty-plan-oracle-critical"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Offline operation and the egress counter"
+description = "proof that Genesis makes no network calls"
+verify = "no module imports `requests`, `httpx`, `urllib.request`, or `socket` (AD-65, P-09)"
+covers = []
+after = ["10.7", "10.5"]
+hitl = false
+risk = "low"
+v6_key = "12-3-offline-operation-and-the-egress-counter"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Pattern meta-tests and the never-write proof"
+description = "the twelve conflict-prevention patterns enforced by executable tests"
+verify = "P-01 is enforced by an AST scan finding no `open(..., 'w')`, `Path.write_text`,"
+covers = []
+after = ["10.3", "11.4"]
+hitl = false
+risk = "low"
+v6_key = "12-4-pattern-meta-tests-and-the-never-write-proof"
+
+[[entry]]
+id = 5
+type = "story"
+title = "CLI contract, idempotence harness, and performance gates"
+description = "consistent flags, stable JSON, correct exit codes, and bounded runtimes"
+verify = "all verbs accept `--json` and `--quiet`, and `--json` output is schema-stable across"
+covers = ["MARSHL-REQ-145", "MARSHL-REQ-146", "MARSHL-REQ-148"]
+after = ["10.7", "11.6"]
+hitl = false
+risk = "low"
+v6_key = "12-5-cli-contract-idempotence-harness-and-performance-gates"
+
+[[entry]]
+id = 6
+type = "story"
+title = "README, adoption guide, and the finding→remedy reference"
+description = "to understand the four verbs, the five classes, and every finding I might hit"
+verify = "the README covers all four verbs with worked examples, the five artifact classes and"
+covers = []
+after = ["12.5"]
+hitl = false
+risk = "low"
+v6_key = "12-6-readme-adoption-guide-and-the-finding-remedy-reference"

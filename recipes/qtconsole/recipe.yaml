@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.7.2"
+
+package:
+  name: qtconsole
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/q/qtconsole/qtconsole-${{ version }}.tar.gz
+  sha256: 27b485b9161925924c1d8e78e66bb342e6e3bc49bf675d0a67b49bad9c291521
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - traitlets !=5.2.1,!=5.2.2
+    - jupyter-core
+    - jupyter-client >=4.1
+    - pygments
+    - ipykernel >=4.1
+    - ipython_pygments_lexers
+    - qtpy >=2.4.0
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - qtconsole
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Jupyter Qt console
+  description: |
+    Jupyter Qt console
+
+extra:
+  recipe-maintainers:
+    - dalthviz
+    - Carreau
+    - ccordoba12
+    - jakirkham
+    - minrk
+    - takluyver
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: qtconsole
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: qtconsole
+  cfe-purls:
+    - pkg:conda/qtconsole@${{ version }}?channel=conda-forge
+    - pkg:pypi/qtconsole@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://jupyter.org
+  cfe-import-names: [qtconsole]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/qtconsole-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.7.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:43:01Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:43:01Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

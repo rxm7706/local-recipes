@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's types are checked whole"
+description = "mypy to check every mason module with no exemption"
+verify = "`lint-types` exits 0 with no mason override, and each newly refused path has a test"
+covers = ["MASON-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "47-1-mason-s-types-are-checked-whole"

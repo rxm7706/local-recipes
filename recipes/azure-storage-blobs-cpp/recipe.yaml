@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# https://github.com/Azure/azure-sdk-for-cpp/blob/main/sdk/storage/azure-storage-blobs/vcpkg/vcpkg.json
+schema_version: 1
+
+context:
+  version: 12.19.1
+  sha256: 2f7af311f5c21b3eaf797d3184b50ac741652e534b3b3d0346a4bb88427c6d06
+
+package:
+  name: azure-storage-blobs-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-blobs_${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  patches:
+    # To be removed after https://github.com/conda-forge/nanoarrow-feedstock/pull/15 gets merged.
+    - 0001-libnanoarrow-shared.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    # azure-core-cpp and azure-storage-common-cpp are pinned in conda-forge-pinning-feedstock
+    - azure-core-cpp
+    - azure-storage-common-cpp
+    - libnanoarrow
+  run_exports:
+    - ${{ pin_subpackage("azure-storage-blobs-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - CMakeLists.txt
+    requirements:
+      run:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libazure-storage-blobs${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_BIN%\azure-storage-blobs.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\azure-storage-blobs.lib exit 1
+      - if: unix
+        then: test -f ${PREFIX}/include/azure/storage/blobs/append_blob_client.hpp
+      - if: win
+        then: if not exist %LIBRARY_INC%\azure\storage\blobs\append_blob_client.hpp exit 1
+      - if: unix
+        then: test -f ${PREFIX}/share/azure-storage-blobs-cpp/azure-storage-blobs-cppTargets.cmake
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\share\azure-storage-blobs-cpp\azure-storage-blobs-cppTargets.cmake exit 1
+      - if: unix
+        then: cmake $CMAKE_ARGS -G Ninja -S $RECIPE_DIR -B test-find-package
+      - if: win
+        then: cmake %CMAKE_ARGS% -G Ninja -S %RECIPE_DIR% -B test-find-package
+
+about:
+  summary: Azure Storage Blobs Client Library for C++
+  description: >-
+    Azure Blob storage is Microsoft's object storage solution for the cloud. Blob storage is optimized for storing massive amounts of unstructured data. Unstructured data is data that does not adhere to a particular data model or definition, such as text or binary data.
+  license: MIT
+  license_file:
+    - LICENSE.txt
+    - sdk/storage/azure-storage-blobs/NOTICE.txt
+  homepage: https://github.com/Azure/azure-sdk-for-cpp/
+  repository: https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-blobs/
+  documentation: https://azure.github.io/azure-sdk-for-cpp/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: azure-storage-blobs-cpp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-storage-blobs-cpp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:03:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - teo-tsirpanis
+    - jdblischak
+    - jjerphan
+    - Shelnutt2

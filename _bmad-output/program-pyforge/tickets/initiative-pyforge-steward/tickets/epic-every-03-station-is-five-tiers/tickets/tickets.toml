@@ -1,0 +1,62 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skills from station packages"
+description = "a version-pinned skill compiled from `pyforge-<station>/`"
+verify = "an agent loads that skill and follows it on the station's core task"
+covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-skf-domain-skills-from-station-packages"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Personas act only through grammar and MCP"
+description = "each station addressable as a persona"
+verify = "the transcript shows only canopy:FR-13 grammar and canopy:FR-11 MCP — no direct filesystem and no ad-hoc HTTP"
+covers = ["STEWRD-REQ-38", "UNIFY-CAP-16"]
+after = ["22.1", "21.4", "29.1"]
+hitl = false
+risk = "low"
+v6_key = "29-2-personas-act-only-through-grammar-and-mcp"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Five-tier check"
+description = "completeness to fail CI when a tier is missing"
+verify = "it reports each of CLI, portal, service, skill, persona"
+covers = ["STEWRD-REQ-39", "UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = ["29.2"]
+hitl = false
+risk = "low"
+v6_key = "29-3-five-tier-check"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The station skills are recompiled to cover the verbs the contract names"
+description = "the marshal, steward, scribe and atlas station skills recompiled from the CLI and MCP modules they carry today"
+verify = "each recompiled `SKILL.md` lists the verbs AGENTS.md names for its station, the atlas skill's Key API names the registered `run_<p>_pipeline`, `read_atlas_dataset` and `list_atlas_*` tools, each MANUAL block cites the station-MCP how-to, AGENTS.md carries a pointer to each skill's `active/` root outside the SKF markers (`snippet_skill_root_override` cannot give per-skill roots), and DW-FU-42-2-11 "
+covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
+after = ["29.1"]
+hitl = false
+risk = "low"
+v6_key = "29-4-the-station-skills-are-recompiled-to-cover-the-verbs-the-contract-names"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The station skills carry the fixes the 2026-11-05 audit accepted"
+description = "the station skills recompiled with the fixes the audit accepted"
+verify = "no `SKILL.md` is hand-edited outside a MANUAL region, marshal's skill says what `--audit` reads with its switches, block, pin, cost and exit codes, steward's lists exit code 3, mason's gives its JSON contract and ship states, warden's and herald's give their exit codes, and each skill says what its station's MCP runner does and does not run, as the code stands, whether or not the operator has rule"
+covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
+after = ["121.2", "124.5"]
+hitl = false
+risk = "low"
+v6_key = "29-5-the-station-skills-carry-the-fixes-the-2026-11-05-audit-accepted"
+notes = ["waited on 122.4 (archived Deps, archive-v6/epics.md:2126); kept as a note by ruling (dr), because Story 122.5 waits on this Story"]

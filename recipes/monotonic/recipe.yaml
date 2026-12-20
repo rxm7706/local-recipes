@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: monotonic
+  version: "1.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3a55207bcfed53ddd5c5bae174524062935efed17792e9de2ad0205ce9ad63f7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - monotonic
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: An implementation of time.monotonic() for Python 2 & Python 3.
+  homepage: https://github.com/atdt/monotonic
+
+extra:
+  recipe-maintainers:
+    - alimanfoo
+    - anguslees
+    - sodre
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: monotonic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: monotonic
+  cfe-purls:
+    - pkg:conda/monotonic@${{ version }}?channel=conda-forge
+    - pkg:pypi/monotonic@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/atdt/monotonic
+  cfe-import-names: [monotonic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

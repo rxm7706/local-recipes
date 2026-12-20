@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The deferred-work source reds a done story whose recommended follow-up review nothing carries"
+description = "it reports no `followup-review-uncarried` finding and exits 0"
+verify = "it reports no `followup-review-uncarried` finding and exits 0"
+covers = ["DOCTOR-CAP-86", "DOCTOR-REQ-19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-the-deferred-work-source-reds-a-done-story-whose-recommended-follow-up-review-nothing-carries"

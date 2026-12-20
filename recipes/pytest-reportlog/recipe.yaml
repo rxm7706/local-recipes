@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "pytest-reportlog"
+  version: "1.0.0"
+  python_min: "3.10"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 75aec3a92bb53456c3e028605a636579d26f31c6f1e035ad9f706c203cfcb74e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.5
+    - python ${{ python_min }}.*
+    - hatch
+    - hatch-vcs
+  run:
+    - pytest >=5.2
+    - pytest
+    - python >=${{ python_min }}
+
+tests:
+#   requires:
+#   requires:
+
+  - python:
+      imports:
+        - pytest_reportlog
+  - script:
+      - python -c "import pytest_reportlog"
+about:
+  homepage: https://github.com/pytest-dev/pytest-reportlog
+  summary: Replacement for the --resultlog option, focused in simplicity and extensibility
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - marcelotrevisani
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-reportlog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-reportlog
+  cfe-purls:
+    - pkg:conda/pytest-reportlog@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-reportlog@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-reportlog
+  cfe-import-names: [pytest_reportlog]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-reportlog-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:03:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

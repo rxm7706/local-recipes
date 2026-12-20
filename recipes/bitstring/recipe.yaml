@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bitstring
+  version: "4.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: e682ac522bb63e041d16cbc9d0ca86a4f00194db16d0847c7efe066f836b2e37
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+  run:
+    - bitarray >=3.0.0,<4.0
+    - python >=${{ python_min }}
+    - tibs >=0.5.6,<0.6
+
+tests:
+  - python:
+      imports:
+        - bitstring
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Simple construction, analysis and modification of binary data.
+  homepage: http://scott-griffiths.github.io/bitstring
+  repository: https://github.com/scott-griffiths/bitstring
+  documentation: https://bitstring.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - m-rossi
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bitstring
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bitstring
+  cfe-purls:
+    - pkg:conda/bitstring@${{ version }}?channel=conda-forge
+    - pkg:pypi/bitstring@${{ version }}
+  cfe-upstream-repo: https://github.com/scott-griffiths/bitstring
+  cfe-upstream-homepage: http://scott-griffiths.github.io/bitstring
+  cfe-import-names: [bitstring]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

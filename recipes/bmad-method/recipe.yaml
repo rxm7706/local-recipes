@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bmad-method
+  version: "7.2.1"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  # Since v7 the bmad-method npm package lives in bmad-installer; the
+  # BMAD-METHOD repo now only holds the skills that this installer fetches.
+  url: https://github.com/bmad-code-org/bmad-installer/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 48af64817d826658a46c20310b147d8fdd19a85297ed41564805e7e57da2aec2
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  build:
+    - nodejs
+  run:
+    - nodejs
+    # `bmad setup` and the skills' helper scripts run through `uv run`.
+    # Floor it so an unpinned solve can't backtrack to an old uv.
+    - uv >=0.13.4
+    - if: unix
+      then:
+        - __unix
+    - if: win
+      then:
+        - __win
+
+tests:
+  - script:
+      - bmad-method --help
+      - bmad-method --version
+      - uv --version
+  - package_contents:
+      files:
+        - lib/node_modules/bmad-method/bin/bmad-method.js
+        - lib/node_modules/bmad-method/modules.yaml
+        - lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs
+
+about:
+  homepage: https://github.com/bmad-code-org/BMAD-METHOD
+  license: MIT AND Apache-2.0 AND ISC AND BlueOak-1.0.0
+  license_file:
+    - LICENSE
+    - ThirdPartyLicenses.txt
+  summary: Installer for the BMad Method AI-driven agile development skills
+  description: |
+    BMAD-METHOD (Breakthrough Method for Agile AI-driven Development) is an
+    AI-driven agile development framework shipped as Agent Skills: specialized
+    agent personas (analyst, PM, architect, developer, UX, and more) and
+    structured workflows across the full software development lifecycle.
+    This package provides the `bmad-method` installer, which installs, updates,
+    and checks BMad modules in a project through the bundled skills CLI.
+  documentation: https://docs.bmad-method.org
+  repository: https://github.com/bmad-code-org/bmad-installer
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - killua156
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-method
+  cfe-upstream-registry: npm
+  cfe-upstream-name: bmad-method
+  cfe-purls:
+    - pkg:conda/bmad-method@${{ version }}?channel=conda-forge
+    - pkg:npm/bmad-method@${{ version }}
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-installer
+  cfe-upstream-homepage: https://github.com/bmad-code-org/BMAD-METHOD
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:22:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2026-12-12T03:51:45Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-09-05: mirror synced to the conda-forge feedstock at 6.12.0 (sha256
+#    # identical; build.sh/build.bat byte-identical). cfe-upstream-registry corrected
+#    # pypi -> npm: BMAD-METHOD publishes to npm ('bmad-method'), never to PyPI — the
+#    # pypi lookup below always 404'd, which is why the generator failed.
+#    # generate failed rc=1: Fetching info for bmad-method...
+#    # Error: Failed to fetch PyPI metadata for 'bmad-method' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/bmad-method/json
+#    # 2026-10-09 refresh_wave B-B2-apply: refreshed 6.12.0 -> 6.12.1
+#    # 2026-12-06: mirror synced to the conda-forge feedstock at 6.12.4 build 1
+#    # (feedstock commit 8a356f35d4; sha256 identical and re-hashed from the tag
+#    # archive). 6.12.4 is the last 6.x release; the feedstock's main is 7.x, built
+#    # from bmad-code-org/bmad-installer, and this mirror stays on the 6.x line
+#    # while docs/governance/pin-policy.yaml caps bmad-method below 7. package.json
+#    # at v6.12.4 has the same bin map, engines and dependencies as v6.12.1.
+#    # 2026-12-11 (steward Story 164.6, the move to BMAD v7): mirror synced to the
+#    # conda-forge feedstock at 7.2.1 build 0 (feedstock commit be4abe6333). The
+#    # recipe had read 7.2.1 since 2026-12-10 with the 6.x shape (the BMAD-METHOD
+#    # tag archive and tools/installer/bmad-cli.js), so its local build failed. v7
+#    # builds from bmad-code-org/bmad-installer: source, build.sh (npm ci from the
+#    # lockfile, --no-bin-links), build.bat, collect_licenses.mjs, the tests and
+#    # the about block are the feedstock's; sha256 re-hashed from the tag archive
+#    # (48af6481...), equal to the feedstock's. package.json at v7.2.1: bin
+#    # {"bmad-method": "bin/bmad-method.js"} (the 6.x `bmad` bin is gone), engines
+#    # node >=22.0.0, six prod deps (skills 1.9.1 pinned exactly, bundled under
+#    # node_modules/skills). The feedstock's run `nodejs` carries no engines floor
+#    # (G103 would mirror >=22); the mirror keeps the feedstock's line.
+# build:
+#    # number 0, as the feedstock: the version moved (G113).
+# run:
+#    # uv >=0.13.4: the installer runs the Python scripts the skills call through
+#    # `uv run`; the floor keeps an unpinned solve from an old uv (feedstock text).
+# about:
+#    # license and ThirdPartyLicenses.txt are the feedstock's: collect_licenses.mjs
+#    # concatenates the license file of every production npm dependency.
+# build.sh:
+#    # The feedstock's build.sh ends before the Windows entry-point block this
+#    # mirror carries (one noarch artifact with both wrappers, skill rule G116);
+#    # the block now points at bin/bmad-method.js and writes bmad-method.bat only.
+
+####

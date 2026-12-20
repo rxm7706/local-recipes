@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.12.5"
+
+package:
+  name: sendgrid
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sendgrid/sendgrid-${{ version }}.tar.gz
+  sha256: ea9aae30cd55c332e266bccd11185159482edfc07c149b6cd15cf08869fabdb7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - pyyaml
+    - six
+    - python >=${{ python_min }}
+    - python_http_client >=3.2.1
+    - cryptography >=45.0.6
+    - werkzeug <1.0.0,>=0.11.15
+
+tests:
+  - python:
+      imports:
+        - sendgrid
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/sendgrid/sendgrid-python/
+  license: MIT
+  license_file: LICENSE
+  summary: Twilio SendGrid library for Python
+  description: |
+    Twilio SendGrid library for Python
+
+extra:
+  recipe-maintainers:
+    - RohitK89
+    - mariusvniekerk
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sendgrid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sendgrid
+  cfe-purls:
+    - pkg:conda/sendgrid@${{ version }}?channel=conda-forge
+    - pkg:pypi/sendgrid@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/sendgrid/sendgrid-python/
+  cfe-import-names: [sendgrid]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sendgrid-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-6.12.5
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:22:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:22:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:15:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

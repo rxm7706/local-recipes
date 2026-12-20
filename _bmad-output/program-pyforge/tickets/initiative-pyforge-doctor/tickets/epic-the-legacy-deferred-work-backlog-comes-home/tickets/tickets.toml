@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The parser reads every legacy Tier-3 shape"
+description = "every entry is classified correctly"
+verify = "every entry is classified correctly"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-the-parser-reads-every-legacy-tier-3-shape"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Minting picks the next free suffix per station convention"
+description = "the"
+verify = "the"
+covers = []
+after = ["8.1"]
+hitl = false
+risk = "low"
+v6_key = "8-2-minting-picks-the-next-free-suffix-per-station-convention"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The fix mode promotes the backlog and refuses on collision"
+description = "every entry"
+verify = "every entry"
+covers = []
+after = ["8.2"]
+hitl = false
+risk = "low"
+v6_key = "8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The baseline re-stamps so a second run is a no-op"
+description = "newly-promoted entries are never re-flagged, and running `--fix` immediately again is a"
+verify = "newly-promoted entries are never re-flagged, and running `--fix` immediately again is a"
+covers = []
+after = ["8.3"]
+hitl = false
+risk = "low"
+v6_key = "8-4-the-baseline-re-stamps-so-a-second-run-is-a-no-op"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The detector recognizes content that already reached the ledger by another path"
+description = "it is"
+verify = "it is"
+covers = []
+after = ["8.1"]
+hitl = false
+risk = "low"
+v6_key = "8-5-the-detector-recognizes-content-that-already-reached-the-ledger-by-another-path"
+
+[[entry]]
+id = 6
+type = "story"
+title = "DW-FU-8-4 closes — the collision-abort redesign, plus the parsing gap it surfaced"
+description = "those entries are silently excluded from the write (never"
+verify = "those entries are silently excluded from the write (never"
+covers = []
+after = ["8.4", "8.5"]
+hitl = false
+risk = "low"
+v6_key = "8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The promoter learns to copy already-identified-but-untracked entries too"
+description = "it promotes verbatim under its own"
+verify = "it promotes verbatim under its own"
+covers = []
+after = ["8.6"]
+hitl = false
+risk = "low"
+v6_key = "8-7-the-promoter-learns-to-copy-already-identified-but-untracked-entries-too"

@@ -1,0 +1,29 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "warden's requirement lines pass spec lint, each changed through bmad-agent-po"
+description = "every requirement line of warden's initiative rewritten until the specification linter reports nothing on it"
+verify = "`spec_lint.py --fail-on-findings` over every file doctor's `spec-lint` source reads for warden exits 0, and that source reports no finding for warden; `tickets.py trace` declares the same ids before and after the Story, none added, lost or renumbered; the ticket's `.memlog.md` holds a decision for each changed requirement line; and both halves of warden's suite pass in `pyforge-warden`"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+v6_key = "39-1-warden-s-requirement-lines-pass-spec-lint-each-changed-through-bmad-agent-po"
+notes = ["needs: steward:165.9", "needs: doctor:83.11"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "warden's plans and entries pass the ticket trace"
+description = "every epic, entry and plan of warden's initiative rewritten until the coverage trace reports nothing on it"
+verify = "`tickets.py trace` on warden's initiative reports it clean: no id without a cover, no dangling cover, no covers drift, every epic clean and no plan with a missing id; doctor's `ticket-trace` source reports no finding for warden, and where that source keeps a baseline it holds no row of warden's; `tickets.py status` counts the same tickets by status as before the Story; and both halves of warden's "
+covers = ["STEWRD-CAP-200"]
+after = ["39.1"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "39-2-warden-s-plans-and-entries-pass-the-ticket-trace"
+notes = ["needs: steward:165.9", "needs: doctor:83.11"]

@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 120.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The cutover Spec and its decisions name one writer, no fold and a self-hosted Launch"
+description = "`spec-python-foundry-cutover`, `cutover.md`, a new `launch-slice.md` and the spine's cutover satellite to say one writer, no fold and a self-hosted Launch"
+verify = "SPEC.md, `cutover.md` and `launch-slice.md` name no `move`, `moved` or `moving` and no `apply --phase`; all 15 CAP headings carry a dated marker; SPEC.md (once), `cutover.md` (twice) and the satellite (fnd:AD-17 and fnd:AD-22) state the flip rule, by hand, with no loop running, once the Launch slice is proven, and none calls the trigger open or names `after 44.5 today`"
+covers = ["CUTOVR-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-and-a-self-hosted-launch"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The regenerate and ledger Specs follow the rulings, and the ledger schema is written once"
+description = "`spec-foundry-regenerate-not-fold` and `spec-foundry-capability-ledger` to follow the rulings, with the ledger's schema v1 and rule table written once in `modes.md`"
+verify = "`ab-sync.md` reads `| Dream, Frame, Spec and the capability ledger | Writer until the flip |`; neither Spec nor `ab-sync.md` names B the writer or says `Frame + Spec`; fnr CAP-3 lists no frames duty; all eight CAP headings carry dated markers; neither Spec keeps the flag at `local-recipes` until a kernel list is green"
+covers = ["CAPBLT-CAP-1", "CAPBLT-CAP-3", "REGEN-CAP-1", "REGEN-CAP-2", "REGEN-CAP-3", "REGEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Epic 44, the epic bindings and the chain standard say what is true"
+description = "Epic 44's text, the 28 fold-damaged epic bindings and the chain standard's § 0 and § 4 to say what is true after the rulings"
+verify = "only the two true fold-window citations remain, every restored line equals its pre-fold range, Epic 44 no longer archives A, Story 44.8 and its spec carry ruling 2's third consumer through `root_of_record()`, Story 44.12's note names no herald consumer, and § 4 has no `(unbuilt)` token"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-true"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The nine Frames point at the seed and agree with the rulings"
+description = "the company Frame and the eight station Frames to point at the seed (the station Dream and the Spec memlog) and agree with the rulings, with the frame-spec pin at today's upstream heads"
+verify = "`frame-preflight` and `frame-upstream-check` exit 0 (exit 2 means it did not run: the story is not done), the pin equals the heads, the two Mason contradictions are gone, and `pyforge steward catalog render` leaves `frame-index.yaml` and `browse.yaml` unchanged"
+covers = ["STEWRD-CAP-6", "STEWRD-CAP-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "120-4-the-nine-frames-point-at-the-seed-and-agree-with-the-rulings"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The case list counts itself and covers the Launch slice"
+description = "the case list's count line held by a test, and a row for every Launch-slice step that has an A test"
+verify = "the meta-test exits 0, its planted-count case (a `tmp_path` copy) reports a wrong count, its launch-slice case passes, and seven `k-herald-` rows exist"
+covers = ["REGEN-CAP-1"]
+after = ["120.1"]
+hitl = false
+risk = "low"
+v6_key = "120-5-the-case-list-counts-itself-and-covers-the-launch-slice"

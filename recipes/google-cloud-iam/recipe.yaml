@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.27.0"
+
+package:
+  name: google-cloud-iam
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/google-cloud-iam/google_cloud_iam-${{ version }}.tar.gz
+  sha256: 8d2c88901bcbf66e2e52fbc9a0136a5ff2018a8ea02b0085930b0c4bf8921ecd
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.25.0
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpc-google-iam-v1 <1.0.0,>=0.14.2
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.26.1
+    - protobuf >=6.33.5,<8.0.0
+
+tests:
+  - python:
+      imports:
+        - google.cloud.iam
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-iam
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Iam API client library
+  description: |
+    Google Cloud Iam API client library
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - parthea
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-iam
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-iam
+  cfe-purls:
+    - pkg:conda/google-cloud-iam@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-iam@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-iam
+  cfe-import-names: [google.cloud.iam]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-iam-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.24.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T11:36:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:24:55Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:14:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-6: refreshed 2.24.1 -> 2.26.0
+####

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cma
+  version: "4.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: fd28ce56983bf2fca0e614189d60134ebb80bf604f070d1ea095ea4e856f13a5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6
+    - numpy
+  run:
+    - python >=3.6
+    - numpy
+
+tests:
+  - python:
+      imports:
+        - cma
+        - cma.utilities
+      pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: CMA-ES, Covariance Matrix Adaptation Evolution Strategy for non-linear numerical optimization in Python
+  description: |
+    The Covariance Matrix Adaptation Evolution Strategy (CMA-ES) is a stochastic derivative-free numerical
+    optimization algorithm for difficult (non-convex, ill-conditioned, multi-modal, rugged, noisy) optimization
+    problems in continuous search spaces.
+
+  homepage: https://github.com/CMA-ES/pycma
+  documentation: http://cma.gforge.inria.fr/apidocs-pycma/
+
+extra:
+  recipe-maintainers:
+    - rpanai
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cma
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cma
+  cfe-purls:
+    - pkg:conda/cma@${{ version }}?channel=conda-forge
+    - pkg:pypi/cma@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/CMA-ES/pycma
+  cfe-import-names: [cma, cma.utilities]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

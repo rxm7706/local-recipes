@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Close the CFE rebuild campaign — cut callers over to slices 1–2 or retire the mirrors"
+description = "`pixi run -e local-recipes cfe-rebuild-guard-check` is clean (clause (c) has no legacy caller surviving the declared endgame; clause (b) has no briefed slice behind a landed retro), `campaign-state.yaml` records the disposition per slice with a dated note, the Spec's status flips off `in-progress` via a memlog event, and the effort ends with a `conda-forge-expert` retro entry in `CHANGELOG.md` (Rule 2)"
+verify = "`pixi run -e local-recipes cfe-rebuild-guard-check` is clean (clause (c) has no legacy caller surviving the declared endgame; clause (b) has no briefed slice behind a landed retro), `campaign-state.yaml` records the disposition per slice with a dated note, the Spec's status flips off `in-progress` via a memlog event, and the effort ends with a `conda-forge-expert` retro entry in `CHANGELOG.md` (Ru"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-close-the-cfe-rebuild-campaign-cut-callers-over-to-slices-1-2-or-retire-the-mirrors"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Rule-2 retro for Story 13.2 lands in the CFE skill"
+description = "`CHANGELOG.md` carries a dated entry naming Story 13.2, `SKILL.md`'s G26 gains the `dbgpt-client` case study distinct from 13.1's, the skill version is bumped per semver (PATCH for a case-study/clarification, MINOR if a new gotcha or section falls out), `MANIFEST.yaml` + `config/skill-config.yaml` agree with `SKILL.md`'s frontmatter `version:` (they have drifted apart before — v8.90.0 fixed exactly that), `config/failure-catalog.yaml` is regenerated if any gotcha text moved (`tests/meta/test_failure_catalog_freshness.py` guards it), and `DW-13-2-1` is closed with a dated resolution note rather than another `verified: still-open` line"
+verify = "`CHANGELOG.md` carries a dated entry naming Story 13.2, `SKILL.md`'s G26 gains the `dbgpt-client` case study distinct from 13.1's, the skill version is bumped per semver (PATCH for a case-study/clarification, MINOR if a new gotcha or section falls out), `MANIFEST.yaml` + `config/skill-config.yaml` agree with `SKILL.md`'s frontmatter `version:` (they have drifted apart before — v8.90.0 fixed exactl"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-2-rule-2-retro-for-story-13-2-lands-in-the-cfe-skill"

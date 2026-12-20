@@ -1,0 +1,53 @@
+{% set name = "pyspnego" %}
+{% set version = "0.12.4" %}
+
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pyspnego-{{ version }}.tar.gz
+  sha256: acb314d6ca5c9ce87994b1eebbe2d8b687e0d564f9d650b306afb4c8f9c2ffd5
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - python                                 # [build_platform != target_platform]
+    - cross-python_{{ target_platform }}     # [build_platform != target_platform]
+  host:
+    - python
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python
+    - cryptography
+    - ruamel.yaml
+    - sspilib >=0.5.0  # [win]
+  run_constrained:
+    - python-gssapi >=1.6.0  # [not win]
+    - pykrb5 >=0.3.0  # [not win]
+
+test:
+  imports:
+    - spnego
+    - spnego._ntlm_raw
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/jborean93/pyspnego
+  summary: Windows Negotiate Authentication Client and Server
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - krisevans
+    - rzillman

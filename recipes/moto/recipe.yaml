@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.2.7"
+
+package:
+  name: moto
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/moto/moto-${{ version }}.tar.gz
+  sha256: f8bb0cb3812a5416cd40bd9587acf76ec6151ad40112900d21cae8a42d39bb69
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=40.6.0
+  run:
+    - python >=${{ python_min }}
+    - boto3 >=1.9.201
+    - botocore !=1.35.45,!=1.35.46,>=1.20.88
+    - cryptography >=35.0.0
+    - requests >=2.5
+    - xmltodict
+    - werkzeug !=2.2.0,!=2.2.1,>=0.5
+    - responses !=0.25.5,>=0.15.0
+
+    - aws-xray-sdk
+    - flask
+    - flask-cors
+    - jinja2
+    - joserfc
+    - jsondiff
+    - openapi-spec-validator
+    - pyparsing
+    - python-dateutil
+tests:
+  - python:
+      imports:
+        - moto
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/getmoto/moto
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A library that allows you to easily mock out tests based on AWS infrastructure
+  description: |
+    A library that allows you to easily mock out tests based on AWS infrastructure
+  documentation: http://docs.getmoto.org/en/latest/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - johanneskoester
+    - mariusvniekerk
+    - hajapy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: moto
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: moto
+  cfe-purls:
+    - pkg:conda/moto@${{ version }}?channel=conda-forge
+    - pkg:pypi/moto@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/getmoto/moto
+  cfe-import-names: [moto]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/moto-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:32:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:13:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:53:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aws-xray-sdk +flask +flask-cors +jinja2 +joserfc +jsondiff +openapi-spec-validator +pyparsing +python-dateutil; run pin responses (responses !=0.25.5,>=0.15.0 vs responses >=0.15.0))
+####

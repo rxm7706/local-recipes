@@ -1,0 +1,20 @@
+# The one MCP manifest (steward Story 168.1, STEWRD-CAP-202; operator rulings 2026-12-19 (ek), principle P1, and (es)).
+#
+# Each MCP server is listed once. `scripts/mcp_manifest.py` renders from this file the MCP configuration of every
+# harness that reads one, in the fields that harness documents; a rendered file is never edited by hand, and
+# `steward`'s `test_tracked_mcp_configs.py` holds each tracked copy to a fresh render.
+#
+# `harnesses` names where the server may appear: `cursor` (.cursor/mcp.json), `antigravity` (.agents/mcp_config.json),
+# `claude-code` (.mcp.json: Claude Code, the Copilot CLI and Devin read it; rendered per clone, never tracked),
+# `vscode` (.vscode/mcp.json) and `gemini` (the `mcpServers` entry of .gemini/settings.json). Naming a harness here
+# lists the server in its file; whether the file may be tracked is the 158.1 rule's call (rulings D10, D29 and D40:
+# every harness that reads it has a live-verified MCP deny hook), not this file's.
+#
+# Never add a per-tool filter, an absolute or home path, or a server whose tools send a prompt to another vendor's
+# model (ruling (et): the Gemini MCP server retired).
+schema_version = 1
+
+[servers.conda_forge_server]
+command = "pixi"
+args = ["run", "--frozen", "-e", "cfe", "python", ".agents/mcp/conda_forge_server.py"]
+harnesses = ["cursor", "antigravity", "claude-code", "vscode", "gemini"]

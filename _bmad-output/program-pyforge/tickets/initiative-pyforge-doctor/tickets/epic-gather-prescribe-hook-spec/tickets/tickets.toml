@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Extract gather/prescribe source plugins"
+description = "diagnosis sources and remedy actuators as plugins on the shared contract"
+verify = "they are the default plugins"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-1-extract-gather-prescribe-source-plugins"

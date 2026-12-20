@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.5.0"
+
+package:
+  name: ntlm-auth
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/ntlm-auth/ntlm-auth-${{ version }}.tar.gz
+  sha256: c9667d361dc09f6b3750283d503c689070ff7d89f2f6ff0d38088d5436ff8543
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - ordereddict
+
+tests:
+  - python:
+      imports:
+        - ntlm_auth
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jborean93/ntlm-auth
+  license: MIT
+  license_file: LICENSE
+  summary: Creates NTLM authentication structures
+  description: |
+    Creates NTLM authentication structures
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ntlm-auth
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ntlm-auth
+  cfe-purls:
+    - pkg:conda/ntlm-auth@${{ version }}?channel=conda-forge
+    - pkg:pypi/ntlm-auth@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jborean93/ntlm-auth
+  cfe-import-names: [ntlm_auth]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ntlm-auth-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.5.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T02:05:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:05:54Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "3.0.12"
+
+package:
+  name: spacy-legacy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/spacy-legacy/spacy-legacy-${{ version }}.tar.gz
+  sha256: b37d6e0c9b6e1d7ca1cf5bc7152ab64a4c4671f59c85adaf7a3fcb870357a774
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - spacy_legacy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://spacy.io
+  license: MIT
+  license_file: LICENSE
+  summary: Legacy registered functions for spaCy backwards compatibility
+  description: |
+    Legacy registered functions for spaCy backwards compatibility
+
+extra:
+  recipe-maintainers:
+    - conda-forge/spacy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: spacy-legacy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: spacy-legacy
+  cfe-purls:
+    - pkg:conda/spacy-legacy@${{ version }}?channel=conda-forge
+    - pkg:pypi/spacy-legacy@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://spacy.io
+  cfe-import-names: [spacy_legacy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/spacy-legacy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.0.12
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:40:51Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:40:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:19:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 159.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a guard names every active reference to the factory environment, and the hook denies an outward submission whatever environment runs it"
+description = "a guard that names every active reference to it, a hook that denies an outward recipe submission from any environment, and `steward init` flagging a tool entry that resolves into it"
+verify = "the guard exits 0 on `main` and exits 1, naming file and line, on a planted `-e local-recipes` argv, a planted `.pixi/envs/local-recipes` path and a planted workflow line `environments: local-recipes`, and exits 0 on the same text in a comment or a docstring; the hook's tests deny `pixi run -e <any environment> submit-pr <recipe>` and `prepare-pr <recipe>` and allow each with `--dry-run`, with the"
+covers = ["STEWRD-CAP-152", "STEWRD-CAP-165", "STEWRD-CAP-187", "STEWRD-CAP-188", "STEWRD-REQ-60", "STEWRD-REQ-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "the recipe factory gets its own slim environment, cfe, and the pinning is read from the running prefix"
+description = "one slim environment, composed by feature name, that carries the factory and its regression net"
+verify = "`pixi install -e cfe` from cold lands under 2.5 GiB on disk (about 1.9 GB in the trial); `pixi run -e cfe test-ci` runs; with `local-recipes` not installed, `mason recipe build` of a recipe using `${{ python_min }}` renders with the overlay in `pyforge-mason` and in `pyforge-guild`, and `pixi run -e cfe recipe-build` does in `cfe`; `conda_build_config.yaml` exists at each of the three prefixes; a "
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-151", "STEWRD-CAP-175", "STEWRD-CAP-187", "STEWRD-CAP-188", "STEWRD-CAP-190", "STEWRD-REQ-60", "STEWRD-REQ-61", "STEWRD-REQ-63"]
+after = ["159.1"]
+hitl = false
+risk = "low"
+v6_key = "159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix"
+
+[[entry]]
+id = 3
+type = "story"
+title = "lint reaches conda-smithy through pixi exec at one pin, and its stub follows the pinned version"
+description = "the lint leg to call `conda-smithy` through `pixi exec` at one exact pin, and the offline test stub to follow that pin"
+verify = "`pixi run -e cfe test-ci` exits 0 with the lint leg run (about 40 s more than without it in the trial, warm); a recipe's `validate` reports the linter's findings and never \"not available\", a cold machine included; no suite request reaches GitHub, held by the trap tests that fail on one"
+covers = ["STEWRD-CAP-188", "STEWRD-REQ-61"]
+after = ["159.2"]
+hitl = false
+risk = "low"
+v6_key = "159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version"
+
+[[entry]]
+id = 4
+type = "story"
+title = "every caller of the factory environment moves to cfe or the Guild, and the dead tasks retire"
+description = "every workflow, tracked config, script and governance row that invokes it moved to `cfe` or the Guild, and the tasks nothing can run retired"
+verify = "the guard of Story 159.1 exits 0 with an empty baseline, apart from the named window-rule exemptions Story 159.6 removes; no workflow installs the environment and `cfe-regression-net` runs the full net in `cfe` on push to `main` and on dispatch with no disk-freeing step; `pixi run -e pyforge-guild <task>` works for each moved Guild-type task and `pixi run -e pyforge-atlas <task>` for each moved at"
+covers = ["STEWRD-CAP-187", "STEWRD-CAP-188", "STEWRD-REQ-56", "STEWRD-REQ-60", "STEWRD-REQ-61"]
+after = ["159.2", "159.3"]
+hitl = false
+risk = "low"
+v6_key = "159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire"
+
+[[entry]]
+id = 5
+type = "story"
+title = "the environments that can share a solve do, with pyarrow 25, and a parity check and an edge list hold it"
+description = "the environments that can solve together in one solve-group, a lock-parity check, and a derived list of the environments left outside with their reasons"
+verify = "the parity check exits 0 on `main` for linux-64, osx-arm64-min and win-64 (the lock's platform names) and exits 1, naming the package and the environments, on a planted lock in which one member differs, and on a named platform absent from the lock; the edge check exits 1 for an environment outside the group with no row and for a row naming an environment inside; every outside environment carries a"
+covers = ["STEWRD-CAP-151", "STEWRD-CAP-167", "STEWRD-CAP-189", "STEWRD-REQ-62"]
+after = ["159.4"]
+hitl = false
+risk = "low"
+v6_key = "159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-and-a-parity-check-and-an-edge-list-hold-it"
+
+[[entry]]
+id = 6
+type = "story"
+title = "the rollback window closes and the factory environment composes no task feature"
+description = "its rollback window closed once the solve-group has landed"
+verify = "`pixi.toml` still defines `local-recipes` and `[feature.local-recipes.dependencies]`; `pixi run -e local-recipes <task>` reports the task does not exist for each task another environment provides; the guard and the parity and edge checks stay green; the four readers of the dependency table pass unchanged"
+covers = ["STEWRD-CAP-187", "STEWRD-REQ-60"]
+after = ["159.5"]
+hitl = false
+risk = "low"
+v6_key = "159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature"

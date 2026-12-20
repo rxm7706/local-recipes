@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  use_noarch: false
+  version: 7.18.0
+
+package:
+  name: coverage
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/coverage/coverage-${{ version }}.tar.gz
+  sha256: dd7258fab7dbc3bedcc94d6e9d4431408e390f080687b3463dbee3147715867f
+
+build:
+  number: 0
+  noarch: ${{ "python" if use_noarch }}
+  variant:
+    down_prioritize_variant: ${{ 1 if use_noarch else 0 }}
+  python:
+    entry_points:
+      - coverage = coverage.cmdline:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform and not use_noarch
+      then: python
+    - if: not use_noarch
+      then:
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+  host:
+    - if: use_noarch
+      then: python ${{ python_min }}.*
+      else: python
+    - pip
+    - setuptools
+  run:
+    - if: use_noarch
+      then: python >=${{ python_min }}
+      else: python
+    # extra dependency
+    - tomli
+
+tests:
+  - if: use_noarch
+    then:
+      - python:
+          imports:
+            - coverage
+          python_version: ${{ python_min }}.*
+          pip_check: true
+      - script:
+          - coverage --help
+        requirements:
+          run:
+            - python ${{ python_min }}.*
+    else:
+      - python:
+          imports:
+            - coverage
+          pip_check: true
+      - script:
+          - coverage --help
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Code coverage measurement for Python
+  homepage: https://coverage.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - ericmjl
+    - jakirkham
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: coverage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: coverage
+  cfe-purls:
+    - pkg:conda/coverage@${{ version }}?channel=conda-forge
+    - pkg:pypi/coverage@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://coverage.readthedocs.io
+  cfe-import-names: [coverage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/coverage-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:12:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

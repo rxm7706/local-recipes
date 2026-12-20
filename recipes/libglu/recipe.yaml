@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 9.0.3
+
+package:
+  name: libglu
+  version: ${{ version }}
+
+source:
+  url: https://gitlab.freedesktop.org/mesa/glu/-/archive/glu-${{ version }}/glu-glu-${{ version }}.tar.bz2
+  sha256: 38044ee4f255578165a54eaeb089b67fb64f7f7c0ce5fa690cd47c9df10b263c
+
+build:
+  number: 2
+  skip: win or osx
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - pkgconf
+    - ninja
+    - meson
+  host:
+    - if: linux
+      then: libgl-devel
+    - if: linux
+      then: libopengl-devel
+  run_exports:
+    - ${{ pin_subpackage('libglu', upper_bound='x.x') }}
+  ignore_run_exports:
+    from_package:
+      - if: linux
+        then: libgl-devel
+
+tests:
+  - script:
+      - if: not win
+        then: test -f ${PREFIX}/lib/libGLU.a
+      - if: not win
+        then: test -f ${PREFIX}/lib/libGLU${SHLIB_EXT}
+
+about:
+  license: SGI-B-2.0
+  summary: Mesa OpenGL utility library (GLU)
+  homepage: http://www.mesa3d.org/glu.html
+  repository: https://gitlab.freedesktop.org/mesa/glu
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libglu
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libglu-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:24:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - bgruening
+    - hmaarrfk
+    - traversaro

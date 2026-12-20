@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "elastic-apm"
+  version: 6.26.3
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/e/elastic-apm/elastic_apm-6.26.3.tar.gz
+  sha256: b0f87636fc83af346f6569965732c91e245530256df2ce33d45c1862af2dc97d
+
+build:
+  number: 0
+  noarch: python
+  # script_env: ELASTIC_APM_WRAP_EXTENSIONS=false
+  script: ${{  PYTHON  }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6,<4.0
+  run:
+    - certifi
+    - ecs-logging
+    - python >=3.6,<4.0
+    - urllib3
+    - wrapt >=1.14.1,!=1.15.0
+
+tests:
+  - python:
+      imports:
+        - elasticapm
+        - elasticapm.conf
+    script:
+      - pip check
+    requirements:
+      run:
+        - pip
+
+about:
+  homepage: https://github.com/elastic/apm-agent-python
+  summary: The official Python module for Elastic APM
+  repository: https://github.com/elastic/apm-agent-python
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: elastic-apm
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/elastic-apm-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:25:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - basepi
+    - tobiasraabe

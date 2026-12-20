@@ -1,0 +1,47 @@
+{% set name = "django-jinja" %}
+{% set version = "2.11.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/django-jinja-{{ version }}.tar.gz
+  sha256: 47c06d3271e6b2f27d3596278af517bfe2e19c1eb36ae1c0b1cc302d7f0259af
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 1
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - jinja2 >=3
+    - django >=3.2
+
+test:
+  imports:
+    - django_jinja
+    - django_jinja.builtins
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/niwinz/django-jinja
+  summary: Jinja2 templating language integrated in Django.
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - Admax18
+    - rxm7706

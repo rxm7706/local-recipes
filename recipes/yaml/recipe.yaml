@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.2.7
+
+package:
+  name: yaml
+  version: ${{ version }}
+
+source:
+  url: https://github.com/yaml/libyaml/archive/${{ version }}.tar.gz
+  sha256: 7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - cmake <4
+        - pkg-config
+        - ninja
+      else:
+        - automake
+        - autoconf
+        - make
+        - libtool
+  run_exports:
+    - ${{ pin_subpackage('yaml', upper_bound='x.x') }}
+
+tests:
+  - package_contents:
+      include:
+        - yaml.h
+      lib:
+        - yaml
+      files:
+        - if: not win
+          then:
+            - lib/pkgconfig/yaml-0.1.pc
+
+about:
+  license: MIT
+  license_file: License
+  summary: A C library for parsing and emitting YAML
+  description: |
+    YAML is a human friendly data serialization standard for all programming
+    languages.
+  homepage: http://pyyaml.org/wiki/LibYAML
+  repository: https://github.com/yaml
+  documentation: http://www.yaml.org/spec/1.2/spec.html
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - msarahan
+    - pelson
+    - mingwandroid
+    - ocefpaf
+    - seanyen
+    - baszalmstra
+    - luhenry
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: yaml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: yaml
+  cfe-purls:
+    - pkg:conda/yaml@${{ version }}?channel=conda-forge
+    - pkg:pypi/yaml@${{ version }}
+  cfe-upstream-repo: http://pyyaml.org/wiki/LibYAML
+  cfe-upstream-homepage: http://pyyaml.org/wiki/LibYAML
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/yaml-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:07:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 0.2.5 -> 0.2.7; maintainers added: luhenry, rxm7706
+####

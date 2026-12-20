@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.37"
+
+package:
+  name: font-ttf-dejavu-sans-mono
+  version: ${{ version }}
+
+source:
+  url: https://sourceforge.net/projects/dejavu/files/dejavu/${{ version }}/dejavu-sans-ttf-${{ version }}.zip
+  sha256: 5c6e497a2f36552cb5ffb112c413a6af39c0f3c47653662b90b4fa6499822fd7
+
+build:
+  number: 0
+  noarch: generic
+  script: build.sh
+
+tests:
+  - requirements:
+      run:
+        - bzip2
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/fonts/DejaVuSans.ttf
+
+about:
+  summary: Monospace font for pretty code listings with many mathematical and other symbols
+  description: |
+    DejaVu fonts are a font family based on the Vera Fonts. Its purpose is to provide a
+    wider range of characters while maintaining the original look and feel through the
+    process of collaborative development Monospace font for pretty code listings.
+    Next to that, DejaVu contains a lot of mathematical and other symbols, arrows, braille
+    patterns, etc
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://dejavu-fonts.github.io/
+
+extra:
+  recipe-maintainers:
+    - dbast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: font-ttf-dejavu-sans-mono
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: font-ttf-dejavu-sans-mono
+  cfe-purls:
+    - pkg:conda/font-ttf-dejavu-sans-mono@${{ version }}?channel=conda-forge
+    - pkg:pypi/font-ttf-dejavu-sans-mono@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://dejavu-fonts.github.io/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/font-ttf-dejavu-sans-mono-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:32:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:32:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:28:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=1:  for font-ttf-dejavu-sans-mono...
+#    Error: Failed to fetch PyPI metadata for 'font-ttf-dejavu-sans-mono' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/font-ttf-dejavu-sans-mono/json
+####

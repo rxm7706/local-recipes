@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 163.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "estate verify holds the Guild to 3 GiB"
+description = "the Guild bound to be the one I ruled"
+verify = "a verify's `guild-bound` row reads `ok` at 2,750 MiB and at 3,072 MiB, and `red` above 3,072 MiB"
+covers = ["STEWRD-CAP-5"]
+after = ["161.1"]
+hitl = false
+risk = "low"
+v6_key = "163-1-estate-verify-holds-the-guild-to-3-gib"

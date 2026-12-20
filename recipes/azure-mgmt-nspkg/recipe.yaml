@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.0.2"
+
+package:
+  name: azure-mgmt-nspkg
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/a/azure-mgmt-nspkg/azure-mgmt-nspkg-${{ version }}.zip
+  md5: f62b88344ab0728b4d08250aadaf64c0
+  file_name: azure-mgmt-nspkg-${{ version }}.zip
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install --no-deps --ignore-installed .
+
+requirements:
+  host:
+    - pip
+    - python
+    - setuptools
+    - azure-nspkg
+  run:
+    - python
+    - azure-nspkg
+
+tests:
+  - python:
+      imports:
+        - azure
+        - azure.mgmt
+      pip_check: false
+  - script:
+      - python -m unittest discover -p "test_*.py"
+
+about:
+  license: Apache-2.0
+  summary: Microsoft Azure Resource Management Namespace Package
+  homepage: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - Maxyme
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-mgmt-nspkg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-mgmt-nspkg
+  cfe-purls:
+    - pkg:conda/azure-mgmt-nspkg@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-mgmt-nspkg@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Azure/azure-sdk-for-python
+  cfe-import-names: [azure, azure.mgmt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:20Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:20Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

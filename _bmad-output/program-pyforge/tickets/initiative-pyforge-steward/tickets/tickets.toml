@@ -1,0 +1,1216 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-keys-credential-lifecycle"
+title = "Keys — Credential Lifecycle"
+description = "Close the `JFROG_API_KEY`/`sk-ant`-class gap and establish Steward's packaging scaffold."
+covers = ["STEWRD-REQ-1", "STEWRD-REQ-2", "STEWRD-REQ-3", "STEWRD-REQ-4", "STEWRD-REQ-5", "STEWRD-REQ-6", "STEWRD-REQ-7"]
+
+[[epic]]
+id = 2
+slug = "epic-deploy-reconciled-dashboard-publishing"
+title = "Deploy — Reconciled Dashboard Publishing"
+description = "Formalize the hand-run `dashboard-gen` + push loop."
+covers = ["STEWRD-REQ-8", "STEWRD-REQ-9", "STEWRD-REQ-10", "STEWRD-REQ-11"]
+
+[[epic]]
+id = 3
+slug = "epic-provision-environment-runner-access"
+title = "Provision — Environment & Runner Access"
+description = "Thin CLI face over the existing pixi estate and `bmad-loop-worktree`."
+covers = ["STEWRD-REQ-12", "STEWRD-REQ-13", "STEWRD-REQ-14", "STEWRD-REQ-15"]
+
+[[epic]]
+id = 4
+slug = "epic-budget-declared-resource-ceilings"
+title = "Budget — Declared Resource Ceilings"
+description = "Make the \"$1500/month locked\" doctrine machine-readable, conservatively."
+covers = ["STEWRD-REQ-16", "STEWRD-REQ-17", "STEWRD-REQ-18"]
+
+[[epic]]
+id = 5
+slug = "epic-the-marshal-seam-obligations-from-the-2026-08-08"
+title = "The Marshal seam — obligations from the 2026-08-08 seam ratification"
+description = "Value delivered."
+covers = []
+
+[[epic]]
+id = 6
+slug = "epic-module-provisioning"
+title = "Module provisioning"
+description = "Value delivered."
+covers = ["STEWRD-CAP-18", "STEWRD-CAP-19", "STEWRD-CAP-20"]
+
+[[epic]]
+id = 7
+slug = "epic-the-one-container-guild"
+title = "The one-container Guild"
+description = "Value delivered."
+covers = ["STEWRD-CAP-127", "STEWRD-CAP-128", "STEWRD-CAP-129", "STEWRD-CAP-130", "STEWRD-CAP-131"]
+
+[[epic]]
+id = 8
+slug = "epic-two-boards-one-truth"
+title = "Two boards, one truth"
+description = "Value delivered."
+covers = ["STEWRD-CAP-57", "STEWRD-CAP-58", "STEWRD-CAP-59", "STEWRD-CAP-60", "STEWRD-CAP-61"]
+
+[[epic]]
+id = 9
+slug = "epic-secure-live-dashboards"
+title = "Secure live dashboards"
+description = "Value delivered."
+covers = ["STEWRD-CAP-109", "STEWRD-CAP-110", "STEWRD-CAP-111", "STEWRD-CAP-112", "STEWRD-CAP-113", "STEWRD-CAP-114", "STEWRD-CAP-115", "STEWRD-CAP-116"]
+
+[[epic]]
+id = 10
+slug = "epic-python-agent-platform-the-host-takes-root"
+title = "python-agent-platform — the host takes root"
+description = "Spec binding."
+covers = ["PLTFRM-CAP-1", "PLTFRM-CAP-5", "PLTFRM-CAP-6", "ACCEL-CAP-1"]
+
+[[epic]]
+id = 11
+slug = "epic-the-engines-join-as-pluggable-apps"
+title = "The engines join as pluggable apps"
+description = "Spec binding."
+covers = ["PLTFRM-CAP-2", "PLTFRM-CAP-3", "PLTFRM-CAP-4"]
+after = [{ epic = 10, needs = "11.1 waits on 10.1, 10.2; 11.2 waits on 10.1, 10.2, 10.5" }]
+
+[[epic]]
+id = 12
+slug = "epic-deploy-anywhere-including-nowhere-connected"
+title = "Deploy anywhere, including nowhere-connected"
+description = "Spec binding."
+covers = ["PLTFRM-CAP-1", "PLTFRM-CAP-6"]
+after = [{ epic = 10, needs = "12.1 waits on 10.3; 12.3 waits on 10.3" }]
+
+[[epic]]
+id = 13
+slug = "epic-scratch-worktrees-become-one-command"
+title = "Scratch worktrees become one command"
+description = "Spec binding."
+covers = ["STEWRD-CAP-76", "STEWRD-CAP-77", "STEWRD-CAP-104", "STEWRD-CAP-105", "STEWRD-CAP-106", "STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-155", "STEWRD-CAP-157", "STEWRD-CAP-158"]
+
+[[epic]]
+id = 14
+slug = "epic-the-bmad-core-upgrades-repeatably"
+title = "The BMAD core upgrades repeatably"
+description = "Spec binding."
+covers = ["STEWRD-CAP-9", "STEWRD-CAP-10", "STEWRD-CAP-11", "STEWRD-CAP-12", "STEWRD-CAP-13", "STEWRD-CAP-14", "STEWRD-CAP-15", "STEWRD-CAP-16", "STEWRD-CAP-17", "STEWRD-CAP-37", "STEWRD-CAP-39"]
+
+[[epic]]
+id = 15
+slug = "epic-the-bmad-suite-channel-is-a-governed-product"
+title = "The bmad-suite channel is a governed product"
+description = "Spec binding."
+covers = ["STEWRD-CAP-21", "STEWRD-CAP-22", "STEWRD-CAP-23", "STEWRD-CAP-24", "STEWRD-CAP-62", "STEWRD-CAP-63", "STEWRD-CAP-64", "STEWRD-CAP-65", "STEWRD-CAP-66", "STEWRD-CAP-78", "STEWRD-CAP-79", "STEWRD-CAP-80", "STEWRD-CAP-103"]
+after = [{ epic = 12, needs = "15.10 waits on 12.1, 12.2" }]
+
+[[epic]]
+id = 16
+slug = "epic-the-platform-host-earns-its-15-factors"
+title = "The platform host earns its 15 factors"
+description = "Spec binding."
+covers = ["STEWRD-CAP-86", "STEWRD-CAP-87", "STEWRD-CAP-88", "STEWRD-CAP-89", "STEWRD-CAP-90"]
+
+[[epic]]
+id = 17
+slug = "epic-a-fresh-machine-reaches-validate-fast-through-st"
+title = "A fresh machine reaches validate-fast through steward verbs"
+description = "Spec binding."
+covers = ["STEWRD-CAP-48"]
+
+[[epic]]
+id = 18
+slug = "epic-chrome-and-the-trusted-client"
+title = "Chrome and the trusted client"
+description = "An operator installs one package and every portal looks like the estate."
+covers = ["STEWRD-REQ-1", "STEWRD-REQ-2", "STEWRD-REQ-3", "STEWRD-REQ-14", "STEWRD-REQ-15", "UNIFY-CAP-1", "UNIFY-CAP-3", "UNIFY-CAP-12", "UNIFY-CAP-6"]
+
+[[epic]]
+id = 19
+slug = "epic-eight-portals-one-prefix"
+title = "Eight portals, one prefix"
+description = "Operators move between stations without changing origin."
+covers = ["STEWRD-REQ-9", "STEWRD-REQ-10", "UNIFY-CAP-3", "UNIFY-CAP-6"]
+after = [{ epic = 18, needs = "19.1 waits on 18.1; 19.2 waits on 18.3" }]
+
+[[epic]]
+id = 20
+slug = "epic-the-published-front-door"
+title = "The published front door"
+description = "Wagtail at `/` supersedes the static console *as the front door*; removal of the old pipeline is Epic 30."
+covers = ["STEWRD-REQ-4", "STEWRD-REQ-5", "STEWRD-REQ-8", "STEWRD-REQ-30", "UNIFY-CAP-11", "UNIFY-CAP-2", "UNIFY-CAP-12"]
+after = [{ epic = 18, needs = "20.1 waits on 18.1" }]
+
+[[epic]]
+id = 21
+slug = "epic-agents-survive-run-state-is-a-service"
+title = "Agents survive; run state is a service"
+description = "`start_*` is a supervisor publish (canopy:AD-12)."
+covers = ["STEWRD-REQ-11", "STEWRD-REQ-12", "STEWRD-REQ-40", "STEWRD-REQ-41", "STEWRD-REQ-42", "UNIFY-CAP-10", "UNIFY-CAP-17", "UNIFY-CAP-4"]
+after = [{ epic = 18, needs = "21.1 waits on 18.1; 21.2 waits on 18.1, 18.3" }]
+
+[[epic]]
+id = 22
+slug = "epic-one-command-grammar"
+title = "One command grammar"
+description = "One command grammar"
+covers = ["STEWRD-REQ-13", "UNIFY-CAP-5"]
+
+[[epic]]
+id = 23
+slug = "epic-boards-show-only-your-rows"
+title = "Boards show only your rows"
+description = "Boards show only your rows"
+covers = ["STEWRD-REQ-16", "UNIFY-CAP-7"]
+after = [{ epic = 18, needs = "23.1 waits on 18.2" }, { epic = 19, needs = "23.1 waits on 19.2" }]
+
+[[epic]]
+id = 24
+slug = "epic-stations-tell-each-other-things"
+title = "Stations tell each other things"
+description = "Events ride redis-broker from Story 20.2."
+covers = ["STEWRD-REQ-17", "STEWRD-REQ-18", "STEWRD-REQ-19", "STEWRD-REQ-20", "UNIFY-CAP-10", "UNIFY-CAP-8"]
+after = [{ epic = 20, needs = "24.1 waits on 20.2" }]
+
+[[epic]]
+id = 25
+slug = "epic-failure-stays-contained"
+title = "Failure stays contained"
+description = "Each invariant has a test that fails with the mechanism absent (canopy:AD-15)."
+covers = ["STEWRD-REQ-26", "STEWRD-REQ-27", "STEWRD-REQ-28", "STEWRD-REQ-29", "UNIFY-CAP-10"]
+after = [{ epic = 18, needs = "25.3 waits on 18.1" }]
+
+[[epic]]
+id = 26
+slug = "epic-access-secrets-and-flags"
+title = "Access, secrets, and flags"
+description = "Access, secrets, and flags"
+covers = ["STEWRD-REQ-31", "STEWRD-REQ-32", "STEWRD-REQ-33", "STEWRD-REQ-34", "UNIFY-CAP-12", "UNIFY-CAP-13"]
+after = [{ epic = 18, needs = "26.1 waits on 18.2" }]
+
+[[epic]]
+id = 27
+slug = "epic-schema-change-is-governed"
+title = "Schema change is governed"
+description = "HARD: S-19.1 (canopy:FR-9b) before any story here that revokes app-role DDL."
+covers = ["STEWRD-REQ-21", "STEWRD-REQ-22", "STEWRD-REQ-23", "STEWRD-REQ-24", "STEWRD-REQ-25", "UNIFY-CAP-9"]
+after = [{ epic = 19, needs = "27.2 waits on 19.1" }]
+
+[[epic]]
+id = 28
+slug = "epic-scribe-s-graph-outlives-a-file"
+title = "Scribe's graph outlives a file"
+description = "Scribe's graph outlives a file"
+covers = ["STEWRD-REQ-35", "STEWRD-REQ-36", "UNIFY-CAP-14"]
+
+[[epic]]
+id = 30
+slug = "epic-the-old-console-is-gone"
+title = "The old console is gone"
+description = "canopy:FR-6 inventory is done."
+covers = ["STEWRD-REQ-6", "STEWRD-REQ-7", "UNIFY-CAP-2"]
+after = [{ epic = 20, needs = "30.1 waits on 20.1" }, { epic = 21, needs = "30.1 waits on 21.5" }]
+
+[[epic]]
+id = 31
+slug = "epic-non-module-suite-pieces-install-by-class"
+title = "Non-module suite pieces install by class"
+description = "Spec binding."
+covers = ["STEWRD-CAP-27", "STEWRD-CAP-28", "STEWRD-CAP-29"]
+after = [{ epic = 15, needs = "31.2 waits on 15.1" }]
+
+[[epic]]
+id = 32
+slug = "epic-one-plugin-api-for-eight-stations"
+title = "One plugin API for eight stations"
+description = "Canopy Epics 18–30 do not implement CAP-18."
+covers = ["UNIFY-CAP-18"]
+
+[[epic]]
+id = 34
+slug = "epic-one-query-plane"
+title = "One query plane (CAP-19)"
+description = "Canopy residual after CAP-1..18 closeout."
+covers = ["UNIFY-CAP-19"]
+
+[[epic]]
+id = 35
+slug = "epic-cluster-requires-mcp-host"
+title = "Cluster requires mcp-host (spec-mcp-era-isolation CAP-4)"
+description = "Slice 1 shipped the bridge."
+covers = ["STEWRD-CAP-70"]
+
+[[epic]]
+id = 36
+slug = "epic-lane-3-vizro-over-the-estate-cache"
+title = "Lane 3 Vizro over the estate cache"
+description = "Canopy residual after CAP-19."
+covers = ["UNIFY-CAP-19"]
+after = [{ epic = 34, needs = "36.1 waits on 34.2" }]
+
+[[epic]]
+id = 38
+slug = "epic-factory-stdio-mcp-translator"
+title = "Factory stdio MCP translator (spec-mcp-factory-stdio-translator)"
+description = "Retroactive."
+covers = ["STEWRD-CAP-71", "STEWRD-CAP-72"]
+
+[[epic]]
+id = 39
+slug = "epic-the-bmad-suite-metapackage"
+title = "The bmad-suite metapackage (spec-bmad-suite-metapackage)"
+description = "Retroactive decomposition."
+covers = ["STEWRD-CAP-40", "STEWRD-CAP-41", "STEWRD-CAP-42", "STEWRD-CAP-43"]
+
+[[epic]]
+id = 40
+slug = "epic-red-team-criticals-verified-mint-durable-broker"
+title = "Red-team CRITICALs — verified mint, durable broker (spec-pyforge-unifying-strategy CAP-6 / CAP-11)"
+description = "Minted by `sprint-change-proposal-2026-09-02-red-team-critical.md` after the 2026-09-02 adversarial review (`research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md`) found two shipped CRITICALs."
+covers = ["UNIFY-CAP-11", "UNIFY-CAP-8", "UNIFY-CAP-12", "UNIFY-CAP-6"]
+
+[[epic]]
+id = 41
+slug = "epic-data-safety"
+title = "Data safety (CAP-9 / CAP-10 / CAP-19)"
+description = "Backups, the plane's process boundary, governed Scribe DDL, verified broker TLS."
+covers = ["UNIFY-CAP-21"]
+
+[[epic]]
+id = 42
+slug = "epic-agent-and-bus-containment"
+title = "Agent and bus containment (CAP-4 / CAP-8 / CAP-11 / CAP-12)"
+description = "Transport authorization, per-subject limits, real delivery semantics with a deployed consumer, Celery hardening, namespaced roles."
+covers = []
+after = [{ epic = 40, needs = "42.1 waits on 40.1; 42.2 waits on 40.2; 42.3 waits on 40.2; 42.4 waits on 40.2; 42.5 waits on 40.1" }]
+
+[[epic]]
+id = 43
+slug = "epic-contracts-and-the-document"
+title = "Contracts and the document (CAP-6 / CAP-10 / Dream)"
+description = "A readable Dream, a versioned station API, no self-call, CD by digest, one interpreter story."
+covers = []
+
+[[epic]]
+id = 44
+slug = "epic-cutover-to-python-foundry"
+title = "Cutover to python-foundry (spec-python-foundry-cutover fnd:CAP-1 fnd:CAP-2 fnd:CAP-3 fnd:CAP-4 fnd:CAP-5 fnd:CAP-6 fnd:CAP-7 fnd:CAP-8 fnd:CAP-9 fnd:CAP-10)"
+description = "Capabilities reach `rxm7706/python-foundry` (B) one at a time, each by the mode its capability-ledger row names — `rebuild`, `retire`, `A-only` or `B-only` (`fnd:CAP-2`); nothing is moved and nothing is folded."
+covers = ["CUTOVR-CAP-1", "CUTOVR-CAP-2", "CUTOVR-CAP-3", "CUTOVR-CAP-10", "CUTOVR-CAP-9", "CUTOVR-CAP-4", "CUTOVR-CAP-5", "CUTOVR-CAP-8", "CUTOVR-CAP-6", "CUTOVR-CAP-7"]
+after = [{ epic = 14, needs = "44.5 waits on 14.9" }]
+
+[[epic]]
+id = 45
+slug = "epic-eval-quality-joins-the-suite-and-the-reviewer-ge"
+title = "eval-quality joins the suite and the reviewer gets measured (spec-bmad-eval-quality CAP-1 CAP-2)"
+description = "`eval-quality` (bmad-code-org) becomes a `bmad-suite` member the suite's way, and one Behavioral Evaluation Contract proves — with a planted `file:line` defect and a catch rate — that the review layer bmad-loop relies on actually looks."
+covers = ["STEWRD-CAP-7", "STEWRD-CAP-8"]
+
+[[epic]]
+id = 46
+slug = "epic-the-bmad-suite-is-wielded-by-the-fleet"
+title = "The bmad-suite is wielded by the fleet (spec-bmad-suite-lifecycle CAP-1..8)"
+description = "Spec binding."
+covers = ["STEWRD-CAP-15", "STEWRD-CAP-21", "STEWRD-CAP-30", "STEWRD-CAP-31", "STEWRD-CAP-32", "STEWRD-CAP-33", "STEWRD-CAP-34", "STEWRD-CAP-35", "STEWRD-CAP-37"]
+after = [{ epic = 14, needs = "46.10 waits on 14.10" }]
+
+[[epic]]
+id = 47
+slug = "epic-the-bmad-estate-is-cutover-ready"
+title = "The BMAD estate is cutover-ready (spec-bmad-suite-lifecycle CAP-9)"
+description = "Spec binding."
+covers = ["STEWRD-CAP-38"]
+after = [{ epic = 14, needs = "47.5 waits on 14.9" }, { epic = 30, needs = "47.5 waits on 30.2" }]
+
+[[epic]]
+id = 48
+slug = "epic-the-chain-tells-the-truth"
+title = "The chain tells the truth (spec-pyforge-unifying-strategy Residual 2026-09-09)"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 49
+slug = "epic-shipped-becomes-in-effect"
+title = "Shipped becomes in effect (spec-pyforge-unifying-strategy — the realization gate)"
+description = "Spec binding."
+covers = ["STEWRD-CAP-54"]
+
+[[epic]]
+id = 50
+slug = "epic-object-storage-is-consumable-without-pyforge-ope"
+title = "Object storage is consumable, without pyforge operating it (spec-platform-object-storage-kind)"
+description = "Minted 2026-09-10 via `bmad-correct-course` (`sprint-change-proposal-2026-09-10-ad-1-object-storage-exception.md`, seeded from `docs/dreams/platform-object-storage-kind.md`)."
+covers = ["STEWRD-CAP-96"]
+
+[[epic]]
+id = 51
+slug = "epic-postgresql-and-redis-become-consumable-without-p"
+title = "PostgreSQL and Redis become consumable, without pyforge mandating self-hosting"
+description = "Minted 2026-09-11 via `bmad-correct-course` (`sprint-change-proposal-2026-09-11-ad-1-datastores-exception.md`, seeded from `docs/dreams/platform-datastores-consumed-not-self-hosted.md`, the direct follow-up Epic 50's own Non-goals left open — that effort scoped itself to object storage only)."
+covers = []
+
+[[epic]]
+id = 52
+slug = "epic-the-last-two-suite-skips-become-an-authoring-pat"
+title = "The last two suite skips become an authoring path and an isolated sidecar"
+description = "Minted 2026-09-13 from `docs/dreams/suite-scaffold-and-mybmad-sidecar.md`."
+covers = []
+
+[[epic]]
+id = 53
+slug = "epic-intelligence-hub-realization"
+title = "Intelligence Hub realization (spec-intelligence-hub hub:CAP-1..4)"
+description = "Minted 2026-09-13 from `docs/dreams/intelligence-hub.md` / `spec-intelligence-hub` after D4 (Non-goals vs adopt-anytime later-caps)."
+covers = []
+
+[[epic]]
+id = 54
+slug = "epic-foundry-kernel-regenerate"
+title = "Foundry kernel regenerate (spec-foundry-regenerate-not-fold fnr:CAP-1..5 / fnd:CAP-11)"
+description = "Minted 2026-09-13 from `docs/dreams/foundry-regenerate-not-fold.md`."
+covers = []
+
+[[epic]]
+id = 55
+slug = "epic-foundry-capability-ledger"
+title = "Foundry capability ledger (spec-foundry-capability-ledger fcl:CAP-1..3)"
+description = "Minted 2026-09-13 from `docs/dreams/foundry-capability-ledger.md`."
+covers = []
+after = [{ epic = 54, needs = "55.1 waits on 54.1" }]
+
+[[epic]]
+id = 56
+slug = "epic-platform-dev-boots-the-local-leaf"
+title = "platform-dev boots the local leaf (spec-platform-dev-boots-local pdl:CAP-1)"
+description = "Minted 2026-09-13 from `docs/dreams/platform-dev-boots-local.md`."
+covers = []
+
+[[epic]]
+id = 57
+slug = "epic-one-pixi-env-for-the-platform-image"
+title = "One pixi env for the platform image (spec-platform-image-one-pixi-env)"
+description = "Retroactive."
+covers = ["STEWRD-CAP-91", "STEWRD-CAP-92", "STEWRD-CAP-93"]
+
+[[epic]]
+id = 58
+slug = "epic-the-mcp-host-sidecar-hosts-real-station-tools"
+title = "The mcp-host sidecar hosts real station tools (spec-mcp-host-real-station-tools)"
+description = "Retroactive."
+covers = ["STEWRD-CAP-73", "STEWRD-CAP-74", "STEWRD-CAP-75"]
+
+[[epic]]
+id = 59
+slug = "epic-one-name-one-job"
+title = "One name, one job (spec-vocabulary-one-name-one-job CAP-1..8)"
+description = "Minted 2026-09-15 from `docs/dreams/vocabulary-one-name-one-job.md` after the operator accepted Q1–20."
+covers = ["STEWRD-CAP-132", "STEWRD-CAP-133", "STEWRD-CAP-135", "STEWRD-CAP-136", "STEWRD-CAP-137", "STEWRD-CAP-138"]
+
+[[epic]]
+id = 60
+slug = "epic-estate-bmad-catalog"
+title = "Estate BMAD catalog (spec-self-hosted-bmad-marketplace CAP-1..7)"
+description = "Minted 2026-09-15 from `docs/dreams/self-hosted-bmad-marketplace.md` after the operator approved Q1–7."
+covers = ["STEWRD-CAP-117", "STEWRD-CAP-118", "STEWRD-CAP-119", "STEWRD-CAP-120", "STEWRD-CAP-123"]
+
+[[epic]]
+id = 61
+slug = "epic-work-passports-and-dated-extracts"
+title = "Work passports and dated extracts (spec-work-passports-dated-extracts CAP-1..7)"
+description = "Minted 2026-09-15 from `docs/dreams/work-passports-dated-extracts.md` after the operator approved Q1–6."
+covers = ["STEWRD-CAP-139", "STEWRD-CAP-140", "STEWRD-CAP-141", "STEWRD-CAP-142", "STEWRD-CAP-143"]
+
+[[epic]]
+id = 62
+slug = "epic-published-measure-catalog"
+title = "Published measure catalog (spec-build-league-scorecard CAP-1..4)"
+description = "Minted 2026-09-15 from `docs/dreams/build-league-scorecard.md` after the operator approved the eight already-counted signals and required on/off/ archived config."
+covers = ["STEWRD-CAP-44", "STEWRD-CAP-45", "STEWRD-CAP-46"]
+
+[[epic]]
+id = 63
+slug = "epic-the-guild-environment-pyforge-guild-is-the-defau"
+title = "The Guild environment — `pyforge-guild` is the default for every agent (spec-pyforge-steward CAP-5)"
+description = "Minted 2026-09-16 Dream-append-first from `docs/dreams/pyforge-steward.md` § *2026-09-16 — The Guild environment* (no new Dream file, no satellite Spec; `spec-one-chain-per-station` CAP-1)."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-152"]
+
+[[epic]]
+id = 64
+slug = "epic-frame-draft-re-grounding-at-frame-spec-28-d7213c"
+title = "Frame draft re-grounding at frame-spec#28 `d7213c1` / #29 `4596579` (spec-pyforge-steward CAP-6)"
+description = "Minted 2026-09-16 Dream-append-first from `docs/dreams/pyforge-steward.md` § *2026-09-16 — Frame draft re-grounding*; Frames remain `spec-intelligence-hub` CAP-2's subject (Epic 53 shipped the adoption 09-13/14)."
+covers = ["STEWRD-CAP-6"]
+
+[[epic]]
+id = 65
+slug = "epic-the-estate-sprint-ledger-query-engine"
+title = "The estate sprint-ledger query engine (spec-pyforge-steward CAP-146..149; partially CAP-140)"
+description = "Minted 2026-09-19 at the review of PR #1507 (a parallel session): the session had appended this as Story 63.5 under Epic 63 \"The Guild environment\", which it has nothing to do with, under a standalone Dream + Spec carrying `fold-exemption: cross-station-seam`."
+covers = ["STEWRD-CAP-146", "STEWRD-CAP-147", "STEWRD-CAP-148", "STEWRD-CAP-149", "STEWRD-CAP-150"]
+
+[[epic]]
+id = 67
+slug = "epic-the-estate-consolidates-one-laptop-sbom-one-cont"
+title = "The estate consolidates — one laptop SBOM, one control plane, one instruction surface (spec-python-foundry-cutover fnd:CAP-12..15)"
+description = "Minted 2026-09-25 from `docs/dreams/pyforge-unifying-strategy.md` § *Where next* → *Consolidation — 2026-09-25*, which folds PRs #1563 / #1564 / #1576 and the BMAD-method whitepaper (`research/technical-pyforge-unifying-strategy-bmad-method-whitepaper-2026-09-25.md`)."
+covers = ["STEWRD-CAP-5", "CUTOVR-CAP-12", "CUTOVR-CAP-13", "CUTOVR-CAP-14", "CUTOVR-CAP-15", "CUTOVR-CAP-7"]
+
+[[epic]]
+id = 68
+slug = "epic-housekeeping-that-does-not-leak-and-a-gate-journ"
+title = "Housekeeping that does not leak, and a gate journal that names what was pushed (spec-pyforge-steward CAP-155..156)"
+description = "Minted 2026-09-27 from the Dream entry \"housekeeping that leaks, and a gate that re-checks what `main` already checked\": landing marshal 56.1 and resyncing the loop homes found `.steward/workspace-archive/` at 75 GB (every archive carries `.pixi/envs`), a fleet `workspace clean` that stops at — and silently drops — the first record whose branch is gone, a `pre-push` gate that ran the ~10-minute preflight eight times for pushes carrying nothing `main` lacked, and a skip journal that names the checked-out branch instead of what was pushed."
+covers = ["STEWRD-CAP-155", "STEWRD-CAP-156"]
+
+[[epic]]
+id = 66
+slug = "epic-lint-types-and-the-pre-push-gate-are-checks-not"
+title = "Lint, types and the pre-push gate are checks, not prose (spec-pyforge-steward CAP-153..154)"
+description = "Minted 2026-09-20 (evening) from the Dream entry of the same name: two `TODO:` lines had stood in `AGENTS.md`'s managed block since 2026-09-04 because they were prose, never a Story."
+covers = ["STEWRD-CAP-153", "STEWRD-CAP-154"]
+after = [{ epic = 68, needs = "66.3 waits on 68.2" }]
+
+[[epic]]
+id = 69
+slug = "epic-an-archive-only-for-work-that-has-not-landed"
+title = "An archive only for work that has not landed (spec-pyforge-steward CAP-157)"
+description = "Minted 2026-09-27 (evening) from the station Dream's entry of the same name, after the operator deleted the 25 archives a deep audit proved held nothing `main` lacked."
+covers = ["STEWRD-CAP-155", "STEWRD-CAP-157"]
+
+[[epic]]
+id = 70
+slug = "epic-steward-reads-origin-main-and-its-own-branches-b"
+title = "Steward reads `origin/main` and its own branches by their full refs (spec-pyforge-steward CAP-158)"
+description = "Minted 2026-09-27 (night) from the station Dream's entry of the same name."
+covers = ["STEWRD-CAP-107", "STEWRD-CAP-158"]
+
+[[epic]]
+id = 71
+slug = "epic-the-preflight-answers-in-under-a-minute"
+title = "The preflight answers in under a minute (spec-pyforge-steward CAP-159)"
+description = "Minted 2026-09-27 from the station Dream's entry of the same name."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 72
+slug = "epic-mason-s-skill-cell-is-two-skills-and-the-guild-a"
+title = "Mason's skill cell is two skills, and the Guild answers `pyforge mason` (spec-pyforge-steward CAP-160..161)"
+description = "Minted 2026-09-28 from the station Dream's entry of the same name — steward's two pieces of the operator's 2026-09-28 answers to the Mason Dream (`spec-pyforge-mason:CAP-29`, mason Epic 19)."
+covers = ["STEWRD-CAP-160", "STEWRD-CAP-161"]
+
+[[epic]]
+id = 73
+slug = "epic-the-session-check-reads-the-seed-check-it-asks"
+title = "The session check reads the seed check it asks (spec-pyforge-steward CAP-162)"
+description = "Minted 2026-09-28 (later) from the station Dream's entry of the same name: every `marshal factory dispatch` warned `MRS-DISP-049` because `steward session check` read `marshal seed check --json`'s kit at the top level of the seed check's `{verb, ok, result|error}` envelope (marshal FR-123) and named the resulting `KeyError` \"unparseable output\"."
+covers = ["STEWRD-CAP-162"]
+
+[[epic]]
+id = 74
+slug = "epic-the-object-storage-seam-gets-its-first-consumer"
+title = "The object-storage seam gets its first consumer (spec-pyforge-steward CAP-163)"
+description = "Minted 2026-09-28 (night) from the station Dream's entry of the same name and the operator's rulings of that date: Herald's deck exports are the seam's first consumer, and bytes never go in PostgreSQL."
+covers = ["STEWRD-CAP-163"]
+
+[[epic]]
+id = 75
+slug = "epic-steward-keys-reaches-github-enterprise-with-scop"
+title = "`steward keys` reaches GitHub Enterprise with scoped identities (spec-pyforge-steward CAP-164)"
+description = "Minted 2026-09-28 (night) from the station Dream's entry *Warden's fleet scan reaches GitHub Enterprise with host-scoped credentials the key inventory holds* and the operator's rulings of that date: the scan covers the enterprise fleet on GHE, and a fleet fix PR opens only after the operator approves that proposal."
+covers = ["STEWRD-CAP-164"]
+
+[[epic]]
+id = 76
+slug = "epic-the-one-flag-tree-can-say-what-the-flag-rule-nee"
+title = "The one flag tree can say what the flag rule needs (spec-feature-flag-governance CAP-5)"
+description = "Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (the Guild's Spec, `ready`, rule date 2026-09-28), whose *Who does the work* table gives CAP-5 to steward."
+covers = []
+after = [{ epic = 75, needs = "76.1 waits on 75.1" }]
+
+[[epic]]
+id = 77
+slug = "epic-the-console-s-specs-and-archived-pages-follow-th"
+title = "The console's specs and archived pages follow the retired tier and the archive (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`)."
+covers = []
+
+[[epic]]
+id = 78
+slug = "epic-two-platform-auth-controls-stop-failing-open"
+title = "Two platform auth controls stop failing open (security hotfix)"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date, found by the 2026-09-30 deferral burn-down."
+covers = []
+
+[[epic]]
+id = 79
+slug = "epic-the-session-check-and-the-dispatch-preamble-read"
+title = "The session check and the dispatch preamble read each other's real output"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date, found while dispatching Story 78.1."
+covers = ["STEWRD-CAP-5"]
+
+[[epic]]
+id = 80
+slug = "epic-the-chart-tests-run-in-platform-ci"
+title = "The chart tests run in Platform CI (deferral burn-down inflow)"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date and the operator's ruling of that date."
+covers = []
+
+[[epic]]
+id = 81
+slug = "epic-the-session-check-reads-a-declared-off-kit-layer"
+title = "The session check reads a declared-off kit layer as silent"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date (later) and the operator's ruling of that date."
+covers = ["STEWRD-CAP-162"]
+
+[[epic]]
+id = 82
+slug = "epic-the-session-check-s-kit-remedy-applies-the-kit"
+title = "The session check's kit remedy applies the kit"
+description = "Minted 2026-10-01 (evening) from the station Dream's entry of the same date and the operator's ruling to fix it now."
+covers = ["STEWRD-CAP-5"]
+
+[[epic]]
+id = 83
+slug = "epic-phase-2-of-the-deferral-burn-down-steward-s-high"
+title = "Phase 2 of the deferral burn-down: steward's high deferrals"
+description = "Minted 2026-10-02 from the station Dream's entry of the same date and the operator's ruling to start Phase 2 after the inflow wave."
+covers = ["STEWRD-CAP-1"]
+
+[[epic]]
+id = 84
+slug = "epic-phase-3-of-the-deferral-burn-down-steward-s-rule"
+title = "Phase 3 of the deferral burn-down: steward's ruled fixes"
+description = "Minted 2026-10-03 from the operator's Phase 3 rulings: steward's 7 fix rulings in four module bundles."
+covers = ["STEWRD-CAP-60"]
+
+[[epic]]
+id = 85
+slug = "epic-the-protected-refs-are-declared-once-and-no-sess"
+title = "The protected refs are declared once, and no session deletes what would orphan commits (spec-pyforge-steward CAP-165)"
+description = "Minted 2026-10-04 from the station Dream's entry of the same date."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-165"]
+
+[[epic]]
+id = 86
+slug = "epic-deploy-perimeter-fronts-the-asgi-application-it"
+title = "`deploy perimeter` fronts the ASGI application it is given (fix under CAP-114)"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (local host) and the operator's ruling \"go with option 1, local host\"."
+covers = ["STEWRD-CAP-114"]
+
+[[epic]]
+id = 87
+slug = "epic-the-platform-host-boots-without-the-optional-eng"
+title = "The platform host boots without the optional engines it mounts (fix under unifying CAP-10)"
+description = "Minted 2026-10-10 from the station Dream's two entries of that date (herald absent; host without Langflow) and the operator's rulings \"Yes, lazy import story\" and \"Host without langflow\"."
+covers = ["CUTOVR-CAP-12", "CUTOVR-CAP-13"]
+
+[[epic]]
+id = 88
+slug = "epic-the-preflight-runs-each-task-once-after-its-depe"
+title = "The preflight runs each task once, after its dependencies (fix under CAP-159)"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (preflight deps run twice) and the operator's ruling \"Mint both (Recommended)\"."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 89
+slug = "epic-a-killed-platform-ci-local-run-never-blocks-the"
+title = "A killed `platform-ci-local` run never blocks the next one (fix under CAP-152)"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (platform-ci-local lock outlives its run) and the operator's ruling \"yes mint the platform-ci-local lock fix story\"."
+covers = ["STEWRD-CAP-152"]
+
+[[epic]]
+id = 90
+slug = "epic-a-pytest-the-preflight-starts-never-inherits-ano"
+title = "A pytest the preflight starts never inherits another run's basetemp (fix under CAP-159)"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (preflight basetemp inherited) and the operator's ruling \"yes mint the steward preflight fix story\"."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 91
+slug = "epic-the-host-lists-its-station-portals-at-stations"
+title = "The host lists its station portals at `/stations/` (feature under unifying CAP-3)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (stations index) and the operator's ruling \"Keep 37.1; mint steward index (Recommended)\", confirmed the same day with \"lets do this\", which asks for a flag dark in production first, a Dream entry and the story's own review."
+covers = []
+
+[[epic]]
+id = 92
+slug = "epic-the-unsplit-redis-eviction-guard-proves-broker-l"
+title = "The unsplit-Redis eviction guard proves broker loss on every run (fix under unifying CAP-11)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (eviction guard flake) and the operator's ruling \"Mint steward fix story (Recommended)\"."
+covers = []
+
+[[epic]]
+id = 93
+slug = "epic-the-lint-gate-covers-the-django-portal-packages"
+title = "The lint gate covers the django portal packages, and its not-yet-clean list only shrinks (feature under CAP-153)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (django portal packages under lint-types) and the operator's ruling \"Gate all, clean herald (Recommended)\"."
+covers = ["STEWRD-CAP-153"]
+
+[[epic]]
+id = 94
+slug = "epic-no-platform-test-leaks-its-structlog-configurati"
+title = "No platform test leaks its structlog configuration into the next (fix under CAP-87)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (structlog configuration leak) and the operator's ask \"Do this task here: Stop test_oidc_identity leaking structlog config\"."
+covers = []
+
+[[epic]]
+id = 95
+slug = "epic-the-portal-packages-and-the-platform-target-pyth"
+title = "The portal packages and the platform target Python 3.14 (feature under CAP-153)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (Python 3.14 floor for the portal packages and the platform) and the operator's ask \"can we add a story to update to python 3.14 - configuration targets Python 3.12 on purpose: targeting 3.14 makes ruff\"."
+covers = []
+after = [{ epic = 93, needs = "95.1 waits on 93.1" }]
+
+[[epic]]
+id = 96
+slug = "epic-platform-ci-local-never-runs-a-stage-on-a-stale"
+title = "`platform-ci-local` never runs a stage on a stale env (fix under CAP-152)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (platform-ci-local syncs a stale env) and the operator's ask \"Do this task here: Make platform-ci-local sync a stale env\"."
+covers = ["STEWRD-CAP-152"]
+
+[[epic]]
+id = 97
+slug = "epic-the-not-yet-clean-ceiling-may-shrink-but-never-g"
+title = "The not-yet-clean ceiling may shrink but never grow (fix under CAP-153)"
+description = "Minted 2026-10-12 from the station Dream's entry of that date (the not-yet-clean ceiling may shrink) under the operator's standing direction \"keep going, merge and dispatch when green\", with failures fixed at once; the fix restores Story 93.1's stated design, so no new ruling."
+covers = []
+
+[[epic]]
+id = 98
+slug = "epic-station-tests-run-when-what-they-read-changes"
+title = "Station tests run when what they read changes (fix under CAP-159)"
+description = "Minted 2026-10-12 from the station Dream's entry of that date (station tests run when what they read changes) and the operator's ask \"Do this task here: Make steward-test run when lint_types or django pkgs change\"."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 99
+slug = "epic-every-ci-surface-the-operator-can-pause-is-decla"
+title = "Every CI surface the operator can pause is declared once, switched by one convention, visible in one place and judged (spec-pyforge-steward CAP-166)"
+description = "Minted 2026-10-12 from the station Dream's entry of that date (ci pause control plane), its plan `docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md`, and the operator's rulings Q1–Q8 (all the plan's recommended answers)."
+covers = ["STEWRD-CAP-166"]
+
+[[epic]]
+id = 100
+slug = "epic-the-estate-s-library-and-bmad-pins-move-on-one-p"
+title = "The estate's library and BMAD pins move on one policy-driven, measured, repeatable path (spec-pyforge-steward CAP-167)"
+description = "Minted 2026-10-13 from the station Dream's entry of that date (estate refresh) and its plan `docs/intake/estate-refresh/PLAN-2026-10-13.md`, whose recommended answers Q1–Q9 are the capability's assumptions until the operator overrides them."
+covers = ["STEWRD-CAP-13", "STEWRD-CAP-15", "STEWRD-CAP-167", "STEWRD-CAP-184"]
+
+[[epic]]
+id = 101
+slug = "epic-the-platform-ci-local-stubs-leak-no-process-and"
+title = "The `platform-ci-local` stubs leak no process, and the holder scan takes seconds (fix under CAP-152)"
+description = "Minted 2026-10-14 from the station Dream's entry of that date (platform-ci-local stub leak) and the operator's approval \"the platform-ci-local test stubs leak processes, and the holder scan is slow\"."
+covers = ["STEWRD-CAP-152"]
+
+[[epic]]
+id = 102
+slug = "epic-the-pages-deploy-workflow-is-steward-s-duct"
+title = "The Pages deploy workflow is steward's duct (spec-pyforge-steward CAP-168)"
+description = "Minted 2026-10-14 from the station Dream's Realization-log entry of 2026-10-13 (the Pages duct), the herald Dream's same-day lead entry (the Pages deployment, redesigned; M2), the brainstorm and design-thinking records of 2026-10-13 and the operator rulings of that day, via `bmad-spec` (CAP-168, FR-41; AD-4 amended)."
+covers = ["STEWRD-CAP-2", "STEWRD-CAP-166", "STEWRD-CAP-168"]
+
+[[epic]]
+id = 103
+slug = "epic-steward-s-ci-estate-and-environment-reports-say"
+title = "Steward's CI, estate and environment reports say what is true (fixes under CAP-166, CAP-167, CAP-5 and CAP-159; one CAP-159 feature)"
+description = "Minted 2026-10-14 from the station Dream's entry of that date (CI and estate follow-ups) and three open deferred-work rows, each found by a story that landed that day: `DW-steward-101-1-1` (`steward ci status` has no row for the `PAUSE_ALL_CI` master switch), `DW-steward-100-7-2` (`estate reconcile` commits whatever the network-dependent bmad-suite generator writes) and `DW-doctor-47-1-1` (`pyforge-ci` is called stdlib-only, but `spec-kit` brings `jsonschema` and `pyyaml`)."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-167"]
+
+[[epic]]
+id = 104
+slug = "epic-the-cfe-regression-lane-runs-when-what-its-tests"
+title = "The CFE regression lane runs when what its tests load changes (fix under spec-pyforge-steward CAP-159; no CAP)"
+description = "Minted and fixed 2026-10-14 from the station Dream's Realization log entry of the same date."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 105
+slug = "epic-the-preflight-never-runs-two-docs-site-lanes-at"
+title = "The preflight never runs two docs-site lanes at once (fix under spec-pyforge-steward CAP-159; no CAP)"
+description = "Minted 2026-10-15 from the station Dream's Realization log entry of the same date (the preflight runs two docs-site lanes at once)."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 106
+slug = "epic-the-two-mypy-lanes-keep-separate-caches"
+title = "The two `mypy` lanes keep separate caches (fix under spec-pyforge-steward CAP-159; no CAP)"
+description = "Minted 2026-10-16 from the station Dream's Realization log entry of the same date."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 107
+slug = "epic-the-preflight-refuses-a-stranded-lane-and-its-se"
+title = "The preflight refuses a stranded lane, and its serial reference resolves under pixi (fix under spec-pyforge-steward CAP-159; no CAP)"
+description = "Minted 2026-10-16 from the station Dream's Realization log entry of the same date (a selected lane strands its dependency)."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 108
+slug = "epic-estate-reconcile-and-ci-status-report-what-happe"
+title = "`estate reconcile` and `ci status` report what happened (fixes under spec-pyforge-steward CAP-167 and CAP-166; no CAP)"
+description = "Minted 2026-10-17 from the station Dream's Realization log entry of the same date (reconcile's env matrix never regenerates, and a retired row reads paused by the master)."
+covers = ["STEWRD-CAP-166", "STEWRD-CAP-167"]
+
+[[epic]]
+id = 109
+slug = "epic-the-reset-bmad-marketplace-is-a-skill-store-on-t"
+title = "The reset BMAD marketplace is a skill store on the catalog engine (spec-pyforge-steward CAP-169..CAP-173)"
+description = "Minted 2026-10-21 from the station Dream's realization-log entry of the same date."
+covers = ["STEWRD-CAP-169", "STEWRD-REQ-44", "STEWRD-REQ-46", "STEWRD-REQ-43", "STEWRD-REQ-45"]
+
+[[epic]]
+id = 110
+slug = "epic-the-steward-prd-s-first-31-frs-name-the-capabili"
+title = "The steward PRD's first 31 FRs name the capabilities the Spec carries"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (FR-1..FR-31 never got their arrows), at the operator's ruling \"Do rows 1-5 in one PR\"."
+covers = ["STEWRD-REQ-1", "STEWRD-REQ-10", "STEWRD-REQ-12", "STEWRD-REQ-13", "STEWRD-REQ-14", "STEWRD-REQ-15", "STEWRD-REQ-16", "STEWRD-REQ-17", "STEWRD-REQ-18", "STEWRD-REQ-2", "STEWRD-REQ-4", "STEWRD-REQ-5", "STEWRD-REQ-6", "STEWRD-REQ-8"]
+
+[[epic]]
+id = 111
+slug = "epic-the-steward-spec-s-capability-text-is-whole-agai"
+title = "The steward Spec's capability text is whole again, and the foundry inherits the amended rule (spec-one-chain-per-station CAP-5 amended, CAP-7)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit."
+covers = ["STEWRD-CAP-1", "CAPBLT-CAP-2", "REGEN-CAP-5", "STEWRD-CAP-100", "STEWRD-CAP-101", "STEWRD-CAP-102", "STEWRD-CAP-121", "STEWRD-CAP-122", "STEWRD-CAP-125", "STEWRD-CAP-126", "STEWRD-CAP-134", "STEWRD-CAP-144", "STEWRD-CAP-145", "STEWRD-CAP-165", "STEWRD-CAP-166", "STEWRD-CAP-25", "STEWRD-CAP-36", "STEWRD-CAP-47", "STEWRD-CAP-49", "STEWRD-CAP-50", "STEWRD-CAP-51", "STEWRD-CAP-52", "STEWRD-CAP-67", "STEWRD-CAP-68", "STEWRD-CAP-81", "STEWRD-CAP-82", "STEWRD-CAP-83", "STEWRD-CAP-84", "STEWRD-CAP-85", "STEWRD-CAP-94", "STEWRD-CAP-95", "STEWRD-CAP-97", "STEWRD-CAP-98", "STEWRD-CAP-99"]
+
+[[epic]]
+id = 112
+slug = "epic-the-platform-ci-test-job-s-budget-covers-a-slow"
+title = "The Platform CI `test` job's budget covers a slow mirror (spec-pyforge-steward CAP-174 / FR-48)"
+description = "Minted 2026-10-26 from the station Dream's Realization log entry of the same date."
+covers = ["STEWRD-CAP-174", "STEWRD-REQ-47"]
+
+[[epic]]
+id = 113
+slug = "epic-steward-s-planning-artifacts-fit-the-one-chain-s"
+title = "Steward's planning artifacts fit the one-chain shape (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-10-26 from the station Dream's Realization log entry of the same date (planning artifacts outside the one-chain shape), on the 2026-10-26 re-audit of the one-chain rule (main `97c8211773`)."
+covers = []
+
+[[epic]]
+id = 115
+slug = "epic-the-archived-steward-dreams-live-in-one-archive"
+title = "The archived steward Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 114
+slug = "epic-every-pre-rule-steward-runtime-capability-sits-b"
+title = "Every pre-rule steward runtime capability sits behind a kill switch (8 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8): every capability the flag inventory reads as reachable at runtime and minted before the rule date sits behind one flag that defaults ON in every environment, a kill switch (spec-feature-flag-governance CAP-7; Q6 one flag per CAP; Q3 a flag-off verb stays listed and refuses with the usage code)."
+covers = ["STEWRD-CAP-4", "STEWRD-CAP-6", "STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-114", "STEWRD-CAP-154", "STEWRD-CAP-158"]
+
+[[epic]]
+id = 116
+slug = "epic-the-absorbed-steward-spec-folders-live-in-one-ar"
+title = "The absorbed steward Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 118
+slug = "epic-an-nkp-cluster-with-the-data-science-pack-runs-f"
+title = "An NKP cluster with the data-science pack runs from one tracked config (spec-pyforge-steward CAP-176..CAP-178 / FR-50..FR-52)"
+description = "Minted 2026-10-31 from the station Dream's section of the same date (Nebari hosted: NKP on kind, then Hetzner, with the data-science pack) and the operator's four rulings of 2026-10-31: local kind first and Hetzner second; nebi-pack in from day one; the chain on this Dream; the monorepo as the GitOps source on a `nic`-written branch, never `main`."
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-3", "STEWRD-CAP-56", "STEWRD-CAP-62", "STEWRD-CAP-65", "STEWRD-CAP-129", "STEWRD-CAP-176", "STEWRD-CAP-177", "STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-51", "STEWRD-REQ-50"]
+
+[[epic]]
+id = 119
+slug = "epic-a-start-tool-does-the-work-it-names"
+title = "A start tool does the work it names (spec-pyforge-unifying-strategy CAP-20 / canopy:FR-51)"
+description = "Minted 2026-11-06 from the Realization log entry of that date on `docs/dreams/pyforge-unifying-strategy.md` and the operator's four rulings: all seven faces, laptop stack first, dispatch gated, the verb list accepted."
+covers = ["UNIFY-CAP-20"]
+after = [{ epic = 21, needs = "119.1 waits on 21.6" }]
+
+[[epic]]
+id = 120
+slug = "epic-the-cutover-contract-says-what-the-operator-rule"
+title = "The cutover contract says what the operator ruled on 2026-11-10 (spec-python-foundry-cutover fnd:CAP-2..5 fnd:CAP-8 fnd:CAP-9 fnd:CAP-11 fnd:CAP-14 / spec-foundry-regenerate-not-fold fnr:CAP-1..5 / spec-foundry-capability-ledger fcl:CAP-1..3)"
+description = "Minted 2026-11-10 from the Realization-log entries of that date on `docs/dreams/pyforge-unifying-strategy.md` (the operator's four rulings after the cutover-readiness audit, the addendum and the second addendum, \"Accept all, run mint\") and the steward Dream's 2026-11-10 section."
+covers = ["STEWRD-CAP-6", "STEWRD-CAP-53", "CAPBLT-CAP-1", "CAPBLT-CAP-3", "REGEN-CAP-1", "REGEN-CAP-2", "REGEN-CAP-3", "REGEN-CAP-4", "CUTOVR-CAP-11"]
+
+[[epic]]
+id = 121
+slug = "epic-the-cutover-control-plane-tells-the-truth-one-ge"
+title = "The cutover control plane tells the truth: one generated ledger, one writer lock (spec-python-foundry-cutover fnd:CAP-8 fnd:CAP-9 / spec-foundry-capability-ledger fcl:CAP-1 fcl:CAP-2)"
+description = "Minted 2026-11-10 with Epic 120 from the same Dream entries."
+covers = ["CAPBLT-CAP-1"]
+after = [{ epic = 120, needs = "121.1 waits on 120.1, 120.2; 121.3 waits on 120.2; 121.4 waits on 120.1; 121.7 waits on 120.3, 120.5" }]
+
+[[epic]]
+id = 123
+slug = "epic-the-steward-suite-is-an-oracle-a-second-root-can"
+title = "The steward suite is an oracle a second root can run (spec-pyforge-steward CAP-181, CAP-182)"
+description = "Minted 2026-11-10 with Epic 122 from the same Dream section."
+covers = ["STEWRD-CAP-167", "STEWRD-CAP-181", "STEWRD-CAP-182", "STEWRD-REQ-54", "STEWRD-REQ-55"]
+after = [{ epic = 120, needs = "123.1 waits on 120.5" }, { epic = 121, needs = "123.1 waits on 121.1, 121.2, 121.3, 121.6, 121.7; 123.2 waits on 121.2" }]
+
+[[epic]]
+id = 124
+slug = "epic-the-shared-surfaces-carry-what-every-station-s-c"
+title = "The shared surfaces carry what every station's cutover-readiness work needs (spec-pyforge-steward CAP-153, CAP-175; spec-pyforge-unifying-strategy CAP-4, CAP-14, CAP-16)"
+description = "Minted 2026-11-10 with Epics 122 and 123."
+covers = ["STEWRD-CAP-153", "STEWRD-CAP-175"]
+after = [{ epic = 120, needs = "124.2 waits on 120.5" }, { epic = 121, needs = "124.1 waits on 121.4; 124.2 waits on 121.1, 121.2, 121.3, 121.6, 121.7" }, { epic = 123, needs = "124.2 waits on 123.1, 123.2, 123.3" }]
+
+[[epic]]
+id = 29
+slug = "epic-every-03-station-is-five-tiers"
+title = "Every 03 station is five tiers"
+description = "Every 03 station is five tiers"
+covers = ["STEWRD-REQ-37", "STEWRD-REQ-38", "STEWRD-REQ-39", "UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = [{ epic = 21, needs = "29.2 waits on 21.4" }, { epic = 22, needs = "29.2 waits on 22.1" }, { epic = 121, needs = "29.5 waits on 121.2" }, { epic = 124, needs = "29.5 waits on 124.5" }]
+
+[[epic]]
+id = 122
+slug = "epic-the-steward-spec-says-what-the-code-does"
+title = "The steward Spec says what the code does (spec-pyforge-steward CAP-179, CAP-180; the markers and text of existing capabilities)"
+description = "Minted 2026-11-10 by the cutover-readiness mint (steward-station unit, after the control-plane unit's Epics 120 and 121) from the station Dream's section of that date (*Cutover readiness: the steward Spec, suite and shared surfaces tell the truth*) and the operator's rulings of 2026-11-10 with their two addenda (\"Accept all, run mint\")."
+covers = ["STEWRD-CAP-2", "STEWRD-CAP-4", "STEWRD-CAP-5", "STEWRD-CAP-6", "STEWRD-CAP-7", "STEWRD-CAP-26", "STEWRD-CAP-43", "STEWRD-CAP-46", "STEWRD-CAP-53", "STEWRD-CAP-146", "STEWRD-CAP-153", "STEWRD-CAP-159", "STEWRD-CAP-161", "STEWRD-CAP-166", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-179", "STEWRD-CAP-180", "STEWRD-CAP-181", "STEWRD-CAP-182", "STEWRD-CAP-169", "STEWRD-CAP-170", "STEWRD-CAP-172", "STEWRD-CAP-173", "STEWRD-CAP-174", "STEWRD-REQ-53", "STEWRD-REQ-52"]
+after = [{ epic = 29, needs = "122.5 waits on 29.5" }, { epic = 120, needs = "122.1 waits on 120.1, 120.2, 120.3, 120.4, 120.5; 122.4 waits on 120.5; 122.5 waits on 120.5" }, { epic = 121, needs = "122.2 waits on 121.2; 122.3 waits on 121.2; 122.4 waits on 121.1, 121.2, 121.3, 121.6, 121.7; 122.5 waits on 121.1, 121.2, 121.6, 121.7" }, { epic = 123, needs = "122.2 waits on 123.2, 123.3; 122.3 waits on 123.1, 123.2, 123.3; 122.5 waits on 123.1, 123.2, 123.3" }, { epic = 124, needs = "122.4 waits on 124.2, 124.3; 122.5 waits on 124.1, 124.2, 124.3, 124.4" }]
+
+[[epic]]
+id = 37
+slug = "epic-five-tier-roster-drain"
+title = "Five-tier roster drain"
+description = "The eight 03 stations are complete."
+covers = ["UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = [{ epic = 29, needs = "37.1 waits on 29.3" }]
+
+[[epic]]
+id = 33
+slug = "epic-steward-owns-its-skill-persona-and-one-portal-jo"
+title = "Steward owns its skill, persona, and one portal job"
+description = "Steward Epic 29 proved the SKF+persona *shape* and the five-tier reporter."
+covers = ["STEWRD-REQ-10", "UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = [{ epic = 19, needs = "33.2 waits on 19.2" }, { epic = 29, needs = "33.1 waits on 29.3" }, { epic = 32, needs = "33.1 waits on 32.1" }]
+
+[[epic]]
+id = 125
+slug = "epic-the-preflight-answers-on-the-laptop-it-is-docume"
+title = "The preflight answers on the laptop it is documented for (spec-pyforge-steward CAP-175)"
+description = "Minted 2026-11-17 from the station Dream's entry of the same date, *the laptop preflight*, on the operator's ruling (\"why cant we fix all the underlying issues?\", \"Same PR\")."
+covers = ["STEWRD-CAP-175"]
+
+[[epic]]
+id = 126
+slug = "epic-macos-is-a-first-class-development-host"
+title = "macOS is a first-class development host (spec-pyforge-steward CAP-175, CAP-5)"
+description = "Minted 2026-11-18 from the station Dream's entry of the same date on the operator ruling of 2026-11-18: \"THIS MACHINE WILL BE A FIRST CLASS DEVELOPMENT HOST -- JUST FIX ALL THE DEFERRED ROW ITEMS NOW.."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+
+[[epic]]
+id = 127
+slug = "epic-the-corridor-s-records-live-in-the-platform-s-da"
+title = "The corridor's records live in the platform's database (spec-pyforge-steward CAP-139, CAP-141, CAP-143)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator ruling of 2026-11-21 on `DW-steward-126-3-1`: \"Platform host\"."
+covers = ["STEWRD-CAP-139", "STEWRD-CAP-141", "STEWRD-CAP-143"]
+
+[[epic]]
+id = 128
+slug = "epic-the-platform-suite-runs-on-a-macos-laptop"
+title = "The platform suite runs on a macOS laptop (spec-pyforge-steward CAP-175, CAP-5)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator, 2026-11-21: \"why - The platform suite and its mypy step, which can't run on this Mac, cant we fix this\"."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+
+[[epic]]
+id = 129
+slug = "epic-a-killed-test-run-leaves-no-stand-in-server-behi"
+title = "A killed test run leaves no stand-in server behind (spec-pyforge-steward CAP-175)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator, 2026-11-21: \"Yes, fix it here\"."
+covers = ["STEWRD-CAP-175"]
+
+[[epic]]
+id = 130
+slug = "epic-the-changes-page-has-its-input-and-the-marketpla"
+title = "The changes page has its input, and the marketplace wears the site's theme (spec-pyforge-steward CAP-168, CAP-171)"
+description = "Minted 2026-11-22 from the station Dream's entry of the same date on the operator, 2026-11-22: \"Wire Up the input\"; dark by default; one PR."
+covers = ["STEWRD-CAP-168", "STEWRD-CAP-171", "STEWRD-REQ-44", "STEWRD-REQ-8"]
+
+[[epic]]
+id = 131
+slug = "epic-playwright-s-browsers-come-from-pixi"
+title = "Playwright's browsers come from pixi (spec-pyforge-steward CAP-5)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator ruling of 2026-11-21: \"first Write it up as a Dream entry and a Story, so it's planned but not built yet."
+covers = ["STEWRD-CAP-5"]
+
+[[epic]]
+id = 132
+slug = "epic-the-flip-s-loop-guard-reads-the-state-bmad-loop"
+title = "The flip's loop guard reads the state bmad-loop writes (spec-python-foundry-cutover fnd:CAP-8)"
+description = "Minted 2026-11-24 from the station Dream's entry of the same date on the operator rulings of 2026-11-24: \"documentation update and verification - we want to ensure all documents are up to date accurate and verfied to be current\", \"do a deep code, .md, github pages content review across the entire repo\", and, on the review's findings, \"Docs and high code\"."
+covers = []
+
+[[epic]]
+id = 133
+slug = "epic-the-review-s-lower-severity-defects-are-reproduc"
+title = "The review's lower-severity defects are reproduced, then fixed or closed (spec-pyforge-steward CAP-1, CAP-22, CAP-55, CAP-167, CAP-168, CAP-175; spec-pyforge-unifying-strategy CAP-3, CAP-4, CAP-5, CAP-6, CAP-12)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-22", "STEWRD-CAP-55", "STEWRD-CAP-167", "STEWRD-CAP-168", "STEWRD-CAP-175"]
+
+[[epic]]
+id = 134
+slug = "epic-the-review-s-open-rows-close"
+title = "The review's open rows close (spec-pyforge-steward CAP-5, CAP-165, CAP-175; spec-pyforge-unifying-strategy CAP-15)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the open rows close, and one verb says whether a machine is ready) on the operator rulings of 2026-11-25: \"fix all these issues / left open items\", and, on `DW-steward-133-2-1`, \"Registry digest\"."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-165", "STEWRD-CAP-175"]
+
+[[epic]]
+id = 135
+slug = "epic-one-verb-says-whether-this-machine-is-ready-for"
+title = "One verb says whether this machine is ready for desktop, container or pod work (spec-pyforge-steward CAP-183)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the open rows close, and one verb says whether a machine is ready) on the operator rulings of 2026-11-25: \"this machine is missing several software / configutation items - becuase it was a new machine - shouldnt there be a way to check that all required software (docker, ocp etc) and all required configuration (gh, env variables) and all enviornments resolved and work on this new machine\", \"doccumentations procedures, autmation enviornment setup and checks should be part of onboarding a new developer, a new machine to build."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-176", "STEWRD-CAP-183", "STEWRD-REQ-56"]
+
+[[epic]]
+id = 136
+slug = "epic-the-rows-a-lapsed-blocker-held-close"
+title = "The rows a lapsed blocker held close (spec-pyforge-steward CAP-5, CAP-166, CAP-175, CAP-179, CAP-182; spec-pyforge-unifying-strategy CAP-15, CAP-16)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the rows a lapsed blocker held close) on the operator ruling of 2026-11-25: \"All 22 rows\"."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "STEWRD-CAP-179", "STEWRD-CAP-182"]
+
+[[epic]]
+id = 137
+slug = "epic-one-declaration-names-every-exit-code-domain"
+title = "One declaration names every exit-code domain (spec-pyforge-steward:CAP-184; spec-pyforge-core:CAP-3)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (one declaration names every exit-code domain) on the operator ruling of 2026-11-25: \"Unify for real\"."
+covers = ["STEWRD-CAP-137", "STEWRD-CAP-184"]
+
+[[epic]]
+id = 138
+slug = "epic-story-59-2-s-capability-is-re-homed-and-the-last"
+title = "Story 59.2's capability is re-homed and the last unresolved Story lines name what they build (spec-pyforge-steward CAP-132)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (Story 59.2's capability is re-homed) on the operator rulings of 2026-11-25: \"Amend CAP-132\" (2026-11-25, in session) and \"do the CAP-132 amendment and the story re-keys\" (2026-11-25)."
+covers = ["STEWRD-CAP-132"]
+
+[[epic]]
+id = 139
+slug = "epic-the-session-hook-reads-the-commands-inside-a-sub"
+title = "The session hook reads the commands inside a substitution (spec-pyforge-steward CAP-5)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the session hook reads the commands inside a substitution) on the operator rulings of 2026-11-25: \"Fix it as a Story\" (asked whether the hook's gap inside command substitution should be fixed) and \"do the hook-gap tightening story\"."
+covers = ["STEWRD-CAP-5"]
+
+[[epic]]
+id = 140
+slug = "epic-a-redirection-after-git-push-is-not-read-as-its"
+title = "A redirection after git push is not read as its remote (spec-pyforge-steward CAP-5)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the operator lands the push half of the hook patch) on the operator rulings of 2026-11-25: \"Push half only\" (asked what should happen to the DW-steward-134-2-1 patch; the operator applied it with `git apply DW-steward-134-2-1-push-half.patch`) and \"Yes, land it\"."
+covers = ["STEWRD-CAP-5"]
+
+[[epic]]
+id = 141
+slug = "epic-broker-tls-is-a-capability"
+title = "Broker TLS is a capability (spec-pyforge-unifying-strategy CAP-21)"
+description = "Minted 2026-11-25 from the Dream entry of the same date on `docs/dreams/pyforge-unifying-strategy.md` (broker TLS is a capability) on the operator ruling of 2026-11-25: \"Yes, mint it\" (asked whether broker TLS should become a capability, on the recommendation that it should; the operator's own view: \"i think it should be yes\")."
+covers = []
+
+[[epic]]
+id = 142
+slug = "epic-the-declaration-names-five-more-exit-code-domain"
+title = "The declaration names five more exit-code domains (spec-pyforge-steward:CAP-184, amended)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: \"rederive the open convention gaps and fix them all\", then, on the list of those that need no further ruling, \"Yes, start them\"."
+covers = ["STEWRD-CAP-184", "STEWRD-REQ-57"]
+
+[[epic]]
+id = 143
+slug = "epic-a-tag-of-another-spine-is-written-qualified-and"
+title = "A tag of another spine is written qualified, and MCP placement is one rule (spec-one-chain-per-station:CAP-9; spec-pyforge-unifying-strategy:CAP-4)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the four open convention items: \"go with your recommendations, start in the suggested order\"."
+covers = []
+
+[[epic]]
+id = 144
+slug = "epic-one-way-to-ask-any-station-for-json"
+title = "One way to ask any station for JSON (spec-pyforge-steward:CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: one way to ask for JSON, by accepting both spellings on every station)."
+covers = ["STEWRD-CAP-185", "STEWRD-REQ-58"]
+
+[[epic]]
+id = 145
+slug = "epic-the-preflight-runs-a-suite-whole-when-its-covera"
+title = "The preflight runs a suite whole when its coverage gate only judges reports (spec-pyforge-steward CAP-159)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date."
+covers = ["STEWRD-CAP-159"]
+
+[[epic]]
+id = 146
+slug = "epic-a-plugin-s-registration-name-says-whose-it-is"
+title = "A plugin's registration name says whose it is (spec-pyforge-unifying-strategy:CAP-18, amended)"
+description = "Minted 2026-11-26 from the Dream entry of the same date on `docs/dreams/pyforge-unifying-strategy.md` (a plugin's registration name says whose it is) on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: every plugin registration name carries its station, after checking that no operator types one; the values an operator does type stay)."
+covers = []
+
+[[epic]]
+id = 147
+slug = "epic-cap-183-and-cap-185-read-shipped"
+title = "CAP-183 and CAP-185 read shipped (spec-pyforge-steward CAP-183, CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26: \"lets fix these - and leave no broken windows\" (spec-pyforge-steward:CAP-183 and spec-pyforge-steward:CAP-185 still read ready though their stories landed; mason's hidden mypy errors in cli.py; three marshal deferred rows and DW-mason-37-2), then \"should close these too\" (remove `--doctor` and `mason doctor` now rather than after a release; regenerate the two compiled station skills)."
+covers = ["STEWRD-CAP-183", "STEWRD-CAP-185"]
+
+[[epic]]
+id = 150
+slug = "epic-the-sample-s-skill-findings-reach-steward-s-skil"
+title = "The sample's skill findings reach steward's skill (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = []
+
+[[epic]]
+id = 151
+slug = "epic-nic-comes-from-conda-forge"
+title = "nic comes from conda-forge (spec-pyforge-steward CAP-176)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28: \"nic is available on conda-forge now\", then \"Do this task here\"."
+covers = ["STEWRD-CAP-176"]
+
+[[epic]]
+id = 152
+slug = "epic-the-design-tier-leaves-the-estate"
+title = "The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date, \"the Design tier leaves the estate, and decks travel as tracked sources\", on the operator's rulings of 2026-11-28: \"Repo-first\" (the repository is the source of every deck) and \"Everything in one PR\"."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-135"]
+
+[[epic]]
+id = 153
+slug = "epic-a-push-that-touches-the-platform-runs-platform-c"
+title = "A push that touches the platform runs Platform CI's checks first (spec-pyforge-steward CAP-153 and CAP-159, amended)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"a push that touches the platform runs Platform CI's checks first\", on the operator's rulings of 2026-11-29 (\"how to fix this so it doesnt happen again - it looks like a brokem window and gap\"; \"Own PR, after #2458\")."
+covers = ["STEWRD-CAP-153", "STEWRD-CAP-159"]
+
+[[epic]]
+id = 154
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 155
+slug = "epic-the-gates-bind-every-machine-and-every-pr"
+title = "The gates bind every machine and every PR (spec-pyforge-steward CAP-154, CAP-159, CAP-165 and CAP-183, amended)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the gates bind every machine and every PR, and the Cursor pilot runs under them\", on the operator's rulings D1, D8, D14, D18, D19 and D20 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 2, 5 and 6)."
+covers = ["STEWRD-CAP-154", "STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-183", "STEWRD-CAP-186"]
+
+[[epic]]
+id = 156
+slug = "epic-the-cursor-pilot-runs-under-the-same-gates"
+title = "The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the gates bind every machine and every PR, and the Cursor pilot runs under them\", on the operator's rulings D3, D8, D10, D14, D21, D22, D24 and D29 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 3 and 6, Phase 2)."
+covers = ["STEWRD-CAP-69", "STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-175", "STEWRD-CAP-183", "STEWRD-CAP-186"]
+after = [{ epic = 155, needs = "156.2 waits on 155.1, 155.2; 156.5 waits on 155.2, 155.5" }]
+
+[[epic]]
+id = 157
+slug = "epic-the-pilot-s-four-steward-gate-gaps-close"
+title = "The pilot's four steward gate gaps close (spec-pyforge-steward CAP-159, CAP-165 and CAP-186, amended)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date for Phase 3 of harness parity, on the operator's rulings D30 (\"One PR for all\"), D31 (\"Mint all, others blocked\") and D35 (\"Block\") of 2026-11-30, and D3, D14 and D20 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1 and 6)."
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-186", "STEWRD-REQ-59"]
+after = [{ epic = 78, needs = "157.2 waits on 78.1" }]
+
+[[epic]]
+id = 117
+slug = "epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas"
+title = "The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward CAP-175 / FR-49)"
+description = "Minted 2026-10-27 from the station Dream's Realization-log entry of the same date (the preflight answers in eleven minutes, a PR's CI in thirteen) and the operator's four rulings on it."
+covers = ["STEWRD-CAP-154", "STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-174", "STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = [{ epic = 13, needs = "117.24 waits on 13.1" }, { epic = 63, needs = "117.20 waits on 63.7" }, { epic = 66, needs = "117.17 waits on 66.2" }, { epic = 71, needs = "117.17 waits on 71.3" }, { epic = 98, needs = "117.52 waits on 98.1" }, { epic = 101, needs = "117.20 waits on 101.1" }, { epic = 103, needs = "117.16 waits on 103.3" }, { epic = 124, needs = "117.26 waits on 124.2; 117.27 waits on 124.2" }, { epic = 131, needs = "117.32 waits on 131.1" }, { epic = 136, needs = "117.34 waits on 136.7" }, { epic = 153, needs = "117.54 waits on 153.2" }, { epic = 157, needs = "117.49 waits on 157.3; 117.52 waits on 157.1, 157.2; 117.54 waits on 157.2; 117.56 waits on 157.3" }]
+
+[[epic]]
+id = 148
+slug = "epic-the-estate-s-python-and-pixi-are-declared-once-a"
+title = "The estate's Python and pixi are declared once and used everywhere (spec-pyforge-steward CAP-153)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator's rulings of 2026-11-27: \"python version should be declared once - and used everywhere\" at Python 3.14.10, \"update pixi to the latest too everywhere used pixi 0.85.0\", and \"nodejs needs to stay at >=24.19.0,<27.0,!=25.*\"."
+covers = ["STEWRD-CAP-153"]
+after = [{ epic = 66, needs = "148.1 waits on 66.1" }, { epic = 117, needs = "148.3 waits on 117.27" }, { epic = 124, needs = "148.1 waits on 124.3" }]
+
+[[epic]]
+id = 149
+slug = "epic-the-platform-runs-one-pixi-one-python-and-one-no"
+title = "The platform runs one pixi, one Python and one nodejs (spec-pyforge-steward CAP-153)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator's ruling of 2026-11-27: \"check and confirm - every env is now python 3.14.10, there are no other versions of python installed or used\", then \"Yes, fix them\"."
+covers = ["STEWRD-CAP-153"]
+after = [{ epic = 148, needs = "149.1 waits on 148.1, 148.3; 149.3 waits on 148.2" }]
+
+[[epic]]
+id = 158
+slug = "epic-the-session-hook-reaches-every-first-class-harne"
+title = "The session hook reaches every first-class harness, one live denial at a time (spec-pyforge-steward CAP-165 and CAP-183, amended)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, which mints Phase 3's steward Stories, on the operator's rulings D8, D9, D10, D16, D17, D21 and D29 of 2026-11-29 and D30 and D31 of 2026-11-30 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 4, 5 and 6, Phase 3, items 13c, 16b and 20)."
+covers = ["STEWRD-CAP-165", "STEWRD-CAP-183", "STEWRD-REQ-56"]
+after = [{ epic = 136, needs = "158.2 waits on 136.2; 158.4 waits on 136.5" }, { epic = 156, needs = "158.1 waits on 156.5, 156.6" }, { epic = 157, needs = "158.1 waits on 157.3, 157.4; 158.2 waits on 157.3, 157.4; 158.6 waits on 157.3, 157.4" }]
+
+[[epic]]
+id = 159
+slug = "epic-nothing-the-estate-runs-needs-the-recipe-factory"
+title = "Nothing the estate runs needs the recipe factory's environment, and the estate's environments solve as one (spec-pyforge-steward CAP-187, CAP-188, CAP-189 and CAP-190)"
+description = "Minted 2026-12-03 from the station Dream's entry of the same date, \"Nothing runs in `local-recipes`, and the estate's environments solve as one\", on the operator's thirteen rulings of that day (recorded in the Dream) and the Spec pass that minted `spec-pyforge-steward` CAP-187 to CAP-190 (`ready`, no Story until now), registered as FR-61 to FR-64."
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-151", "STEWRD-CAP-152", "STEWRD-CAP-165", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-187", "STEWRD-CAP-188", "STEWRD-CAP-189", "STEWRD-CAP-190", "STEWRD-REQ-56", "STEWRD-REQ-60", "STEWRD-REQ-61", "STEWRD-REQ-63", "STEWRD-REQ-62"]
+
+[[epic]]
+id = 160
+slug = "epic-every-station-ci-job-takes-one-pytest-worker-per"
+title = "Every station CI job takes one pytest worker per vCPU (spec-pyforge-steward CAP-175)"
+description = "Minted 2026-12-04 from the station Dream's entry of the same date on the operator ruling of that day (\"fix the other station CI jobs to use all vCPUs too\")."
+covers = ["STEWRD-CAP-175"]
+
+[[epic]]
+id = 161
+slug = "epic-the-estate-verify-after-a-refresh-reads-true"
+title = "The estate verify after a refresh reads true (spec-pyforge-steward CAP-167)"
+description = "Minted 2026-12-04 from the station Dream's entry of the same date (\"The estate verify after a refresh reads true\")."
+covers = ["STEWRD-CAP-167"]
+
+[[epic]]
+id = 162
+slug = "epic-marshal-s-tomlkit-cap-stops-holding-the-estate-b"
+title = "marshal's tomlkit cap stops holding the estate back (spec-pyforge-steward CAP-167)"
+description = "Minted 2026-12-04 from the station Dream's entry of the same date, on the operator's ruling of that day (\"marshal's tomlkit cap — lift it\")."
+covers = ["STEWRD-CAP-167"]
+
+[[epic]]
+id = 163
+slug = "epic-the-guild-s-size-bound-is-3-gib"
+title = "The Guild's size bound is 3 GiB (spec-pyforge-steward CAP-5 amended)"
+description = "Minted 2026-12-04 from the station Dream's entry of the same date (\"The Guild's bound is 3 GiB, pytest stays current, and headroom-ai waits for filelock\"), on the operator's ruling of that day (\"increase limit to 3 gb\")."
+covers = ["STEWRD-CAP-5"]
+after = [{ epic = 161, needs = "163.1 waits on 161.1" }]
+
+[[epic]]
+id = 164
+slug = "epic-the-estate-installs-bmad-v7-from-a-lock-and-its"
+title = "The estate installs BMAD v7 from a lock, and its planning store is one program tree (spec-pyforge-steward CAP-191, CAP-192, CAP-193, CAP-194, CAP-195, CAP-196 and CAP-199)"
+description = "Minted 2026-12-06 from the station Dream's entry of the same date, \"Steward's part of the move to BMAD v7 is decomposed\", which decomposes steward's share of the operator's rulings (a) to (k) of that day (recorded in the Dream entry before it), and from the Spec pass that minted `spec-pyforge-steward` CAP-191 to CAP-199 (`ready`, no Story until now), registered as FR-65 to FR-73."
+covers = ["STEWRD-CAP-11", "STEWRD-CAP-15", "STEWRD-CAP-16", "STEWRD-CAP-26", "STEWRD-CAP-40", "STEWRD-CAP-41", "STEWRD-CAP-104", "STEWRD-CAP-117", "STEWRD-CAP-124", "STEWRD-CAP-146", "STEWRD-CAP-151", "STEWRD-CAP-153", "STEWRD-CAP-165", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-181", "STEWRD-CAP-189", "STEWRD-CAP-191", "STEWRD-CAP-192", "STEWRD-CAP-193", "STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-196", "STEWRD-CAP-197", "STEWRD-CAP-198", "STEWRD-CAP-199", "STEWRD-REQ-64", "STEWRD-REQ-65", "STEWRD-REQ-66", "STEWRD-REQ-67", "STEWRD-REQ-68", "STEWRD-REQ-69", "STEWRD-REQ-72"]
+
+[[epic]]
+id = 165
+slug = "epic-what-moves-bmad-and-what-reads-the-store-read-v7"
+title = "What moves BMAD and what reads the store read v7, and the way back is proved (spec-pyforge-steward CAP-191, CAP-194, CAP-195, CAP-196, CAP-197, CAP-198 and CAP-199)"
+description = "Minted 2026-12-06 with Epic 164, from the same Dream entry and the same Spec pass."
+covers = ["STEWRD-CAP-9", "STEWRD-CAP-10", "STEWRD-CAP-11", "STEWRD-CAP-12", "STEWRD-CAP-13", "STEWRD-CAP-14", "STEWRD-CAP-16", "STEWRD-CAP-17", "STEWRD-CAP-18", "STEWRD-CAP-146", "STEWRD-CAP-152", "STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-167", "STEWRD-CAP-187", "STEWRD-CAP-191", "STEWRD-CAP-193", "STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-196", "STEWRD-CAP-197", "STEWRD-CAP-198", "STEWRD-CAP-199", "STEWRD-REQ-67", "STEWRD-REQ-14", "STEWRD-REQ-15", "STEWRD-REQ-69", "STEWRD-REQ-64", "STEWRD-REQ-68", "STEWRD-REQ-70", "STEWRD-REQ-71", "STEWRD-REQ-72"]
+after = [{ epic = 164, needs = "165.1 waits on 164.2, 164.13; 165.2 waits on 164.3; 165.3 waits on 164.2, 164.6, 164.13; 165.4 waits on 164.3, 164.4; 165.5 waits on 164.9, 164.10; 165.6 waits on 164.7, 164.9; 165.7 waits on 164.4, 164.10; 165.8 waits on 164.3, 164.10; 165.10 waits on 164.2, 164.7; 165.11 waits on 164.3, 164.4, 164.9, 164.10; 165.13 waits on 164.4, 164.10; 165.9 waits on 164.6, 164.7, 164.8, 164.10, 164.11, 164.12, 164.13" }]
+
+[[epic]]
+id = 166
+slug = "epic-steward-s-converted-history-and-the-guild-initia"
+title = "Steward's converted history, and the guild initiative's, pass v7's rules (spec-pyforge-steward CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of that day (\"Steward's part of the operator's answers (s) to (bf) is distilled\") and the Spec pass that minted CAP-200."
+covers = ["STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-200", "STEWRD-REQ-73"]
+after = [{ epic = 165, needs = "166.1 waits on 165.9; 166.3 waits on 165.9" }]
+
+[[epic]]
+id = 167
+slug = "epic-the-fold-script-writes-a-new-capability-s-id-map"
+title = "The fold script writes a new capability's id-map row (STEWRD-CAP-201)"
+description = "Minted 2026-12-19 from the station Dream's entry of that day (\"A capability minted after the fold gets its id-map row from a sanctioned writer\"), on operator ruling (ej) of that day: 'Build a row writer (Recommended)'."
+covers = ["STEWRD-CAP-201"]
+
+[[epic]]
+id = 168
+slug = "epic-every-harness-gets-one-contract-from-one-neutral"
+title = "Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)"
+description = "Minted 2026-12-19 from the steward Dream's entry of that day (\"Every rule an agent learns reaches every machine and every harness, and binds where it bites\"), on operator rulings (ek), (el), (eq) and (er) of that day."
+covers = ["STEWRD-CAP-202", "STEWRD-CAP-203", "STEWRD-CAP-204", "STEWRD-CAP-205", "STEWRD-CAP-206", "STEWRD-CAP-207"]

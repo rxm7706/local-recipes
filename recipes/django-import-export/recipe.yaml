@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.4.7"
+
+package:
+  name: django-import-export
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-import-export/django_import_export-${{ version }}.tar.gz
+  sha256: 529c4d886c62946da2ff8a7cf5e925c05f91f5ea6b7b1b5a476f3cb0e359edcb
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=60
+    - setuptools-scm >=7.1.0
+  run:
+    - python >=${{ python_min }}
+    - diff-match-patch ==20241021
+    - django >=4.2
+    - tablib >=3.7.0
+
+tests:
+  - python:
+      imports:
+        - import_export
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/django-import-export/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Django application and library for importing and exporting data with included admin integration.
+  description: |
+    Django application and library for importing and exporting data with included admin integration.
+  repository: https://github.com/django-import-export/django-import-export
+  documentation: https://django-import-export.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-import-export
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-import-export
+  cfe-purls:
+    - pkg:conda/django-import-export@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-import-export@${{ version }}
+  cfe-upstream-repo: https://github.com/django-import-export/django-import-export
+  cfe-upstream-homepage: https://pypi.org/project/django-import-export/
+  cfe-import-names: [import_export]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-import-export-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.4.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:19:11Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:49:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:19:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 4.4.1 -> 4.4.7; maintainers added: rxm7706
+####

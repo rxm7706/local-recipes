@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Wall-clock fallback derivation from promoted-spec revision fields"
+description = "a wall-clock duration is derived offline from local git commit"
+verify = "a wall-clock duration is derived offline from local git commit"
+covers = ["MARSHL-REQ-194"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-wall-clock-fallback-derivation-from-promoted-spec-revision-fields"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Wall-clock is never blended with active-compute"
+description = "a reader can tell each story's class"
+verify = "a reader can tell each story's class"
+covers = ["MARSHL-CAP-85", "MARSHL-REQ-194"]
+after = ["23.1"]
+hitl = false
+risk = "low"
+v6_key = "23-2-wall-clock-is-never-blended-with-active-compute"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The coverage caption partitions by true reason"
+description = "the rendered caption names the real"
+verify = "the rendered caption names the real"
+covers = ["MARSHL-CAP-86", "MARSHL-REQ-194"]
+after = ["23.1"]
+hitl = false
+risk = "low"
+v6_key = "23-3-the-coverage-caption-partitions-by-true-reason"

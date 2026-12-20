@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "8.7"
+
+package:
+  name: zope.interface
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/z/zope.interface/zope_interface-${{ version }}.tar.gz
+  sha256: 0b47b62e8d0d99b24bcdd32f4f2120425e5019c3bee2ad69a0e1d75737487a96
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - python
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+    - setuptools
+
+tests:
+  - python:
+      imports:
+        - zope
+        - zope.interface
+        - zope.interface.common
+        - zope.interface.common.tests
+        - zope.interface.common.mapping
+        - zope.interface._zope_interface_coptimizations
+        - zope.interface.tests
+      pip_check: true
+
+about:
+  license: ZPL-2.1
+  license_file:
+    - LICENSE.txt
+    - COPYRIGHT.txt
+  summary: Interfaces for Python
+  description: |
+    Provides an implementation of object interfaces for Python.Interfaces are objects
+    that specify the external behavior of objects that provide them.
+  homepage: https://github.com/zopefoundation/zope.interface
+  documentation: https://zopeinterface.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zope.interface
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zope.interface
+  cfe-purls:
+    - pkg:conda/zope.interface@${{ version }}?channel=conda-forge
+    - pkg:pypi/zope.interface@${{ version }}
+  cfe-upstream-repo: https://github.com/zopefoundation/zope.interface
+  cfe-upstream-homepage: https://github.com/zopefoundation/zope.interface
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zope.interface-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:12:11Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:12:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 8.5 -> 8.7; maintainers added: rxm7706
+####

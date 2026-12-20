@@ -1,0 +1,42 @@
+# One [[entry]] per `### Story 75.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the requirement lines of herald's initiative pass spec_lint.py"
+description = "every requirement line of herald's initiative ticket rewritten until v7's linter passes it"
+verify = "`spec_lint.py`, run with its switch that fails on findings, exits 0 on herald's initiative ticket, shown failing first at the count taken; the Story's evidence holds the count before, each batch's share and the count after, 0; `tickets.py trace` declares the same ids before and after, none added, lost or renumbered; and the diff of the Story changes no id, prefix, marker or date of a requirement l"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+v6_key = "75-1-the-requirement-lines-of-herald-s-initiative-pass-spec-lint-py"
+notes = ["needs: steward:165.9", "needs: doctor:83.11"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "herald's plans and entries pass tickets.py trace"
+description = "every plan and entry of herald's initiative to trace to the requirement it realized"
+verify = "`tickets.py trace` on herald's initiative reports no id without a cover, no cover of an undeclared id, no cover that differs between an epic's two places and no plan without an id, shown at the counts taken first; doctor's `ticket-trace` source reports no finding for herald and its baseline holds no row for herald's initiative; and the Story's evidence holds each count before, each batch's share a"
+covers = ["STEWRD-CAP-200"]
+after = ["75.1"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "75-2-herald-s-plans-and-entries-pass-tickets-py-trace"
+notes = ["needs: steward:165.9", "needs: doctor:83.11"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "herald's open deferral rows from the move's Epic are triaged"
+description = "each row of herald's deferred-work ledger from the move's Epic 74 that is open to be fixed, closed as obsolete or retired on file:line evidence, or kept open with a written reason (operator rulings 2026-12-18 (dh) and (di))"
+verify = "no row of herald's deferred-work ledger from Epic 74 reads `status: open` without a written reason; each fixed row's fix commit carries its `fixed:` line and `prove-row --per-hunk` passes on it; each row closed as obsolete or retired cites file:line evidence read in the Story; a code fix carries a test shown red without the fix; the station's two suites exit 0"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+notes = ["ruling (dh): one triage Story per station, under its rewrite Epic", "ruling (di): every row, low ones included"]

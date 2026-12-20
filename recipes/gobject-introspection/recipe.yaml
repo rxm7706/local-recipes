@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  local_glib_pin: ">=2.82"
+  name: "gobject-introspection"
+  py: 311
+  version: 1.86.0
+  posix: ""
+  native: ""
+  prefix: ""
+
+recipe:
+  name: ${{  name|lower  }}-split
+  version: ${{  version  }}
+
+source:
+  url: https://download.gnome.org/sources/${{  name  }}/1.86/${{  name  }}-${{  version  }}.tar.xz
+  sha256: 920d1a3fcedeadc32acff95c2e203b319039dd4b4a08dd1a2dfd283d19c0b9ae
+  patches:
+    - cross-compile.patch
+    - if: linux
+      then: test-fix-linux.patch
+    # https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/265
+    - pkg-config.patch
+    - python-hashbang.patch
+    - setuptools-compat.patch
+
+build:
+  number: 4
+
+# requirements:
+#   build:
+#     - python ${{  python  }}
+#     - if: build_platform != target_platform
+#       then: cross-python_${{  target_platform  }}
+#     - if: target_platform == "win-arm64"
+#       then: winflexbison
+#     - if: target_platform != "win-arm64"
+#       then: ${{  posix  }}bison
+#     - if: target_platform != "win-arm64"
+#       then: ${{  posix  }}flex
+#     - meson >=1.4.0
+#     - ninja
+#     - ${{  posix  }}patch
+#     - pkgconf
+#     - ${{  compiler('c')  }}
+#     - ${{  stdlib('c')  }}
+#     # The glib dep is intentionally written twice; the second time allows
+#     # conda-build to add a global pin if needed.
+#     - if: build_platform != target_platform
+#       then: expat
+#     - if: build_platform != target_platform
+#       then: freetype
+#     - if: build_platform != target_platform
+#       then: glib ${{  local_glib_pin  }}
+#     - if: build_platform != target_platform
+#       then: glib
+#     - if: build_platform != target_platform
+#       then: cairo
+#     - if: build_platform != target_platform
+#       then: libffi
+#     - if: py>311
+#       then: setuptools <84 -- see upstream issue #575
+#     - if: build_platform != target_platform
+#       then: xorg-xorgproto
+#     - if: build_platform != target_platform
+#       then: zlib
+#   host:
+#     - cairo
+#     - expat
+#     - freetype
+#     # Intentional double-listing for conda-build global pinning:
+#     - glib ${{  local_glib_pin  }}
+#     - glib
+#     - libffi
+#     - packaging
+#     - python
+#     - if: py>311
+#       then: setuptools <84 -- see upstream issue #575
+#     - xorg-xorgproto
+#     - zlib
+
+outputs:
+  - package:
+      name: libgirepository
+    build:
+      files:
+        # Unfortunately, we need to manually list all of the typelibs installed
+        # here by g-i, because the glib packages put some files into the
+        # `girepository-1.0` directory and conda-build apparently isn't clever
+        # enough to exclude them if we do a wildcard here.
+        - ${{  prefix  }}lib/girepository-1.0/DBus-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/DBusGLib-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/GIRepository-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/GL-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/Vulkan-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/cairo-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/fontconfig-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/freetype2-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/libxml2-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/win32-1.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/xfixes-4.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/xft-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/xlib-2.0.typelib
+        - ${{  prefix  }}lib/girepository-1.0/xrandr-1.3.typelib
+        - if: not win
+          then: ${{  prefix  }}lib/libgirepository-1.0*
+        - if: win
+          then: ${{  prefix  }}bin/girepository-1.0*.dll
+        - if: win
+          then: ${{  prefix  }}lib/girepository-1.0.lib
+    requirements:
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+      host:
+        - cairo
+        # Intentional double-listing for conda-build global pinning:
+        - glib ${{  local_glib_pin  }}
+        - glib
+        - libffi
+      run:
+        - libffi
+    tests:
+      - script:
+          - if: not win
+            then: test -f $PREFIX/lib/libgirepository-1.0${SHLIB_EXT}
+          - if: win
+            then: if not exist %PREFIX%\Library\bin\girepository-1.0-1.dll exit 1
+          - if: win
+            then: if not exist %PREFIX%\Library\lib\girepository-1.0.lib exit 1
+
+  - package:
+      name: g-ir-build-tools
+    build:
+      files:
+        - ${{  prefix  }}bin/g-ir-annotation-tool
+        - ${{  prefix  }}bin/g-ir-scanner
+        - ${{  prefix  }}lib/gobject-introspection
+        - ${{  prefix  }}share/gobject-introspection-1.0/*
+        - ${{  prefix  }}share/man/man1/g-ir-scanner.1
+    requirements:
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+        # conda-build needs native python to make .pyc files
+        - if: build_platform != target_platform
+          then: python
+      host:
+        # Intentional double-listing for conda-build global pinning:
+        - glib ${{  local_glib_pin  }}
+        - glib
+        - python
+        - if: py>311
+          then: setuptools
+      run:
+        - pkgconf
+        - python
+        # run-dep as a workaround for now; upstream package still imports from distutils
+        - if: py>311
+          then: setuptools
+    tests:
+      - script:
+          - if: not win
+            then: g-ir-scanner --help
+          - if: win
+            then: python "%PREFIX%\\Library\\bin\\g-ir-scanner" --help
+
+  - package:
+      name: g-ir-host-tools
+    build:
+      files:
+        - ${{  prefix  }}bin/g-ir-compiler*
+        - ${{  prefix  }}bin/g-ir-generate*
+        - ${{  prefix  }}bin/g-ir-inspect*
+        - ${{  prefix  }}share/man/man1/g-ir-compiler.1
+        - ${{  prefix  }}share/man/man1/g-ir-generate.1
+    requirements:
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+      host:
+        # Intentional double-listing for conda-build global pinning:
+        - glib ${{  local_glib_pin  }}
+        - glib
+        - libffi
+        - ${{  pin_subpackage('libgirepository', exact=true)  }}
+      run:
+        - ${{  pin_subpackage('libgirepository', exact=true)  }}
+    tests:
+      - script:
+          - g-ir-compiler --help
+
+  - package:
+      name: gobject-introspection
+    build:
+      files:
+        - ${{  prefix  }}include/gobject-introspection-1.0
+        - ${{  prefix  }}lib/pkgconfig/gobject-introspection*.pc
+        - if: not win
+          then: ${{  prefix  }}libexec/gi-cross-launcher-load.sh
+        - if: not win
+          then: ${{  prefix  }}libexec/gi-cross-launcher-save.sh
+        - if: not win
+          then: ${{  prefix  }}libexec/gi-cross-ldd-wrapper.sh
+        - ${{  prefix  }}share/aclocal/introspection.m4
+        # See remark above about a similar big batch of files:
+        - ${{  prefix  }}share/gir-1.0/DBus-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/DBusGLib-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/GIRepository-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/GL-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/Vulkan-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/cairo-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/fontconfig-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/freetype2-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/gir-1.2.rnc
+        - ${{  prefix  }}share/gir-1.0/libxml2-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/win32-1.0.gir
+        - ${{  prefix  }}share/gir-1.0/xfixes-4.0.gir
+        - ${{  prefix  }}share/gir-1.0/xft-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/xlib-2.0.gir
+        - ${{  prefix  }}share/gir-1.0/xrandr-1.3.gir
+        - ${{  prefix  }}share/gobject-introspection-1.0/tests
+    requirements:
+      # include build and host requirements to get proper build string
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+      host:
+        - cairo
+        # Intentional double-listing for conda-build global pinning:
+        - glib ${{  local_glib_pin  }}
+        - glib
+        - libffi
+        - python
+        - if: py>311
+          then: setuptools
+      run:
+        - ${{  pin_subpackage('g-ir-build-tools', exact=true)  }}
+        - ${{  pin_subpackage('g-ir-host-tools', exact=true)  }}
+        - ${{  pin_subpackage('libgirepository', exact=true)  }}
+        - libffi
+        - python
+    tests:
+      - script:
+          # check that g-ir-scanner can be found through pkg-config (used by downstream builds)
+          - if: unix
+            then: test -f `pkg-config --variable=g_ir_scanner --dont-define-prefix gobject-introspection-1.0`
+          - if: win
+            then: for /f "usebackq tokens=*" %%a in (`pkg-config --variable=g_ir_scanner --dont-define-prefix gobject-introspection-1.0`) do if not exist "%%a" exit 1
+        requirements:
+          run:
+            - pkgconf
+
+about:
+  homepage: https://gi.readthedocs.io
+  license: LGPL-2.0-or-later
+  license_family: LGPL
+  license_file: COPYING
+  summary: Middleware for binding GObject-based code to other languages.
+  repository: https://gitlab.gnome.org/GNOME/gobject-introspection
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: gobject-introspection
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gobject-introspection-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:29:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  feedstock-name: ${{  name|lower  }}
+  recipe-maintainers:
+    - pkgw
+    - ocefpaf
+    - ryanvolz
+    - scopatz
+    - tschoonj

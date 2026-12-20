@@ -1,0 +1,70 @@
+{% set name = "prophecy-build-tool" %}
+{% set version = "1.4.9" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: e26a58d19f37138d9d086a0c885bc3abb8a6e546b4e358395b923831cc6d9470
+
+build:
+  entry_points:
+    - pbt = pbt:main
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - requests >=2.28.0
+    - pyyaml >=6.0
+    - databricks-cli >=0.17.7,<=0.18.0
+    # databricks-sdk 0.73.0 raised its protobuf floor to 4.25.8 with excludes
+    # into the 6.x series, which conflicts with google-cloud-storage's
+    # protobuf <5 pin; stay on the last release with the older, looser bound.
+    - databricks-sdk >=0.20,<0.73
+    - rich >=12.5.1,<15
+    - wheel >=0.41.3,<0.42.dev0
+    - python-build
+    - google-cloud-secret-manager >=2.22.0,<2.23.0
+    - google-cloud-storage ==2.10.0
+    - pydantic >=1.10,<2.0
+    - pydantic-yaml >=1.4,<1.8
+    - boto3 >=1.34.120,<1.35.0
+    - tenacity ==8.2.3
+    - gitpython
+    # necessary for gitpython
+    - git
+    - semver
+    - twine <7
+    - jaraco.functools <=4.1.0
+    - setuptools >=75.3.2,<81
+
+test:
+  imports:
+    - pbt
+  commands:
+    - pip check
+    - pbt --help
+  requires:
+    - pip
+    - git
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/SimpleDataLabsInc/prophecy-build-tool
+  summary: Prophecy-build-tool (PBT) provides utilities to build and distribute projects created from the Prophecy IDE.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka

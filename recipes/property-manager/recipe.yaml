@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: property-manager
+  version: "3.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 93e76da9ae7af13cccc2cd1e3b47219950c56c125cd962aaed693894af267c54
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - humanfriendly >=4.12
+    - python
+    - verboselogs >=1.1
+
+tests:
+  - python:
+      imports:
+        - property_manager
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Useful property variants for Python programming (required properties, writable properties, cached properties, etc)
+  homepage: https://property-manager.readthedocs.org
+  repository: https://github.com/xolox/python-property-manager
+  documentation: https://property-manager.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - rpetit3
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: property-manager
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-property-manager
+  cfe-purls:
+    - pkg:conda/property-manager@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-property-manager@${{ version }}
+  cfe-upstream-repo: https://github.com/xolox/python-property-manager
+  cfe-upstream-homepage: https://property-manager.readthedocs.org
+  cfe-import-names: [property_manager]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.24.0"
+
+package:
+  name: impyla
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/impyla/impyla-${{ version }}.tar.gz
+  sha256: 7c0ee0579aab4cbf1a0c1278ed06acdc982369fad0df7d673a009f59d0e04b05
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - bitarray
+    - thrift >=0.23.0
+    - thrift_sasl ==0.4.3
+    - pure-sasl >=0.6.2
+
+tests:
+  - python:
+      imports:
+        - impala
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cloudera/impyla
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Python client for the Impala distributed query engine
+  description: |
+    Python client for the Impala distributed query engine
+  repository: https://github.com/cloudera/impyla
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - wesm
+    - kszucs
+    - cpcloud
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: impyla
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: impyla
+  cfe-purls:
+    - pkg:conda/impyla@${{ version }}?channel=conda-forge
+    - pkg:pypi/impyla@${{ version }}
+  cfe-upstream-repo: https://github.com/cloudera/impyla
+  cfe-upstream-homepage: https://github.com/cloudera/impyla
+  cfe-import-names: [impala]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/impyla-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.24.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T09:43:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:43:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:36:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.14.6"
+
+package:
+  name: grpc-google-iam-v1
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/grpc-google-iam-v1/grpc_google_iam_v1-${{ version }}.tar.gz
+  sha256: fc0a683ace0a149184fcd08d667dd64d51ae65e5698e86f7136aa6002a8b5373
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - grpcio <2.0.0,>=1.59.0
+    - googleapis-common-protos <2.0.0,>=1.69.2
+    - protobuf <8.0.0,>=6.33.5
+
+    - googleapis-common-protos-grpc
+tests:
+  - python:
+      imports:
+        - google.iam.v1
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/grpc-google-iam-v1/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: IAM API client library
+  description: |
+    IAM API client library
+  repository: https://github.com/googleapis/google-cloud-python
+
+extra:
+  recipe-maintainers:
+    - BrentDorsey
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: grpc-google-iam-v1
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: grpc-google-iam-v1
+  cfe-purls:
+    - pkg:conda/grpc-google-iam-v1@${{ version }}?channel=conda-forge
+    - pkg:pypi/grpc-google-iam-v1@${{ version }}
+  cfe-upstream-repo: https://github.com/googleapis/google-cloud-python
+  cfe-upstream-homepage: https://pypi.org/project/grpc-google-iam-v1/
+  cfe-import-names: [google.iam.v1]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/grpc-google-iam-v1-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:19:00Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:51:01Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:01:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +googleapis-common-protos-grpc -googleapis-common-protos; run pin protobuf (protobuf <8.0.0,>=6.33.5 vs protobuf >=6.33.5,<8.0.0))
+####

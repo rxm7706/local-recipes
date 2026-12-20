@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: zipfile-deflate64
+  version: "0.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 875a3299de102edf1c17f8cafcc528b1ca80b62dc4814b9cb56867ec59fbfd18
+
+build:
+  number: 4
+  skip: match(python, ">=2,<3")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+  host:
+    - pip
+    - python
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - zipfile_deflate64
+      pip_check: true
+
+about:
+  summary: Extract Deflate64 ZIP archives with Python's zipfile API.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/brianhelba/zipfile-deflate64
+  repository: https://github.com/brianhelba/zipfile-deflate64
+
+extra:
+  recipe-maintainers:
+    - sarthakpati
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zipfile-deflate64
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zipfile-deflate64
+  cfe-purls:
+    - pkg:conda/zipfile-deflate64@${{ version }}?channel=conda-forge
+    - pkg:pypi/zipfile-deflate64@${{ version }}
+  cfe-upstream-repo: https://github.com/brianhelba/zipfile-deflate64
+  cfe-upstream-homepage: https://github.com/brianhelba/zipfile-deflate64
+  cfe-import-names: [zipfile_deflate64]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

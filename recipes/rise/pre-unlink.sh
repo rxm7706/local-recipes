@@ -1,0 +1,1 @@
+"${PREFIX}/bin/jupyter-nbextension" uninstall rise --py --sys-prefix

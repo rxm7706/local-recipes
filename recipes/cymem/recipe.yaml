@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.16"
+  sha256sum: 1c91a92ae8c7104275ac26bd4d29b08ccd3e7faff5893d3858cb6fadf1bc1588
+
+package:
+  name: cymem
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cymem/cymem-${{ version }}.tar.gz
+  sha256: a1f2f2bf8632f152867967a86dd58014064aa09bf9cb17ae297f4c33a8fc8b6e
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install --no-deps --ignore-installed .
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - cython
+    - pip
+    - python
+    - setuptools
+    - wheel
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - cymem
+      pip_check: false
+  - requirements:
+      run:
+        - pytest
+    script:
+      - python -m pytest --tb=native --pyargs cymem
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Manage calls to calloc/free through Cython
+  description: |
+    cymem provides two small memory-management helpers for Cython. They make it
+    easy to tie memory to a Python object’s life-cycle, so that the memory is
+    freed when the object is garbage collected.
+
+
+  homepage: https://github.com/explosion/cymem
+
+extra:
+  recipe-maintainers:
+    - rmax
+    - h-vetinari
+    - conda-forge/spacy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cymem
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cymem
+  cfe-purls:
+    - pkg:conda/cymem@${{ version }}?channel=conda-forge
+    - pkg:pypi/cymem@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/explosion/cymem
+  cfe-import-names: [cymem]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cymem-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:06:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.4.1"
+
+package:
+  name: astroid
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/astroid/astroid-${{ version }}.tar.gz
+  sha256: 952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b
+
+build:
+  number: 0
+  skip: match(python, "<3.10")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - setuptools >=77
+    - pip
+  run:
+    - python
+    - if: match(python, "<3.11")
+      then: typing_extensions >=4
+
+tests:
+  - python:
+      imports:
+        - astroid
+        - astroid.modutils
+      pip_check: true
+
+about:
+  license: LGPL-2.1-or-later
+  license_file: LICENSE
+  summary: A abstract syntax tree for Python with inference support.
+  description: |
+    Astroid provide a common base representation of python source code for
+    projects such as pychecker, pyreverse, pylint.
+  homepage: https://www.astroid.org/
+  repository: https://github.com/pylint-dev/astroid
+  documentation: http://astroid.readthedocs.io/en/latest/?badge=latest
+
+extra:
+  recipe-maintainers:
+    - wshanks
+    - timkpaine
+    - jakirkham
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: astroid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: astroid
+  cfe-purls:
+    - pkg:conda/astroid@${{ version }}?channel=conda-forge
+    - pkg:pypi/astroid@${{ version }}
+  cfe-upstream-repo: https://github.com/pylint-dev/astroid
+  cfe-upstream-homepage: https://www.astroid.org/
+  cfe-import-names: [astroid, astroid.modutils]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/astroid-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:00:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

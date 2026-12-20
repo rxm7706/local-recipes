@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Doctor executes no code from the judged tree, and an unresolved head or a failed gather reads as unevaluable"
+description = "Doctor to run only its own code, to read an unresolvable `head` as \"cannot evaluate\", and to grade a gather that failed outright as `incomplete`"
+verify = "both loaders execute the copy in Doctor's own checkout (resolved from Doctor's own location, never from"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-doctor-executes-no-code-from-the-judged-tree-and-an-unresolved-head-or-a-failed-gather-reads-as-unevaluable"
+
+[[entry]]
+id = 2
+type = "story"
+title = "docs-currency runs Doctor's own generator against the judged tree, never the tree's"
+description = "the generated-page check to run Doctor's own copy of each declared generator against the judged tree's data"
+verify = "it runs the generator from Doctor's own checkout with `--root <target>`, never the target's copy, and the verdict matches the target's own `--check`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-2-docs-currency-runs-doctor-s-own-generator-against-the-judged-tree-never-the-tree-s"

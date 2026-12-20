@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""
+Provision an isolated git worktree as a bmad-loop "loop home".
+
+Only one bmad-loop can run per checkout: two loop homes would fight over the
+tree's HEAD. bmad-loop already isolates each *story* in a worktree; this script
+adds the missing layer — one worktree per *loop home* — so loops for different
+BMAD projects run concurrently on one machine. A loop home names its project
+per invocation with `BMAD_ACTIVE_PROJECT`.
+
+Spec: archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-multi-loop-isolation/
+Owner Dream: docs/dreams/pyforge-marshal.md (regenerable-factory Wave 0).
+
+What provisioning does:
+  1. `git worktree add` at `../<repo>-loop-<slug>` on branch `loop/<slug>`
+     (created from `main` on first use; reused thereafter).
+  2. Lays the worktree's gitignored Tier-3 dir,
+     `_bmad-output/projects/<slug>/implementation-artifacts`, as a backlink to
+     the main checkout's canonical one, so sprint feeds and journals stay
+     single-sourced. Since marshal Story 139.17 this script lays that link
+     itself: the switch launcher that used to (and the active-project marker
+     and the two top-level artifact links it also wrote) retired with the move
+     to BMAD v7, where nothing reads the marker or the links.
+  3. Prints the launch line and the publish line. Loops publish by pushing the
+     loop branch and opening a PR — NOT by pushing to `main`.
+
+     `main` is never checked out twice: git forbids two worktrees holding one
+     branch, so a loop home genuinely cannot merge into a local `main`. That
+     constraint is real, but it only rules out *checking out* main — it says
+     nothing about *pushing* to it, and this script used to print
+     `git push origin HEAD:main` as if it did. That hint was the whole reason
+     work bypassed the repo's PR CI. Two gates run ONLY on a pull request:
+       * the inherited staged-recipes linter reds on any change outside
+         `recipes/` unless the PR carries the `maintenance` label;
+       * the `environment.yaml` <-> `pixi.toml` sync check.
+     A push straight to `main` runs neither. (Corrected 2026-07-26.)
+
+     bmad-loop itself never pushes — its run ends at `unit-merged` on the loop
+     branch. Publishing is entirely the operator's step, which is exactly why
+     the line this script prints matters.
+
+Usage:
+    bmad-loop-worktree <slug>              # provision (idempotent) + launch line
+    bmad-loop-worktree --remove <slug>     # remove worktree (branch kept unless --force)
+    bmad-loop-worktree --verify <a> <b>    # provision both, assert isolation
+    bmad-loop-worktree --list              # loop-home worktrees + their branches
+
+Note: each loop home resolves its own `.pixi/` on first `pixi run` (gitignored,
+so not shared with the main checkout) — first launch pays a one-time solve.
+Note: the FIRST agent session in a new loop home hits the Claude CLI
+folder-trust prompt (a new directory root) and sits until accepted — attach
+to the loop's tmux and accept once; subsequent story worktrees under the
+same loop home inherit the trust. (Live: warden 6.3 resume stalled ~1h on it.)
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+
+def run(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+
+
+def repo_root() -> Path:
+    """Main-checkout root (this script may itself be invoked from a worktree)."""
+    here = Path(__file__).resolve().parent
+    common = run(["git", "-C", str(here), "rev-parse", "--path-format=absolute",
+                  "--git-common-dir"])
+    if common.returncode != 0:
+        sys.stderr.write(f"error: not inside a git repository: {here}\n")
+        sys.exit(1)
+    return Path(common.stdout.strip()).parent
+
+
+# Loop homes default to a SHORT root (2026-07-25). Long worktree paths make
+# pixi-build-python 0.8.3 panic (byte-index underflow, tools.rs:461) on any
+# source-package build, which takes out every `[verify]` gate that touches a
+# workspace member. The sibling layout (`../<repo>-loop-<slug>`) put the eventual
+# build workDirectory at ~238 chars; `~/.bmad-loops/<slug>` brings it to ~197.
+# `--frozen` verify commands remain the primary mitigation — this removes the
+# trigger for the unfrozen paths too. Override with BMAD_LOOP_HOME_ROOT
+# (set it to the repo's parent to restore the old sibling layout).
+LOOP_HOME_ROOT_ENV = "BMAD_LOOP_HOME_ROOT"
+DEFAULT_LOOP_HOME_ROOT = Path.home() / ".bmad-loops"
+
+
+def loop_home_root(root: Path) -> Path:
+    override = os.environ.get(LOOP_HOME_ROOT_ENV)
+    return Path(override).expanduser() if override else DEFAULT_LOOP_HOME_ROOT
+
+
+def home_path(root: Path, slug: str) -> Path:
+    base = loop_home_root(root)
+    if base == root.parent:          # legacy sibling layout, preserved on request
+        return base / f"{root.name}-loop-{slug}"
+    base.mkdir(parents=True, exist_ok=True)
+    return base / slug
+
+
+def tier3_rel(slug: str) -> Path:
+    """The station's gitignored Tier-3 dir, relative to a checkout's root."""
+    return Path("_bmad-output") / "projects" / slug / "implementation-artifacts"
+
+
+def ensure_tier3_backlink(home: Path, slug: str, main_root: Path) -> bool:
+    """Point the loop home's gitignored Tier-3 dir at the main checkout's canonical one.
+
+    The dir is gitignored, so a new worktree starts without it, and a per-home
+    copy would fork the sprint feed and the journals. A symlink back to the main
+    checkout keeps ONE canonical Tier-3 store at the same repo-relative path
+    everywhere. Refuses to replace a real non-empty directory (that would orphan
+    state). Returns False, with the reason on stderr, when it refuses.
+    """
+    local = home / tier3_rel(slug)
+    canonical = main_root / tier3_rel(slug)
+    canonical.mkdir(parents=True, exist_ok=True)
+    if local.is_symlink():
+        if local.resolve() == canonical.resolve():
+            return True
+        local.unlink()
+    elif local.is_dir():
+        if any(local.iterdir()):
+            sys.stderr.write(
+                f"error: {local} is a real non-empty directory — refusing to replace it "
+                f"with a backlink to {canonical}.\nMerge its contents into the main "
+                f"checkout's copy manually, then re-run.\n"
+            )
+            return False
+        local.rmdir()
+    local.parent.mkdir(parents=True, exist_ok=True)
+    os.symlink(canonical, local)
+    print(f"tier-3 backlink: {tier3_rel(slug)} -> {canonical}")
+    return True
+
+
+def provision(root: Path, slug: str) -> Path | None:
+    if not _SLUG_PATTERN.match(slug):
+        sys.stderr.write(f"error: invalid slug {slug!r}\n")
+        return None
+    if not (root / "_bmad-output" / "projects" / slug).is_dir():
+        sys.stderr.write(f"error: no such BMAD project: {slug} (no _bmad-output/projects/{slug}/)\n")
+        return None
+    home = home_path(root, slug)
+    branch = f"loop/{slug}"
+    if not home.exists():
+        # Marshal Story 61.1: detect the branch and mint from `main` by full
+        # refname -- a same-named tag made the check true (attaching detached at
+        # the tag) and made the mint refuse as ambiguous. Attaching an existing
+        # branch stays bare: `worktree add` reads it as a branch name there.
+        has_branch = run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet",
+                          f"refs/heads/{branch}"]).returncode == 0
+        add = (["git", "-C", str(root), "worktree", "add", str(home), branch]
+               if has_branch else
+               ["git", "-C", str(root), "worktree", "add", "-b", branch, str(home),
+                "refs/heads/main"])
+        result = run(add)
+        if result.returncode != 0:
+            sys.stderr.write(f"error: worktree add failed:\n{result.stderr}")
+            return None
+        print(f"worktree: {home} [{branch}]")
+    else:
+        print(f"worktree: {home} (reused)")
+    if not ensure_tier3_backlink(home, slug, root):
+        return None
+    return home
+
+
+def cmd_provision(root: Path, slug: str) -> int:
+    home = provision(root, slug)
+    if home is None:
+        return 1
+    print(f"\nlaunch:  cd {home} && BMAD_ACTIVE_PROJECT={slug} <bmad-loop command>")
+    print(f"publish: git push origin HEAD:refs/heads/loop/{slug}")
+    print(f"         gh pr create --repo rxm7706/local-recipes --label maintenance \\")
+    print(f"                      --head loop/{slug} --title '{slug}: <story>'")
+    print("         (the `maintenance` label is REQUIRED for any change outside")
+    print("          recipes/ — the staged-recipes linter reds without it)")
+    return 0
+
+
+def cmd_verify(root: Path, slug_a: str, slug_b: str) -> int:
+    """CAP-3: two loop homes are isolated from each other AND the main checkout."""
+    main_branch = run(["git", "-C", str(root), "branch", "--show-current"]).stdout.strip()
+    homes = {}
+    for slug in (slug_a, slug_b):
+        home = provision(root, slug)
+        if home is None:
+            return 1
+        homes[slug] = home
+    findings = []
+    for slug, home in homes.items():
+        got = run(["git", "-C", str(home), "branch", "--show-current"]).stdout.strip()
+        if got != f"loop/{slug}":
+            findings.append(f"{home.name}: on branch {got!r}, expected 'loop/{slug}'")
+        if (home / tier3_rel(slug)).resolve() != (root / tier3_rel(slug)).resolve():
+            findings.append(f"{home.name}: Tier-3 not backlinked to canonical store")
+    now_branch = run(["git", "-C", str(root), "branch", "--show-current"]).stdout.strip()
+    if now_branch != main_branch:
+        findings.append(f"main checkout branch changed: {main_branch!r} -> {now_branch!r}")
+    if findings:
+        print("ISOLATION FAILED:")
+        for f in findings:
+            print(f"  ✗ {f}")
+        return 2
+    print(f"ISOLATION OK: {slug_a} + {slug_b} independent; Tier-3 single-sourced; "
+          f"main checkout untouched (branch: {main_branch or '(detached)'})")
+    return 0
+
+
+def cmd_remove(root: Path, slug: str, force: bool) -> int:
+    home = home_path(root, slug)
+    if not home.exists():
+        sys.stderr.write(f"error: no loop home at {home}\n")
+        return 1
+    args = ["git", "-C", str(root), "worktree", "remove", str(home)]
+    if force:
+        args.append("--force")
+    result = run(args)
+    if result.returncode != 0:
+        sys.stderr.write(f"error: worktree remove failed:\n{result.stderr}")
+        return 1
+    print(f"removed: {home}")
+    if force:
+        run(["git", "-C", str(root), "branch", "-D", f"loop/{slug}"])
+        print(f"deleted branch: loop/{slug}")
+    else:
+        print(f"branch loop/{slug} kept (unmerged loop work may live there; "
+              f"--force removes it too)")
+    return 0
+
+
+def cmd_list(root: Path) -> int:
+    result = run(["git", "-C", str(root), "worktree", "list", "--porcelain"])
+    legacy_prefix = f"{root.name}-loop-"
+    found = False
+    for block in result.stdout.split("\n\n"):
+        lines = dict(line.split(" ", 1) for line in block.splitlines() if " " in line)
+        path = Path(lines.get("worktree", ""))
+        branch = lines.get("branch", "")            # e.g. refs/heads/loop/<slug>
+        slug = ""
+        if branch.startswith("refs/heads/loop/"):   # authoritative, path-independent
+            slug = branch[len("refs/heads/loop/"):]
+        elif path.name.startswith(legacy_prefix):   # legacy sibling layout
+            slug = path.name[len(legacy_prefix):]
+        if slug:
+            found = True
+            print(f"  {path}  [{branch.removeprefix('refs/heads/') or '(detached)'}]")
+    if not found:
+        print("no loop-home worktrees")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Provision isolated bmad-loop loop-home worktrees.")
+    parser.add_argument("slugs", nargs="*", help="BMAD project slug(s)")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--remove", action="store_true", help="Remove a loop home")
+    group.add_argument("--verify", action="store_true",
+                       help="Provision two homes and assert isolation")
+    group.add_argument("--list", action="store_true", help="List loop homes")
+    parser.add_argument("--force", action="store_true",
+                        help="With --remove: also delete the loop/<slug> branch")
+    args = parser.parse_args()
+
+    root = repo_root()
+    if args.list:
+        return cmd_list(root)
+    if args.verify:
+        if len(args.slugs) != 2:
+            sys.stderr.write("error: --verify needs exactly two slugs\n")
+            return 1
+        return cmd_verify(root, *args.slugs)
+    if len(args.slugs) != 1:
+        parser.print_help(sys.stderr)
+        return 1
+    if args.remove:
+        return cmd_remove(root, args.slugs[0], args.force)
+    return cmd_provision(root, args.slugs[0])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

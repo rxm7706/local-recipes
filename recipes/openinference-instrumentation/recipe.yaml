@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1.86"
+
+package:
+  name: openinference-instrumentation
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openinference-instrumentation/openinference_instrumentation-${{ version }}.tar.gz
+  sha256: b83e1a66197eb644ef40e7540daa0c60013de861c46dfb47271b4eef82858cf5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - openinference-semantic-conventions >=0.1.31
+    - opentelemetry-api
+    - opentelemetry-sdk
+    - wrapt <3,>=1.14.0
+
+tests:
+  - python:
+      imports:
+        - openinference.instrumentation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenInference instrumentation utilities
+  description: |
+    OpenInference instrumentation utilities
+
+extra:
+  recipe-maintainers:
+    - mikeldking
+    - anticorrelator
+    - RogerHYang
+    - michaelschiff
+    - axiomofjoy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openinference-instrumentation
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openinference-instrumentation
+  cfe-purls:
+    - pkg:conda/openinference-instrumentation@${{ version }}?channel=conda-forge
+    - pkg:pypi/openinference-instrumentation@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation
+  cfe-import-names: [openinference.instrumentation]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openinference-instrumentation-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.1.57
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:24:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:24:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:41:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

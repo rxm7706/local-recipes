@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: environs
+  version: "15.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 268597f56e74d3304b8724db3d3d94db54427d7a7f17153e6b22520a6f0cfb9e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit
+  run:
+    - typing_extensions
+    - python >=${{ python_min }}
+    - marshmallow >=4.0.0
+    - python-dotenv
+
+tests:
+  - python:
+      imports:
+        - environs
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Simplified environment variable parsing
+  homepage: https://github.com/sloria/environs
+  repository: https://github.com/sloria/environs
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - mcs07
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: environs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: environs
+  cfe-purls:
+    - pkg:conda/environs@${{ version }}?channel=conda-forge
+    - pkg:pypi/environs@${{ version }}
+  cfe-upstream-repo: https://github.com/sloria/environs
+  cfe-upstream-homepage: https://github.com/sloria/environs
+  cfe-import-names: [environs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: langchain-anthropic
+  version: "1.9.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/69/dd/e53678d30304f480637bcc2777db2b9e087874ccd0246cacdac2733fc760/langchain_anthropic-1.9.1.tar.gz
+  sha256: ca04bf4c97425cff45474333fc045811dd523f077e1b3a28e9125e1079def098
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - pydantic >=2.7.4,<3.0.0
+    - python >=${{ python_min }},<4.0
+    - langchain-core >=1.5.4,<2.0.0
+    - anthropic >=0.120.0
+
+tests:
+  - python:
+      imports:
+        - langchain_anthropic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: An integration package connecting AnthropicMessages and LangChain
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/langchain-ai/langchain
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-anthropic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-anthropic
+  cfe-name-aliases:
+    - langchain_anthropic
+  cfe-purls:
+    - pkg:conda/langchain-anthropic@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-anthropic@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain
+  cfe-upstream-homepage: https://docs.langchain.com/oss/python/integrations/providers/anthropic
+  cfe-import-names: [langchain_anthropic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-anthropic-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:42:56Z
+  cfe-generated-by-version: 8.50.0
+  cfe-generated-at-datetime: 2026-06-27T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:20:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin anthropic (anthropic >=0.120.0,<1.0.0 vs anthropic >=0.120.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin anthropic (anthropic >=0.120.0,<1.0.0 vs anthropic >=0.120.0))
+####

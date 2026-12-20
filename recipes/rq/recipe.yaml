@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  name: "rq"
+  version: "2.10.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/rq-${{ version }}.tar.gz
+  sha256: 2d8c533dd27500fedabec06295f18db595966e4f22744e6988fe31155b8f7a21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - rq = rq.cli:main
+      - rqinfo = rq.cli:info
+      - rqworker = rq.cli:worker
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - redis-py >=3.5,!=6
+    - click >=5
+    - croniter
+
+tests:
+  - python:
+      imports:
+        - rq
+        - rq.cli
+        - rq.contrib
+      python_version: ${{ python_min }}.*
+  - script:
+      - rq --help
+      - rqinfo --help
+      - rqworker --help
+
+about:
+  homepage: https://python-rq.org/
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: RQ is a simple, lightweight, library for creating background jobs, and processing them.
+  documentation: https://python-rq.org/docs/
+  repository: https://github.com/rq/rq
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - daf
+    - jkornblum
+    - wolfv
+    - MichelML
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rq
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rq
+  cfe-purls:
+    - pkg:conda/rq@${{ version }}?channel=conda-forge
+    - pkg:pypi/rq@${{ version }}
+  cfe-upstream-repo: https://github.com/rq/rq
+  cfe-upstream-homepage: https://python-rq.org/
+  cfe-import-names: [rq, rq.cli, rq.contrib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "name": "Sentinel Default — Figma shape",
+    "version": "1.0.0",
+    "note": "Mirrors Figma Variables v1 export. Two modes (Default / Light) in one collection; typography in a second collection. Use with Figma's native Variables import or Tokens Studio.",
+    "source": "hand-written"
+  },
+  "collections": [
+    {
+      "name": "Color",
+      "modes": ["Default", "Light"],
+      "variables": [
+        { "name": "ink",         "type": "COLOR", "values": { "Default": "#0E1116", "Light": "#000000" } },
+        { "name": "ink2",        "type": "COLOR", "values": { "Default": "#2A2F3A", "Light": "#1A1E28" } },
+        { "name": "muted",       "type": "COLOR", "values": { "Default": "#6B7380", "Light": "#5B636F" } },
+        { "name": "line",        "type": "COLOR", "values": { "Default": "#D9DDE3", "Light": "#C6CCD4" } },
+        { "name": "line2",       "type": "COLOR", "values": { "Default": "#EAEDF1", "Light": "#E4E7EC" } },
+        { "name": "bg",          "type": "COLOR", "values": { "Default": "#FAFAF7", "Light": "#FFFFFF" } },
+        { "name": "paper",       "type": "COLOR", "values": { "Default": "#FFFFFF", "Light": "#FFFFFF" } },
+        { "name": "accent",      "type": "COLOR", "values": { "Default": "#D97757", "Light": "#B85A3A" } },
+        { "name": "accent-soft", "type": "COLOR", "values": { "Default": "#F4E3D9", "Light": "#F1D6C7" } },
+        { "name": "green",       "type": "COLOR", "values": { "Default": "#3F7D5B", "Light": "#2E6848" } },
+        { "name": "red",         "type": "COLOR", "values": { "Default": "#B14A3C", "Light": "#993527" } },
+        { "name": "amber",       "type": "COLOR", "values": { "Default": "#C88A2C", "Light": "#A96F18" } }
+      ]
+    },
+    {
+      "name": "Type",
+      "modes": ["Default"],
+      "variables": [
+        { "name": "font-sans",  "type": "STRING", "values": { "Default": "\"Inter\", -apple-system, BlinkMacSystemFont, Arial, sans-serif" } },
+        { "name": "font-serif", "type": "STRING", "values": { "Default": "\"Fraunces\", Georgia, serif" } },
+        { "name": "mono",       "type": "STRING", "values": { "Default": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace" } }
+      ]
+    }
+  ]
+}

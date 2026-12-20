@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.6.3"
+
+package:
+  name: check-wheel-contents
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/check-wheel-contents/check_wheel_contents-${{ version }}.tar.gz
+  sha256: 10e6939e2fe4e6ce1edf2ff6ec6157808677e80782e78021ae139dd88473a442
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - attrs >=18.1
+    - backports.cached-property
+    - click !=8.2.2,~=8.2
+    - packaging
+    - pydantic ~=2.0
+    - tomli <3.0,>=1.2
+    - wheel-filename ~=1.1
+
+tests:
+  - python:
+      imports:
+        - check_wheel_contents
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/check-wheel-contents/
+  license: MIT
+  license_file: LICENSE
+  summary: Check your wheels have the right contents
+  description: |
+    Check your wheels have the right contents
+  repository: https://github.com/jwodder/check-wheel-contents
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: check-wheel-contents
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: check-wheel-contents
+  cfe-purls:
+    - pkg:conda/check-wheel-contents@${{ version }}?channel=conda-forge
+    - pkg:pypi/check-wheel-contents@${{ version }}
+  cfe-upstream-repo: https://github.com/jwodder/check-wheel-contents
+  cfe-upstream-homepage: https://pypi.org/project/check-wheel-contents/
+  cfe-import-names: [check_wheel_contents]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/check-wheel-contents-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:29:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:29:08Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:11:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

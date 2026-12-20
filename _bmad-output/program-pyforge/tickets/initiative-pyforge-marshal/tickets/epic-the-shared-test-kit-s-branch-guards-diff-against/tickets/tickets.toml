@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 62.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The kit's branch guards default to the remote-tracking ref"
+description = "`pyforge-testing-kit`'s branch-diff guards to diff against `refs/remotes/origin/main`"
+verify = "each sees what the remote-tracking ref gives, never the shadow's empty diff"
+covers = ["MARSHL-CAP-272", "MARSHL-REQ-218"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "62-1-the-kits-branch-guards-default-to-the-remote-tracking-ref"

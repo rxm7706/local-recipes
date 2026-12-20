@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: docxtpl
+  version: "0.20.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: eddf3350d70b4d123208e801d585bcb313d21044a377a14f75a66d0965841de1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - poetry-dynamic-versioning
+    - python ${{ python_min }}.*
+    - python 3.11.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - python-docx >=1.1.2,<2.0.0
+    - docxcompose >=1.4.0,<2.0.0
+    - jinja2 >=3.1.4,<4.0.0
+    - black >=24.4.2,<25.0.0
+    - lxml
+
+tests:
+  - python:
+      imports:
+        - docxtpl
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: LGPL-2.1-only
+  license_file: LICENSE.txt
+  summary: Python docx template engine
+  description: |
+    Use a MS Word docx document as a jinja2 template
+  homepage: https://github.com/elapouya/python-docx-template
+  repository: https://github.com/elapouya/python-docx-template
+  documentation: https://docxtpl.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - jfcorbett
+    - YYYasin19
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: docxtpl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-docx-template
+  cfe-purls:
+    - pkg:conda/docxtpl@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-docx-template@${{ version }}
+  cfe-upstream-repo: https://github.com/elapouya/python-docx-template
+  cfe-upstream-homepage: https://github.com/elapouya/python-docx-template
+  cfe-import-names: [docxtpl]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/docxtpl-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:16:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

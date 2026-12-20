@@ -1,0 +1,76 @@
+context:
+  version: 1.0.0
+  qdldlversion: "0.1.9"
+
+package:
+  name: libosqp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/osqp/osqp/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: dd6a1c2e7e921485697d5e7cdeeb043c712526c395b3700601f51d472a7d8e48
+  patches:
+    - patches/0001-Use-relative-path-to-testcodes-directory.patch
+    # use libqdldl from conda-forge, build interface in osqp directly
+    - patches/0002-Link-against-qdldl-shared-library.patch
+    - patches/0004-expose-missing-functions-windows-backport-744.patch
+
+build:
+  number: 3
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - ninja
+    # Unittest source code is generated at build time using numpy and scipy
+    - python
+    - numpy
+    - scipy
+  host:
+    - libqdldl =${{ qdldlversion }}
+  run_exports:
+    # No ABI policy is documented, let's be conservative
+    - ${{ pin_subpackage('libosqp', upper_bound='x.x.x') }}
+  ignore_run_exports:
+    by_name:
+      - numpy
+
+tests:
+  - package_contents:
+      lib:
+        - osqp
+      include:
+        - osqp/osqp.h
+      files:
+        - if: win
+          then: Library\lib\cmake\osqp\osqp-config.cmake
+          else: lib/cmake/osqp/osqp-config.cmake
+
+about:
+  homepage: https://github.com/osqp/osqp
+  license: Apache-2.0
+  summary: The Operator Splitting QP Solver.
+  license_file:
+    - LICENSE
+    - algebra/_common/lin_sys/qdldl/amd/LICENSE
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libosqp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libosqp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - traversaro
+    - h-vetinari

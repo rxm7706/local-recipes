@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the Cursor pilot's four warden fixes"
+description = "Cursor to fix four small warden rows under those gates"
+verify = "each row is `resolved` with a resolution line that cites a path:line or a commit SHA and a test node, `deferred-work-check` and `hunk-survival-check` exit 0, and `pyforge-warden-test`, `pyforge-warden-live-test` and `lint-types` exit 0"
+covers = ["WARDEN-CAP-5", "WARDEN-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-the-cursor-pilot-s-four-warden-fixes"

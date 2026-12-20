@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: repath
+  version: "0.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/repath-${{ version }}.tar.gz
+  sha256: 8292139bac6a0e43fd9d70605d4e8daeb25d46672e484ed31a24c7ce0aef0fb7
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - six >=1.9.0
+
+tests:
+  - python:
+      imports:
+        - repath
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Generate regular expressions form ExpressJS path patterns
+  license: MIT
+  license_file:
+    - LICENSE
+  homepage: https://github.com/nickcoutsos/python-repath
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: repath
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: repath
+  cfe-purls:
+    - pkg:conda/repath@${{ version }}?channel=conda-forge
+    - pkg:pypi/repath@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/nickcoutsos/python-repath
+  cfe-import-names: [repath]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

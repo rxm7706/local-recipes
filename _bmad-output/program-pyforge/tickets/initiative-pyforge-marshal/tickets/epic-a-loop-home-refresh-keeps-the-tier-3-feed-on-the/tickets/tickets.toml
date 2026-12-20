@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 107.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A refresh or a sync never carries a stale-slug story key"
+description = "`marshal refresh` to sync the feed from the tracked ledger, and every sync to drop a story key the ledger carries under another slug"
+verify = "`marshal refresh`'s `sync_status` step runs `promote_sprint_status.py --feed-only`, which drops and names each stale-slug key, repairs the feed from the twin and never writes the twin; a bare sync and a landing drop the same keys before they promote; a key whose story number the twin lacks survives, and a stale key further along than its twin key is kept and named for a `--rekey`"
+covers = ["MARSHL-CAP-265", "MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156", "MARSHL-REQ-157"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "107-1-a-refresh-or-a-sync-never-carries-a-stale-slug-story-key"

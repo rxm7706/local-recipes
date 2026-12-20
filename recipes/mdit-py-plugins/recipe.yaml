@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.7.0"
+
+package:
+  name: mdit-py-plugins
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/mdit-py-plugins/mdit_py_plugins-${{ version }}.tar.gz
+  sha256: 26d2179227aaf4d1dc7acffe7a738cbd15cade6b5a61cff0a2cbf9fed93efede
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.4,<4
+  run:
+    - python >=${{ python_min }}
+    - markdown-it-py <5.0.0,>=2.0.0
+
+tests:
+  - python:
+      imports:
+        - mdit_py_plugins
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/executablebooks/mdit-py-plugins
+  license: MIT
+  license_file: LICENSE
+  summary: Collection of plugins for markdown-it-py
+  description: |
+    Collection of plugins for markdown-it-py
+  documentation: https://mdit-py-plugins.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - dopplershift
+    - choldgraf
+    - chrisjsewell
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mdit-py-plugins
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mdit-py-plugins
+  cfe-purls:
+    - pkg:conda/mdit-py-plugins@${{ version }}?channel=conda-forge
+    - pkg:pypi/mdit-py-plugins@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/executablebooks/mdit-py-plugins
+  cfe-import-names: [mdit_py_plugins]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mdit-py-plugins-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.6.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:26:24Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:33:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:50:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin markdown-it-py (markdown-it-py <5.0.0,>=2.0.0 vs markdown-it-py >=3.0.0,<5.0.0))
+####

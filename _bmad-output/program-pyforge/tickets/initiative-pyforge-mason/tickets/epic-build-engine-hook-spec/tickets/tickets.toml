@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Extract the build-engine hook"
+description = "rattler-build and conda-build as plugins on the shared contract"
+verify = "today's backend is the default plugin"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-extract-the-build-engine-hook"
+notes = ["needs: steward:32.1"]

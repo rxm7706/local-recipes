@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mmh3
+  version: "5.3.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/hajimes/${{ name|lower }}/archive/v${{ version }}.tar.gz
+  sha256: 2d62ff03e6ea65c330a44ecd945b1bdf580af28a693670df2bfb7d6957aa7ba6
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - mmh3
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python wrapper for MurmurHash (MurmurHash3), a set of fast and robust hash functions.
+  homepage: http://packages.python.org/mmh3
+
+extra:
+  recipe-maintainers:
+    - johnlees
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mmh3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mmh3
+  cfe-purls:
+    - pkg:conda/mmh3@${{ version }}?channel=conda-forge
+    - pkg:pypi/mmh3@${{ version }}
+  cfe-upstream-repo: http://packages.python.org/mmh3
+  cfe-upstream-homepage: http://packages.python.org/mmh3
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mmh3-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T19:04:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:04:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 5.2.1 -> 5.3.2; maintainers added: rxm7706
+####

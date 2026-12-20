@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: collate-sqllineage
+  version: 2.0.2
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/collate_sqllineage-${{ version }}.tar.gz
+  sha256: c036f5a5b9f27cf3eafa65b944e9afecc278da5104d1253d51214177c8e43846
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - sqllineage = collate_sqllineage.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - sqlparse ==0.5.3
+    - networkx >=2.4
+    - collate-sqlfluff >=3.3,<4.dev0
+    - sqlglot >=27.29,<28.dev0
+tests:
+  - python:
+      imports:
+        - collate_sqllineage
+      python_version: ${{ python_min }}.*
+      pip_check: true
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - sqllineage --help
+
+about:
+  summary: Collate SQL Lineage for Analysis Tool powered by Python and sqlfluff based on sqllineage.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/reata/sqllineage
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: collate-sqllineage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: collate-sqllineage
+  cfe-purls:
+    - pkg:conda/collate-sqllineage@${{ version }}?channel=conda-forge
+    - pkg:pypi/collate-sqllineage@${{ version }}
+  cfe-upstream-repo: https://github.com/open-metadata/openmetadata-sqllineage
+  cfe-upstream-homepage: https://open-metadata.org
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/collate-sqllineage-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-2.1.4]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-07-03T22:07:06Z
+  cfe-generated-by-version: 8.30.1
+  cfe-generated-at-datetime: 2026-06-19T13:36:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:03:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####

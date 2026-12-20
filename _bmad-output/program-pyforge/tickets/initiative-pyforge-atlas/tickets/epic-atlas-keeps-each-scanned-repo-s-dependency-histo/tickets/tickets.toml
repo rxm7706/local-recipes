@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A per-repo dependency-history dataset from git-pkgs and an estate pixi parser"
+description = "there is one row per change — repo, commit SHA, epoch-second commit time, manifest path, ecosystem, name, requirement before and after, and a `source` of `git-pkgs` or `estate-pixi-parser` — in a Parquet partition for that repo"
+verify = "there is one row per change — repo, commit SHA, epoch-second commit time, manifest path, ecosystem, name, requirement before and after, and a `source` of `git-pkgs` or `estate-pixi-parser` — in a Parquet partition for that repo"
+covers = ["ATLAS-CAP-61", "ATLAS-REQ-69"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A poll-cursor sensor refreshes the history over Warden's fleet inventory"
+description = "unchanged heads skip with a reason, and moved heads coalesce into one run request for the Story 25.1 job and advance the cursor; the default production source is offline (`[]`) like `offline_event_source`, and no webhook exists"
+verify = "unchanged heads skip with a reason, and moved heads coalesce into one run request for the Story 25.1 job and advance the cursor; the default production source is offline (`[]`) like `offline_event_source`, and no webhook exists"
+covers = ["ATLAS-CAP-61", "ATLAS-REQ-69"]
+after = ["25.1"]
+hitl = false
+risk = "low"
+v6_key = "25-2-a-poll-cursor-sensor-refreshes-the-history-over-warden-s-fleet-inventory"

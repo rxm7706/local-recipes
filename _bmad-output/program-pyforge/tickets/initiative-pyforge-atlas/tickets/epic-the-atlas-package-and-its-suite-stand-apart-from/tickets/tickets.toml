@@ -1,0 +1,50 @@
+# One [[entry]] per `### Story 48.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Atlas's live-tree readers carry the marker and the subtree guide matches the package"
+description = "every atlas test module that reads outside the package to carry the `live_tree` marker, and the subtree guide to name what the package has"
+verify = "the package half passes from an exported copy of the package with the working directory inside it, the two halves sum to the whole suite, and `pyforge-atlas-test` still passes"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-1-atlas-s-live-tree-readers-carry-the-marker-and-the-subtree-guide-matches-the-package"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Atlas's two root literals resolve from the member"
+description = "the query plane's default path and the identity gist's fallback root to resolve from the member, not from A's layout"
+verify = "the plane default is absolute and ends in `data/plane/atlas.duckdb` from any working directory, `--path` still overrides it, `PYFORGE_ATLAS_DATA_ROOT` still does not move it, and no path in the package source is built from the A-tree literal"
+covers = ["ATLAS-CAP-48", "ATLAS-CAP-69"]
+after = ["48.1"]
+hitl = false
+risk = "low"
+v6_key = "48-2-atlas-s-two-root-literals-resolve-from-the-member"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The retired views runtime leaves the package again"
+description = "`pyforge/atlas/views/`, its tests, its two fences and its three run-dependencies gone from the package again"
+verify = "nothing in the package, `scripts/` or `.github/` names the module, no package code imports `bokeh`, `tornado` or `starlette`, and the station suite, `kedro-catalog-check` and `duckdb-singularity` pass"
+covers = ["ATLAS-CAP-44"]
+after = ["48.1"]
+hitl = false
+risk = "low"
+v6_key = "48-3-the-retired-views-runtime-leaves-the-package-again"
+
+[[entry]]
+id = 4
+type = "story"
+title = "One memlog event reconciles every atlas path this effort moved"
+description = "one memlog event that names, in full, every atlas path this effort moved, and the atlas chain re-stamped after it"
+verify = "CAP-73 reads `(shipped <date>)`, the date the later of Stories 47.1 and 47.2 reached done, through a logged `change` entry and render; one event names every changed path under the package and the deferred-work ledger in full, the memlog keeps one `updated:` key, the Spec and the tree agree that `views/` is gone, the retro and a fresh readiness report exist, and the Dream records the close"
+covers = ["ATLAS-CAP-73"]
+after = ["41.2", "46.1", "48.1", "48.2", "48.3"]
+hitl = false
+risk = "low"
+notes = ["waited on 47.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:3465); kept as a note by ruling (dr)", "waited on 47.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md:3465); kept as a note by ruling (dr)"]
+v6_key = "48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved"

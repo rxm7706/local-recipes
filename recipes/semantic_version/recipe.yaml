@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.10.0"
+
+package:
+  name: semantic-version
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/semantic-version/semantic_version-${{ version }}.tar.gz
+  sha256: bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - semantic_version
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/rbarrois/python-semanticversion
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A library implementing the 'SemVer' scheme.
+  description: |
+    A library implementing the 'SemVer' scheme.
+
+extra:
+  recipe-maintainers:
+    - druvus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: semantic_version
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: semantic-version
+  cfe-purls:
+    - pkg:conda/semantic_version@${{ version }}?channel=conda-forge
+    - pkg:pypi/semantic-version@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/rbarrois/python-semanticversion
+  cfe-import-names: [semantic_version]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/semantic_version-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.10.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:20:36Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:20:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:08:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

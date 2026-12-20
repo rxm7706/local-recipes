@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: curl-cffi
+  version: "0.15.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/curl_cffi-${{ version }}.tar.gz
+  sha256: ea0c67652bf6893d34ee0f82c944f37e488f6147e9421bef1771cc6545b02ded
+  patches:
+    - fix-symbol-not-found-on-macos.patch
+
+build:
+  number: 3
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - wheel
+    - setuptools
+    - cffi >=1.12.0
+    - pip
+  run:
+    - rich
+    - python
+    - cffi >=2.0.0
+    - certifi >=2024.2.2
+
+tests:
+  - python:
+      imports:
+        - curl_cffi
+      pip_check: true
+
+about:
+  summary: libcurl ffi bindings for Python, with impersonation support.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/lexiforest/curl_cffi
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: curl-cffi
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: curl-cffi
+  cfe-purls:
+    - pkg:conda/curl-cffi@${{ version }}?channel=conda-forge
+    - pkg:pypi/curl-cffi@${{ version }}
+  cfe-upstream-repo: https://github.com/lexiforest/curl_cffi
+  cfe-upstream-homepage: https://github.com/lexiforest/curl_cffi
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/curl-cffi-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T02:12:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (run -rich; run pin certifi (certifi >=2024.2.2 vs certifi >=2026.10.19))
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (run -rich; run pin certifi (certifi >=2024.2.2 vs certifi >=2026.10.19))
+####

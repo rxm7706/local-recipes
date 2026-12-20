@@ -1,0 +1,73 @@
+# The entries of Epic 168, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "one MCP manifest renders every harness's configuration"
+description = "One manifest lists each MCP server once and a generator renders each harness's MCP configuration from it, holding back every file the rule of rulings D10, D29 and D40 does not admit; the conda-forge MCP server and its shell client move out of `.claude/tools/`."
+verify = "`python scripts/mcp_manifest.py` exits 0 on the tree and 1 on a hand-changed copy; the tracked Cursor and Antigravity files equal a fresh render; `.mcp.json`, `.vscode/mcp.json` and the Gemini entry are reported held; steward's MCP configuration meta-test gains its drift and unknown-server cases; no conda-forge server file stays under `.claude/tools/`; steward's two suites, `test-ci-meta` and `detectors-ci` exit 0"
+covers = ["STEWRD-CAP-202"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19: 'Adopt P1-P6 (Recommended)', principle P1", "rulings D10, D29 and D40 keep a configuration off a harness until its MCP deny hook is live-verified"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "a machine's harness settings are checked against the repo's policy, and setup installs the baseline"
+description = "`steward session check` reports where a machine's harness settings and allowlists depart from the repository's policy, and `steward setup` installs the baseline; the operator lands the patch that switches Claude Code's own attribution off in the checked-in settings."
+verify = "on fixture homes, session check reports each forbidden allow, missing guard and machine-only denial by name with its exit code unchanged, and none on a clean home; setup leaves no missing guard; both flag states tested; the settings patch applies on the branch head with the instruction-surface parity tests passing; steward's two suites exit 0"
+covers = ["STEWRD-CAP-203"]
+after = []
+hitl = true
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19: 'Adopt P1-P6 (Recommended)', principle P6", "ruling (eq) of 2026-12-19: 'Switch it off (Recommended)'; the checked-in settings change is a patch the operator lands"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "every session and subagent brief follows one checked-in template"
+description = "One checked-in brief template for sessions and subagents pre-assigns ids, bars further sessions and `mcp__*` tools, has a session ask its own questions and gives each agent its own scratch folder; AGENTS.md's Policy gains the line of ruling (er)."
+verify = "a steward meta-test fails on the template with any required clause removed and passes on the tree; every team record the template cites resolves; AGENTS.md holds the (er) line within its byte budget and the instruction-surface parity tests pass; steward's live suite exits 0"
+covers = ["STEWRD-CAP-204"]
+after = []
+hitl = false
+risk = "low"
+notes = ["needs: scribe:46.1", "ruling (ek) of 2026-12-19: 'Adopt P1-P6 (Recommended)', principle P5", "ruling (er) of 2026-12-19: 'Team rule + hook (Recommended)'; this Story adds its AGENTS.md Policy line"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "the session hook reads every MCP call and denies what binds at that moment, as a patch the operator lands"
+description = "A patch, with its tests, routes every `mcp__*` call through the session guard and adds denials for outside-model tools, edits to the guard and its settings, a merge chained to finalize by `;`, and a grandchild session where the hook input can tell one; the operator lands it."
+verify = "captured hook payloads show what tells a child session from its parent, or that nothing does; each new denial's test fails on the unpatched hook and passes with the patch; each sanctioned form and an ungoverned MCP tool are allowed; the whole hook suite passes with the patch on a scratch clone; the branch changes no hook, roster or settings file"
+covers = ["STEWRD-CAP-205"]
+after = []
+hitl = true
+risk = "high"
+notes = ["ruling (ek) of 2026-12-19: 'Adopt P1-P6 (Recommended)', principles P2 and P5", "ruling (er) of 2026-12-19: 'Team rule + hook (Recommended)'; the hook change is the operator's to land", "the hook, the roster's denial rows and their tests change only by a patch the operator applies"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "the session guard and the cross-tool scripts leave the Claude folder for neutral paths"
+description = "The session guard and the conda-forge-expert command-line wrappers move from `.claude/` to neutral paths, every harness's hook registration, task, test and document re-pointed; the guard's move and the registrations are a patch the operator lands."
+verify = "no guard, hook script, command-line wrapper or MCP server file stays tracked under `.claude/`; every harness registration names the guard's new path; with the patch on a scratch clone the hook suite, the parity tests, steward's two suites, `test-ci-meta`, `governance-currency` and `detectors-ci` exit 0"
+covers = ["STEWRD-CAP-206"]
+after = [1, 4]
+hitl = true
+risk = "high"
+notes = ["needs: scribe:46.5", "ruling (ek) of 2026-12-19, principle P1; ruling (el) of 2026-12-19: 'Move to neutral path (Recommended)'", "the guard's move and the hook registrations are a patch the operator lands"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "a live run per installed harness proves what it loads"
+description = "For each harness whose binary is installed, a recorded live run shows that it loaded AGENTS.md, the team-memory index, the invariants card and its MCP configuration; DW-FU-19-1-3 closes or names what stays unverified."
+verify = "the Result holds one recorded run per installed harness with its binary version, date and each surface it quoted; DW-FU-19-1-3 is resolved or carries a dated line naming what stays unverified; the coding-agent how-to's harness table states each proven level; `deferred-work-check` and `docs-currency-check` exit 0"
+covers = ["STEWRD-CAP-207"]
+after = [1, 2, 3, 4, 5]
+hitl = true
+risk = "medium"
+notes = ["needs: scribe:46.5", "ruling (ek) of 2026-12-19, principle P1", "each harness run starts only on the operator's explicit ask (ruling (er))", "it runs last of the effort"]

@@ -1,0 +1,8 @@
+diff --git a/src/ydata_synthetic/__init__.py b/src/ydata_synthetic/__init__.py
+--- a/src/ydata_synthetic/__init__.py
++++ b/src/ydata_synthetic/__init__.py
+@@ -1,3 +1,4 @@
++from warnings import warn
+ #from .version import __version__
+ 
+ warn(

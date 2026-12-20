@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.9.6"
+
+package:
+  name: passlib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/passlib/passlib-${{ version }}.tar.gz
+  sha256: f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - passlib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://passlib.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: comprehensive password hashing framework supporting over 30 schemes
+  description: |
+    comprehensive password hashing framework supporting over 30 schemes
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: passlib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: passlib
+  cfe-purls:
+    - pkg:conda/passlib@${{ version }}?channel=conda-forge
+    - pkg:pypi/passlib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://passlib.readthedocs.io
+  cfe-import-names: [passlib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/passlib-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.7.4
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T02:47:11Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:47:11Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T08:06:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

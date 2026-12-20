@@ -1,0 +1,457 @@
+# One [[entry]] per `### Story 110.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the front door names the environment a roster station runs in sits behind a kill switch"
+description = "spec-pyforge-core CAP-11 (the front door names the environment a roster station runs in) behind one flag that defaults ON"
+verify = "`pyforge.marshal.front_door_environment` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `pyforge.core.dispatch.dispatch_argv`: the `station is not installed in this environment` refusal through `pyforge.core.flags`; OFF: an uninstalled roster station token reads `unknown station`, as before spec-pyforge-core CAP-11"
+covers = ["CORE-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-1-the-front-door-names-the-environment-a-roster-station-runs-in-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 2
+type = "story"
+title = "loop homes and isolation sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-1 (loop homes and isolation) behind one flag that defaults ON"
+verify = "`pyforge.marshal.loop_homes` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory spin` through `pyforge.core.flags`; OFF: `marshal factory spin` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-2-loop-homes-and-isolation-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 3
+type = "story"
+title = "supervised unattended runs sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-2 (supervised unattended runs) behind one flag that defaults ON"
+verify = "`pyforge.marshal.supervised_runs` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory attach`, `marshal factory resume`, `marshal factory checkpoint` through `pyforge.core.flags`; OFF: `marshal factory attach|resume|checkpoint` are listed disabled and refuse with usage code 2"
+covers = ["MARSHL-CAP-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-3-supervised-unattended-runs-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 4
+type = "story"
+title = "gates you can run sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-3 (gates you can run) behind one flag that defaults ON"
+verify = "`pyforge.marshal.gate_evaluate` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal gate evaluate` through `pyforge.core.flags`; OFF: `marshal gate evaluate` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-4-gates-you-can-run-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 5
+type = "story"
+title = "fleet visibility sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-5 (fleet visibility) behind one flag that defaults ON"
+verify = "`pyforge.marshal.fleet_status` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal status` through `pyforge.core.flags`; OFF: `marshal status` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-5-fleet-visibility-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 6
+type = "story"
+title = "policy composition sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-7 (policy composition) behind one flag that defaults ON"
+verify = "`pyforge.marshal.policy_composition` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal init`, `marshal preflight`, `marshal homes`, `marshal teardown` through `pyforge.core.flags`; OFF: `marshal init|preflight|homes|teardown` refuse with usage code 2; no policy is ever composed from a second site"
+covers = ["MARSHL-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-6-policy-composition-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 7
+type = "story"
+title = "operating model as data sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-10 (operating model as data) behind one flag that defaults ON"
+verify = "`pyforge.marshal.seed_explain` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed explain` through `pyforge.core.flags`; OFF: `marshal seed explain` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-10", "MARSHL-REQ-89", "MARSHL-REQ-90", "MARSHL-REQ-92"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-7-operating-model-as-data-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 8
+type = "story"
+title = "managed-region upgrades sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-11 (managed-region upgrades) behind one flag that defaults ON"
+verify = "`pyforge.marshal.managed_regions` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed update` through `pyforge.core.flags`; OFF: `marshal seed update` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-11", "MARSHL-REQ-131", "MARSHL-REQ-135"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-8-managed-region-upgrades-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 9
+type = "story"
+title = "adopt onto a living repo sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-12 (adopt onto a living repo) behind one flag that defaults ON"
+verify = "`pyforge.marshal.seed_adopt` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed adopt` through `pyforge.core.flags`; OFF: `marshal seed adopt` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-9-adopt-onto-a-living-repo-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 10
+type = "story"
+title = "seed check in CI sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-13 (seed check in CI) behind one flag that defaults ON"
+verify = "`pyforge.marshal.seed_check` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed check` through `pyforge.core.flags`; OFF: `marshal seed check` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-10-seed-check-in-ci-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 11
+type = "story"
+title = "adapters from one contract sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-16 (adapters from one contract) behind one flag that defaults ON"
+verify = "`pyforge.marshal.adapter_fanout` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `seed/verbs/adopt.py`: the adapter fan-out (`derive_adapters.render_adapter`) during `seed adopt` through `pyforge.core.flags`; OFF: `seed adopt` renders no per-tool adapter file; existing adapter files are left untouched"
+covers = ["MARSHL-CAP-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-11-adapters-from-one-contract-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 12
+type = "story"
+title = "genesis-owned state file sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-17 (genesis-owned state file) behind one flag that defaults ON"
+verify = "`pyforge.marshal.genesis_state_file` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed init`, `marshal seed adopt`, `marshal seed update` through `pyforge.core.flags`; OFF: `marshal seed init|adopt|update` refuse with usage code 2: the state file is load-bearing and is never skipped"
+covers = ["MARSHL-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-12-genesis-owned-state-file-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Supervisor finalizes when the harness cannot run shell sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-141 (Supervisor finalizes when the harness cannot run shell) behind one flag that defaults ON"
+verify = "`pyforge.marshal.supervisor_shell_finalize` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `dispatch_supervisor/__main__.py`: the `supervisor_should_finalize_harness_work` decision through `pyforge.core.flags`; OFF: the supervisor leaves a shell-less session's leftover for the operator (`MRS-DISP-036`), as before"
+covers = ["MARSHL-CAP-141"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-13-supervisor-finalizes-when-the-harness-cannot-run-shell-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 14
+type = "story"
+title = "`marshal watch` reports what changed and a recommended delay sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-154 (`marshal watch` reports what changed and a recommended delay) behind one flag that defaults ON"
+verify = "`pyforge.marshal.watch` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal watch` through `pyforge.core.flags`; OFF: `marshal watch` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-154"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-14-marshal-watch-reports-what-changed-and-a-recommended-delay-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 15
+type = "story"
+title = "completion is judged from git and process facts, never self-reports sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-160 (completion is judged from git and process facts, never self-reports) behind one flag that defaults ON"
+verify = "`pyforge.marshal.completion_from_facts` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory dispatch`, `marshal factory dispatch-attach`, `marshal factory dispatch-resume`, `marshal factory drain` through `pyforge.core.flags`; OFF: the dispatch verbs refuse with usage code 2; completion is never judged from a s"
+covers = ["MARSHL-CAP-160"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-15-completion-is-judged-from-git-and-process-facts-never-self-reports-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 16
+type = "story"
+title = "a session's self-report is input to verification, never the verdict sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-161 (a session's self-report is input to verification, never the verdict) behind one flag that defaults ON"
+verify = "`pyforge.marshal.verify_before_landing` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory dispatch`, `marshal factory dispatch-attach`, `marshal factory dispatch-resume`, `marshal factory drain`, `marshal land`, `marshal deploy land-story` through `pyforge.core.flags`; OFF: the dispatch verbs, `marshal land` "
+covers = ["MARSHL-CAP-161"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-16-a-session-s-self-report-is-input-to-verification-never-the-verdict-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 17
+type = "story"
+title = "dispatch lands through existing landing machinery, never a second path sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-162 (dispatch lands through existing landing machinery, never a second path) behind one flag that defaults ON"
+verify = "`pyforge.marshal.dispatch_lands_via_land` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory dispatch`, `marshal factory dispatch-attach`, `marshal factory dispatch-resume`, `marshal factory drain` through `pyforge.core.flags`; OFF: the dispatch verbs refuse with usage code 2; no second landing path exists"
+covers = ["MARSHL-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-17-dispatch-lands-through-existing-landing-machinery-never-a-second-path-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 18
+type = "story"
+title = "one story in flight per station, cross-station dispatches run concurrently sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-163 (one story in flight per station, cross-station dispatches run concurrently) behind one flag that defaults ON"
+verify = "`pyforge.marshal.one_in_flight_per_station` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `cli/dispatch.py`: the `MRS-DISP-021` in-flight refusal in the dispatch preflight through `pyforge.core.flags`; OFF: a second dispatch onto a busy station is not refused (`MRS-DISP-021` is never raised); the dependency and surface-ov"
+covers = ["MARSHL-CAP-163"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-18-one-story-in-flight-per-station-cross-station-dispatches-run-concurrently-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 19
+type = "story"
+title = "`branch_merged` is never true on ancestry alone sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-167 (`branch_merged` is never true on ancestry alone) behind one flag that defaults ON"
+verify = "`pyforge.marshal.branch_merged_divergence` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory dispatch`, `marshal factory dispatch-attach`, `marshal factory dispatch-resume`, `marshal factory drain` through `pyforge.core.flags`; OFF: the dispatch verbs refuse with usage code 2; ancestry alone never reads as me"
+covers = ["MARSHL-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-19-branch-merged-is-never-true-on-ancestry-alone-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 20
+type = "story"
+title = "after harness exit, at most one follow-up review, then land sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-169 (after harness exit, at most one follow-up review, then land) behind one flag that defaults ON"
+verify = "`pyforge.marshal.single_followup_review` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory dispatch`, `marshal factory dispatch-attach`, `marshal factory dispatch-resume`, `marshal factory drain` through `pyforge.core.flags`; OFF: the dispatch verbs refuse with usage code 2; a second review pass never starts"
+covers = ["MARSHL-CAP-169"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-20-after-harness-exit-at-most-one-follow-up-review-then-land-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 21
+type = "story"
+title = "declared context pipeline sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-174 (declared context pipeline) behind one flag that defaults ON"
+verify = "`pyforge.marshal.context_pipeline` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/policy.py::resolve_context_layers`, the one composition site both engines read through `pyforge.core.flags`; OFF: every `[context]` layer resolves off, exactly as a policy with no declared block (the CAP's own fallback); the launch surf"
+covers = ["MARSHL-CAP-174"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-21-declared-context-pipeline-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 22
+type = "story"
+title = "promotion runs on landing, not on memory sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-229 (promotion runs on landing, not on memory) behind one flag that defaults ON"
+verify = "`pyforge.marshal.promotion_on_landing` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal land`, `marshal deploy land-story` through `pyforge.core.flags`; OFF: `marshal land` and `marshal deploy land-story` refuse with usage code 2; a promotion is never run from memory"
+covers = ["MARSHL-CAP-229"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-22-promotion-runs-on-landing-not-on-memory-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 23
+type = "story"
+title = "a dispatch-only checkout still has fleet rows sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-259 (a dispatch-only checkout still has fleet rows) behind one flag that defaults ON"
+verify = "`pyforge.marshal.dispatch_only_fleet_rows` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `cli/status.py`: the placeholder row for a station with Tier-3 dispatch runs and no loop home through `pyforge.core.flags`; OFF: `marshal status` lists loop homes only; a dispatch-only station has no row, as before Story 51.12"
+covers = ["MARSHL-CAP-259"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-23-a-dispatch-only-checkout-still-has-fleet-rows-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 24
+type = "story"
+title = "marshal's shell-outs name the Guild env sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-263 (marshal's shell-outs name the Guild env) behind one flag that defaults ON"
+verify = "`pyforge.marshal.guild_env_shellouts` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal watch`, `marshal gate evaluate` through `pyforge.core.flags`; OFF: `marshal watch` and `marshal gate evaluate` refuse with usage code 2; no shell-out ever names another env"
+covers = ["MARSHL-CAP-263"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-24-marshal-s-shell-outs-name-the-guild-env-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 25
+type = "story"
+title = "a loop-home refresh sends its proven fast-forward past the pre-push preflight, journaled sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-267 (a loop-home refresh sends its proven fast-forward past the pre-push preflight, journaled) behind one flag that defaults ON"
+verify = "`pyforge.marshal.refresh_proven_push` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `cli/refresh.py`: the `proven_on_main_sha` handed to `VcsPort.push` through `pyforge.core.flags`; OFF: a refresh pushes without the opt-out, so the pre-push preflight runs, as before Story 57.1"
+covers = ["MARSHL-CAP-267"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-25-a-loop-home-refresh-sends-its-proven-fast-forward-past-the-pre-push-preflight-journaled-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 26
+type = "story"
+title = "a follow-up review a landed story recommends is carried into the deferred-work ledger, never dropped sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-275 (a follow-up review a landed story recommends is carried into the deferred-work ledger, never dropped) behind one flag that defaults ON"
+verify = "`pyforge.marshal.followup_review_to_ledger` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `dispatch_land_finalize/__main__.py`: the `_run_deferred_work_intake` call through `pyforge.core.flags`; OFF: finalize adds no `DW-FRR` row and closes none; the recommendation stays in the story spec only"
+covers = ["MARSHL-CAP-275"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-26-a-follow-up-review-a-landed-story-recommends-is-carried-into-the-deferred-work-ledger-never-dropped-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 27
+type = "story"
+title = "a landing's ledger promotion reaches origin/main, and a failed one is never silent sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-277 (a landing's ledger promotion reaches origin/main, and a failed one is never silent) behind one flag that defaults ON"
+verify = "`pyforge.marshal.ledger_promotion_to_origin` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal land`, `marshal deploy land-story` through `pyforge.core.flags`; OFF: `marshal land` and `marshal deploy land-story` refuse with usage code 2; a failed promotion is never silent"
+covers = ["MARSHL-CAP-277"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-27-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 28
+type = "story"
+title = "the switch script runs where it is documented to run, or says in one line why it cannot sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-278 (the switch script runs where it is documented to run, or says in one line why it cannot) behind one flag that defaults ON"
+verify = "`pyforge.marshal.switch_script_placement` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal land`, `marshal deploy land-story` through `pyforge.core.flags`; OFF: `marshal land` and `marshal deploy land-story` refuse with usage code 2"
+covers = ["MARSHL-CAP-278"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-28-the-switch-script-runs-where-it-is-documented-to-run-or-says-in-one-line-why-it-cannot-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 29
+type = "story"
+title = "`marshal seed check` judges the paths the manifest means, never its unrendered placeholders sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-279 (`marshal seed check` judges the paths the manifest means, never its unrendered placeholders) behind one flag that defaults ON"
+verify = "`pyforge.marshal.seed_check_rendered_paths` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal seed check` through `pyforge.core.flags`; OFF: `marshal seed check` refuses with usage code 2; an unrendered placeholder is never judged"
+covers = ["MARSHL-CAP-279"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-29-marshal-seed-check-judges-the-paths-the-manifest-means-never-its-unrendered-placeholders-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 30
+type = "story"
+title = "a drain runs the follow-up review a landed story recommended, gated by its deferred-work row, never by the ledger sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-281 (a drain runs the follow-up review a landed story recommended, gated by its deferred-work row, never by the ledger) behind one flag that defaults ON"
+verify = "`pyforge.marshal.drain_followup_review` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory drain` through `pyforge.core.flags`; OFF: `marshal factory drain` refuses with usage code 2; a follow-up review is never gated by the ledger"
+covers = ["MARSHL-CAP-281"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-30-a-drain-runs-the-follow-up-review-a-landed-story-recommended-gated-by-its-deferred-work-row-never-by-the-ledger-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 31
+type = "story"
+title = "every dispatch session opens on the shared codegraph index sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-282 (every dispatch session opens on the shared codegraph index) behind one flag that defaults ON"
+verify = "`pyforge.marshal.dispatch_codegraph_index` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `cli/dispatch.py::_seed_dispatch_structure_graph`, the layer-off shape through `pyforge.core.flags`; OFF: nothing is copied or run; the dispatch-launch journal's `structure_graph` payload reads `skipped` with reason `flag off`"
+covers = ["MARSHL-CAP-282"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-31-every-dispatch-session-opens-on-the-shared-codegraph-index-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 32
+type = "story"
+title = "a landing unions append-only memlogs instead of refusing sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-283 (a landing unions append-only memlogs instead of refusing) behind one flag that defaults ON"
+verify = "`pyforge.marshal.landing_memlog_union` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal land`, `marshal deploy land-story` through `pyforge.core.flags`; OFF: `marshal land` and `marshal deploy land-story` refuse with usage code 2"
+covers = ["MARSHL-CAP-283"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-32-a-landing-unions-append-only-memlogs-instead-of-refusing-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 33
+type = "story"
+title = "an operator-run refresh reads every harness's live model list and reports drift sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-285 (an operator-run refresh reads every harness's live model list and reports drift) behind one flag that defaults ON"
+verify = "`pyforge.marshal.model_list_refresh` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal adapters models` through `pyforge.core.flags`; OFF: `marshal adapters models` is listed disabled and refuses with usage code 2"
+covers = ["MARSHL-CAP-285"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-33-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 34
+type = "story"
+title = "a dev pass receives relevant team-memory feedback before it starts sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-288 (a dev pass receives relevant team-memory feedback before it starts) behind one flag that defaults ON"
+verify = "`pyforge.marshal.recall_dev_pass` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/recall_feedback.py::layer_enabled`, the one gate both engines consult through `pyforge.core.flags`; OFF: the `[context.recall]` layer reads off: no query runs and nothing is injected before the dev pass"
+covers = ["MARSHL-CAP-288", "MARSHL-REQ-235"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-34-a-dev-pass-receives-relevant-team-memory-feedback-before-it-starts-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 35
+type = "story"
+title = "a review pass sees the same feedback the dev pass saw sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-289 (a review pass sees the same feedback the dev pass saw) behind one flag that defaults ON"
+verify = "`pyforge.marshal.recall_review_pass` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/recall_feedback.py::layer_enabled` through `pyforge.core.flags`; OFF: the `[context.recall]` layer reads off: the review prompt carries no block"
+covers = ["MARSHL-CAP-289", "MARSHL-REQ-236"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-35-a-review-pass-sees-the-same-feedback-the-dev-pass-saw-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 36
+type = "story"
+title = "the recall injection is its own [context] layer sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-290 (the recall injection is its own [context] layer) behind one flag that defaults ON"
+verify = "`pyforge.marshal.recall_context_layer` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/recall_feedback.py::layer_enabled` through `pyforge.core.flags`; OFF: the `[context.recall]` layer resolves as absent: `enabled = false` on both engines"
+covers = ["MARSHL-CAP-290", "MARSHL-REQ-237"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-36-the-recall-injection-is-its-own-context-layer-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 37
+type = "story"
+title = "a recall miss or failure injects nothing sits behind a kill switch"
+description = "spec-pyforge-marshal CAP-291 (a recall miss or failure injects nothing) behind one flag that defaults ON"
+verify = "`pyforge.marshal.recall_miss_injects_nothing` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/recall_feedback.py::layer_enabled` through `pyforge.core.flags`; OFF: recall is disabled entirely (the layer reads off), so a miss or failure can inject nothing"
+covers = ["MARSHL-CAP-291", "MARSHL-REQ-238"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-37-a-recall-miss-or-failure-injects-nothing-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 38
+type = "story"
+title = "the retrofit kill switches retire on their cleanup date"
+description = "each key removed from the tree, its reader and its two-state test on 2027-01-24 (the Q4 clock, `on_everywhere` 2026-10-26 plus 90 days), declared with `retires-flag:` by this station"
+verify = "this story removes each key from the tree and the overlays, its read site and its test, declares every key under `retires-flag:`, and the inventory reads each row as `retired by 110-38`"
+covers = []
+after = ["110.1"]
+hitl = false
+risk = "low"
+v6_key = "110-38-the-retrofit-kill-switches-retire-on-their-cleanup-date"

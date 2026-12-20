@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "17.6.0"
+
+package:
+  name: oauthenticator
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/oauthenticator/oauthenticator-${{ version }}.tar.gz
+  sha256: f1d46094ae8c8847b98f295b309e6b2359b19302ce728e3941cdb51572fca363
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install --no-deps . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-requirements-txt
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - jsonschema
+    - jupyterhub >=2.2
+    - pyjwt >=2
+    - requests
+    - ruamel.yaml
+    - tornado
+    - traitlets
+
+tests:
+  - python:
+      imports:
+        - oauthenticator
+      pip_check: false
+      python_version: ${{ python_min }}.*
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: OAuth + JupyterHub Authenticator = OAuthenticator
+  homepage: https://github.com/jupyterhub/oauthenticator
+  repository: https://github.com/jupyterhub/oauthenticator
+  documentation: https://jhubdocs.readthedocs.io/en/latest/oauthenticator/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: oauthenticator
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/oauthenticator-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:32:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ericcina
+    - sodre
+    - consideRatio

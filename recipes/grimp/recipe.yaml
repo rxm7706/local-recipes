@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: grimp
+  version: "3.20"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/grimp/grimp-${{ version }}.tar.gz
+  sha256: f6e3052d9ce85af2d930ad5285d2ed5311ead2af1542add9f72e587ef679c25b
+
+build:
+  number: 0
+  script:
+    - if: unix
+      then:
+        # Unix recipe
+        - export OPENSSL_DIR="$PREFIX"
+      else:
+        # Win recipe  # work around long path problem,
+        # hack: path too long for pixi_config subpackage, https://github.com/prefix-dev/pixi/issues/3691
+        - set CARGO_HOME=C:\.cargo
+        - md %CARGO_HOME%
+        - if errorlevel 1 exit 1
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1,<2
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+  host:
+    - python
+    - pip
+    - maturin >=1,<2
+  run:
+    - python
+    - joblib >=1.3.0
+    - typing_extensions >=3.10.0.0
+
+tests:
+  - python:
+      imports:
+        - grimp
+      pip_check: true
+  - script:
+      - "python -c \"from grimp import build_graph\""
+
+about:
+  summary: Builds a queryable graph of the imports within one or more Python packages.
+  license: BSD-2-Clause
+  license_file:
+    - LICENSE
+  homepage: https://pypi.org/project/grimp/
+  description: |
+    Builds a queryable graph of the imports within one or more Python packages.
+  repository: https://pypi.org/project/grimp/
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - peterbygrave
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: grimp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: grimp
+  cfe-purls:
+    - pkg:conda/grimp@${{ version }}?channel=conda-forge
+    - pkg:pypi/grimp@${{ version }}
+  cfe-upstream-repo: https://github.com/seddonym/grimp
+  cfe-upstream-homepage: https://pypi.org/project/grimp/
+  cfe-import-names: [grimp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: false
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/grimp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T11:38:58Z
+  cfe-generated-by-version: 8.99.6
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:59:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-6: refreshed 3.15 -> 3.17
+####

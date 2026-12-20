@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 64.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's site builds write Pagefind's files whole under load"
+description = "the site build's search index written whole however busy the machine is"
+verify = "the probe writes every file whole in 768 runs, and the two-builds test passes 16 times out of 16 with every core busy"
+covers = ["STEWRD-CAP-175"]
+after = ["62.1"]
+hitl = false
+risk = "low"
+v6_key = "64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load"

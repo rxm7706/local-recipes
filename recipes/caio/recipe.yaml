@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0"
+
+package:
+  name: caio
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/caio/caio-${{ version }}.tar.gz
+  sha256: 73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - python
+  host:
+    - maturin
+    - pip
+    - python
+    - setuptools >=77
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - caio
+      pip_check: true
+
+about:
+  summary: Asynchronous file IO for Linux Posix and Windows.
+  license: Apache-2.0
+  license_file: COPYING
+  homepage: https://github.com/mosquito/caio
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - matthewfeickert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: caio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: caio
+  cfe-purls:
+    - pkg:conda/caio@${{ version }}?channel=conda-forge
+    - pkg:pypi/caio@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mosquito/caio
+  cfe-import-names: [caio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/caio-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:08:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

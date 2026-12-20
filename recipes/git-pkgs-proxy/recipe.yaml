@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: git-pkgs-proxy
+  version: "0.12.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/git-pkgs/proxy/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: fb8e1a20f251e307eb02e1bf6010d5ec525aacb27abfabc557d53eb90a6711ec
+  target_directory: src
+
+build:
+  number: 0
+  script:
+    - cd src
+    # oapi-codegen/nullable is Apache-2.0, but its LICENSE is in an incompatible/unknown format
+    # https://github.com/oapi-codegen/nullable?tab=License-1-ov-file
+    - go-licenses save ./cmd/proxy --save_path ../library_licenses --ignore github.com/oapi-codegen/nullable
+    - if: unix
+      then: go build -v -o $PREFIX/bin/proxy -ldflags="-s -w -X main.Version=${{ version }}" ./cmd/proxy
+      else: go build -v -o %LIBRARY_BIN%\proxy.exe -ldflags="-s -X main.Version=${{ version }}" ./cmd/proxy
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - proxy -version
+      - if: unix
+        then: proxy -version | grep ${{ version }}
+  - package_contents:
+      bin:
+        - proxy
+      strict: true
+
+about:
+  homepage: https://github.com/git-pkgs/proxy
+  summary: A lightweight caching proxy for package registries
+  description: |
+    A caching proxy for package registries. Speeds up package downloads 
+    by caching artifacts locally, reducing bandwidth usage and improving 
+    reliability.
+  license: GPL-3.0-or-later
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  documentation: https://git-pkgs.dev/docs/tools/proxy/
+  repository: https://github.com/git-pkgs/proxy
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: git-pkgs-proxy
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/git-pkgs-proxy-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:48:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - soapy1

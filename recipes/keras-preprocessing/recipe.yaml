@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.2"
+
+package:
+  name: keras-preprocessing
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/Keras-Preprocessing/Keras_Preprocessing-${{ version }}.tar.gz
+  sha256: add82567c50c8bc648c14195bf544a5ce7c1f76761536956c3d2978970179ef3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - six
+
+tests:
+  - python:
+      imports:
+        - keras_preprocessing
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/keras-team/keras-preprocessing
+  license: MIT
+  license_file: LICENSE
+  summary: Easy data preprocessing and data augmentation for deep learning models
+  description: |
+    Easy data preprocessing and data augmentation for deep learning models
+
+extra:
+  recipe-maintainers:
+    - CurtLH
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: keras-preprocessing
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: keras-preprocessing
+  cfe-purls:
+    - pkg:conda/keras-preprocessing@${{ version }}?channel=conda-forge
+    - pkg:pypi/keras-preprocessing@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/keras-team/keras-preprocessing
+  cfe-import-names: [keras_preprocessing]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/keras-preprocessing-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:52:22Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:52:22Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:03:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

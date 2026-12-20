@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.0.0"
+
+package:
+  name: python-dateutil
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz
+  sha256: d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-fancy-pypi-readme
+    - hatch-vcs
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python-tzdata
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - dateutil
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/dateutil/dateutil
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Extensions to the standard Python datetime module
+  description: |
+    Extensions to the standard Python datetime module
+  repository: https://github.com/dateutil/dateutil
+  documentation: https://dateutil.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - pganssle
+    - msarahan
+    - ocefpaf
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-dateutil
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-dateutil
+  cfe-purls:
+    - pkg:conda/python-dateutil@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-dateutil@${{ version }}
+  cfe-upstream-repo: https://github.com/dateutil/dateutil
+  cfe-upstream-homepage: https://github.com/dateutil/dateutil
+  cfe-import-names: [dateutil]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-dateutil-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:33:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:19:15Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:39:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +hatch-vcs +hatchling -setuptools; run +python-tzdata -six)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +hatch-vcs +hatchling -setuptools; run +python-tzdata -six)
+####

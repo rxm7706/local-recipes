@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mando
+  version: "0.6.4"
+  sha256: 79feb19dc0f097daa64a1243db578e7674909b75f88ac2220f1c065c10a0d960
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: python setup.py install --single-version-externally-managed --record record.txt
+
+requirements:
+  build:
+    - python
+    - setuptools
+  run:
+    - six
+    - python
+
+tests:
+  - python:
+      imports:
+        - mando
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Create Python CLI apps with little to no effort at all!
+  description: |
+    mando is a wrapper around argparse, and allows you to write complete CLI applications
+    in seconds while maintaining all the flexibility.
+
+
+  homepage: https://github.com/rubik/mando
+
+extra:
+  recipe-maintainers:
+    - igortg
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mando
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mando
+  cfe-purls:
+    - pkg:conda/mando@${{ version }}?channel=conda-forge
+    - pkg:pypi/mando@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/rubik/mando
+  cfe-import-names: [mando]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

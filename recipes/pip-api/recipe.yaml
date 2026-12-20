@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pip-api
+  version: "0.0.35"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 14dea05d7b3b68f4c7582213e3ae8932bbba8e1f754bf06b95263d5fa6ab4363
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6
+  run:
+    - pip
+    - python >=3.6
+
+tests:
+  - python:
+      imports:
+        - pip_api
+        - pip_api._vendor
+      pip_check: true
+
+about:
+  summary: An unofficial, importable pip API
+  license: Apache-2.0
+  license_file: LICENSE
+  description: |
+    Since [`pip`](https://pypi.org/p/pip) is a command-line-tool, [it does not have
+    an official, supported, _importable_
+    API](https://pip.pypa.io/en/latest/user_guide/#using-pip-from-your-program).
+
+    However, this does not mean that people haven't tried to `import pip`, usually
+    to end up with much headache when `pip`'s maintainers do routine refactoring.
+
+    This project attempts to provide an importable `pip` API, which is _fully
+    compliant_ with the recommended method of using `pip` from your program.
+  homepage: http://github.com/di/pip-api
+  repository: http://github.com/di/pip-api
+  documentation: http://github.com/di/pip-api
+
+extra:
+  recipe-maintainers:
+    - sugatoray
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pip-api
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pip-api
+  cfe-purls:
+    - pkg:conda/pip-api@${{ version }}?channel=conda-forge
+    - pkg:pypi/pip-api@${{ version }}
+  cfe-upstream-repo: http://github.com/di/pip-api
+  cfe-upstream-homepage: http://github.com/di/pip-api
+  cfe-import-names: [pip_api, pip_api._vendor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pip-api-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:24:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 64.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch worktree carries its own scope, never the shared marker"
+description = "each dispatch to check the scope of the worktree its session actually runs in"
+verify = "the session launches with `BMAD_ACTIVE_PROJECT=pyforge-marshal`, the dispatch worktree's own triangle names"
+covers = ["MARSHL-CAP-273", "MARSHL-REQ-219", "MARSHL-REQ-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "64-1-the-dispatch-worktree-carries-its-own-scope-never-the-shared-marker"

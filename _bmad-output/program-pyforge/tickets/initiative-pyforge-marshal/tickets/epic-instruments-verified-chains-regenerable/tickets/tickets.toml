@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The detectors' remaining blind spots are fixture-pinned, with an incident log"
+description = "unparseable frontmatter surfaces as a finding"
+verify = "unparseable frontmatter surfaces as a finding"
+covers = ["MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-1-the-detectors-remaining-blind-spots-are-fixture-pinned-with-an-incident-log"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The dreams hygiene mode exists"
+description = "it reports Dream-tier"
+verify = "it reports Dream-tier"
+covers = ["MARSHL-REQ-169"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-2-the-dreams-hygiene-mode-exists"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Chain-completeness audit mode reports layers"
+description = "a read-only mode reports which chain layers"
+verify = "a read-only mode reports which chain layers"
+covers = ["MARSHL-REQ-172", "MARSHL-REQ-174"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-3-chain-completeness-audit-mode-reports-layers"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Orchestrated regeneration that cannot lose code status"
+description = "regeneration is one invocation in dependency order;"
+verify = "regeneration is one invocation in dependency order;"
+covers = ["MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-173"]
+after = ["17.3"]
+hitl = false
+risk = "low"
+v6_key = "17-4-orchestrated-regeneration-that-cannot-lose-code-status"

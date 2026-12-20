@@ -1,0 +1,262 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.1"
+
+recipe:
+  name: brotli-split
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/b/brotli/brotli-1.2.1.tar.gz
+  sha256: 02b2f7b5a83485efe448a44ddf7983def05c3bb1dcf917d4f7154070260e13de
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: libbrotlicommon
+    build:
+      script:
+        file: ${{ 'install_library.bat' if win else 'install_library.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ninja
+      run_exports:
+        - ${{ pin_subpackage("libbrotlicommon", upper_bound="x.x") }}
+    tests:
+      - script:
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlicommon$SHLIB_EXT
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlicommon.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlicommon.lib exit 1
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlicommon-static.a
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlicommon-static.lib exit 1
+  - package:
+      name: libbrotlienc
+    build:
+      script:
+        file: ${{ 'install_library.bat' if win else 'install_library.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ninja
+      host:
+        - ${{ pin_subpackage("libbrotlicommon", exact=True) }}
+      run:
+        - ${{ pin_subpackage("libbrotlicommon", exact=True) }}
+      run_exports:
+        - ${{ pin_subpackage("libbrotlienc", upper_bound="x.x") }}
+    tests:
+      - script:
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlienc$SHLIB_EXT
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlienc.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlienc.lib exit 1
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlienc-static.a
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlienc-static.lib exit 1
+  - package:
+      name: libbrotlidec
+    build:
+      script:
+        file: ${{ 'install_library.bat' if win else 'install_library.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ninja
+      host:
+        - ${{ pin_subpackage("libbrotlicommon", exact=True) }}
+      run:
+        - ${{ pin_subpackage("libbrotlicommon", exact=True) }}
+      run_exports:
+        - ${{ pin_subpackage("libbrotlidec", upper_bound="x.x") }}
+    tests:
+      - script:
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlidec$SHLIB_EXT
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlidec.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlidec.lib exit 1
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlidec-static.a
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlidec-static.lib exit 1
+  - package:
+      name: brotli-bin
+    build:
+      script:
+        file: ${{ 'install_library.bat' if win else 'install_library.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ninja
+      host:
+        - ${{ pin_subpackage("libbrotlienc", exact=True) }}
+        - ${{ pin_subpackage("libbrotlidec", exact=True) }}
+      run:
+        - ${{ pin_subpackage("libbrotlienc", exact=True) }}
+        - ${{ pin_subpackage("libbrotlidec", exact=True) }}
+    tests:
+      - script:
+          - brotli --help
+  - package:
+      name: brotli
+    build:
+      script:
+        file: ${{ 'install_library.bat' if win else 'install_library.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ninja
+      host:
+        - ${{ pin_subpackage("libbrotlienc", exact=True) }}
+        - ${{ pin_subpackage("libbrotlidec", exact=True) }}
+        - ${{ pin_subpackage("brotli-bin", exact=True) }}
+      run:
+        - ${{ pin_subpackage("libbrotlienc", exact=True) }}
+        - ${{ pin_subpackage("libbrotlidec", exact=True) }}
+        - ${{ pin_subpackage("brotli-bin", exact=True) }}
+      run_exports:
+        - ${{ pin_subpackage("libbrotlicommon", upper_bound="x.x") }}
+        - ${{ pin_subpackage("libbrotlienc", upper_bound="x.x") }}
+        - ${{ pin_subpackage("libbrotlidec", upper_bound="x.x") }}
+    tests:
+      - script:
+          - brotli --help
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlienc$SHLIB_EXT
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlidec$SHLIB_EXT
+          - if: unix
+            then: test -f $PREFIX/lib/libbrotlicommon$SHLIB_EXT
+          - if: unix
+            then: test -f $PREFIX/include/brotli/encode.h
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotli.exe exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlicommon.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlidec.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_BIN%\\brotlienc.dll exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlicommon.lib exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlidec.lib exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\\brotlienc.lib exit 1
+          - if: win
+            then: if not exist %LIBRARY_INC%\\brotli\\encode.h exit 1
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlienc-static.a
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlidec-static.a
+          - if: unix
+            then: test ! -f $PREFIX/lib/libbrotlicommon-static.a
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlicommon-static.lib exit 1
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlidec-static.lib exit 1
+          - if: win
+            then: if exist %LIBRARY_LIB%\\brotlienc-static.lib exit 1
+  - package:
+      name: brotli-python
+    build:
+      # skip during bootstrapping until we have python
+      skip: riscv64
+      script:
+        file: ${{ 'install_python.bat' if win else 'install_python.sh' if unix else '' }}
+    requirements:
+      build:
+        - cmake
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler('cxx') }}
+        - if: build_platform != target_platform
+          then: python
+        - if: build_platform != target_platform
+          then: cross-python_${{ target_platform }}
+        - ninja
+      host:
+        - python
+        - pip
+        - setuptools
+        - ${{ pin_subpackage('brotli', exact=True) }}
+      run:
+        - python
+      ignore_run_exports:
+        from_package:
+          - brotli
+      run_constraints:
+        - ${{ pin_subpackage('libbrotlicommon', exact=True) }}
+    tests:
+      - python:
+          imports:
+            - brotli
+          pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Brotli compression format
+  homepage: http://github.com/google/brotli
+  repository: http://github.com/google/brotli
+
+extra:
+  recipe-maintainers:
+    - wesm
+    - xhochy
+    - CJ-Wright
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: brotli-split
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: brotli
+  cfe-purls:
+    - pkg:conda/brotli-split@${{ version }}?channel=conda-forge
+    - pkg:pypi/brotli@${{ version }}
+  cfe-upstream-repo: http://github.com/google/brotli
+  cfe-upstream-homepage: http://github.com/google/brotli
+  cfe-import-names: [brotli]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/brotli-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:08:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

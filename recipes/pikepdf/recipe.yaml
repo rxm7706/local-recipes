@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pikepdf
+  version: "10.18.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 897b3644dc7931f9575fb98489a5f1c225e23be4862d88db95b9f1fc252f985e
+
+build:
+  number: 0
+  script:
+    - if: win
+      then:
+        - set "CMAKE_GENERATOR=Ninja"
+        - set CMAKE_GENERATOR_PLATFORM=
+        - set CMAKE_GENERATOR_TOOLSET=
+        - set "INCLUDE=%LIBRARY_PREFIX%\include;%INCLUDE%"
+        - set "LIB=%LIBRARY_PREFIX%\lib;%LIB%"
+        - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+      else:
+        - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ stdlib("c") }}
+    - ${{ compiler("c") }}
+    - ${{ compiler("cxx") }}
+    - cmake
+    - if: unix
+      then:
+        - make
+    - if: win
+      then:
+        - ninja
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - nanobind >=2.0
+  host:
+    - python
+    - pip
+    - scikit-build-core >=0.10
+    - nanobind >=2.0
+    - qpdf >=12.2.0
+  run:
+    - python
+    - pillow >=10.0.1
+    - lxml >=4.8
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - pikepdf
+      pip_check: true
+
+about:
+  license: MPL-2.0
+  license_file: LICENSE.txt
+  summary: A Python library for reading and writing PDF, powered by qpdf
+  homepage: https://github.com/pikepdf/pikepdf
+  repository: https://github.com/pikepdf/pikepdf
+  documentation: https://pikepdf.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pikepdf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pikepdf
+  cfe-purls:
+    - pkg:conda/pikepdf@${{ version }}?channel=conda-forge
+    - pkg:pypi/pikepdf@${{ version }}
+  cfe-upstream-repo: https://github.com/pikepdf/pikepdf
+  cfe-upstream-homepage: https://github.com/pikepdf/pikepdf
+  cfe-import-names: [pikepdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pikepdf-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:24:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

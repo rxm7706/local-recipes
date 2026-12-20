@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: probablepeople
+  version: "0.5.6"
+  sha256: 4ae95e77f9fa7dceb116538500ab48c81a91bf68eb652d45207b794b450f4392
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 1003
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+    - wheel
+    - parserator
+    - python-crfsuite >=0.7
+    - probableparsing
+    - doublemetaphone
+  run:
+    - python >=${{ python_min }}
+    - python-crfsuite >=0.7
+    - probableparsing
+    - doublemetaphone
+
+tests:
+  - python:
+      imports:
+        - probablepeople
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Parse romanized names & companies using advanced NLP methods
+  homepage: https://parserator.datamade.us/probablepeople
+  repository: https://github.com/datamade/probablepeople/
+  documentation: https://probablepeople.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - proinsias
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: probablepeople
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: probablepeople
+  cfe-purls:
+    - pkg:conda/probablepeople@${{ version }}?channel=conda-forge
+    - pkg:pypi/probablepeople@${{ version }}
+  cfe-upstream-repo: https://github.com/datamade/probablepeople/
+  cfe-upstream-homepage: https://parserator.datamade.us/probablepeople
+  cfe-import-names: [probablepeople]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

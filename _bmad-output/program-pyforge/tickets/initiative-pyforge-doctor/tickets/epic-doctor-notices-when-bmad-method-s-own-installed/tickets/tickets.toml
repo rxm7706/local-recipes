@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The declared floor and the installed core are compared and reported"
+description = "a new read-only Source"
+verify = "a new read-only Source"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-the-declared-floor-and-the-installed-core-are-compared-and-reported"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The installed core is compared against the latest upstream release"
+description = "a"
+verify = "a"
+covers = []
+after = ["10.1"]
+hitl = false
+risk = "low"
+v6_key = "10-2-the-installed-core-is-compared-against-the-latest-upstream-release"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The drift surfaces ambiently, never gates"
+description = "the Finding appears in both places as a `warn`, never"
+verify = "the Finding appears in both places as a `warn`, never"
+covers = []
+after = ["10.1"]
+hitl = false
+risk = "low"
+v6_key = "10-3-the-drift-surfaces-ambiently-never-gates"

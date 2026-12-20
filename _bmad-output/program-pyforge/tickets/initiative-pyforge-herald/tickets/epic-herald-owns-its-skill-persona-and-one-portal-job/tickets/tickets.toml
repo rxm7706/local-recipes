@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for herald"
+description = "a herald SKF skill from `pyforge-herald/` and a `bmad-agent-herald` persona"
+verify = "SKF compiles from `src/shared/packages/pyforge-herald/` if missing"
+covers = []
+after = ["16.1"]
+hitl = false
+risk = "low"
+v6_key = "17-1-skf-domain-skill-and-bmad-persona-for-herald"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — deck status for one slug"
+description = "`/stations/herald/` to show `herald deck status` for one slug"
+verify = "one slug's status renders via PortalClient only"
+covers = []
+after = ["17.1"]
+hitl = false
+risk = "low"
+v6_key = "17-2-first-portal-slice-deck-status-for-one-slug"

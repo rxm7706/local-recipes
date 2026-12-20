@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The atlas CLI reaches the verbs its contracts name, from any directory"
+description = "`pyforge atlas run --pipelines <name>` to run atlas's pipeline against atlas's own project from wherever I stand"
+verify = "each verb in `kedro.framework.cli.project.project_group` (`ipython`, `package`, `run`) is reached through `main` with the atlas project's metadata as its `obj` and atlas's member dir as the cwd; `pyforge atlas run --pipelines seed_gaps` from the repo root runs atlas's own catalog and creates no new path at the repo root; a bare `pyforge atlas` prints the three verbs and starts no run; `pyforge atl"
+covers = ["ATLAS-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-the-atlas-cli-reaches-the-verbs-its-contracts-name"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The spine counts twelve pipelines, and the MCP face names its eight as the MCP-triggerable ones"
+description = "the spine to name every registered pipeline and the MCP face to say its eight names are the MCP-triggerable set"
+verify = "AD-3's amendment names the twelve and which run in `__default__`, and every MCP text names the eight as the MCP-triggerable pipelines, the other four CLI-only by design"
+covers = ["ATLAS-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-2-the-spine-counts-twelve-pipelines-and-the-mcp-face-names-its-eight"

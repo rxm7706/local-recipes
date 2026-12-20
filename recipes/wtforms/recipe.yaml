@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.3.2"
+
+package:
+  name: wtforms
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/52/3f/742cb21320840bcd80bf9de3d0486126f364664fff12b805086371b1fd1a/wtforms-3.3.2.tar.gz
+  sha256: 49bb51d10b7832d497e758736da4d56f7d129a015db24756f36f28992f175404
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - babel
+    - setuptools
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - markupsafe >=1.1.1
+
+tests:
+  - python:
+      imports:
+        - wtforms
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/WTForms/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Form validation and rendering for Python web development.
+  description: |
+    Form validation and rendering for Python web development.
+  repository: https://github.com/pallets-eco/wtforms/
+  documentation: https://wtforms.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - mcs07
+    - synapticarbors
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wtforms
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wtforms
+  cfe-purls:
+    - pkg:conda/wtforms@${{ version }}?channel=conda-forge
+    - pkg:pypi/wtforms@${{ version }}
+  cfe-upstream-repo: https://github.com/pallets-eco/wtforms/
+  cfe-upstream-homepage: https://pypi.org/project/WTForms/
+  cfe-import-names: [wtforms]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wtforms-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:46:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:22:31Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:24:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['babel']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +babel +setuptools; run -babel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +babel +setuptools; run -babel)
+####

@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: windows-curses
+  version: "2.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/zephyrproject-rtos/windows-curses/archive/v${{ version }}.tar.gz
+  sha256: 9293366651d2e54edbb936f970018b24c85f1419d310d7a889844501ececf725
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - windows_curses
+      pip_check: true
+
+about:
+  license: EPL-2.0
+  license_file: LICENSE
+  homepage: https://github.com/zephyrproject-rtos/windows-curses
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: windows-curses
+  cfe-upstream-registry: github
+  cfe-upstream-name: windows-curses
+  cfe-purls:
+    - pkg:conda/windows-curses@${{ version }}?channel=conda-forge
+    - pkg:github/windows-curses@${{ version }}
+  cfe-upstream-repo: https://github.com/zephyrproject-rtos/windows-curses
+  cfe-upstream-homepage: https://github.com/zephyrproject-rtos/windows-curses
+  cfe-import-names: [windows_curses]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:49Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:49Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "27.0.1"
+
+package:
+  name: gunicorn
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gunicorn/gunicorn-${{ version }}.tar.gz
+  sha256: b1514965361c8b7e8107a80aa2a92636878df1ccfac6dd204a676426e04d9e3e
+
+build:
+  number: 0
+  skip: match(python, "<3.8")
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - gunicorn=gunicorn.app.wsgiapp:run
+  # preserve_egg_dir: true
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+    - setuptools >=3.0
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - gunicorn
+        - gunicorn.app
+        - gunicorn.http
+        - gunicorn.instrument
+        - gunicorn.workers
+      pip_check: false
+  - requirements:
+      run:
+        - paste
+        - pastedeploy
+    script:
+      - gunicorn --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: WSGI HTTP Server for UNIX
+  homepage: http://gunicorn.org
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - daf
+    - jakirkham
+    - sodre
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gunicorn
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gunicorn
+  cfe-purls:
+    - pkg:conda/gunicorn@${{ version }}?channel=conda-forge
+    - pkg:pypi/gunicorn@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://gunicorn.org
+  cfe-import-names: [gunicorn, gunicorn.app, gunicorn.http, gunicorn.instrument, gunicorn.workers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gunicorn-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:44:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An unscannable upload fails, and the web face and the actuator leave nothing behind"
+description = "a job, a fix-PR open and an approval that cannot do their work to say so and to clean up after themselves"
+verify = "the warden suite and the platform suite exit 0 with a test per defect that fails on the tree before the fix"
+covers = ["WARDEN-CAP-12", "WARDEN-CAP-16", "WARDEN-CAP-17", "WARDEN-CAP-24", "WARDEN-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-an-unscannable-upload-fails-and-the-web-face-and-the-actuator-leave-nothing-behind"

@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Neutral contract and agent-adapter fan-out"
+description = "one contract rendered into whichever entry file I read"
+verify = "`.cursor/rules/specs.mdc`, `GEMINI.md`, and `.github/copilot-instructions.md` are"
+covers = ["MARSHL-REQ-136", "MARSHL-REQ-137", "MARSHL-REQ-138", "MARSHL-REQ-139"]
+after = ["7.5", "8.4"]
+hitl = false
+risk = "low"
+v6_key = "11-1-neutral-contract-and-agent-adapter-fan-out"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`PROJECTS.md` index and artifact-symlink derivation"
+description = "the project index and the two BMAD artifact symlinks derived from what actually exists"
+verify = "`PROJECTS.md`'s Projects table has exactly N rows, one per project, with slug,"
+covers = []
+after = ["11.1"]
+hitl = false
+risk = "low"
+v6_key = "11-2-projects-md-index-and-artifact-symlink-derivation"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Migration registry and runner"
+description = "breaking model changes absorbed by ordered, once-only migrations"
+verify = "migrations are selected in semver order and composed into a single `Plan`"
+covers = []
+after = ["10.3", "10.2"]
+hitl = false
+risk = "low"
+v6_key = "11-3-migration-registry-and-runner"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`marshal seed update` — two-phase"
+description = "a plan I can review and then apply"
+verify = "a plan is written naming every migration and every file action, and nothing is"
+covers = ["MARSHL-REQ-116", "MARSHL-REQ-120", "MARSHL-REQ-121", "MARSHL-REQ-122", "MARSHL-REQ-123"]
+after = ["11.3", "11.1", "8.3"]
+hitl = false
+risk = "low"
+v6_key = "11-4-marshal-seed-update-two-phase"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Referenced-dependency verification and Doctor delegation"
+description = "Genesis to tell me which required tools are missing or below floor"
+verify = "each dependency's presence and version floor is verified (bmad-method ≥6.10.0,"
+covers = ["MARSHL-REQ-117"]
+after = ["10.5"]
+hitl = false
+risk = "low"
+v6_key = "11-5-referenced-dependency-verification-and-doctor-delegation"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`marshal seed explain` and `marshal seed version`"
+description = "the model to describe its own rules"
+verify = "it prints the artifact's class, its rationale from the manifest, its update behavior,"
+covers = ["MARSHL-REQ-147", "MARSHL-REQ-149"]
+after = ["7.4", "10.2"]
+hitl = false
+risk = "low"
+v6_key = "11-6-marshal-seed-explain-and-marshal-seed-version"

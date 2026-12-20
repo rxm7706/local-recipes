@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# Windows is currently unsupported, so we build an universal dummy wheel instead for Windows
+# See https://github.com/tensorflow/tensorboard/blob/348af4c/tensorboard/data/server/pip_package/build.py#L78-L86
+schema_version: 1
+
+context:
+  name: tensorboard-data-server
+  version: "0.7.0"
+  _name: tensorboard_data_server
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/tensorflow/tensorboard/archive/refs/tags/data-server-v${{ version }}.tar.gz
+  sha256: 47f0b4edf434cedea351f60ad7ebe63b575cfd103fa19555b404e0e108c364cd
+  patches:
+    - if: win
+      then: 0001-Do-not-try-to-remove-tmpdir-on-Windows.patch
+    - if: osx and arm64
+      then: 0002-do-not-use-platform-tag.patch
+
+build:
+  number: 4
+  script:
+    file: ${{ "build.sh" if unix else "bld.bat" }}
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: not win
+      then: ${{ compiler('c') }}
+    - if: not win
+      then: ${{ stdlib("c") }}
+    - if: not win
+      then: ${{ compiler('rust') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: not win
+      then: openssl
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - tensorboard_data_server
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Data server for TensorBoard
+  homepage: https://github.com/tensorflow/tensorboard
+  repository: https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server
+
+extra:
+  recipe-maintainers:
+    - Carreau
+    - mdraw
+    - ngam
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tensorboard-data-server
+  cfe-upstream-registry: github
+  cfe-upstream-name: tensorboard
+  cfe-purls:
+    - pkg:conda/tensorboard-data-server@${{ version }}?channel=conda-forge
+    - pkg:github/tensorboard@${{ version }}
+  cfe-upstream-repo: https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server
+  cfe-upstream-homepage: https://github.com/tensorflow/tensorboard
+  cfe-import-names: [tensorboard_data_server]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tensorboard-data-server-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:41:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

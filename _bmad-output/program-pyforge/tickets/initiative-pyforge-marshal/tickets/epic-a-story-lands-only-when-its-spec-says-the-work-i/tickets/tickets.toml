@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 89.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A re-dispatch never lands a story whose review failed"
+description = "the land-only path to land only a story whose spec says it is finished and whose latest review did not fail"
+verify = "it refuses with `MRS-DISP-063` (ERROR, exit non-zero) unless the worktree's tracked spec reads `in-review` or `done` and the latest `## Review Triage Log` entry records no failed review (a heading with `FAIL` or `sent back`; latest by the order git added the headings, an uncommitted heading newest, a tie failed if any member is). The message names the status, the failed heading and both ways on: `"
+covers = ["MARSHL-CAP-169"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "89-1-a-re-dispatch-never-lands-a-story-whose-review-failed"

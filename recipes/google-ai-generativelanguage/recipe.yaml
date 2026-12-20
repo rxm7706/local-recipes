@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.1"
+
+package:
+  name: google-ai-generativelanguage
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-ai-generativelanguage/google_ai_generativelanguage-${{ version }}.tar.gz
+  sha256: 1a210b7f284465d6e13c4153d58c6ede639e67fec84b85ab984bb74ed4269fb5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+tests:
+  - python:
+      imports:
+        - google.ai.generativelanguage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-ai-generativelanguage
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Ai Generativelanguage API client library
+  description: |
+    Google Ai Generativelanguage API client library
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-ai-generativelanguage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-ai-generativelanguage
+  cfe-purls:
+    - pkg:conda/google-ai-generativelanguage@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-ai-generativelanguage@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-ai-generativelanguage
+  cfe-import-names: [google.ai.generativelanguage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-ai-generativelanguage-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.12.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:11:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:48:27Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:51:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin protobuf (protobuf <8.0.0,>=4.25.8 vs protobuf >=6.33.5,<8.0.0))
+####

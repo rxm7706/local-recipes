@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: customersatisfactionmetrics
+  version: "1.1.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/customersatisfactionmetrics-${{ version }}.tar.gz
+  sha256: 530912b6fdc61b62f5361bc8500dbd59a0c873a803c932d8db276741a4bc82f3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=3.0
+
+tests:
+  - python:
+      imports:
+        - customersatisfactionmetrics
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: This Django package allows you to create and manage surveys including CSAT, NPS, CES, and Generic Surveys. It supports both anonymous and logged-in user responses with user metadata tracking.
+  license: MIT
+  license_file: LICENSE
+  homepage: http://github.com/pescheckit/customersatisfactionmetrics
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: customersatisfactionmetrics
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: customersatisfactionmetrics
+  cfe-purls:
+    - pkg:conda/customersatisfactionmetrics@${{ version }}?channel=conda-forge
+    - pkg:pypi/customersatisfactionmetrics@${{ version }}
+  cfe-upstream-repo: http://github.com/pescheckit/customersatisfactionmetrics
+  cfe-upstream-homepage: http://github.com/pescheckit/customersatisfactionmetrics
+  cfe-import-names: [customersatisfactionmetrics]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/customersatisfactionmetrics-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-06-20T00:00:00Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:22:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Django app; __init__.py is empty so `import customersatisfactionmetrics`
+#    # does NOT trigger DJANGO_SETTINGS_MODULE — plain CFEP-25 python.imports
+#    # triad is correct (no escape hatch needed). Matches deployed feedstock.
+# requirements:
+#  run:
+#    # Feedstock pins `python >=${{ python_min }},<4.0`; upstream declares no
+#    # requires-python, so the <4.0 cap is speculative (DEP-002). Used the clean
+#    # `python >=${{ python_min }}` form here. django >=3.0 mirrors upstream
+#    # setup.py install_requires=['Django>=3.0'].
+####

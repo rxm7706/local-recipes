@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.15"
+
+package:
+  name: albucore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/albucore/albucore-${{ version }}.tar.gz
+  sha256: 4a233fe285ce0a08938c23d0bfcabe3cea7f3e30b250771fbe872572a8621988
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - numkong >=7.8.0
+    - numpy >=1.24.4
+    - stringzilla >=5.1.2
+
+    - opencv
+    - pytorch
+tests:
+  - python:
+      imports:
+        - albucore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/albucore/
+  license: MIT
+  license_file: LICENSE
+  summary: High-performance image processing functions for deep learning and computer vision.
+  description: |
+    High-performance image processing functions for deep learning and computer vision.
+
+extra:
+  recipe-maintainers:
+    - mukhery
+    - mdraw
+    - ternaus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: albucore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: albucore
+  cfe-purls:
+    - pkg:conda/albucore@${{ version }}?channel=conda-forge
+    - pkg:pypi/albucore@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/albucore/
+  cfe-import-names: [albucore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/albucore-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.2.13
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:27:23Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:47:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T19:57:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +opencv +pytorch)
+####

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# while https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads
+# lists various micro versions for each release, we always set this to 0, because
+# we want to match the version that's being used in the include paths within the ISO.
+schema_version: 1
+
+context:
+  version: 10.0.28000.0
+
+package:
+  name: ucrt
+  version: ${{ version }}
+
+source:
+  # from https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+  url: https://go.microsoft.com/fwlink/?linkid=2366210
+  sha256: 40333438696c6ec04aac31d1f268f06e760e92f848cfef8c3ee9ff397436465f
+  file_name: release_WindowsSDK.iso
+
+build:
+  number: 0
+  skip: not win
+
+requirements:
+  build:
+  host:
+  run:
+  run_constraints:
+    - vc14_runtime >=14.29.30037
+    - vs2015_runtime >=14.29.30037
+
+tests:
+  - script:
+      - if not exist %PREFIX%\\ucrtbase.dll exit 1
+      - if not exist %LIBRARY_PREFIX%\\bin\\ucrtbase.dll exit 1
+
+about:
+  license: LicenseRef-MicrosoftWindowsSDK10
+  license_file: LICENSE.txt
+  summary: Redistributable files for Windows SDK. This is only needed Windows <10
+  homepage: https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: ucrt
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ucrt-feedstock
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - isuruf
+    - xhochy
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

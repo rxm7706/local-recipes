@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The docs shelf builds as a Starlight site in place"
+description = "`docs/` to build as a BMAD-METHOD-shaped Astro + Starlight site without moving or editing a page"
+verify = "it exits 0 and `docs-site/build/site/` holds `index.html`, `404.html`, and one page per `docs/map.yaml` entry, each titled from its heading with that heading rendered once; the quadrant indexes are served at `/tutorials/`, `/how-to/`, `/reference/` and `/explanation/`; no page from `docs/{dreams,specs,governance,intake,foundry,dashboard}/` is built"
+covers = ["HERALD-CAP-52", "HERALD-REQ-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-the-docs-shelf-builds-as-a-starlight-site-in-place"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One Pages artifact carries the docs site, the dossier and the dashboard"
+description = "one Pages artifact with the Starlight site at the root, docsite's whole output under `/herald/` with every old root URL redirected there, and the dashboard tree under `/dashboard/`, deployed by the one workflow that already deploys Pages"
+verify = "both exit 0, and the artifact holds `index.html` (Starlight), `herald/index.html`, `herald/dossier/index.html`, `dashboard/kedro-viz/index.html`, a `kedro-viz/` page that redirects to `/dashboard/kedro-viz/`, and a redirect page at each former root HTML path (`dossier/index.html` → `/herald/dossier/`, and so on for the infographics, deck family pages and `artifact/dossier.html`) except `/`. A plan"
+covers = ["HERALD-CAP-52", "HERALD-REQ-30"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-2-one-pages-artifact-carries-the-docs-site-the-dossier-and-the-dashboard"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The sidebar is generated from docs/map.yaml order"
+description = "the site's sidebar to follow `docs/map.yaml`'s page order, generated at build time"
+verify = "the built sidebar lists every `map.yaml` page exactly once, grouped by quadrant, in `map.yaml` order; swapping two entries in `map.yaml` alone swaps them in the built sidebar; no page under `docs/` gains a `sidebar:` key"
+covers = ["HERALD-CAP-52", "HERALD-REQ-31"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-3-the-sidebar-is-generated-from-docs-map-yaml-order"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The docs validators gate every PR"
+description = "upstream's link and sidebar validators to run on every PR that touches the docs, and locally in `pr-preflight`"
+verify = "`pixi run -e site docs-site-validate` exits 0 on the story's tree; a planted dead link in any quadrant page makes it exit 1 and name the page; two pages with the same `sidebar.order` in one directory make `docs-site-validate-sidebar` exit 1"
+covers = ["HERALD-CAP-52", "HERALD-REQ-32"]
+after = ["27.2", "27.3"]
+hitl = false
+risk = "low"
+v6_key = "27-4-the-docs-validators-gate-every-pr"
+
+[[entry]]
+id = 5
+type = "story"
+title = "pr-preflight runs the Pages build check only when docsite-check.yml's paths change"
+description = "`pr-preflight` to run the Pages build check (`pages-check`: `npm ci`, the Astro build, the dossier mount) only when my diff touches the paths that trigger `docsite-check.yml` in CI"
+verify = "a diff touching only `src/shared/packages/pyforge-marshal/` leaves `pages-check` unselected, and a diff touching `docs/how-to/x.md` selects it, as shown by 71.2's own selection report"
+covers = ["HERALD-CAP-52", "STEWRD-CAP-159", "HERALD-REQ-33"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "27-5-pr-preflight-runs-the-pages-build-check-only-when-docsite-check-yml-s-paths-change"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The docs site builds from a clean checkout"
+description = "every file the Starlight config loads to be tracked, the URL helper vendored byte-identical from upstream, and a test that fails when a docs-site import resolves to a file git does not track"
+verify = "in a fresh `git clone` of the story's branch, with `SITE_URL` and `GITHUB_REPOSITORY` unset, `pixi run -e site docs-site-build` exits 0 and writes `docs-site/build/site/index.html` and `404.html` (64 HTML pages on 2026-10-08); `git check-ignore -q docs-site/src/lib/site-url.mjs` exits 1, and `git check-ignore --no-index -q` still exits 0 for `lib/probe.py` and `docs-site/lib/probe.mjs`"
+covers = ["HERALD-CAP-52", "HERALD-REQ-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-6-the-docs-site-builds-from-a-clean-checkout"

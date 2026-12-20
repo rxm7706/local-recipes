@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dash-editor-components
+  version: "0.0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/dash-editor-components/dash_editor_components-${{ version }}.tar.gz
+  sha256: 06ddf8efcf9da36dd237cad7caef40cc3296a300412849d3f2c373200cef6d65
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.7,<3.11
+    - pip
+    - setuptools
+    - nodejs
+  run:
+    - python >=3.7,<3.11
+    - dash >=1.0.2
+    - pyyaml
+    - dash-core-components
+    - dash-html-components
+    - dash-table
+
+tests:
+  - python:
+      imports:
+        - dash_editor_components
+      pip_check: true
+
+about:
+  summary: Code Editor components for Dash
+  license: MIT
+  license_file: LICENSE
+  homepage: https://pypi.org/project/dash-editor-components/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dash-editor-components
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dash-editor-components
+  cfe-purls:
+    - pkg:conda/dash-editor-components@${{ version }}?channel=conda-forge
+    - pkg:pypi/dash-editor-components@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/dash-editor-components/
+  cfe-import-names: [dash_editor_components]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dash-editor-components-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:24:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

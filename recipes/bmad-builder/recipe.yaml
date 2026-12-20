@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bmad-builder
+  version: "2.2.2"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-builder/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 1e6db6d975e1c5a9712d16a45454c6f076c4e125f95e2a77ea9adc39622910f2
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  run:
+    - python >=3.10
+
+tests:
+  - script:
+      - if: not win
+        then:
+          - bmad-builder-install --help
+          - test -d "${CONDA_PREFIX}/share/bmad-builder/skills"
+          - test -f "${CONDA_PREFIX}/share/bmad-builder/skills/module.yaml"
+          - test -d "${CONDA_PREFIX}/share/bmad-builder/skills/bmad-agent-builder"
+          - test -d "${CONDA_PREFIX}/share/bmad-builder/skills/bmad-eval-runner"
+          - test -d "${CONDA_PREFIX}/share/bmad-builder/skills/bmad-module-builder"
+          - test -d "${CONDA_PREFIX}/share/bmad-builder/skills/bmad-workflow-builder"
+          - test -f "${CONDA_PREFIX}/share/bmad-builder/.claude-plugin/marketplace.json"
+          # Run the installer, not just --help: the checks above only prove the
+          # skills are in the package, so a skill missing from the installer's
+          # own SKILLS list would still ship silently. Asserting the full set
+          # here keeps that list honest.
+          - bmad-builder-install "${TMPDIR:-/tmp}/bmad-builder-install-check"
+          - test -d "${TMPDIR:-/tmp}/bmad-builder-install-check/bmad-agent-builder"
+          - test -d "${TMPDIR:-/tmp}/bmad-builder-install-check/bmad-bmb-setup"
+          - test -d "${TMPDIR:-/tmp}/bmad-builder-install-check/bmad-eval-runner"
+          - test -d "${TMPDIR:-/tmp}/bmad-builder-install-check/bmad-module-builder"
+          - test -d "${TMPDIR:-/tmp}/bmad-builder-install-check/bmad-workflow-builder"
+      - if: win
+        then:
+          - bmad-builder-install.bat --help
+          - if not exist "%CONDA_PREFIX%\share\bmad-builder\skills" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-builder\skills\module.yaml" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-builder\.claude-plugin\marketplace.json" exit 1
+          - bmad-builder-install.bat "%TEMP%\bmad-builder-install-check"
+          - if not exist "%TEMP%\bmad-builder-install-check\bmad-agent-builder" exit 1
+          - if not exist "%TEMP%\bmad-builder-install-check\bmad-bmb-setup" exit 1
+          - if not exist "%TEMP%\bmad-builder-install-check\bmad-eval-runner" exit 1
+          - if not exist "%TEMP%\bmad-builder-install-check\bmad-module-builder" exit 1
+          - if not exist "%TEMP%\bmad-builder-install-check\bmad-workflow-builder" exit 1
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-builder
+  documentation: https://bmad-builder-docs.bmad-method.org
+  repository: https://github.com/bmad-code-org/bmad-builder
+  license: MIT
+  license_file: LICENSE
+  summary: BMad Core expansion module for creating, sharing, and discovering AI modules and agents
+  description: |
+    bmad-builder provides the complete pipeline to create and share AI modules
+    and agents compatible with the Agent Skills open standard across 40+ AI tools.
+
+    It ships five skills (bmad-agent-builder, bmad-bmb-setup, bmad-eval-runner,
+    bmad-module-builder, bmad-workflow-builder) plus Python utility scripts for
+    quality analysis and validation that Claude Code invokes at runtime.
+
+    After installation, run ``bmad-builder-install`` in your project directory to
+    copy the skills into ``.claude/skills/`` so Claude Code can discover them.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-builder
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-builder
+  cfe-purls:
+    - pkg:conda/bmad-builder@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-builder@v${{ version }}
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-builder
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-builder
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-approval-on-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33123
+  cfe-last-checked: "2026-08-21T00:00:00Z"
+  cfe-generated-by-version: 8.76.0
+  cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2026-08-21T00:00:00Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Version bumped 1.6.0 -> 2.1.0 (latest upstream tag) in the
+#    # 2026-07-12 BMAD-recipe sweep.
+#    # Version bumped 2.1.0 -> 2.2.1 in the 2026-08-21 BMAD 6.11.0 sweep.
+#    # 2.2.x adds a fifth skill, bmad-eval-runner (test-asserted).
+# requirements:
+#    # 2.2.x converts the skills' resolver calls to `uv run`, but uv is
+#    # deliberately NOT declared as a run dep — mirrors the bmad-method
+#    # 6.11.0 recipe convention (skills are markdown instructions executed
+#    # by a coding agent; external tools are per-project prerequisites,
+#    # same stance as bmad-manticore's uv/ffmpeg/node/git).
+####

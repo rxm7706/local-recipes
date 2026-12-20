@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.43.0"
+
+package:
+  name: diffusers
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/diffusers/diffusers-${{ version }}.tar.gz
+  sha256: 09b997c0e3ec775caf0604313613f7b64513dae1d54a9a083a4f2112072e539c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - importlib-metadata
+    - filelock
+    - httpx <1.0.0
+    - huggingface-hub <2.0,>=0.34.0
+    - numpy
+    - regex !=2019.12.17
+    - requests
+    - safetensors >=0.8.0
+    - pillow
+
+tests:
+  - python:
+      imports:
+        - diffusers
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/huggingface/diffusers
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: State-of-the-art diffusion in PyTorch and JAX.
+  description: |
+    State-of-the-art diffusion in PyTorch and JAX.
+
+extra:
+  recipe-maintainers:
+    - mukhery
+    - sugatoray
+    - xhochy
+    - anton-l
+    - patrickvonplaten
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: diffusers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: diffusers
+  cfe-purls:
+    - pkg:conda/diffusers@${{ version }}?channel=conda-forge
+    - pkg:pypi/diffusers@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/huggingface/diffusers
+  cfe-import-names: [diffusers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/diffusers-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:08:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:45:44Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:21:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -httpx)
+####

@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: onnx
+  version: "1.23.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/onnx/onnx/archive/v${{ version }}.tar.gz
+  sha256: 2f23784e27d210a23b059a847c305e305034fb4a842fface3ff37283f85a2b40
+  patches:
+    - patches/0001-Patch-Python-and-nanobind-cmake-config.patch
+    - patches/0002-Link-protobuf-and-abseil-privately.patch
+
+build:
+  number: 0
+  python:
+    entry_points:
+      - check-model = onnx.bin.checker:check_model
+      - check-node = onnx.bin.checker:check_node
+      - backend-test-tools = onnx.backend.test.cmd_tools:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - nanobind
+        - libprotobuf
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+  host:
+    - python
+    - libprotobuf
+    - pip
+    - protobuf
+    - nanobind
+    - scikit-build-core
+  run:
+    - python
+    - ml_dtypes
+    - protobuf
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - onnx
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+      - check-model --help
+      - check-node --help
+      - backend-test-tools --help
+      - if: unix
+        then:
+          - grep -q protobuf "${PREFIX}/lib/cmake/ONNX/ONNXTargets.cmake" && exit 1 || true
+  - package_contents:
+      lib:
+        - if: unix
+          then:
+            - onnx
+            - onnx_proto
+      files:
+        - if: unix
+          then:
+            - lib/cmake/ONNX/ONNXConfig.cmake
+            - lib/cmake/ONNX/ONNXTargets.cmake
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Open Neural Network Exchange library
+  description: |
+    Open Neural Network Exchange (ONNX) is the first step toward an open
+    ecosystem that empowers AI developers to choose the right tools as their
+    project evolves. ONNX provides an open source format for AI models. It
+    defines an extensible computation graph model, as well as definitions of
+    built-in operators and standard data types. Initially we focus on the
+    capabilities needed for inferencing (evaluation).
+
+
+  homepage: https://github.com/onnx/onnx/
+
+extra:
+  recipe-maintainers:
+    - marcelotrevisani
+    - xhochy
+    - janjagusch
+    - cbourjau
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: onnx
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: onnx
+  cfe-purls:
+    - pkg:conda/onnx@${{ version }}?channel=conda-forge
+    - pkg:pypi/onnx@${{ version }}
+  cfe-upstream-repo: https://github.com/onnx/onnx/
+  cfe-upstream-homepage: https://github.com/onnx/onnx/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/onnx-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T02:59:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:59:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:02:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

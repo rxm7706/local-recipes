@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.15.3"
+
+package:
+  name: tomlkit
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tomlkit/tomlkit-${{ version }}.tar.gz
+  sha256: b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.0a9
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - tomlkit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python-poetry/tomlkit
+  license: MIT
+  license_file: LICENSE
+  summary: Style preserving TOML library
+  description: |
+    Style preserving TOML library
+  repository: https://github.com/python-poetry/tomlkit
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tomlkit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tomlkit
+  cfe-purls:
+    - pkg:conda/tomlkit@${{ version }}?channel=conda-forge
+    - pkg:pypi/tomlkit@${{ version }}
+  cfe-upstream-repo: https://github.com/python-poetry/tomlkit
+  cfe-upstream-homepage: https://github.com/python-poetry/tomlkit
+  cfe-import-names: [tomlkit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tomlkit-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:44:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:41:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:45:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.15.1 -> 0.15.3; maintainers added: rxm7706
+####

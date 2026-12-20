@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: markov_draftjs
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/markov_draftjs/markov_draftjs-${{ version }}.tar.gz
+  sha256: 392288751affb0fa4769e6d8e92e07108fec8be19b7b3823e384c6c49cc921e1
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - markov_draftjs
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Draft.js sample content generated with Markov chains of Project Gutenberg books.
+  description: Draft.js sample content generated with Markov chains of Project Gutenberg books.
+  homepage: https://github.com/thibaudcolas/markov_draftjs
+  repository: https://github.com/thibaudcolas/markov_draftjs
+  documentation: https://github.com/thibaudcolas/markov_draftjs
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - rxm7706
+    - sannykr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: markov_draftjs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: markov_draftjs
+  cfe-upstream-homepage: https://github.com/thibaudcolas/markov_draftjs
+  cfe-import-names: [markov_draftjs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/markov_draftjs-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:06:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

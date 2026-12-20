@@ -1,0 +1,30 @@
+{
+  "$comment": [
+    "chain-sprawl-check baseline (doctor Story 25.1, CHNSTN-CAP-2).",
+    "Every Dream file and Spec present at the ruling SHA. A Dream's path or a Spec's",
+    "`<initiative>/<spec slug>` listed here is never a finding (eventual consistency).",
+    "This file only ever SHRINKS -- `python scripts/chain_sprawl_baseline.py --prune`",
+    "removes entries a fold archived or absorbed. Adding an entry is what",
+    "`fold-exemption:` is for; a hand-added path here is a governance act and a finding."
+  ],
+  "ruling_sha": "e630e43330",
+  "dreams": [
+    "docs/dreams/coverage-gate-independence.md",
+    "docs/dreams/foundry-capability-ledger.md",
+    "docs/dreams/foundry-regenerate-not-fold.md",
+    "docs/dreams/one-chain-per-station.md",
+    "docs/dreams/pyforge-charter.md",
+    "docs/dreams/pyforge-unifying-strategy.md"
+  ],
+  "specs": [
+    "guild/coverage-gate-independence",
+    "guild/one-chain-per-station",
+    "guild/pyforge-charter",
+    "marshal/pyforge-core",
+    "marshal/pyforge-testing-charter",
+    "steward/foundry-capability-ledger",
+    "steward/foundry-regenerate-not-fold",
+    "steward/pyforge-unifying-strategy",
+    "steward/python-foundry-cutover"
+  ]
+}

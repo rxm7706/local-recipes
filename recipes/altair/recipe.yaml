@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.4.0"
+
+package:
+  name: altair
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/altair/altair-${{ version }}.tar.gz
+  sha256: 629a90e78fcac23dcbefb154ce9c98343b1906be59d7542e77b2c84b5dfceb36
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - versioningit
+  run:
+    - python >=${{ python_min }}
+    - jinja2
+    - jsonschema >=3.0
+    - narwhals >=2.4.0
+    - packaging
+    - typing_extensions >=4.12.0
+
+tests:
+  - python:
+      imports:
+        - altair
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/altair/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: "Vega-Altair: A declarative statistical visualization library for Python."
+  description: |
+    Vega-Altair: A declarative statistical visualization library for Python.
+  repository: https://github.com/vega/altair
+  documentation: https://altair-viz.github.io
+
+extra:
+  recipe-maintainers:
+    - ellisonbg
+    - jakevdp
+    - joelostblom
+    - jonmmease
+    - binste
+    - mattijn
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: altair
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: altair
+  cfe-purls:
+    - pkg:conda/altair@${{ version }}?channel=conda-forge
+    - pkg:pypi/altair@${{ version }}
+  cfe-upstream-repo: https://github.com/vega/altair
+  cfe-upstream-homepage: https://pypi.org/project/altair/
+  cfe-import-names: [altair]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/altair-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-6.2.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:28:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:50:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T19:57:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -hatchling -pip -python -versioningit; run -jinja2 -jsonschema -narwhals -packaging -python -typing-extensions)
+####

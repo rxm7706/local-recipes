@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 115.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's 36 archived Dreams leave the live tree"
+description = "steward's 36 archived satellite Dreams to live under `archive/docs/dreams/<same name>`, each with its whole body verbatim in `docs/dreams/pyforge-steward.md`"
+verify = "`fold-complete` reads each of the 36 as a complete fold and no steward Dream in `docs/dreams/` reads `status: archived`; every live pointer that named a moved file names its archive path"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "115-1-steward-s-36-archived-dreams-leave-the-live-tree"

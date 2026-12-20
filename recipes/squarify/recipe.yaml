@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: squarify
+  version: "0.4.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 54091f6ad175f7f201f8934574e647ce1b50dedc478c5fd968688eb7d7469f95
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=2.6,<=2.7|>=3.5
+    - pip
+  run:
+    - python >=2.6,<=2.7|>=3.5
+    - matplotlib-base
+
+tests:
+  - python:
+      imports:
+        - squarify
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Pure Python implementation of the squarify treemap layout algorithm.
+  description: Pure Python implementation of the squarify treemap layout algorithm.
+  homepage: https://github.com/laserson/squarify
+  repository: https://github.com/laserson/squarify
+  documentation: https://github.com/laserson/squarify
+
+extra:
+  recipe-maintainers:
+    - aaronmussig
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: squarify
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: squarify
+  cfe-purls:
+    - pkg:conda/squarify@${{ version }}?channel=conda-forge
+    - pkg:pypi/squarify@${{ version }}
+  cfe-upstream-repo: https://github.com/laserson/squarify
+  cfe-upstream-homepage: https://github.com/laserson/squarify
+  cfe-import-names: [squarify]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

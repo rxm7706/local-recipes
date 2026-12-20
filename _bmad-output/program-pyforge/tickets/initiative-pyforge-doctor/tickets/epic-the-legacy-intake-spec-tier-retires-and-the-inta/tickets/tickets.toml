@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "docs/specs and docs/intake empty, and the legacy tier's index and check retire"
+description = "`docs/specs/` does not exist, `docs/intake/` holds only `README.md`, and every moved file is at its new path with"
+verify = "`docs/specs/` does not exist, `docs/intake/` holds only `README.md`, and every moved file is at its new path with"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-1-docs-specs-and-docs-intake-empty-and-the-legacy-tier-s-index-and-check-retire"

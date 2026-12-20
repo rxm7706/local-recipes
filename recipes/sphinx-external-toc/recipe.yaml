@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sphinx-external-toc
+  version: "1.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/sphinx-external-toc/sphinx_external_toc-${{ version }}.tar.gz
+  sha256: f81833865006f6b4a9b2550a2474a6e3d7e7f2cb23ba23309260577ea65552f6
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - sphinx-etoc = sphinx_external_toc.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.4,<4
+    - pip
+  run:
+    - sphinx-multitoc-numbering >=0.1.3
+    - python >=${{ python_min }}
+    - click >=7.1
+    - pyyaml
+    - sphinx >=5
+    # - sphinx-multitoc-numbering >=0.1.3
+    # - sphinx-book-theme >=1.0.0
+    # - pytest-regressions
+    # - pytest-cov
+    # - pytest >=7.1
+    # - pre-commit >=2.12
+    # - myst-parser >=1.0.0
+    # - coverage
+
+tests:
+  - python:
+      imports:
+        - sphinx_external_toc
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - sphinx-etoc --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A sphinx extension that allows the site-map to be defined in a single YAML file.
+  homepage: https://github.com/executablebooks/sphinx-external-toc
+  repository: https://github.com/executablebooks/sphinx-external-toc
+  documentation: https://sphinx-external-toc.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - choldgraf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sphinx-external-toc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sphinx-external-toc
+  cfe-upstream-homepage: https://github.com/executablebooks/sphinx-external-toc
+  cfe-import-names: [sphinx_external_toc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sphinx-external-toc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T13:01:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

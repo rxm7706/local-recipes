@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: graphene-django
+  version: "3.2.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/graphene-django/graphene-django-${{ version }}.tar.gz
+  sha256: d831bfe8e9a6e77e477b7854faef4addb318f386119a69ee4c57b74560f3e07d
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pytest-runner
+    - pip
+    - setuptools
+  run:
+    - django-filter
+    - djangorestframework
+    - python >=${{ python_min }}
+    - graphene >=3.0,<4
+    - graphql-core >=3.1.0,<4
+    - graphql-relay >=3.1.1,<4
+    - django >=3.2
+    - promise >=2.1
+    - text-unidecode
+
+tests:
+  - python:
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - script:
+      - python -c "from django.conf import settings; settings.configure(DEBUG=False, INSTALLED_APPS=['graphene_django']); import graphene_django"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Graphene Django integration
+  description: Graphene-Django is built on top of Graphene. Graphene-Django provides some additional abstractions that make it easy to add GraphQL functionality to your Django project.
+  homepage: https://github.com/graphql-python/graphene-django
+  repository: https://github.com/graphql-python/graphene-django
+  documentation: https://docs.graphene-python.org/projects/django/en/latest/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - KingDarBoja
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: graphene-django
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: graphene-django
+  cfe-upstream-homepage: https://github.com/graphql-python/graphene-django
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/graphene-django-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:48:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

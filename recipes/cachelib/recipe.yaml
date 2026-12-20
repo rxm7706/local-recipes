@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.17.2"
+
+package:
+  name: cachelib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cachelib/cachelib-${{ version }}.tar.gz
+  sha256: 583958fcf24a89b8fda57a4d9439162dfcb81a3a6199bcab7154b9844842bcdf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core <4
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cachelib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/cachelib/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A collection of cache libraries in the same API interface.
+  description: |
+    A collection of cache libraries in the same API interface.
+  repository: https://github.com/pallets-eco/cachelib/
+  documentation: https://cachelib.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - fuglede
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cachelib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cachelib
+  cfe-purls:
+    - pkg:conda/cachelib@${{ version }}?channel=conda-forge
+    - pkg:pypi/cachelib@${{ version }}
+  cfe-upstream-repo: https://github.com/pallets-eco/cachelib/
+  cfe-upstream-homepage: https://pypi.org/project/cachelib/
+  cfe-import-names: [cachelib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cachelib-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.15.4
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:06:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:51:29Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:17:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools)
+####

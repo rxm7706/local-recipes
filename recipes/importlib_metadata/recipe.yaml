@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "10.2.0"
+
+package:
+  name: importlib-metadata
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/importlib-metadata/importlib_metadata-${{ version }}.tar.gz
+  sha256: 9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - zipp >=3.20
+
+    - lazy-importer >=0.1
+tests:
+  - python:
+      imports:
+        - importlib_metadata
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/importlib-metadata/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Read metadata from Python packages
+  description: |
+    Read metadata from Python packages
+  repository: https://github.com/python/importlib_metadata
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - nicoddemus
+    - marcelotrevisani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: importlib_metadata
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: importlib-metadata
+  cfe-purls:
+    - pkg:conda/importlib_metadata@${{ version }}?channel=conda-forge
+    - pkg:pypi/importlib-metadata@${{ version }}
+  cfe-upstream-repo: https://github.com/python/importlib_metadata
+  cfe-upstream-homepage: https://pypi.org/project/importlib-metadata/
+  cfe-import-names: [importlib_metadata]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/importlib_metadata-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:35:31Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:51:24Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:20:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -python -zipp)
+####

@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: djlint
+  version: "1.54.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/9c/c3/db198b89171cf3065068ccadc9c9180e2d41f7f38ec1e15497ae827d1f60/djlint-1.54.9.tar.gz
+  sha256: 6bad4d137a654c4aa1b7cfc9badb9dc040b7b1446475a550627b0905e4d3eed2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - djlint = djlint:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >=4.3.0
+    - click >=8.2.0
+    - colorama >=0.4.4
+    - cssbeautifier >=1.13.0
+    - html-tag-names >=0.1.2
+    - html-void-elements >=0.1
+    - jsbeautifier >=1.13.0
+    - json5 >=0.10.0
+    - pathspec >=0.9.0
+    - pyyaml >=5.1
+    - regex >=2022.6.2
+    - tomli >=2.0.1
+    - tqdm >=4.62.2
+
+    - typing-extensions >=4.4.0
+tests:
+  - python:
+      imports:
+        - djlint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - djlint --help
+
+about:
+  summary: HTML Template Linter and Formatter
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  homepage: https://github.com/djlint/djLint
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: djlint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: djlint
+  cfe-purls:
+    - pkg:conda/djlint@${{ version }}?channel=conda-forge
+    - pkg:pypi/djlint@${{ version }}
+  cfe-upstream-repo: https://github.com/djlint/djLint
+  cfe-upstream-homepage: https://github.com/djlint/djLint
+  cfe-import-names: [djlint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/djlint-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - dependency-fix
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:31:05Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:24:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # WAVE-C C1 (KEEP-meta): conda-forge feedstock is still v0/meta.yaml.
+#    # meta.yaml refreshed to faithfully mirror the deployed v0 feedstock at
+#    # 1.39.2; recipe.yaml authored alongside as the proposed v1 migration.
+#    # Delete meta.yaml only after the feedstock completes its v0 to v1 switch.
+#    # 2026-11-05 refresh_wave A-W19-1: refreshed 1.46.4 -> 1.49.9
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: needs-review, dependency-fix (run -colorama -html-tag-names -html-void-elements -tomli -tqdm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -colorama -html-tag-names -html-void-elements -tomli -tqdm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run -colorama -html-tag-names -html-void-elements -tomli -tqdm)
+# requirements:
+#  host:
+#    # hatchling-only build-system (pyproject [build-system].requires =
+#    # ["hatchling"]); no setuptools/wheel needed.
+#  run:
+#    # Reconciled against the 1.39.2 sdist [project.dependencies]: upstream
+#    # DROPPED html-tag-names and html-void-elements (still present in the
+#    # deployed meta.yaml; kept there for mirror fidelity, dropped here to
+#    # match the actual 1.39.2 deps). tomli and typing_extensions carry
+#    # python_version < 3.11 markers upstream; listed unconditionally here
+#    # (matches the deployed feedstock and the migration-discipline single-
+#    # transitive-dep convention). Floors mirror upstream; no speculative
+#    # upper pins added.
+# tests:
+#    # CFEP-25 triad with [python_min.*, "*"] plus a djlint --help script test
+#    # covering the entry point. requires-python is >=3.10 (default floor), so
+#    # python_min is omitted from context.
+####

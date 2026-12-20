@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: tf2onnx
+  version: "1.17.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/onnx/tensorflow-onnx/archive/v${{ version }}.tar.gz
+  sha256: 50b4157931b8046c86a1f23820d04b8f64c727b92f8b2bc71d61f10b70f3684f
+
+build:
+  number: 0
+  noarch: python
+  script:
+    # We will manage the build time requirements in conda
+    # In 2023/09/17 they had a frivolous constrainst on pytest-runner at build time
+    - sed -i "/setup_requires=/d" setup.py
+    # We will manage our own constraints for protobuf in conda
+    - sed -i "s/'protobuf.*'/'protobuf'/g" setup.py
+    - ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - sed
+  run:
+    - python >=${{ python_min }}
+    - onnx >=1.14.0
+    - numpy >=1.23.5
+    - requests
+    - python-flatbuffers >=1.12
+    - tensorflow >=2.6
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - python -m tf2onnx.convert --help
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Tensorflow to ONNX converter
+  description: tf2onnx - convert TensorFlow models to ONNX models.
+  homepage: https://github.com/onnx/tensorflow-onnx
+  repository: https://github.com/onnx/tensorflow-onnx
+  documentation: http://simplejson.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - marcelotrevisani
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tf2onnx
+  cfe-upstream-registry: github
+  cfe-upstream-name: tensorflow-onnx
+  cfe-purls:
+    - pkg:conda/tf2onnx@${{ version }}?channel=conda-forge
+    - pkg:github/tensorflow-onnx@${{ version }}
+  cfe-upstream-repo: https://github.com/onnx/tensorflow-onnx
+  cfe-upstream-homepage: https://github.com/onnx/tensorflow-onnx
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:47Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

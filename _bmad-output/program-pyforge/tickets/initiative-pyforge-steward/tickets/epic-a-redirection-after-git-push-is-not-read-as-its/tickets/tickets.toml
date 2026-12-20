@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 140.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A redirection after git push is not read as its remote"
+description = "`git push -h 2>&1` and `git push 2>&1 origin HEAD` allowed while a push to a foreign remote stays denied"
+verify = "a redirection after `git push` is no longer read as the remote, and a push to a foreign remote written beside a redirection (`git push 2>&1 https://github.com/someone/else.git main`, `git push > push.log <url> main`) is still denied"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "140-1-a-redirection-after-git-push-is-not-read-as-its-remote"

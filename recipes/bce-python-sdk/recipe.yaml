@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.84"
+
+package:
+  name: bce-python-sdk
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bce-python-sdk/bce_python_sdk-${{ version }}.tar.gz
+  sha256: 891d8ba9306aeb6be984bca8e81a59dfc794d8584a0b954f6baf067c9c70e226
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pycryptodome >=3.8.0
+    - future >=0.6.0
+    - six >=1.4.0
+    - crc32c >=2.2.post0
+
+tests:
+  - python:
+      imports:
+        - baidubce
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/bce-python-sdk/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: BCE SDK for python
+  repository: https://github.com/baidubce/bce-sdk-python
+  documentation: https://cloud.baidu.com/doc/index.html
+  description: |
+    The BCE (Baidu Cloud Engine) SDK for Python provides a programmatic
+    interface to Baidu AI Cloud services. The package is published on PyPI
+    as bce-python-sdk and imports as the baidubce top-level module.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bce-python-sdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bce-python-sdk
+  cfe-name-aliases:
+    - baidubce
+  cfe-purls:
+    - pkg:conda/bce-python-sdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/bce-python-sdk@${{ version }}
+  cfe-upstream-repo: https://github.com/baidubce/bce-sdk-python
+  cfe-upstream-homepage: http://bce.baidu.com
+  cfe-import-names: [baidubce]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bce-python-sdk-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T19:00:28Z
+  cfe-generated-by-version: 8.30.1
+  cfe-generated-at-datetime: 2026-06-19T13:36:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:00:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# about:
+#    # Upstream sdist ships no LICENSE; vendored from the GitHub repo
+#    # (baidubce/bce-sdk-python@master) per SKILL.md license-file pattern (2).
+####
+# CFE comments
+# Header:
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.9.79 -> 0.9.84
+####

@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's public contract is written down, and a meta-test holds the code to it"
+description = "every verb path and option, environment variable, exit code, error identifier and MCP name written in one companion and checked against the code"
+verify = "the meta-test passes on the tree, and a planted item on either side of each of the seven families fails it (14 planted cases)"
+covers = ["MASON-CAP-5", "MASON-REQ-60"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-mason-s-public-contract-is-written-down-and-a-meta-test-holds-the-code-to-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Mason's suite runs as a package half and a live-tree half"
+description = "the modules that read this repository marked `live_tree` and the rest proven to pass from a copy outside it"
+verify = "the package half passes in the tree and from a copy outside any repository, the live-tree half passes in the tree, and the two together collect what the `not slow` suite collects"
+covers = ["MASON-CAP-7", "STEWRD-CAP-175", "MASON-REQ-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-2-mason-s-suite-runs-as-a-package-half-and-a-live-tree-half"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Mason's adapters pass only what the wrapped scripts declare"
+description = "a static check that every wrapped script exists and declares every option an adapter can pass"
+verify = "it passes on the tree with no skip from the repository root, and fails on a planted missing script and a planted undeclared option"
+covers = ["MASON-CAP-7", "MASON-REQ-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-3-mason-s-adapters-pass-only-what-the-wrapped-scripts-declare"

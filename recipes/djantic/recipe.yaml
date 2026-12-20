@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: djantic
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/djantic/djantic-${{ version }}.tar.gz
+  sha256: 1b074b595879145582a726d9e6491b9c72e53e98efdfd445420c6b12ddfe5a85
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core >=1.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pydantic >=1.8.2,<2.0.0
+    - django >3.0,<4.0
+
+tests:
+  - python:
+      imports:
+        - djantic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Pydantic model support for Django ORM
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jordaneremieff/djantic/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: djantic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: djantic
+  cfe-purls:
+    - pkg:conda/djantic@${{ version }}?channel=conda-forge
+    - pkg:pypi/djantic@${{ version }}
+  cfe-upstream-repo: https://github.com/jordaneremieff/djantic/
+  cfe-upstream-homepage: https://github.com/jordaneremieff/djantic/
+  cfe-import-names: [djantic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/djantic-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:17:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

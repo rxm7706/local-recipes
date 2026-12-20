@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 72.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Guild environment answers pyforge mason"
+description = "`pyforge mason …` to resolve in `-e pyforge-guild`"
+verify = "`pixi run -e pyforge-guild pyforge mason --help` and `pixi run -e pyforge-guild pyforge mason doctor --format json`"
+covers = ["STEWRD-CAP-161"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "72-1-the-guild-environment-answers-pyforge-mason"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Mason's five-tier skill cell requires its station skill and conda-forge-expert"
+description = "the five-tier check to count Mason's skill cell only when both skills are there"
+verify = "Mason's `skill` cell is present only when `.claude/skills/pyforge-mason/` holds a `SKILL.md` and"
+covers = ["STEWRD-CAP-160"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "72-2-mason-s-five-tier-skill-cell-requires-its-station-skill-and-conda-forge-expert"

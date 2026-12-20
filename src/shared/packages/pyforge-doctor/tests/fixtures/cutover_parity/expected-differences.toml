@@ -1,0 +1,233 @@
+# The cutover parity of doctor Story 83.2: each difference between what chain-completeness and forward-dependency
+# report on the v6 tree at the cutover commit 0ecb71b28e and on the converted tree, with its reason. Read by
+# tests/unit/test_cutover_parity_chain_and_deps.py, which fails on a difference no row lists, on a listed one that
+# does not occur and on a row with no reason. A row names its source, its side (v6-only: only the v6 report names
+# it; v7-only: only the converted tree's does), its check, its project and its subjects (a v6_key, a capability's
+# prefixed id; none for an initiative-wide finding). Recorded once, 2026-12-16; the v6 reports name nothing but the
+# coverage classes, and the converted tree's 429 uncovered capability lines are the lead's decision (b) of
+# 2026-12-12 (judge capability lines only, covered verbatim or through a covered requirement line's trace).
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-atlas"
+subjects = ["ATLAS-CAP-19", "ATLAS-CAP-21", "ATLAS-CAP-22", "ATLAS-CAP-23", "ATLAS-CAP-24", "ATLAS-CAP-25", "ATLAS-CAP-26", "ATLAS-CAP-27", "ATLAS-CAP-28", "ATLAS-CAP-29", "ATLAS-CAP-30", "ATLAS-CAP-31", "ATLAS-CAP-32", "ATLAS-CAP-33", "ATLAS-CAP-34", "ATLAS-CAP-37", "ATLAS-CAP-38", "ATLAS-CAP-39", "ATLAS-CAP-40", "ATLAS-CAP-41", "ATLAS-CAP-42", "ATLAS-CAP-45", "ATLAS-CAP-46", "ATLAS-CAP-47", "ATLAS-CAP-49", "ATLAS-CAP-53", "ATLAS-CAP-57", "ATLAS-CAP-58", "ATLAS-CAP-60"]
+reason = "spec-pyforge-atlas: v6 read spec-pyforge-atlas as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-atlas's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-doctor"
+subjects = ["DOCTOR-CAP-10", "DOCTOR-CAP-15", "DOCTOR-CAP-16", "DOCTOR-CAP-19", "DOCTOR-CAP-23", "DOCTOR-CAP-24", "DOCTOR-CAP-25", "DOCTOR-CAP-26", "DOCTOR-CAP-27", "DOCTOR-CAP-28", "DOCTOR-CAP-30", "DOCTOR-CAP-31", "DOCTOR-CAP-32", "DOCTOR-CAP-33", "DOCTOR-CAP-35", "DOCTOR-CAP-37", "DOCTOR-CAP-38", "DOCTOR-CAP-39", "DOCTOR-CAP-40", "DOCTOR-CAP-41", "DOCTOR-CAP-44", "DOCTOR-CAP-45", "DOCTOR-CAP-46", "DOCTOR-CAP-47", "DOCTOR-CAP-48", "DOCTOR-CAP-49", "DOCTOR-CAP-50", "DOCTOR-CAP-51", "DOCTOR-CAP-52", "DOCTOR-CAP-53", "DOCTOR-CAP-54", "DOCTOR-CAP-55", "DOCTOR-CAP-56", "DOCTOR-CAP-57", "DOCTOR-CAP-58", "DOCTOR-CAP-60", "DOCTOR-CAP-61", "DOCTOR-CAP-63", "DOCTOR-CAP-64", "DOCTOR-CAP-65", "DOCTOR-CAP-66", "DOCTOR-CAP-67", "DOCTOR-CAP-68", "DOCTOR-CAP-70", "DOCTOR-CAP-71", "DOCTOR-CAP-72", "DOCTOR-CAP-74", "DOCTOR-CAP-76"]
+reason = "spec-pyforge-doctor: v6 read spec-pyforge-doctor as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-doctor's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-guild"
+subjects = ["CHNSTN-CAP-1", "CHNSTN-CAP-2", "CHNSTN-CAP-3", "CHNSTN-CAP-4", "CHNSTN-CAP-5", "CHNSTN-CAP-6", "CHNSTN-CAP-7", "CHNSTN-CAP-8", "CHNSTN-CAP-9", "CHNSTN-CAP-10", "CHNSTN-CAP-11"]
+reason = "spec-one-chain-per-station: v6 never judged this Spec: the four governance Specs sat under docs/governance/, outside INV-A's glob (sources/board.py:197 at the cutover). The fold carries them into the guild's initiative, which has no epic, and no epic or entry of the nine initiatives names these ids, or a requirement line whose trace names them, in its covers. Judged by v7 rules (ruling (am) of 2026-12-07); cleared when the converted history is rewritten until clean (ruling (an), Epic 84) or when the epics that deliver them cover them."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-guild"
+subjects = ["FTFLAG-CAP-1", "FTFLAG-CAP-2", "FTFLAG-CAP-3", "FTFLAG-CAP-4", "FTFLAG-CAP-5", "FTFLAG-CAP-6", "FTFLAG-CAP-7"]
+reason = "spec-feature-flag-governance: v6 never judged this Spec: the four governance Specs sat under docs/governance/, outside INV-A's glob (sources/board.py:197 at the cutover). The fold carries them into the guild's initiative, which has no epic, and no epic or entry of the nine initiatives names these ids, or a requirement line whose trace names them, in its covers. Judged by v7 rules (ruling (am) of 2026-12-07); cleared when the converted history is rewritten until clean (ruling (an), Epic 84) or when the epics that deliver them cover them."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-guild"
+subjects = ["GATCOV-CAP-1", "GATCOV-CAP-2", "GATCOV-CAP-3", "GATCOV-CAP-4"]
+reason = "spec-coverage-gate-independence: v6 never judged this Spec: the four governance Specs sat under docs/governance/, outside INV-A's glob (sources/board.py:197 at the cutover). The fold carries them into the guild's initiative, which has no epic, and no epic or entry of the nine initiatives names these ids, or a requirement line whose trace names them, in its covers. Judged by v7 rules (ruling (am) of 2026-12-07); cleared when the converted history is rewritten until clean (ruling (an), Epic 84) or when the epics that deliver them cover them."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-guild"
+subjects = ["GLDCHR-CAP-1", "GLDCHR-CAP-2", "GLDCHR-CAP-3", "GLDCHR-CAP-4", "GLDCHR-CAP-5", "GLDCHR-CAP-6", "GLDCHR-CAP-7", "GLDCHR-CAP-8"]
+reason = "spec-pyforge-charter: v6 never judged this Spec: the four governance Specs sat under docs/governance/, outside INV-A's glob (sources/board.py:197 at the cutover), and spec-pyforge-charter was exempt besides through DEFERRED_SPECS. The fold carries them into the guild's initiative, which has no epic, and no epic or entry of the nine initiatives names these ids, or a requirement line whose trace names them, in its covers. Judged by v7 rules (ruling (am) of 2026-12-07); cleared when the converted history is rewritten until clean (ruling (an), Epic 84) or when the epics that deliver them cover them."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-herald"
+subjects = ["HERALD-CAP-2", "HERALD-CAP-3", "HERALD-CAP-5", "HERALD-CAP-7", "HERALD-CAP-9", "HERALD-CAP-14", "HERALD-CAP-18", "HERALD-CAP-19", "HERALD-CAP-21", "HERALD-CAP-22", "HERALD-CAP-26", "HERALD-CAP-27", "HERALD-CAP-28", "HERALD-CAP-32", "HERALD-CAP-33", "HERALD-CAP-35", "HERALD-CAP-36", "HERALD-CAP-37", "HERALD-CAP-39", "HERALD-CAP-40", "HERALD-CAP-41", "HERALD-CAP-42", "HERALD-CAP-45", "HERALD-CAP-47", "HERALD-CAP-49"]
+reason = "spec-pyforge-herald: v6 read spec-pyforge-herald as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-herald's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-marshal"
+subjects = ["CORE-CAP-1", "CORE-CAP-2", "CORE-CAP-4", "CORE-CAP-5", "CORE-CAP-6", "CORE-CAP-7", "CORE-CAP-9", "CORE-CAP-10", "CORE-CAP-12", "CORE-CAP-14", "CORE-CAP-16", "CORE-CAP-17"]
+reason = "spec-pyforge-core: v6 read spec-pyforge-core as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-marshal's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-marshal"
+subjects = ["MARSHL-CAP-9", "MARSHL-CAP-18", "MARSHL-CAP-19", "MARSHL-CAP-20", "MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-CAP-23", "MARSHL-CAP-24", "MARSHL-CAP-25", "MARSHL-CAP-26", "MARSHL-CAP-27", "MARSHL-CAP-28", "MARSHL-CAP-29", "MARSHL-CAP-30", "MARSHL-CAP-31", "MARSHL-CAP-32", "MARSHL-CAP-33", "MARSHL-CAP-34", "MARSHL-CAP-35", "MARSHL-CAP-36", "MARSHL-CAP-38", "MARSHL-CAP-40", "MARSHL-CAP-43", "MARSHL-CAP-44", "MARSHL-CAP-45", "MARSHL-CAP-46", "MARSHL-CAP-47", "MARSHL-CAP-48", "MARSHL-CAP-49", "MARSHL-CAP-50", "MARSHL-CAP-51", "MARSHL-CAP-52", "MARSHL-CAP-53", "MARSHL-CAP-54", "MARSHL-CAP-55", "MARSHL-CAP-56", "MARSHL-CAP-57", "MARSHL-CAP-59", "MARSHL-CAP-61", "MARSHL-CAP-62", "MARSHL-CAP-63", "MARSHL-CAP-64", "MARSHL-CAP-65", "MARSHL-CAP-66", "MARSHL-CAP-67", "MARSHL-CAP-68", "MARSHL-CAP-69", "MARSHL-CAP-70", "MARSHL-CAP-71", "MARSHL-CAP-72", "MARSHL-CAP-73", "MARSHL-CAP-74", "MARSHL-CAP-75", "MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-CAP-78", "MARSHL-CAP-82", "MARSHL-CAP-85", "MARSHL-CAP-86", "MARSHL-CAP-88", "MARSHL-CAP-89", "MARSHL-CAP-90", "MARSHL-CAP-91", "MARSHL-CAP-92", "MARSHL-CAP-93", "MARSHL-CAP-94", "MARSHL-CAP-95", "MARSHL-CAP-96", "MARSHL-CAP-98", "MARSHL-CAP-99", "MARSHL-CAP-100", "MARSHL-CAP-101", "MARSHL-CAP-107", "MARSHL-CAP-108", "MARSHL-CAP-109", "MARSHL-CAP-110", "MARSHL-CAP-111", "MARSHL-CAP-113", "MARSHL-CAP-114", "MARSHL-CAP-115", "MARSHL-CAP-116", "MARSHL-CAP-117", "MARSHL-CAP-118", "MARSHL-CAP-119", "MARSHL-CAP-120", "MARSHL-CAP-121", "MARSHL-CAP-122", "MARSHL-CAP-123", "MARSHL-CAP-124", "MARSHL-CAP-125", "MARSHL-CAP-126", "MARSHL-CAP-127", "MARSHL-CAP-128", "MARSHL-CAP-129", "MARSHL-CAP-130", "MARSHL-CAP-131", "MARSHL-CAP-132", "MARSHL-CAP-135", "MARSHL-CAP-136", "MARSHL-CAP-138", "MARSHL-CAP-139", "MARSHL-CAP-140", "MARSHL-CAP-142", "MARSHL-CAP-143", "MARSHL-CAP-145", "MARSHL-CAP-146", "MARSHL-CAP-147", "MARSHL-CAP-148", "MARSHL-CAP-149", "MARSHL-CAP-150", "MARSHL-CAP-151", "MARSHL-CAP-153", "MARSHL-CAP-156", "MARSHL-CAP-158", "MARSHL-CAP-164", "MARSHL-CAP-168", "MARSHL-CAP-171", "MARSHL-CAP-172", "MARSHL-CAP-173", "MARSHL-CAP-175", "MARSHL-CAP-176", "MARSHL-CAP-177", "MARSHL-CAP-180", "MARSHL-CAP-181", "MARSHL-CAP-182", "MARSHL-CAP-183", "MARSHL-CAP-184", "MARSHL-CAP-185", "MARSHL-CAP-186", "MARSHL-CAP-188", "MARSHL-CAP-191", "MARSHL-CAP-194", "MARSHL-CAP-195", "MARSHL-CAP-196", "MARSHL-CAP-197", "MARSHL-CAP-198", "MARSHL-CAP-199", "MARSHL-CAP-200", "MARSHL-CAP-203", "MARSHL-CAP-205", "MARSHL-CAP-206", "MARSHL-CAP-207", "MARSHL-CAP-208", "MARSHL-CAP-209", "MARSHL-CAP-211", "MARSHL-CAP-212", "MARSHL-CAP-214", "MARSHL-CAP-215", "MARSHL-CAP-216", "MARSHL-CAP-217", "MARSHL-CAP-218", "MARSHL-CAP-219", "MARSHL-CAP-220", "MARSHL-CAP-221", "MARSHL-CAP-222", "MARSHL-CAP-223", "MARSHL-CAP-224", "MARSHL-CAP-225", "MARSHL-CAP-226", "MARSHL-CAP-227", "MARSHL-CAP-228", "MARSHL-CAP-231", "MARSHL-CAP-232", "MARSHL-CAP-235", "MARSHL-CAP-236", "MARSHL-CAP-237", "MARSHL-CAP-238", "MARSHL-CAP-239", "MARSHL-CAP-240", "MARSHL-CAP-241", "MARSHL-CAP-242", "MARSHL-CAP-243"]
+reason = "spec-pyforge-marshal: v6 read spec-pyforge-marshal as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-marshal's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-marshal"
+subjects = ["TEST-CAP-1", "TEST-CAP-2", "TEST-CAP-4", "TEST-CAP-5", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-8"]
+reason = "spec-pyforge-testing-charter: v6 read spec-pyforge-testing-charter as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-marshal's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-mason"
+subjects = ["MASON-CAP-9", "MASON-CAP-10", "MASON-CAP-11", "MASON-CAP-12", "MASON-CAP-13", "MASON-CAP-15", "MASON-CAP-20", "MASON-CAP-26"]
+reason = "spec-pyforge-mason: v6 read spec-pyforge-mason as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-mason's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-scribe"
+subjects = ["SCRIBE-CAP-5", "SCRIBE-CAP-6", "SCRIBE-CAP-7", "SCRIBE-CAP-8", "SCRIBE-CAP-11", "SCRIBE-CAP-14", "SCRIBE-CAP-15", "SCRIBE-CAP-17", "SCRIBE-CAP-18", "SCRIBE-CAP-19", "SCRIBE-CAP-21", "SCRIBE-CAP-22", "SCRIBE-CAP-23", "SCRIBE-CAP-24", "SCRIBE-CAP-25"]
+reason = "spec-pyforge-scribe: v6 read spec-pyforge-scribe as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-scribe's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-steward"
+subjects = ["CAPBLT-CAP-1", "CAPBLT-CAP-3"]
+reason = "spec-foundry-capability-ledger: v6 read spec-foundry-capability-ledger as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-steward's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-steward"
+subjects = ["CUTOVR-CAP-1", "CUTOVR-CAP-2", "CUTOVR-CAP-3", "CUTOVR-CAP-5", "CUTOVR-CAP-6", "CUTOVR-CAP-7", "CUTOVR-CAP-9", "CUTOVR-CAP-11", "CUTOVR-CAP-10", "CUTOVR-CAP-12", "CUTOVR-CAP-13", "CUTOVR-CAP-15"]
+reason = "spec-python-foundry-cutover: v6 read spec-python-foundry-cutover as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-steward's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-steward"
+subjects = ["PLTFRM-CAP-1", "PLTFRM-CAP-2", "PLTFRM-CAP-3", "PLTFRM-CAP-4", "PLTFRM-CAP-5", "PLTFRM-CAP-6", "ACCEL-CAP-1", "UNIFY-CAP-1", "UNIFY-CAP-2", "UNIFY-CAP-3", "UNIFY-CAP-4", "UNIFY-CAP-5", "UNIFY-CAP-6", "UNIFY-CAP-7", "UNIFY-CAP-8", "UNIFY-CAP-9", "UNIFY-CAP-10", "UNIFY-CAP-11", "UNIFY-CAP-12", "UNIFY-CAP-13", "UNIFY-CAP-14", "UNIFY-CAP-17", "UNIFY-CAP-19", "UNIFY-CAP-21"]
+reason = "spec-pyforge-unifying-strategy: v6 read spec-pyforge-unifying-strategy as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-steward's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-steward"
+subjects = ["REGEN-CAP-1", "REGEN-CAP-2", "REGEN-CAP-3", "REGEN-CAP-4", "REGEN-CAP-5"]
+reason = "spec-foundry-regenerate-not-fold: v6 read spec-foundry-regenerate-not-fold as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-steward's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-steward"
+subjects = ["STEWRD-CAP-25", "STEWRD-CAP-36", "STEWRD-CAP-47", "STEWRD-CAP-49", "STEWRD-CAP-50", "STEWRD-CAP-51", "STEWRD-CAP-52", "STEWRD-CAP-67", "STEWRD-CAP-68", "STEWRD-CAP-81", "STEWRD-CAP-82", "STEWRD-CAP-83", "STEWRD-CAP-84", "STEWRD-CAP-85", "STEWRD-CAP-94", "STEWRD-CAP-95", "STEWRD-CAP-97", "STEWRD-CAP-98", "STEWRD-CAP-99", "STEWRD-CAP-100", "STEWRD-CAP-101", "STEWRD-CAP-102", "STEWRD-CAP-121", "STEWRD-CAP-122", "STEWRD-CAP-123", "STEWRD-CAP-125", "STEWRD-CAP-126", "STEWRD-CAP-134", "STEWRD-CAP-144", "STEWRD-CAP-145", "STEWRD-CAP-173"]
+reason = "spec-pyforge-steward: v6 read spec-pyforge-steward as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-steward's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "chain-completeness"
+side = "v7-only"
+check = "spec-not-decomposed"
+project = "pyforge-warden"
+subjects = ["WARDEN-CAP-10", "WARDEN-CAP-13", "WARDEN-CAP-14", "WARDEN-CAP-15", "WARDEN-CAP-18", "WARDEN-CAP-19", "WARDEN-CAP-20", "WARDEN-CAP-21", "WARDEN-CAP-22"]
+reason = "spec-pyforge-warden: v6 read spec-pyforge-warden as `ready` and counted each of these ids covered by a `CAP-<n>` citation in pyforge-warden's PRD or epics prose (the citation windows of _cited_cap_ids_by_spec), so it reported nothing. The conversion wrote no covers naming the prefixed id, and no covered requirement line's trace names it; a citation in prose covers nothing on the ticket tree (DOCTOR-CAP-57 as amended 2026-12-07: ids in covers, verbatim). Cleared when the converted history is rewritten until clean (ruling (an), Epic 84)."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-atlas"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-doctor"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-herald"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-marshal"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-mason"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-scribe"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v6-only"
+check = "partial"
+project = "pyforge-steward"
+reason = "v6 counted a **Deps:** text DEP_RE cannot parse (prose) as an unreadable declaration of this station. The conversion wrote only the parsed references into each entry's `after` (a cross-station one as a `needs:` note, the prose left in the entry's description), so every `after` item of the initiative resolves and v7 counts it measured. Nothing is lost to the check: prose was never judged."
+
+[[row]]
+source = "forward-dependency"
+side = "v7-only"
+check = "forward-dep"
+project = "pyforge-marshal"
+subjects = ["139-20-marshal-s-skill-and-persona-read-v7"]
+reason = "v6 judged only a wait on a later EPIC (int(de) > epic in sources/deps.py at the cutover), so a wait on a later story of the same epic was never forward. The ticket tree judges build order: 139.20 reads `planned` and waits on 139.21, 139.22, listed after it in its own epic and not done. A real forward wait by the Story's rule; cleared by marking the entry blocked or reordering its epic, a planning act of the operator's, not of this Story."
+
+[[row]]
+source = "forward-dependency"
+side = "v7-only"
+check = "forward-dep"
+project = "pyforge-doctor"
+subjects = ["83-12-doctor-s-contract-skill-and-pages-say-what-the-sources-read-and-the-guard-s-baseline-is-empty"]
+reason = "v6 judged only a wait on a later EPIC (int(de) > epic in sources/deps.py at the cutover), so a wait on a later story of the same epic was never forward. The ticket tree judges build order: 83.12 reads `planned` and waits on 83.13, 83.14, listed after it in its own epic and not done. A real forward wait by the Story's rule; cleared by marking the entry blocked or reordering its epic, a planning act of the operator's, not of this Story."
+
+[[row]]
+source = "forward-dependency"
+side = "v7-only"
+check = "forward-dep"
+project = "pyforge-steward"
+subjects = ["109-4-the-teammate-cli-bmp-shares-the-catalog-engine"]
+reason = "v6 judged only a wait on a later EPIC (int(de) > epic in sources/deps.py at the cutover), so a wait on a later story of the same epic was never forward. The ticket tree judges build order: 109.4 reads `backlog` and waits on 109.5, listed after it in its own epic and not done. A real forward wait by the Story's rule; cleared by marking the entry blocked or reordering its epic, a planning act of the operator's, not of this Story."
+
+[[row]]
+source = "forward-dependency"
+side = "v7-only"
+check = "forward-dep"
+project = "pyforge-steward"
+subjects = ["165-9-the-cutover-has-an-order-and-the-way-back-is-run-before-the-merge"]
+reason = "v6 judged only a wait on a later EPIC (int(de) > epic in sources/deps.py at the cutover), so a wait on a later story of the same epic was never forward. The ticket tree judges build order: 165.9 reads `planned` and waits on 165.10, 165.11, 165.12, 165.13, listed after it in its own epic and not done. A real forward wait by the Story's rule; cleared by marking the entry blocked or reordering its epic, a planning act of the operator's, not of this Story."

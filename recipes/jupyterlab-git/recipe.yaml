@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.55.0"
+
+package:
+  name: jupyterlab-git
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyterlab-git/jupyterlab_git-${{ version }}.tar.gz
+  sha256: b631ee1476aa9d9c7dc1bc3909593dfbc788ca1fd04e079d21d7688ecfc1d0d7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5.0
+    - hatch-nodejs-version >=0.3.2
+  run:
+    - python >=${{ python_min }}
+    - jupyter-server <3,>=2.0.1
+    - jupyterlab-git-core >=0.52.0
+    - traitlets ~=5.0
+
+tests:
+  - python:
+      imports:
+        - jupyterlab_git
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jupyterlab/jupyterlab-git
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A JupyterLab extension for version control using git
+  description: |
+    A JupyterLab extension for version control using git
+  repository: https://github.com/jupyterlab/jupyterlab-git.git
+
+extra:
+  recipe-maintainers:
+    - jtpio
+    - krassowski
+    - dlqqq
+    - dbast
+    - blink1073
+    - fcollonval
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterlab-git
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterlab-git
+  cfe-purls:
+    - pkg:conda/jupyterlab-git@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterlab-git@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyterlab/jupyterlab-git.git
+  cfe-upstream-homepage: https://github.com/jupyterlab/jupyterlab-git
+  cfe-import-names: [jupyterlab_git]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterlab-git-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:59:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:40:50Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:23:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -hatch-nodejs-version -hatchling -pip -python; run -jupyter-server -jupyterlab-git-core -python -traitlets)
+####

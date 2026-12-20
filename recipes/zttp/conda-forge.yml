@@ -1,0 +1,25 @@
+# conda-forge.yml — pre-seeds the feedstock
+conda_build_tool: rattler-build
+conda_install_tool: pixi
+conda_forge_output_validation: true
+github:
+  branch_name: main
+  tooling_branch_name: main
+build_platform:
+  osx_64: osx_arm64
+  win_arm64: win_64
+provider:
+  osx_arm64: default
+  linux_aarch64: default
+test: native_and_emulated
+bot:
+  automerge: true
+  check_solvable: true
+  inspection: hint-all
+  run_deps_from_wheel: true
+
+#### CFE metadata AND comments
+# CFE comments
+#    # Pre-seeds the feedstock. The #### CFE block is local-recipes-only and is
+#    # stripped before a staged-recipes push.
+####

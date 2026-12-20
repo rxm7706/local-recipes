@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.19
+
+package:
+  name: libpciaccess
+  version: ${{ version }}
+
+source:
+  url: https://gitlab.freedesktop.org/xorg/lib/libpciaccess/-/archive/libpciaccess-${{ version }}/libpciaccess-libpciaccess-${{ version }}.tar.bz2
+  sha256: a595ae61e57f4c3ddb26fbc89567212efbf477b43eda8500f36e00a259f03527
+
+build:
+  number: 1
+  skip: not linux
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - meson
+    - ninja
+    - pkg-config
+    - if: unix
+      then: make
+  host:
+    - xorg-util-macros
+  run_exports:
+    - ${{ pin_subpackage('libpciaccess', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - test -f $PREFIX/lib/libpciaccess.so
+      - test -f $PREFIX/lib/libpciaccess.so.0
+      - test -f $PREFIX/lib/pkgconfig/pciaccess.pc
+      - test -f $PREFIX/include/pciaccess.h
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Generic PCI access library
+  homepage: https://gitlab.freedesktop.org/xorg/lib/libpciaccess
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libpciaccess
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libpciaccess-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:25:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - hmaarrfk

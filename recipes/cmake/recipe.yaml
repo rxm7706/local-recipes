@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.5.1"
+
+package:
+  name: cmake
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Kitware/CMake/releases/download/v${{ version }}/cmake-${{ version }}.tar.gz
+  sha256: a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e
+
+build:
+  number: 0
+  script:
+    file: build.sh
+    env:
+      MAJOR_MINOR: "4.5"
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then: cmake-no-system
+    - ninja
+    - if: win
+      then: 7zip
+  host:
+    - bzip2
+    - libcurl
+    - expat
+    - if: unix
+      then: ncurses
+    - liblzma-devel
+    - zlib
+    - libuv
+    - if: unix
+      then: rhash
+    - zstd
+  ignore_run_exports:
+    by_name:
+      - vc
+
+tests:
+  - script:
+      - cmake --version
+      - ctest --version
+      - cpack --version
+      - ccmake --version
+      - if: unix
+        then: test ! -d $PREFIX/doc
+      - if: win
+        then: if exist %LIBRARY_PREFIX%\\doc exit 1
+
+about:
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.rst
+    - if: win
+      then: Utilities/cmlibrhash/COPYING
+    - if: win
+      then: Utilities/cmpdcurses/README.md
+    - if: win
+      then: Utilities/cmpdcurses/wincon/README.md
+    - Utilities/cmcppdap/LICENSE
+    - Utilities/cmlibarchive/COPYING
+    - Utilities/cmjsoncpp/LICENSE
+  summary: CMake is an extensible, open-source system that manages the build process
+  homepage: http://www.cmake.org/
+  repository: https://gitlab.kitware.com/cmake/cmake
+  documentation: https://cmake.org/documentation
+
+extra:
+  recipe-maintainers:
+    - blowekamp
+    - groutr
+    - jakirkham
+    - jschueller
+    - ocefpaf
+    - msarahan
+    - scopatz
+    - tadeu
+    - marcelotrevisani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cmake
+  cfe-upstream-registry: github
+  cfe-upstream-name: CMake
+  cfe-purls:
+    - pkg:conda/cmake@${{ version }}?channel=conda-forge
+    - pkg:github/CMake@${{ version }}
+  cfe-upstream-repo: https://gitlab.kitware.com/cmake/cmake
+  cfe-upstream-homepage: http://www.cmake.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cmake-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:38:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

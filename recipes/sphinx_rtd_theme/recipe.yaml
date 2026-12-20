@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "3.1.0"
+
+package:
+  name: sphinx-rtd-theme
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sphinx-rtd-theme/sphinx_rtd_theme-${{ version }}.tar.gz
+  sha256: b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - sphinx <10,>=6
+    - docutils <0.23,>0.18
+    - sphinxcontrib-jquery <5,>=4
+
+tests:
+  - python:
+      imports:
+        - sphinx_rtd_theme
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://sphinx-rtd-theme.readthedocs.io/
+  license: MIT
+  license_file: LICENSE
+  summary: Read the Docs theme for Sphinx
+  description: |
+    Read the Docs theme for Sphinx
+  repository: https://github.com/readthedocs/sphinx_rtd_theme
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+    - fhoehle
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sphinx_rtd_theme
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sphinx-rtd-theme
+  cfe-purls:
+    - pkg:conda/sphinx_rtd_theme@${{ version }}?channel=conda-forge
+    - pkg:pypi/sphinx-rtd-theme@${{ version }}
+  cfe-upstream-repo: https://github.com/readthedocs/sphinx_rtd_theme
+  cfe-upstream-homepage: https://sphinx-rtd-theme.readthedocs.io/
+  cfe-import-names: [sphinx_rtd_theme]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sphinx_rtd_theme-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:44:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:44:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:21:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

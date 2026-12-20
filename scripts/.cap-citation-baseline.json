@@ -1,0 +1,121 @@
+{
+ "recorded": "2026-12-16",
+ "known": [
+  "pyforge-atlas: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md cites bare CAP-152, which this initiative does not define -- qualify it (`<spine>:CAP-152`) or fix the id",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites bare CAP-159, which this initiative does not define -- qualify it (`<spine>:CAP-159`) or fix the id",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites bare CAP-265, which this initiative does not define -- qualify it (`<spine>:CAP-265`) or fix the id",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites bare CAP-287, which this initiative does not define -- qualify it (`<spine>:CAP-287`) or fix the id",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cutover-s-detectors-read-the-real-ledger-and/tickets/story-capability-ledger-judges-every-v1-row-by-its-spe-plan.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites STW-REQ-12, and the table of prefixes in docs/foundry/capability-id-map.yaml has no `STW`",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1001, which this initiative does not define -- qualify it (`<spine>:CAP-1001`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1002, which this initiative does not define -- qualify it (`<spine>:CAP-1002`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1003, which this initiative does not define -- qualify it (`<spine>:CAP-1003`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1004, which this initiative does not define -- qualify it (`<spine>:CAP-1004`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1005, which this initiative does not define -- qualify it (`<spine>:CAP-1005`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1006, which this initiative does not define -- qualify it (`<spine>:CAP-1006`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-2001, which this initiative does not define -- qualify it (`<spine>:CAP-2001`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites daf:CAP-2, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-foundry-capability-ledger/SPEC.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-unifying-strategy/SPEC.md cites daf:CAP-2, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-story-59-2-s-capability-is-re-homed-and-the-last/tickets/story-story-59-2-s-capability-is-re-homed-and-two-stor-plan.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-each-station-s-specs-fold-into-its-initiative-th.md cites bare CAP-290, which this initiative does not define -- qualify it (`<spine>:CAP-290`) or fix the id",
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-rows-a-lapsed-blocker-held-close/tickets/story-the-story-lines-the-page-did-not-resolve-name-th-plan.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks"
+ ],
+ "reasons": {
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md:931",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3713",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cutover-s-detectors-read-the-real-ledger-and/tickets/story-capability-ledger-judges-every-v1-row-by-its-spe-plan.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-cutover-s-detectors-read-the-real-ledger-and/tickets/story-capability-ledger-judges-every-v1-row-by-its-spe-plan.md:46",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites STW-REQ-12, and the table of prefixes in docs/foundry/capability-id-map.yaml has no `STW`": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:1621",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1001, which this initiative does not define -- qualify it (`<spine>:CAP-1001`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1002, which this initiative does not define -- qualify it (`<spine>:CAP-1002`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1003, which this initiative does not define -- qualify it (`<spine>:CAP-1003`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1004, which this initiative does not define -- qualify it (`<spine>:CAP-1004`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1005, which this initiative does not define -- qualify it (`<spine>:CAP-1005`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-1006, which this initiative does not define -- qualify it (`<spine>:CAP-1006`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites bare CAP-2001, which this initiative does not define -- qualify it (`<spine>:CAP-2001`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2488",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites daf:CAP-2, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:1876",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:2728",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:866",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md:24",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-foundry-capability-ledger/SPEC.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-foundry-capability-ledger/SPEC.md:118",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-unifying-strategy/SPEC.md cites daf:CAP-2, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-unifying-strategy/SPEC.md:159",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md:7687",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:575",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-story-59-2-s-capability-is-re-homed-and-the-last/tickets/story-story-59-2-s-capability-is-re-homed-and-two-stor-plan.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-story-59-2-s-capability-is-re-homed-and-the-last/tickets/story-story-59-2-s-capability-is-re-homed-and-two-stor-plan.md:37",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-each-station-s-specs-fold-into-its-initiative-th.md cites bare CAP-290, which this initiative does not define -- qualify it (`<spine>:CAP-290`) or fix the id": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-each-station-s-specs-fold-into-its-initiative-th.md:141",
+   "reason": "dated record cites an id its Spec never defined"
+  },
+  "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-rows-a-lapsed-blocker-held-close/tickets/story-the-story-lines-the-page-did-not-resolve-name-th-plan.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-rows-a-lapsed-blocker-held-close/tickets/story-the-story-lines-the-page-did-not-resolve-name-th-plan.md:95",
+   "reason": "dated record cites an id its Spec never defined"
+  }
+ }
+}

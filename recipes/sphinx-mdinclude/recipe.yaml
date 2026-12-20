@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.6.2"
+
+package:
+  name: sphinx-mdinclude
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sphinx_mdinclude/sphinx_mdinclude-${{ version }}.tar.gz
+  sha256: 447462e82cb8be61404a2204227f920769eb923d2f57608e3325f3bb88286b4c
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core
+    - mistune >=3.0,<4.0
+    - docutils >=0.16,<1.0
+    - pygments >=2.8
+  run:
+    - python >=${{ python_min }}
+    - mistune >=3.0,<4.0
+    - docutils >=0.16,<1.0
+    - pygments >=2.8
+    # They depend on sphinx, they just don't know it
+    - sphinx
+
+tests:
+  - python:
+      imports:
+        - sphinx_mdinclude
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Sphinx extension for including or writing pages in Markdown format.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/omnilib/sphinx-mdinclude
+  repository: https://github.com/omnilib/sphinx-mdinclude
+  documentation: https://sphinx-mdinclude.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - tdegeus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sphinx-mdinclude
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sphinx_mdinclude
+  cfe-purls:
+    - pkg:conda/sphinx-mdinclude@${{ version }}?channel=conda-forge
+    - pkg:pypi/sphinx-mdinclude@${{ version }}
+  cfe-upstream-repo: https://github.com/omnilib/sphinx-mdinclude
+  cfe-upstream-homepage: https://github.com/omnilib/sphinx-mdinclude
+  cfe-import-names: [sphinx_mdinclude]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

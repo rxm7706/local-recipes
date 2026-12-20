@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.3.0"
+
+package:
+  name: sentence-transformers
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/f0/8a/c3183ff50acb741b3ba56cee8f8c2537f438e318d149fb95fc2cb9e74095/sentence_transformers-6.3.0.tar.gz
+  sha256: a19acbf76a958817136ee4e89f90b483255d77f3dc9a7309814f7600592c450e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - huggingface_hub
+    - pillow
+    - python >=${{ python_min }}
+    - transformers <6.0.0,>=4.41.0
+    - tokenizers >=0.19
+    - huggingface-hub >=0.23.0
+    - pytorch >=1.11.0
+    - numpy >=1.20.0
+    - scikit-learn >=0.22.0
+    - scipy >=1.0.0
+    - typing_extensions >=4.5.0
+    - tqdm >=4.0.0
+
+    - torch >=1.11.0
+    - typing-extensions >=4.5.0
+tests:
+  - python:
+      imports:
+        - sentence_transformers
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://www.SBERT.net
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Embeddings, Retrieval, and Reranking
+  description: |
+    Embeddings, Retrieval, and Reranking
+  repository: https://github.com/huggingface/sentence-transformers/
+
+extra:
+  recipe-maintainers:
+    - rluria14
+    - oblute
+    - ndmaxar
+    - sugatoray
+    - glemaitre
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sentence-transformers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sentence-transformers
+  cfe-purls:
+    - pkg:conda/sentence-transformers@${{ version }}?channel=conda-forge
+    - pkg:pypi/sentence-transformers@${{ version }}
+  cfe-upstream-repo: https://github.com/huggingface/sentence-transformers/
+  cfe-upstream-homepage: https://www.SBERT.net
+  cfe-import-names: [sentence_transformers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sentence-transformers-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.7.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:09:21Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:24:29Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:26:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +pillow -tokenizers; run pin tqdm (tqdm >=4.0.0 vs tqdm))
+####

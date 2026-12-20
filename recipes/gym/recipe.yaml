@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# Need these up here for conda-smithy to handle them properly.
+schema_version: 1
+
+context:
+  version: "0.26.2"
+
+recipe:
+  name: gym
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/gym/gym-0.26.2.tar.gz
+  sha256: e0d882f4b54f0c65f203104c24ab8a38b039f1289986803c7d02cdbe214fbcc4
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: gym
+    build:
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then: python
+        - if: build_platform != target_platform
+          then: cross-python_${{ target_platform }}
+        - if: build_platform != target_platform
+          then: numpy
+      host:
+        - python
+        - pip
+        - setuptools
+        - wheel
+        - cloudpickle >=1.2.0
+        - numpy
+      run:
+        - python
+        - cloudpickle >=1.2.0
+        - gym-notices
+        - numpy
+        - if: match(python, "<=3.9")
+          then: importlib_metadata >=4.8.1
+    tests:
+      - python:
+          imports:
+            - gym
+          pip_check: false
+  - package:
+      name: gym-all
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        # see below
+        # - {{ pin_subpackage('gym-atari', exact=True) }}
+        - ${{ pin_subpackage('gym-box2d', exact=True) }}
+        - ${{ pin_subpackage('gym-classic_control', exact=True) }}
+        # exclude because mujoco has incompatible license, see below
+        # - {{ pin_subpackage('gym-mujoco', exact=True) }}
+        - ${{ pin_subpackage('gym-toy_text', exact=True) }}
+        - ${{ pin_subpackage('gym-other', exact=True) }}
+    tests:
+      - requirements:
+          run:
+            - pip
+        script:
+          - pip check
+  # TODO: run test suite
+  - package:
+      name: gym-atari
+    build:
+      # FIXME: causes import errors for gym.envs.atari
+      skip: true
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        - ale-py >=0.7.4
+    tests:
+      - python:
+          imports:
+            - gym.envs.atari
+          pip_check: false
+  - package:
+      name: gym-box2d
+    build:
+      # pygame 2.1 has no Python 3.12 build
+      skip: match(python, ">=3.12")
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        - box2d-py 2.3.*
+        - pygame 2.1.*
+    tests:
+      - python:
+          imports:
+            - gym.envs.box2d
+          pip_check: false
+  - package:
+      name: gym-classic_control
+    build:
+      skip: match(python, ">=3.12")
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        - pygame 2.1.*
+    tests:
+      - python:
+          imports:
+            - gym.envs.classic_control
+          pip_check: false
+  - package:
+      name: gym-mujoco
+    build:
+      # mujoco-py cannot be packaged for license reasons, see
+      # https://github.com/openai/mujoco-py#install-mujoco
+      skip: true
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        # conda-forge builds for mujoco-python start only from 2.2.0
+        - mujoco-python
+        - imageio
+    tests:
+      - python:
+          imports:
+            - gym.envs.mujoco
+          pip_check: false
+  - package:
+      name: gym-toy_text
+    build:
+      skip: match(python, ">=3.12")
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        - pygame 2.1.*
+        - scipy >=1.4.1
+    tests:
+      - python:
+          imports:
+            - gym.envs.toy_text
+          pip_check: false
+  - package:
+      name: gym-other
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - ${{ pin_subpackage('gym', exact=True) }}
+        - lz4 >=3.1.0
+        - opencv >=3.0
+    tests:
+      - python:
+          pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.md
+  summary: "The OpenAI Gym: A toolkit for developing and comparing your reinforcement learning agents."
+  description: "The OpenAI Gym: A toolkit for developing and comparing your reinforcement learning agents."
+  homepage: https://github.com/openai/gym
+  repository: https://github.com/openai/gym
+  documentation: https://gym.openai.com/docs/
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - h-vetinari
+    - dsangillo
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gym
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gym
+  cfe-purls:
+    - pkg:conda/gym@${{ version }}?channel=conda-forge
+    - pkg:pypi/gym@${{ version }}
+  cfe-upstream-repo: https://github.com/openai/gym
+  cfe-upstream-homepage: https://github.com/openai/gym
+  cfe-import-names: [gym, gym.envs.atari, gym.envs.box2d, gym.envs.classic_control, gym.envs.mujoco, gym.envs.toy_text]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gym-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:30:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

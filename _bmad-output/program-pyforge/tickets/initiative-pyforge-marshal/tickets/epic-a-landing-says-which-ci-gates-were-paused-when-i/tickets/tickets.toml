@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 100.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A landing records which CI surfaces were paused when it merged"
+description = "each dispatch landing to record which CI surfaces were paused when it merged, in its journal, its PR body and its promotion record"
+verify = "it reads `pyforge steward ci status --json` once, before the merge, and journals `ci_pauses_at_merge` as `{\"state\": \"read\", \"surfaces\": [...], \"fetched_at\": ...}`: each row declared `paused-manually` and each row whose live switch is `true` and that is neither `opt-in-off` nor `retired`, sorted. The PR body gains `CI paused at merge: <ids>`, and the finalize record carries the same object. An all-"
+covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "100-1-a-landing-records-which-ci-surfaces-were-paused-when-it-merged"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.1.10"
+
+package:
+  name: yarg
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/y/yarg/yarg-${{ version }}.tar.gz
+  sha256: 1fbc94af89d5ebc2d2dfe46a5006a570de549c43e78f0913ce8390a1c5848b7e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - requests
+
+tests:
+  - python:
+      imports:
+        - yarg
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://yarg.readthedocs.org/
+  license: MIT
+  license_file: LICENSE
+  summary: A semi hard Cornish cheese, also queries PyPI (PyPI client)
+  description: |
+    A semi hard Cornish cheese, also queries PyPI (PyPI client)
+
+extra:
+  recipe-maintainers:
+    - proinsias
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: yarg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: yarg
+  cfe-purls:
+    - pkg:conda/yarg@${{ version }}?channel=conda-forge
+    - pkg:pypi/yarg@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://yarg.readthedocs.org/
+  cfe-import-names: [yarg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/yarg-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.1.10
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T12:41:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:41:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:27:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

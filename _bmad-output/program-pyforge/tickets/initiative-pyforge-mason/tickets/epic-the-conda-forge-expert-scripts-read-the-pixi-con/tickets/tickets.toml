@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The CFE scripts merge the pixi config layers, and the MCP reference names the server it is"
+description = "the reader merges system, user and project layers the way pixi does (later layer wins per key), its tests cover the three-layer case, the reference says `MCPServer`, and the skill's CHANGELOG carries the retro entry and semver bump"
+verify = "a mirror set only in a user-level config reaches `auth_headers_for`'s host gate and the resolver; the CFE meta and unit suites exit 0; the enterprise deployment page and the JFrog template say what the scripts now do"
+covers = ["MASON-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-the-cfe-scripts-merge-the-pixi-config-layers-and-the-mcp-reference-names-the-server-it-is"

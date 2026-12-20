@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sasl
+  version: "0.3.1"
+  sha256: f2c8b3ea340f7ee38b7675ee993a529ed157c8d349949f7891a3420a811eabea
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/cloudera/python-sasl/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: v${{ version }}.tar.gz
+
+build:
+  number: 2
+  skip: win
+  script: python setup.py install --single-version-externally-managed --record record.txt
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - setuptools
+    - cyrus-sasl
+    - cython
+  run:
+    - python
+    - cyrus-sasl
+    - six
+
+tests:
+  - python:
+      imports:
+        - sasl
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Python wrapper for Cyrus SASL
+  homepage: http://github.com/cloudera/python-sasl
+  repository: http://github.com/cloudera/python-sasl
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - wesm
+    - martindurant
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sasl
+  cfe-upstream-registry: github
+  cfe-upstream-name: python-sasl
+  cfe-purls:
+    - pkg:conda/sasl@${{ version }}?channel=conda-forge
+    - pkg:github/python-sasl@${{ version }}
+  cfe-upstream-repo: http://github.com/cloudera/python-sasl
+  cfe-upstream-homepage: http://github.com/cloudera/python-sasl
+  cfe-import-names: [sasl]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

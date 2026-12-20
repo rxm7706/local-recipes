@@ -1,0 +1,248 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "20260817.0"
+  v_major: "20260817"
+  cxx_standard: "17"
+  absl_test_libs: ["scoped_mock_log"]
+
+# needs to match across all dependent packages; using C++20
+# is potentially problematic in some cases, see #45
+
+# shared builds for flags_* libraries are not supported on windows, see
+# https://github.com/abseil/abseil-cpp/pull/1115
+  absl_libs_always_static_on_win: ["base_cpu_detect", "decode_rust_punycode", "demangle_rust", "flags_commandlineflag", "flags_config", "flags_marshalling", "flags_parse", "flags_private_handle_accessor", "flags_program_name", "flags_reflection", "flags_usage", "hashtable_profiler", "log_flags", "poison", "profile_builder"]
+
+  absl_libs: ["base_cpu_detect", "decode_rust_punycode", "demangle_rust", "flags_commandlineflag", "flags_config", "flags_marshalling", "flags_parse", "flags_private_handle_accessor", "flags_program_name", "flags_reflection", "flags_usage", "hashtable_profiler", "log_flags", "poison", "profile_builder", "base", "civil_time", "crc_cord_state", "crc32c", "cord", "cordz_functions", "cordz_handle", "cordz_info", "cordz_sample_token", "die_if_null", "examine_stack", "exponential_biased", "failure_signal_handler", "hash", "hashtablez_sampler", "int128", "log_severity", "periodic_sampler", "random_distributions", "random_seed_gen_exception", "random_seed_sequences", "raw_hash_set", "scoped_set_env", "spinlock_wait", "stacktrace", "status", "statusor", "strerror", "strings", "symbolize", "synchronization", "throw_delegate", "time", "time_zone"]
+# test helper targets (but used e.g. by protobuf)
+
+recipe:
+  name: abseil-split
+  version: "${{ version }}"
+
+source:
+  url: https://github.com/abseil/abseil-cpp/archive/refs/tags/${{ version }}.tar.gz
+  sha256: f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d
+  patches:
+    # Helps downstream packages import the dll without an extra define
+    # https://github.com/conda-forge/abseil-cpp-feedstock/issues/43#issuecomment-1242969515
+    - patches/0001-default-dll-import-for-windows.patch
+    # avoid that compilation in C++20 mode changes the ABI vs. C++17
+    - patches/0002-don-t-use-C-20-stdlib-features-which-change-ABI-comp.patch
+    # Avoid SHELL:-Xarch… flags leaking into pkg-config files
+    # These flagse are not used anyways in our setup
+    - patches/0003-Don-t-try-to-compile-to-multiple-OSX-arches.patch
+    # nvcc 13.4 + MSVC cannot resolve a base class befriended through the
+    # derived class's injected-class-name; onnxruntime patches its vendored
+    # abseil the same way:
+    # https://github.com/microsoft/onnxruntime/blob/v1.30.0/cmake/vcpkg-ports/abseil/absl_cuda_warnings.patch
+    # added there by https://github.com/microsoft/onnxruntime/pull/28736
+    - patches/0004-Name-HashStateBase-explicitly-in-friend-declarations.patch
+    # 0004 alone is not enough: nvcc 13.4 + MSVC then fails with C2248 on the
+    # `using Base = typename flat_hash_map::raw_hash_map;` aliases, see
+    # https://github.com/conda-forge/onnxruntime-feedstock/actions/runs/37306309009/job/111750712123
+    - patches/0005-Name-the-raw_hash-base-classes-explicitly.patch
+
+build:
+  number: 2
+
+outputs:
+  # default behaviour is shared; however note that upstream does not support
+  # fully shared builds on windows, and some static libs will remain, see above
+  - package:
+      name: libabseil
+    build:
+      script:
+        - if: "unix"
+          then: "build-abseil.sh"
+        - if: "win"
+          then: "build-abseil.bat"
+      string: cxx${{ cxx_standard }}_h${{ hash }}_${{ build_number }}
+
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage("libabseil", upper_bound="x") }}
+        # also pin on ABI variant
+        - libabseil * cxx${{ cxx_standard }}_*
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - cmake
+        - ninja
+      run_constraints:
+        - libabseil-static ==${{ version }} cxx${{ cxx_standard }}*
+        # make sure we don't co-install with old version of old package name
+        - abseil-cpp ==${{ version }}
+
+tests:
+#       requires:
+#         - ${{ compiler('cxx') }}
+#         - ${{ stdlib('c') }}
+#         - cmake
+#         - ninja
+#         - pkg-config
+#       files:
+#         - cmake_test/
+        # windows-only (almost-)all-in-one DLL + import library
+        # absence of test targets in regular abseil output
+
+        # absl_* libraries
+#       {% for each_lib in absl_libs %}
+        # presence of shared libs
+        # absence of static libs
+
+        # some static libs remain on windows even for shared builds, see above
+#         {% if each_lib in absl_libs_always_static_on_win %}
+#         {% else %}
+#         - if exist %LIBRARY_LIB%\\absl_${{ each_lib }}.lib exit 1      # [win]
+#         {% endif %}
+
+        # pkg-config (should point to abseil_dll on shared windows builds)
+#       {% endfor %}
+
+        # absence of test targets in regular abseil output
+#       {% for each_lib in absl_test_libs %}
+        # absence of all libs
+#       {% endfor %}
+
+        # pkg-config (abseil_dll)
+
+        # CMake integration
+        # Check for absence of disturbing SHELL:-Xarch... content in pkg-config files
+
+  # tests & test-helpers
+#     script: build-abseil.sh  # [unix]
+#     script: build-abseil.bat  # [win]
+#     build:
+#       string: cxx${{ cxx_standard }}_h${{ hash }}_${{ build_number }}
+#       always_include_files:
+        # Must overwrite cmake metadata from libabseil
+
+#     requirements:
+#       build:
+#       host:
+#       run:
+
+#     test:
+#       requires:
+#       files:
+        # windows-only (almost-)all-in-one DLL + import library
+
+        # absl_* libraries
+#       {% for each_lib in absl_test_libs %}
+        # presence of shared libs
+        # absence of static libs
+
+        # pkg-config (should point to abseil_test_dll on shared windows builds)
+#       {% endfor %}
+
+        # pkg-config abseil_test_dll
+
+        # CMake integration
+        # enable search for test target
+  - script:
+      - if not exist %LIBRARY_BIN%\\abseil_dll.dll exit 1           # [win]
+      - if not exist %LIBRARY_LIB%\\abseil_dll.lib exit 1           # [win]
+      - if exist %LIBRARY_BIN%\\abseil_test_dll.dll exit 1          # [win]
+      - if exist %LIBRARY_LIB%\\abseil_test_dll.lib exit 1          # [win]
+      - test -f $PREFIX/lib/libabsl_${{ each_lib }}${SHLIB_EXT}      # [unix]
+      - test ! -f $PREFIX/lib/libabsl_${{ each_lib }}.a              # [unix]
+      - if not exist %LIBRARY_LIB%\\absl_${{ each_lib }}.lib exit 1  # [win]
+      - pkg-config --print-errors --exact-version "${{ v_major }}" absl_${{ each_lib }}
+      - test ! -f $PREFIX/lib/libabsl_${{ each_lib }}${SHLIB_EXT}    # [unix]
+      - test ! -f $PREFIX/lib/libabsl_${{ each_lib }}.a              # [unix]
+      - if exist %LIBRARY_LIB%\\absl_${{ each_lib }}.lib exit 1      # [win]
+      - pkg-config --print-errors --exact-version "${{ v_major }}" abseil_dll  # [win]
+      - cd cmake_test
+      - export CMAKE_ARGS="$CMAKE_ARGS -GNinja -DCMAKE_BUILD_TYPE=Release"  # [unix]
+      - set "CMAKE_ARGS=%CMAKE_ARGS% -GNinja -DCMAKE_BUILD_TYPE=Release"    # [win]
+      - cmake $CMAKE_ARGS  -DCMAKE_CXX_STANDARD=${{ cxx_standard }} .        # [unix]
+      - cmake %CMAKE_ARGS% -DCMAKE_CXX_STANDARD=${{ cxx_standard }} .        # [win]
+      - cmake --build .
+      - ./flags_example    # [unix]
+      - flags_example.exe  # [win]
+      - grep -q SHELL $PREFIX/lib/pkgconfig/absl_random_internal_randen_hwaes.pc && exit 1 || exit 0  # [unix]
+      # name: libabseil-tests
+      - lib/cmake/absl/          # [unix]
+      - Library/lib/cmake/absl/  # [win]
+      - ${{ compiler('c') }}
+      - ${{ compiler('cxx') }}
+      - ${{ stdlib('c') }}
+      - cmake
+      - ninja
+      - gtest
+      - ${{ pin_subpackage("libabseil", exact=True) }}
+      - gtest
+      - ${{ pin_subpackage("libabseil", exact=True) }}
+      - ${{ compiler('cxx') }}
+      - cmake
+      - ninja
+      - pkg-config
+      - cmake_test/
+      - if not exist %LIBRARY_BIN%\\abseil_test_dll.dll exit 1      # [win]
+      - if not exist %LIBRARY_LIB%\\abseil_test_dll.lib exit 1      # [win]
+      - test -f $PREFIX/lib/libabsl_${{ each_lib }}${SHLIB_EXT}      # [unix]
+      - test ! -f $PREFIX/lib/libabsl_${{ each_lib }}.a              # [unix]
+      - pkg-config --print-errors --exact-version "${{ v_major }}" absl_${{ each_lib }}
+      - pkg-config --print-errors --exact-version "${{ v_major }}" abseil_test_dll  # [win]
+      - cd cmake_test
+      - export CMAKE_ARGS="$CMAKE_ARGS -GNinja -DCMAKE_BUILD_TYPE=Release"  # [unix]
+      - set "CMAKE_ARGS=%CMAKE_ARGS% -GNinja -DCMAKE_BUILD_TYPE=Release"    # [win]
+      - cmake $CMAKE_ARGS  -DCMAKE_CXX_STANDARD=${{ cxx_standard }} .        # [unix]
+      - cmake %CMAKE_ARGS% -DCMAKE_CXX_STANDARD=${{ cxx_standard }} .        # [win]
+      - export TRY_TEST_TARGET=1  # [unix]
+      - set TRY_TEST_TARGET=1     # [win]
+      - cmake --build .
+      - ./flags_example    # [unix]
+      - flags_example.exe  # [win]
+about:
+  homepage: https://github.com/abseil/abseil-cpp
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+  summary: Abseil Common Libraries (C++)
+  description: |
+    Abseil is an open-source collection of C++ code (compliant to C++11)
+    designed to augment the C++ standard library.
+  documentation: https://github.com/abseil/abseil-cpp
+  repository: https://github.com/abseil/abseil-cpp
+
+extra:
+  recipe-maintainers:
+    - njzjz
+    - bluescarni
+    - xhochy
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: abseil-split
+  cfe-upstream-registry: github
+  cfe-upstream-name: abseil-cpp
+  cfe-purls:
+    - pkg:conda/abseil-split@${{ version }}?channel=conda-forge
+    - pkg:github/abseil-cpp@${{ version }}
+  cfe-upstream-repo: https://github.com/abseil/abseil-cpp
+  cfe-upstream-homepage: https://github.com/abseil/abseil-cpp
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/abseil-cpp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:56:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####
+  feedstock-name: abseil-cpp

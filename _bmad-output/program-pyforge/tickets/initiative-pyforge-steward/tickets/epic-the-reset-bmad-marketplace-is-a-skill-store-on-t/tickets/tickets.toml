@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 109.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The reset marketplace has a product brief"
+description = "one product brief in the station's brief format"
+verify = "it states the four jobs, the skill-folder install into `.agents/skills/` and `.claude/skills/`, the pilot audience (Claude Code, Cursor, GitHub Copilot in VS Code, Google Gemini, Devin, and no AI tool yet), which documented path each of Claude Code and Devin reads, steward as owner, concepts A–F as the selected direction, the success signal above, and Stories 109.4 and 109.5 as not built"
+covers = ["STEWRD-CAP-169"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "109-1-the-reset-marketplace-has-a-product-brief"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Three pilot skills run without the estate environment"
+description = "`@mason/environment`, `@mason/package`, and `@warden/scan` as folders I can follow without this estate's pixi environments"
+verify = "no step uses `pixi run -e`; environment lock is `conda-lock lock`; package build is `pyproject-build --no-isolation` and does not upload; warden's verdict is `warden scan .`, with `deptry` and `osv-scanner` marked as probes"
+covers = ["STEWRD-REQ-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "109-2-three-pilot-skills-run-without-the-estate-environment"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A marketplace tree renders a Pages index from listings"
+description = "an index and a card per listing generated from `index.yaml`"
+verify = "with the flag off it writes nothing; with the flag on it writes `index.html`, `listings.json`, and one card per listing, and the card names `.agents/skills`, `.claude/skills`, unpublished packages, and the text of `steps.md`"
+covers = ["STEWRD-REQ-44"]
+after = ["109.2"]
+hitl = false
+risk = "low"
+v6_key = "109-3-a-marketplace-tree-renders-a-pages-index-from-listings"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Contribution lanes wait on a desk test and a Wizard-of-Oz pilot"
+description = "one recorded Round 0 desk test and one Wizard-of-Oz pilot"
+verify = "each of those two sections has a dated note of what a person did in a repository that is not local-recipes, judged against P4's gates (install after two teammates, lint after three pull requests, publish after one non-operator merge)"
+covers = ["STEWRD-REQ-46"]
+after = ["109.3"]
+hitl = false
+risk = "low"
+v6_key = "109-5-contribution-lanes-wait-on-a-desk-test-and-a-wizard-of-oz-pilot"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The teammate CLI bmp shares the catalog engine"
+description = "`bmp` to find a listing and copy its folder into both skill directories"
+verify = "it copies that skill into `.agents/skills/` and `.claude/skills/` from a GitHub release or Artifactory, writes `skills.lock`, or refuses naming the flag when the flag is off, or refuses naming the package when `published` is false"
+covers = ["STEWRD-REQ-45"]
+after = ["109.3", "109.5"]
+hitl = false
+risk = "low"
+v6_key = "109-4-the-teammate-cli-bmp-shares-the-catalog-engine"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The cards and the catalog note carry Claude Code's Round 0 result"
+description = "the Install text to say what Round 0 found for Claude Code"
+verify = "the card's Install section says Claude Code does not read `.agents/skills/`, names the two plugin commands and the `<scope>-<slug>:<scope>-<slug>` listing, and says to use the plugin or the folder copy in one project, not both; the `github_note` says the same of the Claude marketplace file"
+covers = ["STEWRD-REQ-44"]
+after = ["109.3", "109.5"]
+hitl = false
+risk = "low"
+v6_key = "109-6-the-cards-and-the-catalog-note-carry-claude-codes-round-0-result"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The pilot skills and cards fix what Round 0 found"
+description = "the card, the runbook and the skill text to agree with each other and with what Round 0 found"
+verify = "the Sources block names a versioned GitHub release of the listing and says the rolling `pages-site` pre-release under Install is not one; warden's step 0 installs `deptry` and `osv-scanner` in `pyforge-warden`'s pinned ranges; no pilot `SKILL.md` names local-recipes"
+covers = ["STEWRD-REQ-44", "STEWRD-REQ-43"]
+after = ["109.2", "109.3", "109.6"]
+hitl = false
+risk = "low"
+v6_key = "109-7-the-pilot-skills-and-cards-fix-what-round-0-found"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The marketplace closes Story 109.3's deferred review rows"
+description = "the listing rules, the folder scan, the card renderer and the manifest writers to refuse or render each edge form by name, and the marketplace documents to read in one order"
+verify = "each listing, folder and destination rule refuses its breach by name, the renderer nests a marker before item text and keeps `` out of an `href`, and every surviving mutant has a killing case"
+covers = ["STEWRD-REQ-44", "STEWRD-REQ-43"]
+after = ["109.3", "109.7"]
+hitl = false
+risk = "low"
+v6_key = "109-8-the-marketplace-closes-story-109-3s-deferred-review-rows"

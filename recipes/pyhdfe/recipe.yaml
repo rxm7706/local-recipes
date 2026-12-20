@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyhdfe
+  version: "0.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 8cddc5f5a09148d3281fca3c787146a85ecc5a7517be3ae5762bfe507907b7fb
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.17
+    - scipy >=1.0
+
+tests:
+  - python:
+      imports:
+        - pyhdfe
+        - pyhdfe.algorithms
+        - pyhdfe.interface
+        - pyhdfe.utilities
+        - pyhdfe.version
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Algorithms for absorbing high dimensional fixed effects.
+  homepage: https://github.com/jeffgortmaker/pyhdfe
+  repository: https://github.com/jeffgortmaker/pyhdfe
+  documentation: https://pyhdfe.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - bashtage
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyhdfe
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyhdfe
+  cfe-purls:
+    - pkg:conda/pyhdfe@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyhdfe@${{ version }}
+  cfe-upstream-repo: https://github.com/jeffgortmaker/pyhdfe
+  cfe-upstream-homepage: https://github.com/jeffgortmaker/pyhdfe
+  cfe-import-names: [pyhdfe, pyhdfe.algorithms, pyhdfe.interface, pyhdfe.utilities, pyhdfe.version]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

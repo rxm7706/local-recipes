@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mysqlclient
+  version: "2.3.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: d8921cc2e8aa0e7f7c1c0b69b17e3a6f370dae235c7e7716938959dac84de4eb
+
+build:
+  number: 0
+  script:
+    - if: unix
+      then:
+        - python -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - pkg-config
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    # provides mysql-libs via a run_export
+    - mysql-devel
+    - if: win
+      then: mariadb-connector-c ==3.4.3
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - MySQLdb
+        - MySQLdb.constants
+        - MySQLdb.cursors
+
+about:
+  license: GPL-2.0-or-later
+  license_file: LICENSE
+  summary: Python interface to MySQL
+  homepage: https://github.com/PyMySQL/mysqlclient-python
+  documentation: https://mysqlclient.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - InterferencePattern
+    - halldc
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mysqlclient
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mysqlclient
+  cfe-purls:
+    - pkg:conda/mysqlclient@${{ version }}?channel=conda-forge
+    - pkg:pypi/mysqlclient@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/PyMySQL/mysqlclient-python
+  cfe-import-names: [MySQLdb, MySQLdb.constants, MySQLdb.cursors]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mysqlclient-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:38:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

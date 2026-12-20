@@ -1,0 +1,27 @@
+This repository uses a single BMAD installation and one planning store for several projects. Each
+project is an initiative: `_bmad-output/program-<program>/tickets/initiative-<slug>/` holds its spec
+(`initiative-<slug>.md`), its epics, its story tickets and their plans, and its run output (Tier 3)
+stays under `_bmad-output/projects/<slug>/implementation-artifacts/`. See
+**`_bmad-output/PROJECTS.md`** for the index.
+
+**Selecting a project.** An interactive session selects its initiative the upstream way:
+`core.active_initiative` under `[core]` in the personal, gitignored `_bmad/custom/config.user.toml`.
+Automation sets `BMAD_ACTIVE_PROJECT=<slug>` per invocation and passes the initiative's folder to
+`_bmad/method/scripts/tickets.py` explicitly. Reading another project's tickets needs no selection —
+read the file path directly.
+
+**PARALLEL AGENTS: address projects by physical path.** When fanning out more than one agent that
+writes planning tickets, each writes to its initiative's folder literally, carries
+`BMAD_ACTIVE_PROJECT=<slug>` per invocation, and checks that its file landed under the intended
+initiative — a misplaced write is silent, never an error.
+
+**Config layers** (highest priority first):
+
+| Layer | Path                                               | Scope                                                  |
+|-------|----------------------------------------------------|--------------------------------------------------------|
+| 1     | `_bmad/custom/config.user.toml`                    | Personal, gitignored (holds `core.active_initiative`)  |
+| 2     | `_bmad/custom/config.toml`                         | Team overrides, committed                              |
+| 3     | `_bmad/config.toml`                                | Setup-owned team defaults, committed                   |
+| 4     | each module's `bmod.toml` `[bmod.config_defaults]` | Shipped defaults                                       |
+
+**Adding a new project:** see `_bmad-output/PROJECTS.md` § "Adding a new project."

@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The full CFE net runs under xdist, and a skip it does not expect fails it"
+description = "`test-ci` to run under xdist and to fail on a skip the net does not expect"
+verify = "the suite passes with the same passed and skipped counts, under 60 s with `-n 4`, and the `cfe-regression-net` job dispatched on the branch takes under 119 s (80% under the 594 s of run 47082094341)"
+covers = ["STEWRD-CAP-175"]
+after = ["48.1"]
+hitl = false
+risk = "low"
+v6_key = "51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it"
+notes = ["needs: steward:159.4"]

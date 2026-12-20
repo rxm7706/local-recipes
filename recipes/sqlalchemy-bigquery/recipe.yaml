@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.19.0"
+
+package:
+  name: sqlalchemy-bigquery
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/6a/35/842c5520cdbb43b89ec0c7b7279eeeaf702be1d8a8f5c4991bb7689cdd34/sqlalchemy_bigquery-1.19.0.tar.gz
+  sha256: 778a0f29046b6ef575a1450c3687a46b51552f4cec8d7c8ff5b3743b9341f553
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - google-cloud-bigquery-core
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.25.0
+    - google-auth <3.0.0,>=2.14.1
+    - google-cloud-bigquery <4.0.0,>=3.20.0
+    - packaging
+    - sqlalchemy <3.0.0,>=1.4.16
+
+tests:
+  - python:
+      imports:
+        - sqlalchemy_bigquery
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/sqlalchemy-bigquery
+  license: MIT
+  license_file: LICENSE
+  summary: SQLAlchemy dialect for BigQuery
+  description: |
+    SQLAlchemy dialect for BigQuery
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlalchemy-bigquery
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlalchemy-bigquery
+  cfe-purls:
+    - pkg:conda/sqlalchemy-bigquery@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlalchemy-bigquery@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/sqlalchemy-bigquery
+  cfe-import-names: [sqlalchemy_bigquery]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlalchemy-bigquery-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:59:37Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:59:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:12:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

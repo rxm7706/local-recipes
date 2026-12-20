@@ -1,0 +1,157 @@
+context:
+  name: mupdf
+  version: "1.28.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://www.mupdf.com/downloads/archive/mupdf-${{ version }}-source.tar.gz
+  sha256: 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
+  patches:
+    - if: osx
+      then:
+        # Fix freetype lib name (-lfreetype not -lfreetype2) and remove
+        # xcrun wrappers that conflict with conda compilers
+        - Makerules.patch
+        # Fix .so/.dylib references in the Python binding build script
+        - wrap.patch
+        # Python extensions must be .so even on macOS, not .dylib
+        - python-ext-so.patch
+    # mupdfwrap.py unconditionally re-runs itself in a fresh venv, hiding
+    # conda-installed build dependencies
+    - no-autovenv.patch
+    - if: win
+      then:
+        # Export the Windows-only functions mutool needs from mupdfcpp64.dll
+        # so mutool.exe can link against the DLL
+        - win-def-exports.patch
+
+build:
+  number: 0
+  dynamic_linking:
+    missing_dso_allowlist:
+      - if: osx
+        then: /System/Library/Frameworks/GLUT.framework/Versions/A/GLUT
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - if: linux
+      then:
+        - libgl-devel
+    - if: win
+      then:
+        - cmake
+        - ninja
+    - make
+    - pkg-config
+    # SWIG 4.5.0 dropped the Python 2 -> 3 compatibility shims that mupdf's
+    # generated bindings rely on, causing 'PyString_FromString' undeclared
+    # errors. Pin below 4.5 until upstream mupdf supports SWIG 4.5.
+    - swig <4.5
+    # libclang 22+ resolves typedef'd structs to their forward declarations,
+    # which breaks mupdf's C++ wrapper generator. The lower bound stops the
+    # solver from falling back to the ancient python-clang 13 (cling) build.
+    - python-clang >=21,<22
+    # mupdfwrap.py runs with the build python on unix
+    - if: unix
+      then: pipcl
+  host:
+    - brotli
+    - python
+    - if: win
+      then:
+        - pip
+        - setuptools
+        - pipcl
+        - python-clang >=21,<22
+    - if: linux
+      then:
+        - xorg-libxfixes
+        - libglu
+    - libgumbo
+    - if: unix
+      then: mesalib
+    - freetype
+    - jbig2dec
+    - openjpeg
+    - zlib
+    - curl
+    - harfbuzz
+    - if: linux or win
+      then: freeglut
+    - if: linux
+      then:
+        - tesseract
+        - leptonica
+  run:
+    - python
+    - if: linux
+      then:
+        - xorg-libxext
+        - xorg-libx11
+    - curl
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/bin/mutool
+          - mutool -v
+      - if: win
+        then:
+          - if not exist %LIBRARY_BIN%\\mutool.exe exit 1
+          - if not exist %LIBRARY_LIB%\\mupdfcpp64.lib exit 1
+          - if not exist %LIBRARY_BIN%\\mupdfcpp64.dll exit 1
+          # site-packages is Lib\site-packages before Python 3.15 and
+          # lib\python\site-packages from 3.15, so ask Python where it is.
+          - python -c "import os, sys, sysconfig; sys.exit(os.path.exists(os.path.join(sysconfig.get_path('platlib'), 'mupdfcpp64.dll')))"
+          - mutool -v
+  - files:
+      recipe:
+        - test-mutool.js
+    script:
+      - mutool run test-mutool.js
+      - mutool info mutool-test.pdf
+      - mutool draw -o mutool-test.png mutool-test.pdf 1
+  - python:
+      imports:
+        - mupdf
+
+about:
+  homepage: https://www.mupdf.com/
+  license: AGPL-3.0-only
+  license_file: COPYING
+  summary: A lightweight PDF, XPS, and E-book viewer
+  description: |
+    The renderer in MuPDF is tailored for high quality anti-aliased graphics.
+    It renders text with metrics and spacing accurate to within fractions of
+    a pixel for the highest fidelity in reproducing the look of a printed page
+    on screen.
+  documentation: https://www.mupdf.com/docs
+  repository: http://git.ghostscript.com/?p=mupdf.git;a=summary
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: mupdf
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mupdf-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:28:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - xmnlab
+    - scopatz
+    - jan-janssen
+    - benmoss

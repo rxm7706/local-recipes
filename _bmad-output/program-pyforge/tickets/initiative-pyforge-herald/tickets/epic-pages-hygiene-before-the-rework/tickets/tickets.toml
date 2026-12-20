@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Pages hygiene before the rework"
+description = "the dossier to render its code spans without stray bytes, the docs to describe the deploy as it is, and the dossier artifact's refresh to be a written step"
+verify = "`md_inline` restores slots until none remains, a regression test renders an escape inside a code span to its literal text with no `\\x00`, and `grep -c $'\\x00'` over the built `herald/dossier/index.html` and `herald/artifact/dossier.html` is 0; the needless escape is gone from `dossier.yml`; `import_artifact.py` is deleted and `docsite/README.md` names the refresh ritual (rebuild `dist/artifact/dos"
+covers = ["HERALD-CAP-52", "HERALD-CAP-44"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-the-pages-hygiene-before-the-rework"

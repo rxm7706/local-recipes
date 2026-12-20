@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+# BMAD suite metapackage — one install pulls every channel product at
+# upstream-aligned floors. Regenerate run pins with:
+#   pixi run -e cfe generate-bmad-suite
+# Build all members + metapackage locally:
+#   pixi run -e cfe build-bmad-suite
+# Manifest: recipes/bmad-suite/suite-members.yaml
+
+context:
+  name: bmad-suite
+  # CalVer refresh stamp (unpadded) — bumped by generate-bmad-suite when pins change.
+  version: "2026.12.11"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  # Metapackage — no upstream fetch; local LICENSE only (litellm-proxy pattern).
+  - path: .
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  # GENERATED-BEGIN: suite-run-requirements (bmad_suite_metapackage.py — do not edit by hand)
+  run:
+    - bmad-method >=7.2.1,<8                             # "Build More Architect Dreams" - Agile Ai Driven Development — Turn an idea or change request into working software without giving up the thinking. # https://github.com/bmad-code-org/BMAD-METHOD # https://bmadcode.com/ # https://docs.bmad-method.org/
+    - bmad-loop >=0.13.2                                 # Deterministic ralph-loop orchestrator that drives the BMAD implementation phase unattended. # https://github.com/bmad-code-org/bmad-loop # https://github.com/bmad-code-org/bmad-loop#readme
+    - bmad-method-test-architecture-enterprise >=4.10.3  # TEA (Murat) — risk-based test strategy, test automation and release-gate decisions. # https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise # https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
+    - bmad-module-skill-forge >=12.0.0,<13               # Turns code and docs into instructions AI agents can actually follow (Quick/Forge/Forge+/Deep tiers). # https://github.com/armelhbobdad/bmad-module-skill-forge
+    - bmad-eval-quality >=10.3.0                         # Compiles, seals, preflights and scores Behavioral Evaluation Contracts via a clean-vs-planted-defect twin run. # https://github.com/bmad-code-org/bmad-eval-quality
+    - bmad-manticore >=4.0.0                             # AI video-production pipeline packaged as an installable BMad module (15 mc-* skills). # https://github.com/bmad-code-org/bmad-manticore
+  # GENERATED-END: suite-run-requirements
+
+tests:
+  - script:
+      # Anchor CLIs — one per install class (see install-matrix.md). The core's
+      # anchor is bmad-method: the 6.x builds ship bmad and bmad-method, core 7
+      # ships bmad-method only, so the test holds across the cap's lift. Since
+      # the move to BMAD v7 (steward Story 164.6) the builder and mybmad anchors
+      # are gone with their members.
+      - bmad-loop --version
+      - bmad-module-skill-forge --help
+      - if: not win
+        then:
+          - bmad-method --help
+          - bmad-tea-install --help
+        else:
+          - bmad-method.bat --help
+          - bmad-tea-install.bat --help
+
+about:
+  homepage: https://bmadcode.com/
+  repository: https://github.com/bmad-code-org
+  documentation: https://docs.bmad-method.org/
+  license: MIT
+  license_file: LICENSE
+  summary: The standard for enterprise grade AI delivery, installing the full BMad Method suite
+  description: |
+    **BMad Method:** The standard for enterprise-grade AI delivery, the BMad
+    Method governs agile AI-driven development across the SDLC, and adapts to
+    your regulatory and operational policies.
+
+    This metapackage installs every active member of the suite in one
+    transaction, giving you the full skills ecosystem (PRD, architecture,
+    test strategy, implementation loop and more). See ``suite-members.yaml``
+    for the population; entries marked ``deprecated: true`` are catalogued
+    but excluded. Member recipes remain the unit of build and publish, so
+    refresh these pins after a member bump.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-suite
+  cfe-upstream-registry: none
+  cfe-upstream-name: local-recipes/recipes/bmad-suite
+  cfe-noarch: generic
+  cfe-source-kind: metapackage
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: not-applicable
+  cfe-on-conda-forge-feedstock: none
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

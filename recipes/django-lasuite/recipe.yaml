@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.3.0"
+
+package:
+  name: django-lasuite
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-lasuite/django_lasuite-${{ version }}.tar.gz
+  sha256: 7927de4575338258ffd640f3153b301c66593c79cc6af3d221c93ce684ca99b0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - django >=5.2
+
+tests:
+  - python:
+      imports:
+        - lasuite
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/suitenumerique/django-lasuite
+  repository: https://github.com/suitenumerique/django-lasuite
+  license: MIT
+  license_file: LICENSE
+  summary: Common Django library for La Suite numérique projects
+  description: |
+    django-lasuite is the common Django library shared across La Suite
+    numérique (French government's open-source digital suite). It bundles
+    OIDC integration, DRF helpers, malware-detection utilities, and admin
+    customizations used by docs, meet, drive, messages, calc, and others.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-lasuite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-lasuite
+  cfe-purls:
+    - pkg:conda/django-lasuite@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-lasuite@${{ version }}
+  cfe-upstream-repo: https://github.com/suitenumerique/django-lasuite
+  cfe-upstream-homepage: https://github.com/suitenumerique/django-lasuite
+  cfe-import-names: [lasuite]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-lasuite-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T19:36:51Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:37:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+#    # 2026-11-02 refresh_wave B-S25-17: needs-review, dependency-fix (run -djangorestframework -joserfc -mozilla-django-oidc -pyjwt -requests -requests-toolbelt)
+#    # 2026-11-01 Story 25.17: G96 pre-sync to the feedstock for 1.0.0 (upstream 1.0.0 requires only django >=5.2; DRF, OIDC, JWT and requests moved to optional extras all, drf, oidc-login, oidc-resource-server, malware-detection).
+#    # 2026-11-02 refresh_wave B-S25-17: refreshed 0.0.30 -> 1.0.0
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 1.0.0 -> 1.3.0
+####

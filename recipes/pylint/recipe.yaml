@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.2.0"
+
+package:
+  name: pylint
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/30/5e/5a1e8c476c1a5905cbd7bc19057e1e21bab8d24dc3e6379538ad77351728/pylint-4.2.0.tar.gz
+  sha256: 6549f5534b6236aaa0848657a049b1a87cf95613f2bc7927aeb8301f744307d2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - astroid <=4.1.dev0,>=4.0.2
+    - dill >=0.2
+    - isort !=5.13,<9,>=5
+    - mccabe <0.8,>=0.6
+    - platformdirs >=2.2
+    - tomlkit >=0.10.1
+    - if: win
+      then:
+        - colorama
+
+tests:
+  - python:
+      imports:
+        - pylint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pylint-dev/pylint
+  license: GPL-2.0-or-later
+  license_file: LICENSE
+  summary: python code static checker
+  description: |
+    python code static checker
+  repository: https://github.com/pylint-dev/pylint
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - jakirkham
+    - timleslie
+    - goanpeca
+    - bollwyvl
+    - wshanks
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pylint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pylint
+  cfe-purls:
+    - pkg:conda/pylint@${{ version }}?channel=conda-forge
+    - pkg:pypi/pylint@${{ version }}
+  cfe-upstream-repo: https://github.com/pylint-dev/pylint
+  cfe-upstream-homepage: https://github.com/pylint-dev/pylint
+  cfe-import-names: [pylint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pylint-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:30:07Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:47:48Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -tomli -typing-extensions)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run -tomli -typing-extensions)
+####

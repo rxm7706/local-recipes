@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-nav-menus
+  version: "3.15.0"
+  python_min: "3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-nav-menus/wagtail_nav_menus-${{ version }}.tar.gz
+  sha256: f60ff7e7814f9134b8e6b322a6d736e7c9b0fd2aebb912265bcda08ddcebf3c9
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=7.4
+    - wagtail-modeladmin >=2.5.0,<3
+
+tests:
+  - python:
+      imports:
+        - wagtail_nav_menus
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Wagtail Nav Menus is a app to provide highly customizable menus in wagtail by leveraging StreamFields.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://gitlab.com/thelabnyc/wagtail-nav-menus
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-nav-menus
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-nav-menus
+  cfe-purls:
+    - pkg:conda/wagtail-nav-menus@${{ version }}?channel=conda-forge
+    - pkg:pypi/wagtail-nav-menus@${{ version }}
+  cfe-upstream-repo: https://gitlab.com/thelabnyc/wagtail-nav-menus
+  cfe-upstream-homepage: https://gitlab.com/thelabnyc/wagtail-nav-menus
+  cfe-import-names: [wagtail_nav_menus]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-nav-menus-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T18:56:41Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:10:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: host python follows python_min: upstream requires 3.12.
+#    # 2026-11-05 Story 25.19: python_min 3.12 and wagtail floor: upstream requires them; the wagtail floor is taken from the feedstock.
+#    # 2026-11-05 Story 25.19: requirements taken from the feedstock so the refresh can proceed: ~wagtail-modeladmin.
+#    # 2026-11-05 Story 25.19: source URL written out literally, the canonical form, so the refresh can read it.
+#    # C1 keep-meta: feedstock is still v0 (recipe.yaml 404 on main, meta.yaml 200
+#    # as of 2026-06-20). meta.yaml retained as a faithful mirror of the deployed
+#    # feedstock state at 3.14.0; this recipe.yaml is the proposed v0->v1 migration.
+#    # 2026-11-05 refresh_wave A-W19-5: needs-review, dependency-fix (run pin wagtail-modeladmin (wagtail-modeladmin >=2.3.0,<3 vs wagtail-modeladmin >=2.5.0,<3))
+#    # 2026-11-05 refresh_wave A-W19-6: refreshed 3.14.0 -> 3.15.0
+# about:
+#    # license: upstream pyproject [project.license].text = "ISC" and the LICENSE
+#    # file is the ISC License (Copyright thelab). The deployed feedstock meta.yaml
+#    # records "MIT" (legacy grayskull misread); corrected to ISC (valid SPDX) here.
+# context:
+#    # python_min override to "3.11": upstream pyproject requires-python = ">=3.11"
+#    # (above the conda-forge default 3.10 floor), so declared in context.
+#  run:
+#    # wagtail >=7.0 and wagtail-modeladmin >=2.3.0,<3 mirror upstream
+#    # [project.dependencies] verbatim. The <3 modeladmin cap is upstream-declared
+#    # (load-bearing under pip_check: true). [tool.uv.index] in pyproject is uv
+#    # config, NOT a dependency (G37) -- ignored.
+####

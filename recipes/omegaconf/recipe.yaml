@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.4.0"
+
+package:
+  name: omegaconf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/omegaconf/omegaconf-${{ version }}.tar.gz
+  sha256: 7e219a70bea371da250285b9c01c7db027bc421722799c2cc4ff14bc4a2a753b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - antlr 4.9
+  run:
+    - python >=${{ python_min }}
+    - antlr4-python3-runtime 4.9.*
+    - pyyaml >=5.1.0
+    - dataclasses
+
+tests:
+  - python:
+      imports:
+        - omegaconf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/omry/omegaconf
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A flexible configuration library
+  description: |
+    A flexible configuration library
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - mdraw
+    - omry
+    - benjaminrwilson
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: omegaconf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: omegaconf
+  cfe-purls:
+    - pkg:conda/omegaconf@${{ version }}?channel=conda-forge
+    - pkg:pypi/omegaconf@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/omry/omegaconf
+  cfe-import-names: [omegaconf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/omegaconf-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.3.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T02:11:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:11:43Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:02:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

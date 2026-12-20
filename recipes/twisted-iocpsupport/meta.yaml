@@ -1,0 +1,46 @@
+{% set name = "twisted-iocpsupport" %}
+{% set version = "25.10.1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 7e1533a93d7d4b21586215f9efa1154781b8e785047a176a73be73fa266b06eb
+
+build:
+  number: 0
+  skip: true  # [not win]
+  skip: true  # [py<35]
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ stdlib("c") }}
+  host:
+    - cython
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+
+test:
+  imports:
+    - twisted_iocpsupport
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/twisted/twisted-iocpsupport
+  summary: An extension for use in the twisted I/O Completion Ports reactor.
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - nehaljwani

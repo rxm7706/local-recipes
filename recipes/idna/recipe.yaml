@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.22"
+
+package:
+  name: idna
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/idna/idna-${{ version }}.tar.gz
+  sha256: 136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.11,<5
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - idna
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/idna/
+  license: BSD-3-Clause
+  summary: Internationalized Domain Names in Applications (IDNA)
+  description: |
+    Internationalized Domain Names in Applications (IDNA)
+  repository: https://github.com/kjd/idna
+
+extra:
+  recipe-maintainers:
+    - goanpeca
+    - jschueller
+    - bollwyvl
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: idna
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: idna
+  cfe-purls:
+    - pkg:conda/idna@${{ version }}?channel=conda-forge
+    - pkg:pypi/idna@${{ version }}
+  cfe-upstream-repo: https://github.com/kjd/idna
+  cfe-upstream-homepage: https://pypi.org/project/idna/
+  cfe-import-names: [idna]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/idna-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T03:33:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:29:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:42:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 3.18 -> 3.22; maintainers added: rxm7706
+####

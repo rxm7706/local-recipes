@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 56.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's exit codes are held to their declared domain"
+description = "a refusal that names where a role is really read from, and a test that fails when herald's error map differs from the `herald` domain"
+verify = "the test fails when the error map or the default code differs from the `herald` domain, and `test_auth.py` fails when the refusal names a `herald auth` command"
+covers = ["HERALD-CAP-62", "STEWRD-CAP-184", "HERALD-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-1-herald-s-exit-codes-are-held-to-their-declared-domain"

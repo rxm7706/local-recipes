@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The map is enforced within its scope, the stubs are gone, and the new pages are true"
+description = "`python -m pyforge.doctor.sources docs-map-hygiene` reports OK on `main`, warns on an unmapped quadrant page and fails on a dead MAP link (each covered by a unit test); every backticked path, pixi task and CLI grammar in the 14 pages resolves; no `README.md` sits inside `.claude/skills/*/` except the three pre-existing conda-forge-expert subfolder READMEs; `pyforge-doctor-test` and the doctor coverage gate are green"
+verify = "`python -m pyforge.doctor.sources docs-map-hygiene` reports OK on `main`, warns on an unmapped quadrant page and fails on a dead MAP link (each covered by a unit test); every backticked path, pixi task and CLI grammar in the 14 pages resolves; no `README.md` sits inside `.claude/skills/*/` except the three pre-existing conda-forge-expert subfolder READMEs; `pyforge-doctor-test` and the doctor cove"
+covers = ["DOCTOR-CAP-83", "DOCTOR-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-1-the-map-is-enforced-within-its-scope-the-stubs-are-gone-and-the-new-pages-are-true"
+
+[[entry]]
+id = 2
+type = "story"
+title = "docs/map.yaml is the registry, MAP.md is its render, and `docs-currency` reds a stale page"
+description = "`map.yaml` validates against a schema shipped in the doctor package; `MAP.md` equals its render (a byte diff is a finding); `docs-currency` reports OK on `main` and reds (warn) an authored page whose named source moved past `verified:`, a page whose backticked path / pixi task / CLI grammar no longer resolves, and a stray file inside a managed skill dir; the unmapped-page class is promoted from warn to fail"
+verify = "`map.yaml` validates against a schema shipped in the doctor package; `MAP.md` equals its render (a byte diff is a finding); `docs-currency` reports OK on `main` and reds (warn) an authored page whose named source moved past `verified:`, a page whose backticked path / pixi task / CLI grammar no longer resolves, and a stray file inside a managed skill dir; the unmapped-page class is promoted from wa"
+covers = ["DOCTOR-CAP-84"]
+after = ["30.1"]
+hitl = false
+risk = "low"
+v6_key = "30-2-docs-map-yaml-is-the-registry-map-md-is-its-render-and-docs-currency-reds-a-stale-page"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The reference pages are generated — pixi tasks, station CLIs, detectors, skills — and stamped"
+description = "each generator is idempotent on an unchanged tree and rewrites its page + stamp on a changed one; editing `pixi.toml`'s tasks, a station CLI's grammar, a detector registration or a `SKILL.md` frontmatter without regenerating reds `detectors-ci`; a hand edit to a generated page is a finding"
+verify = "each generator is idempotent on an unchanged tree and rewrites its page + stamp on a changed one; editing `pixi.toml`'s tasks, a station CLI's grammar, a detector registration or a `SKILL.md` frontmatter without regenerating reds `detectors-ci`; a hand edit to a generated page is a finding"
+covers = ["DOCTOR-CAP-84"]
+after = ["30.2"]
+hitl = false
+risk = "low"
+v6_key = "30-3-the-reference-pages-are-generated-pixi-tasks-station-clis-detectors-skills-and-stamped"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The docs, Dream and planning warn backlog is cleared"
+description = "`python -m pyforge.doctor.sources dreams-hygiene`, `docs-currency` and `bmad-output-hygiene` report no warning; each authored page was re-read against every source that moved past its `verified:` and corrected where needed before its re-stamp; each Dream file has a README row derived from its frontmatter; each dead Kinship link points at the Dream that absorbed its target or is gone"
+verify = "`python -m pyforge.doctor.sources dreams-hygiene`, `docs-currency` and `bmad-output-hygiene` report no warning; each authored page was re-read against every source that moved past its `verified:` and corrected where needed before its re-stamp; each Dream file has a README row derived from its frontmatter; each dead Kinship link points at the Dream that absorbed its target or is gone"
+covers = ["DOCTOR-CAP-84"]
+after = ["30.3"]
+hitl = false
+risk = "low"
+v6_key = "30-4-the-docs-dreams-and-planning-warn-backlog-is-cleared"
+
+[[entry]]
+id = 5
+type = "story"
+title = "docs-currency tells a generator that cannot run from a stale page, and stops flagging true references"
+description = "exit 1 reads stale; any other non-zero exit, and an exit 1 whose output carries a Python traceback (a crash), reads could-not-run; an absent path the page writes with a trailing `/` and matched only by a directory-only ignore rule is not dead (written without the slash it still reads as a file); a `bmad-*`/`skf-*` token whose `<token>-check` is a pixi task is not dead"
+verify = "exit 1 reads stale; any other non-zero exit, and an exit 1 whose output carries a Python traceback (a crash), reads could-not-run; an absent path the page writes with a trailing `/` and matched only by a directory-only ignore rule is not dead (written without the slash it still reads as a file); a `bmad-*`/`skf-*` token whose `<token>-check` is a pixi task is not dead"
+covers = ["DOCTOR-CAP-84"]
+after = ["30.4"]
+hitl = false
+risk = "low"
+v6_key = "30-5-docs-currency-tells-a-generator-that-cannot-run-from-a-stale-page"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The docs generators stop writing a stamp into `docs/map.yaml`, and a page's own header keeps its derivation"
+description = "the generators to leave `docs/map.yaml` unchanged when they regenerate a page, so a regeneration is no longer doctor surface drift\n\nAs the operator who pays a memlog line, a scoped stamp and a second commit for every page regeneration,\nI want the generators to keep a page's derivation stamp in the page's own header only,\nSo that regenerating a page is a pure function of its sources and lands in the commit that moved them.\n\n**Type:** chore • **Effort:** M • **Deps:** none • **FR/AD:** DOCTOR-CAP-84 (its text states the map.yaml stamp at `initiative-pyforge-doctor.md:155`; the build amends it by a memlog decision and a render, operator ruling (cp)); no AD moves\n**Flag:** none (type chore)\n**Surface:** `scripts/_docs_gen_common.py` (`update_map_stamp`, about line 264, and its caller), the generators that call it, `docs/map.yaml` (the `stamp:` keys go), `docs/map.schema` or its JSON schema only if it names `stamp`, their tests under `tests/scripts/`, and the doctor initiative ticket's DOCTOR-CAP-84 line by render\n**Given** measured in the churn options report and its Fable pass (2026-12-17, the lead's wave-2 notes, outside the repository): on 2026-12-17, 13 commits touched `docs/map.yaml`, and each regeneration made doctor surface drift (`docs/map.yaml` is in doctor's surface, `initiative-pyforge-doctor.md:11`) that took a memlog line, a scoped stamp and a commit; no check reads the `stamp:` (the schema makes it optional), and docs-currency already compares a page's body with its stamp header stripped (`docs_currency.py:64-80`)\n**When** the generators stop writing `stamp:` into `docs/map.yaml`, the existing `stamp:` keys are removed once, and each generated page keeps its stamp in its own header as it does now\n**Then** regenerating every generated page through its pixi task on a clean tree leaves `docs/map.yaml` byte-identical (a test shows it red on today's generator and green after); `python -m pyforge.doctor.sources docs-currency` and `spec-surface` exit 0 after a regeneration with no memlog line and no stamp; DOCTOR-CAP-84 no longer states the map stamp, changed by a memlog decision and its render\n**And** the two-commit restamp rule is retired in the same change: a regenerated page may be committed with the change that moved it (its header reading `<parent>-dirty`), which nothing reads\n**Status:** backlog (minted on 2026-12-17 by the lead session from the operator's churn rulings (cn) 'Full 50% set', (co) 'Yes, base-qualified receipt (Recommended)' and (cp) 'Yes, drop the map stamp (Recommended)'; not released: only the operator releases a Story of the move)"
+verify = "regenerating every generated page through its pixi task on a clean tree leaves `docs/map.yaml` byte-identical (a test shows it red on today's generator and green after); `python -m pyforge.doctor.sources docs-currency` and `spec-surface` exit 0 after a regeneration with no memlog line and no stamp; DOCTOR-CAP-84 no longer states the map stamp, changed by a memlog decision and its render"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]

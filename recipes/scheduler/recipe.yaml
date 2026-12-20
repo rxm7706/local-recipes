@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.8.11"
+
+package:
+  name: scheduler
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/scheduler/scheduler-${{ version }}.tar.gz
+  sha256: b2234a069448a617abbc511b9e18f48c4deb3dcd9dcc51721d9c90ef2943b72a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }}
+    - typeguard >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - scheduler
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/scheduler/
+  license: LGPL-3.0-only
+  license_file: LICENSE
+  summary: A simple in-process python scheduler library with asyncio, threading and timezone support.
+  description: |
+    A simple in-process python scheduler library with asyncio, threading and timezone support.
+  repository: https://gitlab.com/DigonIO/scheduler
+  documentation: https://scheduler.digon.io
+
+extra:
+  recipe-maintainers:
+    - sanurielf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scheduler
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: scheduler
+  cfe-purls:
+    - pkg:conda/scheduler@${{ version }}?channel=conda-forge
+    - pkg:pypi/scheduler@${{ version }}
+  cfe-upstream-repo: https://gitlab.com/DigonIO/scheduler
+  cfe-upstream-homepage: https://pypi.org/project/scheduler/
+  cfe-import-names: [scheduler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/scheduler-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.8.11
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T12:10:37Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:10:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:04:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

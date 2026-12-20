@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyspark-stubs
+  version: 3.0.0.post3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: bea8b6ed8a77fac06d8df99d80b9d017bf4de632583d7eef829b4e65653f9d03
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - pyspark >=3.0.0,<3.1.0
+    - python >=3.6
+  run:
+    - pyspark >=3.0.0,<3.1.0
+    - python >=3.6
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $SP_DIR/pyspark/py.typed
+      - if: win
+        then: if not exist %SP_DIR%\\pyspark\\py.typed exit 1
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A collection of the Apache Spark stub files
+  homepage: https://github.com/zero323/pyspark-stubs
+  repository: https://github.com/zero323/pyspark-stubs
+  documentation: https://github.com/zero323/pyspark-stubs/blob/branch-2.4/README.rst
+
+extra:
+  recipe-maintainers:
+    - zero323
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyspark-stubs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyspark-stubs
+  cfe-purls:
+    - pkg:conda/pyspark-stubs@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyspark-stubs@${{ version }}
+  cfe-upstream-repo: https://github.com/zero323/pyspark-stubs
+  cfe-upstream-homepage: https://github.com/zero323/pyspark-stubs
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

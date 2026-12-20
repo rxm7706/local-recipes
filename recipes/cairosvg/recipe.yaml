@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.9.1"
+
+package:
+  name: cairosvg
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/CairoSVG/cairosvg-${{ version }}.tar.gz
+  sha256: 861bc28ad97ce4f537d50eb3d6ee97a7afcccec9c61ac25c4e7d073fe409aec7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - pytest-runner
+  run:
+    - python >=${{ python_min }}
+    - cairocffi
+    - cssselect2
+    - defusedxml
+    - pillow
+    - tinycss2
+
+tests:
+  - python:
+      imports:
+        - cairosvg
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://courtbouillon.org/cairosvg
+  license: LGPL-3.0-or-later
+  license_file: LICENSE
+  summary: A Simple SVG Converter based on Cairo
+  description: |
+    A Simple SVG Converter based on Cairo
+  repository: https://github.com/Kozea/CairoSVG/
+  documentation: https://cairosvg.org/documentation/
+
+extra:
+  recipe-maintainers:
+    - johanneskoester
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cairosvg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cairosvg
+  cfe-purls:
+    - pkg:conda/cairosvg@${{ version }}?channel=conda-forge
+    - pkg:pypi/cairosvg@${{ version }}
+  cfe-upstream-repo: https://github.com/Kozea/CairoSVG/
+  cfe-upstream-homepage: https://courtbouillon.org/cairosvg
+  cfe-import-names: [cairosvg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cairosvg-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:06:50Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:54:13Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:17:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner)
+####

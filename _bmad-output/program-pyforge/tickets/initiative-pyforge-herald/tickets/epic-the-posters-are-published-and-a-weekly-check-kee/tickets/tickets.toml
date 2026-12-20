@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 68.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The posters are published and a weekly check keeps watch"
+description = "the ten station posters published where people can view and comment on them, and a weekly check that says when a deck drifts"
+verify = "every station deck's `published.json` names its poster's url and version id and passes `test_published_record_live.py`'s tracked-record check, and `herald deck hand-merge <slug>` lists the poster"
+covers = ["HERALD-CAP-66"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "68-1-the-posters-are-published-and-a-weekly-check-keeps-watch"

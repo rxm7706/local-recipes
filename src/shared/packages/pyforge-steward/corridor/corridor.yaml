@@ -1,0 +1,15 @@
+# Steward corridor -- transports (Story 61.1, STEWRD-CAP-139).
+# Every transport writes the SAME loader (batch sha + waybill,
+# corridor.py::load_extract). A new transport is a declared row bound to a
+# state, never an engine rewrite.
+transports:
+  app-upload:
+    state: on
+  shared-folder:
+    state: off
+  email:
+    state: off
+# Story 61.5 (CAP-5): inbound rows without a passport — mint during this
+# window, then quarantine without minting.
+quarantine:
+  missing_passport_window_days: 14

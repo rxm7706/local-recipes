@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.13"
+
+package:
+  name: orbax-checkpoint
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/orbax-checkpoint/orbax_checkpoint-${{ version }}.tar.gz
+  sha256: 82cb943f0ccf900baa6cdd5c9d4bcdb5734ee8bc8da8c853df9e815b86cde81b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.5,<4
+  run:
+    - python >=${{ python_min }}
+    - absl-py
+    - etils
+    - typing_extensions
+    - msgpack
+    - jax >=0.6.0
+    - numpy
+    - prometheus_client >=0.20.0
+    - pyyaml
+    - tensorstore >=0.1.84
+    - aiofiles
+    - protobuf
+    - humanize
+    - simplejson >=3.16.0
+    - psutil
+
+    - msgpack-python
+    - uvloop
+tests:
+  - python:
+      imports:
+        - orbax.checkpoint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://github.com/google/orbax
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Orbax Checkpoint
+  description: |
+    Orbax Checkpoint
+
+extra:
+  recipe-maintainers:
+    - flferretti
+    - jan-janssen
+    - bwohlberg
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: orbax-checkpoint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: orbax-checkpoint
+  cfe-purls:
+    - pkg:conda/orbax-checkpoint@${{ version }}?channel=conda-forge
+    - pkg:pypi/orbax-checkpoint@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/google/orbax
+  cfe-import-names: [orbax.checkpoint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/orbax-checkpoint-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:06:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:30:07Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +msgpack-python +uvloop -msgpack)
+####

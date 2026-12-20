@@ -1,0 +1,181 @@
+# One [[entry]] per `### Story 71.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every preflight run journals each lane's wall time and exit code"
+description = "each run to record how long every lane took and how it exited"
+verify = "it runs the leaves in declaration order, each in its declared environment (a bare entry in the invoking one), stops after"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "71-1-every-preflight-run-journals-each-lane-s-wall-time-and-exit-code"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The preflight runs the lanes CI would run for the diff, read from the workflow files"
+description = "the preflight to run exactly the lanes CI's own rules would run for my diff"
+verify = "the marshal diff selects the five lint-types lanes, `detectors-ci`, `pyforge-doctor-scripts-test`, `docs-map-render-test`,"
+covers = ["STEWRD-CAP-159", "CORE-CAP-8"]
+after = ["71.1"]
+hitl = false
+risk = "low"
+v6_key = "71-2-the-preflight-runs-the-lanes-ci-would-run-for-the-diff-read-from-the-workflow-files"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Selected lanes run concurrently and share no mutable state"
+description = "the selected lanes to run at the same time without stepping on each other"
+verify = "the three finish in under two seconds of wall clock with overlapping journaled start times, each saw its own `TMPDIR`,"
+covers = ["STEWRD-CAP-159"]
+after = ["71.2"]
+hitl = false
+risk = "low"
+v6_key = "71-3-selected-lanes-run-concurrently-and-share-no-mutable-state"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A station's coverage gate reuses its own suite's run"
+description = "a station's suite lane to skip the tests its coverage gate is already running"
+verify = "the node ids the gate's run and the reduced suite run collect are disjoint and together equal the station task's own collection"
+covers = ["STEWRD-CAP-159"]
+after = ["71.3"]
+hitl = false
+risk = "low"
+v6_key = "71-4-a-station-s-coverage-gate-reuses-its-own-suite-s-run"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The two lanes every branch runs fit the budget"
+description = "`detectors-ci` to run its detectors concurrently and `pyforge-doctor-scripts-test` to run under pytest-xdist"
+verify = "both report the same per-detector status and findings in the same order and exit with the same code"
+covers = ["STEWRD-CAP-159"]
+after = ["71.1"]
+hitl = false
+risk = "low"
+v6_key = "71-5-the-two-lanes-every-branch-runs-fit-the-budget"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The large suites run under pytest-xdist, locally and in CI alike"
+description = "each station suite that alone would take half the minute to run on every core, in the preflight and on the runner alike"
+verify = "each collects the same tests as serially and passes, and its journaled wall time is under 30 s on the reference laptop"
+covers = ["STEWRD-CAP-159"]
+after = ["71.4", "71.5"]
+hitl = false
+risk = "low"
+v6_key = "71-6-the-large-suites-run-under-pytest-xdist-locally-and-in-ci-alike"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The one-minute budget is a check that reads the journal"
+description = "a check that reads the preflight journal and reds a single-station run over 60 s, naming its slowest lanes"
+verify = "it exits 0, then 1 naming the 61 s run's three slowest lanes, then 0 reporting the shared-surface run against its slowest lane, then 2"
+covers = ["STEWRD-CAP-159"]
+after = ["71.2", "71.3", "71.4", "71.5", "71.6"]
+hitl = false
+risk = "low"
+v6_key = "71-7-the-one-minute-budget-is-a-check-that-reads-the-journal"
+
+[[entry]]
+id = 8
+type = "story"
+title = "A preflight lane's scratch lives outside the checkout"
+description = "each lane's temp dir, pytest basetemp and cache, coverage file and log to live outside the checkout"
+verify = "each run's lane scratch lives under one `tempfile.mkdtemp(prefix=\"pyforge-preflight-\")` root outside the checkout, one directory per"
+covers = ["STEWRD-CAP-159"]
+after = ["71.7"]
+hitl = false
+risk = "low"
+v6_key = "71-8-a-preflight-lane-s-scratch-lives-outside-the-checkout"
+
+[[entry]]
+id = 9
+type = "story"
+title = "A reduced suite lane never fails on a segment that selects no tests"
+description = "a reduced suite lane to pass when a segment the reduction added selects no tests, and to run only what its task leaves to it"
+verify = "its segments run as separate processes in order; a segment's pytest exit 5 is `no-tests-selected` and passes, any other non-zero"
+covers = ["STEWRD-CAP-159"]
+after = ["71.8"]
+hitl = false
+risk = "low"
+v6_key = "71-9-a-reduced-suite-lane-never-fails-on-a-segment-that-selects-no-tests"
+
+[[entry]]
+id = 10
+type = "story"
+title = "A stopped lane is journaled cancelled, and the lane that stopped the run red"
+description = "the preflight journal and its stderr to name the lane that failed, and to mark the lanes it stopped as cancelled"
+verify = "a lane whose process the coordinator terminated is journaled `cancelled` with its observed exit code and seconds and `cancelled_by`"
+covers = ["STEWRD-CAP-159"]
+after = ["71.9"]
+hitl = false
+risk = "low"
+v6_key = "71-10-a-stopped-lane-is-journaled-cancelled-and-the-lane-that-stopped-the-run-red"
+
+[[entry]]
+id = 11
+type = "story"
+title = "No lane process outlives a stop, and a reduced lane cut short is never ok"
+description = "no lane process to start or keep running after the preflight has stopped, and no lane that skipped a segment to read `ok`"
+verify = "`register_proc` checks the stop flags under `proc_lock` and terminates a late process, its lane journaled `cancelled` with"
+covers = ["STEWRD-CAP-159"]
+after = ["71.10"]
+hitl = false
+risk = "low"
+v6_key = "71-11-no-lane-process-outlives-a-stop-and-a-reduced-lane-cut-short-is-never-ok"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Every cancelled lane names what stopped the run"
+description = "every lane the preflight journals `cancelled` to name what stopped the run"
+verify = "every lane journaled `cancelled` carries `cancelled_by` (and `cancelled_by_environment` when the cause is a lane) from the first"
+covers = ["STEWRD-CAP-159"]
+after = ["71.11"]
+hitl = false
+risk = "low"
+v6_key = "71-12-every-cancelled-lane-names-what-stopped-the-run"
+
+[[entry]]
+id = 13
+type = "story"
+title = "A second SIGINT never deadlocks the preflight's interrupt handler"
+description = "the second Ctrl-C never to hang the run"
+verify = "the nested call returns at once and the first call completes what one SIGINT does (cause `interrupt`, `cancel` set, every running"
+covers = ["STEWRD-CAP-159"]
+after = ["71.12"]
+hitl = false
+risk = "low"
+v6_key = "71-13-a-second-sigint-never-deadlocks-the-preflight-s-interrupt-handler"
+
+[[entry]]
+id = 14
+type = "story"
+title = "Every PR runs the dependency-completeness test, locally and in CI"
+description = "`pyforge-deps-test` to run in `pr-preflight` and in the Detectors workflow on every PR"
+verify = "a full-scope `pr-preflight` runs `pyforge-deps-test` in `pyforge-ci`, the Detectors `scripts-suite` job runs the same task, and a touched-scope run keeps the lane when a path `tests/packaging` reads changed (a package's `pyproject.toml`, `pixi.toml` or Python under its `src/`, the root `pixi.toml`, a root `Containerfile*`)"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "71-14-every-pr-runs-the-dependency-completeness-test"
+
+[[entry]]
+id = 15
+type = "story"
+title = "A branch bound for the execution branch selects its preflight lanes against that branch, and its receipt names its base"
+description = "the pre-push preflight to diff a branch bound for the execution branch against that branch, and to post a receipt that names its base, so a planning push stops running all 53 lanes and a PR into main still needs a main-based green run\n\nAs the operator whose every push on the execution stack runs every lane because lane selection diffs against main,\nI want a branch bound for the execution branch judged on the lanes CI selects against that branch,\nSo that a narrow change runs a narrow preflight while the PR into main is judged against main.\n\n**Type:** chore • **Effort:** M • **Deps:** none • **FR/AD:** STEWRD-CAP-159 (the lanes CI would run for the diff), STEWRD-CAP-186 (the receipt); operator ruling (co); no AD moves\n**Flag:** none (type chore)\n**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` (the base, lines 63-64 and its uses at about 1756 and 1904), `preflight.py` (about 454, and the receipt), `preflight_receipt.py`, `scripts/preflight_receipt_check.py`, `scripts/pre_push_preflight.sh` (about 153-166), the Detectors workflow step that waits for the receipt, the session-hook denial for hand-posting a receipt, and their tests\n**Given** measured in the churn options report and its Fable pass (2026-12-17, the lead's wave-2 notes, outside the repository): the base is hard-coded to `refs/remotes/origin/main`, the execution stack is about 1,275 commits ahead of main, so every push runs 53 of 53 lanes (about 540 s); a what-if against the execution branch selects 24 of 53; the receipt is keyed on the head only and its description has no room for a base (`preflight_receipt.py:139`)\n**When** a preflight takes its base from `PYFORGE_PREFLIGHT_BASE` (the pre-push hook sets it to the execution branch for a branch whose upstream PR targets it, and never for a push of the execution branch itself or of main); a run on a base other than main posts its receipt under the context `pyforge/preflight-full:<base>`; the receipt check reads the context from `pull_request.base.ref`\n**Then** a planted branch bound for the execution branch with a planning-only diff selects the lanes CI selects for that diff against that branch, not all lanes (a test, red on today's code); a PR into main is satisfied only by `pyforge/preflight-full` (main-based), never by a base-qualified receipt (a test of the receipt check); a session still cannot hand-post either context\n**And** once the move merges, the hook's execution-branch case is removed and the baseline re-measured\n**Status:** backlog (minted on 2026-12-17 by the lead session from the operator's churn rulings (cn) 'Full 50% set', (co) 'Yes, base-qualified receipt (Recommended)' and (cp) 'Yes, drop the map stamp (Recommended)'; not released: only the operator releases a Story of the move)"
+verify = "a planted branch bound for the execution branch with a planning-only diff selects the lanes CI selects for that diff against that branch, not all lanes (a test, red on today's code); a PR into main is satisfied only by `pyforge/preflight-full` (main-based), never by a base-qualified receipt (a test of the receipt check); a session still cannot hand-post either context"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]

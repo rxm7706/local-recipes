@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Circuits trip on async too"
+description = "a dead dependency to degrade the caller"
+verify = "the caller returns degraded within budget"
+covers = ["STEWRD-REQ-26", "UNIFY-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-circuits-trip-on-async-too"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One DuckDB writer"
+description = "a single writer on `atlas.duckdb`"
+verify = "it is refused or serialized"
+covers = ["STEWRD-REQ-27", "UNIFY-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-2-one-duckdb-writer"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Validation errors render inline"
+description = "422 arrays as Django `ValidationError`s"
+verify = "errors appear inline on the originating surface"
+covers = ["STEWRD-REQ-28", "UNIFY-CAP-10"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "25-3-validation-errors-render-inline"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Restarts reconcile"
+description = "a killed boot to re-index without duplicating rows"
+verify = "the effect applies once"
+covers = ["STEWRD-REQ-29", "UNIFY-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-4-restarts-reconcile"

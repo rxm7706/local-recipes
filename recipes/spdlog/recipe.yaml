@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: spdlog
+  version: 1.17.0
+  sha256: d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/gabime/${{ name|lower }}/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  patches:
+    - patches/fix.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - cmake
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+    - if: unix
+      then: make
+  host:
+    - fmt
+  run_exports:
+    - ${{ pin_subpackage('spdlog', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: not win
+        then: test -e $PREFIX/include/spdlog/spdlog.h
+      - if: win
+        then: if not exist %PREFIX%\Library\include\spdlog\spdlog.h exit 1
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Super fast C++ logging library.
+  description: |
+    spdlog is a header only library for Super fast C++ logging
+    to be used with a C++11 compiler.
+
+
+  homepage: https://github.com/gabime/spdlog
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: spdlog
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/spdlog-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:16:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jjerphan
+    - druvus
+    - rongou
+    - bluescarni

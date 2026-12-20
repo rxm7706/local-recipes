@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.2.0"
+
+package:
+  name: plotly
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/plotly/plotly-${{ version }}.tar.gz
+  sha256: 0c8299da0556ba9bf18d157f23982d189b627492a6c3cafba9d010b1b6ccb746
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.26
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - narwhals >=1.15.1
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - plotly
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://plotly.com/python/
+  license: MIT
+  license_file: LICENSE.txt
+  summary: An open-source interactive data visualization library for Python
+  description: |
+    An open-source interactive data visualization library for Python
+  repository: https://github.com/plotly/plotly.py
+  documentation: https://plotly.com/python/
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - chohner
+    - moorepants
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: plotly
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: plotly
+  cfe-purls:
+    - pkg:conda/plotly@${{ version }}?channel=conda-forge
+    - pkg:pypi/plotly@${{ version }}
+  cfe-upstream-repo: https://github.com/plotly/plotly.py
+  cfe-upstream-homepage: https://plotly.com/python/
+  cfe-import-names: [plotly]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/plotly-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-6.9.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T05:26:38Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:03:22Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:19:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools +wheel)
+####

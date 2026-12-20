@@ -1,0 +1,149 @@
+# The ten pyforge-* and nine django-* portal packages' ruff gate, pyforge-* mypy, and the
+# pre-commit set's existence check (steward Stories 66.1–66.2 / 93.1, CAP-153 / CAP-154). Story 93.2: the ruff gate
+# also checks the repository's own scripts in _bmad/scripts/ (not the BMAD installer's).
+# Django packages on NOT_YET_CLEAN in scripts/lint_types.py only shrink per-station fix stories.
+#
+# ONE invocation, shared with the local twin: this job runs `pixi run --frozen -e pyforge-guild
+# lint-types`, the same task `pr-preflight` runs as its first leg, so what the runner measures is
+# exactly what a contributor measured before pushing. The task fans out to `ruff`, `ruff-format`,
+# `mypy`, `target-version-check` and `precommit-config-check`; each package's own [tool.ruff] /
+# [tool.mypy] is what the tools read. Story 153.1 (CAP-153 amended 2026-11-29): the ruff and ruff-format legs also
+# run Platform CI's own `ruff check .` and `ruff format --check .` inside src/platform, read with its own [tool.ruff],
+# so this job fires on src/platform/**; src/platform's mypy, system checks and policy suite stay with platform-ci.
+#
+# Story 31.1: the job also runs the existing `mypy` task in `pyforge-foundry-full` (real Vizro,
+# Dagster, Kedro, Bokeh, … types). Guild mypy alone misses those libraries; this second leg keeps
+# CI aligned with `sbom-laptop-gate`.
+#
+# Story 136.6 (STEWRD-CAP-175; operator ruling 2026-11-25, "No new lane"): this job
+# already installs pyforge-guild and pyforge-foundry-full, so it also runs the tests that
+# skipped in the only environment their suite runs in: steward's share-tree test
+# (`steward-share-tree-test`; since Story 164.6 the utility skills' test reads the committed lock and
+# runs in steward's own suite) and scribe's plane and portal tests (`scribe-plane-and-portal-test`).
+# Each task names its tests by node id through scripts/run_named_tests.py, which fails on a skip.
+# Story 153.1: `steward-share-tree-test` also runs steward's three tests that run the Guild's ruff over a planted
+# src/platform-shaped tree; the steward environment carries no ruff.
+#
+# The setup-pixi pin below is a registered site of scripts/pixi_version_registry.py
+# (`lint-types.yml setup-pixi`); bump it with `pixi run -e pyforge-guild bump-pixi-version`.
+name: Lint and types
+
+on:
+  # Steward Story 155.5 (STEWRD-CAP-165, ruling D20 of 2026-11-29): the ruleset
+  # docs/governance/rulesets/required-checks.json requires this check on main, and a path-filtered workflow reports
+  # no check on a pull request its filter skips, which would hold a recipes-only or docs-only PR for good. So every
+  # pull request runs this workflow; the `changes` job below carries the old path list and the lint-types job is
+  # skipped when none of those paths changed (GitHub counts a skipped job as a passing check).
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-types-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    # ci-surfaces: lint-types.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_LINT_TYPES != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Two commits: on a pull_request HEAD is the merge commit and its first parent is the base tip (the
+          # station-tests `changes` job's own reasoning, Story 117.11).
+          fetch-depth: 2
+      - name: Did a path the lint gate reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            # A push to main and a manual run always lint, as before Story 155.5.
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # CORE-CAP-10: never a name a local ref or tag can wear; the local twin (preflight_ci) keeps a
+          # real remote-tracking ref, and the two-commit CI checkout has the merge commit's first parent.
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          # The paths the lint gate reads (the list on.pull_request.paths carried until Story 155.5):
+          # the ten pyforge-* and nine django-* packages, pixi.toml and its lock, the runner and its checks,
+          # the repository's own _bmad/scripts and the estate's list of them (Story 93.2; steward Story 165.11),
+          # src/platform (Story 153.1), the pre-commit set
+          # and this workflow. The scripts are one brace expansion, so this step's text never reads as running a
+          # lane whose whole command is `python scripts/<name>.py` (pr-preflight's reader, preflight_ci).
+          if git diff --quiet "$BASE"...HEAD -- \
+              src/shared/packages \
+              pixi.toml pixi.lock \
+              scripts/{lint_types,target_version_check,precommit_config_check,run_named_tests,commit_msg_hook}.py \
+              scripts/pre_push_preflight.sh \
+              _bmad/scripts docs/governance/bmad-estate-scripts.toml \
+              src/platform \
+              .pre-commit-config.yaml \
+              .github/workflows/lint-types.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint-types:
+    # ci-surfaces: lint-types.lint-types
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_LINT_TYPES != 'true' && (needs.changes.outputs.run == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-guild pyforge-foundry-full
+          locked: true
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Story 117.7 (STEWRD-CAP-175): mypy rebuilt its cache on every run (87 s of the
+      # foundry-full leg alone). scripts/lint_types.py keeps one cache per package and environment under
+      # <package>/.mypy_cache/<environment> (Story 106.1), gitignored, so restoring those directories is safe
+      # and a warm run only re-checks the modules whose sources or dependencies moved.
+      # Story 117.18: restored on every run, saved from main alone (the step at the end of this job); a PR used to
+      # save a new 46 MB entry per source change that no other PR could read.
+      - name: Restore the per-environment mypy caches
+        id: mypy-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: src/shared/packages/*/.mypy_cache
+          key: mypy-${{ runner.os }}-${{ hashFiles('pixi.lock') }}-${{ hashFiles('src/shared/packages/*/src/**/*.py', 'src/shared/packages/*/src/**/*.pyi') }}
+          # Story 117.29: the last fallback takes main's cache from an older lock, so a PR that moves pixi.lock does
+          # not start mypy cold (58 s on PRs #2415 and #2417); mypy re-checks each module against its source's hash.
+          restore-keys: |
+            mypy-${{ runner.os }}-${{ hashFiles('pixi.lock') }}-
+            mypy-${{ runner.os }}-
+      - name: lint-types (ruff, ruff-format, mypy, target-version-check, precommit-config-check)
+        run: pixi run --frozen -e pyforge-guild lint-types
+      - name: mypy (pyforge-foundry-full — real atlas runtime libraries)
+        run: pixi run --frozen -e pyforge-foundry-full mypy
+      - name: steward share-tree tests (pyforge-guild — the bmad share packages and ruff; a skip fails)
+        run: pixi run --frozen -e pyforge-guild steward-share-tree-test
+      - name: scribe plane and portal tests (pyforge-foundry-full — duckdb, atlas, django; a skip fails)
+        run: pixi run --frozen -e pyforge-foundry-full scribe-plane-and-portal-test
+      - name: Save the per-environment mypy caches (main only)
+        if: ${{ github.event_name == 'push' && github.ref_name == 'main' && steps.mypy-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: src/shared/packages/*/.mypy_cache
+          key: ${{ steps.mypy-cache.outputs.cache-primary-key }}

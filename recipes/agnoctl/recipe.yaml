@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1.3"
+
+package:
+  name: agnoctl
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/agnoctl/agnoctl-${{ version }}.tar.gz
+  sha256: 6fce1d2482b1f2e0a3d14b0a7c12fbd49d8df4f0bf0a4fd9fd91753cbff5efdc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - agno = agnoctl.main:app
+      - agnoctl = agnoctl.main:app
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - httpx
+    - rich
+    - typer
+    - tomli
+
+tests:
+  - python:
+      imports:
+        - agnoctl
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python
+    script:
+      - agno --help
+      - agnoctl --help
+
+about:
+  homepage: https://agno.com
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: "The Agno CLI: connect and operate AgentOS from the terminal, built for humans and coding agents"
+  description: |
+    The Agno CLI: connect and operate AgentOS from the terminal, built for humans and coding agents
+  documentation: https://docs.agno.com
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: agnoctl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: agnoctl
+  cfe-purls:
+    - pkg:conda/agnoctl@${{ version }}?channel=conda-forge
+    - pkg:pypi/agnoctl@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://agno.com
+  cfe-import-names: [agnoctl]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T05:14:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:14:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T18:44:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

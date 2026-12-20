@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.1.0"
+
+package:
+  name: rdt
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/a2/92/46bd44430af3ace6e73e18aceeb1d86e437c90bd3ca9818c42a55548b14b/rdt-2.1.0.tar.gz
+  sha256: 0bf00d6af1280f5e744be9341b9f5af4e679b808b2ae6b451ec6010f3ce41834
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pytest-runner
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.21.0
+    - pandas <3,>=1.4.0
+    - scipy >=1.7.3
+    - scikit-learn >=1.0.2
+    - faker !=37.11.0,>=17
+    - python-dateutil >=2.9
+
+tests:
+  - python:
+      imports:
+        - rdt
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/rdt/
+  license: BUSL-1.1
+  license_file: LICENSE
+  summary: Reversible Data Transforms
+  description: |
+    Reversible Data Transforms
+  repository: https://github.com/sdv-dev/RDT/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/sdv
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rdt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rdt
+  cfe-purls:
+    - pkg:conda/rdt@${{ version }}?channel=conda-forge
+    - pkg:pypi/rdt@${{ version }}
+  cfe-upstream-repo: https://github.com/sdv-dev/RDT/
+  cfe-upstream-homepage: https://pypi.org/project/rdt/
+  cfe-import-names: [rdt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/rdt-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.22.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:37:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:49:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:50:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner -wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +pytest-runner -wheel)
+####

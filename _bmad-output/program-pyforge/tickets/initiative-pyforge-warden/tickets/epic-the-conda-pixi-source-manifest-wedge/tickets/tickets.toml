@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "conda→pypi map + the ecosystem-identity predicate"
+description = "my conda dependencies mapped to their PyPI identity (or honestly withheld)"
+verify = "a bundled map with a stable schema is produced, preserving the per-pair `match_source` + `match_confidence` columns (never flattened to name→name — the DEP001-block and identity-trust rules read these provenance tiers: `parselmouth`/`recipe_source_url` → block-eligible/trusted, `name_coincidence` → warn, `none` → withheld); `prefix-dev/purl-associator` serves as a second corroborator (added 2026-0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-conda-pypi-map-the-ecosystem-identity-predicate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Non-rendering extraction (common case) + differential-oracle"
+description = "my source manifests' common-case dependency set extracted without a resolved environment, validated against a real render"
+verify = "it is parse-as-data, never rendered — the extract module imports no execution primitive and no `jinja2` (S1 AST-denylist) — and its deps land in the inventory (FR3 — tagged 2026-07-12). And pixi extraction covers the `[feature.*]` and `[target.*]` tables (provenance-tagged) beyond the base sections. And `run_constrained:`/`run_constraints:` entries are constraints, not dependencies — excluded or i"
+covers = ["WARDEN-REQ-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-non-rendering-extraction-common-case-differential-oracle"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The full supported-construct matrix (ratcheted)"
+description = "selectors, templating, multi-output, and pin_subpackage handled by an explicit, tested matrix"
+verify = "`compiler()`/`stdlib()` → build-tool-exclude, `pin_subpackage()` → internal-exclude, `# [sel]`/`if-then-else` → union both branches + mark, expression-logic → degrade to name-only+marked (FR5). And each rule is ratcheted against the 2.2 differential-oracle (a matrix regression fails CI)."
+covers = ["WARDEN-REQ-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-the-full-supported-construct-matrix"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Honest split coverage + the indeterminate producer (C0b)"
+description = "a truthful verdict that never claims \"clean\" for deps it couldn't assess"
+verify = "coverage is split into hygiene vs vulnerability dimensions (FR15) and a partial result renders a coverage-qualified verdict governed by the FR20 lattice (partial vuln coverage ⇒ `indeterminate`, non-zero), never bare \"clean\" — the retired \"clean at N%\" phrasing is outlawed by FR16 (wording aligned 2026-07-16). And the coverage marks `direct-only` vs `locked-closure` (a loose manifest lists direct "
+covers = ["WARDEN-REQ-6", "WARDEN-REQ-13", "WARDEN-REQ-15", "WARDEN-REQ-16", "WARDEN-CAP-3", "WARDEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-honest-split-coverage-the-indeterminate-producer"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Name-level CVE tier + stale-DB + cross-ecosystem non-merge"
+description = "a risk signal for my unpinned deps and honesty about the vuln-data freshness"
+verify = "it flags whether the package carries any known critical CVE across any version (\"pin/lock to prove immunity\") — never assuming a version (FR13 guardrail)."
+covers = ["WARDEN-REQ-7", "WARDEN-REQ-11", "WARDEN-REQ-12", "WARDEN-REQ-13", "WARDEN-CAP-3", "WARDEN-CAP-4", "WARDEN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-5-name-level-cve-tier-stale-db-cross-ecosystem-non-merge"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Lockfile extraction — the locked-closure vuln hero path (split from 2.1, 2026-07-16)"
+description = "the locked closure extracted with exact versions"
+verify = "the locked closure lands in the inventory with exact `==` versions, manager-aware routing (conda vs pip rows → the correct ecosystem), `vuln_matchable=true` where `pypi_identity` resolves, and coverage marked `locked-closure`; fixtures include the URL-basename pitfall (a subdir segment must never be mis-captured as a package name — a documented shipped-parser regression). *(Ownership added 2026-07"
+covers = ["WARDEN-REQ-3", "WARDEN-REQ-13", "WARDEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-6-lockfile-extraction-the-locked-closure-vuln-hero-path"

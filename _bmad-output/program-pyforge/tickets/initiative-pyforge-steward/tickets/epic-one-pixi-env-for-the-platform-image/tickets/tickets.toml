@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One frozen env replaces the pip `--no-deps` layer"
+description = "the platform image produced from a single `pixi install --frozen -e python-agent-platform` whose lock already carries the Django-host extras"
+verify = "those extras (`django-structlog`,"
+covers = ["STEWRD-CAP-91"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "57-1-one-frozen-env-replaces-the-pip-no-deps-layer"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Containerfile drops the pip installer entirely"
+description = "`[feature.platform-image-pip]` and `scripts/platform_image_pip_layer.py` retired to a tombstone that fails loudly if resurrected"
+verify = "`rg 'pip install --no-deps'"
+covers = ["STEWRD-CAP-92"]
+after = ["57.1"]
+hitl = false
+risk = "low"
+v6_key = "57-2-containerfile-drops-the-pip-installer-entirely"
+
+[[entry]]
+id = 3
+type = "story"
+title = "pixitainer-docker re-evaluated, hand-rolled Containerfile kept"
+description = "the Docker/Podman pixitainer backend re-tested against the Story 10.3 contract now that it's on conda-forge"
+verify = "`pixitainer-eval.md` carries a dated Design"
+covers = ["STEWRD-CAP-93"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "57-3-pixitainer-docker-re-evaluated-hand-rolled-containerfile-kept"

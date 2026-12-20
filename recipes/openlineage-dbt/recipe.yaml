@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: openlineage-dbt
+  version: "1.56.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/OpenLineage/OpenLineage/archive/refs/tags/${{ version }}.tar.gz
+  sha256: ea096eee2e99e51410dcc034032b0c380a54392cb69aa84589d9d76516c84807
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - cd integration/dbt
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - dbt-ol = openlineage.dbt:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.9.4,<0.10.0
+  run:
+    - python >=${{ python_min }},<4.0
+    - tqdm >=4.62.0
+    - openlineage-integration-common ==${{ version }}
+    - dbt-core >=1.0.0
+
+tests:
+  - python:
+      imports:
+        - openlineage.dbt
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+        - dbt-core >=1.0.0
+    script:
+      # Note: Needs fix to enable script cli check dbt-ol --help
+      # Error is │ FileNotFoundError: [Errno 2] No such file or directory: './dbt_project.yml'
+      #- dbt-ol --help
+      - pip check
+
+about:
+  summary: OpenLineage integration with dbt
+  homepage: https://github.com/OpenLineage/OpenLineage
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - millsks
+    - conda-forge/openlineage-integration-common
+    - conda-forge/openlineage-sql
+    - conda-forge/openlineage-python
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openlineage-dbt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openlineage-dbt
+  cfe-purls:
+    - pkg:conda/openlineage-dbt@${{ version }}?channel=conda-forge
+    - pkg:pypi/openlineage-dbt@${{ version }}
+  cfe-upstream-repo: https://github.com/OpenLineage/OpenLineage
+  cfe-upstream-homepage: https://github.com/OpenLineage/OpenLineage
+  cfe-import-names: [openlineage.dbt]
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openlineage-dbt-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-1.50.0]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T13:50:49Z
+  cfe-generated-by-version: 8.67.0
+  cfe-generated-at-datetime: 2026-07-03T22:07:06Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T05:48:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-07-03 Set F wave (tracker residuals) — LOCAL BUILDS ONLY.
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 1.50.0 -> 1.53.0
+####

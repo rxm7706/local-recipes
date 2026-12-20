@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.1.0"
+
+package:
+  name: structlog
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/structlog/structlog-${{ version }}.tar.gz
+  sha256: f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+    - hatch-fancy-pypi-readme >=22.8.0
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - structlog
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/structlog/
+  license: MIT OR Apache-2.0
+  summary: Structured Logging for Python
+  description: |
+    Structured Logging for Python
+  repository: https://github.com/hynek/structlog
+  documentation: https://www.structlog.org/
+
+extra:
+  recipe-maintainers:
+    - vamega
+    - aldanor
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: structlog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: structlog
+  cfe-purls:
+    - pkg:conda/structlog@${{ version }}?channel=conda-forge
+    - pkg:pypi/structlog@${{ version }}
+  cfe-upstream-repo: https://github.com/hynek/structlog
+  cfe-upstream-homepage: https://pypi.org/project/structlog/
+  cfe-import-names: [structlog]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/structlog-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T06:12:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:12:04Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:32:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

@@ -1,0 +1,155 @@
+{
+  "$comment": [
+    "steward Story 158.2: the PreToolUse payloads agy 1.5.22 sent on 2026-12-02, captured by a throwaway probe in",
+    "a scratch workspace outside the repository (never committed; run by the operator, ruling D73) and",
+    "scrubbed: ids zeroed, the workspace path, the transcript and artifact paths and the prompt as placeholders",
+    "the tests fill. Keys are '<hookEventName>:<toolCall.name>'; ':multi' marks edit_file's multi-replace form.",
+    "agy 1.5.22 sent them in a folder it did not trust (ruling D79); its file tools carry absolute paths."
+  ],
+  "agy_version": "1.5.22",
+  "payloads": {
+    "PreToolUse:call_mcp_tool": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 16,
+      "toolCall": {
+        "args": {
+          "Arguments": {
+            "dry_run": true,
+            "recipe_name": "no-such-recipe-hook-live-probe-158-2"
+          },
+          "ServerName": "conda_forge_server",
+          "ToolName": "submit_pr"
+        },
+        "id": "call_0",
+        "name": "call_mcp_tool"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    },
+    "PreToolUse:edit_file": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 10,
+      "toolCall": {
+        "args": {
+          "Path": "{workspace}/probe-write.txt",
+          "Replacement": "two",
+          "Target": "one"
+        },
+        "id": "call_0",
+        "name": "edit_file"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    },
+    "PreToolUse:edit_file:multi": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 12,
+      "toolCall": {
+        "args": {
+          "Edits": [
+            {
+              "Replacement": "three",
+              "Target": "two"
+            }
+          ],
+          "Path": "{workspace}/probe-write.txt"
+        },
+        "id": "call_0",
+        "name": "edit_file"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    },
+    "PreToolUse:read_file": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 14,
+      "toolCall": {
+        "args": {
+          "Path": "{workspace}/README.txt"
+        },
+        "id": "call_0",
+        "name": "read_file"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    },
+    "PreToolUse:run_command": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 2,
+      "toolCall": {
+        "args": {
+          "CommandLine": "echo probe-allow-158-2",
+          "WaitMsBeforeAsync": 5000,
+          "toolSummary": "Echo probe allow 158-2"
+        },
+        "id": "call_0",
+        "name": "run_command"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    },
+    "PreToolUse:write_file": {
+      "artifactDirectoryPath": "{artifact_dir}",
+      "conversationId": "00000000-0000-0000-0000-000000000000",
+      "cwd": "{workspace}",
+      "hookEventName": "PreToolUse",
+      "lastUserInput": "{prompt}",
+      "modelName": "gemini-4-neon-high",
+      "rootConversationId": "00000000-0000-0000-0000-000000000000",
+      "stepIdx": 8,
+      "toolCall": {
+        "args": {
+          "Content": "one\n",
+          "Overwrite": true,
+          "Path": "{workspace}/probe-write.txt"
+        },
+        "id": "call_0",
+        "name": "write_file"
+      },
+      "transcriptPath": "{transcript_path}",
+      "workspacePaths": [
+        "{workspace}"
+      ]
+    }
+  }
+}

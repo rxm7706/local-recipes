@@ -1,0 +1,49 @@
+{% set name = "opentelemetry-instrumentation-system-metrics" %}
+{% set version = "0.67b1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/opentelemetry_instrumentation_system_metrics-{{ version }}.tar.gz
+  sha256: 68345bd05429584c0011939c1a6df66685633cbac2ba0764b52a7565202b7baa
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - hatchling
+    - pip
+  run:
+    - opentelemetry-semantic-conventions =={{ version }}
+    - python >={{ python_min }}
+    - opentelemetry-instrumentation =={{ version }}
+    - opentelemetry-api ~=1.11
+    - psutil >=5.9.0,<8
+
+test:
+  imports:
+    - opentelemetry.instrumentation.system_metrics
+  commands:
+    - pip check
+  requires:
+    - python {{ python_min }}
+    - pip
+
+about:
+  home: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-system-metrics.
+  summary: OpenTelemetry System Metrics Instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - conda-forge/opentelemetry-instrumentation
+    - conda-forge/opentelemetry-api
+    - conda-forge/opentelemetry-sdk

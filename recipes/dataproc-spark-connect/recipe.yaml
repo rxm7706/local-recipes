@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.1"
+
+package:
+  name: dataproc-spark-connect
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/dataproc-spark-connect/dataproc_spark_connect-${{ version }}.tar.gz
+  sha256: c2bf80e0b1d485270e824bc45e78cdac1b02fba11c8fc7750e2ca8582ccd7c29
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - IPython
+    - google-api-core >=2.19
+    - google-cloud-dataproc >=5.18
+    - packaging >=20.0
+    - pyspark ~=4.0.0
+    - tqdm >=4.67
+    - websockets >=14.0
+
+    - googleapis-common-protos
+    - grpcio
+    - grpcio-status
+tests:
+  - python:
+      imports:
+        - google.cloud.dataproc_magics
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/GoogleCloudDataproc/dataproc-spark-connect-python
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Dataproc client library for Spark Connect
+  description: |
+    Dataproc client library for Spark Connect
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dataproc-spark-connect
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dataproc-spark-connect
+  cfe-purls:
+    - pkg:conda/dataproc-spark-connect@${{ version }}?channel=conda-forge
+    - pkg:pypi/dataproc-spark-connect@${{ version }}
+  cfe-upstream-repo: https://github.com/GoogleCloudDataproc/dataproc-spark-connect-python
+  cfe-upstream-homepage: https://github.com/GoogleCloudDataproc/dataproc-spark-connect-python
+  cfe-import-names: [google.cloud.dataproc_magics]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:54:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T22:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:29:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +googleapis-common-protos +grpcio +grpcio-status -ipython)
+####

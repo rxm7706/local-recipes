@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.16.0"
+
+package:
+  name: typing-extensions
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/typing-extensions/typing_extensions-${{ version }}.tar.gz
+  sha256: dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.11,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - typing_extensions
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python/typing_extensions
+  license: PSF-2.0
+  license_file: LICENSE
+  summary: Backported and Experimental Type Hints for Python 3.9+
+  description: |
+    Backported and Experimental Type Hints for Python 3.9+
+  repository: https://github.com/python/typing_extensions
+  documentation: https://typing-extensions.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - djsutherland
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: typing_extensions
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: typing-extensions
+  cfe-purls:
+    - pkg:conda/typing_extensions@${{ version }}?channel=conda-forge
+    - pkg:pypi/typing-extensions@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typing_extensions
+  cfe-upstream-homepage: https://github.com/python/typing_extensions
+  cfe-import-names: [typing_extensions]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/typing_extensions-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:59:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:59:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:04:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

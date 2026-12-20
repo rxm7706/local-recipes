@@ -1,0 +1,66 @@
+name: pyforge-atlas
+version: 0.1.2
+source_type: source
+source_repo: src/shared/packages/pyforge-atlas
+source_authority: internal
+language: python
+description: >
+  Kedro/Dagster/DuckDB factory intelligence station. Agents use the
+  pyforge atlas grammar (Kedro CLI via unified dispatch) and station MCP,
+  rather than importing pyforge.atlas internals or replacing conda-forge-expert.
+doc_urls:
+  - url: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md
+    label: atlas public contract (verbs, MCP tools, flags, variables, exit codes)
+forge_tier: Forge
+created: '2026-08-25'
+created_by: skf-create-skill
+# Station source is not a bundled skill script or asset: agents use the CLI (operator session 2026-11-18,
+# steward Story 126.5). Without these the detector copies cli/, schemas/ and templates/ into the skill.
+scripts_intent: none
+assets_intent: none
+scope:
+  type: specific-modules
+  include:
+    - src/pyforge/atlas/__main__.py
+    - src/pyforge/atlas/__init__.py
+    - src/pyforge/atlas/mcp/__init__.py
+    - src/pyforge/atlas/mcp/tools.py
+    - src/pyforge/atlas/mcp/server.py
+    - src/pyforge/atlas/provenance.py
+    - pyproject.toml
+    - README.md
+  exclude:
+    - tests/**
+    - '**/__pycache__/**'
+  notes: >
+    spec-pyforge-unifying-strategy:CAP-15 compile for atlas. cf-atlas-legacy remains a separate legacy-orchestrator
+    skill and is not this package. Portal django-atlas is out of this story.
+    Scope widened 2026-11-01 (steward Story 29.4, EGM audit RUL-CL13):
+    mcp/server.py registers the MCP tool names (run_<pipeline>_pipeline,
+    read_atlas_dataset, list_atlas_*); recompiled in place at 0.1.0.
+    Recompiled in place at 0.1.0 on 2026-11-12 (steward Story 29.5, EGM audit
+    2026-11-05): provenance.py (the build-provenance envelope and its
+    build_stamp) joins the scope, and the station contract (contract.md) is a
+    doc source. Carry: in MANUAL:additional-notes, read freshness from the
+    envelope's build_stamp, and PYFORGE_ATLAS_CREDENTIALED is the operator's
+    per-run opt-in that an agent never sets (ATL-R-F1); all thirteen MCP tools
+    in context-snippet.md; the exit codes; what the station MCP face runs (the
+    thirteen tools and one supervised pipeline run) and does not run.
+    Regenerated 2026-11-25 (steward Story 136.10, DW-steward-136-4-1). Carry:
+    generated text cites canopy:FR-13, canopy:FR-11,
+    spec-pyforge-unifying-strategy:CAP-15 and
+    spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
+    the description says "Do not use to author station personas; the persona
+    (bmad-agent-atlas) consults this skill", never "Do not use for station
+    personas": the persona loads this skill.
+    Updated 2026-12-16 as 0.1.2 (steward Story 165.6, which moved the station contract to the v7
+    program store): no export was added, moved or removed, and the contract is cited at its v7
+    ticket-tree path.
+  rationale:
+    recommended: specific-modules
+    chosen: specific-modules
+    accepted_recommendation: true
+    heuristic: station-package-cli
+    reason: Console script pyforge-atlas = pyforge.atlas.__main__:main; Kedro is the runtime.
+    recorded: '2026-08-25'

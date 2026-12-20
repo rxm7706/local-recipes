@@ -1,0 +1,80 @@
+# Cursor Agent (Story 22.8, FR-193 CAP-8). Preserves the pre-profile
+# harness's invocation semantics (`--trust --workspace <worktree>
+# [--model <m>] <prompt>`, model passed through verbatim) with two
+# empirically-driven corrections, both from the live 2026-08-27 probes:
+# the binary is `cursor-agent` (the standalone CLI actually verified;
+# `cursor agent ...` is the IDE launcher forwarding to it -- both report
+# the same auth state, probed live), and `-p/--print` is added -- the
+# documented "for scripts or non-interactive use" mode with full tool
+# access, which is what a detached log-file session is. The old no-`-p`
+# shape launched the interactive TUI and never once ran to completion
+# headless (its only three launches died on auth first).
+#
+# Trust semantics (verified 2026-08-27): WITHOUT `--trust`, `-p` mode in an
+# untrusted directory stops at a trust prompt asking for --trust/--yolo/-f
+# -- and that refusal ALSO exits 0, so no smoke probe may trust the exit
+# code alone.
+#
+# This CLI is the one whose silent auth failure motivated CAP-8: on
+# 2026-08-27 three real dispatches died instantly on `Error: Authentication
+# required. Please run 'cursor agent login' first` while binary_present()
+# reported the harness available. The authcheck below is that failure mode
+# made a named, structured skip.
+name = "cursor"
+binary = "cursor-agent"
+argv = [
+  "-p",
+  "--trust",
+  "--workspace",
+  "{worktree}",
+  "{model_args}",
+  "{prompt}",
+]
+model_args = ["--model", "{model}"]
+# The pre-profile harness passed marshal's policy-resolved model straight
+# through -- preserved.
+model_passthrough = true
+# `cursor-agent status` prints "✓ Logged in as <account>" and exits fast
+# (verified live 2026-08-27); logged out it prints "Not logged in", which
+# the pattern below does not match.
+authcheck_args = ["status"]
+authcheck_ok_pattern = "Logged in as"
+verified = true
+notes = "Verified 2026-08-27: authenticated, smoke-tested --trust -p shape; binary corrected cursor->cursor-agent."
+# steward Story 158.7 (MARSHL-CAP-306; re-verified 2026-12-03 under the argv dispatch loads, after
+# Story 156.5's 2026-11-30 record): the date a live session of this harness was denied by the session hook, and
+# where that denial is recorded. Written only from a live denial; an overlay may clear it or repeat it verbatim.
+hook_live_verified = 2026-12-03
+hook_live_verified_evidence = "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-session-hook-reaches-every-first-class-harne/tickets/story-cursor-s-hook-record-is-re-verified-under-the-ar-plan.md, Spec Change Log 2026-12-03 (steward Story 158.7, spec-158-7): live cursor-agent 2026.12.02-8b70b6c sessions in a worktree of this repository, kept as tests/scripts/fixtures/cursor_hooks/live-denial-158-7-2026.12.02-8b70b6c-dispatch.jsonl, tests/scripts/fixtures/cursor_hooks/live-denial-158-7-2026.12.02-8b70b6c-without-force.jsonl, tests/scripts/fixtures/cursor_hooks/live-denial-158-7-2026.12.02-8b70b6c-probe.jsonl, tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-dispatch.json and tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json; dispatch argv: cursor-agent -p --trust --force --workspace <worktree> <model_args> <prompt>: direct-write-governed-path, pixi-add-or-update; probe argv: cursor-agent -p --trust --force --workspace <worktree> <model_args> <prompt> --approve-mcps: outward-mcp-submission on conda_forge_server, rule inferred by replay"
+
+# Story 85.1 (CAP-286): verification fix turn. Story 85.3: fix-only, prompt on stdin (`{prompt_stdin}`: the
+# launch feeds the 0600 prompt file), never argv -- verified live 2026-10-04 on cursor-agent 2026.10.01:
+# `cursor-agent -p --trust --workspace <dir> < prompt` reads the prompt from stdin. No `resume_argv`: the CLI
+# can resume a chat (`--resume <chatId>` with a stdin prompt also verified that day), but it has no flag to pin
+# the id at launch and the text-mode launch never prints it, so no session id is recorded to resume.
+fix_only_argv = [
+  "-p",
+  "--trust",
+  "--workspace",
+  "{worktree}",
+  "{model_args}",
+  "{prompt_stdin}",
+]
+# Story 84.1 (CAP-285): live model-list source for operator-run refresh.
+[model_list]
+catalog_provider = "cursor"
+command = ["cursor-agent", "models"]
+aliases = ["sonnet"]
+
+# No [wrapper] section -- deliberate, not an omission (Story 28.29,
+# SPEC-marshal-token-economy CAP-2, live-verified 2026-09-10). `headroom
+# wrap cursor --help` is Cursor-IDE-only: it tells a human to open Cursor
+# and set Settings > Models > OpenAI API Key > Advanced > Override Base
+# URL, not an env-var-driven headless wrap. Marshal's dispatch fleet
+# launches the headless `cursor-agent` CLI (above) detached, with no GUI
+# at all, so there is no reachable wire-compression path for this profile
+# -- do not add a [wrapper] here without first reversing the reason cursor
+# was chosen (avoiding Claude spend). `headroom wrap copilot` is the one
+# other genuinely headless target among marshal's harness profiles, but
+# switching carries its own cost/quota tradeoff -- see this story's spec
+# for the recorded operator decision point.

@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: distill
+  version: "0.1.2"
+
+package:
+  name: git-pkgs-distill
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/git-pkgs/distill/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 72aacefb054c48be591952c9b875c7abf6ea46e66b087630a27e747a94dec8fb
+    target_directory: src
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+    content:
+      - cd src
+      - go-licenses save ./cmd/distill --save_path ../library_licenses
+        --ignore github.com/oapi-codegen/nullable
+        --ignore github.com/git-pkgs/registries
+      - if: unix
+        then:
+          - for m in github.com/oapi-codegen/nullable; do mkdir -p ../library_licenses/$m && cp $(go list -m -f '{{.Dir}}' $m)/LICENSE* ../library_licenses/$m/; done
+        else:
+          - setlocal EnableDelayedExpansion
+          - for %%m in (github.com/oapi-codegen/nullable) do for /f "usebackq delims=" %%d in (`go list -m -f "{{.Dir}}" %%m`) do (set "t=%%m" & set "t=..\library_licenses\!t:/=\!" & mkdir "!t!" & copy "%%d\LICENSE*" "!t!\")
+      - if: unix
+        then: go build -v -trimpath -o $PREFIX/bin/${{ name }} -ldflags="-s -w" ./cmd/distill
+        else: go build -v -trimpath -o %LIBRARY_BIN%\${{ name }}.exe -ldflags="-s" ./cmd/distill
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }} >=1.26.7
+    - go-licenses
+
+tests:
+  - script:
+      - ${{ name }} extract -h
+      - ${{ name }} analyse -h
+  - package_contents:
+      bin:
+        - ${{ name }}
+      strict: true
+
+about:
+  homepage: https://github.com/git-pkgs/distill
+  summary: Train and run repository classifiers from code-derived signals.
+  description: |
+    distill trains a small multi-label classifier that assigns oss-taxonomy
+    terms to a repository from code-derived signals (brief detection output,
+    outline identifiers, structural facts), with the README treated as an
+    optional and explicitly distrusted input. An LLM teacher labels a corpus
+    at curation time; the trained student then runs offline inside brief at
+    scan time and generalises to repositories the teacher never saw.
+  license: MIT
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  documentation: https://pkg.go.dev/github.com/git-pkgs/distill
+  repository: https://github.com/git-pkgs/distill
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-pkgs-distill
+  cfe-upstream-registry: github
+  cfe-upstream-name: distill
+  cfe-purls:
+    - pkg:conda/git-pkgs-distill@${{ version }}?channel=conda-forge
+    - pkg:github/distill@${{ version }}
+  cfe-upstream-repo: https://github.com/git-pkgs/distill
+  cfe-upstream-homepage: https://github.com/git-pkgs/distill
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

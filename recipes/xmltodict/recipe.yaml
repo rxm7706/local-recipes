@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.1"
+
+package:
+  name: xmltodict
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/x/xmltodict/xmltodict-${{ version }}.tar.gz
+  sha256: 3a039b00d42d599c1d558cfde30e53b803f3cb4328631b56cd2b154f86998445
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - xmltodict
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/martinblech/xmltodict
+  license: MIT
+  license_file: LICENSE
+  summary: Makes working with XML feel like you are working with JSON
+  description: |
+    Makes working with XML feel like you are working with JSON
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xmltodict
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xmltodict
+  cfe-purls:
+    - pkg:conda/xmltodict@${{ version }}?channel=conda-forge
+    - pkg:pypi/xmltodict@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/martinblech/xmltodict
+  cfe-import-names: [xmltodict]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xmltodict-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T08:25:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:26:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:25:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.0.4 -> 1.1.1; maintainers added: rxm7706
+####

@@ -1,0 +1,57 @@
+{% set name = "pandera" %}
+{% set version = "0.36.0" %}
+
+package:
+  name: {{ name|lower }}-core
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 70194c6c9c8e3e950d62d9018d1fa6ba2b4371d1abc62c124574173f71432d80
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - setuptools >=61.0
+    - setuptools-scm >=8.0.1
+    - pip
+  run:
+    - python >={{ python_min }}
+    - numpy >=1.24.4
+    - pandas >=2.1.1
+    - typing_extensions
+    - typeguard >=3.0.2
+    - typing_inspect >=0.6.0
+    - packaging
+    - pydantic
+
+test:
+  imports:
+    - pandera
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    - pip check
+
+about:
+  home: https://github.com/pandera-dev/pandera
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE.txt
+  summary: The open source framework for precision data testing
+  description: |
+    A simple, zero-configuration Python library to help you build
+    confidence in the quality of your dataframe-like containers through
+    data validation and property-based testing.
+  doc_url: https://pandera.readthedocs.io/en/latest/
+  dev_url: https://github.com/unionai-oss/pandera
+
+extra:
+  recipe-maintainers:
+    - cosmicBboy

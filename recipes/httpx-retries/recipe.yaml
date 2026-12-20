@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.6.0"
+
+package:
+  name: httpx-retries
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/httpx-retries/httpx_retries-${{ version }}.tar.gz
+  sha256: 3e0b404969a564829d368417964fd21e6b400a10d17c92d29b8bc247ce8186e3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-fancy-pypi-readme
+  run:
+    - python >=${{ python_min }}
+    - httpx >=0.20.0
+
+tests:
+  - python:
+      imports:
+        - httpx_retries
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/will-ockmore/httpx-retries
+  license: MIT
+  license_file: LICENSE
+  summary: A retry layer for HTTPX.
+  description: |
+    A retry layer for HTTPX.
+  repository: https://github.com/will-ockmore/httpx-retries
+  documentation: https://will-ockmore.github.io/httpx-retries
+
+extra:
+  recipe-maintainers:
+    - will-ockmore
+    - matthewfeickert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpx-retries
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpx-retries
+  cfe-purls:
+    - pkg:conda/httpx-retries@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpx-retries@${{ version }}
+  cfe-upstream-repo: https://github.com/will-ockmore/httpx-retries
+  cfe-upstream-homepage: https://github.com/will-ockmore/httpx-retries
+  cfe-import-names: [httpx_retries]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/httpx-retries-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:42:17Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:42:17Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:29:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

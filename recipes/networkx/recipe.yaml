@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.12"
+  version: "3.7"
+
+package:
+  name: networkx
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/networkx/networkx-${{ version }}.tar.gz
+  sha256: fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - networkx
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://networkx.org/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Python package for creating and manipulating graphs and networks
+  description: |
+    Python package for creating and manipulating graphs and networks
+  repository: https://github.com/networkx/networkx
+  documentation: https://networkx.org/documentation/stable/
+
+extra:
+  recipe-maintainers:
+    - Schefflera-Arboricola
+    - stefanv
+    - synapticarbors
+    - ocefpaf
+    - SylvainCorlay
+    - FelixMoelder
+    - MridulS
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: networkx
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: networkx
+  cfe-purls:
+    - pkg:conda/networkx@${{ version }}?channel=conda-forge
+    - pkg:pypi/networkx@${{ version }}
+  cfe-upstream-repo: https://github.com/networkx/networkx
+  cfe-upstream-homepage: https://networkx.org/
+  cfe-import-names: [networkx]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/networkx-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:46:22Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:01:27Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:52:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 3.6.1 -> 3.7; maintainers added: rxm7706
+####

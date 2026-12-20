@@ -1,0 +1,513 @@
+version: 1
+defaults:
+  pinning_strategy: latest-up
+  floors_never_lower: true
+pointer: 'Estate pin holds: docs/governance/pin-policy.yaml — render upgrade: python
+  scripts/pin_policy_check.py --render-command'
+holds:
+- package: conda-libmamba-solver
+  hold: never-move
+  features: '*'
+  reason: Recipe factory solver pin
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-build
+  hold: never-move
+  features: '*'
+  reason: Recipe factory build engine
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-index
+  hold: never-move
+  features: '*'
+  reason: Repodata index generator
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-forge-ci-setup
+  hold: never-move
+  features: '*'
+  reason: CI fidelity bootstrap
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-forge-pinning
+  hold: never-move
+  features: '*'
+  reason: Global conda-forge pinning manifest
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: frozendict
+  hold: never-move
+  features: '*'
+  reason: Immutable dict transitive build dep
+  authority: pixi.toml comment
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: networkx
+  hold: never-move
+  features: '*'
+  reason: build_all.py import networkx
+  authority: pixi.toml comment
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: rattler-build-conda-compat
+  hold: never-move
+  features: '*'
+  reason: Rattler build compat
+  authority: pixi.toml comment
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: grayskull
+  hold: never-move
+  features: '*'
+  reason: Recipe skeleton tool
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-recipe-manager
+  hold: never-move
+  features: '*'
+  reason: Recipe manager
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: conda-smithy
+  hold: never-move
+  features: '*'
+  reason: Feedstock tooling
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: shellcheck
+  hold: never-move
+  features: '*'
+  reason: Shell lint for recipes
+  authority: conda-forge-expert
+  owner: pyforge-mason
+  until: estate refresh policy
+- package: nodejs
+  hold: never-move
+  features: '*'
+  reason: Node LTS line policy
+  authority: Story 67.1
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: python
+  hold: never-move
+  features: '*'
+  reason: Python 3.14 interpreter pin
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: django
+  hold: never-move
+  features: '*'
+  reason: Platform Django family
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: channels
+  hold: never-move
+  features: '*'
+  reason: Channels stack
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: daphne
+  hold: never-move
+  features: '*'
+  reason: ASGI server
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: asgiref
+  hold: never-move
+  features: '*'
+  reason: ASGI utilities
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: channels_redis
+  hold: never-move
+  features: '*'
+  reason: Channels redis backend
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: wagtail
+  hold: never-move
+  features: '*'
+  reason: CMS stack
+  authority: platform-dev
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: postgresql
+  hold: never-move
+  features: '*'
+  reason: PostgreSQL 17 estate hold
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: psycopg
+  hold: never-move
+  features: '*'
+  reason: psycopg cap with PostgreSQL 17
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: psycopg2
+  hold: never-move
+  features: '*'
+  reason: psycopg2 cap with PostgreSQL 17
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: libpq
+  hold: never-move
+  features: '*'
+  reason: libpq cap with PostgreSQL 17
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: pgvector
+  hold: never-move
+  features: '*'
+  reason: pgvector cap with PostgreSQL 17
+  authority: CUTOVR-CAP-12
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: cachebox
+  hold: never-move
+  features: '*'
+  reason: Platform policy pin shape
+  authority: platform-ci-test
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: pixi
+  hold: never-move
+  features: '*'
+  reason: Workspace pixi floor registry
+  authority: CAP-5 pixi-version-check
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: playwright
+  hold: cap
+  cap: <1.65
+  features:
+  - detectors
+  - local-recipes
+  - platform-ci-test
+  - pyforge-atlas
+  - pyforge-guild
+  - pyforge-herald
+  reason: One driver line estate-wide; its browsers.json fixes the revisions the playwright-* browser packages carry (1.64.0 and 1.64.1 pin the same set)
+  authority: spec-131-1
+  owner: pyforge-steward
+  until: the playwright-* browser recipes move to the next driver's revisions
+- package: playwright-chromium
+  hold: cap
+  cap: <157
+  features:
+  - playwright-full-chromium
+  reason: Chrome for Testing 156 is chromium r1248, the revision playwright 1.64 drives; a newer build needs a newer driver (steward Story 117.32 kept it only where a person drives a browser)
+  authority: spec-131-1
+  owner: pyforge-steward
+  until: the playwright cap moves
+- package: playwright-chromium-headless-shell
+  hold: cap
+  cap: <157
+  features:
+  - platform-ci-test
+  - pyforge-atlas
+  - pyforge-guild
+  - pyforge-herald
+  reason: Chrome for Testing 156 is chromium-headless-shell r1248, the revision playwright 1.64 drives
+  authority: spec-131-1
+  owner: pyforge-steward
+  until: the playwright cap moves
+- package: asgiref
+  hold: cap
+  cap: <4.0
+  features:
+  - platform-ci-test
+  - platform-dev
+  - pyforge-steward
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: cachebox
+  hold: cap
+  cap: <6
+  features:
+  - platform-ci-test
+  - python-agent-platform
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: channels
+  hold: cap
+  cap: <5.0
+  features:
+  - local-recipes
+  - platform-ci-test
+  - platform-dev
+  - pyforge-steward
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: channels_redis
+  hold: cap
+  cap: <5.0
+  features:
+  - platform-ci-test
+  - platform-dev
+  - pyforge-steward
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: conda-forge-ci-setup
+  hold: cap
+  cap: <5.0
+  features:
+  - build
+  - local-recipes
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: conda-smithy
+  hold: cap
+  cap: <4
+  features:
+  - conda-smithy
+  - local-recipes
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: daphne
+  hold: cap
+  cap: <5.0
+  features:
+  - local-recipes
+  - platform-ci-test
+  - platform-dev
+  - pyforge-steward
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: django
+  hold: cap
+  cap: <6
+  features:
+  - mcp-host
+  - platform-ci-test
+  - pyforge-steward
+  - pyforge-testing-kit
+  - python-agent-platform
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: django
+  hold: cap
+  cap: <6.0
+  features:
+  - local-recipes
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: git-pkgs
+  hold: cap
+  cap: <0.23
+  features:
+  - pyforge-atlas.target.linux-64
+  reason: Atlas refuses a git-pkgs outside its tested range (dependency_history GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION, >=0.22.0,<0.23); the pin mirrors it
+  authority: Story 25.1 (CAP-61); operator ruling 2026-12-04 (git-pkgs from conda-forge)
+  owner: pyforge-atlas
+  until: atlas re-tests the next git-pkgs minor and widens its tested range
+- package: libpq
+  hold: cap
+  cap: <18
+  features:
+  - dbgpt-sidecar
+  - local-recipes
+  - mcp-host
+  - platform-ci-test
+  - pyforge-scribe
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: nodejs
+  hold: exact
+  exact: 24.22.3.*
+  features:
+  - node
+  reason: The estate's one nodejs, the newest 24.x LTS release (marp-cli 4.2.3 requires the 24 line; the operator's range is >=24.19.0,<27.0,!=25.*); every environment that carries nodejs composes the node feature (steward Story 149.2)
+  authority: spec-149-2
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: pgvector
+  hold: cap
+  cap: <0.8.2
+  features:
+  - scribe-pg
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: postgresql
+  hold: cap
+  cap: <18
+  features:
+  - bmad-suite-full
+  - bmad-ui
+  - platform-dev
+  - python-agent-platform
+  - scribe-pg
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: psycopg
+  hold: cap
+  cap: <3.2.11
+  features:
+  - mcp-host
+  - platform-ci-test
+  - pyforge-scribe
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: psycopg2
+  hold: cap
+  cap: <2.9.11
+  features:
+  - dbgpt-sidecar
+  - local-recipes
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: pyjwt
+  hold: cap
+  cap: <3
+  features:
+  - mcp-host
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: rattler-build-conda-compat
+  hold: cap
+  cap: <2.0.0a0
+  features:
+  - build
+  - local-recipes
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: transformers
+  hold: cap
+  cap: <6.0
+  features:
+  - pyforge-guild
+  reason: Cap preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+- package: liquibase-postgresql
+  hold: channel
+  channel: conda-forge
+  features:
+  - python-agent-platform
+  reason: Inline channel table preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+  cap: "<42"
+- package: opengrep
+  hold: channel
+  channel: SelfExplainML
+  features:
+  - pyforge-warden.target.linux-64
+  reason: Inline channel table preserved across pixi upgrade
+  authority: spec-100-1
+  owner: pyforge-steward
+  until: unknown
+  cap: "<1.31"
+- package: python
+  hold: exact
+  exact: 3.14.10.*
+  features:
+  - interpreter
+  reason: The estate's one Python declaration; every environment composes the interpreter feature (steward Story 148.1)
+  authority: spec-148-1
+  owner: pyforge-steward
+  until: estate refresh policy
+- package: bmad-method
+  hold: cap
+  cap: <8
+  features:
+  - local-recipes
+  - python
+  reason: The next BMAD core major is a judged move, as the move to 7 was; no library refresh and no other solve may pull core 8 in. Every held package stays excluded from pixi upgrade, so the refresh leaves the floor alone. A move inside 7.x is one reviewed change of this floor and the pinned refs (STEWRD-CAP-196)
+  authority: "operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'; Story 164.5, which lifts the cap below 7 of Story 100.8 on the BMAD v7 execution branch, at the floor of operator ruling 2026-12-11 (by), 7.2.1"
+  owner: pyforge-steward
+  until: the operator rules on a move to BMAD core 8
+- package: bmad-module-skill-forge
+  hold: cap
+  cap: <13
+  features:
+  - local-recipes.target.linux-64
+  - pyforge-guild.target.linux-64
+  reason: Skill Forge ships a major release every few days (3.0.0 on 2026-10-04, 12.0.0 on 2026-11-20); a major moves by the operator's ruling and through the steward apply, which re-applies the module tree and the local edits, never through a library refresh
+  authority: 'operator ruling 2026-12-06 ("Finish Skill Forge 12"; Story 100.10), which lifts the hold of 2026-12-04 (estate plan held 3.0.0 -> 12.0.0); the operator ruled the ceiling below 13 the same day ("Keep <13 (Recommended)")'
+  owner: pyforge-steward
+  until: the operator rules on the next Skill Forge major
+- package: hatchling
+  hold: never-move
+  features:
+  - pyforge-doctor
+  reason: Doctor's one hatchling floor (DW-1-1-3) spans pyproject.toml [build-system], the package pixi.toml host
+    dependency and this feature; a refresh that raises the feature alone reds test_hatchling_floor_agrees, and
+    raising the package sites dates doctor's code stage past its retro. The rendered --exclude is package-wide,
+    so refreshes leave every feature's hatchling floor where it is; the lock still takes the newest hatchling.
+  authority: operator ruling 2026-12-04 (estate refresh, doctor chain currency)
+  owner: pyforge-doctor
+  until: doctor moves all three hatchling sites together in a story of its own
+- package: cocoindex
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `cocoindex` extra in pyproject.toml asks for the estate pin (cocoindex >=1.0.25),
+    held equal by test_package_metadata_matches_estate (SCRIBE-CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own
+- package: graphifyy
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `graphify` extra in pyproject.toml asks for the estate pin (graphifyy >=0.9.89),
+    held equal by test_package_metadata_matches_estate (SCRIBE-CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own

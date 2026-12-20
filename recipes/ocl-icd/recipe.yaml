@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "ocl-icd"
+  version: 2.3.5
+  sha256: "1a302b71b7304cca5a36f69d017b1af2b762cc4c2dd1c0c0e2fc1933db25c9cc"
+
+recipe:
+  name: ocl-icd
+  version: ${{  version  }}
+
+source:
+  url: https://github.com/OCL-dev/${{  name  }}/archive/v${{  version  }}.tar.gz
+  sha256: cdd7984425fa92d37273eee4180b5f57b047eda6dd8fd623e58498f844b09b75
+  #git_url: https://github.com/OCL-dev/${{  name  }}.git
+  #git_rev: 97e3fb5d4b005f931f224d9f7903f95ed66ec642
+  patches:
+    # Recursively check for icds in vendor dir
+    - check_icds_recursively.diff
+
+tests:
+  - files:
+      source:
+        - ocl_test.c
+    requirements:
+      run:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+        - pkg-config
+    script:
+      - test -f "${PREFIX}/include/CL/cl.h"
+      - test -f "${PREFIX}/lib/libOpenCL.so.1"
+      - test -d "${PREFIX}/etc/OpenCL/vendors"
+      - $CC -o test ocl_test.c -L${PREFIX}/lib -lOpenCL -I${PREFIX}/include
+      - ./test
+      - ./test | grep "No platforms found!"
+      - pkg-config OpenCL --libs --cflags
+
+outputs:
+  - package:
+      name: ocl-icd
+    build:
+      number: 0
+      skip:
+        - not linux
+    requirements:
+      build:
+        - pkg-config
+        - libtool
+        - automake
+        - autoconf
+        - make
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+        - ruby *
+      host:
+        - opencl-headers
+      run:
+        - ${{  pin_compatible("opencl-headers", upper_bound="None")  }}
+      run_exports:
+        - ${{  pin_subpackage("ocl-icd")  }}
+
+  - package:
+      name: libopencl-devel
+      version: 3.0.${{  version  }}
+    requirements:
+      run:
+        - ocl-icd
+      run_exports:
+        - ${{  pin_subpackage("ocl-icd")  }}
+
+about:
+  homepage: https://github.com/OCL-dev/ocl-icd
+  # https://forge.imag.fr/projects/ocl-icd/ also exists but appears out of date
+  license: BSD-2-Clause
+  license_file: COPYING
+  summary: An OpenCL ICD Loader under an open-source license
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: ocl-icd
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ocl-icd-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - inducer
+    - isuruf
+    - matthiasdiener

@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.2.0"
+
+package:
+  name: datasets
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/2b/fd/7d76cc5023b7cdb01e9ca026675392d2385df9f0b836a50c81123b84c514/datasets-5.2.0.tar.gz
+  sha256: f4290d4704dfbc99631a578b56912d66b22def53d3f61d246f6ccc129675490e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - aiohttp
+    - python >=${{ python_min }}
+    - filelock
+    - numpy >=1.17
+    - pyarrow >=21.0.0
+    - dill <0.4.2,>=0.3.0
+    - pandas
+    - tqdm >=4.66.3
+    - python-xxhash
+    - multiprocess <0.70.20
+    - fsspec <=2026.6.0,>=2023.1.0
+    - huggingface-hub <2.0,>=0.25.0
+    - packaging
+    - pyyaml >=5.1
+
+    - xxhash
+tests:
+  - python:
+      imports:
+        - datasets
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/huggingface/datasets
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: HuggingFace community-driven open-source library of datasets
+  description: |
+    HuggingFace community-driven open-source library of datasets
+
+extra:
+  recipe-maintainers:
+    - oblute
+    - Tata17
+    - thewchan
+    - mxr-conda
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: datasets
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: datasets
+  cfe-purls:
+    - pkg:conda/datasets@${{ version }}?channel=conda-forge
+    - pkg:pypi/datasets@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/huggingface/datasets
+  cfe-import-names: [datasets]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/datasets-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:29:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:32:29Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:21:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aiohttp -httpx -requests)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +aiohttp -httpx -requests -xxhash)
+####

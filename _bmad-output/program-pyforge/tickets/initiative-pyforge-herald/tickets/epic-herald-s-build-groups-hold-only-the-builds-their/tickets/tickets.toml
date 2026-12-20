@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 60.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's build groups hold only the builds their tests share"
+description = "each build of a builder module to be its own module fixture, and each test to read only the builds it checks"
+verify = "no herald xdist group holds more than one build of its module's fixtures, and the live half passes with every assertion it had"
+covers = ["STEWRD-CAP-175"]
+after = ["59.1"]
+hitl = false
+risk = "low"
+v6_key = "60-1-herald-s-build-groups-hold-only-the-builds-their-tests-share"

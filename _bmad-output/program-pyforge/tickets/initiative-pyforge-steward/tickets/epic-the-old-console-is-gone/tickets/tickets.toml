@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Remaining console surfaces have a home"
+description = "every runtime-reproducible console view to exist on Lane 1 or a portal"
+verify = "each runtime-reproducible and mixed surface has a named Canopy home"
+covers = ["STEWRD-REQ-6", "STEWRD-REQ-7", "UNIFY-CAP-2"]
+after = ["20.1", "21.5"]
+hitl = false
+risk = "low"
+v6_key = "30-1-remaining-console-surfaces-have-a-home"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Delete the generator and its inbound refs"
+description = "the old build path gone, not unlinked"
+verify = "the generator, its four pixi tasks, scheduled workflow trigger, and committed data blob are gone"
+covers = ["STEWRD-REQ-7", "UNIFY-CAP-2"]
+after = ["30.1"]
+hitl = false
+risk = "low"
+v6_key = "30-2-delete-the-generator-and-its-inbound-refs"

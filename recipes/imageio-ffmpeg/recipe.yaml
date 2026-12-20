@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.8.2"
+
+package:
+  name: imageio-ffmpeg
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/imageio-ffmpeg/imageio_ffmpeg-${{ version }}.tar.gz
+  sha256: f818b96bcc4af49ac5fd91c69c9b3b4dbb1ed7a7f2209c27f623ccecf38f2be3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+    - ffmpeg
+    - setuptools
+tests:
+  - python:
+      imports:
+        - imageio_ffmpeg
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/imageio/imageio-ffmpeg
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: FFMPEG wrapper for Python
+  description: |
+    FFMPEG wrapper for Python
+
+extra:
+  recipe-maintainers:
+    - anjos
+    - almarklein
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: imageio-ffmpeg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: imageio-ffmpeg
+  cfe-purls:
+    - pkg:conda/imageio-ffmpeg@${{ version }}?channel=conda-forge
+    - pkg:pypi/imageio-ffmpeg@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/imageio/imageio-ffmpeg
+  cfe-import-names: [imageio_ffmpeg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/imageio-ffmpeg-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.6.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:33:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:48:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:20:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -setuptools; run +ffmpeg +setuptools)
+####

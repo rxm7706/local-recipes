@@ -1,0 +1,11 @@
+diff --git a/skrules/skope_rules.py b/skrules/skope_rules.py
+--- a/skrules/skope_rules.py
++++ b/skrules/skope_rules.py
+@@ -1,5 +1,6 @@
+ import numpy as np
+-from collections import Counter, Iterable
++from collections import Counter
++from collections.abc import Iterable
+ import pandas
+ import numbers
+ from warnings import warn

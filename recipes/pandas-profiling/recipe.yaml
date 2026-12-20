@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.7"
+  python_max: "3.11"
+  version: "3.6.6"
+
+package:
+  name: pandas-profiling
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pandas-profiling/pandas-profiling-${{ version }}.tar.gz
+  sha256: 1ef14a9cfa647ff95e13fd0b589f74897c0b078ef8ebcd44760b4031dcbf52a2
+
+build:
+  number: 0
+  noarch: python
+  skip: match(python, ">=3.11")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<${{ python_max }}
+    - ydata-profiling
+
+tests:
+  - python:
+      imports:
+        - pandas_profiling
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ydataai/pandas-profiling
+  license: MIT
+  license_file: LICENSE
+  summary: Deprecated 'pandas-profiling' package, use 'ydata-profiling' instead
+  description: |
+    Deprecated 'pandas-profiling' package, use 'ydata-profiling' instead
+
+extra:
+  recipe-maintainers:
+    - sbrugman
+    - proinsias
+    - philip-khor
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pandas-profiling
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pandas-profiling
+  cfe-purls:
+    - pkg:conda/pandas-profiling@${{ version }}?channel=conda-forge
+    - pkg:pypi/pandas-profiling@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ydataai/pandas-profiling
+  cfe-import-names: [pandas_profiling]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pandas-profiling-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.6.6
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T02:38:39Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:38:39Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

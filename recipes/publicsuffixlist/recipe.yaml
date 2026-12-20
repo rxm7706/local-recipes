@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: publicsuffixlist
+  version: "1.0.2.20260815"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/publicsuffixlist-${{ version }}.tar.gz
+  sha256: 1b66ddb654990327af8c43db20a1d217e1856176214a3c9bd548fbae34d68373
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - publicsuffixlist-download = publicsuffixlist.update:updatePSL
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - requests
+    # Needed for the CLI
+
+tests:
+  - python:
+      imports:
+        - publicsuffixlist
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - publicsuffixlist-download --help
+
+about:
+  summary: publicsuffixlist implement
+  license: MPL-2.0
+  license_file: LICENSE
+  homepage: https://github.com/ko-zu/psl
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: publicsuffixlist
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: publicsuffixlist
+  cfe-purls:
+    - pkg:conda/publicsuffixlist@${{ version }}?channel=conda-forge
+    - pkg:pypi/publicsuffixlist@${{ version }}
+  cfe-upstream-repo: https://github.com/ko-zu/psl
+  cfe-upstream-homepage: https://github.com/ko-zu/psl
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/publicsuffixlist-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T05:05:59Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (host +hatchling -setuptools)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (host +hatchling -setuptools)
+####

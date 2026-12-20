@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.1.11
+
+package:
+  name: cmake-language-server
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cmake-language-server/cmake_language_server-${{ version }}.tar.gz
+  sha256: 005f48367ec569457a7229a58f6762044fddacac647858b39d725ae2b3cd695b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - cmake-language-server = cmake_language_server.server:main
+
+requirements:
+  host:
+    - python =${{ python_min }}
+    - pdm-backend
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pygls <2
+
+tests:
+  - python:
+      imports:
+        - cmake_language_server
+  - requirements:
+      run:
+        - pip
+        - python =${{ python_min }}
+    script:
+      - pip check
+      - cmake-language-server --help
+
+about:
+  summary: CMake LSP Implementation
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/regen100/cmake-language-server
+
+extra:
+  recipe-maintainers:
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cmake-language-server
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cmake-language-server
+  cfe-purls:
+    - pkg:conda/cmake-language-server@${{ version }}?channel=conda-forge
+    - pkg:pypi/cmake-language-server@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/regen100/cmake-language-server
+  cfe-import-names: [cmake_language_server]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

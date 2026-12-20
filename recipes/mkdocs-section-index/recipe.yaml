@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mkdocs-section-index
+  version: "0.3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/mkdocs_section_index-${{ version }}.tar.gz
+  sha256: 285635bf86c643b0fc7a343053d7a818049817bff4408f52b80c4367bd5e7268
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - mkdocs >=1.2,<=1.6.1
+    - properdocs >=1.6.5
+
+tests:
+  - python:
+      imports:
+        - mkdocs_section_index
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: MkDocs plugin to allow clickable sections that lead to an index page
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/oprypin/mkdocs-section-index
+  repository: https://github.com/oprypin/mkdocs-section-index
+
+extra:
+  recipe-maintainers:
+    - psalvaggio
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkdocs-section-index
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mkdocs-section-index
+  cfe-purls:
+    - pkg:conda/mkdocs-section-index@${{ version }}?channel=conda-forge
+    - pkg:pypi/mkdocs-section-index@${{ version }}
+  cfe-upstream-repo: https://github.com/oprypin/mkdocs-section-index
+  cfe-upstream-homepage: https://github.com/oprypin/mkdocs-section-index
+  cfe-import-names: [mkdocs_section_index]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mkdocs-section-index-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:01:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

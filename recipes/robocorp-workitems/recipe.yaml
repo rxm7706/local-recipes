@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robocorp-workitems
+  version: "1.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robocorp-workitems/robocorp_workitems-${{ version }}.tar.gz
+  sha256: af205e420ac7aa45f13ad759ce999ef33eb6210e9aa4edba574e8436f8bf60b7
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - if: win
+      then: echo f | xcopy /f /y /S %RECIPE_DIR%\README.md %SRC_DIR%\README.md
+    - if: unix
+      then: cp -R ${{ RECIPE_DIR }}/README.md ${{ SRC_DIR }}/README.md
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - marshmallow
+    - python >=${{ python_min }}
+    - robocorp-tasks >=1,<5
+    - requests >=2.28.2
+    - tenacity >=8.0.1
+    - dataclasses-json >=0.6.7,<0.7.0
+    - python-dateutil >=2.8.2,<3.0.0
+
+tests:
+  - python:
+      imports:
+        - robocorp.workitems
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Robocorp Work Items library
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/robocorp/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - zaigner
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robocorp-workitems
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robocorp-workitems
+  cfe-purls:
+    - pkg:conda/robocorp-workitems@${{ version }}?channel=conda-forge
+    - pkg:pypi/robocorp-workitems@${{ version }}
+  cfe-upstream-repo: https://github.com/robocorp/robocorp/
+  cfe-upstream-homepage: https://github.com/robocorp/robocorp/
+  cfe-import-names: [robocorp.workitems]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robocorp-workitems-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T14:42:24Z
+  cfe-generated-by-version: 8.99.10
+  cfe-generated-at-datetime: 2026-10-10T14:45:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:44:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.9: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-9: refreshed 1.5.0 -> 1.5.1
+####

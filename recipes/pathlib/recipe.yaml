@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pathlib
+  version: "1.0.1"
+  sha256: 6940718dfc3eff4258203ad5021090933e5c04707d5ca8cc9e73c94a7894ea9f
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 7
+  script:
+    - if: match(python, "==2.7")
+      then: ${{ PYTHON }} -m pip install . -vv
+    - if: match(python, ">=3.4")
+      then: ${{ PYTHON }} --version
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - pathlib
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Object-oriented filesystem paths
+  homepage: https://pathlib.readthedocs.org/
+  repository: https://bitbucket.org/pitrou/pathlib
+  documentation: https://pathlib.readthedocs.org/
+
+extra:
+  recipe-maintainers:
+    - proinsias
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pathlib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pathlib
+  cfe-purls:
+    - pkg:conda/pathlib@${{ version }}?channel=conda-forge
+    - pkg:pypi/pathlib@${{ version }}
+  cfe-upstream-repo: https://bitbucket.org/pitrou/pathlib
+  cfe-upstream-homepage: https://pathlib.readthedocs.org/
+  cfe-import-names: [pathlib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pathlib-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "glpk"
+  version: 5.0
+  build: 0
+  sha256: "4a1013eebb50f728fc601bdd833b0b2870333c3b3e5a816eeba921d95bec6f15"
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  url: http://ftp.gnu.org/gnu/${{  name  }}/${{  name  }}-${{  version  }}.tar.gz
+  sha256: ${{  sha256  }}
+  patches:
+    # glp_netgen_prob was removed in 5.0, but it wasn't removed from .def file
+    - glp_netgen_prob.diff
+
+build:
+  number: ${{  build  }}
+requirements:
+  run_exports:
+    - ${{  pin_subpackage("glpk")  }}
+
+  build:
+    - if: unix
+      then: libtool
+    - make
+    - ${{  compiler('c')  }}
+  host:
+    - if: not win
+      then: gmp
+  run:
+    - if: not win
+      then: gmp
+
+tests:
+  - script:
+      # test glpsol executable
+      - glpsol --mps plan.mps
+
+      # test python extension using cython
+      - cython spam.pyx
+      - python setup.py develop test
+
+      # test shared library using python ctypes module
+      - python test_ctypes.py
+
+      - if: linux
+        then: test -f ${PREFIX}/lib/libglpk.a
+      - if: linux
+        then: test -f ${PREFIX}/lib/libglpk.so
+      # static library not available on os x
+      - if: osx
+        then: test -f ${PREFIX}/lib/libglpk.dylib
+
+    requirements:
+      run:
+        - ${{  compiler('c')  }}
+        - setuptools
+        - cython
+    files:
+      recipe:
+        - test.c
+        - setup.py
+        - spam.pyx
+        - plan.mps
+        - test_ctypes.py
+
+about:
+  homepage: https://www.gnu.org/software/glpk/
+  license: GPL-3.0-or-later
+  license_file:
+    - COPYING
+    # this is where the copyright statements are
+    - README
+  summary: GNU Linear Programming Kit
+  description: |
+    The GLPK (GNU Linear Programming Kit) package is intended for solving
+    large-scale linear programming (LP), mixed integer programming (MIP), and
+    other related problems. It is a set of routines written in ANSI C and
+    organized in the form of a callable library.
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: glpk
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/glpk-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:26:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jakirkham
+    - snorfalorpagus
+    - isuruf

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.0.34"
+
+package:
+  name: fastapi-cli
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d8/5e/3a9e46c4cd730cfe564a86553772b00e5bcebf773da470941ea862ca0b2b/fastapi_cli-0.0.34.tar.gz
+  sha256: 7eeb74cf83edd75d22a9289713db03d8a0be3ed7a8daa48a3703a12d4f2a4615
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - pdm-backend
+  run:
+    - uvicorn-standard
+    - python >=${{ python_min }}
+    - typer >=0.16.0
+    - uvicorn >=0.15.0
+    - rich-toolkit >=0.14.8
+
+tests:
+  - python:
+      imports:
+        - fastapi_cli
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fastapi/fastapi-cli
+  license: MIT
+  license_file: LICENSE
+  summary: Run and manage FastAPI apps from the command line with FastAPI CLI. 🚀
+  description: |
+    Run and manage FastAPI apps from the command line with FastAPI CLI. 🚀
+  repository: https://github.com/fastapi/fastapi-cli
+  documentation: https://fastapi.tiangolo.com/fastapi-cli/
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fastapi-cli
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fastapi-cli
+  cfe-purls:
+    - pkg:conda/fastapi-cli@${{ version }}?channel=conda-forge
+    - pkg:pypi/fastapi-cli@${{ version }}
+  cfe-upstream-repo: https://github.com/fastapi/fastapi-cli
+  cfe-upstream-homepage: https://github.com/fastapi/fastapi-cli
+  cfe-import-names: [fastapi_cli]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fastapi-cli-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:36:36Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:09:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:26:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +uvicorn-standard -tomli -uvicorn)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +uvicorn-standard -tomli -uvicorn)
+####

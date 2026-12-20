@@ -1,0 +1,1389 @@
+# The kept list of live team memory's currency check: scribe Story 46.3, SCRIBE-CAP-41 (ruling 2026-12-19 (ek), P2 and P4).
+#
+# Read by tests/meta/test_team_memory_currency.py and by nothing else. That test reads every record under
+# .agents/memory/ and fails, naming the record, on a cited repository path that does not exist and on a feedback record
+# with no `Enforcement: <tier> — <enforcer>` line or a wrong one. A row below lets one fault of one record through, with
+# its reason; `path` is relative to .agents/memory/.
+#
+# [[kept]] holds = "enforcement": the record predates the tier rule and has no line yet. It holds nothing else: a record
+#   that has a line must have a right one, and a new feedback record is written with its line.
+# [[kept]] holds = "path": the record is kept as written and cites each path in `cites` that the tree no longer has.
+#
+# The list only shrinks. A row whose record has gained its line, no longer cites the path or has moved fails the test,
+# and the test holds the row count to KEPT_ROW_LIMIT; remove the row and lower the bound in the same change. A record
+# that is given its line leaves the list; a row is never added for a record that could be corrected, only for one that
+# is kept as written or older than the rule. The retired-name half is test_team_memory_retired_names.py's, with its own
+# kept list in data/team_memory_retired_names.toml.
+#
+# 2026-12-19, at Story 46.3's landing: 274 rows, 273 `enforcement` and 1 `path`.
+
+[[kept]]
+path = "reference/a-loop-home-needs-the-top-level-bmad-output-implementation-a.md"
+holds = "path"
+cites = ["_bmad/bmm/config.yaml"]
+reason = "kept as written until marshal Story 139.24 settles what a v7 loop reads in place of the removed config it cites (deferred-work row DW-scribe-44-9-2; scripts/v6_planning_path_baseline.toml holds the record too); correcting it now would decide that Story"
+
+[[kept]]
+path = "feedback/a-bmad-apply-lays-skill-forge-s-skills-skf-and-the-shared-an.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-ci-job-that-sets-playwright-browsers-path-overrides-the-pl.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-ci-lane-paused-while-a-pr-touches-its-paths-runs-again-onl.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-claim-that-ci-will-build-solve-or-test-something-is-a-clai.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-conda-forge-recipe-carries-a-package-s-base-run-requiremen.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-cursor-dispatch-needs-cursor-agent-status-logged-in-as.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-deck-that-shows-a-capability-the-station-s-spec-now-marks.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-dependency-removal-lock-only-removes-records.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-dispatch-landing-can-red-a-suite-its-verification-skips.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-dispatch-worktree-can-be-left-on-a-detached-head-on-stewar.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-docs-generator-docs-roadmap-docs-pixi-tasks-stamps-tree-sh.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-durations-only-pr-runs-none-of-its-jobs.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-fix-forward-story-joins-its-done-epic.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-full-pr-preflight-measures-only-the-lanes-ci-s-rules-selec.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-full-pr-preflight-run-as-its-own-systemd-run-user-collect.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-generated-page-that-captures-a-cli-s-help-is-not-determini.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-green-build-does-not-license-a-recipe-fix.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-herald-test-module-that-builds-the-docs-site-calls-pages-a.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-lock-changing-pr-runs-ci-cold.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-memlog-decision-line-tells-scribe-s-meta-test-test-spec-no.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-memlog-event-line-that-begins-surface-reconcile-or-story-n.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-missing-batch-key-reads-could-not-run.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-mutation-check-run-in-a-dispatch-worktree-is-not-private-t.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-new-feature-flag-in-src-platform-config-flags-json-must-jo.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-parked-or-dropped-line-in-a-ticket-s-notes-with-each-id-wr.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-pixi-env-runs-the-code-of-the-checkout-that-built-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-pr-that-edits-removes-or-reorders-a-line-of-claude-memory.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-pyproject-edit-needs-a-station-retro.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-quiet-pytest-run-q-under-pytest-xdist-prints-no-created-n.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-ratchet-test-asserts-subset-not-equality.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-ruling-recorded-from-a-relay-quoted-only-keep-story-100-13.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-scoped-spec-surface-stamp-on-one-governor-of-a-shared-path.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-scoped-spec-surface-stamp-scripts-spec-surface-check-py-wr.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-session-hook-denial-ends-that-step-for-a-subagent-as-for-t.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-sigalrm-watchdog-that-stops-a-hung-in-process-call-must-ra.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-stacked-pr-needs-no-rebase.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-stamp-cannot-clear-an-ungoverned-finding.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-station-test-that-names-a-tracked-path-in-a-string-constan.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-steward-test-that-runs-several-preflight-lanes-at-once-mus.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-story-spec-s-deferred-entry-fails-detectors-ci-s-deferred.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-test-that-starts-its-own-pytest-in-a-subprocess-must-drop.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-trailing-slash-gitignore-rule-skips-a-symlink.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/a-what-still-needs-decomposing-sweep-cannot-trust-the-planni.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/add-pytest-split-to-a-newly-sharded-feature.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/after-a-change-stamps-spec-pyforge-doctor-s-spec-surface-bas.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/after-a-station-skill-is-updated-or-rebuilt-set-the-version.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/after-marshal-factory-dispatch-a-verified-run-and-a-story-sp.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/agents-record-memlog-entries-as-their-own.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/background-long-runs-with-run-in-background.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/baseline-ratchet-only-removes.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/before-minting-or-dispatching-a-cut-that-skips-or-reuses-wor.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/before-pushing-a-non-recipe-branch-replicate-every-ci-lane-t.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/before-recording-that-no-code-uses-a-file-or-folder-search-f.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/benchmark-by-alternating-runs-and-reading-cpu-time.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/bind-station-exit-constants-with-a-meta-test.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/bmad-runs-cfe-retro.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/build-a-worktree-recipe-with-an-envs-rattler-build.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/build-atlas-wasm-before-its-smoke-test.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/build-run-only-ci-images-uncompressed.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/build-secret-like-strings-at-run-time.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/cache-pure-parses-by-text-and-hand-out-copies.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/cfe-meta-runs-in-pyforge-guild.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/chain-currency-cost-is-stages-not-diff-size.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-a-dispatch-branch-s-paths-before-landing.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-an-upstream-item-live-before-naming-its-state.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-deletions-against-origin-main-before-pushing.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-open-prs-every-event.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-origin-main-s-highest-epic-number-on-the-owning-statio.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/check-spec-surface-before-writing-memlog-lines.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/commit-cfe-surface-changes-alone-under-a-retro-subject.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/commit-in-a-worktree-with-git-dash-c.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/commit-staged-renames-before-merging-main.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/compare-path-prefixes-directly-in-python-314-hot-loops.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/consolidating-ci-lanes-diff-the-trigger-union.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/coverage-gates-run-per-station-in-that-station-s-own-pixi-en.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/create-tmpdir-before-pixi-run-in-a-fresh-worktree.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/cursor-session-log-is-not-liveness.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/custom-astro-loaders-digest-entries-and-delete-gone-ids.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/declare-each-runtime-once-in-every-env-that-locks-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/deepen-history-in-dispatch-checkouts-for-merge-base.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/deferred-work-promote-verbatim-id-needs-rename.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/delete-an-unmerged-branch-only-after-an-archive-tag-holds-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/deleting-or-adding-lines-in-a-module-that-a-compiled-station.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/derive-enumerations-from-the-filesystem-and-warn.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/diff-the-lock-per-environment-after-every-solve.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/dispatch-a-security-sensitive-story-with-hold-landing.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/dispatch-claude-with-the-print-bg-wait-ceiling-off.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/dispatch-guild-container-before-merging-image-changes.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/dispatch-retry-after-failed-or-env-block.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/docs-link-validator-reads-any-md-target-as-a-docs-file.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/doctor-s-bmad-output-hygiene-warns-stale-dream-status-when-a.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/double-apostrophes-in-single-quoted-yaml-titles.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/dream-trim-waits-for-spec.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/du-counts-each-inode-once-per-invocation-and-pixi-hardlinks.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/estate-env-capabilities-belong-to-steward.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/estate-reconcile-stamps-doctor-then-stamp-each-next-governor.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/exit-zero-is-not-a-verdict.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/failed-git-worktree-remove-still-deregisters.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/fast-forward-primary-main-before-dispatch.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/feed-reports-intent-run-reports-fact.md"
+holds = "enforcement"
+reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
+
+[[kept]]
+path = "feedback/flip-the-story-to-done-before-asking-to-merge.md"
+holds = "enforcement"
+reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
+
+[[kept]]
+path = "feedback/folded-dream-paragraphs-stay-verbatim.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/for-a-measurement-whose-verdict-gates-a-story-brief-the-inde.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/gate-011-verify-commands-must-match-spec-strings.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/generate-cpu-load-with-subprocess-on-python-314.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/gh-run-commands-need-the-full-sha.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/gh-run-list-limit-caps-counts.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/give-each-coverage-run-its-own-coverage-file.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/grep-tests-for-a-literal-before-renaming-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/grep-the-chain-for-every-renamed-literal.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/guard-a-derived-overwrite-on-its-payload.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/guard-a-missing-stderr-in-cli-output.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/hand-build-a-fix-when-mrs-disp-034-deadlocks.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/hand-landing-skips-scoped-stamp.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/historical-prose-keeps-original-names.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/in-a-worktree-isolated-session-switching-the-session-to-anot.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/install-test-environments-at-job-setup.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/judge-a-speed-up-against-main-s-files-measured-the-same-day.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/judge-preflight-load-by-summed-cpu-seconds.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/keep-chain-keys-out-of-the-feed-until-the-chain-merges.md"
+holds = "enforcement"
+reason = "predates the tier rule, and is held as written until marshal Stories 139.24 and 139.26 retire the Tier-3 feed (deferred-work row DW-scribe-44-9-2); it is archived then, or given its line"
+
+[[kept]]
+path = "feedback/keep-line-counts-when-rewording-cited-source.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/keep-measurement-instrumentation-cheap-and-restorable.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/keep-the-changes-job-free-of-step-conditions.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/key-astro-cachedir-by-build-input-config.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/land-one-story-pr-at-a-time.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/lint-one-file-the-way-lint-types-does.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/make-byte-comparison-tests-report-the-difference.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/mark-opt-in-ci-jobs-dispatch-pause-only.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/marshal-drain-preflight-three-blockers.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/marshal-s-copier-update-test-can-flake-once-in-a-long-while.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/marshal-s-finalize-commit-writes-a-team-memory-record-that-d.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/marshal-watch-finished-is-not-landed.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/mask-pem-headers-before-literal-values-in-redaction.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/mason-cfe-surface-check-judges-every-commit.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/measure-a-detectors-gain-inside-detectors-ci.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/measure-a-jobs-anatomy-on-the-runner-first.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/measure-pins-in-the-lock-not-pr-text.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/merge-a-story-pr-with-the-marshal-subject-gh-pr-merge-merge.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/merge-check-rollup-in-progress.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/merge-own-prs-when-green.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/mint-a-dw-id-before-naming-it-in-the-ledger.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/move-a-renamed-tests-durations-key.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/move-pixi-with-bump-pixi-version-under-pixi-exec.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/name-shard-artifacts-per-group.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/negative-claims-need-the-systems-own-listing.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-export-git-dir-to-a-test-run.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-hand-roll-worktree-or-branch-cleanup.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-importorskip-a-station-module-in-repo-scripts-tests.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-inspect-state-with-a-discarding-git-command.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-pair-pipefail-with-grep-q-on-a-long-producer.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-put-an-expensive-fallback-in-a-candidate-tuple.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-rm-a-path-built-from-shell-variables.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-run-pixi-manifest-path-of-the-primary-from-a-worktree.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/never-use-a-flag-that-may-ship-as-a-test-s-invalid-input.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/no-pixi-env-carries-both-langflow-and-pytest-django-platform.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/open-landing-prs-proactively.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/operator-ruling-dl-2026-12-18-a-requirement-line-derived-fro.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/operator-ruling-dm-2026-12-18-under-bmad-v7-a-capability-lin.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/operator-ruling-eh-2026-12-18-when-every-lane-of-an-integrat.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/operator-rulings-dk-and-ei-2026-12-18-while-no-pr-is-open-ch.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pages-check-npm-ci-removes-node-modules-under-running-lenses.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pages-flag-export-per-station-not-build-flags.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/parallel-adversarial-review-validated.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/parallel-audit-agents-need-own-scratch-folders.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/parallel-mint-agents-brief.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pass-outward-push-text-by-file-not-heredoc.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pass-pytest-split-options-only-with-more-than-one-shard.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pf-a-loop-story-deferred-with-no-commit-may-still-hold-its-work.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pf-a-regression-test-drives-the-real-mechanism-not-a-stub-of-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pgrep-f-matches-its-own-wait-loop.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pin-one-package-to-a-channel-not-flexible-priority.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pin-the-host-python-exactly-in-path-packages.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pixi-build-caches-live-in-pixi-bld.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pixi-env-repair-needs-env-dir-delete.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pixi-exports-a-top-level-activation-env-only-to-environments.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pixi-tasks-set-their-own-pythonpath-in-their-env-tables-so-a.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/point-cfe-scripts-at-a-worktree-with-cfe-recipes-root.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/poll-for-an-argo-application-before-kubectl-wait.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pre-existing-findings-fix-now-is-the-default.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pre-push-hook-stashes-dirty-tree.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pre-run-slow-to-find-lanes-before-a-full-preflight.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/preflight-reads-only-matrix-equality-step-conditions.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/profile-before-sharding-or-tuning.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/promote-a-dispatch-twin-before-removing-its-worktree.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-a-probe-commit-landed-before-reset-hard.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-a-rebased-backup-landed-with-git-cherry.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-a-rewrite-against-origin-main-in-place.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-a-stacked-prs-commits-reached-main-before-deleting.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-a-test-can-fail-before-trusting-it.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/prove-an-already-landed-claim-before-re-keying-a-story.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/push-with-tmpdir-off-tmpfs.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/put-run-wide-bmad-skill-facts-in-bmad-custom-toml.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pyforge-marshal-asked-tomlkit-0-13-0-13-3-to-match-dagster-d.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pyforge-steward-workspace-start-names-the-new-worktree-root.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/pytest-9-2-0-reads-a-node-s-id-from-id-while-pytest-xdist-3.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/quote-heredoc-delimiter-with-markdown.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/re-verify-every-page-that-lists-a-changed-source.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/read-boolean-on-bad-tree-pins-openfeature-provider.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/read-shard-times-over-several-runs.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/read-the-checks-then-merge-auto-merge-is-off.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/recover-a-deleted-branch-from-the-activity-api.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/recover-a-loop-escalation-at-most-once-per-story.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/recover-a-refused-landing-branch.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/regenerate-docs-reference-station-cheat-sheet-md-through-its.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/regenerate-github-workflows-doc-only-for-trigger-changes.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/regenerate-preflight-budgets-keeping-red-lane-rows.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/regenerate-the-tea-matrix-after-each-story-edit.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/register-a-new-docs-page-in-docs-map-yaml.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/register-a-spec-module-in-sys-modules-before-exec.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/remove-a-packages-mypy-overrides-together.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/renaming-a-station-command-sweeps-readiness-and-docs.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/render-the-steward-catalog-after-a-suite-member-bump.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/renumber-a-cfe-retro-that-lands-second-on-one-version.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/replay-an-xdist-worker-s-order-to-find-a-polluter.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/reproduce-ci-only-failures-in-a-fresh-clone.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/resolve-a-deferred-work-ledger-conflict-then-check-statuses.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/restore-a-file-from-the-merge-base-not-from-main.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/retiring-a-doctor-source-removes-it-from-every-place-that-na.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/reuse-rendered-pages-only-when-render-reads-only-the-page.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/reverify-prior-pass-rejections.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/reviewer-in-a-shared-worktree-commit-first.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/run-a-script-in-process-in-call-heavy-tests.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/run-marshal-through-pixi-run.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/run-post-merge-steps-even-if-already-merged.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/run-same-named-test-modules-in-separate-pytest-calls.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/run-the-scoped-stamp-through-pixi-and-read-its-diff.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/scripts-ad-citation-baseline-json-and-scripts-cap-citation-b.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/security-fixes-get-their-own-independent-review.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/simulate-a-split-offline-before-pushing-durations.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/since-steward-epic-159-2026-12-03-the-recipe-factory-s-tasks.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/single-pr-per-effort-parallel-inside.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/spec-surface-check-py-s-write-baseline-reads-git-ls-files-so.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/split-a-feature-instead-of-dropping-a-shared-package.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/stage-a-tracked-file-under-an-ignored-dir-with-add-u.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/stamp-a-crlf-file-from-a-fresh-checkout.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/stamp-a-foreign-spec-only-after-three-checks.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/start-a-fresh-worktrees-first-pixi-run-early.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/steward-s-test-station-tests-trigger-map-py-statically-reads.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/steward-story-117-55-recorded-717-pre-shell-py-launches-at-7.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/sweep-landed-dispatch-worktrees-before-they-fill-the-disk.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/systemd-run-wait-prints-its-summary-as-cpu-time-consumed-2mi.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/tea-lens-writes-test-review-md-at-repo-root.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/test-a-partial-clone-locally-before-proposing-one.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/the-account-runs-at-most-40-ci-jobs-at-once.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/the-detectors-job-s-last-step-waits-preflight-receipt-wait-6.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/the-local-pr-preflight-marshal-lane-pyforge-marshal-test-can.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/the-session-hook-refuses-git-push-origin-delete-branch-for-a.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/to-ask-whether-the-estate-can-take-a-package-version-its-loc.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/to-hand-each-test-a-copy-of-a-fixture-git-repository-copy-th.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/upgrade-bmad-core-and-the-skf-custom-module-only-through-pix.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/use-absolute-paths-and-subshells-for-cd.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/use-docker-health-start-period-for-ci-services.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/verify-before-destructive-or-debt-claims.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/verify-bmad-ownership-against-current-docs.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/verify-frontmatter-after-edit.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/verify-the-detector-not-just-the-artifact.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/when-a-bmad-floor-in-pixi-toml-moves-by-a-reviewed-edit-and.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/when-an-amendment-changes-a-story-s-scope-change-its-title-i.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/when-code-or-a-script-shells-out-to-a-tool-add-the-tool-to-e.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/when-resolving-a-merge-conflict-as-a-union-keep-theirs-then.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/widen-a-secret-pattern-only-with-negative-tests.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/with-psutil-installed-pytest-xdist-s-n-auto-asks-psutil-cpu.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/worktree-src-first-on-pythonpath-with-primary-env-python.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/worktree-sweep-execute-acts-on-worktrees-whatever-branch-fla.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/write-a-flag-key-literally-in-its-two-state-test.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/write-durations-files-from-runner-times.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/write-durations-path-with-an-equals-sign.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/write-herald-env-reads-as-literal-names.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/write-pixi-lock-only-with-the-pixi-version-the-workspace-pin.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
+
+[[kept]]
+path = "feedback/your-own-prior-claim-is-not-evidence.md"
+holds = "enforcement"
+reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"

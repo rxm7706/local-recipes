@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.1"
+
+package:
+  name: geographiclib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/geographiclib/geographiclib-${{ version }}.tar.gz
+  sha256: 6a6545e6262d0ed3522e13c515713718797e37ed8c672c31ad7b249f372ef108
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - geographiclib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://geographiclib.sourceforge.io/Python/
+  license: MIT
+  license_file: LICENSE
+  summary: The geodesic routines from GeographicLib
+  description: |
+    The geodesic routines from GeographicLib
+  repository: https://github.com/geographiclib/geographiclib-python
+  documentation: https://geographiclib.sourceforge.io/Python/doc/
+
+extra:
+  recipe-maintainers:
+    - QuLogic
+    - cffk
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: geographiclib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: geographiclib
+  cfe-purls:
+    - pkg:conda/geographiclib@${{ version }}?channel=conda-forge
+    - pkg:pypi/geographiclib@${{ version }}
+  cfe-upstream-repo: https://github.com/geographiclib/geographiclib-python
+  cfe-upstream-homepage: https://geographiclib.sourceforge.io/Python/
+  cfe-import-names: [geographiclib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/geographiclib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:42:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:03:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

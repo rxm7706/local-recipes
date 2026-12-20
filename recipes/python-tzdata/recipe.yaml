@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.6"
+
+package:
+  name: python-tzdata
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tzdata/tzdata-${{ version }}.tar.gz
+  sha256: 85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - tzdata
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Provider of IANA time zone data
+  description: |
+    This is a Python package containing zic-compiled binaries for the IANA time zone database.
+    It is intended to be a fallback for systems that do not have system time zone data installed (or don't have it installed in a standard location),
+    as a part of PEP 615.
+
+
+  homepage: https://github.com/python/tzdata
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - pganssle
+    - mbargull
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-tzdata
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-tzdata
+  cfe-purls:
+    - pkg:conda/python-tzdata@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-tzdata@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/python/tzdata
+  cfe-import-names: [tzdata]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-tzdata-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:35:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:31:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:35:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=1: Fetching info for python-tzdata...
+#    Error: Failed to fetch PyPI metadata for 'python-tzdata' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/python-tzdata/json
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: refreshed 2026.3 -> 2026.6; maintainers added: rxm7706
+
+####

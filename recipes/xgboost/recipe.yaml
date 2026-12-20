@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.4.2"
+  build_number: 0
+  python_min: "3.12"
+  cuda_compiler_version: "None"
+  string_prefix: "cpu"
+
+recipe:
+  name: xgboost-split
+  version: ${{ version }}
+
+source:
+  url: https://github.com/dmlc/xgboost/releases/download/v{{
+  sha256: d7de76bdaf48e9e0bc84b27c0c42f15f3d831e624d102d6c019bab7027b3cabd
+  patches:
+    # xgboost patches
+    - if: osx
+      then: patches/0001-Enable-latest-libcxx-on-MacOS.patch
+
+build:
+  # Skip if `python_min` is undefined. This ensures re-rendering picks it up.
+  number: 0
+  skip: not python_min
+
+outputs:
+  - package:
+      name: libxgboost
+    build:
+      string: ${{ string_prefix }}_h${{ PKG_HASH }}_${{ PKG_BUILDNUM }}
+      # activate_in_script is not a v1 build field; the install script runs in the activated env
+      script:
+        file: ${{ "install-libxgboost.sh" if not win else "install-win-wrapper.bat" }}
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - if: cuda_compiler_version != "None"
+          then: ${{ compiler('cuda') }}
+        - ${{ stdlib('c') }}
+        - cmake
+        - ninja
+        - if: osx
+          then: llvm-openmp
+        - if: linux
+          then: libgomp
+        - if: win
+          then: vcomp14
+      host:
+        - if: cuda_compiler_version != "None"
+          then: cuda-version ${{ cuda_compiler_version }}
+        - if: linux and cuda_compiler_version != "None"
+          then: nccl
+        - if: win
+          then: vcomp14
+      run:
+        - if: cuda_compiler_version != "None"
+          then: __cuda
+        - if: cuda_compiler_version != "None"
+          then: ${{ pin_compatible("cuda-version", lower_bound="x") }}
+        - if: win
+          then: vcomp14
+      ignore_run_exports:
+        from_package:
+          - if: cuda_compiler_version != "None"
+            then: ${{ compiler('cuda') }}
+    tests:
+      - script:
+          - if: unix
+            then: test -f "${PREFIX}/lib/libxgboost${SHLIB_EXT}"
+          - if: unix
+            then: test ! -f "${PREFIX}/lib/libdmlc.a"
+          - if: unix
+            then: test -d "${PREFIX}/lib/cmake"
+          - if: unix
+            then: test ! -d "${PREFIX}/lib/cmake/dmlc"
+          - if: unix
+            then: test ! -d "${PREFIX}/include/dmlc"
+          - if: win
+            then: if not exist %LIBRARY_PREFIX%\mingw-w64\lib\xgboost.lib exit 1
+          - if: win
+            then: if not exist %LIBRARY_PREFIX%\mingw-w64\bin\xgboost.dll exit 1
+          - if: win
+            then: if exist %LIBRARY_PREFIX%\mingw-w64\lib\dmlc.lib exit 1
+          - if: win
+            then: if exist %LIBRARY_PREFIX%\mingw-w64\include\dmlc exit 1
+          - if: win
+            then: if not exist %LIBRARY_PREFIX%\mingw-w64\lib\cmake exit 1
+          - if: win
+            then: if exist %LIBRARY_PREFIX%\mingw-w64\lib\cmake\dmlc exit 1
+  - package:
+      name: py-xgboost
+    build:
+      string: ${{ string_prefix }}_pyh${{ PKG_HASH }}_${{ PKG_BUILDNUM }}
+      noarch: python
+      script:
+        file: ${{ "install-py-xgboost.sh" if not win else "install-win-wrapper.bat" }}
+    requirements:
+      build:  # [build_platform != target_platform]
+        - if: build_platform != target_platform or build_platform != target_platform
+          then: python 3.12.*
+        - if: build_platform != target_platform
+          then: cross-python_${{ target_platform }} ${{ python_min }}
+      host:
+        - ${{ pin_subpackage('libxgboost', upper_bound='x.x.x') }}
+        - libxgboost * ${{ string_prefix }}_h*_${{ PKG_BUILDNUM }}
+        - python 3.12.*
+        - scikit-build-core >=0.11.0
+        - packaging >=21.3
+        - pip
+      run:
+        - ${{ pin_subpackage('libxgboost', upper_bound='x.x.x') }}
+        - libxgboost * ${{ string_prefix }}_h*_${{ PKG_BUILDNUM }}
+        - python >=${{ python_min }}
+        - numpy
+        - scipy
+        - scikit-learn
+        - if: cuda_compiler_version != "None"
+          then: __cuda
+    tests:
+      - python:
+          imports:
+            - xgboost
+          pip_check: true
+          python_version: ${{ python_min }}
+      - script: test-py-xgboost.py
+  - package:
+      name: xgboost
+    build:
+      string: ${{ string_prefix }}_pyh${{ PKG_HASH }}_${{ PKG_BUILDNUM }}
+      noarch: python
+    requirements:
+      host:
+        - python 3.12.*
+        - ${{ pin_subpackage('py-xgboost', exact=True) }}
+        - py-xgboost * ${{ string_prefix }}_pyh*_${{ PKG_BUILDNUM }}
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('py-xgboost', exact=True) }}
+        - py-xgboost * ${{ string_prefix }}_pyh*_${{ PKG_BUILDNUM }}
+        - if: cuda_compiler_version != "None"
+          then: __cuda
+    tests:
+      - python:
+          imports:
+            - xgboost
+          pip_check: false
+          python_version: ${{ python_min }}
+        requirements:
+          run:
+            - python ${{ python_min }}.*
+  - package:
+      name: r-xgboost
+    build:
+      string: ${{ string_prefix }}_r${{ r_base | replace('.', '') }}h${{ PKG_HASH }}_${{ PKG_BUILDNUM }}
+      dynamic_linking:
+        rpaths:
+          - lib/R/lib
+        missing_dso_allowlist:
+          - if: win
+            then: "*/R.dll"
+      script:
+        file: ${{ "install-r-xgboost.sh" if not win else "install-win-wrapper.bat" }}
+    requirements:
+      build:
+        - if: unix
+          then: ${{ compiler('c') }}
+        - if: unix
+          then: ${{ compiler('cxx') }}
+        - if: win
+          then: ${{ compiler('m2w64_c') }}
+        - if: win
+          then: ${{ compiler('m2w64_cxx') }}
+        - if: unix
+          then: ${{ stdlib('c') }}
+        - if: win
+          then: ${{ stdlib('m2w64_c') }}
+        - if: osx
+          then: llvm-openmp
+        - if: linux or win
+          then: libgomp
+        - if: win
+          then: bash
+        - make
+        - if: build_platform != target_platform
+          then: cross-r-base ${{ r_base }}
+        - if: build_platform != target_platform
+          then: r-base
+        - if: build_platform != target_platform
+          then: r-matrix
+        - if: build_platform != target_platform
+          then: r-data.table
+        - if: build_platform != target_platform
+          then: r-magrittr
+        - if: build_platform != target_platform
+          then: r-jsonlite
+        - if: build_platform != target_platform
+          then: r-knitr
+      host:
+        - ${{ pin_subpackage('libxgboost', upper_bound='x.x.x') }}
+        - if: win
+          then: libgomp
+        - libxgboost * ${{ string_prefix }}_h*_${{ PKG_BUILDNUM }}
+        - r-base
+        - r-matrix
+        - r-data.table
+        - r-magrittr
+        - r-jsonlite
+        - r-knitr
+      run:
+        - ${{ pin_subpackage('libxgboost', upper_bound='x.x.x') }}
+        - if: win
+          then: libgomp
+        - libxgboost * ${{ string_prefix }}_h*_${{ PKG_BUILDNUM }}
+        - r-base
+        - r-matrix
+        - r-data.table
+        - r-magrittr
+        - r-jsonlite
+        - if: cuda_compiler_version != "None"
+          then: __cuda
+    tests:
+      - files:
+          recipe:
+            - test-r-xgboost.r
+        requirements:
+          run:
+            - r-base
+        script:
+          - if: unix
+            then: $R -e "library('xgboost')"
+          - if: win
+            then: "\"%R%\" -e \"library('xgboost')\""
+          - if: unix
+            then: Rscript test-r-xgboost.r
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: |
+    Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for
+    Python, R, Java, Scala, C++ and more. Runs on single machine, Hadoop, Spark, Flink
+    and DataFlow
+  description: |
+    XGBoost is an optimized distributed gradient boosting library designed to be highly efficient,
+    flexible and portable. It implements machine learning algorithms under the Gradient Boosting
+    framework. XGBoost provides a parallel tree boosting (also known as GBDT, GBM) that solve many
+    data science problems in a fast and accurate way. The same code runs on major distributed
+    environment (Hadoop, SGE, MPI) and can solve problems beyond billions of examples.
+  homepage: https://github.com/dmlc/xgboost
+  repository: https://github.com/dmlc/xgboost/
+  documentation: https://xgboost.readthedocs.io/
+
+extra:
+  feedstock-name: xgboost
+  recipe-maintainers:
+    - chyunsu3
+    - trivialfis
+    - aldanor
+    - danielnachun
+    - fhoehle
+    - jakirkham
+    - ksangeek
+    - xhochy
+    - mfansler
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xgboost
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libxgboost
+  cfe-purls:
+    - pkg:conda/xgboost@${{ version }}?channel=conda-forge
+    - pkg:pypi/libxgboost@${{ version }}
+  cfe-upstream-repo: https://github.com/dmlc/xgboost/
+  cfe-upstream-homepage: https://github.com/dmlc/xgboost
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xgboost-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:46:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:25:03Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:24:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=1: Fetching info for libxgboost...
+#    Error: Failed to fetch PyPI metadata for 'libxgboost' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/libxgboost/json
+#    (expected: libxgboost is a conda-only C++ output of the xgboost split recipe,
+#     so a PyPI lookup by conda name legitimately 404s. G92: this line landed
+#     UNCOMMENTED inside the CFE comment block, making the recipe unparseable.)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +cccl +nccl)
+
+####

@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 116.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A marshal test fails, never skips, when the tree it reads is absent"
+description = "a test that reads the tracked tree to fail, never skip, when what it reads is absent"
+verify = "no test skips on a missing live-tree file or a missing Doctor or bmad-loop import, and the Doctor ledger-regression test runs Doctor's own command in the marshal env and passes"
+covers = ["MARSHL-CAP-305", "STEWRD-CAP-175", "MARSHL-REQ-247"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "116-1-a-marshal-test-fails-never-skips-when-the-tree-it-reads-is-absent"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Marshal's suite runs as a package-local half and a live-tree half"
+description = "marshal's suite split into a package-local half and a live-tree half"
+verify = "the halves partition the suite, the live half is not empty, the package half keeps at least 90% of the collected tests, and no module of more than 20 tests is marked whole except the three whose every test reads the tree"
+covers = ["MARSHL-CAP-305", "STEWRD-CAP-175", "MARSHL-REQ-247"]
+after = ["114.2", "114.3", "115.1", "115.2", "115.3", "115.4", "116.1"]
+hitl = false
+risk = "low"
+v6_key = "116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-half"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The four largest landing and challenge test modules keep their package-local tests in the package half"
+description = "the four largest landing and challenge test modules split, not marked whole"
+verify = "none of the four is marked `live_tree`, each sibling is, and steward's `package_half_reads_nothing` passes with the `[marshal]` case"
+covers = ["MARSHL-CAP-305", "MARSHL-REQ-247"]
+after = ["116.2"]
+hitl = false
+risk = "low"
+v6_key = "116-3-the-four-largest-landing-and-challenge-test-modules-keep-their-package-local-tests-in-the-package-half"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A package-half test that opens a repository file outside the package fails, wherever the package half runs"
+description = "a package-half test that opens a repository file outside the package to fail where it runs"
+verify = "a package-half `open`, `os.listdir`, `os.scandir` or `glob.glob` of a repository path outside the package fails the test naming each path; reads under the package, a tmp dir, `.pixi/`, `.steward/coverage/` or the installed pyforge-core and pyforge-testing-kit sources do not; a `live_tree` test is never armed; with no repository around the package the guard is inert"
+covers = ["MARSHL-CAP-305", "MARSHL-REQ-247"]
+after = ["116.3"]
+hitl = false
+risk = "low"
+v6_key = "116-4-a-package-half-test-that-opens-a-repository-file-outside-the-package-fails-wherever-the-package-half-runs"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The change closes on a reconciled marshal Spec: shipped markers, one surface reconcile, the stamps, the deferred rows and the counts"
+description = "marshal's Spec, memlog, epics, deferred rows and counts reconciled once, after every story that touched the Spec's surface"
+verify = "spec-pyforge-marshal:CAP-304, spec-pyforge-marshal:CAP-305 and CAP-13, CAP-23, CAP-208, CAP-227, CAP-229, CAP-261 and CAP-287 read shipped with the day their stories reached done, one Surface reconcile event names every changed path on the Spec's surface, DW-FU-53-2-2 closes moot by design, DW-FU-4-4-2 closes for the constant with DW-marshal-115-4-3 for the remote check, and every marshal and core"
+covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-CAP-208", "MARSHL-CAP-227", "MARSHL-CAP-23"]
+after = ["114.1", "114.2", "114.3", "115.1", "115.2", "115.3", "115.4", "116.1", "116.2", "116.3", "116.4", "117.1", "117.2", "117.3", "117.4", "117.6", "117.7", "117.8"]
+hitl = false
+risk = "low"
+v6_key = "116-5-the-change-closes-on-a-reconciled-marshal-spec-shipped-markers-one-surface-reconcile-the-stamps-the-deferred-rows-and-the-counts"

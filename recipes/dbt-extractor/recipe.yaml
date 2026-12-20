@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dbt-extractor
+  version: "0.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/dbt_extractor-${{ version }}.tar.gz
+  sha256: d6cf08ec793b8bc2bd6e260ef818230ae68a4f71436fa489f08d7db1a52e2ffe
+
+build:
+  number: 2
+  skip: match(python, "<3.6")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('rust') }}
+    - maturin
+  host:
+    - maturin
+    - pip
+    - python
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - dbt_extractor
+      pip_check: true
+
+about:
+  # Check with upstream to package license file
+  license_file: LICENSE
+  license: Apache-2.0
+  summary: Jinja value templates for dbt model files
+  homepage: https://pypi.org/project/dbt-extractor/
+  repository: https://github.com/dbt-labs/dbt-extractor
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-extractor
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dbt-extractor
+  cfe-purls:
+    - pkg:conda/dbt-extractor@${{ version }}?channel=conda-forge
+    - pkg:pypi/dbt-extractor@${{ version }}
+  cfe-upstream-repo: https://github.com/dbt-labs/dbt-extractor
+  cfe-upstream-homepage: https://pypi.org/project/dbt-extractor/
+  cfe-import-names: [dbt_extractor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dbt-extractor-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:09:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

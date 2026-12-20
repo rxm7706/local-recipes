@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The webhook routes move onto the station API seam"
+description = "a request to the new path reaches `webhook_host:application` rather than the platform stub, the HMAC verification path is unchanged, every caller (workflow, runbook, CLI doc) names the new path, and a test asserts the bare `/api/herald/...` form is no longer served"
+verify = "a request to the new path reaches `webhook_host:application` rather than the platform stub, the HMAC verification path is unchanged, every caller (workflow, runbook, CLI doc) names the new path, and a test asserts the bare `/api/herald/...` form is no longer served"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-the-webhook-routes-move-onto-the-station-api-seam"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One real ship records itself against a persistent store"
+description = "`on-ship` and `on-pr-close` both return `201`. After the host and the sidecar are stopped and started again:"
+verify = "`on-ship` and `on-pr-close` both return `201`. After the host and the sidecar are stopped and started again:"
+covers = ["HERALD-CAP-39"]
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "19-2-one-real-ship-records-itself-against-a-persistent-store"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The deck-QA gate gets a caller"
+description = "one existing deck (`presentations/agentic-sdlc/`) is run through the gate, its report is produced under `.herald/deck-qa/<slug>/`, and the gate has at least one caller outside its own test file"
+verify = "one existing deck (`presentations/agentic-sdlc/`) is run through the gate, its report is produced under `.herald/deck-qa/<slug>/`, and the gate has at least one caller outside its own test file"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-3-the-deck-qa-gate-gets-a-caller"
+
+[[entry]]
+id = 4
+type = "story"
+title = "One real station deck renders through the pptx pipeline"
+description = "the resulting `.pptx` opens with real, editable text runs (not background-image slides), at least one dense slide exercises the shape API, and the file is the pipeline's output rather than a Marp export"
+verify = "the resulting `.pptx` opens with real, editable text runs (not background-image slides), at least one dense slide exercises the shape API, and the file is the pipeline's output rather than a Marp export"
+covers = ["HERALD-CAP-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-4-one-real-station-deck-renders-through-the-pptx-pipeline"

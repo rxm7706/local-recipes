@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.1"
+
+package:
+  name: clint
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/c/clint/clint-${{ version }}.tar.gz
+  md5: 8afd569f077886e2f4e6cca377da2623
+  file_name: clint-${{ version }}.tar.gz
+
+build:
+  number: 1
+  noarch: python
+  script: python -m pip install --no-deps --ignore-installed .
+
+requirements:
+  host:
+    - pip
+    - python
+    - setuptools
+    - args
+  run:
+    - python
+    - args
+
+tests:
+  - python:
+      imports:
+        - clint
+        - clint.packages
+        - clint.packages.colorama
+        - clint.textui
+      pip_check: false
+
+about:
+  license: ISC
+  summary: Python Command Line Interface Tools
+  homepage: https://github.com/kennethreitz/clint
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: clint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: clint
+  cfe-purls:
+    - pkg:conda/clint@${{ version }}?channel=conda-forge
+    - pkg:pypi/clint@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/kennethreitz/clint
+  cfe-import-names: [clint, clint.packages, clint.packages.colorama, clint.textui]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

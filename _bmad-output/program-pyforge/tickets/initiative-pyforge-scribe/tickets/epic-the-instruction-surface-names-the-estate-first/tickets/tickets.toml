@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`AGENTS.md` opens with what this repository is"
+description = "`AGENTS.md` to tell me first that this is A — the PyForge control plane and BMAD Agentic-SDLC host, with the recipe factory as one cell — and how A and B divide work, then a short behavioural core"
+verify = "the file opens with A's identity, the A/B roles, the modes (never `move`) and the writer lock, stating that A is never archived; the behavioural core adds heal-the-tissue, state over action, read-only harness ledgers and implement / review separation, using the worker's real status vocabulary (`draft → ready-for-dev → in-progress → in-review → done`); every incident note removed from the file has "
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-agents-md-opens-with-what-this-repository-is"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`AGENTS.md` says what runs `governance-currency`"
+description = "the line about `governance-currency` to say which lanes run it"
+verify = "checklist item 10 says `detectors-ci` (and so `pr-preflight`) runs `governance-currency` as a repo-scope detector, and 21.1's triage log carries a dated correction; the claim is proven against `python scripts/detectors.py --scope repo --list`, not a name grep"
+covers = ["SCRIBE-CAP-27"]
+after = ["21.1"]
+hitl = false
+risk = "low"
+v6_key = "21-2-agents-md-says-what-runs-governance-currency"

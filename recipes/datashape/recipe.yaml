@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.4"
+
+package:
+  name: datashape
+  version: ${{ version }}
+
+source:
+  url: https://github.com/blaze/datashape/archive/{{
+  sha256: c266c5803dde48b9fa8d8ee51b5b5979ef77443060e32db2d225b72648c638a5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python-dateutil
+    - python >=${{ python_min }}
+    - dateutil
+    - multipledispatch
+    - numpy
+
+tests:
+  - python:
+      imports:
+        - datashape
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://datashape.readthedocs.org/en/latest/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A data description language.
+  description: |
+    A data description language.
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: datashape
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: datashape
+  cfe-purls:
+    - pkg:conda/datashape@${{ version }}?channel=conda-forge
+    - pkg:pypi/datashape@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://datashape.readthedocs.org/en/latest/
+  cfe-import-names: [datashape]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/datashape-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.5.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:29:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:33:45Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:14:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['numpy']
+#    # added run deps from import test: ['multipledispatch']
+#    # added run deps from import test: ['dateutil']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -setuptools; run +python-dateutil -dateutil; run pin numpy (numpy vs numpy >=1.7))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -setuptools; run +python-dateutil -dateutil; run pin numpy (numpy vs numpy >=1.7))
+####

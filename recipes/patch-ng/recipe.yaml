@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: patch-ng
+  version: "1.19.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 036a3cc00134ec53f37e92333958ee75e117f2e62a5ec2b85c7122e5e815c29e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - patch-ng = patch_ng:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - patch-ng --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Library to parse and apply unified diffs
+  homepage: https://github.com/conan-io/python-patch-ng
+
+extra:
+  recipe-maintainers:
+    - abloemert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: patch-ng
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: patch-ng
+  cfe-purls:
+    - pkg:conda/patch-ng@${{ version }}?channel=conda-forge
+    - pkg:pypi/patch-ng@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/conan-io/python-patch-ng
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CFE's tests never ask GitHub whether a recipe maintainer exists"
+description = "CFE's tests to answer conda-smithy's maintainer lookup locally"
+verify = "`tests/integration/test_workflow_npm.py` and every other test that lints a recipe pass with no request to"
+covers = ["MASON-CAP-34", "MASON-REQ-56"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-1-cfe-s-tests-never-ask-github-whether-a-recipe-maintainer-exists"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CFE's tests never fetch conda-smithy's remote lint data"
+description = "CFE's tests to answer conda-smithy's hints and `bot`-schema reads locally"
+verify = "`tests/integration/test_workflow_npm.py` and the stub tests pass with the network blocked (`unshare -rn`)"
+covers = ["MASON-CAP-34", "MASON-REQ-56"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-2-cfe-s-tests-never-fetch-conda-smithy-s-remote-lint-data"

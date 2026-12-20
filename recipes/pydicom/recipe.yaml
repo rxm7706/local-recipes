@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pydicom
+  version: "3.0.2"
+  sha256: 76f95d03cba3e978dc19470c0907c6ad8ca68e72311137622e5fe5e8f594d67f
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/pydicom/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python 3.10.*
+    - pip
+    - flit-core
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pydicom
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - flit-core
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Pure python package for DICOM medical file reading and writing
+  description: |
+    pydicom is a pure python package for parsing DICOM files. DICOM is a
+    standard (https://dicomstandard.org) for communicating medical images and
+    related information such as reports and radiotherapy objects.  pydicom
+    makes it easy to read these complex files into natural pythonic structures
+    for easy manipulation. Modified datasets can be written again to DICOM
+    format files. See the `Getting Started
+    <https://pydicom.github.io/pydicom/stable/>`_ page for
+    installation and basic information, and the `Pydicom User Guide
+  homepage: http://github.com/pydicom/pydicom
+  repository: https://github.com/pydicom/pydicom
+  documentation: https://pydicom.github.io/pydicom
+
+extra:
+  recipe-maintainers:
+    - mrbean-bremen
+    - scaramallion
+    - darcymason
+    - glemaitre
+    - arokem
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydicom
+  cfe-upstream-registry: github
+  cfe-upstream-name: pydicom
+  cfe-purls:
+    - pkg:conda/pydicom@${{ version }}?channel=conda-forge
+    - pkg:github/pydicom@${{ version }}
+  cfe-upstream-repo: https://github.com/pydicom/pydicom
+  cfe-upstream-homepage: http://github.com/pydicom/pydicom
+  cfe-import-names: [pydicom]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

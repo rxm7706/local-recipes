@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: Docs2Static
+  version: "0.6.9"
+  python_min: "3.14"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/docs2static-${{ version }}.tar.gz
+  sha256: 4d94d227c1c04ac5fec0e00c9083c33cc8edc80b57f77ba64de48d5b9705c404
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - docs2static = docs2static.main:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - colorlog >=6.10.1
+    - python-dotenv >=1.2.1
+    - requests >=2.32.5
+    - requests-cache >=1.2.1
+    - zensical >=0.0.17
+
+tests:
+  - python:
+      imports:
+        - docs2static
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+    script:
+      - docs2static --help
+
+about:
+  summary: Fetch collaborative documents from a Docs instance and generate static sites with Zensical
+  homepage: https://github.com/CoopCodeCommun/Docs2static
+  repository: https://github.com/CoopCodeCommun/Docs2static
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: docs2static
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: Docs2Static
+  cfe-purls:
+    - pkg:conda/docs2static@${{ version }}?channel=conda-forge
+    - pkg:pypi/docs2static@${{ version }}
+  cfe-upstream-repo: https://github.com/CoopCodeCommun/Docs2static
+  cfe-upstream-homepage: https://github.com/CoopCodeCommun/Docs2static
+  cfe-import-names: [docs2static]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/docs2static-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:23:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

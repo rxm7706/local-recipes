@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 98.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Two marshal tests stop failing every local preflight"
+description = "the NFR-P1 budget tests to time the walk they were written for, and the packaging-gate test's fake to match a task, not a path"
+verify = "both NFR-P1 tests stub `seed.verbs.check.referenced_dep_findings` and still assert a wall-clock budget under 5 s on the 1,200-file tree; `PackagingFailProcess` matches a pixi task as an exact argv token; the packaging-gate test is parametrized over a worktree parent `\"\"` and `\"pyforge-marshal-test\"`, and its verdict assertion names every finding when it fails"
+covers = ["MARSHL-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "98-1-two-marshal-tests-stop-failing-every-local-preflight"

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: gssapi
+  version: "1.12.0"
+
+package:
+  name: python-gssapi
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 0b48f17296f869db89221c3bde463fdff35152a4cb99ae4aaa42b0b64333fc6c
+  patches:
+    - 0001-fix-setup.patch
+
+build:
+  number: 0
+  script:
+    content: ${{ PYTHON }} -m pip install . - if not win else '' }}
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.0.3,<4.0.0a0
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - cython >=3.0.3,<4.0.0a0
+    - krb5
+    - pip
+    - setuptools >=40.6.0
+  run:
+    - python
+    - decorator
+
+tests:
+  - python:
+      imports:
+        - gssapi
+        - gssapi.raw
+        - gssapi.raw._enum_extensions
+      pip_check: false
+
+about:
+  license: ISC
+  license_file: LICENSE.txt
+  summary: A Python interface to RFC 2743/2744 (plus common extensions)
+  homepage: https://github.com/pythongssapi/python-gssapi
+  repository: https://github.com/pythongssapi/python-gssapi
+  documentation: https://pythongssapi.github.io/python-gssapi/stable/
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - rzillman
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-gssapi
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-gssapi
+  cfe-purls:
+    - pkg:conda/python-gssapi@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-gssapi@${{ version }}
+  cfe-upstream-repo: https://github.com/pythongssapi/python-gssapi
+  cfe-upstream-homepage: https://github.com/pythongssapi/python-gssapi
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-gssapi-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:07:39Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.11.1 -> 1.12.0; maintainers added: rxm7706
+####

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlalchemy-cockroachdb
+  version: 2.0.4
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c0/46/1462dd4734c58e04b754db71a9607de6d748dedea86e30007b5ae7b4e3db/sqlalchemy_cockroachdb-2.0.4.tar.gz
+  sha256: f66354d2b93da89cb4524c5b78a44d0cf5a8943d328b7f0aee4aa1dfc6178b65
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - psycopg2
+    - sqlalchemy >=2.0.0
+
+tests:
+  - python:
+      imports:
+        - sqlalchemy_cockroachdb
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  summary: CockroachDB dialect for SQLAlchemy
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/cockroachdb/sqlalchemy-cockroachdb
+  repository: https://github.com/cockroachdb/sqlalchemy-cockroachdb
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: sqlalchemy-cockroachdb
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlalchemy-cockroachdb-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:17:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - apmorton

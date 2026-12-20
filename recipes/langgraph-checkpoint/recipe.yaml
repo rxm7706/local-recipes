@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.4.0"
+
+package:
+  name: langgraph-checkpoint
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/langgraph-checkpoint/langgraph_checkpoint-${{ version }}.tar.gz
+  sha256: 5911b1933bb25a7630a18a9bdfea0b19b9a422b7ba08556b49687002ee39694b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - langchain-core >=0.2.38
+    - ormsgpack >=1.12.0
+
+tests:
+  - python:
+      imports:
+        - langgraph.cache.base
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/langgraph-checkpoint/
+  license: MIT
+  license_file: LICENSE
+  summary: Library with base interfaces for LangGraph checkpoint savers.
+  description: |
+    Library with base interfaces for LangGraph checkpoint savers.
+  repository: https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langgraph-checkpoint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langgraph-checkpoint
+  cfe-purls:
+    - pkg:conda/langgraph-checkpoint@${{ version }}?channel=conda-forge
+    - pkg:pypi/langgraph-checkpoint@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint
+  cfe-upstream-homepage: https://pypi.org/project/langgraph-checkpoint/
+  cfe-import-names: [langgraph.cache.base]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langgraph-checkpoint-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:11:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:07:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:11:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 4.2.0 -> 4.3.2; maintainers added: rxm7706
+####

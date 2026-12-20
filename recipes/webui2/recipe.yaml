@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: webui2
+  version: "2.5.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/webui2-${{ version }}.tar.gz
+  sha256: db0f578bd7e182b15cda3a9561a38b7f78774f52228848901c2e455c171b6b28
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.0
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }},<4
+
+tests:
+  - python:
+      imports:
+        - webui
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Use any web browser as GUI
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/webui-dev/webui
+  repository: https://github.com/webui-dev/python-webui
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: webui2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-webui
+  cfe-purls:
+    - pkg:conda/webui2@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-webui@${{ version }}
+  cfe-upstream-repo: https://github.com/webui-dev/python-webui
+  cfe-upstream-homepage: https://github.com/webui-dev/webui
+  cfe-import-names: [webui]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

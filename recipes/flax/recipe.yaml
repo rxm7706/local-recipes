@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.12"
+
+package:
+  name: flax
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/flax/flax-${{ version }}.tar.gz
+  sha256: 103cc503c94219513b73027aa0e93aac408adfd3fcdfb1df85e9d147219e4896
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - jax >=0.8.1
+    - msgpack-python
+    - numpy >=1.23.2
+    - optax
+    - orbax-checkpoint
+    - tensorstore
+    - rich >=11.1.0
+    - typing_extensions >=4.2.0
+    - pyyaml >=5.4.1
+    - treescope >=0.1.7
+
+tests:
+  - python:
+      imports:
+        - flax
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: "Flax: A neural network library for JAX designed for flexibility"
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/google/flax
+  repository: https://github.com/google/flax
+  documentation: http://flax.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - pfackeldey
+    - PhilipVinc
+    - jheek
+    - avital
+    - levskaya
+    - andsteing
+    - gabrielcnr
+    - traversaro
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flax
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flax
+  cfe-purls:
+    - pkg:conda/flax@${{ version }}?channel=conda-forge
+    - pkg:pypi/flax@${{ version }}
+  cfe-upstream-repo: https://github.com/google/flax
+  cfe-upstream-homepage: https://github.com/google/flax
+  cfe-import-names: [flax]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flax-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:31:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:31:46Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:17:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

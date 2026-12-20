@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 4.1.1
+
+recipe:
+  name: openssl_split
+  version: ${{  version  }}
+
+source:
+  url: https://github.com/openssl/openssl/releases/download/openssl-${{  version  }}/openssl-${{  version  }}.tar.gz
+  sha256: cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: openssl
+    build:
+      script:
+        - if: unix
+          then: install_openssl.sh
+        - if: win
+          then: install_openssl.bat
+    requirements:
+      run_exports:
+        # openssl's versioning used to be X.Y.Z(rev), but is MAJOR.MINOR.PATCH since 3.0.0;
+        # see https://www.openssl.org/policies/releasestrat.html
+        - ${{  pin_subpackage('openssl', upper_bound="x")  }}
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+        - make
+        - perl *
+      # Empty host section to ensure that this is identified as cb3
+      # FIXME: this doesn't seem to be enough. We need a compiler in build
+      # with `compiler` jinja used to not use legacy cb2 build==host
+      host:
+      run:
+        - ca-certificates
+    tests:
+      - script:
+          - if: win
+            then: copy NUL checksum.txt
+          - if: unix
+            then: touch checksum.txt
+          - if: unix
+            then: $PREFIX/bin/openssl sha256 checksum.txt
+          - if: win
+            then: '%LIBRARY_BIN%\openssl sha256 checksum.txt'
+          - if: win
+            then: if not exist "%SSL_CERT_FILE%" exit 1
+          - if: win
+            then: if not exist "%LIBRARY_INC%"\\openssl\\applink.c exit 1
+
+          # test pkgconfig metadata
+          - if: not riscv64
+            then: pkg-config --print-errors --exact-version "${{  version  }}" openssl
+          # test prefix is set as well (see #155)
+          - if: unix and not riscv64
+            then: if [[ "$(pkg-config --variable=prefix openssl)" == "" ]]; then exit 1; fi
+
+          # ensure (de)activation scripts for bash-on-win do not contain crlf line endings;
+          # ripgrep will return exit code 1 if no match is found, which is what we want after
+          # filtering to the carriage-return character that shouldn't be there.
+          - if: win
+            then: type %CONDA_PREFIX%\etc\conda\activate.d\openssl_activate-win.sh | rg \r & if ERRORLEVEL ==1 (exit 0) else (exit 1)
+          - if: win
+            then: type %CONDA_PREFIX%\etc\conda\deactivate.d\openssl_deactivate-win.sh | rg \r & if ERRORLEVEL ==1 (exit 0) else (exit 1)
+        requirements:
+          run:
+            # avoid pkg-config during arch bring-up
+            - if: not riscv64
+              then: pkg-config
+            - if: win
+              then: ripgrep
+        # do not use %ERRORLEVEL% or !ERRORLEVEL!, but ERRORLEVEL, c.f.
+        # https://devblogs.microsoft.com/oldnewthing/20080926-00/?p=20743;
+        # while `if ... NEQ 1 exit 1` would be nicer, NEQ is incompatible with
+        # using bare ERRORLEVEL, see https://stackoverflow.com/a/74148543
+
+  - package:
+      name: libopenssl-static
+    build:
+      script:
+        - if: unix
+          then: install_libopenssl-static.sh
+        - if: win
+          then: install_libopenssl-static.bat
+    requirements:
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+      run:
+        - ${{  pin_subpackage('openssl', exact=true)  }}
+    tests:
+      - script:
+          - if: unix
+            then: test -f ${PREFIX}/lib/libcrypto.a
+          - if: unix
+            then: test -f ${PREFIX}/lib/libssl.a
+          - if: win
+            then: if not exist %LIBRARY_LIB%\libcrypto_static.lib exit 1
+          - if: win
+            then: if not exist %LIBRARY_LIB%\libssl_static.lib exit 1
+
+about:
+  homepage: https://www.openssl.org/
+  license_file: LICENSE.txt
+  license: Apache-2.0
+  license_family: Apache
+  summary: OpenSSL is an open-source implementation of the SSL and TLS protocols
+  repository: https://github.com/openssl/openssl
+  documentation: https://docs.openssl.org/master/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: openssl
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openssl-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:02:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jakirkham
+    - msarahan
+    - ocefpaf
+    - pelson
+    - h-vetinari
+    - rxm7706
+  feedstock-name: openssl
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-ot-conda-lob-ready-1-2026-12-15: refreshed 4.0.1 -> 4.1.1; maintainers added: rxm7706
+####

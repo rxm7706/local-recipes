@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: qwen-vl-utils
+  version: "0.0.11"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/qwen_vl_utils-${{ version }}.tar.gz
+  sha256: 083ba1e5cfa5002165b1e3bddd4d6d26d1d6d34473884033ef12ae3fe8496cd5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - pillow
+    - av
+    - packaging
+    # Undeclared upstream depedencies on pytorch
+    - pytorch
+    - torchvision
+
+tests:
+  - python:
+      imports:
+        - qwen_vl_utils
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/QwenLM/Qwen2.5-VL/
+  summary: Qwen Vision Language Model Utils - PyTorch
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - zbowling
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: qwen-vl-utils
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: qwen-vl-utils
+  cfe-purls:
+    - pkg:conda/qwen-vl-utils@${{ version }}?channel=conda-forge
+    - pkg:pypi/qwen-vl-utils@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/QwenLM/Qwen2.5-VL/
+  cfe-import-names: [qwen_vl_utils]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

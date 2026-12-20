@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "0.1.4"
+
+package:
+  name: gepa
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/g/gepa/gepa-${{ version }}.tar.gz
+    sha256: 6dd153a676ae5481764860d19286a9c0e8ddb5ef70d7f13044faf24978bdb6b8
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install .
+  noarch: python
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=77.0.1
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - gepa
+      pip_check: true
+
+about:
+  homepage: https://github.com/gepa-ai/gepa
+  summary: A framework for optimizing textual system components (AI prompts, code snippets, etc.) using LLM-based reflection and Pareto-efficient evolutionary search.
+  license: MIT
+  license_file: LICENSE
+extra:
+  recipe-maintainers:
+    - moritzwilksch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gepa
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gepa
+  cfe-purls:
+    - pkg:conda/gepa@${{ version }}?channel=conda-forge
+    - pkg:pypi/gepa@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gepa-ai/gepa
+  cfe-import-names: [gepa]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

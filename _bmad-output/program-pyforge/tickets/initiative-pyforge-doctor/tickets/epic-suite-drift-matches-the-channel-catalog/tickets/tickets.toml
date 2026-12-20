@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The suite watched set matches the channel catalog and upstream follows recipe registry"
+description = "doctor's ambient bmad-suite drift to watch every SelfExplainML channel product and resolve upstream from each recipe's declared registry class"
+verify = "builder/CIS/TEA recipe-upstream drift WARNs when behind GitHub/npm truth respectively"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry"

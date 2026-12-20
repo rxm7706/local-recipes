@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mutmut
+  version: "3.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 548186d4b0c494b7b9895db82871cb1f229b9271c9ff7cd633e348dd9afcc772
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - mutmut = mutmut.__main__:cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build
+  run:
+    - python >=${{ python_min }}
+    - coverage >=7.3.0
+    - libcst >=1.8.5
+    - click >=8.0.0
+    - textual >=1.0.0
+    - setproctitle >=1.0.0
+    - pytest >=6.2.5
+    - toml >=0.10.2
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - mutmut --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: mutmut - python mutation tester
+  description: |
+    Mutmut is a mutation testing system for Python,
+    with a strong focus on ease of use.
+  homepage: https://github.com/boxed/mutmut
+  repository: https://github.com/boxed/mutmut
+  documentation: https://mutmut.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mutmut
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mutmut
+  cfe-purls:
+    - pkg:conda/mutmut@${{ version }}?channel=conda-forge
+    - pkg:pypi/mutmut@${{ version }}
+  cfe-upstream-repo: https://github.com/boxed/mutmut
+  cfe-upstream-homepage: https://github.com/boxed/mutmut
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

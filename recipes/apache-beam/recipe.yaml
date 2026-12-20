@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.78.0"
+
+package:
+  name: apache-beam
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/apache-beam/apache_beam-${{ version }}.tar.gz
+  sha256: 88c7a003d6cd89c15320c46f33b73e59ef71c6794be78e70aed158a3ca2db9c6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel >=0.36.0
+    - grpcio-tools ==1.62.1
+  run:
+    - python >=${{ python_min }}
+    - cryptography <48.0.0,>=39.0.0
+    - envoy-data-plane <0.3.0
+    - fastavro <2,>=0.23.6
+    - fasteners <1.0,>=0.3
+    - grpcio !=1.48.0,!=1.59.*,!=1.60.*,!=1.61.*,!=1.62.0,!=1.62.1,!=1.66.*,!=1.67.*,!=1.68.*,!=1.69.*,!=1.70.*,<2,>=1.33.1
+    - httplib2 <0.32.0,>=0.8
+    - jsonpickle <5.0.0,>=3.0.4
+    - numpy <2.5.0,>=1.14.3
+    - objsize <0.8.0,>=0.6.1
+    - packaging >=22.0
+    - pillow <13,>=12.1.1
+    - pymongo <5.0.0,>=3.8.0
+    - proto-plus <2,>=1.7.1
+    - protobuf !=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*,<7.0.0.dev0,>=3.20.3
+    - python-dateutil <3,>=2.8.0
+    - pytz >=2018.3
+    - requests <3.0.0,>=2.32.4
+    - sortedcontainers >=2.4.0
+    - typing_extensions >=3.7.0
+    - zstandard <1,>=0.18.0
+    - pyyaml <7.0.0,>=3.12
+    - beartype <0.23.0,>=0.21.0
+    - pyarrow <24.0.0,>=6.0.1
+    - pyarrow-hotfix <1
+
+tests:
+  - python:
+      imports:
+        - apache_beam
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://beam.apache.org
+  license: Apache-2.0
+  summary: Apache Beam SDK for Python
+  description: |
+    Apache Beam SDK for Python
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - aaltay
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apache-beam
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: apache-beam
+  cfe-purls:
+    - pkg:conda/apache-beam@${{ version }}?channel=conda-forge
+    - pkg:pypi/apache-beam@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://beam.apache.org
+  cfe-import-names: [apache_beam]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/apache-beam-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:31:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:14:46Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:20:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -grpcio-tools -pip -python -setuptools -wheel; run -beartype -cryptography -envoy-data-plane -fastavro -fasteners -grpcio -httplib2 -jsonpickle -numpy -objsize -packaging -pillow -proto-plus -protobuf -pyarrow -pyarrow-hotfix -pymongo -python -python-dateutil -pytz -pyyaml -requests -sortedcontainers -typing-extensions -zstandard)
+####

@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 61.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Corridor transports — upload default"
+description = "inbound and outbound files load by batch sha + waybill"
+verify = "inbound and outbound files load by batch sha + waybill"
+covers = ["STEWRD-CAP-139"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "61-1-corridor-transports-upload-default"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Work passport and core schema"
+description = "identity is a UUID we mint; keys and numbers are nicknames"
+verify = "identity is a UUID we mint; keys and numbers are nicknames"
+covers = ["STEWRD-CAP-140"]
+after = ["61.1"]
+hitl = false
+risk = "low"
+v6_key = "61-2-work-passport-and-core-schema"
+
+[[entry]]
+id = 3
+type = "story"
+title = "As-of glass and mailed query"
+description = "standup cites a waybill; empty on-time file fails; late drop leaves yesterday stale; unborn before first waybill"
+verify = "standup cites a waybill; empty on-time file fails; late drop leaves yesterday stale; unborn before first waybill"
+covers = ["STEWRD-CAP-141"]
+after = ["61.2"]
+hitl = false
+risk = "low"
+v6_key = "61-3-as-of-glass-and-mailed-query"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Signed outbound slice"
+description = "default deny; a named slice plus recorded signer is required"
+verify = "default deny; a named slice plus recorded signer is required"
+covers = ["STEWRD-CAP-142"]
+after = ["61.2"]
+hitl = false
+risk = "low"
+v6_key = "61-4-signed-outbound-slice"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Quarantine — mint then reject"
+description = "first 14 days (config) mint into quarantine; after that, no mint"
+verify = "first 14 days (config) mint into quarantine; after that, no mint"
+covers = ["STEWRD-CAP-143"]
+after = ["61.2"]
+hitl = false
+risk = "low"
+v6_key = "61-5-quarantine-mint-then-reject"

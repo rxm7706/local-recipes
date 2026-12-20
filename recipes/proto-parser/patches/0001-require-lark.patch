@@ -1,0 +1,11 @@
+diff --git a/setup.py b/setup.py
+--- a/setup.py
++++ b/setup.py
+@@ -19,7 +19,7 @@
+     'numpy>=1.14.0',
+ ]
+ install_requires = [
+-    'lark-parser>=0.8.6',
++    'lark>=1.2',
+     'numpy>=1.14.0',
+ ]

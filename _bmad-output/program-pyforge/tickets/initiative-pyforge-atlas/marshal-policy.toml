@@ -1,0 +1,732 @@
+# Marshal project-policy layer for pyforge-atlas.
+#
+# The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
+# invocation flags, last wins. Found by convention at
+# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# still overrides the lookup.
+#
+# WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
+# `.bmad-loop/policy.toml` a derived artifact (AD-12/AD-35) and untracked it, closing
+# the F-1 cross-project bleed. But nothing reachable RENDERED it: the writer's only
+# callers were its own tests, `marshal config` merely printed, and no pixi task called
+# either. Merging that story then DELETED the file from pyforge-marshal's own loop
+# home, leaving it with no policy at all -- the exact state 1.10's SEQUENCING (hard)
+# note forbade. A derived artifact needs a governed SOURCE; this is that source.
+#
+# Only keys that differ from Marshal's built-in defaults appear here. Deliberately
+# ABSENT:
+#   * `worktree_seed_paths` -- generated from the project slug, so restating it would
+#     create a second truth that could drift.
+#   * `model_tier_map` -- it maps DIFFICULTY CLASS to {stage: model}, and which
+#     difficulty applies to a story is explicitly "a later story's concern", so the
+#     vocabulary does not exist yet. The rendered template already carries the stage
+#     baselines (`[adapter] model = "sonnet"`, `[adapter.review] model = "fable"`),
+#     so per-stage tiering works without it. Populate when FR-51 tier-batching lands.
+#
+# Two commands: atlas gates on its suite AND its catalog contract. NOTE: Epic 10
+# ran opus on both dev and review, which this layer does NOT express -- see the
+# model_tier_map note below.
+
+# gate_mode: unattended (operator direction, 2026-07-26). This is the HUMAN approval
+# gate ONLY -- the independent reviewer still runs on every story.
+gate_mode = "none"
+
+# verify_commands: THIS station's own suite. Every home except atlas and warden was
+# cloned from warden's and inherited `pyforge-warden-test`, so a story here would have
+# gone green on warden's tests while this station's own never ran.
+#
+# Emptied on 2026-08-30 (PR #940, "temporarily, for the drain_to_zero campaign") and
+# RESTORED the same day: MRS-GATE-011 refuses to land any story whose TRACKED spec
+# names a verify command the policy no longer runs, and every pre-authored atlas spec
+# names `pixi run -e pyforge-atlas kedro-catalog-check` in its ## Verification -- so an
+# empty list refused the first real landing (Story 21.4, run ...-eef859af). Never empty
+# this again; if drain throughput is the problem, narrow to a targeted pytest path.
+#
+# NO `--frozen` HERE, ON PURPOSE: GATE-011's membership test is a shallow string
+# compare (whitespace-collapse only, no argv parsing), and the atlas specs declare the
+# un-frozen form. The policy strings MUST match the specs byte-for-byte or the gate
+# refuses. Verification runs inside a detached dispatch worktree, so a pixi lock
+# refresh there (the only thing `--frozen` would suppress) cannot touch main.
+verify_commands = [
+  "pixi run -e pyforge-atlas kedro-test",
+  "pixi run -e pyforge-atlas kedro-catalog-check",
+]
+
+# harness_preference: cursor-only + composer models for the 2026-09-01 atlas
+# drain (Claude Code spend-limited on this machine).
+#
+# MOVED here 2026-09-02, from BELOW the `[epic_surfaces]` header where it was
+# originally written. In TOML every bare key after a table header belongs to
+# THAT TABLE, so it was parsed as `epic_surfaces["harness_preference"]`, with
+# two silent consequences: (1) this preference never took effect at all --
+# `harness_preference` resolved from the repo_defaults layer, the full
+# 5-harness list, not cursor-only; and (2) far worse, `core/policy.py::
+# _valid_epic_surfaces` requires EVERY key to be `.isdigit()` and drops the
+# WHOLE FIELD for the layer on a single bad key, so the entire per-epic
+# allowlist below was discarded and every atlas story silently fell back to
+# `default_epic_surface()`. That is what fired the MRS-GATE-012 advisory on
+# Story 21.10 for `.github/workflows/kedro-viz-publish.yml` -- a path epic 21
+# below has declared all along. Keep every scalar/array policy key ABOVE the
+# first table header.
+# 2026-10-03 (operator ruling): cursor-only, on composer-2.5-fast, the setup marshal (#1757) and steward (#1770)
+# run. Flip the harness line and the tier map together.
+harness_preference = ["cursor"]
+
+
+# epic_surfaces (AD-27, MRS-GATE-007/Story 2.3): per-epic writable-surface allowlist,
+# narrowed further by a story spec's own `surface:` field when it declares one. The
+# DEFAULT for an undeclared epic is `()` -- deny by default, narrow-only, never
+# widened -- so an epic with no entry here blocks EVERY changed path from landing,
+# not just an unexpected one. Story 21.3 (2026-08-30) was the first story on ANY
+# station to reach marshal's fully-automated dispatch->verify->land path to
+# completion, and hit exactly that: no station in this repo had ever declared
+# epic_surfaces before. Scoped to what Epic 21's stories actually touch (per 21.3's
+# own diff) plus Epics 22/23's stated scope in epics.md, not a wildcard.
+# Widened 2026-08-30 (course-correction, sprint-change-proposal-2026-08-30): the first
+# cut listed only what 21.3's diff touched, but the same spec's later stories land on
+# the rest of the inventory quartet (21.7 identity.py, 22.1 priority.py, 22.6 the
+# UI switch, 23.8/23.9 the workbook retirement), the quartet's docs/conf, the
+# Kedro-Viz CI workflow (21.10), and pixi.toml (+ its ungated environment.yaml
+# twin). fnmatch globs: `*` spans `/`, so `**` and `*` are equivalent here.
+
+
+[epic_surfaces]
+"21" = [
+  "scripts/conda-forge-packaging-inventory-operations_metrics.py",
+  "scripts/conda-forge-packaging-inventory-operations_ot_identity.py",
+  "scripts/conda-forge-packaging-inventory-operations_priority.py",
+  "scripts/ot_identity_dashboards.py",
+  "scripts/tests/test_conda_forge_packaging_inventory_operations_*.py",
+  "scripts/tests/test_ot_identity_dashboards*.py",
+  "conf/conda-forge-packaging-inventory-operations*",
+  "docs/reference/conda-forge-packaging-inventory-operations_*.md",
+  "docs/dashboard/kedro-viz/**",
+  ".github/workflows/kedro-viz-publish.yml",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "tests/packaging/test_ot_handoffs.py",
+]
+"22" = [
+  "scripts/conda-forge-packaging-inventory-operations_ot_identity.py",
+  "scripts/conda-forge-packaging-inventory-operations_priority.py",
+  "scripts/ot_identity_dashboards.py",
+  "scripts/tests/test_conda_forge_packaging_inventory_operations_*.py",
+  "scripts/tests/test_ot_identity_dashboards*.py",
+  "docs/reference/conda-forge-packaging-inventory-operations_*.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+]
+"23" = [
+  "scripts/conda-forge-packaging-inventory-operations_metrics.py",
+  "scripts/conda-forge-packaging-inventory-operations_ot_identity.py",
+  "scripts/conda-forge-packaging-inventory-operations_priority.py",
+  "scripts/ot_identity_dashboards.py",
+  "scripts/tests/test_conda_forge_packaging_inventory_operations_*.py",
+  "scripts/tests/test_ot_identity_dashboards*.py",
+  "scripts/tests/fixtures/**",
+  "conf/conda-forge-packaging-inventory-operations*",
+  "docs/reference/conda-forge-packaging-inventory-operations_*.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+]
+
+"24" = [  # mcp-builder for the MCP face (spec-bmad-suite-lifecycle atlas relay), added 2026-09-06
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  ".agents/skills/bmad-agent-atlas/**",
+  "AGENTS.md",
+]
+
+"25" = [  # Atlas keeps each scanned repo's dependency history (spec-pyforge-atlas CAP-61), added 2026-09-28
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+  # 25.1: the git-pkgs run-dependency range (member manifests are under the package glob above)
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  # the flag keys in the one tree (spec-feature-flag-governance:CAP-1)
+  "src/platform/config/flags.json",
+  # pyforge.core.flags.read_boolean, if steward Story 75.1 has not landed -- in exactly 75.1's shape (spec-pyforge-core co-governs)
+  "src/shared/packages/pyforge-core/src/pyforge/core/**",
+  "src/shared/packages/pyforge-core/tests/**",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"27" = [  # Phase 4+5 of the deferral burn-down: atlas's open medium and low deferrals (fix, no CAP), added 2026-10-03.
+  # The default surface, restated because a declared entry replaces it outright, plus what the four stories touch
+  # outside the package: 27.1's quartet scripts, tests and replay docs; 27.2's bootstrap task and CI job; 27.3's portal
+  # chrome; 27.4's planning documents, steward's adoption-register test, the atlas persona and the CIS override.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/*.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  # 27.1: the inventory quartet, its tests and fixtures, and the replay and prompt docs it keeps in step
+  "scripts/conda-forge-packaging-inventory-operations_*.py",
+  "scripts/ot_identity_dashboards.py",
+  "scripts/tests/test_conda_forge_packaging_inventory_operations_*.py",
+  "scripts/tests/test_ot_identity_dashboards*.py",
+  "scripts/tests/fixtures/**",
+  "tests/packaging/test_ot_handoffs.py",
+  "docs/reference/conda-forge-packaging-inventory-operations_*.md",
+  "conf/conda-forge-packaging-inventory-operations*",
+  # 27.2: the atlas job of the station-tests workflow
+  ".github/workflows/pyforge-station-tests.yml",
+  # 27.3: the portal chrome (base.html and a vendored htmx static file)
+  "src/shared/packages/django-pyforge/**",
+  # 27.4: steward's adoption-register test, the atlas persona, the CIS override
+  "src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py",
+  ".agents/skills/bmad-agent-atlas/**",
+  "_bmad/custom/bmad-cis-design-thinking.toml",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"29" = [  # the range test server records each response before the client can read it (fix under spec-pyforge-atlas
+  # CAP-16; Story 29.1), added 2026-10-13. The default surface, restated because a declared entry replaces it outright (the
+  # package glob covers tests/integration/publish/test_emit_range.py, the one file the fix changes), plus the ledger and
+  # every Spec memlog.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"28" = [  # the live-attach fixture Postgres starts under any basetemp (fix under spec-pyforge-atlas CAP-6; Story 28.1),
+  # added 2026-10-11. The default surface, restated because a declared entry replaces it outright (the package glob
+  # covers tests/unit/test_read_only_live_attach.py, the one code path the fix changes), plus the ledger and every Spec
+  # memlog: spec-pyforge-unifying-strategy co-governs the test file, so its memlog takes a surface reconcile too.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"30" = [  # the DAG export and the Vizro boards reach Pages as workflow artifacts (features under spec-pyforge-atlas
+  # CAP-62 and CAP-63, FR-70 and FR-71; flags pyforge.atlas.viz_export_artifact and pyforge.atlas.vizro_static_boards;
+  # Stories 30.1 and 30.2), added 2026-10-14. The default surface, restated because a declared entry replaces it
+  # outright, plus: atlas's producer workflow (the upload steps, the CI-pause fragment, permissions), the pixi tasks
+  # (viz-publish-stage, vizro-static-export), the committed export that leaves git and the gitignored staging paths
+  # under docs/dashboard/, the dashboard README, the flag tree, its overlay and atlas's flag inventory, the
+  # CI-surfaces registry row's switch (steward's co-governed edit, pyforge-steward:CAP-166), the ledger, and every
+  # Spec memlog a reconcile names.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  ".github/workflows/kedro-viz-publish.yml",
+  "docs/dashboard/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "docs/governance/flag-inventory/pyforge-atlas.md",
+  # The tree-wide flag pins list every key the tree holds; 30.2's pyforge.atlas.vizro_static_boards joined them
+  # (lane-B re-review).
+  "src/platform/tests/test_openfeature_file_flags.py",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "docs/governance/ci-surfaces.yaml",
+  "scripts/.spec-surface-baseline.json",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"31" = [  # atlas passes mypy in pyforge-foundry-full, and a lane keeps it so (fix under spec-pyforge-atlas CAP-20; Story
+  # 31.1, closes DW-atlas-steward-100-7-1), added 2026-10-14. The default surface, restated because a declared entry
+  # replaces it outright (the package glob covers the seven typed modules, pyproject.toml's one override, the four moved
+  # observability assertions and the three new test modules), plus: the lint-types workflow's foundry-full step, the
+  # pr-preflight lane in pixi.toml and the task doc it may regenerate, the DW row this story closes, and every Spec memlog
+  # (pixi.toml alone has seven governors). The PRD, spine, brief and epics globs are for the chain-currency re-stamps
+  # those co-governor memlogs can trip, and nothing else.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  ".github/workflows/lint-types.yml",
+  "docs/how-to/pixi-tasks.md",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"32" = [  # the DAG export builds in CI, and a failed build fails its task (fix under spec-pyforge-atlas CAP-62; Story
+  # 32.1), added 2026-10-17. The default surface, restated because a declared entry replaces it outright (the package
+  # glob covers tools/bootstrap.py, the new tools/viz_build_check.py and the two test modules), plus: the producer
+  # workflow's stub step, viz-build's cmd in pixi.toml, the task doc and map stamp it regenerates, atlas's TEA
+  # coverage matrix (regenerated for the new story), and every Spec memlog (pixi.toml alone has eight governors). The
+  # PRD, spine, brief and epics globs are for the chain-currency re-stamps those co-governor memlogs can trip, and
+  # nothing else.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  ".github/workflows/kedro-viz-publish.yml",
+  "docs/how-to/pixi-tasks.md",
+  "docs/map.yaml",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"33" = [  # the atlas CLI reaches the verbs its contracts name, from any directory (fix under spec-pyforge-atlas CAP-9;
+  # Story 33.1), added 2026-10-18. The default surface, restated because a declared entry replaces it outright (the
+  # package glob covers __main__.py, mcp/tools.py, README.md and the three test modules), plus: the SKF skill and the
+  # persona's customize.toml that name the grammar, atlas's TEA coverage matrix (regenerated for the new story), and
+  # every Spec memlog. The PRD, spine, brief and epics globs are for the chain-currency re-stamps those memlogs can
+  # trip, and nothing else.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  ".agents/skills/pyforge-atlas/**",
+  ".agents/skills/bmad-agent-atlas/customize.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md",  # the decks' row (review)
+  "scripts/.spec-surface-baseline.json",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"34" = [  # a plain run fills every dataset a public source serves (spec-pyforge-atlas CAP-64; Stories 34.1-34.9), added 2026-10-18.
+  # The default surface restated, plus flag registration (feature stories) and the memlog / chain-currency globs.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  # flag registration (feature stories; docs/reference/story-spec-flag-block.md)
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/test_openfeature_file_flags.py",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"35" = [  # VCS and registry fetches cover the full universe, credentialed on opt-in (CAP-65; Stories 35.1-35.4), added 2026-10-18.
+  # The default surface restated, plus flag registration (feature stories) and the memlog / chain-currency globs.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  # flag registration (feature stories; docs/reference/story-spec-flag-block.md)
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/test_openfeature_file_flags.py",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"36" = [  # Basilisk, the OT identity sources and the estate source (CAP-66..CAP-68; Stories 36.1-36.3), added 2026-10-18.
+  # The default surface restated, plus flag registration (feature stories) and the memlog / chain-currency globs.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  # flag registration (feature stories; docs/reference/story-spec-flag-block.md)
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/test_openfeature_file_flags.py",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"37" = [  # the Vizro boards read what the pipelines write, on Pages too (CAP-63 amended, CAP-69; Stories 37.1-37.10), added 2026-10-19.
+  # The default surface restated, plus flag registration (feature stories) and the memlog / chain-currency globs.
+  "src/shared/packages/pyforge-atlas/**",
+  # Story 37.2: the Pages producer job and the CI surface registry
+  ".github/workflows/kedro-viz-publish.yml",
+  "docs/governance/ci-surfaces.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  # flag registration (feature stories; docs/reference/story-spec-flag-block.md)
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/test_openfeature_file_flags.py",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"42" = [  # the CAP-7 retrofit: every pre-rule atlas runtime capability sits behind a kill switch (spec-feature-flag-governance CAP-7), added 2026-10-26.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/**",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "src/shared/packages/pyforge-core/tests/unit/test_flags.py",
+  "src/platform/tests/**",
+  "docs/governance/flag-inventory/pyforge-atlas.md",
+  "docs/dreams/pyforge-atlas.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/archive-v6/specs/spec-feature-flag-governance/**",
+]
+"46" = [  # the atlas Spec says what is built, open or retired (spec-pyforge-atlas markers and text; Stories 46.1-46.2), added 2026-11-10.
+  # Planning artifacts only: the Spec, its memlog and companions, the 36.3 story spec, the chain-currency cascade and the deferred rows.
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"47" = [  # the atlas public contract is written and held to the code (spec-pyforge-atlas CAP-73, FR-78; Stories 47.1-47.2), added 2026-11-10.
+  # The Spec folder's companions and the two new tests/meta modules.
+  "src/shared/packages/pyforge-atlas/tests/meta/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+"48" = [  # the atlas package and its suite stand apart from A's tree and from what was retired (relay of spec-pyforge-steward:CAP-175; Stories 48.1-48.4), added 2026-11-10.
+  # The package (tests, the two root literals, the views deletion, the member manifests, AGENTS.md) and the unit's closer.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/implementation-readiness-report-*.md",
+  "docs/dreams/pyforge-atlas.md",
+  "scripts/.spec-surface-baseline.json",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/test-architecture.md",
+  # chain-currency re-stamps only
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/prd-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/archive-v6/epics.md",
+]
+
+# dispatch (Story 102.1 / spec-pyforge-marshal CAP-161), added 2026-10-15: a re-landing reuses this station's own
+# verified verdict when only merges of main and planning-only commits moved the branch since the head it judged,
+# after a narrow re-check, and still waits for CI (operator rulings 2026-10-15; the Pages stations' speed ask). The
+# block's other keys keep their defaults: each is read at the consumer when a block omits it.
+"49" = [  # the boards' static pages wear the site's theme (spec-pyforge-atlas CAP-63, FR-71; Story 49.1), added 2026-11-22.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"50" = [  # a host that keeps failing costs a run a bounded time (spec-pyforge-atlas CAP-64, CAP-65; Story 50.1), added 2026-11-22.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"51" = [  # a stopped refresh starts where the last one ended (spec-pyforge-atlas CAP-64, CAP-65; Story 51.1), added 2026-11-22.
+  "src/shared/packages/pyforge-atlas/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"52" = [  # The review's atlas defects are reproduced, then fixed (spec-pyforge-atlas CAP-13, CAP-55, CAP-65, CAP-66, CAP-73; Story 52.1), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/sbom_intake.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/universal_sbom/gate.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/trending_candidates/__main__.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/trending_candidates/query.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py",
+  "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_sbom_intake.py",
+  "src/shared/packages/pyforge-atlas/tests/unit/policy_gate/test_policy_gate.py",
+  "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_vcs_sources.py",
+  "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py",
+  "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_basilisk.py",
+]
+"53" = [  # Atlas's rows a lapsed blocker held close (spec-pyforge-atlas CAP-43, CAP-54, CAP-55, CAP-73), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/complete-export-contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/constitution-provenance.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/glossary.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/signals.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
+  "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md",
+  "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md",
+  "docs/**",
+  "docs/dreams/pyforge-atlas.md",
+  "docs/dreams/pyforge-steward.md",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/pyforge-atlas/**",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/**",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py",
+  "src/shared/packages/pyforge-atlas/tests/**",
+]
+
+[dispatch]
+landing_reverify = "on-code-change"
+
+# (`harness_preference` used to sit here, inside [epic_surfaces] — moved above
+#  the first table header on 2026-09-02; see its comment there for why.)
+
+# context (Story 28.34, token-economy CAP-3): this station declares NO
+# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (spin reference
+# wiring) both landed 2026-09-10/20, so the two layers this file used to
+# hold declared-off (wire, structure-graph) are no longer blocked. Per
+# policy-defaults.toml's own composition rule (declaring ANY part of
+# [context] here wholesale-replaces the 5-layer default for this station),
+# the fix is to declare nothing and inherit the clean repo-wide default:
+# all 4 harness-agnostic layers on, wire auto-resolved per harness.
+
+# model_tier_map must be last in this file (TOML table scoping).
+# 2026-09-13 (spec-cursor-native-tier-map / Story 33.15): Cursor Ultra
+# ladder as explicit {harness, model} tables so a Cursor id cannot land
+# on claude --model (fails-safe CAP-1). Unattended drain stays off until
+# 28.29 is separately proven. This IDE drives the wave.
+# 2026-10-03 (operator ruling, see harness_preference above): Cursor on composer-2.5-fast for dev and review in the
+# heavy and medium tiers (an undeclared difficulty resolves to medium on dispatch); easy keeps composer-2.5.
+[model_tier_map.heavy]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.medium]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.easy]
+dev = { harness = "cursor", model = "composer-2.5" }

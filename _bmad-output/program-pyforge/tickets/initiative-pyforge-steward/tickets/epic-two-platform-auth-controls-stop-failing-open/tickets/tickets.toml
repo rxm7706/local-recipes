@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 78.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The platform refuses Langflow auto-login and honours an IdP revocation on the next request"
+description = "Langflow's mount to stop handing out superuser tokens and an IdP revocation to take effect on the next request"
+verify = "`GET /langflow/api/v1/auto_login` is refused, Langflow's superuser credential comes only from the environment or"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "78-1-the-platform-refuses-langflow-auto-login-and-honours-an-idp-revocation-on-the-next-request"

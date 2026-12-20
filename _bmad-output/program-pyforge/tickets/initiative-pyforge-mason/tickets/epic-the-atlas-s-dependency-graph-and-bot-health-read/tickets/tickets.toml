@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The atlas reads the conda-forge bot's split graph repos"
+description = "the atlas phases to read the bot's graph from the repos it now lives in, and to refuse a source that holds none of it"
+verify = "`whodepends python --reverse` returns rows on a refreshed atlas, and `test_whodepends_reverse_json` passes there"
+covers = ["MASON-CAP-24"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-the-atlas-reads-the-conda-forge-bot-s-split-graph-repos"

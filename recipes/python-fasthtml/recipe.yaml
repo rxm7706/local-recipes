@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.15.5"
+
+package:
+  name: python-fasthtml
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/7a/51/349935e5111ce1ce2a1f0aa3ec57199a1b3123c4fa4f0005a01adc1b1cb3/python_fasthtml-0.15.5.tar.gz
+  sha256: f6c8839af3b3640c72a92790413da957d3028802c6f2fe0e5d3902465b4fa0d4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+  run:
+    - uvicorn-standard
+    - websockets
+    - python >=${{ python_min }}
+    - fastcore >=2.1.2
+    - python-dateutil
+    - starlette >=1.0.1
+    - oauthlib
+    - itsdangerous
+    - uvicorn >=0.30
+    - httpx2
+    - python-multipart
+    - beautifulsoup4
+
+tests:
+  - python:
+      imports:
+        - fasthtml
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/python-fasthtml/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: The fastest way to create an HTML app
+  description: |
+    The fastest way to create an HTML app
+  repository: https://github.com/AnswerDotAI/fasthtml
+  documentation: https://www.fastht.ml/docs/
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-fasthtml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-fasthtml
+  cfe-purls:
+    - pkg:conda/python-fasthtml@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-fasthtml@${{ version }}
+  cfe-upstream-repo: https://github.com/AnswerDotAI/fasthtml
+  cfe-upstream-homepage: https://pypi.org/project/python-fasthtml/
+  cfe-import-names: [fasthtml]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-fasthtml-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:33:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:21:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:40:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +websockets)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +uvicorn-standard +websockets -uvicorn)
+####

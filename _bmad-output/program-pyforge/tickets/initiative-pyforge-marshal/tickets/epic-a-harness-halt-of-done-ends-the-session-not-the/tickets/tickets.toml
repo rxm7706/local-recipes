@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A done spec HALTs unless follow-up is true"
+description = "`bmad-build-auto` to refuse a fresh review when the spec is already `done` and `followup_review_recommended` is false"
+verify = "it HALTs `done`"
+covers = ["MARSHL-REQ-193"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-a-done-spec-halts-unless-follow-up-is-true"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Harness `done` is CAP-4 only — never another session"
+description = "drain to land or escalate after the harness exits `done`"
+verify = "it does not launch another"
+covers = ["MARSHL-REQ-193"]
+after = ["29.1"]
+hitl = false
+risk = "low"
+v6_key = "29-2-harness-done-is-cap-4-only-never-another-session"

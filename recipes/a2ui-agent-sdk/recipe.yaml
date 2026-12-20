@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.14.1"
+
+package:
+  name: a2ui-agent-sdk
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/a2ui-agent-sdk/a2ui_agent_sdk-${{ version }}.tar.gz
+  sha256: e4371bd668dd9187a416c919f095931a3331ffcb6ca8b08f95cb41dec64a850b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+    - a2a-sdk <0.4.0,>=0.3.0
+    - a2ui-core <0.2.0,>=0.1.1
+    - antlr4-python3-runtime <4.14.0,>=4.13.0
+    - google-adk >=1.28.1
+    - google-genai >=1.27.0
+    - jsonschema >=4.0.0
+
+    - pydantic
+    - pyyaml
+tests:
+  - python:
+      imports:
+        - a2ui.adk
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/a2ui-agent-sdk/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A2UI Agent SDK
+  description: |
+    A2UI Agent SDK
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: a2ui-agent-sdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: a2ui-agent-sdk
+  cfe-purls:
+    - pkg:conda/a2ui-agent-sdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/a2ui-agent-sdk@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/a2ui-agent-sdk/
+  cfe-upstream-homepage: https://pypi.org/project/a2ui-agent-sdk/
+  cfe-import-names: [a2ui.adk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:12:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T23:47:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:56:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-vcs -antlr4-python3-runtime -antlr4-tools -jsonschema -pyink; run +pydantic +pyyaml -a2a-sdk -google-adk -google-genai)
+####

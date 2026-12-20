@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.5.9"
+
+package:
+  name: sqllineage
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d5/a8/e0c3e10766eca0cb664beb11dbbb301af446d1131154ca0137f8b8218f24/sqllineage-1.5.9.tar.gz
+  sha256: f4b9eb0d7e2de52d3d35b4452f39f00bde1cf45d5b3bd4086e4bfe38432aa5f1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - nodejs
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27.0
+  run:
+    - python >=${{ python_min }}
+    - networkx >=2.4
+    - rustworkx >=0.16.0
+    - sqlalchemy >=1.4.0
+    - sqlfluff >=3.2.0
+    - sqlparse >=0.5.4
+
+tests:
+  - python:
+      imports:
+        - sqllineage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://reata.github.io/sqllineage/
+  license: MIT
+  license_file: LICENSE
+  summary: SQL Lineage Analysis Tool powered by Python
+  description: |
+    SQL Lineage Analysis Tool powered by Python
+  repository: https://github.com/reata/sqllineage.git
+  documentation: https://sqllineage.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqllineage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqllineage
+  cfe-purls:
+    - pkg:conda/sqllineage@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqllineage@${{ version }}
+  cfe-upstream-repo: https://github.com/reata/sqllineage.git
+  cfe-upstream-homepage: https://reata.github.io/sqllineage/
+  cfe-import-names: [sqllineage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqllineage-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:03:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:03:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:14:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

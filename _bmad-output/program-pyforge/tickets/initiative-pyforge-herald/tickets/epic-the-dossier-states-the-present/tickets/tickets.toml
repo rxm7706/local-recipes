@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 55.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dossier is rewritten from a fresh read of the source, to one outline, with no history"
+description = "the dossier to say what each station is for, how it is driven and what holds it, as the tree stands today"
+verify = "the dossier's sections are the A→B cutover, the shared spine, the eight stations and § 10; no block names an earlier read; no running text types a comma-grouped figure; every station stats band shows stories open over blocked, counted from its ledger; and herald's live-tree half passes with tests that fail by name on each of those"
+covers = ["HERALD-CAP-64", "HERALD-REQ-48", "HERALD-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-1-the-dossier-is-rewritten-from-a-fresh-read-of-the-source-to-one-outline-with-no-history"

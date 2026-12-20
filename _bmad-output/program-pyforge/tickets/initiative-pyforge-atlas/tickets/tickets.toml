@@ -1,0 +1,418 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-wave-0-legacy-translation-via-skill-forge"
+title = "Wave 0 — Legacy Translation via Skill Forge (SKF)"
+description = "Convert the legacy orchestrator into queryable, provenance-grade context so Wave-B ports are grounded in fact, not model memory."
+covers = []
+
+[[epic]]
+id = 2
+slug = "epic-wave-a-nebi-scaffold-catalog"
+title = "Wave A — `nebi` Scaffold & Catalog"
+description = "Build the harness: scaffold, catalog, incremental dataset class — and the first two verify gates the loop needs before it may run anything."
+covers = ["ATLAS-REQ-1", "ATLAS-REQ-3", "ATLAS-REQ-4", "ATLAS-REQ-18", "ATLAS-CAP-2", "ATLAS-CAP-3"]
+
+[[epic]]
+id = 3
+slug = "epic-wave-b-pipeline-node-porting-mcp-integration"
+title = "Wave B — Pipeline Node Porting & MCP Integration"
+description = "Port every phase, prove parity, expose the MCP surface, land the three new signals."
+covers = ["ATLAS-REQ-2", "ATLAS-REQ-4", "ATLAS-REQ-6", "ATLAS-REQ-7", "ATLAS-REQ-13", "ATLAS-REQ-15", "ATLAS-REQ-19", "ATLAS-REQ-20", "ATLAS-REQ-21", "ATLAS-CAP-14", "ATLAS-CAP-15"]
+
+[[epic]]
+id = 4
+slug = "epic-wave-c-orchestration-visualization"
+title = "Wave C — Orchestration & Visualization"
+description = "Move scheduling and retries off cron+bash; make execution observable."
+covers = ["ATLAS-REQ-6", "ATLAS-CAP-4"]
+
+[[epic]]
+id = 5
+slug = "epic-wave-d-semantic-layer-dashboards"
+title = "Wave D — Semantic Layer & Dashboards"
+description = "Invert the read surface: 28 fixed questions become declared metrics + pages + one NL field."
+covers = ["ATLAS-REQ-9", "ATLAS-REQ-10"]
+
+[[epic]]
+id = 6
+slug = "epic-wave-e-a2a-integration-lineage-observability"
+title = "Wave E — A2A Integration, Lineage & Observability"
+description = "Wave E adds no new verify gate (§ 2.5 assigns it none); its stories verify against the existing gates plus their own fixture assets."
+covers = ["ATLAS-REQ-8", "ATLAS-REQ-12", "ATLAS-CAP-10", "ATLAS-CAP-12"]
+
+[[epic]]
+id = 7
+slug = "epic-wave-f-the-duckdb-singularity"
+title = "Wave F — The DuckDB Singularity"
+description = "One engine, contracts that halt, the policy gate CI consumes."
+covers = ["ATLAS-REQ-5", "ATLAS-REQ-11", "ATLAS-REQ-14", "ATLAS-REQ-16", "ATLAS-CAP-11"]
+
+[[epic]]
+id = 8
+slug = "epic-wave-g-webassembly-portability-event-driven-sens"
+title = "Wave G — WebAssembly Portability & Event-Driven Sensors"
+description = "Zero-backend read surface + event-driven ingestion."
+covers = ["ATLAS-REQ-6", "ATLAS-REQ-17", "ATLAS-CAP-5"]
+
+[[epic]]
+id = 9
+slug = "epic-wave-h-the-ai-software-factory-karpathy-wiki"
+title = "Wave H — The AI Software Factory & Karpathy Wiki"
+description = "The factory layer consumes pipeline outputs and writes only wiki/CMS (AD-22)."
+covers = ["ATLAS-REQ-6", "ATLAS-REQ-22", "ATLAS-CAP-17"]
+
+[[epic]]
+id = 10
+slug = "epic-post-audit-remediation-round-3-findings"
+title = "Post-Audit Remediation — Round-3 Findings"
+description = "Added 2026-07-27 by `sprint-change-proposal-2026-07-27.md`, after the migration shipped."
+covers = ["ATLAS-REQ-4", "ATLAS-REQ-13", "ATLAS-REQ-21"]
+
+[[epic]]
+id = 11
+slug = "epic-kedro-org-tooling-audit-publish-decide"
+title = "Kedro-org tooling — audit, publish, decide"
+description = "Value delivered."
+covers = ["ATLAS-REQ-61", "ATLAS-REQ-62", "ATLAS-REQ-63"]
+
+[[epic]]
+id = 17
+slug = "epic-kedro-hooks-on-the-shared-contract"
+title = "Kedro hooks on the shared contract"
+description = "Audit, do not rebuild."
+covers = []
+
+[[epic]]
+id = 16
+slug = "epic-the-packaging-inventory-intake-engine-governed"
+title = "The packaging-inventory intake engine, governed"
+description = "Spec binding."
+covers = []
+after = [{ epic = 17, needs = "17.1" }]
+
+[[epic]]
+id = 15
+slug = "epic-wagtail-corporate-brain-the-narrow-dw-h3-contrac"
+title = "Wagtail corporate brain — the narrow DW-H3 contract"
+description = "Decomposes `spec-wagtail-corporate-brain` (`planning-artifacts/specs/spec-wagtail-corporate-brain/SPEC.md`, CAP-1..CAP-3)."
+covers = ["ATLAS-CAP-58", "ATLAS-CAP-60"]
+after = [{ epic = 16, needs = "16.1" }]
+
+[[epic]]
+id = 14
+slug = "epic-artifactory-download-intelligence-mock-first-aql"
+title = "Artifactory download intelligence — mock-first AQL"
+description = "Decomposes `spec-artifactory-download-intelligence` (`planning-artifacts/specs/spec-artifactory-download-intelligence/SPEC.md`, CAP-1..CAP-4)."
+covers = ["ATLAS-CAP-32", "ATLAS-CAP-33", "ATLAS-CAP-34"]
+after = [{ epic = 15, needs = "15.1, 15.2" }]
+
+[[epic]]
+id = 13
+slug = "epic-atlas-query-dashboards-hand-someone-a-link-views"
+title = "Atlas query dashboards — hand-someone-a-link views"
+description = "Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`, CAP-1..CAP-4)."
+covers = ["ATLAS-CAP-45", "ATLAS-CAP-46", "ATLAS-CAP-47"]
+after = [{ epic = 14, needs = "14.1, 14.2, 14.3" }]
+
+[[epic]]
+id = 12
+slug = "epic-upstream-discovery-what-to-package-next"
+title = "Upstream discovery — what to package next"
+description = "Value delivered."
+covers = ["ATLAS-REQ-64", "ATLAS-REQ-65", "ATLAS-REQ-66", "ATLAS-REQ-67", "ATLAS-REQ-68", "ATLAS-CAP-53", "ATLAS-CAP-57"]
+after = [{ epic = 13, needs = "13.1, 13.2, 13.3" }]
+
+[[epic]]
+id = 22
+slug = "epic-complete-inventory-export-zero-deferred"
+title = "Complete inventory export — zero deferred"
+description = "Spec binding."
+covers = []
+after = []
+
+[[epic]]
+id = 21
+slug = "epic-vizro-parity-with-identity-canvases"
+title = "Vizro parity with identity canvases"
+description = "Spec binding."
+covers = ["ATLAS-CAP-42"]
+after = [{ epic = 22, needs = "22.1, 22.2, 22.3, 22.5" }]
+
+[[epic]]
+id = 20
+slug = "epic-kedro-catalog-expansion-self-contained-inventory"
+title = "Kedro catalog expansion — self-contained inventory data plane"
+description = "Spec binding."
+covers = ["ATLAS-CAP-37", "ATLAS-CAP-38", "ATLAS-CAP-39", "ATLAS-CAP-40", "ATLAS-CAP-41"]
+after = [{ epic = 21, needs = "21.1, 21.2, 21.3, 21.4, 21.5, 21.6" }]
+
+[[epic]]
+id = 19
+slug = "epic-the-query-plane-meets-the-query-surfaces"
+title = "The query plane meets the query surfaces"
+description = "Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`) CAP-5..CAP-7 — the 2026-08-27 extension minted from the three operator rulings dated 2026-08-26 in the steward strategy SPEC § Open Questions (`query-plane-face`: both faces, one boot script, parity part of done; `query-plane-catalog`: named new pipeline as the opt-in optimization layer, closed seven sealed; `query-plane-scribe-cutover`: dual-write — covered by steward 34.5, no atlas story owed)."
+covers = ["ATLAS-CAP-49"]
+after = [{ epic = 20, needs = "20.1, 20.3, 20.4" }]
+
+[[epic]]
+id = 18
+slug = "epic-atlas-owns-its-skill-persona-and-one-portal-job"
+title = "Atlas owns its skill, persona, and one portal job"
+description = "Steward 19/21 shipped the empty `/stations/atlas/` shell and host MCP."
+covers = []
+after = [{ epic = 19, needs = "19.1" }]
+
+[[epic]]
+id = 23
+slug = "epic-atlas-builds-its-mcp-face-with-mcp-builder"
+title = "Atlas builds its MCP face with `mcp-builder`"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 24
+slug = "epic-turn-on-what-is-built-atlas-s-realization-gate-e"
+title = "Turn on what is built — atlas's realization-gate effect stories"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 25
+slug = "epic-atlas-keeps-each-scanned-repo-s-dependency-histo"
+title = "Atlas keeps each scanned repo's dependency history (spec-pyforge-atlas CAP-61)"
+description = "Spec binding."
+covers = ["ATLAS-CAP-61", "ATLAS-REQ-69"]
+
+[[epic]]
+id = 26
+slug = "epic-the-factory-status-page-stops-reading-the-retire"
+title = "The factory-status page stops reading the retired intake-spec tier (spec-one-chain-per-station CAP-11)"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 27
+slug = "epic-phase-4-5-of-the-deferral-burn-down-atlas-s-open"
+title = "Phase 4+5 of the deferral burn-down — atlas's open medium and low deferrals, fixed"
+description = "Minted 2026-10-03 from the operator's Phase 4+5 ruling: every open medium and low row in atlas's tracked deferred-work ledger is fixed where it lives, and closed only by a landed fix with a `resolution:` and a cited `verified:` line."
+covers = ["ATLAS-CAP-8"]
+after = [{ epic = 26, needs = "26.1" }]
+
+[[epic]]
+id = 28
+slug = "epic-the-live-attach-fixture-postgres-starts-under-an"
+title = "The live-attach fixture Postgres starts under any basetemp (fix under spec-pyforge-atlas CAP-6)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (live-attach fixture socket path) and the operator's ask in session, \"Do this task here: Fix atlas live-attach test socket path overflow\"."
+covers = ["ATLAS-CAP-6"]
+
+[[epic]]
+id = 29
+slug = "epic-the-range-test-server-records-each-response-befo"
+title = "The range test server records each response before the client can read it (fix under spec-pyforge-atlas CAP-16)"
+description = "Minted 2026-10-13 from the station Dream's entry of that date (range-test recorder race) and the operator's ask in session, \"Do this task here: Fix flaky atlas range-read test under xdist\"."
+covers = ["ATLAS-CAP-16"]
+
+[[epic]]
+id = 30
+slug = "epic-the-dag-export-and-the-vizro-boards-reach-pages"
+title = "The DAG export and the Vizro boards reach Pages as workflow artifacts (spec-pyforge-atlas CAP-62, CAP-63)"
+description = "Minted 2026-10-14 from the station Dream's entry of 2026-10-13 (the DAG export reaches Pages as an artifact) — the operator ruling carried from the herald Dream's same-day entry *the Pages deployment, redesigned* — via `bmad-spec` (CAP-62 amending CAP-41, CAP-63; FR-70, FR-71; AD-21 amended)."
+covers = ["ATLAS-CAP-62", "ATLAS-CAP-63", "ATLAS-REQ-70", "ATLAS-REQ-71"]
+
+[[epic]]
+id = 31
+slug = "epic-atlas-passes-mypy-in-pyforge-foundry-full-and-a"
+title = "Atlas passes mypy in `pyforge-foundry-full`, and a lane keeps it so (fix under spec-pyforge-atlas CAP-20)"
+description = "Minted 2026-10-14 from the station Dream's entry of that date (foundry-full mypy), from `DW-atlas-steward-100-7-1`, and from the operator's approval, \"chain the three DWs\"."
+covers = ["ATLAS-CAP-20"]
+
+[[epic]]
+id = 32
+slug = "epic-the-dag-export-builds-in-ci-and-a-failed-build-f"
+title = "The DAG export builds in CI, and a failed build fails its task (fix under spec-pyforge-atlas CAP-62)"
+description = "Minted 2026-10-17 from the station Dream's entry of that date (kedro-viz-publish's stub credentials drifted)."
+covers = ["ATLAS-CAP-62"]
+
+[[epic]]
+id = 33
+slug = "epic-the-atlas-cli-reaches-the-verbs-its-contracts-na"
+title = "The atlas CLI reaches the verbs its contracts name, from any directory (fix under spec-pyforge-atlas CAP-9)"
+description = "Minted 2026-10-18 from the station Dream's entry of that date (the atlas CLI has no verbs)."
+covers = ["ATLAS-CAP-9"]
+
+[[epic]]
+id = 34
+slug = "epic-a-plain-run-fills-every-dataset-a-public-source"
+title = "A plain run fills every dataset a public source serves (spec-pyforge-atlas CAP-64, FR-72)"
+description = "Minted 2026-10-18 from the station Dream's entry of that date (atlas fills its own data) and the operator's rulings recorded on the Spec's memlog: public sources go live in-package by default; credentialed requests only under `PYFORGE_ATLAS_CREDENTIALED=1`; BigQuery stays off."
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+
+[[epic]]
+id = 35
+slug = "epic-vcs-and-registry-fetches-cover-the-full-universe"
+title = "VCS and registry fetches cover the full universe, credentialed on opt-in (spec-pyforge-atlas CAP-65, FR-73)"
+description = "Minted 2026-10-18 with Epic 34, from the same Dream entry and rulings (\"Full universe (Recommended)\"; the opt-in `PYFORGE_ATLAS_CREDENTIALED=1`)."
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = [{ epic = 34, needs = "34.3, 34.7" }]
+
+[[epic]]
+id = 36
+slug = "epic-basilisk-the-ot-identity-sources-and-the"
+title = "Basilisk, the OT identity sources and the estate source (spec-pyforge-atlas CAP-66..CAP-68, FR-74..FR-76)"
+description = "Minted 2026-10-18 with Epics 34 and 35 (the operator's extras: \"Basilisk vulns, OT identity sources, Estate-source producer\")."
+covers = ["ATLAS-CAP-66", "ATLAS-CAP-67", "ATLAS-CAP-68", "ATLAS-REQ-74", "ATLAS-REQ-75", "ATLAS-REQ-76"]
+after = [{ epic = 34, needs = "34.6" }, { epic = 35, needs = "35.1" }]
+
+[[epic]]
+id = 37
+slug = "epic-the-vizro-boards-read-what-the-pipelines-write-o"
+title = "The Vizro boards read what the pipelines write, on Pages too (spec-pyforge-atlas CAP-63 amended, CAP-69, FR-71, FR-77)"
+description = "Minted 2026-10-19 from the Dream entry of that date and the operator's rulings (\"Data-first + 10 rewires\", \"Public-only Pages\", \"Weekly + on push\")."
+covers = ["ATLAS-CAP-63", "ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = [{ epic = 34, needs = "34.12" }]
+
+[[epic]]
+id = 38
+slug = "epic-the-semantic-store-has-its-upload-times-and-arch"
+title = "The semantic store has its upload times and archived flag (spec-pyforge-atlas CAP-69, FR-77)"
+description = "Minted 2026-10-24 from the Dream entry of that date, closing DW-atlas-37-6-2 and DW-atlas-37-7-2."
+covers = ["ATLAS-CAP-69"]
+after = [{ epic = 37, needs = "37.6" }]
+
+[[epic]]
+id = 39
+slug = "epic-the-atlas-prd-s-fr-arrows-name-the-capabilities"
+title = "The atlas PRD's FR arrows name the capabilities the Spec carries"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR arrows were counted, not traced), at the operator's rulings \"Approve as proposed (Recommended)\", \"Drop the arrow (Recommended)\" and \"Append a correction (Recommended)\"."
+covers = []
+
+[[epic]]
+id = 40
+slug = "epic-fr-15-fr-61-and-fr-63-name-what-realizes-them"
+title = "FR-15, FR-61 and FR-63 name what realizes them (spec-pyforge-atlas CAP-70, CAP-71)"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (FR-15, FR-61 and FR-63 had no capability to name), at the operator's rulings on `DW-atlas-39-1`, \"Restore 2 atlas CAPs (Recommended)\" and \"Cite the constraint (Recommended)\"."
+covers = ["ATLAS-CAP-70", "ATLAS-CAP-71"]
+
+[[epic]]
+id = 46
+slug = "epic-the-atlas-spec-says-what-is-built-what-is-open-a"
+title = "The atlas Spec says what is built, what is open and what is retired (spec-pyforge-atlas CAP-1, CAP-7, CAP-18..CAP-31, CAP-35, CAP-36, CAP-43..CAP-47, CAP-50..CAP-52, CAP-54..CAP-56, CAP-58..CAP-72)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (cutover readiness) and the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, the entry of that date and its two addenda: \"Accept all\", \"Retire both\", \"Accept all, run mint\")."
+covers = ["ATLAS-CAP-1", "ATLAS-CAP-7", "ATLAS-CAP-18", "ATLAS-CAP-35", "ATLAS-CAP-36", "ATLAS-CAP-43", "ATLAS-CAP-50", "ATLAS-CAP-51", "ATLAS-CAP-52", "ATLAS-CAP-54", "ATLAS-CAP-55", "ATLAS-CAP-56", "ATLAS-CAP-59", "ATLAS-CAP-64", "ATLAS-CAP-65", "ATLAS-CAP-69", "ATLAS-CAP-70", "ATLAS-CAP-71", "ATLAS-CAP-72", "ATLAS-CAP-19", "ATLAS-CAP-21", "ATLAS-CAP-22", "ATLAS-CAP-23", "ATLAS-CAP-24", "ATLAS-CAP-25", "ATLAS-CAP-26", "ATLAS-CAP-27", "ATLAS-CAP-28", "ATLAS-CAP-29", "ATLAS-CAP-30", "ATLAS-CAP-31"]
+
+[[epic]]
+id = 41
+slug = "epic-every-atlas-requirement-derives-from-a-capabilit"
+title = "Every atlas requirement derives from a capability (spec-pyforge-atlas CAP-72; spec-one-chain-per-station CAP-5 amended)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit (\"yes forbid it\"; the ruling sheet accepted in full)."
+covers = ["ATLAS-CAP-18", "ATLAS-CAP-72"]
+after = [{ epic = 46, needs = "46.2" }]
+
+[[epic]]
+id = 42
+slug = "epic-every-pre-rule-atlas-runtime-capability-sits-beh"
+title = "Every pre-rule atlas runtime capability sits behind a kill switch (2 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8): every capability the flag inventory reads as reachable at runtime and minted before the rule date sits behind one flag that defaults ON in every environment, a kill switch (spec-feature-flag-governance CAP-7; Q6 one flag per CAP; Q3 a flag-off verb stays listed and refuses with the usage code)."
+covers = ["ATLAS-CAP-9", "ATLAS-CAP-13", "ATLAS-CAP-20"]
+
+[[epic]]
+id = 44
+slug = "epic-the-archived-atlas-dreams-live-in-one-archive-ho"
+title = "The archived atlas Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 45
+slug = "epic-the-absorbed-atlas-spec-folders-live-in-one-arch"
+title = "The absorbed atlas Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 48
+slug = "epic-the-atlas-package-and-its-suite-stand-apart-from"
+title = "The atlas package and its suite stand apart from A's tree and from what the operator retired (relay of spec-pyforge-steward:CAP-175; spec-pyforge-atlas CAP-44..CAP-47 retired; fixes under CAP-48 and CAP-69)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (cutover readiness)."
+covers = ["ATLAS-CAP-44", "ATLAS-CAP-48", "ATLAS-CAP-69", "ATLAS-CAP-73"]
+after = [{ epic = 41, needs = "41.2" }, { epic = 46, needs = "46.1" }]
+
+[[epic]]
+id = 47
+slug = "epic-the-atlas-public-contract-is-written-and-held-to"
+title = "The atlas public contract is written and held to the code (spec-pyforge-atlas CAP-73, FR-78)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (cutover readiness) and the audit's decision D1: no atlas Spec file names the 13 MCP tools, the `ipython` and `package` verbs, 7 of the 11 flag keys, most environment variables or the bring-up tool's exit codes, and `catalog-contract.md` and `gate-contract.md` froze on 2026-07-29 at seven pipelines, 86 datasets and seven gates, so a rebuild from the Spec cannot know what the station exposes."
+covers = ["ATLAS-CAP-73", "ATLAS-REQ-78"]
+after = [{ epic = 48, needs = "48.1, 48.2, 48.3" }]
+
+[[epic]]
+id = 49
+slug = "epic-the-boards-static-pages-wear-the-site-s-theme"
+title = "The boards' static pages wear the site's theme (spec-pyforge-atlas CAP-63, FR-71)"
+description = "Minted 2026-11-22 from the station Dream's Realization log entry of the same date and the operator's rulings of 2026-11-22 on the UX review of the live Pages site."
+covers = ["ATLAS-CAP-63"]
+
+[[epic]]
+id = 50
+slug = "epic-a-host-that-keeps-failing-costs-a-run-a-bounded"
+title = "A host that keeps failing costs a run a bounded time (spec-pyforge-atlas CAP-64, CAP-65; AD-13)"
+description = "Minted 2026-11-22 from the station Dream's Realization log entry of the same date on the operator, 2026-11-22: \"Do this task here: Fix the stalled Vizro dashboard export job\"."
+covers = ["ATLAS-CAP-64", "ATLAS-CAP-65"]
+
+[[epic]]
+id = 51
+slug = "epic-a-stopped-refresh-starts-where-the-last-one-ende"
+title = "A stopped refresh starts where the last one ended (spec-pyforge-atlas CAP-64, CAP-65; AD-13)"
+description = "Minted 2026-11-22 from the station Dream's Realization log entry of the same date on the operator, 2026-11-22: \"Yes, start it\" (the recommendation \"ask the stalest identifiers first, and log GitLab's headers on a 429\")."
+covers = ["ATLAS-CAP-64", "ATLAS-CAP-65"]
+
+[[epic]]
+id = 52
+slug = "epic-the-review-s-atlas-defects-are-reproduced-then-f"
+title = "The review's atlas defects are reproduced, then fixed (spec-pyforge-atlas CAP-13, CAP-55, CAP-65, CAP-66, CAP-73)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["ATLAS-CAP-13", "ATLAS-CAP-55", "ATLAS-CAP-65", "ATLAS-CAP-66", "ATLAS-CAP-73"]
+
+[[epic]]
+id = 53
+slug = "epic-atlas-s-rows-a-lapsed-blocker-held-close"
+title = "Atlas's rows a lapsed blocker held close (spec-pyforge-atlas CAP-43, CAP-54, CAP-55, CAP-73)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date (the rows a lapsed blocker held close) on the operator rulings of 2026-11-25: \"All 22 rows\", and, on `DW-atlas-46-1-7`, \"Layout-free URN\"."
+covers = ["ATLAS-CAP-43", "ATLAS-CAP-54", "ATLAS-CAP-55", "ATLAS-CAP-73"]
+
+[[epic]]
+id = 54
+slug = "epic-atlas-s-exit-codes-are-held-to-their-declared-do"
+title = "Atlas's exit codes are held to their declared domain, and its status page reads the tracked ledger (spec-pyforge-steward:CAP-184; spec-pyforge-atlas CAP-69)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: \"rederive the open convention gaps and fix them all\", then, on the list of those that need no further ruling, \"Yes, start them\"."
+covers = ["ATLAS-CAP-69", "ATLAS-CAP-8"]
+
+[[epic]]
+id = 55
+slug = "epic-the-sample-s-skill-description-finding-reaches-a"
+title = "The sample's skill-description finding reaches atlas (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = []
+
+[[epic]]
+id = 56
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 57
+slug = "epic-the-kedro-viz-prototype-mirror-retires"
+title = "The kedro-viz prototype mirror retires"
+description = "Minted 2026-12-03 from the station Dream's entry of the same date, \"The kedro-viz prototype mirror retires\", on the operator's ruling of that day (\"the stale kedro-viz prototype mirror can be deleted, its outdated and was a temporary prototype -- no longer needed, its dead weight\")."
+covers = ["ATLAS-CAP-62"]
+
+[[epic]]
+id = 58
+slug = "epic-atlas-s-converted-history-passes-v7-s-rules"
+title = "Atlas's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"atlas's converted history passes v7's rules\", on the operator's rulings of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\"): (am) 'Judge everything by v7 rules', (an) 'Rewrite until clean', (au) 'After the merge; gates flip when clean (Recommended)' and (bf) 'Confirm all seven (Recommended)', which confirms as written \"The history rewrite runs station by station through the v7 dispatch, as its own Epics on main.\" The Epic realizes `spec-pyforge-steward:CAP-200` (converted history is rewritten until it passes v7's rules), which steward's lane mints in the same change."
+covers = []

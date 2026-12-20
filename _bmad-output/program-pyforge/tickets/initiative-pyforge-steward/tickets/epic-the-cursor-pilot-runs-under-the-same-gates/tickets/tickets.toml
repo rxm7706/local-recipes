@@ -1,0 +1,75 @@
+# One [[entry]] per `### Story 156.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "steward preflight prove-row proves a fixed row's test fails without its fix"
+description = "one command that shows a fixed row's test fails with its fix reverted and passes with it"
+verify = "it exits 0 only for fail-without and pass-with; 1, naming the row and the half that failed, for a test that passes without its fix or passes on `origin/main`; 2 for a row it cannot judge"
+covers = ["STEWRD-CAP-186"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix"
+notes = ["needs: doctor:77.2"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "a full green preflight posts its receipt and CI requires it"
+description = "proof on the PR that a full preflight passed on its head"
+verify = "a faked `gh` shows a green full run on a clean tree posting once on the exact `HEAD`, a run whose `HEAD` is not yet on `origin` (the faked `gh` answering 422) posting once after the faked push lands, `receipt post` refusing a SHA no green full run recorded, and a touched run, a red run, a dirty tree and `PYFORGE_PREFLIGHT_SKIP=1` posting nothing; with a fake clock the step's script exits 0 when th"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-183"]
+after = ["155.1", "155.2"]
+hitl = false
+risk = "low"
+v6_key = "156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it"
+
+[[entry]]
+id = 3
+type = "story"
+title = "a pin test keeps the mcp_client fixture module-scoped"
+description = "a test that fails if I change the fixture's scope the way the triage once recommended"
+verify = "the test fails when the scope is changed to `function` and passes on the module scope"
+covers = ["STEWRD-CAP-69"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped"
+
+[[entry]]
+id = 4
+type = "story"
+title = "platform-ci-local reclaims a Postgres left by an older preflight scratch"
+description = "the next run to reclaim the Postgres the old scratch left on the port"
+verify = "a unit test with a planted leftover under an older scratch dir shows it reclaimed and the run started, and one whose `-D` lies elsewhere is still refused"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch"
+
+[[entry]]
+id = 5
+type = "story"
+title = "the session hook covers Cursor's before-tool events and fails closed on a payload it does not know"
+description = "Cursor's edits and MCP calls denied before they land, and any payload the hook does not know denied, not allowed"
+verify = "the hook's tests deny a Cursor `preToolUse` Write, StrReplace or Delete on a governed path, a Cursor `preToolUse` MCP call of a `conda_forge_server` submission tool without `dry_run`, a Cursor-shaped imported-hook payload on a gated tool and an unknown payload on a gated tool, each naming the hook, and allow the same tools on an ungoverned path"
+covers = ["STEWRD-CAP-165", "MARSHL-CAP-306"]
+after = ["155.2", "155.5"]
+hitl = false
+risk = "low"
+v6_key = "156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know"
+notes = ["needs: marshal:135.1"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "a tracked Cursor MCP config lists no submission tool"
+description = "the conda-forge MCP server available without its submission tools"
+verify = "a meta-test reds the file when it names a submission tool or carries an absolute or home-directory path, and when it is tracked while marshal's packaged Cursor profile has no `hook_live_verified` evidence naming an MCP submission denial"
+covers = ["STEWRD-CAP-165", "MASON-CAP-25"]
+after = ["156.5"]
+hitl = false
+risk = "low"
+v6_key = "156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool"

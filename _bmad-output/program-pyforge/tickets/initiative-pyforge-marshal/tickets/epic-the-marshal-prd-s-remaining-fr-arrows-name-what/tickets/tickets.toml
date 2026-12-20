@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 106.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every marshal seed-installer FR names the capability that realizes it"
+description = "every FR-66..FR-127 bullet to carry an arrow naming the capability, or the constraint, that realizes it"
+verify = "each of the 62 bullets carries the arrow in the spec-pyforge-marshal memlog's 2026-10-25 table for Story 106.1, every cited CAP exists, and every cited constraint is a bullet of the Spec's Constraints"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "106-1-every-marshal-seed-installer-fr-names-the-capability-that-realizes-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "FR-144..FR-147 trace to the capabilities the fold dropped"
+description = "FR-144..FR-147 to cite capabilities the Spec carries"
+verify = "`spec-pyforge-marshal` declares CAP-293..CAP-296 with the memlog decision's text, FR-144..FR-147 cite them one to one, each is classified in the capability ledger, and `DW-marshal-105-1` reads closed"
+covers = ["MARSHL-CAP-293", "MARSHL-CAP-294", "MARSHL-CAP-295", "MARSHL-CAP-296", "MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168", "MARSHL-REQ-169"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "106-2-fr-144-to-fr-147-trace-to-the-capabilities-the-fold-dropped"

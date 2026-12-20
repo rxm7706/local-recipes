@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Chain-completeness audit mode extends layer-presence into full CAP-3 coverage"
+description = "the audit additionally"
+verify = "the audit additionally"
+covers = ["MARSHL-REQ-192"]
+after = ["17.3"]
+hitl = false
+risk = "low"
+v6_key = "21-1-chain-completeness-audit-mode-extends-layer-presence-into-full-cap-3-coverage"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Orchestrated chain regeneration"
+description = "`bmad-spec` →"
+verify = "`bmad-spec` →"
+covers = ["MARSHL-REQ-192"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-2-orchestrated-chain-regeneration"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Code-status preservation"
+description = "re-running the regeneration"
+verify = "re-running the regeneration"
+covers = ["MARSHL-REQ-192"]
+after = ["21.2"]
+hitl = false
+risk = "low"
+v6_key = "21-3-code-status-preservation"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Orphan detection with review-gated cleanup"
+description = "artifacts the regenerated chain no longer references"
+verify = "artifacts the regenerated chain no longer references"
+covers = ["MARSHL-REQ-192"]
+after = ["21.2"]
+hitl = false
+risk = "low"
+v6_key = "21-4-orphan-detection-with-review-gated-cleanup"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Configurable per-project invocation"
+description = "it runs unmodified against any of the 8"
+verify = "it runs unmodified against any of the 8"
+covers = ["MARSHL-REQ-192"]
+after = ["21.2"]
+hitl = false
+risk = "low"
+v6_key = "21-5-configurable-per-project-invocation"

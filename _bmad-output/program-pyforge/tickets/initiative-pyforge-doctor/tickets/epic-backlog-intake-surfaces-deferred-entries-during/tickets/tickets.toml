@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A drafting session surfaces matching deferred-work entries for an epic"
+description = "it scans tracked `deferred-work-ledger.md` files fleet-wide for entries whose"
+verify = "it scans tracked `deferred-work-ledger.md` files fleet-wide for entries whose"
+covers = ["DOCTOR-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-a-drafting-session-surfaces-matching-deferred-work-entries-for-an-epic"

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: freetds
+  version: "1.6.3"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://www.freetds.org/files/stable/freetds-${{ version }}.tar.gz
+  sha256: c49c3a7856afd42b29e73aaf29dba527fc2379007b7417ba89fce2df9224911b
+
+build:
+  number: 0
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - pkg-config
+    - if: unix
+      then:
+        - automake 1.17.*
+        - gettext-tools
+        - gnuconfig
+        - make
+        - libtool
+    - if: win
+      then:
+        - cmake
+        - ninja
+  host:
+    - openssl
+    - if: unix
+      then:
+        - unixodbc
+        - krb5
+    - if: not win
+      then: readline
+    - if: unix
+      then: libiconv
+    - if: win
+      then: perl
+  run:
+    - if: unix
+      then: krb5
+  run_exports:
+    - ${{ pin_subpackage('freetds') }}
+
+tests:
+  - script:
+      - tsql -C
+
+about:
+  license: LGPL-2.0-only
+  license_file: COPYING_LIB.txt
+  summary: "FreeTDS is a free implementation of Sybase's DB-Library, CT-Library, and ODBC libraries"
+  homepage: http://www.freetds.org/
+  repository: https://github.com/FreeTDS/freetds
+  documentation: http://www.freetds.org/docs.html
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: freetds
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/freetds-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:29:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - mariusvniekerk
+    - xhochy

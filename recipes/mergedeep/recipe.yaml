@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mergedeep
+  version: "1.3.4"
+  sha256: 7d44051cce4de6a870bc08642e561e9d2b0c09b261e9fb709a5489f44699f551
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/clarketm/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - mergedeep
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A deep merge function for Python
+  description: A deep merge function for Python
+  homepage: https://github.com/clarketm/mergedeep
+  repository: https://github.com/clarketm/mergedeep
+  documentation: https://github.com/clarketm/mergedeep
+
+extra:
+  recipe-maintainers:
+    - tdegeus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mergedeep
+  cfe-upstream-registry: github
+  cfe-upstream-name: mergedeep
+  cfe-purls:
+    - pkg:conda/mergedeep@${{ version }}?channel=conda-forge
+    - pkg:github/mergedeep@${{ version }}
+  cfe-upstream-repo: https://github.com/clarketm/mergedeep
+  cfe-upstream-homepage: https://github.com/clarketm/mergedeep
+  cfe-import-names: [mergedeep]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mergedeep-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:00:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

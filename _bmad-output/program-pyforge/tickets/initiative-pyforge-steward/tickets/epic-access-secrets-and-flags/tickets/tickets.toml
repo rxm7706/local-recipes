@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Revoke takes effect on the next request"
+description = "an IdP role change to apply without a re-login wait"
+verify = "the next request is denied"
+covers = ["STEWRD-REQ-31", "UNIFY-CAP-12"]
+after = ["18.2"]
+hitl = false
+risk = "low"
+v6_key = "26-1-revoke-takes-effect-on-the-next-request"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Manifests carry secret references only"
+description = "rendered Helm to contain `secretKeyRef`s and never secret values"
+verify = "it fails if a secret *value* appears"
+covers = ["STEWRD-REQ-32", "UNIFY-CAP-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-2-manifests-carry-secret-references-only"
+
+[[entry]]
+id = 3
+type = "story"
+title = "OpenFeature packages on the channel (operator gate)"
+description = "flag libraries from conda-forge"
+verify = "S-26.4 may start"
+covers = ["STEWRD-REQ-33", "UNIFY-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-3-openfeature-packages-on-the-channel-operator-gate"
+
+[[entry]]
+id = 4
+type = "story"
+title = "One flag flips three surfaces without a redeploy"
+description = "to change one JSON flag and see Django, MCP, and CLI obey"
+verify = "all three surfaces observe it with no egress"
+covers = ["STEWRD-REQ-34", "UNIFY-CAP-13"]
+after = ["26.3"]
+hitl = false
+risk = "low"
+v6_key = "26-4-one-flag-flips-three-surfaces-without-a-redeploy"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The flag provider follows langflow onto protobuf 7"
+description = "the OpenFeature flagd provider on the protobuf-7 build"
+verify = "it selects `openfeature-provider-flagd` >=0.5.2 (the protobuf-7 build) and the 26.3 policy test asserts `>=0.5.2` instead of `>=0.5.0,<0.5.1`"
+covers = ["STEWRD-REQ-33", "UNIFY-CAP-13"]
+after = ["26.3"]
+hitl = false
+risk = "low"
+v6_key = "26-5-the-flag-provider-follows-langflow-onto-protobuf-7"

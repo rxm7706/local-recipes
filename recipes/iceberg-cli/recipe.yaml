@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: iceberg-cli
+  version: 0.1.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/iceberg_cli-${{ version }}.tar.gz
+  sha256: a911d81b03b28a849f4f7c7805ea7d18a1ca483f744b11dd18895830a2acff16
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - iceberg = iceberg_cli.main:cli
+
+requirements:
+  host:
+    - python >=3.8
+    - setuptools >=61.0
+    - pip
+  run:
+    - python >=3.8
+    - pyiceberg >=0.8.0
+    - click >=8.1.0
+    - rich >=13.0.0
+    - ruamel.yaml >=0.17.0
+
+tests:
+  - python:
+      imports:
+        - iceberg_cli
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+    script:
+      - iceberg --help
+
+about:
+  summary: A CLI for Iceberg REST Catalogs leveraging PyIceberg and DataFusion
+  license: Unlicense
+  license_file: PLEASE_ADD_LICENSE_FILE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: iceberg-cli
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: iceberg-cli
+  cfe-purls:
+    - pkg:conda/iceberg-cli@${{ version }}?channel=conda-forge
+    - pkg:pypi/iceberg-cli@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: none
+  cfe-import-names: [iceberg_cli]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

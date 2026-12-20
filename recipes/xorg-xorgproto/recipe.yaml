@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2025.1"
+  am_version: "1.15"
+
+package:
+  name: xorg-xorgproto
+  version: ${{ version }}
+
+source:
+  url: https://www.x.org/releases/individual/proto/xorgproto-${{ version }}.tar.xz
+  sha256: 56898c716c0578df8a2d828c9c3e5c528277705c0484381a81960fe1a67668e8
+  patches:
+    - 0002-windows-none-header-guard.patch
+    - if: win
+      then:
+        - 0001-windows-fds-bits.patch
+
+build:
+  number: 3
+  script:
+    - if: win
+      then: build.bat
+      else: build.sh
+
+requirements:
+  build:
+    - python 3.13.*
+    - if: win
+      then:
+        - m2-autoconf
+        - m2-automake${{ am_version }}
+        - m2-libtool
+        - m2-pkg-config
+        - m2-base
+        - m2-make
+        - if: target_platform == "win-arm64"
+          then:
+            - ${{ m2w64_c_compiler }}_win-64 ${{ m2w64_c_compiler_version }}.*
+            - ${{ m2w64_c_stdlib }}_win-64 ${{ m2w64_c_stdlib_version }}.*
+        - if: target_platform != "win-arm64"
+          then:
+            - ${{ compiler('m2w64_c') }}
+            - ${{ stdlib('m2w64_c') }}
+      else:
+        - pkg-config
+        - gnuconfig
+        - make
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+  host:
+    - xorg-util-macros
+  ignore_run_exports:
+    from_package:
+      - if: target_platform == "win-arm64"
+        then: ${{ m2w64_c_compiler }}_win-64
+      - if: target_platform == "win-arm64"
+        then: ${{ m2w64_c_stdlib }}_win-64
+
+tests:
+  - package_contents:
+      include:
+        - X11/extensions/damageproto.h
+  - files:
+      recipe:
+        - test_xwindows_none.c
+        - test_xwinsock_none.c
+    requirements:
+      run:
+        - if: win
+          then: ${{ compiler('c') }}
+    script:
+      - if: win
+        then:
+          - call %CC% /nologo /W4 /DWIN32 /c /I"%LIBRARY_INC%" test_xwindows_none.c /Fo:test_xwindows_none.obj
+          - if errorlevel 1 exit /b 1
+          - call %CC% /nologo /W4 /DWIN32 /c /I"%LIBRARY_INC%" test_xwinsock_none.c /Fo:test_xwinsock_none.obj
+          - if errorlevel 1 exit /b 1
+
+about:
+  homepage: https://www.x.org/
+  license: MIT
+  license_file: licenses/
+  summary: X.org protocol headers
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: xorg-xorgproto
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xorg-xorgproto-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - pkgw

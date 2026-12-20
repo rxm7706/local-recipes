@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 53.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every page carries the one header, and dark is the default"
+description = "the same header on every page, with the menu, search and the theme toggle, and dark when I have chosen nothing"
+verify = "every HTML page the site serves, redirect stubs and authored twins excepted, holds the one header (`data-pf-header`) with the registry's menu grouped by section, the search control and the theme toggle, one `<main>` and a skip link; a page with no stored theme resolves to dark; each door on the home carries its registry description; and sidebar groups other than the current page's start closed"
+covers = ["HERALD-CAP-63", "HERALD-REQ-51"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "53-1-every-page-carries-the-one-header-and-dark-is-the-default"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every page reads at phone width and names itself"
+description = "the status tables to fit my screen and every page, frame and date to say what it is"
+verify = "the status and CI pages fit a 375 px viewport, every `<time>` prints a readable date with the ISO form in `datetime`, every gallery `iframe` has a title, every viewer page an `h1`, every page a `meta name=\"description\"`, and no sidebar label or status badge prints a story id"
+covers = ["HERALD-CAP-63", "HERALD-REQ-52"]
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-2-every-page-reads-at-phone-width-and-names-itself"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Kedro-Viz opens under the site header, with a way back"
+description = "the pipeline graph under the same header as every other page"
+verify = "`herald/pipelines/index.html` carries the one header, a `<main>`, an `h1` and a skip link, frames `dashboard/kedro-viz/` and links the app by itself; the menu, the home's door, the sidebar and the overview's tile open that page; the export's own files are byte for byte what was mounted; every other page mounted under `dashboard/` carries the header; and `pages-check` names an export mounted with n"
+covers = ["HERALD-CAP-63", "HERALD-REQ-51"]
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-3-kedro-viz-opens-under-the-site-header-with-a-way-back"

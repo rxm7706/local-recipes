@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.34.3"
+
+package:
+  name: google-cloud-firestore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-firestore/google_cloud_firestore-${{ version }}.tar.gz
+  sha256: d4f28bd3781893da22415a32f1bd70ae5f4c6dfa9638585eed6121007813caff
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.25.0
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - google-cloud-core <3.0.0,>=2.0.0
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.26.1
+    - protobuf <8.0.0,>=6.33.5
+
+    - google-api-core-grpc
+tests:
+  - python:
+      imports:
+        - google.cloud.firestore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-firestore
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Firestore API client library
+  description: |
+    Google Cloud Firestore API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - mitchellsuter
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-firestore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-firestore
+  cfe-purls:
+    - pkg:conda/google-cloud-firestore@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-firestore@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-firestore
+  cfe-import-names: [google.cloud.firestore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-firestore-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:13:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:24:11Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:56:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-api-core-grpc -google-api-core; run pin protobuf (protobuf <8.0.0,>=6.33.5 vs protobuf >=6.33.5,<8.0.0))
+####

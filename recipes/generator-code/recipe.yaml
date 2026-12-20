@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.18"
+
+package:
+  name: generator-code
+  version: ${{ version }}
+
+source:
+  url: https://registry.npmjs.org/generator-code/-/generator-code-1.11.18.tgz
+  sha256: 4845bc33c3642871b03968f957796aebba75236f4c8be2d2b5030807af40ed65
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  build:
+    - nodejs
+    - pnpm
+    - pnpm-licenses
+  run:
+    - nodejs
+    - yo
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -d "${PREFIX}/lib/node_modules/generator-code"
+          - test -f "${PREFIX}/lib/node_modules/generator-code/package.json"
+      - if: win
+        then:
+          - if not exist "%PREFIX%\lib\node_modules\generator-code\package.json" exit 1
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+    - third-party-licenses.txt
+  summary: Yeoman generator for Visual Studio Code extensions.
+  description: |
+    We have written a Yeoman generator to help get you started. We plan to add templates for most extension/customization types into this.
+  homepage: http://code.visualstudio.com
+  documentation: http://code.visualstudio.com
+  repository: https://github.com/Microsoft/vscode-generator-code
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: generator-code
+  cfe-upstream-registry: npm
+  cfe-upstream-name: vscode-generator-code
+  cfe-purls:
+    - pkg:conda/generator-code@${{ version }}?channel=conda-forge
+    - pkg:npm/vscode-generator-code@${{ version }}
+  cfe-upstream-repo: https://github.com/Microsoft/vscode-generator-code
+  cfe-upstream-homepage: http://code.visualstudio.com
+  cfe-import-names: []
+  cfe-source-kind: npm-registry-tarball
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

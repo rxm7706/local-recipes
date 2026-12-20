@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.2.366"
+
+package:
+  name: presidio-analyzer
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/presidio-analyzer/presidio_analyzer-${{ version }}.tar.gz
+  sha256: 0a83b224765cc3e796cd51aff60c62c75d8be60e8ed21aa08099da78ffbd62bf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+    - click <9.0.0,>=8.1.0
+    - numpy <2.5.0,>=1.19.0
+    - phonenumbers <10.0.0,>=9.0.28
+    - pydantic <3.0.0,>=2.12.5
+    - pyyaml <7.0.0,>=6.0.3
+    - regex >=2023.0.0
+    - spacy !=3.7.0,!=3.8.14,<4.0.0,>=3.4.4
+    - tldextract <6.0.0,>=5.3.1
+    - preshed <3.0.14
+
+tests:
+  - python:
+      imports:
+        - presidio_analyzer
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/data-privacy-stack/presidio
+  license: MIT
+  summary: Presidio Analyzer package
+  description: |
+    Presidio Analyzer package
+
+extra:
+  recipe-maintainers:
+    - phemps
+    - gulyasi
+    - julcsii
+    - geoHeil
+    - heckert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: presidio-analyzer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: presidio-analyzer
+  cfe-purls:
+    - pkg:conda/presidio-analyzer@${{ version }}?channel=conda-forge
+    - pkg:pypi/presidio-analyzer@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/data-privacy-stack/presidio
+  cfe-import-names: [presidio_analyzer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/presidio-analyzer-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.2.364
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T11:13:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:13:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:08:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

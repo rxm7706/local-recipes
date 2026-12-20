@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mysql-connector-python
+  version: "26.10.0"
+  major_minor: ${{ (version | split('.'))[:2] | join('.') }}
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/mysql/mysql-connector-python/archive/${{ version }}.tar.gz
+  sha256: 897d398484173367a7a345b38fda65e4d63988e1946dffc2f1f33ed271545123
+  patches:
+    - patches/0001-Typecast-password-to-const-char-explicitly-py3.patch
+    - patches/0002-Fix-location-for-searching-mysql-headers-and-libs-on.patch
+    - patches/0003-Fix-indentation-for-common-flags.patch
+    - patches/0004-Revert-Fix-MacOS-wheels-platform-tag.patch
+    - patches/0005-Delete-openssl-vendor-ed-libs-only-if-provided.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+    - pkg-config
+  host:
+    - python
+    - pip
+    - setuptools
+    - mysql-devel ${{ major_minor }}.*
+    - mysql-client ${{ major_minor }}.*
+    - if: linux
+      then: zlib
+  run:
+    - python
+  ignore_run_exports:
+    from_package:
+      # This is used for linking and building some tools but there is no C++ dependency on the final binaries.
+      - ${{ compiler('cxx') }}
+  run_constraints:
+    - mysql-client ${{ major_minor }}.*
+
+tests:
+  - python:
+      imports:
+        - mysql
+        - mysql.connector
+      pip_check: true
+
+about:
+  license: GPL-2.0-or-later WITH Universal-FOSS-exception-1.0
+  license_file: LICENSE.txt
+  summary: Python driver for communicating with MySQL servers
+  description: |
+    MySQL Connector/Python is a standardized database driver for Python
+    platforms and development.
+  homepage: https://dev.mysql.com/doc/connector-python/en/
+  repository: https://github.com/mysql/mysql-connector-python
+  documentation: http://dev.mysql.com/doc/connector-python/en/index.html
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+    - nehaljwani
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mysql-connector-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mysql-connector-python
+  cfe-purls:
+    - pkg:conda/mysql-connector-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/mysql-connector-python@${{ version }}
+  cfe-upstream-repo: https://dev.mysql.com/doc/connector-python/en/
+  cfe-upstream-homepage: https://dev.mysql.com/doc/connector-python/en/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mysql-connector-python-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T02:59:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:59:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

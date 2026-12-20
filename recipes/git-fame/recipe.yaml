@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.2.1"
+
+package:
+  name: git-fame
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/git-fame/git_fame-${{ version }}.tar.gz
+  sha256: 4d37124614c5263ab42d95a43ba167705773ef01a5ed369641257a0d1f96b298
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+    - setuptools-scm
+    - toml
+  run:
+    - python >=${{ python_min }}
+    - argopt >=0.3.5
+    - shtab
+    - tabulate
+    - tqdm >=4.44.0
+
+    - pyyaml
+tests:
+  - python:
+      imports:
+        - gitfame
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/git-fame/
+  license: MPL-2.0
+  summary: Pretty-print `git` repository collaborators sorted by contributions
+  description: |
+    Pretty-print `git` repository collaborators sorted by contributions
+
+extra:
+  recipe-maintainers:
+    - casperdcl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-fame
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: git-fame
+  cfe-purls:
+    - pkg:conda/git-fame@${{ version }}?channel=conda-forge
+    - pkg:pypi/git-fame@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/git-fame/
+  cfe-import-names: [gitfame]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/git-fame-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T03:05:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:32:07Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:28:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm +toml; run +pyyaml)
+####

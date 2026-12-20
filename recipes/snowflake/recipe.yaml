@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.15.0"
+
+package:
+  name: snowflake
+  version: ${{ version }}
+
+source:
+  # The sdist can't be built: its pyproject.toml loads a metadata hook from
+  # upstream's monorepo (../../scripts/hatch_hooks.py) that the sdist doesn't
+  # ship, so install the wheel instead. It holds only package metadata.
+  url: https://files.pythonhosted.org/packages/py3/s/snowflake/snowflake-${{ version }}-py3-none-any.whl
+  sha256: 43203bc66cc615ffacb6768ccfdc1b47982a1ff63dd19c0e24fda2290513e809
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -c "import zipfile; zipfile.ZipFile('snowflake-${{ version }}-py3-none-any.whl').extract('snowflake-${{ version }}.dist-info/licenses/LICENSE')"
+    - ${{ PYTHON }} -m pip install snowflake-${{ version }}-py3-none-any.whl -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    # Upstream pins snowflake.core to its own version exactly.
+    - snowflake.core ==${{ version }}
+    - snowflake-legacy
+
+tests:
+  - package_contents:
+      files:
+        - "**/site-packages/snowflake-${{ version }}.dist-info/METADATA"
+  - python:
+      imports:
+        - snowflake.core
+        - snowflake._legacy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/snowflake/
+  documentation: https://docs.snowflake.com/en/developer-guide/snowflake-python-api/snowflake-python-overview
+  summary: Snowflake Python API
+  description: |
+    Metapackage for the Snowflake Python API: installs snowflake.core, the
+    library for managing Snowflake resources from Python, together with
+    snowflake-legacy, which keeps the old snowflake-uuid functions
+    importable from the `snowflake` namespace.
+  license: Apache-2.0
+  license_file: snowflake-${{ version }}.dist-info/licenses/LICENSE
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: snowflake
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: snowflake
+  cfe-purls:
+    - pkg:conda/snowflake@${{ version }}?channel=conda-forge
+    - pkg:pypi/snowflake@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/snowflake/
+  cfe-upstream-homepage: https://pypi.org/project/snowflake/
+  cfe-import-names: [snowflake.core, snowflake._legacy]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:28:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

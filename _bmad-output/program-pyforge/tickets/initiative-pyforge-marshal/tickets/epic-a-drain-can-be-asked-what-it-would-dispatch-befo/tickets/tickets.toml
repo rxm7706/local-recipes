@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 65.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A drain plan reports every refusal it can decide before launch"
+description = "to ask it, before it launches anything, which story each station would dispatch next and every refusal it can already see"
+verify = "it names 44.4 as the next story with `MRS-DRAINPLAN-001` findings for the `MRS-GATE-010` binding refusal and the"
+covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "65-1-a-drain-plan-reports-every-refusal-it-can-decide-before-launch"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A story whose spec cannot bind is refused before a session is spent"
+description = "`dispatch_once` to refuse a story whose tracked spec cannot bind before it provisions anything"
+verify = "it returns `MRS-DISP-050` naming `MRS-GATE-010`, adds no worktree, launches no harness and creates no run directory, and"
+covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
+after = ["65.1"]
+hitl = false
+risk = "low"
+v6_key = "65-2-a-story-whose-spec-cannot-bind-is-refused-before-a-session-is-spent"

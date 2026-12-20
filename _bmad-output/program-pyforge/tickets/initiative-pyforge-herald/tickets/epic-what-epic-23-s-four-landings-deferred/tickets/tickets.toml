@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The windowed Design read never loops on a stalled window"
+description = "a fake transport returning the same `(last_line, total_lines)` pair twice raises that error on the second window, and every existing live-shaped fixture (the 3377-line and 136,293-byte pulls) still pages to completion byte-exact"
+verify = "a fake transport returning the same `(last_line, total_lines)` pair twice raises that error on the second window, and every existing live-shaped fixture (the 3377-line and 136,293-byte pulls) still pages to completion byte-exact"
+covers = ["HERALD-CAP-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-the-windowed-design-read-never-loops-on-a-stalled-window"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The docsite has a PR gate"
+description = "a fixture regression (a family-page template with an unrendered Jinja tag) reds the lane and `main` is green, `pr-preflight` predicts the lane, and `dashboard.yml` is still the only `deploy-pages` caller"
+verify = "a fixture regression (a family-page template with an unrendered Jinja tag) reds the lane and `main` is green, `pr-preflight` predicts the lane, and `dashboard.yml` is still the only `deploy-pages` caller"
+covers = ["HERALD-CAP-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-2-the-docsite-has-a-pr-gate"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The second `sync-all` run is proven unchanged on a real deck"
+description = "the second report is all-`unchanged` with zero git writes and zero Design writes, the artifacts are recorded, and the surface is catalogued as live-proof-only so a static pass never claims it"
+verify = "the second report is all-`unchanged` with zero git writes and zero Design writes, the artifacts are recorded, and the surface is catalogued as live-proof-only so a static pass never claims it"
+covers = ["DOCTOR-CAP-77"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-3-the-second-sync-all-run-is-proven-unchanged-on-a-real-deck"

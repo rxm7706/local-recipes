@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.0"
+
+package:
+  name: elephant-goldfish-model
+  version: ${{ version }}
+
+source:
+  url: https://github.com/google/elephant-goldfish-model/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 3b5acf3e6a8056fdb3187fc099a6f13e61d10276eba2a2a4da2d1695a2b1890a
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - python scripts/pack_plugin.py --target claude --output ${{ PREFIX }}/share/elephant-goldfish-model
+    - python scripts/pack_plugin.py --target openai --output ${{ PREFIX }}/share/elephant-goldfish-model
+
+requirements:
+  build:
+    - python ${{ python_min }}.*
+
+tests:
+  - package_contents:
+      files:
+        - share/elephant-goldfish-model/egm-claude/.claude-plugin/plugin.json
+        - share/elephant-goldfish-model/egm-claude/skills/egm-review/SKILL.md
+        - share/elephant-goldfish-model/egm-claude/agents/design_critic.md
+        - share/elephant-goldfish-model/egm-claude.zip
+        - share/elephant-goldfish-model/egm-openai/.codex-plugin/plugin.json
+        - share/elephant-goldfish-model/egm-openai/skills/egm-review/SKILL.md
+        - share/elephant-goldfish-model/egm-openai.zip
+
+about:
+  homepage: https://egm.dev
+  repository: https://github.com/google/elephant-goldfish-model
+  documentation: https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md
+  summary: Plugin for designing and reviewing software with AI coding agents
+  description: |
+    Elephant-Goldfish Model (EGM) is a plugin for AI coding agents. The
+    Elephant drafts a specification with your project context; Goldfish
+    reviewers check it with fresh eyes. This package installs the Claude Code
+    and OpenAI runtime bundles under $PREFIX/share/elephant-goldfish-model.
+    Load it in Claude Code with
+    `claude --plugin-dir $CONDA_PREFIX/share/elephant-goldfish-model/egm-claude`.
+    Not an officially supported Google product.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: elephant-goldfish-model
+  cfe-upstream-registry: github
+  cfe-upstream-name: elephant-goldfish-model
+  cfe-purls:
+    - pkg:conda/elephant-goldfish-model@${{ version }}?channel=conda-forge
+    - pkg:github/elephant-goldfish-model@${{ version }}
+  cfe-upstream-repo: https://github.com/google/elephant-goldfish-model
+  cfe-upstream-homepage: https://egm.dev
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:20:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

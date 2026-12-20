@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 145.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The preflight runs a suite whole when its coverage gate only judges reports"
+description = "the station's suite lane to run whole when its coverage gate only judges reports"
+verify = "the suite lane is not reduced and its journal names the reason, before any gate plan is asked for; a gate without `--report` is reduced as before; and a test fails when a station gate in `pixi.toml` stops carrying `--report`"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "145-1-the-preflight-runs-a-suite-whole-when-its-coverage-gate-only-judges-reports"

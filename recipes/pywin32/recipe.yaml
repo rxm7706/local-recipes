@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "312"
+
+package:
+  name: pywin32
+  version: ${{ version }}
+
+source:
+  url: https://github.com/mhammond/pywin32/archive/b${{ version }}.tar.gz
+  sha256: 71d959a9f18cf86001e5dca1e30d5046c187eabbb08112cb6ff01e04689f6f7b
+  patches:
+    - 0001-conda-forge-fixes.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - if: win and python_impl != 'pypy'
+      then:
+        - ${{ compiler("c") }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler("cxx") }}
+  host:
+    - python
+    - if: win and python_impl != 'pypy'
+      then:
+        - pip
+        - setuptools
+  run:
+    - python
+
+tests:
+  - files:
+      recipe:
+        - run_test.py
+    requirements:
+      run:
+        - python
+    script:
+      - python run_test.py
+
+about:
+  license: PSF-2.0
+  license_file: pythonwin/License.txt
+  summary: Python extensions for Windows
+  description: |
+    A set of extension modules that provides access to many of the Windows API functions.
+  homepage: https://github.com/mhammond/pywin32
+  repository: https://github.com/mhammond/pywin32
+
+extra:
+  recipe-maintainers:
+    - mingwandroid
+    - nicoddemus
+    - carlodri
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pywin32
+  cfe-upstream-registry: github
+  cfe-upstream-name: pywin32
+  cfe-purls:
+    - pkg:conda/pywin32@${{ version }}?channel=conda-forge
+    - pkg:github/pywin32@${{ version }}
+  cfe-upstream-repo: https://github.com/mhammond/pywin32
+  cfe-upstream-homepage: https://github.com/mhammond/pywin32
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pywin32-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:13:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "ffccaa03bde07b4cee1bfca293286a6209dbdceb0ad68de98bb1b25225571ae6",
+      "source": "presentations/pyforge-atlas/project/PyForge Atlas Infographic standalone.html",
+      "url": "https://claude.ai/artifact/MfG7U95abk92RtZkicd7Hw",
+      "version": "1795945147-a2d4"
+    }
+  ]
+}

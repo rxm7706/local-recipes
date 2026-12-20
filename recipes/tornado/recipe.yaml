@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.6.2"
+
+package:
+  name: tornado
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tornado/tornado-${{ version }}.tar.gz
+  sha256: 1e33a35c0c4add27f741305ba03a8730db5d15d2198c7bb85101843822bd1595
+
+build:
+  number: 0
+  skip: match(python, "<3.8")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - setuptools
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - tornado
+        - tornado.platform
+        - tornado.test
+        - tornado.gen
+        - tornado.netutil
+      pip_check: true
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A Python web framework and asynchronous networking library, originally developed at FriendFeed.
+  description: |
+    Tornado is a Python web framework and asynchronous networking library.
+    By using non-blocking network I/O, Tornado can scale to tens of thousands
+    of open connections, making it ideal for long polling, WebSockets, and
+    other applications that require a long-lived connection to each user.
+  homepage: https://www.tornadoweb.org/
+  repository: https://github.com/tornadoweb/tornado
+  documentation: https://www.tornadoweb.org/en/stable/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - pelson
+    - ocefpaf
+    - mgorny
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tornado
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tornado
+  cfe-purls:
+    - pkg:conda/tornado@${{ version }}?channel=conda-forge
+    - pkg:pypi/tornado@${{ version }}
+  cfe-upstream-repo: https://www.tornadoweb.org/
+  cfe-upstream-homepage: https://www.tornadoweb.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tornado-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T23:52:48Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:54:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 6.5.8 -> 6.6.2; maintainers added: mgorny, rxm7706
+####

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pycm
+  version: 7.5.8
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: http://software.igwn.org/lscsoft/source/${{ name }}-${{ version }}.tar.gz
+  sha256: 1d0acc7e5f05043a4819964bfc17b67c26f9d22d9eb2b72e9a121cfa34135bce
+  patches:
+    - 0001-Use-IS_WRITABLE-unary-test.patch
+
+build:
+  number: 2
+  skip: not linux
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - cmake >=3.29.0
+    - ctypesgen >=1.0.2
+    - make
+    - pkg-config
+  host:
+    - cm >=10.3.4
+    - ctypesgen >=1.0.2
+    - python
+  run:
+    - cm >=10.3.4
+    - python
+
+tests:
+  - python:
+      imports:
+        - PyCm
+      pip_check: false
+
+about:
+  summary: Python binding for the Cm Library
+  homepage: https://git.ligo.org/virgo/virgoapp/PyCm
+  repository: https://git.ligo.org/virgo/virgoapp/PyCm
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - duncanmmacleod
+    - erinelizabethseder-virgo
+    - fcarbogn
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pycm
+  cfe-upstream-registry: generic
+  cfe-upstream-name: pycm
+  cfe-purls:
+    - pkg:conda/pycm@${{ version }}?channel=conda-forge
+    - pkg:generic/pycm@${{ version }}
+  cfe-upstream-repo: https://git.ligo.org/virgo/virgoapp/PyCm
+  cfe-upstream-homepage: https://git.ligo.org/virgo/virgoapp/PyCm
+  cfe-import-names: [PyCm]
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

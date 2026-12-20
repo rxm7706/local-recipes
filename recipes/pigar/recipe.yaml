@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pigar
+  version: "2.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pigar/pigar-${{ version }}.tar.gz
+  sha256: 870f43fc6da703fd9c62ed1a7f4a81ceb4e0336cce60be4c16bd7c3ebfe9f95b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - pigar = pigar.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=69.0
+    - wheel
+    - pip
+  run:
+    - cryptography
+    - docutils
+    - pyopenssl
+    - sphinx
+    - python >=${{ python_min }}
+    - click >=8.1
+    - nbformat >=5.7
+    - aiohttp >=3.9
+    - colorama
+
+tests:
+  - python:
+      imports:
+        - pigar
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pigar --help
+
+about:
+  summary: A tool to generate requirements.txt for Python project.
+  license: MIT AND BSD-3-Clause
+  license_file:
+    - LICENSE
+    - pigar/_vendor/pip/LICENSE.txt
+  homepage: https://github.com/damnever/pigar
+  repository: https://github.com/damnever/pigar
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pigar
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pigar
+  cfe-upstream-homepage: https://github.com/damnever/pigar
+  cfe-import-names: [pigar]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pigar-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:17:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

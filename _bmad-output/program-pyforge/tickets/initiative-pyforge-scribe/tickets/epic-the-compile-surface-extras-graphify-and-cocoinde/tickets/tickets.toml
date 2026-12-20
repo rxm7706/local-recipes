@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The graphify ingest extra and its move-list verbs"
+description = "graphifyy bound as an optional `compile_surface` extra with report verbs"
+verify = "behavior is identical to today's six builtins"
+covers = []
+after = ["4.1"]
+hitl = false
+risk = "low"
+v6_key = "6-1-the-graphify-ingest-extra-and-its-move-list-verbs"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The cocoindex incremental ingest extra"
+description = "cocoindex bound as an optional `compile_surface` extra that recomputes only what changed"
+verify = "behavior is unchanged"
+covers = []
+after = ["6.1"]
+hitl = false
+risk = "low"
+v6_key = "6-2-the-cocoindex-incremental-ingest-extra"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The graph-node staleness flag"
+description = "compile_graph to flag a node `stale: true` when its source has moved since compile with no declared supersession"
+verify = "the node is flagged `stale: true`"
+covers = []
+after = ["2.3"]
+hitl = false
+risk = "low"
+v6_key = "6-3-the-graph-node-staleness-flag"

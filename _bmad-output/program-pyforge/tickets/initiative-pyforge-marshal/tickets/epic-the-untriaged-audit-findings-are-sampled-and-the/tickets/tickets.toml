@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 129.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A sample of the 2026-11-05 audit's untriaged findings is triaged and recorded"
+description = "a stratified sample checked against the current tree, with the accept rate it implies"
+verify = "the research file records every sampled finding's verdict, severity after triage and recommendation, the accept rate by reviewer severity, and a recommendation on the remaining 858"
+covers = ["MARSHL-CAP-302"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The 27 reviewed legacy twins are marked in the promote manifest"
+description = "each twin's row reviewed and marked before my `--push-reviewed` run"
+verify = "the 27 rows read `reviewed: true` and nothing else in the manifest moves"
+covers = ["MARSHL-CAP-287"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest"

@@ -1,0 +1,38 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden publishes the PR-gate hook book"
+description = "named PR-gate hook points on the shared registration API"
+verify = "Warden documents hook specs for scan / aggregate / verdict (or equivalent named points)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-warden-publishes-the-pr-gate-hook-book"
+notes = ["needs: steward:32.1"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Current scanners become optional plugins"
+description = "today's engines and commercial scanners as plugins"
+verify = "each registers as a plugin; today's set is the default plugin bundle"
+covers = []
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-2-current-scanners-become-optional-plugins"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Default Warden stays green without Checkmarx"
+description = "a default Warden invocation to pass when no named commercial scanner is installed"
+verify = "the process is green unless Warden's own engines fail"
+covers = []
+after = ["9.2"]
+hitl = false
+risk = "low"
+v6_key = "9-3-default-warden-stays-green-without-checkmarx"

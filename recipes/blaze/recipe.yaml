@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: blaze
+  version: "0.11.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/blaze/blaze/archive/${{ version }}.tar.gz
+  sha256: 9c3725759d20ecf164b38c125a0417c2d294f0fa657367c92748bcd312c3af1c
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  script: python setup.py install --single-version-externally-managed --record record.txt
+  python:
+    entry_points:
+      - blaze-server = blaze.server.spider:_main
+
+requirements:
+  build:
+    - python
+    - setuptools
+    - if: match(python, ">=2,<3")
+      then: contextlib2
+    - dask
+    - flask >=0.10.1
+    - flask-cors
+    - odo >=0.5.0
+    - datashape >=0.5.3
+    - psutil
+    - sqlalchemy >=0.8.0
+    - toolz
+  run:
+    - python
+    - if: match(python, ">=2,<3")
+      then: contextlib2
+    - cytoolz
+    - dask
+    - flask >=0.10.1
+    - flask-cors
+    - h5py
+    - numba
+    - odo >=0.5.0
+    - datashape >=0.5.3
+    - psutil
+    - pytables >=3.0.0
+    - pyyaml
+    - requests
+    - sqlalchemy >=0.8.0
+
+tests:
+  - python:
+      imports:
+        - blaze
+        - blaze.compute
+        - blaze.expr
+        - blaze.tests
+      pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: NumPy and Pandas interface to big data
+  description: |
+    Blaze Ecosystem provides Python users high-level access to efficient
+    computation on inconveniently large data.  Blaze can refer to both a particular
+    library as well as an ecosystem of related projects that have spun off of Blaze
+    development.
+  homepage: http://blaze.pydata.org
+  repository: https://github.com/blaze/blaze
+  documentation: http://blaze.readthedocs.io/en/latest/index.html
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: blaze
+  cfe-upstream-registry: github
+  cfe-upstream-name: blaze
+  cfe-purls:
+    - pkg:conda/blaze@${{ version }}?channel=conda-forge
+    - pkg:github/blaze@${{ version }}
+  cfe-upstream-repo: https://github.com/blaze/blaze
+  cfe-upstream-homepage: http://blaze.pydata.org
+  cfe-import-names: [blaze, blaze.compute, blaze.expr, blaze.tests]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_impl: cpython
+  name: prophet
+  version: "1.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: a630cd54bbd06d017ef9bb7d7f66069ff33dbb1b255a91c3f43d717cc473fb1b
+
+build:
+  number: 0
+  skip: python_impl == 'pypy'
+  script:
+    env:
+      PROPHET_REPACKAGE_CMDSTAN: false
+      PRECOMPILED_HEADERS: false
+    content: ${{ PYTHON }} -m pip install . -vv
+  prefix_detection:
+    ignore:
+      - bin/cmdstan/src/stan/model/model_header.hpp.gch
+      - bin/cmdstan/src/stan/model/main.d
+      - bin/cmdstan/src/cmdstan/main.d
+#  binary_has_prefix_files:
+#    - ${{ SP_DIR|replace("\\", "/") }}/stan_model/prophet_model.bin
+
+requirements:
+  host:
+    - python
+    - pip
+    - cmdstanpy >=1.0.4
+    - cmdstan >=2.37.0
+    - setuptools >=42
+    - wheel >=0.37.0
+    - importlib_resources
+    - tbb-devel
+  run:
+    - python
+    # Pin the cmdstan version
+    - cmdstan >=2.37.0
+    - cmdstanpy >=1.0.4
+    - numpy >=1.15.4
+    - matplotlib-base >=2.0.0
+    - pandas >=1.0.4
+    - holidays >=0.25.0,<1
+    - tqdm >=4.36.1
+    - importlib_resources
+
+tests:
+  - python:
+      imports:
+        - prophet
+        - prophet.tests
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - pytest
+    script:
+      - py.test -v --pyargs prophet
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Automatic Forecasting Procedure
+  description: |
+    Implements a procedure for forecasting time series data based on an
+    additive model where non-linear trends are fit with yearly, weekly, and
+    daily seasonality, plus holiday effects. It works best with time series
+    that have strong seasonal effects and several seasons of historical data.
+    Prophet is robust to missing data and shifts in the trend, and typically
+    handles outliers well.
+  homepage: https://facebook.github.io/prophet/
+  repository: https://github.com/facebook/prophet
+  documentation: https://facebook.github.io/prophet/docs/quick_start.html
+
+extra:
+  recipe-maintainers:
+    - bletham
+    - maresb
+    - WardBrian
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: prophet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: prophet
+  cfe-purls:
+    - pkg:conda/prophet@${{ version }}?channel=conda-forge
+    - pkg:pypi/prophet@${{ version }}
+  cfe-upstream-repo: https://github.com/facebook/prophet
+  cfe-upstream-homepage: https://facebook.github.io/prophet/
+  cfe-import-names: [prophet, prophet.tests]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/prophet-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:05:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

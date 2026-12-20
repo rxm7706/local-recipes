@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.0.0"
+
+package:
+  name: duckdb-extension-avro
+  version: ${{ version }}
+
+source:
+  url: https://github.com/santosh-d3vpl3x/duckdb_extensions/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: f51088b07e27a7fd191bd19ff4cc63d0ee8fe6d18a07f4533b665e3720e51d21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - python-duckdb ==2.0.0
+
+tests:
+  - python:
+      imports:
+        - duckdb_extensions
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/duckdb-extension-avro/
+  license: MIT
+  license_file: LICENSE.md
+  summary: Duckdb avro extension
+  description: |
+    Duckdb avro extension
+  repository: https://github.com/santosh-d3vpl3x/duckdb_extensions
+  documentation: https://github.com/santosh-d3vpl3x/duckdb_extensions#readme
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: duckdb-extension-avro
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: duckdb-extension-avro
+  cfe-purls:
+    - pkg:conda/duckdb-extension-avro@${{ version }}?channel=conda-forge
+    - pkg:pypi/duckdb-extension-avro@${{ version }}
+  cfe-upstream-repo: https://github.com/santosh-d3vpl3x/duckdb_extensions
+  cfe-upstream-homepage: https://pypi.org/project/duckdb-extension-avro/
+  cfe-import-names: [duckdb_extensions]
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:26Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:26Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:20:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

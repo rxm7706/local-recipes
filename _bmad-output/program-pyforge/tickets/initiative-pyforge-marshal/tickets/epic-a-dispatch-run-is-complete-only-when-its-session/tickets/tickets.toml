@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 90.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch supervisor records completion only after the harness session has really exited"
+description = "the supervisor to record completion only after every process of the session has exited, and to count only a merge this run made"
+verify = "no tick journals `dispatch-completion` while the launched pid or any member of its process group (started at or after the launch) is alive; it journals a heartbeat and polls again, whatever the merge facts read. `story_merged_on_main` counts only once the run's head has moved past its launch baseline, as `branch_merged` already does. After the group exits with a dirty worktree, the supervisor runs"
+covers = ["MARSHL-CAP-160"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "90-1-the-dispatch-supervisor-records-completion-only-after-the-harness-session-has-really-exited"

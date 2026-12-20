@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.10.5"
+
+package:
+  name: conda-recipe-manager
+  version: ${{ version }}
+
+source:
+  url: https://github.com/conda/conda-recipe-manager/archive/v${{ version }}.tar.gz
+  sha256: 11e2306a7ed2573a275cb1b3eccfb6735b4d71166a37fc35baea071e9c58e798
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - conda-recipe-manager = conda_recipe_manager.commands.conda_recipe_manager:conda_recipe_manager
+      - crm = conda_recipe_manager.commands.conda_recipe_manager:conda_recipe_manager
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.0
+    - pip
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - click
+    - conda
+    - jinja2
+    - pyyaml
+    - jsonschema
+    - requests
+    - gitpython
+    - evalidate >=2.0.3,<3.0.0
+
+tests:
+  - python:
+      imports:
+        - conda_recipe_manager
+      pip_check: true
+      python_version:
+      - ${{ python_min }}.*
+      - "*"
+  - files:
+      source:
+        - .pytest.ini
+        - tests/
+    requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+        - pytest
+        - pytest-xdist
+        - pytest-socket >=0.7.0,<0.8.0
+        - pyfakefs >=6.0.0
+        - git  # Required for `gitpython` tests
+    script:
+      - conda-recipe-manager --help
+      - pip check
+      - python -m pytest -n auto --ignore=tests/test_aux_files tests/
+      - crm --help
+
+about:
+  homepage: https://github.com/conda/conda-recipe-manager
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Helper tool for recipes on aggregate.
+  description: |
+    Renders local recipes, provides build orders, find outdated recipes.
+  documentation: https://conda.github.io/conda-recipe-manager/index.html
+  repository: https://github.com/conda/conda-recipe-manager
+
+extra:
+  recipe-maintainers:
+    - schuylermartin45
+    - msentissi
+    - leahsch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: conda-recipe-manager
+  cfe-upstream-registry: github
+  cfe-upstream-name: conda-recipe-manager
+  cfe-purls:
+    - pkg:conda/conda-recipe-manager@${{ version }}?channel=conda-forge
+    - pkg:github/conda-recipe-manager@${{ version }}
+  cfe-upstream-repo: https://github.com/conda/conda-recipe-manager
+  cfe-upstream-homepage: https://github.com/conda/conda-recipe-manager
+  cfe-import-names: [conda_recipe_manager]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:23Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:23Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####
+
+#### CFE comments
+# CFE comments
+# tests:
+#   requirements:
+#     run:
+#       # pytest-socket capped <0.8.0 (2026-08-30): 0.8.0 added
+#       # `warnings.warn(msg)` inside SocketBlockedError.__init__ (0.7.0
+#       # doesn't have it -- diffed the wheels). Combined with this
+#       # project's own .pytest.ini `filterwarnings = error`, the warning
+#       # is promoted to a raised UserWarning before SocketBlockedError
+#       # finishes constructing, so `pytest.raises(SocketBlockedError)` in
+#       # tests/test_smoke_testing.py::test_validate_pysocket_plugin never
+#       # sees it. NOT related to click. Feedstock PR #44 closed unmerged
+#       # 2026-09-01; its final diff capped pytest-socket below 0.8.0 (same
+#       # rationale as here) but did not merge its click changes.
+####

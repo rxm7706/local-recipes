@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nebari-doctor
+  version: 2025.3.1rc3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nebari_doctor-${{ version }}.tar.gz
+  sha256: 3ed8b6fe75add1b58de8f1c436ff07b8d45c81de5b46b7bdc14be6929a68810a
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python
+    - hatchling
+    - hatch-vcs
+    - pip
+  run:
+    - python
+    - nebari >=2025.3.1
+    - pydantic-ai ==0.0.23
+    - questionary ==2.0.0
+    - rich ==13.9.4
+    - markdown-it-py >=2.2.0
+    - pygments >=2.15.0
+    - loguru
+    - if: win
+      then: pywin32-on-windows
+
+tests:
+  - python:
+      imports:
+        - nebari_doctor
+      pip_check: true
+
+about:
+  license: BSD-3-Clause
+  license_file: PLEASE_ADD_LICENSE_FILE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nebari-doctor
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nebari-doctor
+  cfe-purls:
+    - pkg:conda/nebari-doctor@${{ version }}?channel=conda-forge
+    - pkg:pypi/nebari-doctor@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: none
+  cfe-import-names: [nebari_doctor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

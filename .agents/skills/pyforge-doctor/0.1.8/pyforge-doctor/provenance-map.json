@@ -1,0 +1,152 @@
+{
+  "provenance_version": "2.0",
+  "skill_name": "pyforge-doctor",
+  "skill_type": "single",
+  "source_repo": "src/shared/packages/pyforge-doctor",
+  "source_commit": "61de21bf40cb4bb1f61a575f36b935b461c3471d",
+  "source_ref": "local",
+  "generated_at": "2026-11-28T00:00:00Z",
+  "grounding": {
+    "date": "2026-12-19",
+    "commit_short": "61de21bf40",
+    "station": "doctor",
+    "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-agent-behaviour-rules-are-checked-at-the-merge/tickets/story-an-id-two-branches-mint-with-different-text-fails-plan.md",
+    "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
+  },
+  "entries": [
+    {
+      "export_name": "main",
+      "export_type": "function",
+      "source_library": "pyforge-doctor",
+      "params": [
+        "argv: list[str] | None = None"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py",
+      "source_line": 512,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DoctorReport",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 580,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DoctorStatus",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 39,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Finding",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 464,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Partition",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 439,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Prescription",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 533,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Source",
+      "export_type": "class",
+      "source_library": "pyforge-doctor",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 47,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "is_gather_failure",
+      "export_type": "function",
+      "source_library": "pyforge-doctor",
+      "params": [
+        "finding: Finding"
+      ],
+      "return_type": "bool",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+      "source_line": 502,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "main",
+      "export_type": "function",
+      "source_library": "pyforge-doctor",
+      "params": [
+        "argv: list[str] | None = None"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py",
+      "source_line": 342,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "exit_code_for",
+      "export_type": "function",
+      "source_library": "pyforge-doctor",
+      "params": [
+        "findings: Iterable[Finding] | DoctorReport"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py",
+      "source_line": 51,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    }
+  ],
+  "file_entries": [],
+  "last_update": "2026-12-06T21:26:25Z",
+  "update_type": "incremental",
+  "test_report_run_id": null,
+  "files_changed": 2,
+  "exports_affected": 6,
+  "confidence_tier": "Forge",
+  "manual_sections_preserved": 2
+}

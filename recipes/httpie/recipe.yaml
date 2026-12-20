@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.2.4"
+
+package:
+  name: httpie
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/httpie/httpie-${{ version }}.tar.gz
+  sha256: 302ad436c3dc14fd0d1b19d4572ef8d62b146bcd94b505f3c2521f701e2e7a2a
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - http = httpie.__main__:main
+      - https = httpie.__main__:main
+      - httpie = httpie.manager.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pip
+    - charset-normalizer >=2.0.0
+    - defusedxml >=0.6.0
+    - requests >=2.22.0
+    - pygments >=2.5.2
+    - requests-toolbelt >=0.9.1
+    - multidict >=4.7.0
+    - setuptools
+    - rich >=9.10.0
+    - importlib-metadata >=1.4.0
+    - if: win
+      then:
+        - colorama
+
+tests:
+  - python:
+      imports:
+        - httpie
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - http --help
+      - https --help
+      - httpie --help
+
+about:
+  homepage: https://httpie.io/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: "HTTPie: modern, user-friendly command-line HTTP client for the API era."
+  description: |
+    HTTPie (pronounced aitch-tee-tee-pie) is a command line HTTP client. Its
+    goal is to make CLI interaction with web services as human-friendly as
+    possible. It provides a simple http command that allows for sending
+    arbitrary HTTP requests using a simple and natural syntax, and displays
+    colorized output. HTTPie can be used for testing, debugging, and generally
+    interacting with HTTP servers.
+  repository: https://github.com/httpie/cli
+  documentation: https://httpie.io/docs
+
+extra:
+  recipe-maintainers:
+    - djsutherland
+    - ocefpaf
+    - honnorat
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpie
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpie
+  cfe-purls:
+    - pkg:conda/httpie@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpie@${{ version }}
+  cfe-upstream-repo: https://github.com/httpie/cli
+  cfe-upstream-homepage: https://httpie.io/
+  cfe-import-names: [httpie]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/httpie-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.2.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:24:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:24:13Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-08-17T04:24:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+####

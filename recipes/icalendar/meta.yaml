@@ -1,0 +1,55 @@
+{% set name = "icalendar" %}
+{% set version = "7.3.3" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/icalendar-{{ version }}.tar.gz
+  sha256: 816a74360ad679c93d2c1db00a44d30cef490f4c3d8d62e4d0e40bd5d1cd5082
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - python {{ python_min }}
+    - setuptools
+    - hatchling
+    - hatch-vcs
+
+  run:
+    - python >={{ python_min }}
+    - python-dateutil
+    - python-tzdata
+    - typing-extensions
+
+test:
+  imports:
+    - icalendar
+  commands:
+    - pip check
+    - icalendar --help
+  requires:
+    - python {{ python_min }}
+    - pip
+
+about:
+  home: https://github.com/collective/icalendar
+  license: BSD-2-Clause
+  license_family: BSD
+  license_file: LICENSE.rst
+  summary: iCalendar parser/generator
+  description: |
+    The icalendar package is a parser/generator of iCalendar files for use with
+    Python.
+  doc_url: http://icalendar.readthedocs.io/en/latest/
+  dev_url: https://github.com/collective/icalendar
+
+extra:
+  recipe-maintainers:
+    - stuertz

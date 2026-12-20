@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Scribe's exit codes are held to their declared domain"
+description = "a test that fails when a `typer.Exit` code in the package falls outside the `scribe` domain, and the two stale docstrings corrected"
+verify = "the test fails when the set of codes scribe's `typer.Exit` calls carry differs from the `scribe` domain, or one carries a code that is not a literal"
+covers = ["STEWRD-CAP-184"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "36-1-scribe-s-exit-codes-are-held-to-their-declared-domain"

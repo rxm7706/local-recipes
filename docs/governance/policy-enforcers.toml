@@ -1,0 +1,131 @@
+# The map of AGENTS.md's `## Policy` section to what enforces each bullet (doctor Story 86.3, DOCTOR-CAP-112;
+# operator ruling 2026-12-19 (ek), principle P2). One [[policy]] row per bullet, keyed by the bullet's own text:
+# a reworded bullet moves its row with it. A row names its enforcers, or says in `prose_only` that none exists;
+# `gap` notes what the bullet says that the enforcers do not cover.
+#   hook      { kind = "hook", id = "<id>" }          a `session_denials` row of guild-roster.json
+#   detector  { kind = "detector", name = "<name>" }  a source scripts/detectors.py runs, or a scripts/*_check.py stem
+#   test      { kind = "test", node = "<file>::<function>" }
+# The doctor source `policy-enforcers` (a repo-scope row of detectors-ci) fails a bullet with no row, a row whose
+# bullet is gone and an enforcer that does not exist.
+
+# Hook: chain-write-off-the-writer refuses an Edit or Write to a chain path off the root of record (guild-roster.json session_denials). Detector: writer-lock judges the branch at the merge bar, for every harness.
+[[policy]]
+bullet = "A writes every Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips to `foundry`; B reads A at a pinned SHA."
+enforcers = [
+  { kind = "hook", id = "chain-write-off-the-writer" },
+  { kind = "detector", name = "writer-lock" },
+]
+gap = "the write half; the 'B reads A at a pinned SHA' half is B's reader, and no row of this repository checks it"
+
+# Detector: capability-ledger reads each ledger row against its Spec and its mode (capability_ledger.py, mode and bad-mode findings).
+[[policy]]
+bullet = "A capability crosses to B by its mode in the mode table, `docs/foundry/capability-ledger.yaml`."
+enforcers = [
+  { kind = "detector", name = "capability-ledger" },
+]
+gap = "judges that each ledger row carries a valid mode, not that a capability's crossing to B follows it"
+
+# Traced 2026-12-19, no enforcer: build-locally.py never reads the recipe format; recipe_optimizer.py analyze_format_mixing (STD-002) judges one recipe folder that holds both files, not a build run that mixes recipes.
+[[policy]]
+bullet = "Never mix `meta.yaml` and `recipe.yaml` recipes in one build run."
+prose_only = "no hook, detector or test reads the formats of the recipes one build run is given; the nearest check, the conda-forge-expert recipe optimizer's STD-002, judges one recipe folder holding both meta.yaml and recipe.yaml"
+
+# Hook: direct-write-governed-path refuses an Edit or Write to a container ticket's requirement or invariant lines when no decision was appended first to its .memlog.md.
+[[policy]]
+bullet = "Never hand-edit a container ticket's requirement or invariant lines; they change through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first."
+enforcers = [
+  { kind = "hook", id = "direct-write-governed-path" },
+]
+gap = "an Edit or Write tool call only; a shell write to a container ticket passes the hook"
+
+# Traced 2026-12-19, no enforcer: tickets.py mark is the writer by convention (its mark verb sets a status in the plan), and no hook, detector or test reads who wrote a plan's done. ticket-trace and spec-lint judge coverage and ticket shape, status-body-consistency judges a body against its status; none judges the status's author.
+[[policy]]
+bullet = "Never write `done` on a plan by hand; a ticket's mark goes through `_bmad/method/scripts/tickets.py`."
+prose_only = "no hook, detector or test reads who wrote a plan's done; _bmad/method/scripts/tickets.py mark is the sanctioned writer, and the other checks read a plan's coverage, shape and body, never its status's author"
+
+# Hook: direct-write-governed-path refuses an Edit or Write of a tracked path under implementation-artifacts/ (pre-shell.py). Detector: bmad-drift's check_tier_alignment (factory.py) fails a git-tracked file there at the merge bar, as tracked-impl-artifact.
+[[policy]]
+bullet = "Never track anything under `implementation-artifacts/`."
+enforcers = [
+  { kind = "hook", id = "direct-write-governed-path" },
+  { kind = "detector", name = "bmad-drift" },
+]
+
+# Hook: spec-surface-bare-write-baseline denies spec_surface_check.py --write-baseline without --spec.
+[[policy]]
+bullet = "Never run a bare `spec_surface_check.py --write-baseline`."
+enforcers = [
+  { kind = "hook", id = "spec-surface-bare-write-baseline" },
+]
+
+# Test: the steward meta test reds a src/platform module that imports pyforge.* outside a closed allowlist (PLATFORM_PYFORGE_IMPORTERS of pyforge.testing_kit).
+[[policy]]
+bullet = "`src/platform/` never imports `pyforge.*`; it reaches station code through `pyforge.core.station_port`."
+enforcers = [
+  { kind = "test", node = "src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py::test_src_platform_imports_no_pyforge_beyond_the_closed_allowlist" },
+]
+gap = "judges imports against a closed allowlist; it does not judge that station code is reached through pyforge.core.station_port"
+
+# Traced 2026-12-19, no merge-bar enforcer: marshal's landing adds the maintenance label to the PRs it lands (dispatch_land.py, forge.add_labels), and no check fails another PR without it. steward provision --verify (provision.py _run_verify) compares environment.yaml with pixi.toml, and no pixi task, workflow or detectors-ci row runs it.
+[[policy]]
+bullet = "A PR outside `recipes/` gets the `maintenance` label; a `pixi.toml` change regenerates `environment.yaml` in the same PR."
+prose_only = "no hook, detector or test fails a PR outside recipes/ that lacks the maintenance label, or a pixi.toml change whose environment.yaml was not regenerated; marshal's landing labels only the PRs it lands, and steward provision --verify is run by hand"
+
+# Detector: pin_policy_check holds docs/governance/pin-policy.yaml, where postgresql, libpq, psycopg2 and pgvector are never-move or capped under CUTOVR-CAP-12; check_diff (pin_policy_lib.py) reds a changed never-move expression, and check_static reds a declaration whose upper bound exceeds its row's cap (cap-mismatch).
+[[policy]]
+bullet = "Never raise a `postgresql`/`libpq` pin to 18 to clear a solve (CUTOVR-CAP-12)."
+enforcers = [
+  { kind = "detector", name = "pin_policy_check" },
+]
+
+# Hooks: gh-pr-merge-squash and gh-pr-merge-admin deny those two merge forms; gh-pr-create-missing-repo denies gh pr create without --repo rxm7706/local-recipes.
+[[policy]]
+bullet = "Merge with `gh pr merge --merge`, never `--rebase` or `--admin`; create with `gh pr create --repo rxm7706/local-recipes`."
+enforcers = [
+  { kind = "hook", id = "gh-pr-merge-squash" },
+  { kind = "hook", id = "gh-pr-merge-admin" },
+  { kind = "hook", id = "gh-pr-create-missing-repo" },
+]
+gap = "--rebase is not denied; the roster rows deny --squash and --admin only"
+
+# Hook: git-commit-guardrail denies a commit with a Co-Authored-By or AI-attribution line, on main and in the primary checkout.
+[[policy]]
+bullet = "Commit messages carry no `Co-Authored-By` line and no AI attribution."
+enforcers = [
+  { kind = "hook", id = "git-commit-guardrail" },
+]
+
+# Hooks: outward-package-submission, outward-mcp-submission and outward-github-write deny the submission and write forms that open a feedstock, staged-recipes or upstream PR.
+[[policy]]
+bullet = "Never open a feedstock, staged-recipes or upstream PR without an explicit ask."
+enforcers = [
+  { kind = "hook", id = "outward-package-submission" },
+  { kind = "hook", id = "outward-mcp-submission" },
+  { kind = "hook", id = "outward-github-write" },
+]
+
+# Ruling (er), steward Stories 168.3 and 168.4 (STEWRD-CAP-204, STEWRD-CAP-205). Hooks: outside-model-session denies an MCP tool that sends a prompt to another vendor's model and a shell launch of another harness's agent; child-session-spawn denies a session starter inside a subagent; outward-github-write and outward-git-push deny writes to another repository or remote.
+[[policy]]
+bullet = "Nothing about this repo goes to an outside service, and no other AI harness or model session starts, without the operator's explicit ask."
+enforcers = [
+  { kind = "hook", id = "outside-model-session" },
+  { kind = "hook", id = "child-session-spawn" },
+  { kind = "hook", id = "outward-github-write" },
+  { kind = "hook", id = "outward-git-push" },
+]
+gap = "the rows deny another model or harness session and a write to another repository or remote; any other outside service that receives repository text is not named by a row"
+
+# Hooks deny the outward dispatch forms (outward-package-submission, outward-mcp-submission, outward-github-write). Traced 2026-12-19: nothing denies or detects a flipped ledger blocked key.
+[[policy]]
+bullet = "Never flip a ledger `blocked` key, and never dispatch outward work without operator confirmation."
+enforcers = [
+  { kind = "hook", id = "outward-package-submission" },
+  { kind = "hook", id = "outward-mcp-submission" },
+  { kind = "hook", id = "outward-github-write" },
+]
+gap = "the dispatch half; no hook, detector or test denies flipping a ledger blocked key"
+
+# Traced 2026-12-19, no enforcer: docs/foundry/frames/pyforge.frame.md states the target tree (docs/foundry/, src/packages/, factory/) and no hook, detector or test judges a new path or a new package under src/shared/packages/.
+[[policy]]
+bullet = "New paths fit the foundry target tree; never mint a lasting package under `src/shared/packages/`."
+prose_only = "no hook, detector or test judges where a new path or package is minted; the foundry frame states the target tree and the rule is a reader's"

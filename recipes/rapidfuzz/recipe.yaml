@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: rapidfuzz
+  version: "3.14.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - make
+  host:
+    - pip
+    - python
+    - scikit-build-core >=0.11
+    - wheel
+    - setuptools
+  run:
+    - python
+    - numpy
+
+tests:
+  - python:
+      imports:
+        - rapidfuzz
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: rapid fuzzy string matching
+  homepage: https://github.com/maxbachmann/RapidFuzz
+  repository: https://github.com/maxbachmann/RapidFuzz
+  documentation: https://maxbachmann.github.io/RapidFuzz/
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - maxbachmann
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rapidfuzz
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rapidfuzz
+  cfe-purls:
+    - pkg:conda/rapidfuzz@${{ version }}?channel=conda-forge
+    - pkg:pypi/rapidfuzz@${{ version }}
+  cfe-upstream-repo: https://github.com/maxbachmann/RapidFuzz
+  cfe-upstream-homepage: https://github.com/maxbachmann/RapidFuzz
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/rapidfuzz-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:17:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:33:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 3.14.5 -> 3.14.7; maintainers added: rxm7706
+####

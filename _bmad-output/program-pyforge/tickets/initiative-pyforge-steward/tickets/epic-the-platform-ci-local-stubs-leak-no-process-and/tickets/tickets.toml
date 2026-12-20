@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 101.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The `platform-ci-local` stubs leak no process, and the holder scan takes seconds"
+description = "every `platform-ci-local` test to stop everything it starts, and a lock wait to name its holders in seconds at any process count"
+verify = "each stub execs its long-running process (`exec -a \"$0 $*\" sleep 999999`), so the recorded pid is the process the stop path kills and its cmdline still passes `_is_our_postgres` / `_is_our_redis`; `lock_holder.sh` execs its `sleep`; the killed-run helper kills its holder's process group in teardown; every process a test starts carries `PLATFORM_CI_STUB_MARKER=<tmp_path>`, and an autouse fixture fa"
+covers = ["STEWRD-CAP-152"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "101-1-the-platform-ci-local-stubs-leak-no-process-and-the-holder-scan-takes-seconds"

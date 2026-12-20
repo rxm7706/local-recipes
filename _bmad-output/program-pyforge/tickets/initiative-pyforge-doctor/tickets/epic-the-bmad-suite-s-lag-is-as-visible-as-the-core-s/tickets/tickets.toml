@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The bmad-suite is compared against upstream, derived not declared"
+description = "each"
+verify = "each"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-the-bmad-suite-is-compared-against-upstream-derived-not-declared"

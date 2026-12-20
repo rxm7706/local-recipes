@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: openlineage-sql
+  version: "1.56.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openlineage-sql/openlineage_sql-${{ version }}.tar.gz
+  sha256: 4a9945b137c01674d5cf0dbb2709030843dcdd205a7873ee630f33ea1d35580d
+
+build:
+  number: 0
+  script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1,<2
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+    - cargo-bundle-licenses
+  host:
+    - python
+    - pip
+    - maturin >=1,<2
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - openlineage_sql
+      pip_check: true
+
+about:
+  summary: Python interface for the Rust OpenLineage lineage extraction library
+  homepage: https://github.com/OpenLineage/OpenLineage
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - millsks
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openlineage-sql
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openlineage-sql
+  cfe-purls:
+    - pkg:conda/openlineage-sql@${{ version }}?channel=conda-forge
+    - pkg:pypi/openlineage-sql@${{ version }}
+  cfe-upstream-repo: https://github.com/OpenLineage/OpenLineage
+  cfe-upstream-homepage: https://github.com/OpenLineage/OpenLineage
+  cfe-import-names: [openlineage_sql]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openlineage-sql-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T13:52:34Z
+  cfe-generated-by-version: 8.99.9
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T05:52:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 1.52.0 -> 1.53.0
+####

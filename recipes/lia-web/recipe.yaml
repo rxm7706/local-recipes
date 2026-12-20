@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.1"
+
+package:
+  name: lia-web
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/lia-web/lia_web-${{ version }}.tar.gz
+  sha256: 7f551269eddd729f1437e9341ad21622a849eb0c0975d9232ccbbaadbdc74c06
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - cross-web >=0.3.0
+
+tests:
+  - python:
+      imports:
+        - lia
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/lia-web/
+  license: MIT
+  summary: This package has been renamed to cross-web. Install cross-web instead.
+  description: |
+    This package has been renamed to cross-web. Install cross-web instead.
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lia-web
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lia-web
+  cfe-purls:
+    - pkg:conda/lia-web@${{ version }}?channel=conda-forge
+    - pkg:pypi/lia-web@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/lia-web/
+  cfe-import-names: [lia]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lia-web-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T10:05:15Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:05:15Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:38:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

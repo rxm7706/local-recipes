@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: fake-useragent
+  version: "2.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 4e6ab6571e40cc086d788523cf9e018f618d07f9050f822ff409a4dfe17c16b2
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: match(python, "<3.10")
+      then: importlib-resources >=6.0
+  run:
+    - python
+    - if: match(python, "<3.10")
+      then: importlib-resources >=6.0
+
+tests:
+  - python:
+      imports:
+        - fake_useragent
+      pip_check: true
+
+about:
+  summary: Up to date simple useragent faker with real world database
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/hellysmile/fake-useragent
+
+extra:
+  recipe-maintainers:
+    - rpanai
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fake-useragent
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fake-useragent
+  cfe-purls:
+    - pkg:conda/fake-useragent@${{ version }}?channel=conda-forge
+    - pkg:pypi/fake-useragent@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/hellysmile/fake-useragent
+  cfe-import-names: [fake_useragent]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:26Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:26Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

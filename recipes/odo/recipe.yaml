@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.1"
+
+package:
+  name: odo
+  version: ${{ version }}
+
+source:
+  url: https://github.com/blaze/odo/archive/${{ version }}.tar.gz
+  sha256: e3ae46d57bfb4430eba0dfe1f13911fc91f1d9e76d6d364b908b24eb9a604fa9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - dask
+    - datashape
+    - multipledispatch
+    - networkx
+    - numpy
+    - pandas
+    - toolz
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - odo
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/blaze/odo
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Data migration utilities
+  description: |
+    Data migration utilities
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: odo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: odo
+  cfe-purls:
+    - pkg:conda/odo@${{ version }}?channel=conda-forge
+    - pkg:pypi/odo@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/blaze/odo
+  cfe-import-names: [odo]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/odo-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.5.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-12-15T22:33:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:08:58Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +dask +datashape +multipledispatch +networkx +numpy +pandas +toolz)
+####

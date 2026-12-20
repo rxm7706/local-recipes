@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 149.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The station packages build on the declared Python, and the lock holds no other"
+description = "every Python in the lock, the station packages' build hosts included, to be the declared one"
+verify = "every Python record in the lock is 3.14.10, and only `cpython` and `python-gil` move in the environments"
+covers = ["STEWRD-CAP-153"]
+after = ["148.1", "148.3"]
+hitl = false
+risk = "low"
+v6_key = "149-1-the-station-packages-build-on-the-declared-python-and-the-lock-holds-no-other"
+
+[[entry]]
+id = 2
+type = "story"
+title = "nodejs is declared once, and every environment that carries it locks that version"
+description = "one nodejs declaration that every environment carrying nodejs composes"
+verify = "every environment that carries nodejs locks 24.22.3 on every platform, and no workflow sets nodejs up"
+covers = ["STEWRD-CAP-153"]
+after = ["149.1"]
+hitl = false
+risk = "low"
+v6_key = "149-2-nodejs-is-declared-once-and-every-environment-that-carries-it-locks-that-version"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every environment that carries pixi locks the requires-pixi version"
+description = "the pixi in every environment to be the one every pin site holds"
+verify = "it reds any environment whose pixi is not the `requires-pixi` version"
+covers = ["STEWRD-CAP-153"]
+after = ["148.2"]
+hitl = false
+risk = "low"
+v6_key = "149-3-every-environment-that-carries-pixi-locks-the-requires-pixi-version"

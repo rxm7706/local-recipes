@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: backports.tarfile
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/backports.tarfile/backports_tarfile-${{ version }}.tar.gz
+  sha256: d75e02c268746e1b8144c278978b6e98e85de6ad16f8e4b0844a154557eca991
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - backports
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jaraco/backports.tarfile
+  license: MIT
+  license_file: LICENSE
+  summary: Backport of CPython tarfile module
+  description: |
+    Backport of CPython tarfile module
+
+extra:
+  recipe-maintainers:
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: backports.tarfile
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backports-tarfile
+  cfe-purls:
+    - pkg:conda/backports.tarfile@${{ version }}?channel=conda-forge
+    - pkg:pypi/backports-tarfile@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jaraco/backports.tarfile
+  cfe-import-names: [backports]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/backports.tarfile-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:34:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:34:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:10:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=0: Fetching info for backports-tarfile...
+# Generated: /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.cursor/cdao-p15-noarch-build/gen/backports.tarfile/recipe.yaml
+
+####

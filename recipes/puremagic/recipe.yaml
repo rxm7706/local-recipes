@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.0"
+  python_min: "3.12"
+
+package:
+  name: puremagic
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz
+  sha256: b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - puremagic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cdgriffith/puremagic
+  license: MIT
+  license_file: LICENSE
+  summary: Pure python implementation of magic file detection
+  description: |
+    Pure python implementation of magic file detection
+
+extra:
+  recipe-maintainers:
+    - andreyz4k
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: puremagic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: puremagic
+  cfe-purls:
+    - pkg:conda/puremagic@${{ version }}?channel=conda-forge
+    - pkg:pypi/puremagic@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/cdgriffith/puremagic
+  cfe-import-names: [puremagic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/puremagic-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:22:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:16:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:22:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+####

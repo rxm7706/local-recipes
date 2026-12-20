@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.0.16"
+
+package:
+  name: widgetsnbextension
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/widgetsnbextension/widgetsnbextension-${{ version }}.tar.gz
+  sha256: adeea0ae78f0856ee4945f413299801b82a0a01416303301f39a704282a37b73
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - jupyter-packaging ~=0.10,<2
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - widgetsnbextension
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Jupyter interactive widgets for Jupyter Notebook
+  description: |
+    Jupyter interactive widgets for Jupyter Notebook
+
+extra:
+  recipe-maintainers:
+    - martinRenou
+    - jasongrout
+    - jakirkham
+    - minrk
+    - pelson
+    - SylvainCorlay
+    - willingc
+    - pbugnion
+    - ocefpaf
+    - bollwyvl
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: widgetsnbextension
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: widgetsnbextension
+  cfe-purls:
+    - pkg:conda/widgetsnbextension@${{ version }}?channel=conda-forge
+    - pkg:pypi/widgetsnbextension@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://jupyter.org
+  cfe-import-names: [widgetsnbextension]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/widgetsnbextension-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.0.15
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T08:19:03Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:18:29Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:19:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 4.0.15 -> 4.0.16; maintainers added: rxm7706
+####

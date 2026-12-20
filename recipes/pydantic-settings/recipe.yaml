@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.16.4"
+
+package:
+  name: pydantic-settings
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz
+  sha256: 673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - typing-extensions
+    - python >=${{ python_min }}
+    - pydantic >=2.7.0
+    - python-dotenv >=0.21.0
+    - typing-inspection >=0.4.0
+
+tests:
+  - python:
+      imports:
+        - pydantic_settings
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pydantic/pydantic-settings
+  license: MIT
+  license_file: LICENSE
+  summary: Settings management using Pydantic
+  description: |
+    Settings management using Pydantic
+  repository: https://github.com/pydantic/pydantic-settings
+  documentation: https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - fhoehle
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydantic-settings
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pydantic-settings
+  cfe-purls:
+    - pkg:conda/pydantic-settings@${{ version }}?channel=conda-forge
+    - pkg:pypi/pydantic-settings@${{ version }}
+  cfe-upstream-repo: https://github.com/pydantic/pydantic-settings
+  cfe-upstream-homepage: https://github.com/pydantic/pydantic-settings
+  cfe-import-names: [pydantic_settings]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pydantic-settings-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:31:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:23:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +typing-extensions)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +typing-extensions)
+####

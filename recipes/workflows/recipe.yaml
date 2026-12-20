@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: workflows
+  version: "3.7"
+  python_min: "3.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 30ebf61e206e84ce687aa2ab43a3037ce66e7db78e5caa9ad12f9489acc097ba
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - workflows.validate_recipe = workflows.recipe.validate:main
+
+requirements:
+  host:
+    - pip
+    - python 3.12.*
+    - setuptools
+  run:
+    - bidict
+    - opentelemetry-api
+    - opentelemetry-exporter-otlp-proto-http
+    - opentelemetry-sdk
+    - pika
+    - python >=${{ python_min }}
+    - setuptools
+    - stomp.py >=7.0
+
+tests:
+  - python:
+      imports:
+        - workflows
+        - workflows.contrib
+        - workflows.frontend
+        - workflows.logging
+        - workflows.recipe
+        - workflows.services
+        - workflows.transport
+        - workflows.util
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - workflows.validate_recipe --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Data processing in distributed environments
+  homepage: https://pypi.python.org/pypi/workflows
+  repository: https://github.com/DiamondLightSource/python-workflows
+  documentation: https://github.com/DiamondLightSource/python-workflows
+
+extra:
+  recipe-maintainers:
+    - anthchirp
+    - ndevenish
+    - rjgildea
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: workflows
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-workflows
+  cfe-purls:
+    - pkg:conda/workflows@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-workflows@${{ version }}
+  cfe-upstream-repo: https://github.com/DiamondLightSource/python-workflows
+  cfe-upstream-homepage: https://pypi.python.org/pypi/workflows
+  cfe-import-names: [workflows, workflows.contrib, workflows.frontend, workflows.logging, workflows.recipe, workflows.services, workflows.transport, workflows.util]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

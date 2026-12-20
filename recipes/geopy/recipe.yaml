@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.5.0"
+
+package:
+  name: geopy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/geopy/geopy-${{ version }}.tar.gz
+  sha256: 7b6c849f18108dcce4faa3d614e2801107b465f7b05fd3c1db9db12e225ae950
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - geographiclib <3,>=1.52
+
+tests:
+  - python:
+      imports:
+        - geopy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/geopy/geopy
+  license: MIT
+  license_file: LICENSE
+  summary: Python Geocoding Toolbox
+  description: |
+    Python Geocoding Toolbox
+  repository: https://github.com/geopy/geopy
+  documentation: https://geopy.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - pmlandwehr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: geopy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: geopy
+  cfe-purls:
+    - pkg:conda/geopy@${{ version }}?channel=conda-forge
+    - pkg:pypi/geopy@${{ version }}
+  cfe-upstream-repo: https://github.com/geopy/geopy
+  cfe-upstream-homepage: https://github.com/geopy/geopy
+  cfe-import-names: [geopy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/geopy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.5.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:43:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:43:35Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:04:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

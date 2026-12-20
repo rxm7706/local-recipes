@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.0.2"
+
+package:
+  name: django-grappelli
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/4c/96/4412dce032ea466561622c26d1439a9df23d243f761b47e9f02ee2f57782/django_grappelli-5.0.2.tar.gz
+  sha256: 3a04e11a958728a66bffbd4214be58c3f48db46ddeee454f0133bcbf45ae9968
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=69.3.0
+  run:
+    - django
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - grappelli
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://django-grappelli.readthedocs.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A jazzy skin for the Django Admin-Interface.
+  description: |
+    A jazzy skin for the Django Admin-Interface.
+  repository: https://github.com/sehmaschine/django-grappelli
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-grappelli
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-grappelli
+  cfe-purls:
+    - pkg:conda/django-grappelli@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-grappelli@${{ version }}
+  cfe-upstream-repo: https://github.com/sehmaschine/django-grappelli
+  cfe-upstream-homepage: http://django-grappelli.readthedocs.org
+  cfe-import-names: [grappelli]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-grappelli-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:30:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:54:06Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:24:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel; run +django)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -wheel; run +django)
+####

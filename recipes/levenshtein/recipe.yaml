@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: Levenshtein
+  version: "0.27.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/levenshtein-${{ version }}.tar.gz
+  sha256: 3de67a36401021ecb959333b98d5661b049cf85db31ca629898e3469af21da4a
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - make
+  host:
+    - pip
+    - python
+    - scikit-build-core
+    - wheel
+    - setuptools
+  run:
+    - python
+    - rapidfuzz >=3.8.0,<4.0.0
+
+tests:
+  - python:
+      imports:
+        - Levenshtein
+      pip_check: true
+
+about:
+  summary: Python extension for computing string edit distances and similarities.
+  license: GPL-2.0-or-later
+  license_file: LICENSE
+  homepage: https://github.com/maxbachmann/Levenshtein
+  repository: https://github.com/maxbachmann/Levenshtein
+
+extra:
+  recipe-maintainers:
+    - maxbachmann
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: levenshtein
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: Levenshtein
+  cfe-purls:
+    - pkg:conda/levenshtein@${{ version }}?channel=conda-forge
+    - pkg:pypi/levenshtein@${{ version }}
+  cfe-upstream-repo: https://github.com/maxbachmann/Levenshtein
+  cfe-upstream-homepage: https://github.com/maxbachmann/Levenshtein
+  cfe-import-names: [Levenshtein]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/levenshtein-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:45:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

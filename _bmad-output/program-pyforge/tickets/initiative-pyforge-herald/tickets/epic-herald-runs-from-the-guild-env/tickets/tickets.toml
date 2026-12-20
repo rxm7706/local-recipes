@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The deck pipeline runs from the Guild env"
+description = "`deck_pipeline.py` and `sync_all.py` to shell `deck-export`, `deck-facts` and `deck-trio` through `-e pyforge-guild`"
+verify = "the argv assertions read the Guild env; `deck-sync-proof`'s opt-in live run still passes; steward 63.6's guard lists no herald offender"
+covers = ["HERALD-CAP-51"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-the-deck-pipeline-runs-from-the-guild-env"

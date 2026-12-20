@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 79.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The skills catalog reads only the skill directories git keeps"
+description = "`docs/reference/skills-catalog.md` to render the same as it does in CI's checkout"
+verify = "a git fixture with a tracked skill, an untracked new skill and an ignored skill renders the first two and not the third, and the same test fails against the generator as it stood"
+covers = ["DOCTOR-CAP-84"]
+after = ["30.3"]
+hitl = false
+risk = "low"
+v6_key = "79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps"

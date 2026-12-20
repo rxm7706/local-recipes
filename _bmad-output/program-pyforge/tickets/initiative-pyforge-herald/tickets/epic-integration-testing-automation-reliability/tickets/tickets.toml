@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Integration Testing (CLI + Web + Automation)"
+description = "Integration Testing (CLI + Web + Automation)"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-1-integration-testing-cli-web-automation"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Automation Reliability"
+description = "Automation Reliability"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-25", "HERALD-REQ-26", "HERALD-REQ-27", "HERALD-REQ-28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-2-automation-reliability"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Evidence Linking (Cross-Moment)"
+description = "Evidence Linking (Cross-Moment)"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-22", "HERALD-REQ-23", "HERALD-REQ-24"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-3-evidence-linking-cross-moment"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Performance Testing"
+description = "Performance Testing"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-4-performance-testing"

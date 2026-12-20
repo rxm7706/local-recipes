@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.0"
+
+package:
+  name: json-merge-patch
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/json-merge-patch/json_merge_patch-${{ version }}.tar.gz
+  sha256: 4a022d78fc2f09cb49d96c646efc380d3b5ead2b5c7dabe22c3928c2c2e9c4e0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - json_merge_patch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-contracting/json-merge-patch
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: "JSON Merge Patch library (https://tools.ietf.org/html/rfc7386)"
+  description: |
+    JSON Merge Patch library (https://tools.ietf.org/html/rfc7386)
+
+extra:
+  recipe-maintainers:
+    - BrentDorsey
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: json-merge-patch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: json-merge-patch
+  cfe-purls:
+    - pkg:conda/json-merge-patch@${{ version }}?channel=conda-forge
+    - pkg:pypi/json-merge-patch@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/open-contracting/json-merge-patch
+  cfe-import-names: [json_merge_patch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/json-merge-patch-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.3.0
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T00:19:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:19:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:23:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

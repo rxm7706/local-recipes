@@ -1,0 +1,157 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Package spine, verdict lattice, findings registry, and the meta-tests that enforce them"
+description = "a clean package skeleton whose architectural invariants are machine-enforced from the first commit"
+verify = "`import pyforge.marshal` succeeds and `marshal --help` and `marshal --version` run"
+covers = ["MARSHL-REQ-84", "MARSHL-REQ-86"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Story identity, merge-subject rendering, and feed completeness"
+description = "one owner for story keys and the merge-subject string"
+verify = "it returns the canonical key `<epic>.<seq>` with an optional ordered suffix preserved and normalized (AD-38)"
+covers = ["MARSHL-REQ-56"]
+after = ["1.1"]
+hitl = false
+risk = "low"
+v6_key = "1-2-story-identity-merge-subject-rendering-and-feed-completeness"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Layered policy composition with provenance and validation"
+description = "to see the effective run policy and where each value came from"
+verify = "precedence is defaults → project → flags, last wins, with no fourth layer and no per-key reordering (AD-16) *(amended 2026-11-28, Story 133.1: AD-16 now names four layers, the repo-wide defaults second, as `compose()` has folded them since Story 1.10)*"
+covers = ["MARSHL-REQ-78", "MARSHL-REQ-79", "MARSHL-REQ-82", "MARSHL-REQ-83"]
+after = ["1.1"]
+hitl = false
+risk = "low"
+v6_key = "1-3-layered-policy-composition-with-provenance-and-validation"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Render the harness policy from the canonical EffectivePolicy"
+description = "Marshal to **render** `.bmad-loop/policy.toml` from the composed policy rather than anyone hand-editing it"
+verify = "`.bmad-loop/policy.toml` is written whole from that policy — never patched, never merged with an existing file — and is byte-identical for identical input (AD-12 derived-artifact discipline)"
+covers = ["MARSHL-REQ-78", "MARSHL-REQ-79", "MARSHL-REQ-80"]
+after = ["1.3"]
+hitl = false
+risk = "low"
+v6_key = "1-10-render-the-harness-policy-from-the-canonical-effectivepolicy"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Provision a loop home"
+description = "one idempotent command that creates an isolated worktree on `loop/<slug>` with its own active-project state"
+verify = "a git worktree exists at the conventional sibling path on branch `loop/<slug>`"
+covers = ["MARSHL-REQ-1", "MARSHL-REQ-2"]
+after = ["1.1", "1.3"]
+hitl = false
+risk = "low"
+v6_key = "1-4-provision-a-loop-home"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Single-sourced Tier-3 store via backlink"
+description = "a loop home's execution artifacts to resolve to one canonical store"
+verify = "the home's `implementation-artifacts` realpath equals the main checkout's canonical directory"
+covers = ["MARSHL-REQ-3"]
+after = ["1.4"]
+hitl = false
+risk = "low"
+v6_key = "1-5-single-sourced-tier-3-store-via-backlink"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Isolation verification and home enumeration"
+description = "to prove that my loop homes are genuinely isolated"
+verify = "it exits 0 when markers and planning symlinks are independent, Tier-3 realpaths are identical, and the main checkout's active project is untouched"
+covers = ["MARSHL-REQ-4", "MARSHL-REQ-8"]
+after = ["1.4", "1.5"]
+hitl = false
+risk = "low"
+v6_key = "1-6-isolation-verification-and-home-enumeration"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Preflight, adapter config seeding, and first-run acknowledgement"
+description = "to be told a run cannot start *before* I launch it"
+verify = "it reports harness presence and version, multiplexer backend availability, adapter binary presence, story-feed resolvability and parseability, verify-command resolvability, and that `main` is not checked out twice"
+covers = ["MARSHL-REQ-5", "MARSHL-REQ-7", "MARSHL-REQ-76"]
+after = ["1.3", "1.4"]
+hitl = false
+risk = "low"
+v6_key = "1-7-preflight-adapter-config-seeding-and-first-run-acknowledgement"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Teardown that refuses to destroy work"
+description = "teardown to remove a loop home cleanly and refuse when work would be lost"
+verify = "the worktree and branch are removed and `git worktree list` is clean afterwards"
+covers = ["MARSHL-REQ-6"]
+after = ["1.4"]
+hitl = false
+risk = "low"
+v6_key = "1-8-teardown-that-refuses-to-destroy-work"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Packaging, distribution, and version reporting"
+description = "one install command to yield Marshal and its harness together"
+verify = "installing it yields a working `marshal --help` with the harness resolvable"
+covers = ["MARSHL-REQ-84", "MARSHL-REQ-85", "MARSHL-REQ-86"]
+after = ["1.1"]
+hitl = false
+risk = "low"
+v6_key = "1-9-packaging-distribution-and-version-reporting"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A stale loop home cannot be spun *(added 2026-08-09 — FR-180)*"
+description = "preflight to refuse a loop home that is behind `main`"
+verify = "it reports `MRS-PREFLIGHT-014` at ERROR and exits non-zero, naming both shas and"
+covers = ["MARSHL-REQ-30"]
+after = ["1.11"]
+hitl = false
+risk = "low"
+v6_key = "1-12-a-stale-loop-home-cannot-be-spun"
+
+[[entry]]
+id = 11
+type = "story"
+title = "A loop agent cannot mutate repo-wide git state *(added 2026-08-09 — FR-178)*"
+description = "isolation to cover the shared git directory, not just the working tree"
+verify = "a mutation of the shared git directory — `info/exclude` at minimum — is reported"
+covers = ["MARSHL-REQ-28"]
+after = ["1.6"]
+hitl = false
+risk = "low"
+v6_key = "1-11-a-loop-agent-cannot-mutate-repo-wide-git-state"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Marshal admits bmad-loop 0.13 and caps the harness below 0.14"
+description = "marshal's declared harness range to admit the bmad-loop 0.13 line once it is verified"
+verify = "`marshal --version` and preflight treat 0.13.2 as in range and 0.14.0 as same-major out of range, the `probe-adapter --json` contract guard pins its key set per minor (0.13 adds `hook_trust` and `workspace_trust`), `adapter_probe` passes the CLI as the positional the installed parser takes and the loop home as `--project` (it sent `--cli`, so every probe exited 2), `tests/meta/test_manifest_sync.p"
+covers = ["MARSHL-CAP-8", "MARSHL-REQ-81", "MARSHL-REQ-86"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-13-marshal-admits-bmad-loop-0-13-and-caps-the-harness-below-0-14"

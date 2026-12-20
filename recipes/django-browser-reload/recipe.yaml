@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-browser-reload
+  version: "1.21.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 3335ad3d107eb657f623d1a8e680dfbcab8a83ae1f94df1895e069dddf5604ba
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - asgiref >=3.6
+    - django >=4.2
+
+tests:
+  - python:
+      imports:
+        - django_browser_reload
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Automatically refresh your browser on changes to Python code, templates, or static files.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/adamchainz/django-browser-reload
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-browser-reload
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-browser-reload
+  cfe-purls:
+    - pkg:conda/django-browser-reload@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-browser-reload@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/adamchainz/django-browser-reload
+  cfe-import-names: [django_browser_reload]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:24Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:24Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

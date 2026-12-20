@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.11"
+
+package:
+  name: universal-pathlib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/12/5e/d77774773ae2deabe479c7a1c742ee15ec94d37923aca0cbfbfd2121bf07/universal_pathlib-0.3.11.tar.gz
+  sha256: 097c3542596a55e3dfef6f97c0c90a0665280c378c35c4eeed6f8917c8819eb7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+  run:
+    - fsspec >=2024.5.0
+    - pathlib-abc <0.6.0,>=0.5.1
+
+tests:
+  - python:
+      imports:
+        - upath
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fsspec/universal_pathlib
+  license: MIT
+  license_file: LICENSE
+  summary: pathlib api extended to use fsspec backends
+  description: |
+    pathlib api extended to use fsspec backends
+
+extra:
+  recipe-maintainers:
+    - ap--
+    - andrewfulton9
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: universal_pathlib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: universal-pathlib
+  cfe-purls:
+    - pkg:conda/universal_pathlib@${{ version }}?channel=conda-forge
+    - pkg:pypi/universal-pathlib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/fsspec/universal_pathlib
+  cfe-import-names: [upath]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/universal_pathlib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.3.10
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:44:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:01:31Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:24:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -fsspec -pathlib-abc -python)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -fsspec -pathlib-abc -python)
+####

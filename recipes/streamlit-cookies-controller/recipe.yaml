@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.0.4"
+
+package:
+  name: streamlit-cookies-controller
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/streamlit-cookies-controller/streamlit-cookies-controller-${{ version }}.tar.gz
+  sha256: f5df2543de858f1585dcb6e90f58f38aafbf313ee8e237c64663b2d9761583cc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - streamlit >=0.63
+
+tests:
+  - python:
+      imports:
+        - streamlit_cookies_controller
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/NathanChen198/streamlit-cookies-controller
+  license: MIT
+  license_file: LICENSE
+  summary: Streamlit cookies controller
+  description: |
+    Streamlit cookies controller
+
+extra:
+  recipe-maintainers:
+    - pb01ka
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: streamlit-cookies-controller
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: streamlit-cookies-controller
+  cfe-purls:
+    - pkg:conda/streamlit-cookies-controller@${{ version }}?channel=conda-forge
+    - pkg:pypi/streamlit-cookies-controller@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/NathanChen198/streamlit-cookies-controller
+  cfe-import-names: [streamlit_cookies_controller]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/streamlit-cookies-controller-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T12:23:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:23:25Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:26:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

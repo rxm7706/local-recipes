@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 73.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's tests start node with a compile cache"
+description = "every node process herald's tests start to share one compile cache for the run"
+verify = "every node child the tests start sees the cache, builds keep sharing their keys, and a whole-suite run with `HERALD_NODE_COMPILE_CACHE=0` gives every `ts()` result and test outcome the default run gives"
+covers = ["STEWRD-CAP-175"]
+after = ["72.1"]
+hitl = false
+risk = "low"
+v6_key = "73-1-herald-s-tests-start-node-with-a-compile-cache"
+notes = ["needs: steward:117.55"]

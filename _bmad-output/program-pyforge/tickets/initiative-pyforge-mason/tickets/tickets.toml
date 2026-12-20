@@ -1,0 +1,370 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-install-run-and-diagnose-mason"
+title = "Install, run, and diagnose Mason"
+description = "Goal: A user can install `mason`, run it, and trust its output and its self-report."
+covers = ["MASON-REQ-2", "MASON-REQ-3", "MASON-REQ-5", "MASON-REQ-30", "MASON-REQ-31", "MASON-REQ-32", "MASON-REQ-33", "MASON-REQ-34", "MASON-REQ-35", "MASON-REQ-36", "MASON-REQ-37", "MASON-REQ-38", "MASON-REQ-39", "MASON-REQ-41", "MASON-REQ-48", "MASON-REQ-49"]
+
+[[epic]]
+id = 2
+slug = "epic-author-build-and-submit-recipes"
+title = "Author, build, and submit recipes"
+description = "Goal: The full conda-forge recipe lifecycle through Mason's verbs, with zero recipe knowledge in Mason."
+covers = ["MASON-REQ-1", "MASON-REQ-4", "MASON-REQ-6", "MASON-REQ-7", "MASON-REQ-8", "MASON-REQ-9", "MASON-REQ-10", "MASON-REQ-11", "MASON-REQ-12", "MASON-REQ-13", "MASON-REQ-14", "MASON-REQ-42", "MASON-REQ-43"]
+
+[[epic]]
+id = 3
+slug = "epic-ship-a-library-to-both-ecosystems"
+title = "Ship a library to both ecosystems"
+description = "Goal: One command builds a library and ships it to PyPI, a conda channel, and conda-forge — reporting each target's true state."
+covers = ["MASON-REQ-15", "MASON-REQ-16", "MASON-REQ-17", "MASON-REQ-18", "MASON-REQ-19", "MASON-REQ-20", "MASON-REQ-21", "MASON-REQ-22", "MASON-REQ-23", "MASON-REQ-24", "MASON-REQ-40", "MASON-REQ-50"]
+
+[[epic]]
+id = 4
+slug = "epic-bind-environments-into-lockfiles"
+title = "Bind environments into lockfiles"
+description = "Goal: One lockfile across conda and pip, and a CI check that it is current."
+covers = ["MASON-REQ-25", "MASON-REQ-26", "MASON-REQ-27", "MASON-REQ-28", "MASON-REQ-29", "MASON-CAP-4"]
+
+[[epic]]
+id = 5
+slug = "epic-prove-the-seam-holds"
+title = "Prove the seam holds"
+description = "Goal: The D-1 guarantee is verified by tests and the effort closes with the mandatory retrospective."
+covers = ["MASON-REQ-44", "MASON-REQ-45", "MASON-REQ-46", "MASON-REQ-47"]
+
+[[epic]]
+id = 6
+slug = "epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the"
+title = "The CFE rebuild — pilot slice, parallel-run, and the re-scope gate"
+description = "Value delivered."
+covers = ["MASON-CAP-15"]
+
+[[epic]]
+id = 7
+slug = "epic-machine-checked-recipe-knowledge"
+title = "Machine-checked recipe knowledge"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 8
+slug = "epic-one-pixi-base-layer-discipline-across-the-contai"
+title = "One pixi base-layer discipline across the Containerfiles"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 9
+slug = "epic-external-integration-seams"
+title = "External integration seams"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 10
+slug = "epic-build-engine-hook-spec"
+title = "Build-engine hook spec"
+description = "FR-45."
+covers = []
+
+[[epic]]
+id = 11
+slug = "epic-mason-persona-and-one-portal-job"
+title = "Mason persona and one portal job (CFE stays)"
+description = "Does not copy Canopy 18–30."
+covers = []
+after = [{ epic = 10, needs = "Story 11.1 waits on Story 10.1" }]
+
+[[epic]]
+id = 12
+slug = "epic-the-cfe-rebuild-continues-gate-closure-and-slice"
+title = "The CFE rebuild continues — gate closure and slice 2"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 13
+slug = "epic-two-feedstock-pins-admit-python-3-14"
+title = "Two feedstock pins admit Python 3.14 (steward 43.5 hybrid decision)"
+description = "Minted 2026-09-02 from steward's `sprint-change-proposal-2026-09-02-red-team-high.md` § 7 amendment."
+covers = []
+
+[[epic]]
+id = 14
+slug = "epic-the-eval-quality-windows-variant"
+title = "The eval-quality Windows variant (spec-bmad-suite-lifecycle CAP-7 relay)"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 15
+slug = "epic-close-the-cfe-rebuild-campaign-at-slices-12"
+title = "Close the CFE rebuild campaign at slices 1–2"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 16
+slug = "epic-turn-on-what-is-built-mason-s-realization-gate-a"
+title = "Turn on what is built — mason's realization-gate and coverage residue"
+description = "Spec binding."
+covers = ["MASON-CAP-2"]
+
+[[epic]]
+id = 17
+slug = "epic-the-recipes-fleet-is-stewarded"
+title = "The recipes/ fleet is stewarded (spec-fleet-stewardship fs:CAP-1..3)"
+description = "Retroactive."
+covers = []
+
+[[epic]]
+id = 18
+slug = "epic-the-recipe-ci-picks-changed-recipes-from-the-rem"
+title = "The recipe CI picks changed recipes from the remote-tracking ref (spec-pyforge-mason CAP-28)"
+description = "Minted 2026-09-27 (night) from the station Dream's entry of the same name, closing `DW-mason-recipe-ci-short-base-ref-2026-09-27` (found by doctor Story 32.1)."
+covers = ["MASON-CAP-28"]
+
+[[epic]]
+id = 19
+slug = "epic-mason-has-its-own-skills-and-conda-forge-expert"
+title = "Mason has its own skills, and conda-forge-expert is one of them (spec-pyforge-mason CAP-29)"
+description = "Minted 2026-09-28 from the station Dream's 2026-09-27 entry of the same name and the operator's four answers of 2026-09-28 (A-only until the cutover flip; all four skills; the station skill SKF-compiled; the five-tier cell requires both)."
+covers = ["MASON-CAP-29", "MASON-REQ-51", "MASON-CAP-20", "MASON-CAP-26"]
+
+[[epic]]
+id = 20
+slug = "epic-no-station-or-environment-caps-pixi"
+title = "No station or environment caps pixi (spec-pyforge-mason CAP-30)"
+description = "Minted 2026-09-28 from the station Dream's entry of the same name and the operator's ruling of that date: *\"we should loosen pyforge-mason to be >=0.80.0 with no cap -- we don't need to cap pixi in any station / environment\"*."
+covers = ["MASON-CAP-30", "MASON-REQ-52"]
+
+[[epic]]
+id = 21
+slug = "epic-mason-packages-the-intake-toolchain"
+title = "Mason packages the intake toolchain (spec-pyforge-mason CAP-31)"
+description = "Minted 2026-09-28 from the station Dream's entry *Mason packages the intake toolchain* and the operator's ruling of that date at the triage of three intakes: package all five tools."
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+
+[[epic]]
+id = 22
+slug = "epic-twelve-recipes-lose-conda-recipe-manager-s-leake"
+title = "Twelve recipes lose conda-recipe-manager's leaked sentinel key, and CFE's validation refuses the next one (spec-pyforge-mason CAP-32)"
+description = "Minted 2026-09-28 (night) from the station Dream's entry of the same name and the operator's ruling of that night."
+covers = ["MASON-CAP-32", "MASON-REQ-54"]
+
+[[epic]]
+id = 23
+slug = "epic-cfe-s-generator-asks-instead-of-guessing-a-misma"
+title = "CFE's generator asks instead of guessing, a mismatched copyleft licence is refused, and a negative corpus keeps each check honest (spec-pyforge-mason CAP-33)"
+description = "Minted 2026-09-29 from the station Dream's entry of the same name and the operator's ruling of that day."
+covers = ["MASON-CAP-33", "MASON-REQ-55"]
+after = [{ epic = 22, needs = "Story 23.3 waits on Story 22.2" }]
+
+[[epic]]
+id = 24
+slug = "epic-the-cfe-host-gate-tests-give-the-same-verdict-in"
+title = "The CFE host-gate tests give the same verdict in any developer shell (spec-pyforge-mason CAP-34)"
+description = "Minted 2026-09-29 from the station Dream's entry of the same name and the operator's ruling of that day."
+covers = ["MASON-CAP-34", "MASON-REQ-56"]
+
+[[epic]]
+id = 25
+slug = "epic-the-feedstock-refresh-campaign-is-mason-s-every"
+title = "The feedstock refresh campaign is Mason's: every feedstock rxm7706 can modify has a local recipe at its published version (spec-pyforge-mason CAP-35)"
+description = "Minted 2026-09-29 (evening) from the station Dream's entry of the same name and the operator's ruling of that day."
+covers = ["MASON-CAP-35", "MASON-REQ-57", "MASON-CAP-20"]
+
+[[epic]]
+id = 26
+slug = "epic-cfe-s-tests-never-ask-github-whether-a-recipe-ma"
+title = "CFE's tests never ask GitHub whether a recipe maintainer exists (spec-pyforge-mason CAP-34)"
+description = "Minted 2026-10-02 from the station Dream's entry of the same name, at the operator's request to chain the defects found landing Phase 2."
+covers = ["MASON-CAP-34", "MASON-REQ-56"]
+
+[[epic]]
+id = 27
+slug = "epic-phase-4-5-of-the-deferral-burn-down-mason-s-open"
+title = "Phase 4+5 of the deferral burn-down: mason's open medium and low deferrals"
+description = "Minted 2026-10-03 from the station Dream's entry of the same date, on the operator's Phase 4+5 ruling: the open medium deferrals (Phase 4) and the open low ones (Phase 5) are fixed where they sit, as fewer, larger stories of at most about 30 rows each, split by package area, with the CFE-surface rows in their own story so its `retro(cfe):` landing stays separate."
+covers = ["MASON-CAP-4", "MASON-CAP-5", "MASON-CAP-7", "MASON-CAP-14", "MASON-CAP-16", "MASON-CAP-17", "MASON-CAP-19", "MASON-CAP-21", "MASON-CAP-22", "MASON-CAP-23", "MASON-CAP-34"]
+
+[[epic]]
+id = 28
+slug = "epic-the-cfe-rebuild-guard-reads-a-sha-field-whatever"
+title = "The CFE-rebuild guard reads a SHA field whatever type YAML gives it (spec-pyforge-mason CAP-16)"
+description = "Minted 2026-10-09 from the station Dream's entry of the same name, on the operator's ruling of that day (\"yes mint both stories and keep going\")."
+covers = ["MASON-CAP-16"]
+
+[[epic]]
+id = 29
+slug = "epic-pwndbg-s-pip-check-holds-a-local-pwntools-carrie"
+title = "pwndbg's pip check holds: a local pwntools carries the upstream unicorn fix (fix under spec-pyforge-mason CAP-18 and CAP-23)"
+description = "Minted 2026-10-12 from the station Dream's entry of the same name, on the operator's rulings of that day (\"Fix the unicorn conflict\"; \"Backport #2721 locally (Recommended)\")."
+covers = ["MASON-CAP-18", "MASON-CAP-23"]
+
+[[epic]]
+id = 30
+slug = "epic-recipes-that-import-playwright-depend-on-playwri"
+title = "Recipes that import playwright depend on playwright-python (fix under spec-pyforge-mason CAP-18 and CAP-23)"
+description = "Minted 2026-10-12 from the station Dream's entry of that day (later), on the operator's ask \"Do this task here: Audit 16 recipes that depend on conda playwright\"."
+covers = ["MASON-CAP-18", "MASON-CAP-23"]
+after = [{ epic = 29, needs = "Story 30.1 waits on Story 29.1" }]
+
+[[epic]]
+id = 31
+slug = "epic-cfe-s-fleet-picture-attention-test-stubs-the-ci"
+title = "CFE's fleet-picture ATTENTION test stubs the CI-pause probe (fix under spec-pyforge-mason CAP-23)"
+description = "Minted 2026-10-14 from the station Dream's entry of the same date, on a test failure measured on clean `main`: doctor Story 45.1 (`pyforge-doctor:CAP-89`) added `ci_pause_drift_findings()` to `scripts/fleet_picture.py`'s `main()`, and `tests/meta/test_fleet_picture_main_attention.py` did not stub it."
+covers = ["MASON-CAP-23"]
+
+[[epic]]
+id = 32
+slug = "epic-the-mason-prd-s-fr-arrows-name-the-capabilities"
+title = "The mason PRD's FR arrows name the capabilities the Spec carries"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's section 4.7 arrows were mapped by section, not traced), at the operator's ruling \"Do rows 1-5 in one PR\"."
+covers = []
+
+[[epic]]
+id = 33
+slug = "epic-the-mason-spec-s-capability-text-is-whole-again"
+title = "The mason Spec's capability text is whole again, and its NFRs get an owner (spec-one-chain-per-station CAP-5 amended, CAP-3)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit."
+covers = []
+
+[[epic]]
+id = 34
+slug = "epic-the-atlas-s-dependency-graph-and-bot-health-read"
+title = "The atlas's dependency graph and bot health read the conda-forge bot's split repos (fix under spec-pyforge-mason CAP-24)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in every local `cf_atlas.db`."
+covers = ["MASON-CAP-24"]
+
+[[epic]]
+id = 35
+slug = "epic-the-archived-mason-dreams-live-in-one-archive-ho"
+title = "The archived mason Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 36
+slug = "epic-the-absorbed-mason-spec-folders-live-in-one-arch"
+title = "The absorbed mason Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 38
+slug = "epic-mason-s-oracle-travels-a-written-public-contract"
+title = "Mason's oracle travels: a written public contract and a suite split by what it reads (spec-pyforge-mason CAP-5, CAP-7; relay of spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date and decisions D1 and D2 of the cutover readiness plan."
+covers = ["MASON-CAP-5", "MASON-CAP-7", "MASON-REQ-60", "MASON-REQ-61", "MASON-REQ-62"]
+
+[[epic]]
+id = 39
+slug = "epic-mason-s-cutover-seam-the-native-factory-island-b"
+title = "Mason's cutover seam: the native factory-island build is a capability, and conda-forge-expert waits for its own Spec (spec-pyforge-mason CAP-36)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date and the operator's rulings of 2026-11-10."
+covers = ["MASON-CAP-19", "MASON-CAP-21", "MASON-CAP-36", "MASON-REQ-58", "MASON-CAP-25", "MASON-CAP-26"]
+
+[[epic]]
+id = 37
+slug = "epic-the-mason-spec-prd-and-package-say-what-is-built"
+title = "The mason Spec, PRD and package say what is built (spec-pyforge-mason CAP-2, spec-pyforge-mason:CAP-8..CAP-35, CAP-37)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (the cutover readiness audit) and the operator's rulings of 2026-11-10 (\"Accept all\", \"Retire both\", \"Accept all, run mint\"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log)."
+covers = ["MASON-CAP-2", "MASON-CAP-5", "MASON-CAP-6", "MASON-CAP-8", "MASON-CAP-27", "MASON-CAP-37", "MASON-REQ-59", "MASON-REQ-63", "MASON-REQ-64", "MASON-CAP-9", "MASON-CAP-10", "MASON-CAP-11", "MASON-CAP-12", "MASON-CAP-13"]
+after = [{ epic = 38, needs = "Stories 37.1, 37.3 and 37.4 wait on Stories 38.1, 38.2 and 38.3" }, { epic = 39, needs = "Stories 37.1 and 37.4 wait on Story 39.1" }]
+
+[[epic]]
+id = 40
+slug = "epic-the-conda-forge-expert-scripts-read-the-pixi-con"
+title = "The conda-forge-expert scripts read the pixi configuration pixi reads (spec-pyforge-mason CAP-1)"
+description = "Minted 2026-11-18 from the station Dream's entry of the same date on the operator ruling of 2026-11-18: \"THIS MACHINE WILL BE A FIRST CLASS DEVELOPMENT HOST -- JUST FIX ALL THE DEFERRED ROW ITEMS NOW.."
+covers = ["MASON-CAP-1"]
+
+[[epic]]
+id = 41
+slug = "epic-the-pypi-test-rehearsal-asks-the-index-it-upload"
+title = "The pypi-test rehearsal asks the index it uploads to (spec-pyforge-mason CAP-3, CAP-5)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["MASON-CAP-3", "MASON-CAP-5"]
+
+[[epic]]
+id = 42
+slug = "epic-a-failed-wrapped-tool-makes-mason-exit-1"
+title = "A failed wrapped tool makes mason exit 1 (spec-pyforge-mason CAP-2, CAP-5)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator rulings of 2026-11-25, in session: \"fix all these issues / left open items\", naming `DW-mason-41-1-1`, and on that row: \"Exit 1 on failure\"."
+covers = ["MASON-CAP-2", "MASON-CAP-5"]
+
+[[epic]]
+id = 43
+slug = "epic-mason-s-exit-codes-are-held-to-their-declared-do"
+title = "Mason's exit codes are held to their declared domain (spec-pyforge-steward:CAP-184; spec-pyforge-mason CAP-5)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: \"rederive the open convention gaps and fix them all\", then, on the list of those that need no further ruling, \"Yes, start them\"."
+covers = ["MASON-CAP-5"]
+
+[[epic]]
+id = 44
+slug = "epic-mason-s-verbs-take-both-spellings-for-json"
+title = "Mason's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: one way to ask for JSON, by accepting both spellings on every station)."
+covers = []
+
+[[epic]]
+id = 45
+slug = "epic-mason-s-build-engine-plugins-are-registered-unde"
+title = "Mason's build-engine plugins are registered under mason's name (spec-pyforge-unifying-strategy:CAP-18)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: every plugin registration name carries its station, after checking that no operator types one; the values an operator does type stay)."
+covers = ["MASON-CAP-37"]
+
+[[epic]]
+id = 46
+slug = "epic-mason-s-self-diagnosis-is-not-called-doctor"
+title = "Mason's self-diagnosis is not called doctor (spec-pyforge-mason CAP-5, CAP-29)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: the two self-diagnosis spellings that reuse the doctor station's name are renamed, warden's `scan --doctor` to `--self-check` and `mason doctor` to `mason self-check`, and the old spelling is accepted for one release with a notice)."
+covers = ["MASON-CAP-5", "MASON-CAP-29"]
+
+[[epic]]
+id = 47
+slug = "epic-mason-s-types-are-checked-whole"
+title = "Mason's types are checked whole (spec-pyforge-mason CAP-5)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26: \"lets fix these - and leave no broken windows\" (spec-pyforge-steward:CAP-183 and spec-pyforge-steward:CAP-185 still read ready though their stories landed; mason's hidden mypy errors in cli.py; three marshal deferred rows and DW-mason-37-2), then \"should close these too\" (remove `--doctor` and `mason doctor` now rather than after a release; regenerate the two compiled station skills)."
+covers = ["MASON-CAP-5"]
+
+[[epic]]
+id = 48
+slug = "epic-the-recipe-audits-read-each-recipe-once-and-the"
+title = "The recipe audits read each recipe once, and the meta suite runs under xdist (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of that day (\"Approve plan\", on the ranked preflight and CI report steward's Dream entry records)."
+covers = []
+
+[[epic]]
+id = 49
+slug = "epic-the-sample-s-skill-findings-reach-mason-s-skill"
+title = "The sample's skill findings reach mason's skill (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = []
+
+[[epic]]
+id = 50
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 51
+slug = "epic-the-full-cfe-net-runs-under-xdist-and-a-skip-it"
+title = "The full CFE net runs under xdist, and a skip it does not expect fails it (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-12-04 from the station Dream's entry of the same date on the operator rulings of 2026-12-03 (\"do all the steps\", on the four-step plan to cut the `cfe-regression-net` job by 80%) and 2026-12-04 (\"env audit landed, start the CFE speed-up\")."
+covers = []
+after = [{ epic = 48, needs = "Story 51.1 waits on Story 48.1" }]
+
+[[epic]]
+id = 52
+slug = "epic-mason-s-converted-history-passes-v7-s-rules"
+title = "Mason's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"mason's converted history passes v7's rules\", on the operator's rulings of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\"): (am) 'Judge everything by v7 rules', (an) 'Rewrite until clean', (au) 'After the merge; gates flip when clean (Recommended)' and (bf) 'Confirm all seven (Recommended)', which confirms as written \"The history rewrite runs station by station through the v7 dispatch, as its own Epics on main.\" The Epic realizes `spec-pyforge-steward:CAP-200` (converted history is rewritten until it passes v7's rules), which steward's lane mints in the same change."
+covers = []

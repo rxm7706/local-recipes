@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.4"
+
+package:
+  name: contextvars
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/c/contextvars/contextvars-${{ version }}.tar.gz
+  sha256: f38c908aaa59c14335eeea12abea5f443646216c4e29380d7bf34d2018e2c39e
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - immutables >=0.9
+
+tests:
+  - python:
+      imports:
+        - contextvars
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://github.com/MagicStack/contextvars
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: PEP 567 Backport
+  description: |
+    PEP 567 Backport
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: contextvars
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: contextvars
+  cfe-purls:
+    - pkg:conda/contextvars@${{ version }}?channel=conda-forge
+    - pkg:pypi/contextvars@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/MagicStack/contextvars
+  cfe-import-names: [contextvars]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/contextvars-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:31:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:31:57Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:37:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: run immutables taken from the feedstock: the identity-snapshot mirror dropped it, and no note records a reason.
+#    # 2026-11-05 Story 25.22: build.number bumped: the recipe changed at the same version (G113).
+####

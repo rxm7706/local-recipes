@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.6.1"
+
+package:
+  name: elasticsearch
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/cf/90/43060abc3398aff96d4a855ef103cc70f65a3cde8210262615953c58e853/elasticsearch-9.6.1.tar.gz
+  sha256: 9a202de46ec0319f9531fa307c1c5c8585a1848fb2b6d2b8b0d2b15826ff1319
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - anyio
+    - elastic-transport
+    - python-dateutil
+    - sniffio
+    - typing-extensions
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - anyio
+    - elastic-transport <10,>=9.4.1
+    - python-dateutil
+    - sniffio
+    - typing_extensions
+
+    - typing-extensions
+tests:
+  - python:
+      imports:
+        - elasticsearch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/elastic/elasticsearch-py
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python client for Elasticsearch
+  description: |
+    Python client for Elasticsearch
+  repository: https://github.com/elastic/elasticsearch-py
+  documentation: https://elasticsearch-py.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - ahlaw
+    - ezimuel
+    - joshmock
+    - miguelgrinberg
+    - pquentin
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: elasticsearch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: elasticsearch
+  cfe-purls:
+    - pkg:conda/elasticsearch@${{ version }}?channel=conda-forge
+    - pkg:pypi/elasticsearch@${{ version }}
+  cfe-upstream-repo: https://github.com/elastic/elasticsearch-py
+  cfe-upstream-homepage: https://github.com/elastic/elasticsearch-py
+  cfe-import-names: [elasticsearch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/elasticsearch-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-9.5.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:35:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:01:01Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:25:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +anyio +elastic-transport +python-dateutil +sniffio +typing-extensions; run pin typing-extensions (typing_extensions vs typing-extensions))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +anyio +elastic-transport +python-dateutil +sniffio +typing-extensions; run pin typing-extensions (typing_extensions vs typing-extensions))
+####

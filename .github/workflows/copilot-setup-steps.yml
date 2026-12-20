@@ -1,0 +1,44 @@
+# GitHub Copilot coding agent: pre-install the Guild's session environment before the agent
+# starts (steward Story 63.2, STEWRD-CAP-5). Copilot runs this job by NAME
+# (`copilot-setup-steps`) in its ephemeral sandbox; without it the agent has no pixi and every
+# `pixi run -e pyforge-guild …` in AGENTS.md / .github/copilot-instructions.md is dead. The same
+# lean env Claude Code remote (.claude/hooks/session-start.sh) and Cursor Cloud Agents
+# (.cursor/environment.json) install: pyforge-guild, ~860 MB, from the frozen lock.
+# local-recipes (10 GB) is Mason's recipe-factory env; a recipe task installs it explicitly.
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+
+jobs:
+  copilot-setup-steps:
+    # ci-surfaces: copilot-setup-steps.copilot-setup-steps
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_COPILOT_SETUP_STEPS != 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-guild
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+          frozen: true
+      - name: Prove the Guild env
+        run: pixi run --frozen -e pyforge-guild python -c "import pyforge.doctor, pyforge.marshal, pyforge.steward; print('pyforge-guild ready')"
+      # steward Story 155.3 (STEWRD-CAP-154): the agent's fresh clone has no git hooks, so it would never
+      # run the commit-msg attribution refusal or the pre-push preflight. Non-fatal, like the session check below.
+      - name: Install the git hooks (Story 155.3)
+        run: pixi run --frozen -e pyforge-guild pyforge steward setup --env pyforge-guild || true
+      - name: Session preconditions (Story 63.4)
+        run: pixi run --frozen -e pyforge-guild steward session check || true

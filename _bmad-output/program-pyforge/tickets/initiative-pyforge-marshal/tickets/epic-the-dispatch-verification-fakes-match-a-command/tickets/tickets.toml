@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 120.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch-verification fakes match a command by its words"
+description = "each fake matches its command by a whole token of the command (`platform-ci-local` in the token list), never by a substring of the joined line"
+verify = "the cross-surface and environment-yaml tests pass in a worktree whose path names those commands, and still count every real invocation"
+covers = ["MARSHL-CAP-170"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "120-1-the-dispatch-verification-fakes-match-a-command-by-its-words"

@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: ratelimiter
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/r/ratelimiter/ratelimiter-${{ version }}.tar.gz
+  sha256: f724b256264afdeab0225ec174728b0f8af1afd1cc122463150daf226b411fb6
+  file_name: ratelimiter-${{ version }}.tar.gz
+
+build:
+  number: 1003
+  noarch: python
+  script: ${{ PYTHON }} -m pip install .
+
+requirements:
+  host:
+    - python >=3,<3.11  # ratelimiter is not compatible with async changes in python 3.11
+    - pip
+  run:
+    - python >=3,<3.11
+
+tests:
+  - python:
+      imports:
+        - ratelimiter
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: ${{ RECIPE_DIR }}/LICENSE
+  summary: Simple Python module providing rate limiting.
+  description: |
+    This package provides the ratelimiter module, which ensures that an operation
+    will not be executed more than a given number of times on a given period.
+    This can prove useful when working with third parties APIs which require
+    for example a maximum of 10 requests per second.
+
+
+  homepage: https://github.com/RazerM/ratelimiter
+
+extra:
+  recipe-maintainers:
+    - johanneskoester
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ratelimiter
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ratelimiter
+  cfe-purls:
+    - pkg:conda/ratelimiter@${{ version }}?channel=conda-forge
+    - pkg:pypi/ratelimiter@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/RazerM/ratelimiter
+  cfe-import-names: [ratelimiter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

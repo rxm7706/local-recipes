@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 55.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The hygiene source asks git grep twice, not twice per candidate"
+description = "the hygiene source asks git grep twice, not twice per candidate"
+verify = "the findings for every station are byte-identical to the per-candidate run at the story's baseline, the source makes at most four `git grep` calls per project (two scopes × two passes) however many candidates there are, and `bmad-output-hygiene` runs ≤ 10 s in `detectors-ci`"
+covers = ["DOCTOR-CAP-42"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-1-the-hygiene-source-asks-git-grep-twice-not-twice-per-candidate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The chain-currency sweep audits the eight stations in one process"
+description = "the chain-currency sweep audits the eight stations in one process"
+verify = "the sweep's findings and exit codes (0 current, 1 findings, 2 could not run) are unchanged for every station and the detector runs ≤ 10 s in `detectors-ci`"
+covers = ["DOCTOR-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-2-the-chain-currency-sweep-audits-the-eight-stations-in-one-process"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The doctor suite takes its worker count from the caller, not its own cmd"
+description = "the doctor suite takes its worker count from the caller, not its own cmd"
+verify = "`pyforge-doctor-test` passes on 16 workers locally, on the preflight's share inside `pr-preflight`, and on four in CI with the same collected count; the lane's journal seconds drop below 200 s in a full preflight"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-3-the-doctor-suite-takes-its-worker-count-from-the-caller-not-its-own-cmd"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Doctor's live-tree readers run as their own half"
+description = "doctor's live-tree readers run as their own half"
+verify = "a planning-only PR runs `doctor-live-test` and not `doctor-test`; a doctor `src/` edit runs both; the two halves together collect exactly what the old task collected"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-4-doctor-s-live-tree-readers-run-as-their-own-half"

@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Port the conda-side backbone phases into Kedro nodes"
+description = "the conda-forge enumeration + graph-building + VCS/health phases (B, B.5, B.6, E, E.5, F, J, K, L, M, N) as pure Kedro nodes in the Core and VCS & Health pipelines"
+verify = "each phase is a pure-function node with explicit inputs/outputs and the DAG resolves automatically (no procedural call order)"
+covers = ["ATLAS-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-port-the-conda-side-backbone-phases-into-kedro-nodes"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Port the PyPI & Vulnerability pipelines"
+description = "the PyPI intelligence phases (C, C.5, D, H, O–S incl. the shared single-write-path helpers) and vulnerability phases (G / G') ported into their domain pipelines"
+verify = "the PyPI Intelligence and Vulnerability pipelines exist per § 5.2 and each node unit-tests on `pandas.DataFrame` IO"
+covers = ["ATLAS-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-port-the-pypi-vulnerability-pipelines"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Re-expose the data surface as Kedro-API-native MCP tools"
+description = "the 23 atlas-relevant MCP tools re-authored over Kedro session/catalog APIs with pipeline triggers and dataset reads"
+verify = "BMAD agents can trigger a named pipeline (e.g. `run_vulnerability_pipeline`) via MCP"
+covers = ["ATLAS-REQ-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-re-expose-the-data-surface-as-kedro-api-native-mcp-tools"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Verify dataset parity against the legacy orchestrator"
+description = "the Kedro pipeline run in parallel with legacy `bootstrap-data` and proven output-equivalent"
+verify = "the parity check compares Kedro Parquet outputs against legacy `cf_atlas.db` tables and reports zero material drift per Q1's default (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign)"
+covers = ["ATLAS-REQ-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-verify-dataset-parity-against-the-legacy-orchestrator"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Port the external-refresh assets (§ 3.4)"
+description = "`vdb-refresh`, `update-cve-db`, and `update-mapping-cache` wrapped as scheduled external-refresh assets in their domain pipelines"
+verify = "each refresh runs as a Dagster-scheduled asset with retries + observability, cadence matching the legacy TTLs"
+covers = ["ATLAS-REQ-2", "ATLAS-REQ-6", "ATLAS-CAP-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-5-port-the-external-refresh-assets-3-4"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Port the Seed-Gaps pipeline"
+description = "the four report-only gap suggesters as terminal report nodes of the Seed-Gaps pipeline"
+verify = "each suggester is a report node reading exactly the inputs in that table, emitting a `derived`-layer freshness report"
+covers = ["ATLAS-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-6-port-the-seed-gaps-pipeline"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Extend the Universal SBOM intake (resolver, formats, universe BOM, buckets)"
+description = "the transitive-resolver node, the widened tiered manifest intake, the universe-BOM catalog dataset, and the matching node with shipped bucket semantics"
+verify = "a bare `requirements.txt` resolves to a full transitive dependency set with resolution depth + fan-out recorded (offline: `unresolved` marker, AD-13)"
+covers = ["ATLAS-REQ-13", "ATLAS-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-7-extend-the-universal-sbom-intake-resolver-formats-universe-bom-buckets"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Basilisk conda-native vulnerability ingestion"
+description = "the two Basilisk ingestion nodes in the Vulnerability pipeline with the tri-state `fix_available` join"
+verify = "a batch run over the full Python population writes `basilisk_vulns` (`conda_name`, `advisory_id`, `modified`) via `POST /v1/querybatch` at ≤1,000 queries per request (plus the bounded `GET /v1/vulns/{id}` detail fetch under standard rate-limit discipline)"
+covers = ["ATLAS-REQ-19", "ATLAS-CAP-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-8-basilisk-conda-native-vulnerability-ingestion"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Release-to-availability velocity columns"
+description = "`release_lag_hours` + `release_lag_qualifies` derived on the Phase H join with the 90-day recency gate"
+verify = "it exists on the Phase H join dataset with no new external fetch introduced"
+covers = ["ATLAS-REQ-20", "ATLAS-CAP-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-9-release-to-availability-velocity-columns"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Migration-readiness datasets + classification node"
+description = "conda-forge-bot-data `status/` category lists and per-migration detail ingested with a readiness-classification node"
+verify = "the category-list datasets enumerate active migrations and drive per-migration partitioning — a new migration upstream requires zero code change"
+covers = ["ATLAS-REQ-21", "ATLAS-CAP-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-10-migration-readiness-datasets-classification-node"

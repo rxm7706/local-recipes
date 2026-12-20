@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: google-crc32c
+  version: "1.9.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/google_crc32c-${{ version }}.tar.gz
+  sha256: e47d676744bbfbabe31c9d05f3edb826456b0f38a2522709c10f75975c628c08
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - libcrc32c
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - google_crc32c
+      pip_check: true
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python wrapper for a hardware-based implementation of the CRC32C hashing algorithm
+  description: |
+    google-crc32c wraps the libcrc32c
+    <https://github.com/google/crc32c> package, which is a hardware-based
+    implementation of the CRC32C hashing algorithm.
+  homepage: https://github.com/googleapis/python-crc32c
+  repository: https://github.com/googleapis/python-crc32c
+  documentation: https://github.com/googleapis/python-crc32c
+
+extra:
+  recipe-maintainers:
+    - tswast
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-crc32c
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-crc32c
+  cfe-purls:
+    - pkg:conda/google-crc32c@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-crc32c@${{ version }}
+  cfe-upstream-repo: https://github.com/googleapis/python-crc32c
+  cfe-upstream-homepage: https://github.com/googleapis/python-crc32c
+  cfe-import-names: [google_crc32c]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-crc32c-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:42:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

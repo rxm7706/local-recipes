@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The aggregate scripts test checks scope filtering without gathering"
+description = "the detector-aggregate scope test to check scope filtering against stub gathers, and the job to have 25 minutes"
+verify = "the test swaps `pyforge.doctor.sources.__main__.DISPATCH` for stubs, keeps its four assertions, checks each row's task, scope, status and rc, and shows that a `repo` call skips a source `scope_for` reads as `runtime`; the two files pass in under 60 s; `scripts-suite` has `timeout-minutes: 25`"
+covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "47-1-the-aggregate-scripts-test-checks-scope-filtering-without-gathering"

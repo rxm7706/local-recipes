@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: language_tool_python
+  version: "2.5.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/jxmorris12/${{ name }}/archive/${{ version }}.tar.gz
+  sha256: f36b1617e89c5092a5565512dfa2eeada5ed23a4317a2f47fa39f73498fd57bc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - requests
+    - tqdm
+    - python
+
+tests:
+  - python:
+      imports:
+        - language_tool_python
+      pip_check: false
+
+about:
+  license: GPL-3.0-only
+  license_file: LICENSE
+  summary: a grammar checker for Python
+  homepage: https://github.com/jxmorris12/language_tool_python
+  repository: https://github.com/jxmorris12/language_tool_python
+  documentation: https://pypi.org/project/language-tool-python/
+
+extra:
+  recipe-maintainers:
+    - rluria14
+    - oblute
+    - ndmaxar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: language_tool_python
+  cfe-upstream-registry: github
+  cfe-upstream-name: language_tool_python
+  cfe-purls:
+    - pkg:conda/language_tool_python@${{ version }}?channel=conda-forge
+    - pkg:github/language_tool_python@${{ version }}
+  cfe-upstream-repo: https://github.com/jxmorris12/language_tool_python
+  cfe-upstream-homepage: https://github.com/jxmorris12/language_tool_python
+  cfe-import-names: [language_tool_python]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

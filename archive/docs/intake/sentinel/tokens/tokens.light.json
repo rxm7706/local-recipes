@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "name": "Sentinel High-Contrast Light",
+    "version": "1.0.0",
+    "note": "Alternative theme for brightly-lit rooms / projectors. Same structural palette, pushed toward pure paper and deeper ink."
+  },
+  "--ink":         "#000000",
+  "--ink2":        "#1A1E28",
+  "--muted":       "#5B636F",
+  "--line":        "#C6CCD4",
+  "--line2":       "#E4E7EC",
+  "--bg":          "#FFFFFF",
+  "--paper":       "#FFFFFF",
+  "--accent":      "#B85A3A",
+  "--accent-soft": "#F1D6C7",
+  "--green":       "#2E6848",
+  "--red":         "#993527",
+  "--amber":       "#A96F18",
+  "--font-sans":   "\"Inter\", -apple-system, BlinkMacSystemFont, Arial, sans-serif",
+  "--font-serif":  "\"Fraunces\", Georgia, serif",
+  "--mono":        "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+}

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.4.1"
+
+package:
+  name: mpmath
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/mpmath/mpmath-${{ version }}.tar.gz
+  sha256: efd6d1b75f09d69524a67609949812668b28e81ecbfe0ab449ced8c13e92642e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=8
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - mpmath
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://mpmath.org/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python library for arbitrary-precision floating-point arithmetic
+  description: |
+    Python library for arbitrary-precision floating-point arithmetic
+  repository: https://github.com/mpmath/mpmath
+  documentation: http://mpmath.org/doc/current/
+
+extra:
+  recipe-maintainers:
+    - asmeurer
+    - msarahan
+    - ocefpaf
+    - scopatz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mpmath
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mpmath
+  cfe-purls:
+    - pkg:conda/mpmath@${{ version }}?channel=conda-forge
+    - pkg:pypi/mpmath@${{ version }}
+  cfe-upstream-repo: https://github.com/mpmath/mpmath
+  cfe-upstream-homepage: https://mpmath.org/
+  cfe-import-names: [mpmath]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mpmath-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.4.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:47:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:47:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:34:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

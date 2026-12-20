@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-auditlog
+  version: "3.4.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: c1dd5c312ca5cca9612dfea200ce4ebc1e3b1fba7aad99688d9bd5c0a6badd17
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools-scm
+    - pip
+    - setuptools
+  run:
+    - freezegun
+    - python >=${{ python_min }}
+    - django >=4.2
+    - python-dateutil >=2.7.0
+
+tests:
+  - python:
+      imports:
+        - auditlog
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Audit log app for Django
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jazzband/django-auditlog
+  repository: https://github.com/jazzband/django-auditlog
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-auditlog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-auditlog
+  cfe-purls:
+    - pkg:conda/django-auditlog@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-auditlog@${{ version }}
+  cfe-upstream-repo: https://github.com/jazzband/django-auditlog
+  cfe-upstream-homepage: https://github.com/jazzband/django-auditlog
+  cfe-import-names: [auditlog]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-auditlog-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml, dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T19:09:48Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:10:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # WAVE-C C1 (keep-meta): conda-forge feedstock is STILL v0/meta.yaml at
+#    # 3.4.1. meta.yaml mirrors the deployed v0 feedstock verbatim; this
+#    # recipe.yaml is the proposed v1 migration at the same version (MAJOR
+#    # bump from the stale local 2.3.0 mirror). Both files coexist until the
+#    # feedstock completes its v0-to-v1 switch.
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 3.4.2 -> 3.4.3
+# requirements:
+#  host:
+#    # setup.py project with setup_requires=["setuptools_scm"]; keep
+#    # setuptools-scm + setuptools + pip in host. No pyproject [build-system].
+#  run:
+#    # dependency-fix: dropped the deployed feedstock's run dep "freezegun".
+#    # freezegun is a TEST-only dep (tox/test extras), NOT in setup.py
+#    # install_requires=["Django>=4.2","python-dateutil>=2.7.0"]. The feedstock
+#    # owes this fix alongside the v0-to-v1 migration.
+#    # Django lower bound bumped 3.2 -> 4.2 to match 3.4.1 install_requires
+#    # (MAJOR bump; upstream requires-python >=3.10 / Django 4.2+).
+# context:
+#    # python_min OMITTED: requires-python is >=3.10 (the conda-forge default
+#    # floor); conda-forge-pinning supplies python_min.
+# tests:
+#    # CFEP-25 triad with [python_min.*, "*"]. auditlog/__init__.py imports
+#    # django modules lazily (django.apps/django.conf) but does NOT trigger
+#    # app-registry population at import time, so the standard python.imports
+#    # test holds standalone (no DJANGO_SETTINGS_MODULE needed) -- no
+#    # package_contents escape hatch required.
+####

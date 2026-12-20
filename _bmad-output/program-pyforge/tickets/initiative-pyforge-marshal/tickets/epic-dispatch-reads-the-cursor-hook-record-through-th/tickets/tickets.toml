@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 137.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "dispatch reads the Cursor hook record through the repo overlay"
+description = "the repository's Cursor overlay to carry the packaged live-verified hook record"
+verify = "a live-tree test, shown red before the copy, holds that `load_profiles(repo_root)` reports no overlay error and gives each live-verified profile its packaged record, and the unit tests that refuse an overlay which sets or changes a record still pass"
+covers = ["MARSHL-CAP-306"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay"

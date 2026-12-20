@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pycurl
+  version: "7.49.1"
+  sha256: 5e3cf357939da8d4ceefe3c7f305afcf9b47cba66cfd95e7768ca43b38445e14
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 585a18be40347ac9129efa41dec37e7250fb3f204d88be91cee77284e327a899
+  patches:
+    - if: win
+      then: msvc_warnings.patch
+    - if: "python_impl == 'pypy'"
+      then: pypy-compat.patch
+
+build:
+  number: 0
+  prefix_detection:
+    ignore_binary_files: false
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - libcurl
+    - if: not win
+      then: openssl
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - curl
+        - pycurl
+
+about:
+  license: LGPL-2.1-or-later OR curl
+  license_file:
+    - COPYING-LGPL
+    - COPYING-MIT
+  summary: A Python Interface To The cURL library
+  description: |
+    PycURL is a Python interface to libcurl, the multiprotocol file transfer library.
+    Similarly to the urllib Python module, PycURL can be used to fetch objects identified
+    by a URL from a Python program.
+  homepage: http://pycurl.sourceforge.net/
+  repository: https://github.com/pycurl/pycurl
+  documentation: http://pycurl.io/docs/latest/index.html
+
+extra:
+  recipe-maintainers:
+    - tschoonj
+    - chrisburr
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pycurl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pycurl
+  cfe-purls:
+    - pkg:conda/pycurl@${{ version }}?channel=conda-forge
+    - pkg:pypi/pycurl@${{ version }}
+  cfe-upstream-repo: http://pycurl.sourceforge.net/
+  cfe-upstream-homepage: http://pycurl.sourceforge.net/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pycurl-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:47:20Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 7.47.0 -> 7.49.1; maintainers added: rxm7706
+####

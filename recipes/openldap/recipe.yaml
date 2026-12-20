@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 2.7.2
+
+package:
+  name: openldap
+  version: ${{ version }}
+
+source:
+  url: https://openldap.org/software/download/OpenLDAP/openldap-release/openldap-${{ version }}.tgz
+  sha256: aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2
+
+build:
+  number: 1
+  skip: not unix
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - make
+    - groff
+  host:
+    - openssl
+    - cyrus-sasl
+    - krb5
+  run:
+    - openssl
+    - cyrus-sasl
+  run_exports:
+    - ${{ pin_subpackage('openldap', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test $PREFIX/include/ldap.h
+
+about:
+  license: OLDAP-2.8
+  license_file: LICENSE
+  summary: >
+    OpenLDAP Software is an open source implementation of the Lightweight Directory Access Protocol.
+  homepage: https://www.openldap.org
+  repository: https://www.openldap.org/software/repo.html
+  documentation: https://www.openldap.org/doc/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: openldap
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openldap-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:41:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - danyeaw
+    - mariusvniekerk
+    - bollwyvl

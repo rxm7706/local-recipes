@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The versioned `ComplianceReport` schema amendment"
+description = "the one deliberate, versioned amendment that admits the new axes"
+verify = "`schema_version` bumps additively (staying `1.x` — `models.py`'s `_SCHEMA_VERSION_RE` pattern is honored, not widened), adding: a per-axis `gating` bool (computed by `config.py`, the single writer); `license` + `currency` report sections each carrying per-section coverage + provenance (FR15's widened per-axis form) (`{source, snapshot_at, max_age_ok}` — the bundled-data age fields, NFR-S9); the li"
+covers = ["WARDEN-REQ-38", "WARDEN-REQ-40", "WARDEN-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-the-versioned-compliancereport-schema-amendment"
+
+[[entry]]
+id = 2
+type = "story"
+title = "License axis producer + gate flags (Axis 3)"
+description = "every resolved component to carry an honest SPDX license verdict, gateable the moment I configure a policy"
+verify = "the license normalizes to an SPDX expression via `license-expression` pre-build (no install), with `license_family` + `source` recorded and verdict `allowed | denied | unknown` (FR32). And the producer registers behind the existing `Engine` seam with `axis=\"license\"` — no new interface. And the standing cross-cutting gates hold on the new surface (C0 on the story's fixtures; C0c socket-deny; NFR-S"
+covers = ["WARDEN-REQ-32", "WARDEN-REQ-33", "WARDEN-REQ-37", "WARDEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-2-license-axis-producer-gate-flags"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Currency axis producer + gate flags (Axis 4)"
+description = "tiered, age-honest currency verdicts for components and the Python runtime, gateable the moment I configure a policy"
+verify = "it carries the registry's build-time `snapshot_at` and a `max_age_ok` verdict against a configurable max-age (default 180 days) — a stale bundled registry can never silently report `supported` (NFR-S9)."
+covers = ["WARDEN-REQ-34", "WARDEN-REQ-35", "WARDEN-REQ-37", "WARDEN-CAP-4", "WARDEN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-3-currency-axis-producer-gate-flags"
+
+[[entry]]
+id = 4
+type = "story"
+title = "KEV feed provisioning, enrichment & the `--fail-on-kev` gate"
+description = "the gate to block known-exploited vulnerabilities with honest feed semantics"
+verify = "the finding carries `kev: true` (+ `kev_date` post-6.1) and the verdict blocks (`--fail-on-kev` is in the FR18 default) — exit 1. And this story delivers the `feeds.py` skeleton (ONE cache layout + ONE provenance shape + staleness/max-age defaults living in `feeds.py`, overridable only via the FR-30 ConfigLoader) that 6.3 and 6.7 consume — axes never compute staleness. And KEV/EPSS enrichment muta"
+covers = ["WARDEN-REQ-36", "WARDEN-CAP-4", "WARDEN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Two-mode policy integration (unconfigured visibility + flag-activated gating)"
+description = "unconfigured-axis verdicts visible without blocking AND configured axes gating in the same release"
+verify = "the policy feeds a `warn` rung whose driver names the axis + finding — status `warn` (not `clean`), exit 0 — and a clean run on gating axes with any non-gating unknowns can never render status `clean`. And `--warn-as-error` escalates these to non-zero for strict shops. And this story solely owns the escalation mapping for axes 3/4 (producers are meta-tested to never feed above `warn`; both modes p"
+covers = ["WARDEN-REQ-33", "WARDEN-REQ-35", "WARDEN-REQ-37", "WARDEN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-5-two-mode-policy-integration"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Engine version-range pinning (the distribution gate)"
+description = "the engine run-deps constrained to tested version ranges"
+verify = "both engines carry a tested version range (per NFR-C1: a range, not an exact pin — the engines come from feedstocks), the range choice is recorded with its compatibility evidence (deptry output schema; osv `--format json` shape + exit-code contract), and an out-of-range engine at runtime fails loud via FR21's typed `engine-unavailable`/incompatible error. And internal JFrog v1 publish and public v"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-6-engine-version-range-pinning"
+
+[[entry]]
+id = 7
+type = "story"
+title = "EPSS feed + the `--min-epss` gate"
+description = "EPSS scores on findings and a probability-threshold gate with honest feed semantics"
+verify = "it carries `epss {score, percentile}` (post-6.1 schema) with per-feed provenance `{source, snapshot_at, max_age_ok}`, and `--min-epss <0..1>` blocks at/above the threshold (`policy-violation`)."
+covers = ["WARDEN-REQ-36", "WARDEN-CAP-4", "WARDEN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-7-epss-feed-the-min-epss-gate"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Baseline & grandfathering (gate new findings only)"
+description = "to accept today's findings in a committed, expiring baseline and block only new ones"
+verify = "findings whose stable finding IDs (the full finding-ID grammar — 1.1's three families plus 6.1's license/currency families; the same key waiver matching uses) appear in the baseline do not block; NEW findings gate normally; every applied baseline entry is echoed in the report carrying the 6.1 suppression rung-discriminator marking it `baseline` (vs `waiver`) — loud, `bypassed`-style; C0 holds: a b"
+covers = ["WARDEN-REQ-39", "WARDEN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-8-baseline-grandfathering"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Fix-PR actuator (opt-in remediation PRs)"
+description = "findings to open remediation PRs automatically when I opt in"
+verify = "`cli.py` — the sole invoker — runs the actuator, then assembles + emits the final report including the `actuation` section (6.1's slot; content in the NFR-R3.2 volatile-field set): order = compose verdict → actuate → assemble → emit. PRs open via the forge API — security findings → upgrade-to-fixed-version PRs; hygiene unused-dependency findings → removal PRs — with the finding ID + report excerpt"
+covers = ["WARDEN-REQ-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-9-fix-pr-actuator"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Amendment design spike — finding-ID families, verdict encoding, rung-discriminator & fold semantics (decision record)"
+description = "the amendment's unspecified shapes pinned in a decision record before 6.1 freezes them"
+verify = "a committed decision record (planning-artifacts) pins: the license/currency finding-ID family grammars (single-line, colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-10-amendment-design-spike-finding-id-families-verdict-encoding-rung-discriminator-fold-semantics"

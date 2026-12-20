@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 80.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A dispatch landing waits for its PR's checks and refuses on a red one"
+description = "a dispatch landing to merge only after its PR's CI has finished green"
+verify = "the landing polls the check runs on the PR head every `dispatch.landing_check_poll_seconds` (default 60) for at"
+covers = ["MARSHL-CAP-284", "MARSHL-REQ-231"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "80-1-a-dispatch-landing-waits-for-its-pr-s-checks-and-refuses-on-a-red-one"

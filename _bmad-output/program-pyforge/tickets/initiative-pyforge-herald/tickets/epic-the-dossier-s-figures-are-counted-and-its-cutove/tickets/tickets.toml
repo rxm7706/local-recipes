@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "No dossier figure is typed: every stats band and the scale table are counted at build"
+description = "every figure in a stats band and every row of the scale table counted from the tree at build"
+verify = "`verify_claims.py --emit` on the live tree emits every new key, eight station sections and nine scale-table rows; every hero and band stat carries `check:` and the one scale table is checked with a `section:` on every row; the stale typed tiles are gone"
+covers = ["HERALD-CAP-46", "HERALD-REQ-48"]
+after = ["52.1"]
+hitl = false
+risk = "low"
+v6_key = "51-1-no-dossier-figure-is-typed-every-stats-band-and-the-scale-table-are-counted-at-build"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The dossier's cutover claims, herald section and stale prose are true today, and a test resolves each claim"
+description = "every A→B row, the herald section and the stale prose rewritten from the tree and the 2026-11-10 rulings, each A→B claim carrying assertions a test resolves"
+verify = "`test_dossier_cutover_claims.py` resolves every assert against the tracked ledgers, the flag tree and the capability ledger, and its planted cases fail on a false, unasserted or unresolvable claim; the herald section's chips equal the deck parser's verbs and its text names `start_notice` and `get_notice`; the `pyforge.cutover_root` row states the ruled flip trigger"
+covers = ["HERALD-CAP-43", "HERALD-CAP-61", "CUTOVR-CAP-14"]
+after = ["51.1", "52.1"]
+hitl = false
+risk = "low"
+v6_key = "51-2-the-dossier-s-cutover-claims-herald-section-and-stale-prose-are-true-today-and-a-test-resolves-each-claim"

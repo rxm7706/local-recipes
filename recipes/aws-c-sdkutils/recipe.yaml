@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: aws-c-sdkutils
+  version: "1.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: c74ce4e19304051d961255fdeb3cd431cfc81896c608a22f94c2321b5a19d6ba
+
+build:
+  number: 1
+  script: build.sh
+
+requirements:
+  build:
+    - cmake !=3.19.0,!=3.19.1
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ninja
+  host:
+    - aws-c-common
+  run_exports:
+    - ${{ pin_subpackage("aws-c-sdkutils", upper_bound="x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libaws-c-sdkutils${SHLIB_EXT}
+          - test -f $PREFIX/include/aws/sdkutils/sdkutils.h
+      - if: win
+        then:
+          - if not exist %LIBRARY_INC%\\aws\\sdkutils\\sdkutils.h exit 1
+          - if not exist %PREFIX%\\Library\\bin\\aws-c-sdkutils.dll exit 1
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: This is a module for the AWS SDK for C.
+  homepage: https://github.com/awslabs/aws-c-sdkutils
+  repository: https://github.com/awslabs/aws-c-sdkutils
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: aws-c-sdkutils
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-c-sdkutils-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp

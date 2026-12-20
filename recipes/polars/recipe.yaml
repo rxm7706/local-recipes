@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.2.0"
+
+package:
+  name: polars
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/polars/polars-${{ version }}.tar.gz
+  sha256: fce26202b9b6c3b6f4139dccef29ed46303d9461d30d9dab9965cc552e44c8b1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - polars-runtime-32 >=1.43.2
+tests:
+  - python:
+      imports:
+        - polars
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://www.pola.rs/
+  license: MIT
+  license_file: LICENSE
+  summary: Blazingly fast DataFrame library
+  description: |
+    Blazingly fast DataFrame library
+  repository: https://github.com/pola-rs/polars
+  documentation: https://docs.pola.rs/api/python/stable/reference/index.html
+
+extra:
+  recipe-maintainers:
+    - borchero
+    - Maxyme
+    - timkpaine
+    - ritchie46
+    - sugatoray
+    - xhochy
+    - dhirschfeld
+    - pavelzw
+    - 0xbe7a
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: polars
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: polars
+  cfe-purls:
+    - pkg:conda/polars@${{ version }}?channel=conda-forge
+    - pkg:pypi/polars@${{ version }}
+  cfe-upstream-repo: https://github.com/pola-rs/polars
+  cfe-upstream-homepage: https://www.pola.rs/
+  cfe-import-names: [polars]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/polars-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:27:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:09:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:19:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools -wheel; run -polars-runtime-32 -python)
+####

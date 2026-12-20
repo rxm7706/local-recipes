@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Findings model — severity, types, remedies"
+description = "every conformance problem expressed as a typed finding with a documented remedy"
+verify = "it is a `Finding(severity, type, path, message, remedy)` with severity from the ladder"
+covers = []
+after = ["7.2"]
+hitl = false
+risk = "low"
+v6_key = "9-1-findings-model-severity-types-remedies"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Repo inventory walker and artifact classification"
+description = "each manifest artifact classified against the target repo"
+verify = "each artifact is classified `absent`, `present-conformant`, `present-divergent`, or"
+covers = []
+after = ["7.4", "8.2", "9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-2-repo-inventory-walker-and-artifact-classification"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Content hashing for managed files and regions"
+description = "a precise signal that a tool-owned artifact was hand-edited"
+verify = "a mismatch yields `managed-file-modified` / `managed-region-modified` at HARD severity"
+covers = []
+after = ["9.2", "8.2"]
+hitl = false
+risk = "low"
+v6_key = "9-3-content-hashing-for-managed-files-and-regions"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Legacy convention detection"
+description = "it recognized, recorded, and left completely alone"
+verify = "it is classified `present-legacy` and recorded in `state.legacy[]`"
+covers = ["MARSHL-REQ-103"]
+after = ["9.2"]
+hitl = false
+risk = "low"
+v6_key = "9-4-legacy-convention-detection"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Manifest coverage check"
+description = "an unclassified artifact to be a build failure"
+verify = "every artifact carries exactly one class"
+covers = ["MARSHL-REQ-91"]
+after = ["7.5", "9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-5-manifest-coverage-check"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Plan and Action types, repo fingerprint, and the plan builder"
+description = "the plan to be a complete, serializable, self-validating artifact"
+verify = "it emits a `Plan` dataclass serializable to `.marshal/plan.json`"
+covers = []
+after = ["9.2", "9.3", "9.4"]
+hitl = false
+risk = "low"
+v6_key = "9-6-plan-and-action-types-repo-fingerprint-and-the-plan-builder"

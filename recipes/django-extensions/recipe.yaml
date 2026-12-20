@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.1"
+
+package:
+  name: django-extensions
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-extensions/django_extensions-${{ version }}.tar.gz
+  sha256: 7b70a4d28e9b840f44694e3f7feb54f55d495f8b3fa6c5c0e5e12bcb2aa3cdeb
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - django >=4.2
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - django >=4.2
+
+tests:
+  - python:
+      imports:
+        - django_extensions
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/django-extensions/django-extensions
+  license: MIT
+  license_file: LICENSE
+  summary: Extensions for Django
+  description: |
+    Extensions for Django
+  repository: https://github.com/django-extensions/django-extensions
+  documentation: https://django-extensions.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - kwilcox
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-extensions
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-extensions
+  cfe-purls:
+    - pkg:conda/django-extensions@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-extensions@${{ version }}
+  cfe-upstream-repo: https://github.com/django-extensions/django-extensions
+  cfe-upstream-homepage: https://github.com/django-extensions/django-extensions
+  cfe-import-names: [django_extensions]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-extensions-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:53:12Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:53:12Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:17:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

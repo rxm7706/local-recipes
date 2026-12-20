@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 58.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The chain, ledger, board and one-chain tests that build their own tree run in the package half"
+description = "the chain, ledger, board and one-chain test modules that build their own tree to run in the package half"
+verify = "none of the 18 modules carries the mark, every new test_live_ module is marked at module level, the two counts sum to 595 (the live one at most 60), the package-half modules hold no skip, and a moved repository-absence skip became an assert"
+covers = ["DOCTOR-CAP-97"]
+after = ["56.4"]
+hitl = false
+risk = "low"
+v6_key = "58-1-the-chain-ledger-board-and-one-chain-tests-that-build-their-own-tree-run-in-the-package-half"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The docs, factory, method, env-hygiene and Pages tests that build their own tree run in the package half"
+description = "the docs, factory, method, env-hygiene and Pages test modules that build their own tree to run in the package half"
+verify = "none of the 11 modules carries the mark, every new test_live_ module is marked at module level, the two counts sum to 514 (the live one at most 50), and the package-half modules hold exactly the two environment skips"
+covers = ["DOCTOR-CAP-97"]
+after = ["56.4"]
+hitl = false
+risk = "low"
+v6_key = "58-2-the-docs-factory-method-env-hygiene-and-pages-tests-that-build-their-own-tree-run-in-the-package-half"
+
+[[entry]]
+id = 3
+type = "story"
+title = "spec_surface_check.py prunes the baseline keys of Specs that no longer exist, and touches no live Spec"
+description = "`spec_surface_check.py --prune` to remove, under the stamp's lock, the baseline entries of Specs discovery no longer finds"
+verify = "each dead key is removed and printed; every live key stays byte-identical; zero discovered Specs over a non-empty baseline exits 1 untouched; a corrupt baseline exits 1 untouched; `--prune` with `--spec`, `--write-baseline` or `--accept` is a usage error (exit 2); a second prune removes nothing"
+covers = ["DOCTOR-CAP-59", "DOCTOR-REQ-33"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "58-3-spec_surface_check-py-prunes-the-baseline-keys-of-specs-that-no-longer-exist-and-touches-no-live-spec"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The branch's baselines and governance reports are refreshed once, after every unit's last edit"
+description = "the branch's baselines, governance reports and `ci-status.json` refreshed once, after every unit's last edit, and the PR bar replayed on the final head"
+verify = "every baseline key names a live Spec, `spec-surface-check` and `fr-without-cap-check` are green with no `fr-baseline-stale` left (the prune removes only what is still stale at the end), the FR baseline's atlas `owners` row is still the one `DW-atlas-46-1-9` row atlas Story 41.2 wrote (no `owners` row is edited here), the flag-inventory pages are current and idempotent, the allowlist drops exactly "
+covers = ["DOCTOR-CAP-59"]
+after = ["56.1", "56.2", "56.3", "56.4", "56.5", "57.1", "57.2", "57.3", "58.1", "58.2", "58.3"]
+hitl = false
+risk = "low"
+v6_key = "58-4-the-branch-s-baselines-and-governance-reports-are-refreshed-once-after-every-unit-s-last-edit"

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.2.1"
+
+package:
+  name: pythonnet
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ef/34/98f38d7ca1e9eb684d297d1d6a9420f3f3a32f411eae82a7f25a2b783539/pythonnet-3.2.1.tar.gz
+  sha256: c86e8dd31268f6e0c48fcc4d6030041316d49ed2764a1cb6ea8c37876e07c572
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=80
+    - packaging >=24
+    - pyproject-parser >=0.14
+  run:
+    - python >=${{ python_min }}
+    - clr_loader <0.4.0,>=0.3.1
+
+    - clr_loader >=0.3.1,<0.4.0
+tests:
+  - python:
+      imports:
+        - pythonnet
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pythonnet.github.io/
+  license: MIT
+  license_file: LICENSE
+  summary: .NET and Mono integration for Python
+  description: |
+    .NET and Mono integration for Python
+
+extra:
+  recipe-maintainers:
+    - m-rossi
+    - bgruening
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pythonnet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pythonnet
+  cfe-purls:
+    - pkg:conda/pythonnet@${{ version }}?channel=conda-forge
+    - pkg:pypi/pythonnet@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pythonnet.github.io/
+  cfe-import-names: [pythonnet]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pythonnet-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.1.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:35:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:57:25Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin clr-loader (clr_loader <0.4.0,>=0.3.1 vs clr_loader >=0.3.1,<0.4.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin clr-loader (clr_loader <0.4.0,>=0.3.1 vs clr_loader >=0.3.1,<0.4.0))
+####

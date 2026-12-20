@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 76.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "bmad_drift_check.py's --specs mode retires"
+description = "the drift script to stop reporting a tier that no longer exists"
+verify = "`python scripts/bmad_drift_check.py --specs` exits 2 as an unrecognised argument, and every other mode's output is"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "76-1-bmad-drift-check-py-s-specs-mode-retires"

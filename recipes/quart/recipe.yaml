@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.23.1"
+
+package:
+  name: quart
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/6b/81/34396f67e09e7a0609261f1ef0f43b26f5d67e8f2dc4d34b4953061560f2/quart-0.23.1.tar.gz
+  sha256: 1ca848415910bd2eb75e9d9b452388f892a37be222602a373622e6c633d1efbf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core <4
+  run:
+    - python >=${{ python_min }}
+    - aiofiles
+    - blinker >=1.6
+    - click >=8.0
+    - flask >=3.0
+    - hypercorn >=0.11.2
+    - itsdangerous
+    - jinja2
+    - markupsafe
+    - werkzeug >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - quart
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/Quart/
+  license: MIT
+  license_file: LICENSE.txt
+  summary: A Python ASGI web framework with the same API as Flask
+  description: |
+    A Python ASGI web framework with the same API as Flask
+  repository: https://github.com/pallets/quart/
+  documentation: https://quart.palletsprojects.com
+
+extra:
+  recipe-maintainers:
+    - maxyme
+    - dhirschfeld
+    - soapy1
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: quart
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: quart
+  cfe-purls:
+    - pkg:conda/quart@${{ version }}?channel=conda-forge
+    - pkg:pypi/quart@${{ version }}
+  cfe-upstream-repo: https://github.com/pallets/quart/
+  cfe-upstream-homepage: https://pypi.org/project/Quart/
+  cfe-import-names: [quart]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/quart-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.21.0
+    - missing-license-file
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:37:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:26:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin werkzeug (werkzeug >=3.0 vs werkzeug >=3.0.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin werkzeug (werkzeug >=3.0 vs werkzeug >=3.0.0))
+####

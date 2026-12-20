@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 62.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The catalog names eight measures and their states"
+description = "the eight ids are published with dimension, source, and state"
+verify = "the eight ids are published with dimension, source, and state"
+covers = ["STEWRD-CAP-44"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "62-1-the-catalog-names-eight-measures-and-their-states"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Add, switch, and archive without a rewrite"
+description = "add is a new row starting `off`; archive keeps the id and forbids reuse"
+verify = "add is a new row starting `off`; archive keeps the id and forbids reuse"
+covers = ["STEWRD-CAP-45"]
+after = ["62.1"]
+hitl = false
+risk = "low"
+v6_key = "62-2-add-switch-and-archive-without-a-rewrite"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Consumers cite `on` rows only"
+description = "citing `off`, `archived`, or an unknown id is a refuse"
+verify = "citing `off`, `archived`, or an unknown id is a refuse"
+covers = ["STEWRD-CAP-46"]
+after = ["62.1"]
+hitl = false
+risk = "low"
+v6_key = "62-3-consumers-cite-on-rows-only"

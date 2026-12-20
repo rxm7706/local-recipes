@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-grpc
+  version: "1.2.21"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-grpc/django_grpc-${{ version }}.tar.gz
+  sha256: 42e1ceb0b203d51a17b9dad5ea9e7ae59e00746dfc1fab85eb035d75c7f3f6e0
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+    - setuptools
+    - django >=4.2,<7.0
+    - protobuf
+    - grpcio
+    - grpcio-tools
+    - grpcio-reflection
+
+tests:
+  - python:
+      imports:
+        - django_grpc
+        - django_grpc_testtools
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Easy Django based gRPC service
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/gluk-w/django-grpc
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-grpc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-grpc
+  cfe-purls:
+    - pkg:conda/django-grpc@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-grpc@${{ version }}
+  cfe-upstream-repo: https://github.com/favadi/django-grpc
+  cfe-upstream-homepage: https://github.com/favadi/django-grpc
+  cfe-import-names: [django_grpc, django_grpc_testtools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-grpc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T01:08:36Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:32:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+#    # 2026-11-02 refresh_wave B-S25-17: needs-review, dependency-fix (host +poetry-core -setuptools; run +grpcio-reflection; run pin grpcio-tools (grpcio-tools >=1.47.0,<2.0.0 vs grpcio-tools))
+#    # 2026-11-01 Story 25.17: G96 pre-sync to the feedstock (host poetry-core, the upstream build backend since 1.2.15; run grpcio-reflection, django <7.0, unpinned grpc stack); host and test python pins take .* (rattler rejects a bare python 3.11); sdist URL literal with the underscore filename (the hyphen form 404s); pb01ka re-merged (G53).
+#    # 2026-11-02 refresh_wave B-S25-17: refreshed 1.2.15 -> 1.2.20
+####

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.67.0"
+
+package:
+  name: msgraph-sdk
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/msgraph-sdk/msgraph_sdk-${{ version }}.tar.gz
+  sha256: 895fa3bb79f7151e26f642fc47aea0be0df973907757d934177ddca1fa176dc2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - portalocker >=1,<2
+    - python >=${{ python_min }}
+    - azure-identity >=1.12.0
+    - microsoft-kiota-serialization-json <2.0.0,>=1.8.0
+    - microsoft-kiota-serialization-text <2.0.0,>=1.8.0
+    - microsoft-kiota-serialization-form <2.0.0,>=1.8.0
+    - microsoft-kiota-serialization-multipart <2.0.0,>=1.8.0
+    - msgraph-core >=1.5.1
+
+tests:
+  - python:
+      imports:
+        - msgraph
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/microsoftgraph/msgraph-sdk-python#readme
+  license: MIT
+  license_file: LICENSE
+  summary: The Microsoft Graph Python SDK
+  description: |
+    The Microsoft Graph Python SDK
+  documentation: https://github.com/microsoftgraph/msgraph-sdk-python/docs
+
+extra:
+  recipe-maintainers:
+    - maresb
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: msgraph-sdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: msgraph-sdk
+  cfe-purls:
+    - pkg:conda/msgraph-sdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/msgraph-sdk@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/microsoftgraph/msgraph-sdk-python#readme
+  cfe-import-names: [msgraph]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/msgraph-sdk-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.61.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:16:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:16:46Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:50:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

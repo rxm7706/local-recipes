@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robotframework-browser
+  version: "19.7.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robotframework-browser/robotframework_browser-${{ version }}.tar.gz
+  sha256: 6249d0c72f2df8eb70c2f2897e969a95ee24a642c1b7bce15333f52982f8dd87
+  patches:
+    - patches/0001-assertion-engine-4.patch
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - rfbrowser = Browser.entry.__main__:cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }}
+    - grpcio >=1.74.0
+    - grpcio-tools >=1.74.0
+    - protobuf  #>=6.32.0
+    - robotframework >=5.0.1,<8.0.0
+    - robotframework-pythonlibcore >=4.4.1,<5.0.0
+    - robotframework-assertion-engine >=4.0.0,<6.0.0
+    - wrapt >=1.17.2
+    - overrides >=7.7.0
+    - click >=8.1.8
+    - seedir >=0.5.1
+
+tests:
+  - python:
+      imports:
+        - Browser
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - rfbrowser --help
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Robot Framework Browser library powered by Playwright.
+  description: |
+    Robot Framework Browser library powered by Playwright. Moving browser automation to year 2020 (or 2021)!
+    Aiming for speed, reliability and visibility.
+  homepage: https://github.com/MarketSquare/robotframework-browser
+  repository: https://github.com/MarketSquare/robotframework-browser
+  documentation: https://marketsquare.github.io/robotframework-browser/Browser.html
+
+extra:
+  recipe-maintainers:
+    - martinRenou
+    - xylix
+    - rxm7706
+    - conda-forge/rpaframework-core
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotframework-browser
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotframework-browser
+  cfe-upstream-homepage: https://github.com/MarketSquare/robotframework-browser
+  cfe-import-names: [Browser]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robotframework-browser-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:45:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

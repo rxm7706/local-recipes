@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-color-panel
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: f9acdecad7e0365ab3b0c7e03eca167e01945a86541269d7bb3b4e3b56e59b78
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.13.6,<0.14
+    - setuptools-scm
+    - pytest-runner
+    - pip
+    - setuptools
+  run:
+    - python-dotenv
+    - django
+    - python >=${{ python_min }}
+    - wagtail >=7.4
+
+tests:
+  - python:
+      imports:
+        - wagtail_color_panel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A package that adds new panels for selecting colors, works both on regular page fields and stream field.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/marteinn/wagtail-color-panel
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-color-panel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-color-panel
+  cfe-purls:
+    - pkg:conda/wagtail-color-panel@${{ version }}?channel=conda-forge
+    - pkg:pypi/wagtail-color-panel@${{ version }}
+  cfe-upstream-repo: https://github.com/marteinn/wagtail-color-panel
+  cfe-upstream-homepage: https://github.com/marteinn/wagtail-color-panel
+  cfe-import-names: [wagtail_color_panel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-color-panel-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-06-20T00:00:00Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:00:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # WAVE-C C1 keep-meta: feedstock still v0 (recipe.yaml 404, meta.yaml 200).
+#    # Kept the un-annotated meta.yaml mirror at the deployed 1.8.1; authored
+#    # this v1 recipe.yaml alongside. updates-needed = meta-yaml-to-recipe-yaml
+#    # (the feedstock owes the v0 to v1 migration).
+# requirements:
+#  host:
+#    # 2.0.0 switched its build backend to uv_build. A version-only autotick
+#    # kept the 1.8.1 host list and the build died with BackendUnavailableError.
+#    # Mirror [build-system].requires: uv-build >=0.13.6,<0.14 (conda name
+#    # uv-build, G91). setuptools-scm and pytest-runner stay; 2.0.0 still
+#    # declares them.
+#  run:
+#    # 2.0.0 declares wagtail>=7.4, plus django and python-dotenv. The 1.8.1
+#    # note that those two were not install_requires is stale.
+# tests:
+#    # CFEP-25 triad with [python_min.*, "*"]. Top-level wagtail_color_panel
+#    # __init__ is metadata-only (no Django app imports), so the standard
+#    # python.imports test holds, no package_contents escape hatch needed.
+####

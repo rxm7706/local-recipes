@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.12.5"
+
+package:
+  name: dbt-bigquery
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/dbt-bigquery/dbt_bigquery-${{ version }}.tar.gz
+  sha256: 96369d72947df0453f8f5b6763266f758abf8fae315214559914a0850925dc21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - dbt-common >=1.10,<2.0
+    - dbt-adapters >=1.24.4,<2.0
+    - google-cloud-bigquery-core >=3.0,<4.0
+    - google-cloud-storage >=2.4,<3.2
+    - google-cloud-dataproc >=5.0,<6.dev0
+    - google-api-core >=2.11.0
+    - google-auth >=2.29.0
+    - dbt-core >=1.10.0rc0,<2.0
+    - nbformat >=5.10.4
+    - google-cloud-aiplatform >=1.148.0
+
+tests:
+  - python:
+      imports:
+        - dbt.adapters.bigquery
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: The BigQuery adapter plugin for dbt
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/dbt-labs/dbt-bigquery
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - maresb
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-bigquery
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dbt-bigquery
+  cfe-purls:
+    - pkg:conda/dbt-bigquery@${{ version }}?channel=conda-forge
+    - pkg:pypi/dbt-bigquery@${{ version }}
+  cfe-upstream-repo: https://github.com/dbt-labs/dbt-bigquery
+  cfe-upstream-homepage: https://github.com/dbt-labs/dbt-bigquery
+  cfe-import-names: [dbt.adapters.bigquery]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dbt-bigquery-feedstock
+  cfe-forge-recipe-updates-needed:
+    - source-url-pypi-org-canonical
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T10:55:00Z
+  cfe-generated-by-version: 8.99.6
+  cfe-generated-at-datetime: 2026-10-10T10:55:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:00:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Mirror source: conda-forge/dbt-bigquery-feedstock @ 3709f35d56dfe37ed547de6aa9e9f37e4c49ab56 (2026-10-10).
+#    # source.url: feedstock uses files.pythonhosted.org templated path; local mirror uses canonical
+#    # https://pypi.org/packages/source/d/dbt-bigquery/dbt_bigquery-<version>.tar.gz (sha256 verified identical).
+####

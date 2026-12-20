@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.3"
+
+package:
+  name: python-coreapi
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/coreapi/coreapi-${{ version }}.tar.gz
+  sha256: 46145fcc1f7017c076a2ef684969b641d18a2991051fddec9458ad3f78ffc1cb
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools <82
+  run:
+    - python >=${{ python_min }}
+    - python-coreschema
+    - requests
+    - itypes
+    - uritemplate
+    # pkg_resources; TODO: patch it out
+    - setuptools <82
+
+tests:
+  - python:
+      imports:
+        - coreapi
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Python client library for Core API.
+  license: BSD-3-Clause
+  homepage: https://core-api.github.io/python-client/
+  repository: https://github.com/core-api/python-client
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-coreapi
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-coreapi-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:31:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - scopatz
+    - mgorny

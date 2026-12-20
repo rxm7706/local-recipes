@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.5.1172"
+  commit: "f4007661023b98b8081fd875029f0dee62242fd1"
+  cuda_compiler_version: "None"
+  kaldi_proc_type: "cpu"
+
+# minor/major is https://github.com/kaldi-asr/kaldi/blob/master/src/.version;
+# patch version is the number of commits since then, see
+# https://github.com/kaldi-asr/kaldi/blob/master/cmake/VersionHelper.cmake
+
+  kaldi_libraries: ["base", "matrix", "cudamatrix", "util", "feat", "tree", "gmm", "transform", "fstext", "hmm", "lm", "decoder", "lat", "nnet", "nnet2", "nnet3", "rnnlm", "chain", "ivector", "online", "online2", "kws"]
+# This list should be substantially longer, but upstream just globs
+# all *.h files. These are just stand-ins (one header per folder),
+# but relevant headers can be added as needed/desired.
+  kaldi_headers: ["base/io-funcs.h", "matrix/cblas-wrappers.h", "cudamatrix/cu-array.h", "util/basic-filebuf.h", "feat/feature-common.h", "tree/build-tree.h", "gmm/am-diag-gmm.h", "transform/cmvn.h", "fstext/context-fst.h", "hmm/hmm-utils.h", "lm/arpa-file-parser.h", "decoder/grammar-fst.h", "lat/arctic-weight.h", "nnet/nnet-activation.h", "nnet2/am-nnet.h", "nnet3/attention.h", "rnnlm/sampler.h", "chain/chain-datastruct.h", "ivector/plda.h", "online/online-decodable.h", "online2/online-endpoint.h", "kws/kaldi-kws.h", "itf/options-itf.h"]
+
+recipe:
+  name: kaldi-split
+  version: ${{ version }}
+
+source:
+  url: https://github.com/kaldi-asr/kaldi/archive/${{ commit }}.tar.gz
+  sha256: 139de58f1abbf727fee65e709a8fcc6d8714d5e5596a7eb15491faef1ac73304
+  patches:
+    - patches/0001-Shared-libraries-on-windows.patch
+build:
+  number: 7
+  # last kaldi version here doesn't support CUDA 13 yet
+  skip: true  # [(cuda_compiler_version or "").startswith("13")]
+
+# requirements:
+#   build:
+#     - ${{ compiler('cxx') }}
+#     - ${{ stdlib("c") }}
+
+outputs:
+  - package:
+      name: kaldi
+    build:
+      string: ${{ 'cpu_h' ~ PKG_HASH ~ '_' ~ PKG_BUILDNUM if cuda_compiler_version == 'None' or not cuda_compiler_version else 'cuda' ~ (cuda_compiler_version | replace('.', '')) ~ 'h' ~ PKG_HASH ~ '_' ~ PKG_BUILDNUM }}
+      script:
+        - if: "not win"
+          then: "build_kaldi.sh"
+        - if: "win"
+          then: "build_kaldi.bat"
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage('kaldi', max_pin='x.x.x') }}
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ compiler("fortran") }}
+        - ${{ compiler('cuda') }}     # [cuda_compiler_version != "None"]
+        - cmake
+        - ninja
+        - m2-patch  # [win]
+        - libtool   # [not win]
+        - automake  # [not win]
+      host:
+#         {% if cuda_compiler_version != "None" %}
+        - cuda-version ${{ cuda_compiler_version }}
+        - cuda-cudart-dev
+        - cuda-driver-dev           # [linux]
+        - cuda-nvrtc-dev
+        - cuda-nvtx-dev             # [linux]
+        - cuda-profiler-api
+        - libcublas-dev
+        - libcufft-dev
+        - libcusolver-dev
+        - libcusparse-dev
+        - libcurand-dev
+        # for nvToolsExt.h
+        - nvtx-c                    # [win]
+#         {% endif %}
+        - icu
+        - libblas
+        - libcblas
+        - liblapack
+        - liblapacke
+        - libmagma-devel            # [cuda_compiler_version != "None"]
+        - nomkl
+        - pthreads-win32            # [win]
+        - zlib
+        - openfst ==1.8.4
+        - dlfcn-win32               # [win]
+      run:
+        - libblas
+        - libcblas
+        - liblapack
+        - liblapacke
+        - openfst ==1.8.4
+        - ucrt                      # [win]
+        - __cuda                    # [cuda_compiler_version != "None"]
+tests:
+      # will also run run_test.py (checking the binaries)
+        # libraries:
+#         {% for each_lib in kaldi_libraries %}
+            # shared
+
+            # absence of static libraries
+#         {% endfor %}
+
+        # headers:
+#         {% for each_header in kaldi_headers %}
+#         {% endfor %}
+
+  - script:
+      - test -f $PREFIX/lib/libkaldi-${{ each_lib }}.so               # [linux]
+      - test -f $PREFIX/lib/libkaldi-${{ each_lib }}.dylib            # [osx]
+      - if not exist %LIBRARY_BIN%\kaldi-${{ each_lib }}.dll exit 1   # [win]
+      - if not exist %LIBRARY_LIB%\kaldi-${{ each_lib }}.lib exit 1   # [win]
+      - test ! -f $PREFIX/lib/libkaldi-${{ each_lib }}.a              # [not win]
+      - test -f $PREFIX/include/kaldi/${{ each_header }} || (echo "${{ each_header }} not found" && exit 1)  # [unix]
+      - if not exist %LIBRARY_INC%\kaldi\${{ "\\".join(each_header.split("/")) }} exit 1                    # [win]
+about:
+  homepage: http://kaldi-asr.org/
+  license: Apache-2.0
+  license_file: COPYING
+  summary: 'Kaldi is a toolkit for speech recognition written in C++.'
+  description: |
+    Kaldi is intended for use by speech recognition researchers. It is a framework rather than a library.
+  documentation: http://kaldi-asr.org/doc
+  repository: https://github.com/kaldi-asr/kaldi
+
+extra:
+  recipe-maintainers:
+    - mmcauliffe
+    - mcernak
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kaldi-split
+  cfe-upstream-registry: github
+  cfe-upstream-name: kaldi
+  cfe-purls:
+    - pkg:conda/kaldi-split@${{ version }}?channel=conda-forge
+    - pkg:github/kaldi@${{ version }}
+  cfe-upstream-repo: https://github.com/kaldi-asr/kaldi
+  cfe-upstream-homepage: http://kaldi-asr.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kaldi-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####
+  feedstock-name: kaldi

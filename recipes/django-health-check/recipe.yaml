@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-health-check
+  version: 4.11.4
+  python_min: "3.14"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-health-check/django_health_check-${{ version }}.tar.gz
+  sha256: 47eb41f72edd307c1b6d70b71e10930ffb7ffcb5bbdc208a4dff86e7abfc674d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.2
+    - flit-scm
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=6
+    - dnspython >=2.0.0
+    - httpx >=0.27
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -c "import django; from django.conf import settings; settings.configure(); django.setup(); import health_check"
+      - pip check
+
+about:
+  summary: Monitor the health of your Django app and its connected services.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/codingjoe/django-health-check
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - jsmolic
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-health-check
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-health-check
+  cfe-purls:
+    - pkg:conda/django-health-check@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-health-check@${{ version }}
+  cfe-upstream-repo: https://github.com/codingjoe/django-health-check
+  cfe-upstream-homepage: https://github.com/codingjoe/django-health-check
+  cfe-import-names: [health_check]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-health-check-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:37:26Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:19:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 4.8.0 -> 4.11.3; maintainers added: jsmolic
+#    # 2026-11-01 mason Story 25.18 hand steps: literal source.url; run synced (optional integrations dropped, django >=6, httpx >=0.27); context python_min 3.14 (feedstock)
+# requirements:
+#  run:
+#    # Major bump 3.22.0 -> 4.4.2: django floor 4.2 -> 5.2; dnspython >=2.0.0
+#    # added (new core dep). Upstream moved psutil to an optional extra in 4.x.
+#    # At 4.11.3 (2026-11-01) run mirrors the deployed feedstock exactly: django >=6,
+#    # dnspython, httpx >=0.27, no psutil and none of the optional integrations.
+# tests:
+#    # import name is health_check (G7 divergence from dist name
+#    # django-health-check); Django settings-configure escape hatch needed.
+####

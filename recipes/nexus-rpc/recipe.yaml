@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nexus-rpc
+  version: "1.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nexus_rpc-${{ version }}.tar.gz
+  sha256: c1981fb45ef42dd46529035d5fa5fd6748cbfbd4428fc9d3a0c1acb559e708e2
+
+build:
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >=4.12.2
+
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - nexusrpc
+      pip_check: true
+
+about:
+  homepage: https://github.com/nexus-rpc/sdk-python
+  summary: Nexus Python SDK
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - dgasmith
+    - nic-chira
+    - chrisjryan
+    - fzding
+    - chrisdeutsch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nexus-rpc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nexus-rpc
+  cfe-purls:
+    - pkg:conda/nexus-rpc@${{ version }}?channel=conda-forge
+    - pkg:pypi/nexus-rpc@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/nexus-rpc/sdk-python
+  cfe-import-names: [nexusrpc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nexus-rpc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:40:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jsonsubschema
+  version: "0.0.8"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/jsonsubschema-${{ version }}.tar.gz
+  sha256: 39846ece264fe62aae5dd86e71bef8899a5d0869b8be03ab582066acbee7f9d9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - jsonsubschema=jsonsubschema.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - portion
+    - greenery >=4.0.0
+    - jsonschema
+    - jsonref
+
+tests:
+  - python:
+      imports:
+        - jsonsubschema
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - jsonsubschema --help
+
+about:
+  summary: A tool to check whether a JSON schema is subset/subschema of another JSON schema
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  homepage: https://github.com/IBM/jsonsubschema
+
+extra:
+  recipe-maintainers:
+    - josk0
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jsonsubschema
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jsonsubschema
+  cfe-purls:
+    - pkg:conda/jsonsubschema@${{ version }}?channel=conda-forge
+    - pkg:pypi/jsonsubschema@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/IBM/jsonsubschema
+  cfe-import-names: [jsonsubschema]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

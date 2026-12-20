@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The from-scratch run is a chartered capability"
+description = "the quartet regenerates the full inventory from the"
+verify = "the quartet regenerates the full inventory from the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-the-from-scratch-run-is-a-chartered-capability"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Handoffs are execution-ready"
+description = "the OT universe emits one `[Conda-Forge"
+verify = "the OT universe emits one `[Conda-Forge"
+covers = []
+after = ["17.1"]
+hitl = false
+risk = "low"
+v6_key = "16-2-handoffs-are-execution-ready"

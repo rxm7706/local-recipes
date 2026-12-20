@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.9.5"
+
+package:
+  name: langchain-core
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d9/4b/bf36b942e66edc5431fca80d1530a57957fff819d6c3494fce8373d52493/langchain_core-1.9.5.tar.gz
+  sha256: 85b500f1b685dcd2999b4a34e5764d46f2bcd51c8c1266e1157f61dc8169b7a2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - certifi
+    - python >=${{ python_min }}
+    - httpx <1.0.0,>=0.23.0
+    - jsonpatch <2.0.0,>=1.33.0
+    - langchain-protocol >=0.0.17
+    - langsmith <1.0.0,>=0.3.45
+    - packaging >=23.2.0
+    - pydantic <3.0.0,>=2.7.4
+    - pyyaml <7.0.0,>=5.3.0
+    - tenacity !=8.4.0,<10.0.0,>=8.1.0
+    - typing_extensions <5.0.0,>=4.7.0
+    - uuid-utils >=0.12.0
+
+    - typing-extensions <5.0.0,>=4.7.0
+tests:
+  - python:
+      imports:
+        - langchain_core
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.langchain.com/
+  license: MIT
+  license_file: LICENSE
+  summary: Building applications with LLMs through composability
+  description: |
+    Building applications with LLMs through composability
+  repository: https://github.com/langchain-ai/langchain
+  documentation: https://reference.langchain.com/python/langchain_core/
+
+extra:
+  recipe-maintainers:
+    - dlqqq
+    - jan-janssen
+    - hinthornw
+    - baskaryan
+    - hwchase17
+    - sydney-runkle
+    - ccurme
+    - agola11
+    - pavelzw
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-core
+  cfe-purls:
+    - pkg:conda/langchain-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-core@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain
+  cfe-upstream-homepage: https://docs.langchain.com/
+  cfe-import-names: [langchain_core]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-core-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.5.6
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:43:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:02:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:21:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +certifi; run pin uuid-utils (uuid-utils <1.0,>=0.12.0 vs uuid-utils >=0.12.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +certifi; run pin uuid-utils (uuid-utils <1.0,>=0.12.0 vs uuid-utils >=0.12.0))
+####

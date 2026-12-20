@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.12"
+  version: "0.17.0"
+
+package:
+  name: panel-material-ui
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/panel-material-ui/panel_material_ui-${{ version }}.tar.gz
+  sha256: 8de73566ce3bda6077870dc393557341e177f55a456934d35cbd6b23a91f676c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+    - panel >=1.8.0
+    - packaging
+    - esbuild
+    - nodejs
+    - panel-core
+  run:
+    - python >=${{ python_min }}
+    - bokeh >=3.8.0
+    - packaging
+    - panel >=1.8.0
+
+    - panel-core
+tests:
+  - python:
+      imports:
+        - panel_material_ui
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/panel-extensions/panel-material-ui
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: An extension to bring MaterialUI components to Panel.
+  description: |
+    An extension to bring MaterialUI components to Panel.
+  repository: https://github.com/panel-extensions/panel-material-ui
+
+extra:
+  recipe-maintainers:
+    - maximlt
+    - philippjfr
+    - hoxbro
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: panel-material-ui
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: panel-material-ui
+  cfe-purls:
+    - pkg:conda/panel-material-ui@${{ version }}?channel=conda-forge
+    - pkg:pypi/panel-material-ui@${{ version }}
+  cfe-upstream-repo: https://github.com/panel-extensions/panel-material-ui
+  cfe-upstream-homepage: https://github.com/panel-extensions/panel-material-ui
+  cfe-import-names: [panel_material_ui]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/panel-material-ui-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.14.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:12:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:43:15Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +esbuild +nodejs +panel-core -panel; run +panel-core -panel)
+####

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: intake-nested-yaml-catalog
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/i/intake-nested-yaml-catalog/intake-nested-yaml-catalog-${{ version }}.tar.gz
+  sha256: 29eba085b7d0f8cd9a97afe46d4b6b34d51ed852855fd12ed126fb38e975edc8
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.8
+    - vcver
+    - setuptools-parcels
+    - setuptools
+    - pip
+  run:
+    - python >=3.8
+    - vcver
+    - intake
+    - pandas
+    - pyyaml
+    - deepmerge
+
+tests:
+  - python:
+      imports:
+        - intake_nested_yaml_catalog
+      pip_check: true
+
+about:
+  summary: Intake single YAML hierarchical catalog.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/zillow/intake-nested-yaml-catalog
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: intake-nested-yaml-catalog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: intake-nested-yaml-catalog
+  cfe-purls:
+    - pkg:conda/intake-nested-yaml-catalog@${{ version }}?channel=conda-forge
+    - pkg:pypi/intake-nested-yaml-catalog@${{ version }}
+  cfe-upstream-repo: https://github.com/zillow/intake-nested-yaml-catalog
+  cfe-upstream-homepage: https://github.com/zillow/intake-nested-yaml-catalog
+  cfe-import-names: [intake_nested_yaml_catalog]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/intake-nested-yaml-catalog-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:25:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: host setuptools added: upstream ships no pyproject and pip needs the setuptools backend on the current python.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

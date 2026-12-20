@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.0"
+
+package:
+  name: jmespath
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jmespath/jmespath-${{ version }}.tar.gz
+  sha256: 472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - jmespath
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jmespath/jmespath.py
+  license: MIT
+  license_file: LICENSE
+  summary: JSON Matching Expressions
+  description: |
+    JSON Matching Expressions
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jmespath
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jmespath
+  cfe-purls:
+    - pkg:conda/jmespath@${{ version }}?channel=conda-forge
+    - pkg:pypi/jmespath@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jmespath/jmespath.py
+  cfe-import-names: [jmespath]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jmespath-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:18:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:18:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:48:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

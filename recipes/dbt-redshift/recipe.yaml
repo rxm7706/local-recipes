@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.2"
+
+package:
+  name: dbt-redshift
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/dbt-redshift/dbt_redshift-${{ version }}.tar.gz
+  sha256: 2f7a91fefc971cb37acf4749bab7009ff05b43bb03f793b97a90cb097767fc70
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - hatchling
+  run:
+    - requests
+    - python >=${{ python_min }}
+    # via Grayskull
+    - dbt-common >=1.10,<2.0
+    - dbt-adapters >=1.24.1,<2.0
+    - dbt-postgres >=1.10.0rc1,<2.0
+    - redshift_connector >=2.1.8,<2.2
+    - dbt-core >=1.8.0b3,<2.0
+    - sqlparse >=0.5.0,<0.7.0
+    - agate
+
+tests:
+  - python:
+      imports:
+        - dbt
+        - dbt.adapters
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: The Redshift adapter plugin for dbt
+  license: Apache-2.0
+  license_file: LICENSE.md
+  homepage: https://github.com/dbt-labs/dbt-redshift
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - maresb
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-redshift
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dbt-redshift
+  cfe-purls:
+    - pkg:conda/dbt-redshift@${{ version }}?channel=conda-forge
+    - pkg:pypi/dbt-redshift@${{ version }}
+  cfe-upstream-repo: https://github.com/dbt-labs/dbt-redshift
+  cfe-upstream-homepage: https://github.com/dbt-labs/dbt-redshift
+  cfe-import-names: [dbt, dbt.adapters]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dbt-redshift-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - source-url-pypi-org-canonical
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T10:55:00Z
+  cfe-generated-by-version: 8.99.6
+  cfe-generated-at-datetime: 2026-10-10T10:55:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:42:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Mirror source: conda-forge/dbt-redshift-feedstock @ d9d9bdba7420721b36a13b88c4b0826342f80d62 (2026-10-10).
+#    # v0 feedstock meta.yaml and LICENSE.md kept byte-identical (C1); recipe.yaml is local v1 via convert.
+#    # Removed dbt-feedstock-only maintainers drewbanin, jthandy, zaneselvans with the old dbt-core mirror.
+####

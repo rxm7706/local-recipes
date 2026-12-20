@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.1.37"
+
+package:
+  name: pysnmp
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d1/84/29e2d1a08d356fb22eeefe195d9dc7e9872ae83ab73bfdc48569ccecbc56/pysnmp-7.1.37.tar.gz
+  sha256: d13f18a695d192fd6120fe7b9caa5151aa1687717a21f79e6d013fbfea4c4b1d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.9.0
+  run:
+    - pysmi
+    - python >=${{ python_min }}
+    - pyasn1 >=0.6.3
+
+tests:
+  - python:
+      imports:
+        - pysnmp
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pysnmp.com
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: A Python library for SNMP
+  description: |
+    A Python library for SNMP
+  repository: https://github.com/lextudio/pysnmp
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysnmp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pysnmp
+  cfe-purls:
+    - pkg:conda/pysnmp@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysnmp@${{ version }}
+  cfe-upstream-repo: https://github.com/lextudio/pysnmp
+  cfe-upstream-homepage: https://pysnmp.com
+  cfe-import-names: [pysnmp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pysnmp-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-7.1.28
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:31:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:26:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:08:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +pysmi; run pin pyasn1 (pyasn1 >=0.6.3 vs pyasn1 >=0.4.8,!=0.5.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +pysmi; run pin pyasn1 (pyasn1 >=0.6.3 vs pyasn1 >=0.4.8,!=0.5.0))
+####

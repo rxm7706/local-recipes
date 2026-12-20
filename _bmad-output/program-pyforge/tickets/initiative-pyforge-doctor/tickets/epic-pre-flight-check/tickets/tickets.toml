@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Package scaffold, frozen Finding/DoctorReport contract & exit-code module"
+description = "the `pyforge-doctor` package created (mirroring `pyforge-warden`'s layout), with the `DoctorStatus`/`Source`/`Finding`/`DoctorReport` shapes and Doctor's own exit-code module frozen and unit-proven"
+verify = "it mirrors `pyforge-warden`'s structure — `pyproject.toml` (with `optional-dependencies.gate = [\"pyforge-warden\"]` per AD-1), `src/pyforge/doctor/` (empty `__init__.py`, `__main__.py` stub), `tests/{unit,meta,fixtures}/`, `scripts/` — and a `pyforge-doctor --version`/`--help` stub runs."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-package-scaffold-frozen-finding-doctorreport-contract-exit-code-module"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Wrap warden's engine-availability self-check (FR-1)"
+description = "`doctor check --engines` to report the same engine-availability findings warden's own `--doctor` flag produces"
+verify = "`doctor.sources.warden` calls `pyforge.warden.engines.run_doctor_checks` as a library import (AD-1) and the missing-engine result is normalized into a `Finding(source=Source.WARDEN_DOCTOR, status=DoctorStatus.FAIL, ...)`."
+covers = ["DOCTOR-REQ-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-wrap-warden-s-engine-availability-self-check-fr-1"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tri-state, individually addressable checks (FR-2)"
+description = "every check `doctor check` runs to report `ok`/`warn`/`fail` and be individually nameable"
+verify = "every check it performs reports exactly one of `DoctorStatus.OK`/`WARN`/`FAIL` (never a bare boolean), and only a `FAIL`-status Finding contributes to a non-zero exit code (per Story 1.1's `verdict` rule)."
+covers = ["DOCTOR-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-tri-state-individually-addressable-checks-fr-2"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Credential/environment-hygiene check (FR-3)"
+description = "`doctor check --env` to detect unconditional-credential-injection-shaped configuration (the `JFROG_API_KEY` pattern in `_http.py` as the worked example)"
+verify = "it reports a `Finding(source=Source.ENV_HYGIENE, status=warn_or_fail, evidence={file, line, var_name})` — evidence names the affected code path (not just \"a problem exists somewhere\")."
+covers = ["DOCTOR-REQ-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-credential-environment-hygiene-check-fr-3"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`doctor check` CLI wiring, `--json`, and the speed budget (FR-9, NFR-4)"
+description = "`doctor check --env --engines` to run as one command with both human-readable and `--json` output, fast"
+verify = "it runs both `--engines` (Story 1.2) and `--env` (Story 1.4) checks by default, renders a human-readable summary, and exits per Story 1.1's `verdict` rule."
+covers = ["DOCTOR-CAP-4", "DOCTOR-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-doctor-check-cli-wiring-json-and-the-speed-budget-fr-9-nfr-4"

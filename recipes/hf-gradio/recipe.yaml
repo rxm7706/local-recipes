@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.4.1"
+
+package:
+  name: hf-gradio
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/hf-gradio/hf_gradio-${{ version }}.tar.gz
+  sha256: a017d942618f0d495a58ee4563047fa04bef614c00e0cb789a9a6d0633cffa7b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - gradio-client <3.0,>=2.0
+    - typer
+
+tests:
+  - python:
+      imports:
+        - hf_gradio
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/gradio-app/hf-gradio#
+  license: MIT
+  license_file: LICENSE
+  summary: An extension of the Hugging Face CLI for interacting with Gradio Spaces and Apps.
+  description: |
+    An extension of the Hugging Face CLI for interacting with Gradio Spaces and Apps.
+
+extra:
+  recipe-maintainers:
+    - flferretti
+    - freddyaboulton
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hf-gradio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hf-gradio
+  cfe-purls:
+    - pkg:conda/hf-gradio@${{ version }}?channel=conda-forge
+    - pkg:pypi/hf-gradio@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gradio-app/hf-gradio#
+  cfe-import-names: [hf_gradio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/hf-gradio-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:57:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:57:27Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:24:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

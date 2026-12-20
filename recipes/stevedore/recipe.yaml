@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.10.0"
+
+package:
+  name: stevedore
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/7a/ec/b628c3b1613fe9340de1c5daba957f5b152159ac350b6ce4ad3d2469f822/stevedore-5.10.0.tar.gz
+  sha256: 6005f32c09dc3159802a61c04862770e439e32db22f6da78ba56e8a735466882
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools
+    - python ${{ python_min }}.*
+    - pip
+    - pbr >=6.1.1
+  run:
+    - pbr
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - stevedore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.openstack.org/stevedore
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Manage dynamic plugins for Python applications
+  description: |
+    Manage dynamic plugins for Python applications
+  repository: https://opendev.org/openstack/stevedore
+
+extra:
+  recipe-maintainers:
+    - anguslees
+    - tschoonj
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: stevedore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: stevedore
+  cfe-purls:
+    - pkg:conda/stevedore@${{ version }}?channel=conda-forge
+    - pkg:pypi/stevedore@${{ version }}
+  cfe-upstream-repo: https://opendev.org/openstack/stevedore
+  cfe-upstream-homepage: https://docs.openstack.org/stevedore
+  cfe-import-names: [stevedore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/stevedore-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.9.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:24:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:08:54Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:20:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools; run +pbr)
+####

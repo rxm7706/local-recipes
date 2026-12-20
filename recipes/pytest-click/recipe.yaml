@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: pytest-click
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/39/b2/fd10c79e1c64327cc4ffed580d53ce35f7bf78a8130ded112239d5e8b5d0/pytest_click-2.0.0.tar.gz
+  sha256: 12e314617a3d88b416d48d5afb869da75992dc08bed948d6214fff921b26daf6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - click
+    - pytest >=7.0
+
+tests:
+  - python:
+      imports:
+        - pytest_click
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Stranger6667/pytest-click
+  license: MIT
+  license_file: LICENSE
+  summary: Pytest plugin for Click
+  description: |
+    Pytest plugin for Click
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-click
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-click
+  cfe-purls:
+    - pkg:conda/pytest-click@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-click@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Stranger6667/pytest-click
+  cfe-import-names: [pytest_click]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-click-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:31:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:36:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatchling -setuptools -wheel; run pin pytest (pytest vs pytest >=7.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatchling -setuptools -wheel; run pin pytest (pytest vs pytest >=7.0))
+####

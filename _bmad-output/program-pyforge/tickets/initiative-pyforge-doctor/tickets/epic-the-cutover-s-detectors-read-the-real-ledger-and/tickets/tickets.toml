@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 56.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "frozen-path-changed reads the ledger's rebuilding rows, not a manifest that never existed"
+description = "`frozen-path-changed` to read `docs/foundry/capability-ledger.yaml`'s rebuilding rows and their `frozen_paths`"
+verify = "a change under a frozen path is a FAIL naming the row id and the path, a rebuilding row with no `frozen_paths` is a FAIL, zero rebuilding rows is one OK `0 frozen of <N> rows`, and a missing or unparseable ledger, a ledger with no `capabilities` list or an unresolvable origin/main is one WARN with `unevaluable: true`"
+covers = ["DOCTOR-CAP-94", "DOCTOR-REQ-25"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-1-frozen-path-changed-reads-the-ledger-s-rebuilding-rows-not-a-manifest-that-never-existed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "capability-ledger judges every v1 row by its Spec heading, its mode and its expiry clock"
+description = "`capability-ledger` to judge every v1 row by its Spec, its heading, its mode and its expiry clock"
+verify = "`orphan-row`, `heading-drift`, `archived-spec-row` and `bad-mode` are FAILs (`pending` one WARN); a date warns 30 days or less ahead and fails once past; a Story expiry fails when its station's key is done or absent; `flip` fails once the root of record reads foundry; an unquoted number fails; a missing ledger is one WARN with `unevaluable: true`"
+covers = ["DOCTOR-CAP-95", "CAPBLT-CAP-2", "DOCTOR-REQ-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-2-capability-ledger-judges-every-v1-row-by-its-spec-heading-its-mode-and-its-expiry-clock"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The aggregate reads a source that measured nothing as unmeasured, never pass"
+description = "`scripts/detectors.py` to read a Doctor row whose findings are all gather failures as `unmeasured`, never `pass`"
+verify = "a row whose findings hold no FAIL and are all gather failures reads `unmeasured` (`○`) and is counted on the summary line; `()` reads `pass`; a WARN about a real subject reads `pass`; a FAIL beside an unevaluable WARN reads `FINDINGS`; the exit codes stay 0, 1 and 2, and `unmeasured` exits 0"
+covers = ["DOCTOR-CAP-93", "DOCTOR-REQ-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-3-the-aggregate-reads-a-source-that-measured-nothing-as-unmeasured-never-pass"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A source that finds no subject says so, in one cannot-evaluate warning"
+description = "every Doctor source that finds no subject to say so in one cannot-evaluate WARN"
+verify = "over an empty `git init` tree every `detectors-ci` name returns at least one finding; `pass` = {dashboard-drift, check-layout}; `FINDINGS` = {spec-surface, docs-map-hygiene}; every other name returns only findings `models.is_gather_failure` accepts"
+covers = ["DOCTOR-CAP-93"]
+after = ["56.1", "56.2", "56.3"]
+hitl = false
+risk = "low"
+v6_key = "56-4-a-source-that-finds-no-subject-says-so-in-one-cannot-evaluate-warning"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A chain write on a checkout that is not the writer is a named finding"
+description = "a `writer-lock` source in `detectors-ci` that names each chain path a branch changes on a checkout that is not the writer"
+verify = "on the writer it is one OK saying so; off the writer each matching path is a FAIL naming the path, the root of record and this root; a flip branch (local-recipes at the merge base, foundry at HEAD) passes; a roster with no `roots.this` or no entry, a flag tree that raises, a `default` answer or an unresolvable base is one WARN with `unevaluable: true`"
+covers = ["DOCTOR-CAP-100", "CUTOVR-CAP-8", "DOCTOR-REQ-32"]
+after = ["56.3", "56.4"]
+hitl = false
+risk = "low"
+v6_key = "56-5-a-chain-write-on-a-checkout-that-is-not-the-writer-is-a-named-finding"

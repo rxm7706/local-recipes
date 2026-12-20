@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.26.0.20261006"
+
+package:
+  name: types-jsonschema
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/t/types-jsonschema/types_jsonschema-${{ version }}.tar.gz
+    sha256: 3eb7db61b6819d40addfdaac7173e749071a7d4a9a4394f0c844598ec84b2500
+  - url: https://raw.githubusercontent.com/python/typeshed/main/LICENSE
+    sha256: 295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - referencing
+
+tests:
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - pip check
+      - if: unix
+        then: test -f $SP_DIR/jsonschema-stubs/__init__.pyi
+      - if: win
+        then: if not exist %SP_DIR%\\jsonschema-stubs\\__init__.pyi exit 1
+
+about:
+  summary: Typing stubs for jsonschema
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/python/typeshed
+
+extra:
+  recipe-maintainers:
+    - conda-forge/mypy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: types-jsonschema
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: types-jsonschema
+  cfe-purls:
+    - pkg:conda/types-jsonschema@${{ version }}?channel=conda-forge
+    - pkg:pypi/types-jsonschema@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typeshed
+  cfe-upstream-homepage: https://github.com/python/typeshed
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/types-jsonschema-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T23:59:58Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:00:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 4.26.0.20260518 -> 4.26.0.20261006; maintainers added: rxm7706
+####

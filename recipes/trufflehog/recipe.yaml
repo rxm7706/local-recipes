@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.100.2"
+  go_mod: github.com/trufflesecurity/trufflehog/v3
+  ldflags: "-s -w -X ${{ go_mod }}/pkg/version.BuildVersion=${{ version }}"
+
+package:
+  name: trufflehog
+  version: ${{ version }}
+
+source:
+  url: https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 5cf1bee631053886f1c7d31efcbd589a211e3f2a0563a7094b0de478427ba743
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+      GOTOOLCHAIN: local
+      GO_LDFLAGS: ${{ ldflags }}
+    content:
+      - if: unix
+        then: bash "${RECIPE_DIR}/build.sh"
+        else: call "%RECIPE_DIR%\build.bat"
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - trufflehog --version
+      - trufflehog --help
+  - package_contents:
+      bin:
+        - trufflehog
+
+about:
+  summary: Find leaked credentials in git, filesystems, S3, and other sources
+  license: AGPL-3.0-only
+  license_file:
+    - LICENSE
+    - library_licenses/
+  homepage: https://github.com/trufflesecurity/trufflehog
+  repository: https://github.com/trufflesecurity/trufflehog
+  documentation: https://github.com/trufflesecurity/trufflehog#readme
+
+extra:
+  recipe-maintainers:
+    - jsmolic
+    - cshaley
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: trufflehog
+  cfe-upstream-registry: golang
+  cfe-upstream-name: github.com/trufflesecurity/trufflehog/v3
+  cfe-purls:
+    - pkg:conda/trufflehog@${{ version }}?channel=conda-forge
+    - pkg:golang/github.com/trufflesecurity/trufflehog/v3@${{ version }}
+  cfe-upstream-repo: https://github.com/trufflesecurity/trufflehog
+  cfe-upstream-homepage: https://github.com/trufflesecurity/trufflehog
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/trufflehog-feedstock
+  cfe-forge-recipe-updates-needed: feedstock still publishes the Python truffleHog 2.2.1 package
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-18T03:00:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-18T03:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-18T03:06:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    The conda name trufflehog is already on conda-forge, but that feedstock
+#    packages dxa4481/truffleHog, the abandoned Python library, last released
+#    as 2.2.1 (PyPI latest on 2026-12-17). This recipe packages
+#    trufflesecurity/trufflehog, the Go CLI, at v3.100.2 (release published
+#    2026-12-17). Same conda name, different software. No PyPI generator path
+#    applies. Hand-authored from .goreleaser.yml and main.go.
+# source:
+#    Tag archive of v3.100.2. sha256 5cf1bee631053886f1c7d31efcbd589a211e3f2a0563a7094b0de478427ba743
+#    measured 2026-12-18 from a streamed download of the tag archive. Release
+#    assets are prebuilt binaries, not source. GitHub tag archives can be
+#    re-gzipped (G61 is written for commit archives; the same drift can hit a
+#    tag archive).
+# build:
+#    go.mod says go 1.26.0. Leave compiler("go-nocgo") unpinned so the 1.27
+#    line can satisfy it. GOTOOLCHAIN=local blocks a toolchain download.
+#    CGO_ENABLED=0 matches .goreleaser.yml, so no stdlib("c"). ldflags match
+#    the release build and set pkg/version.BuildVersion, which kingpin prints
+#    from --version. The module graph is fetched at build time (no vendor
+#    directory).
+#    go-licenses (linux-64, 2026-12-18) fatal'd before any save. "forbidden"
+#    was only the project's own module: Google's classifier marks AGPL
+#    forbidden. AGPL-3.0 is OSI and conda-forge-eligible, so --ignore the own
+#    module (G79) and ship LICENSE via about.license_file. "unknown" was
+#    generated couchbase goprotostellar genproto (no license header) and
+#    github.com/xi2/xz (public-domain xz port). Both are --ignore'd.
+#    Windows CI (conda-forge trufflehog-feedstock PR 7, job 154873537204)
+#    fatal'd on github.com/mattn/go-localereader, a bubbletea dep only the
+#    Windows module graph pulls in. That path is --ignore'd on both scripts.
+# tests:
+#    --version and --help exit. A bare invocation starts the interactive TUI.
+####

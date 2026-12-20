@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.17"
+
+package:
+  name: docstring-to-markdown
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/docstring-to-markdown/docstring_to_markdown-${{ version }}.tar.gz
+  sha256: df72a112294c7492487c9da2451cae0faeee06e86008245c188c5761c9590ca3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - importlib-metadata >=3.6
+    - typing_extensions >=4.6
+
+tests:
+  - python:
+      imports:
+        - docstring_to_markdown
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/docstring-to-markdown/
+  license: LGPL-2.1-or-later
+  license_file: LICENSE
+  summary: On the fly conversion of Python docstrings to markdown
+  description: |
+    On the fly conversion of Python docstrings to markdown
+  repository: https://github.com/python-lsp/docstring-to-markdown
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: docstring-to-markdown
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: docstring-to-markdown
+  cfe-purls:
+    - pkg:conda/docstring-to-markdown@${{ version }}?channel=conda-forge
+    - pkg:pypi/docstring-to-markdown@${{ version }}
+  cfe-upstream-repo: https://github.com/python-lsp/docstring-to-markdown
+  cfe-upstream-homepage: https://pypi.org/project/docstring-to-markdown/
+  cfe-import-names: [docstring_to_markdown]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/docstring-to-markdown-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T07:52:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:52:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:32:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

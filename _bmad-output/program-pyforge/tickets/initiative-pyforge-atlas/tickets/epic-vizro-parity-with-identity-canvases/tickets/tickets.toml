@@ -1,0 +1,74 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Ranked export bridge (quartet → Vizro feed)"
+description = "`identity_ranked_export.parquet` feeds Vizro until Epic 23.5 supersedes."
+verify = "`identity_ranked_export.parquet` feeds Vizro until Epic 23.5 supersedes."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-ranked-export-bridge-quartet-vizro-feed"
+notes = ["v6 Deps names 21.8, which is no story of this station"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Vizro `identity-catalog` page"
+description = "row counts match catalog canvas fixture."
+verify = "row counts match catalog canvas fixture."
+covers = []
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "21-2-vizro-identity-catalog-page"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Vizro `identity-ops` page"
+description = "pane totals match ops canvas fixture."
+verify = "pane totals match ops canvas fixture."
+covers = []
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "21-3-vizro-identity-ops-page"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Vizro `identity-workbook` page"
+description = "honest shell or full"
+verify = "honest shell or full"
+covers = []
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "21-4-vizro-identity-workbook-page"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Canvas vs Vizro parity gate"
+description = "Vizro matches"
+verify = "Vizro matches"
+covers = []
+after = ["22.2", "22.3"]
+hitl = false
+risk = "low"
+v6_key = "21-5-canvas-vs-vizro-parity-gate"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Canvas deprecation switch"
+description = "default"
+verify = "default"
+covers = []
+after = ["22.5"]
+hitl = false
+risk = "low"
+v6_key = "21-6-canvas-deprecation-switch"

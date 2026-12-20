@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: types-lxml
+  version: "2026.2.16"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/t/types-lxml/types_lxml-${{ version }}.tar.gz
+  sha256: b3a1340cc06db98d541c785732f6f68bea438daff4e2b7809ef748d545d01406
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - pdm
+    - pdm-backend
+  run:
+    - python >=${{ python_min }}
+    - typing-extensions >=4.10,<5.0
+    - cssselect >=1.2,<2.0
+    - beautifulsoup4 >=4.13,<5.0
+    - types-html5lib >=1.1.11.20241018,<1.1.12.0
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - if: unix
+        then: test -f $SP_DIR/lxml-stubs/__init__.pyi
+      - if: win
+        then: if not exist %SP_DIR%\\lxml-stubs\\__init__.pyi exit 1
+
+about:
+  summary: Typing stubs for lxml
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/python/typeshed
+
+extra:
+  recipe-maintainers:
+    - zwelz3
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: types-lxml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: types-lxml
+  cfe-upstream-homepage: https://github.com/python/typeshed
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/types-lxml-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:46:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

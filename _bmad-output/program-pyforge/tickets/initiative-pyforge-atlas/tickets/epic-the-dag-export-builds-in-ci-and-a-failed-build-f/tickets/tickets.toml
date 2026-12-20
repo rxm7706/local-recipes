@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The DAG export builds in CI, and a failed build fails its task"
+description = "the workflow's stub credentials to come from the one list the catalog is checked against, and `viz-build` to fail when `kedro viz build` does"
+verify = "the stub step runs `tools/bootstrap.py --credentials-only`, which writes every key in `CREDENTIAL_KEYS` as `{}` when the file is absent or empty and leaves a non-empty file untouched; no string in the workflow names a credential key or `credentials.yml`; the flag step and every other `pixi run … python …/pyforge-atlas/tools/*.py` step runs in `-e pyforge-atlas`, where the flag prints `enabled=true"
+covers = ["ATLAS-CAP-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-1-the-dag-export-builds-in-ci-and-a-failed-build-fails-its-task"

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.4.3"
+
+package:
+  name: httpx-sse
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/httpx-sse/httpx_sse-${{ version }}.tar.gz
+  sha256: 9b1ed0127459a66014aec3c56bebd93da3c1bc8bb6618c8082039a44889a755d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - setuptools-scm
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - httpx
+
+tests:
+  - python:
+      imports:
+        - httpx_sse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/florimondmanca/httpx-sse
+  license: MIT
+  license_file: LICENSE
+  summary: Consume Server-Sent Event (SSE) messages with HTTPX.
+  description: |
+    Consume Server-Sent Event (SSE) messages with HTTPX.
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpx-sse
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpx-sse
+  cfe-purls:
+    - pkg:conda/httpx-sse@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpx-sse@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/florimondmanca/httpx-sse
+  cfe-import-names: [httpx_sse]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/httpx-sse-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.4.3
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T23:40:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:40:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:29:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['httpx']
+####

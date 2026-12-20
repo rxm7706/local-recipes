@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-followit
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-followit/django_followit-${{ version }}.tar.gz
+  sha256: 05b103437c89283cb3fa026c6883a9e20256edc46e8b5898b6c53ada73522644
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }},<3.12
+    - django >=1.11,<5.0
+    - six
+
+tests:
+  - files:
+      source:
+        - followit/tests/__init__.py
+        - followit/tests/manage.py
+        - followit/tests/models.py
+        - followit/tests/runtests.py
+        - followit/tests/settings.py
+        - followit/tests/tests.py
+    requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -c "from django.conf import settings; settings.configure(); import followit"
+      - python -c "import importlib.util; assert importlib.util.find_spec('followit')"
+      - python followit/tests/runtests.py
+      - pip check
+
+about:
+  summary: A Django application that allows users to follow django model objects
+  license: BSD-3-Clause
+  license_file: followit/LICENSE
+  homepage: https://github.com/ASKBOT/django-followit
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mxr-conda
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-followit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-followit
+  cfe-upstream-homepage: https://github.com/ASKBOT/django-followit
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-followit-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:28:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

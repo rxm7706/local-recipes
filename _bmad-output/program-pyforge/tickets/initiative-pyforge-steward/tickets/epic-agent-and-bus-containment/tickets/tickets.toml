@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "MCP transport authorization and a streaming proxy"
+description = "the assertion verified on every MCP JSON-RPC method before routing, a streaming proxy, and `mcp-host` reachable only from web pods"
+verify = "they pass"
+covers = []
+after = ["40.1"]
+hitl = false
+risk = "low"
+v6_key = "42-1-mcp-transport-authorization-and-a-streaming-proxy"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Agent rate limits and run bounds"
+description = "per-subject token buckets on the MCP route and `start`, queue and concurrent-run ceilings, and a revoke-by-subject duty"
+verify = "they pass"
+covers = []
+after = ["40.2"]
+hitl = false
+risk = "low"
+v6_key = "42-2-agent-rate-limits-and-run-bounds"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Bus delivery semantics and a deployed consumer"
+description = "attempt-counted retries with backoff, DLQ for well-formed failing events, a deployed consumer per station, and `traceparent` on the envelope"
+verify = "they pass"
+covers = []
+after = ["40.2"]
+hitl = false
+risk = "low"
+v6_key = "42-3-bus-delivery-semantics-and-a-deployed-consumer"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Celery hardening and the builds pool"
+description = "`acks_late`, per-station queues, and a dedicated `builds` pool with an hours-scale limit"
+verify = "they pass"
+covers = []
+after = ["40.2"]
+hitl = false
+risk = "low"
+v6_key = "42-4-celery-hardening-and-the-builds-pool"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Role namespaces and the tenant claim"
+description = "prefixed capability, tenant and admin roles with bare station names refused, and `tenant` on runs and events"
+verify = "they pass"
+covers = []
+after = ["40.1"]
+hitl = false
+risk = "low"
+v6_key = "42-5-role-namespaces-and-the-tenant-claim"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The real-Redis backoff test accepts the server's millisecond clock"
+description = "the real-Redis retry test to accept the backoff Redis actually enforces"
+verify = "a 100 ms / 200 ms backoff Redis correctly enforced passes (5 ms slack)"
+covers = []
+after = ["42.3"]
+hitl = false
+risk = "low"
+v6_key = "42-6-the-real-redis-backoff-test-accepts-the-server-s-millisecond-clock"

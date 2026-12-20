@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dependency_injector
+  version: "4.49.1"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: b4614fa3731ffec00a381aebc1d17317b0a3a407aa679f164a3ea03c347de691
+
+build:
+  number: 0
+  skip: match(python, "<3.8")
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.1.1
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - cython >=3.1.1
+  run:
+    - python
+    - if: match(python, "<3.13")
+      then: typing-extensions
+
+tests:
+  - python:
+      imports:
+        - dependency_injector
+        - dependency_injector.ext
+      pip_check: false
+  - requirements:
+      run:
+        - pip
+    script:
+      - if: not (osx and arm64)
+        then: pip check
+
+about:
+  summary: Dependency injection framework for Python
+  license: BSD-3-Clause
+  license_file: LICENSE.rst
+  homepage: https://github.com/ets-labs/python-dependency-injector
+
+extra:
+  recipe-maintainers:
+    - gabrielcnr
+    - valfvo
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dependency_injector
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dependency_injector
+  cfe-purls:
+    - pkg:conda/dependency_injector@${{ version }}?channel=conda-forge
+    - pkg:pypi/dependency-injector@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ets-labs/python-dependency-injector
+  cfe-import-names: [dependency_injector, dependency_injector.ext]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dependency_injector-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:13:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

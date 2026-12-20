@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Atlas's public contract is written beside the Spec and a meta-test holds the code to it"
+description = "`contract.md` to name every CLI verb and option, MCP tool, flag key, environment variable and exit code the package has, and what it reads outside itself"
+verify = "`contract.md` names the 13 MCP tools, the 11 `pyforge.atlas.*` flag keys, the verbs `pyforge atlas run`, `ipython` and `package`, the environment variables, the exit codes `0`, `1`, `2`, `130` and the bring-up tool's `3` and `4` under `## Exit codes`, the outside reads, and nothing of the retired views runtime"
+covers = ["ATLAS-CAP-73", "ATLAS-REQ-78"]
+after = ["48.1", "48.2", "48.3"]
+hitl = false
+risk = "low"
+v6_key = "47-1-atlas-s-public-contract-is-written-beside-the-spec-and-a-meta-test-holds-the-code-to-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The catalog and gate companions name every dataset and gate the code has"
+description = "`catalog-contract.md` to name every catalog entry under its pipeline and `gate-contract.md` every gate task with the pixi feature that holds it"
+verify = "every catalog entry is named once under its pipeline (the seven sealed and the five governed additions), every pixi task that runs pytest over the atlas tests has a row naming the task and its feature, `kedro-test` reads as the alias of `pyforge-atlas-test`, and every test path the four companions cite exists"
+covers = ["ATLAS-CAP-73", "ATLAS-REQ-78"]
+after = ["48.1"]
+hitl = false
+risk = "low"
+v6_key = "47-2-the-catalog-and-gate-companions-name-every-dataset-and-gate-the-code-has"

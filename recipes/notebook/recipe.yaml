@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.7.0"
+
+package:
+  name: notebook
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/notebook/notebook-${{ version }}.tar.gz
+  sha256: 1d513b067d791010419cf343582ce7cb6e45a1555fc9fc7786286ebe3e83cb73
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.11
+    - hatch-jupyter-builder >=0.5
+    - jupyter-builder >=1.0.2,<2
+  run:
+    - python >=${{ python_min }}
+    - jupyter-builder <2,>=1.0.2
+    - jupyter-server <3,>=2.19.0
+    - jupyterlab-server <3,>=2.28.0
+    - jupyterlab <4.7,>=4.6.3
+    - notebook-shim <0.3,>=0.2
+    - tornado >=6.2.0
+
+tests:
+  - python:
+      imports:
+        - notebook
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jupyter/notebook
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Jupyter Notebook - A web-based notebook environment for interactive computing
+  description: |
+    Jupyter Notebook - A web-based notebook environment for interactive computing
+  repository: https://github.com/jupyter/notebook
+  documentation: https://jupyter-notebook.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - krassowski
+    - SylvainCorlay
+    - jakirkham
+    - minrk
+    - pelson
+    - gnestor
+    - takluyver
+    - lresende
+    - bollwyvl
+    - blink1073
+    - davidbrochart
+    - jtpio
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: notebook
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: notebook
+  cfe-purls:
+    - pkg:conda/notebook@${{ version }}?channel=conda-forge
+    - pkg:pypi/notebook@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter/notebook
+  cfe-upstream-homepage: https://github.com/jupyter/notebook
+  cfe-import-names: [notebook]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/notebook-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:47:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:04:18Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 7.6.2 -> 7.7.0; maintainers added: rxm7706
+####

@@ -1,0 +1,26 @@
+# The answers v7 setup asks for in this estate (steward Story 164.2, STEWRD-CAP-192).
+#
+# `pixi run -e pyforge-guild bmad-setup` (scripts/bmad_setup.py) passes this file to the `bmad` skill's
+# `scripts/setup.py --module-answers`, so setup asks nothing. Setup reads only `[modules."<code>"]` tables of
+# strings: no comment survives into `_bmad/config.toml`, and a key that is not a pending question is refused unless
+# it is already saved with the same value, so a second run is valid.
+#
+# The answers are operator rulings of 2026-12-07 (docs/dreams/pyforge-steward.md): (i) "Install founder too", the
+# modernist design system, no voice guide, a monorepo; (ad) "Confirm both names (Recommended)", the two record
+# folders under docs/foundry/. The paths carry `{project-root}/`, the form v7's own defaults use: v7's renderer
+# leaves a relative path as written, so a skill run from another folder would miss it. `voice_guide` is a
+# user-scope question, so setup writes it to the gitignored `_bmad/custom/config.user.toml`; it stays here so a
+# fresh clone's setup step answers it too.
+
+[modules."core-tools"]
+design_system = "{project-root}/presentations/_design-systems/modernist"
+
+[modules."creative"]
+record_folder = "{project-root}/docs/foundry/creative"
+voice_guide = ""
+
+[modules."founder"]
+record_folder = "{project-root}/docs/foundry/founder"
+
+[modules."method"]
+repo_topology = "monorepo"

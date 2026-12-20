@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "FR-15 names the capability minted from its Constraint, and the Spec's cut text is restored"
+description = "FR-15 to cite a defined capability, CAP-72, minted from the Constraint it used to cite, and every atlas capability block to carry the full intent and success the fold cut"
+verify = "`spec-pyforge-atlas` CAP-72 exists after CAP-71 with the Constraint as its provenance, FR-15 reads `← CAP-72`, AD-16 names the Constraint and CAP-72, the capability ledger carries CAP-72 as `rebuild`, and every cut bullet is the pre-fold text in full"
+covers = ["ATLAS-CAP-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-fr-15-names-the-capability-minted-from-its-constraint-and-the-spec-s-cut-text-is-restored"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The satellite PRDs' FR ids leave the kernel's id space"
+description = "the Unity and Wasm satellite sections of the PRD retitled as dated `Fold provenance` record sections, with no id renumbered and no requirement promoted into the live space"
+verify = "no `## Satellite: ` heading remains, both sections read as record sections, no FR or NFR id is renumbered and no arrow is added, the Spec's note that the satellite numbering stays independent stays true, and `fr-baseline.json` loses exactly the 22 atlas `findings` keys `fr-duplicate-id:FR-1`..`FR-22` while `owners.pyforge-atlas` becomes the one DW-atlas-46-1-9 row"
+covers = ["ATLAS-CAP-18"]
+after = ["41.1", "46.2"]
+hitl = false
+risk = "low"
+v6_key = "41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every atlas NFR names the capabilities it bounds"
+description = "each of the ten atlas NFR lines to cite the capability or capabilities whose success it bounds"
+verify = "every `NFR-n` line carries `← CAP-m`, each cited CAP is a definition line in `initiative-pyforge-atlas.md`, and the independent review reads each arrow"
+covers = []
+after = ["41.1"]
+hitl = false
+risk = "low"
+v6_key = "41-3-every-atlas-nfr-names-the-capabilities-it-bounds"

@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 32.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The operating-model standard is 6.12-accurate and derives what it can"
+description = "no skill, script or path named in it fails to resolve, INV-0..INV-5 / the conformance table / the kernel-companion rule / the provenance rules survive intact, and the self-invalidating \"pyforge-atlas is right and this document is stale\" clause is replaced by a reconciliation order"
+verify = "no skill, script or path named in it fails to resolve, INV-0..INV-5 / the conformance table / the kernel-companion rule / the provenance rules survive intact, and the self-invalidating \"pyforge-atlas is right and this document is stale\" clause is replaced by a reconciliation order"
+covers = ["MARSHL-CAP-107"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-1-the-operating-model-standard-is-6-12-accurate-and-derives-what-it-can"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Declared Python floor equals the tested floor"
+description = "no package claims support for an interpreter this repo cannot produce, and the claim matches what CI actually runs"
+verify = "no package claims support for an interpreter this repo cannot produce, and the claim matches what CI actually runs"
+covers = ["MARSHL-CAP-111"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-2-declared-python-floor-equals-the-tested-floor"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Dated planning artifacts are machine-classifiable"
+description = "pointing `bmad-drift` at any station — not only pyforge-marshal — reports zero `uncovered` files, so a real finding is never buried under a false one"
+verify = "pointing `bmad-drift` at any station — not only pyforge-marshal — reports zero `uncovered` files, so a real finding is never buried under a false one"
+covers = ["MARSHL-CAP-110"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-3-dated-planning-artifacts-are-machine-classifiable"
+
+[[entry]]
+id = 4
+type = "story"
+title = "No artifact survives that the toolchain no longer produces"
+description = "no station README points at one, `pyforge-doctor` and `pyforge-marshal` suites stay green, and nothing normative was lost with the file"
+verify = "no station README points at one, `pyforge-doctor` and `pyforge-marshal` suites stay green, and nothing normative was lost with the file"
+covers = ["MARSHL-CAP-109"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "32-4-no-artifact-survives-that-the-toolchain-no-longer-produces"
+
+[[entry]]
+id = 5
+type = "story"
+title = "One test-suite vocabulary across the fleet"
+description = "`_suite_test_paths` needs no per-station special case and every test file belongs to a measured suite"
+verify = "`_suite_test_paths` needs no per-station special case and every test file belongs to a measured suite"
+covers = ["MARSHL-CAP-108"]
+after = ["32.1"]
+hitl = false
+risk = "low"
+v6_key = "32-5-one-test-suite-vocabulary-across-the-fleet"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Governance documents cannot go stale silently"
+description = "it exits non-zero naming each reference that no longer resolves, is discovered by `scripts/detectors.py` from the filesystem, and run against the standard as it stood on 2026-09-07 reproduces all seven staleness findings this session found by hand"
+verify = "it exits non-zero naming each reference that no longer resolves, is discovered by `scripts/detectors.py` from the filesystem, and run against the standard as it stood on 2026-09-07 reproduces all seven staleness findings this session found by hand"
+covers = []
+after = ["32.1"]
+hitl = false
+risk = "low"
+v6_key = "32-6-governance-documents-cannot-go-stale-silently"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Coverage is measured on all eight stations before any floor is enforced"
+description = "no station reds on the first PR, coverage cannot regress below where it actually is, and floors ratchet upward only"
+verify = "no station reds on the first PR, coverage cannot regress below where it actually is, and floors ratchet upward only"
+covers = ["TEST-CAP-4"]
+after = ["32.5"]
+hitl = false
+risk = "low"
+v6_key = "32-7-coverage-is-measured-on-all-eight-stations-before-any-floor-is-enforced"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Every caller and CI lane follows the convergence"
+description = "every lane is green and no gate silently skips: the three fail-loud gates still run — in `pyforge-atlas-test`, which provisions Chromium, the DuckDB `httpfs` extension and the WASM build for exactly this reason"
+verify = "every lane is green and no gate silently skips: the three fail-loud gates still run — in `pyforge-atlas-test`, which provisions Chromium, the DuckDB `httpfs` extension and the WASM build for exactly this reason"
+covers = ["MARSHL-CAP-108", "MARSHL-CAP-111", "TEST-CAP-4"]
+after = ["32.5", "32.7"]
+hitl = false
+risk = "low"
+v6_key = "32-8-every-caller-and-ci-lane-follows-the-convergence"

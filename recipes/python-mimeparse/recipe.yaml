@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: python-mimeparse
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-mimeparse/python_mimeparse-${{ version }}.tar.gz
+  sha256: 5b9a9dcf7aa82465e31bd667f5cb7000604811dce83554f1c8a43693a32cb303
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=47
+    - wheel >=0.34
+  run:
+    - python >=${{ python_min }}
+    - python-mimeparse
+
+tests:
+  - python:
+      imports:
+        - python_mimeparse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/falconry/python-mimeparse
+  license: MIT
+  license_file: LICENSE
+  summary: A module provides basic functions for parsing mime-type names and matching them against a list of media-ranges.
+  description: |
+    A module provides basic functions for parsing mime-type names and matching them against a list of media-ranges.
+
+extra:
+  recipe-maintainers:
+    - MementoRC
+    - anguslees
+    - pmlandwehr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-mimeparse
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-mimeparse
+  cfe-purls:
+    - pkg:conda/python-mimeparse@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-mimeparse@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/falconry/python-mimeparse
+  cfe-import-names: [python_mimeparse]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-mimeparse-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:28:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:28:18Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-08-18T04:28:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['python-mimeparse']
+####

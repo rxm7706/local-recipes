@@ -1,0 +1,183 @@
+# One [[entry]] per station Story that built a mechanism of this Spec's rules, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "doctor Story 25.1: A new Dream or Spec folder without a declared exemption is a finding"
+description = "Built by doctor Story 25.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-1, CHNSTN-CAP-2, CHNSTN-CAP-10. `gather_chain_sprawl` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `chain-sprawl-check` task, run in `detectors-ci`) fails a new Dream or Spec folder without a valid `fold-exemption:`, judged against `docs/governance/chain-sprawl-baseline.json`. The `lock` and `exemption` verbs of CHNSTN-CAP-10 are this check; its `mop` verb is section 7 of `CHAIN-STANDARD.md`."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-new-dream-or-spec-folder-without-a-declared-ex-plan.md"
+covers = ["CHNSTN-CAP-1", "CHNSTN-CAP-2", "CHNSTN-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-new-dream-or-spec-folder-without-a-declared-ex-plan.md"]
+notes = ["Built by doctor Story 25.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "doctor Story 25.2: A product requirement minted after the rule date names its source capability"
+description = "Built by doctor Story 25.2, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-5. `gather_fr_without_cap` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `fr-without-cap-check` task) fails a PRD requirement minted after the rule date that cites no defined capability, judged against `docs/governance/fr-baseline.json`."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-product-requirement-minted-after-the-rule-date-plan.md"
+covers = ["CHNSTN-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-a-product-requirement-minted-after-the-rule-date-plan.md"]
+notes = ["Built by doctor Story 25.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 3
+type = "story"
+title = "doctor Story 50.1: fr-without-cap resolves every arrow against a defined capability and names a counted run"
+description = "Built by doctor Story 50.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-5. `gather_fr_without_cap` resolves every arrow of a PRD requirement against a defined capability of the Spec it names, and fails an arrow that resolves to none."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-requirement-arrow-resolves-to-a-defined-ca/tickets/story-fr-without-cap-resolves-every-arrow-against-a-de-plan.md"
+covers = ["CHNSTN-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-requirement-arrow-resolves-to-a-defined-ca/tickets/story-fr-without-cap-resolves-every-arrow-against-a-de-plan.md"]
+notes = ["Built by doctor Story 50.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 4
+type = "story"
+title = "doctor Story 25.3: The ledger-regression verdict reads a re-key map, so a rebase moves done rows as done"
+description = "Built by doctor Story 25.3, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-3. The ledger-regression verdict in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` reads a fold PR's re-key map, so a rebase moves a done row as done."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-the-ledger-regression-verdict-reads-a-re-key-map-plan.md"
+covers = ["CHNSTN-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-the-ledger-regression-verdict-reads-a-re-key-map-plan.md"]
+notes = ["Built by doctor Story 25.3; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 5
+type = "story"
+title = "steward Story 111.1: The steward Spec's fold-cut capability text is restored, and the foundry inherits the amended rule"
+description = "Built by steward Story 111.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-3, CHNSTN-CAP-7. The steward Spec's fold-cut capability text is restored from the pre-fold source, and the foundry's starting contract inherits the amended rule."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-steward-spec-s-capability-text-is-whole-agai/tickets/story-the-steward-spec-s-fold-cut-capability-text-is-r-plan.md"
+covers = ["CHNSTN-CAP-3", "CHNSTN-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-steward-spec-s-capability-text-is-whole-agai/tickets/story-the-steward-spec-s-fold-cut-capability-text-is-r-plan.md"]
+notes = ["Built by steward Story 111.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 6
+type = "story"
+title = "marshal Story 105.1: Every marshal PRD FR arrow names the Spec capability that realizes it"
+description = "Built by marshal Story 105.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-8. Every marshal PRD requirement names the Spec capability that realizes it, by an approved re-map of 71 headings, as the marshal pilot of the one-chain rule."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-fr-arrows-name-the-capabilitie/tickets/story-every-marshal-prd-fr-arrow-names-the-spec-capabi-plan.md"
+covers = ["CHNSTN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-fr-arrows-name-the-capabilitie/tickets/story-every-marshal-prd-fr-arrow-names-the-spec-capabi-plan.md"]
+notes = ["Built by marshal Story 105.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 7
+type = "story"
+title = "marshal Story 106.2: FR-144..FR-147 trace to the capabilities the fold dropped"
+description = "Built by marshal Story 106.2, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-8. FR-144 to FR-147 trace to the four capabilities the marshal fold dropped, MARSHL-CAP-293 to MARSHL-CAP-296, restored to the marshal Spec."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-remaining-fr-arrows-name-what/tickets/story-fr-144-fr-147-trace-to-the-capabilities-the-fold-plan.md"
+covers = ["CHNSTN-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-prd-s-remaining-fr-arrows-name-what/tickets/story-fr-144-fr-147-trace-to-the-capabilities-the-fold-plan.md"]
+notes = ["Built by marshal Story 106.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 8
+type = "story"
+title = "marshal Story 114.1: Every marshal capability carries a marker that matches the ledger, and the Spec records this change's two capabilities and seven amendments"
+description = "Built by marshal Story 114.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-6, CHNSTN-CAP-9. Every marshal capability carries a dated marker that matches the capability ledger, as `CHAIN-STANDARD.md` section 4 says."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-every-marshal-capability-carries-a-marker-that-m-plan.md"
+covers = ["CHNSTN-CAP-6", "CHNSTN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-every-marshal-capability-carries-a-marker-that-m-plan.md"]
+notes = ["Built by marshal Story 114.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 9
+type = "story"
+title = "marshal Story 114.2: No marshal capability or Constraint names a file, flag, verb or skill that is gone"
+description = "Built by marshal Story 114.2, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-6. A `live_tree` meta-test fails a marshal capability or Constraint that names a file, flag, verb or skill that is gone."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-no-marshal-capability-or-constraint-names-a-file-plan.md"
+covers = ["CHNSTN-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-marshal-spec-says-what-is-built-dated-marker/tickets/story-no-marshal-capability-or-constraint-names-a-file-plan.md"]
+notes = ["Built by marshal Story 114.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 10
+type = "story"
+title = "doctor Story 64.1: Doctor's source cites marshal's and the cutover's decisions qualified"
+description = "Built by doctor Story 64.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-9. Doctor's source cites another spine's decision qualified by that spine's prefix, as the chain standard's id grammar says."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-tag-of-another-spine-is-written-qualified/tickets/story-doctor-s-source-cites-marshal-s-and-the-cutover-plan.md"
+covers = ["CHNSTN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-tag-of-another-spine-is-written-qualified/tickets/story-doctor-s-source-cites-marshal-s-and-the-cutover-plan.md"]
+notes = ["Built by doctor Story 64.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 11
+type = "story"
+title = "steward Story 120.3: Epic 44, the epic bindings and the chain standard say what is true"
+description = "Built by steward Story 120.3, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-9. Epic 44's introduction, the epic bindings and the chain standard are corrected to say what is true."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cutover-contract-says-what-the-operator-rule/tickets/story-epic-44-the-epic-bindings-and-the-chain-standard-plan.md"
+covers = ["CHNSTN-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-cutover-contract-says-what-the-operator-rule/tickets/story-epic-44-the-epic-bindings-and-the-chain-standard-plan.md"]
+notes = ["Built by steward Story 120.3; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 12
+type = "story"
+title = "doctor Story 36.1: A fold-complete check proves each archived Dream's body is in its station Dream"
+description = "Built by doctor Story 36.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-11. `gather_fold_complete` in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the `fold-complete-check` task) fails an archived Dream whose long paragraphs are not in its station Dream, judged against `docs/governance/fold-complete-baseline.json`."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-a-fold-complete-check-proves-each-archived-dream-plan.md"
+covers = ["CHNSTN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-a-fold-complete-check-proves-each-archived-dream-plan.md"]
+notes = ["Built by doctor Story 36.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 13
+type = "story"
+title = "doctor Story 36.2: The sibling-drift check reads acknowledged Dreams under the archive"
+description = "Built by doctor Story 36.2, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-11. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/sibling_dreams.py` reads acknowledged Dreams under `archive/docs/dreams/`, as `CHAIN-STANDARD.md` section 11 requires before a fold PR moves a file."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-the-sibling-drift-check-reads-acknowledged-dream-plan.md"
+covers = ["CHNSTN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-a-fold-is-proven-complete-before-its-file-moves/tickets/story-the-sibling-drift-check-reads-acknowledged-dream-plan.md"]
+notes = ["Built by doctor Story 36.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 14
+type = "story"
+title = "doctor Story 37.1: docs/specs and docs/intake empty, and the legacy tier's index and check retire"
+description = "Built by doctor Story 37.1, not by a guild Story; this entry records that Story as the work that enforces CHNSTN-CAP-11. `docs/specs/` and `docs/intake/` are emptied, the legacy tier's index and check retire, and doctor's sources read the archive home."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-intake-spec-tier-retires-and-the-inta/tickets/story-docs-specs-and-docs-intake-empty-and-the-legacy-plan.md"
+covers = ["CHNSTN-CAP-11"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-intake-spec-tier-retires-and-the-inta/tickets/story-docs-specs-and-docs-intake-empty-and-the-legacy-plan.md"]
+notes = ["Built by doctor Story 37.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]

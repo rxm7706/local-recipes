@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.1"
+
+package:
+  name: bottleneck
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/B/Bottleneck/bottleneck-${{ version }}.tar.gz
+  sha256: d87fd88e01132b7211131c3d12c242e6f30e36fc95786c97d97c74ae26d4c421
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - numpy
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - versioneer
+    - numpy
+  run:
+    - numpy
+    - python
+
+tests:
+  - python:
+      imports:
+        - bottleneck
+        - bottleneck.slow
+        - bottleneck.tests
+        - bottleneck.reduce
+        - bottleneck.nonreduce
+        - bottleneck.nonreduce_axis
+        - bottleneck.move
+      pip_check: true
+  - requirements:
+      run:
+        - pytest
+    script:
+      - python -c "import bottleneck; bottleneck.test()"
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: Fast NumPy array functions written in Cython.
+  description: |
+    Bottleneck is a collection of fast NumPy array functions written in
+    Cython.
+  homepage: https://github.com/pydata/bottleneck
+  repository: https://github.com/pydata/bottleneck
+  documentation: https://bottleneck.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - msarahan
+    - wesm
+    - ocefpaf
+    - qwhelan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bottleneck
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: Bottleneck
+  cfe-purls:
+    - pkg:conda/bottleneck@${{ version }}?channel=conda-forge
+    - pkg:pypi/bottleneck@${{ version }}
+  cfe-upstream-repo: https://github.com/pydata/bottleneck
+  cfe-upstream-homepage: https://github.com/pydata/bottleneck
+  cfe-import-names: [bottleneck, bottleneck.slow, bottleneck.tests, bottleneck.reduce, bottleneck.nonreduce, bottleneck.nonreduce_axis, bottleneck.move]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bottleneck-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:10:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

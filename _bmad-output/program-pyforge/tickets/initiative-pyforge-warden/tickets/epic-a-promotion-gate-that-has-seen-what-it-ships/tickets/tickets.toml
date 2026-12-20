@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Regression test — the promotion verifier's clean-only refusal cannot be removed silently"
+description = "a promotion record whose `warden_status` is `indeterminate`, `warn`, `fail`, or absent is REFUSED with a non-zero exit, a record whose status is `clean` is ACCEPTED, and the refusal message names the driver finding id"
+verify = "a promotion record whose `warden_status` is `indeterminate`, `warn`, `fail`, or absent is REFUSED with a non-zero exit, a record whose status is `clean` is ACCEPTED, and the refusal message names the driver finding id"
+covers = ["WARDEN-CAP-22", "WARDEN-REQ-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-1-regression-test-the-promotion-verifier-s-clean-only-refusal-cannot-be-removed-silently"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Environment-scoped lockfile extraction"
+description = "scanning this repo's root `pixi.lock` scoped to `python-agent-platform` / `linux-64` yields the same set as that environment's `packages.linux-64` list in the lock — count, names and versions — with no other environment's exclusive packages"
+verify = "scanning this repo's root `pixi.lock` scoped to `python-agent-platform` / `linux-64` yields the same set as that environment's `packages.linux-64` list in the lock — count, names and versions — with no other environment's exclusive packages"
+covers = ["WARDEN-CAP-18", "WARDEN-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-2-environment-scoped-lockfile-extraction"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The promotion scans the shipped closure"
+description = "it scans the resolved `python-agent-platform` environment out of the root `pixi.lock` — the thing actually built into the image — and the scratch-dir staging of a bare `pixi.toml` is GONE, not merely bypassed"
+verify = "it scans the resolved `python-agent-platform` environment out of the root `pixi.lock` — the thing actually built into the image — and the scratch-dir staging of a bare `pixi.toml` is GONE, not merely bypassed"
+covers = ["WARDEN-CAP-19", "WARDEN-REQ-49"]
+after = ["12.2"]
+hitl = false
+risk = "low"
+v6_key = "12-3-the-promotion-scans-the-shipped-closure"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The offline OSV database is provisioned in CI"
+description = "provisioning is the osv-native `--download-offline-databases` route on the connected runner (the answered question — the conda-packaged-DB alternative does not exist yet and would be Mason work, not warden work), the DB is cached with `actions/cache` keyed by the snapshot date, and the daily key roll owns the refresh cadence — no human refresh owner"
+verify = "provisioning is the osv-native `--download-offline-databases` route on the connected runner (the answered question — the conda-packaged-DB alternative does not exist yet and would be Mason work, not warden work), the DB is cached with `actions/cache` keyed by the snapshot date, and the daily key roll owns the refresh cadence — no human refresh owner"
+covers = ["WARDEN-CAP-20", "WARDEN-REQ-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-the-offline-osv-database-is-provisioned-in-ci"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The verdict is honest and specific"
+description = "`warden_status` is `clean` ONLY when the shipped closure's conda+pypi identity is scanned end to end, and anything short of that is `indeterminate` / `warn` naming the unassessed components and the reason (`UNMAPPED_ECOSYSTEM`, stale DB, missing DB) — never a permanent architectural `indeterminate`"
+verify = "`warden_status` is `clean` ONLY when the shipped closure's conda+pypi identity is scanned end to end, and anything short of that is `indeterminate` / `warn` naming the unassessed components and the reason (`UNMAPPED_ECOSYSTEM`, stale DB, missing DB) — never a permanent architectural `indeterminate`"
+covers = ["WARDEN-CAP-21", "WARDEN-REQ-49"]
+after = ["12.3", "12.4"]
+hitl = false
+risk = "low"
+v6_key = "12-5-the-verdict-is-honest-and-specific"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Deploy gates on the verdict — preserve the clean-only promotion gate"
+description = "the verifier refuses `indeterminate` / `warn` / `fail` and a missing record, accepts `clean`, and names the driver finding id — unchanged from `main`"
+verify = "the verifier refuses `indeterminate` / `warn` / `fail` and a missing record, accepts `clean`, and names the driver finding id — unchanged from `main`"
+covers = ["WARDEN-CAP-22", "WARDEN-REQ-49"]
+after = ["12.1"]
+hitl = false
+risk = "low"
+v6_key = "12-6-deploy-gates-on-the-verdict-preserve-the-clean-only-promotion-gate"

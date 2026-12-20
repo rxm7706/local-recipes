@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nghttp2
+  version: "1.71.0"
+
+recipe:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/nghttp2/${{ name }}/releases/download/v${{ version }}/nghttp2-${{ version }}.tar.gz
+  sha256: 0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: libnghttp2
+    build:
+      files:  # [unix]
+        - if: unix
+          then: include/nghttp2/nghttp2*
+        - if: unix
+          then: lib/libnghttp2*
+        - if: unix
+          then: lib/nghttp2*
+        - if: unix
+          then: lib/pkgconfig/libnghttp2*
+        - if: unix
+          then: bin/nghttp*
+      script:
+        file: ${{ 'install.bat' if win else 'install.sh' if unix else '' }}
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - if: win
+          then: cmake
+        - if: win
+          then: ninja
+        - if: unix
+          then: make
+        - if: unix
+          then: pkg-config
+      host:
+        - if: unix
+          then: zlib
+        - if: unix
+          then: openssl
+        # Use one dependency without any constraints to help the
+        # libev migrator set the right global pinning
+        - if: unix
+          then: libev
+        - if: unix
+          then: libev >=4.11
+        # Use one dependency without any constraints to help the
+        # c-ares migrator set the right global pinning
+        - if: unix
+          then: c-ares
+        - if: unix
+          then: c-ares >=1.7.5
+      run:
+        # https://github.com/conda-forge/libev-feedstock/pull/14
+        - if: unix
+          then: ${{ pin_compatible('libev') }}
+      run_exports:
+        - ${{ pin_subpackage('libnghttp2') }}
+    tests:
+      - script:
+          - if: unix
+            then: nghttp -nv https://nghttp2.org
+          - if: unix
+            then: test ! -f ${PREFIX}/lib/lib${{ name }}.a
+          - if: linux
+            then: test -f ${PREFIX}/lib/lib${{ name }}.so
+          - if: win
+            then: if not exist %PREFIX%\\Library\\bin\\nghttp2.dll exit 1
+          - if: win
+            then: if not exist %PREFIX%\\Library\\lib\\nghttp2.lib exit 1
+  - package:
+      name: libnghttp2-static
+    build:
+      skip: not unix
+      script:
+        file: ${{ 'install.sh' if unix else '' }}
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - make
+      host:
+        - ${{ pin_subpackage('libnghttp2', exact=True) }}
+        # we need to add openssl to generate all appropriate versions
+        - if: unix
+          then: openssl
+        # zlib does not have a dedicated static package, rather
+        # this pulls in both static and dynamically linked development
+        # dependencies
+        - zlib
+      run:
+        - ${{ pin_subpackage('libnghttp2', exact=True) }}
+        - libev-static
+        - c-ares-static
+    tests:
+      - script:
+          - if: unix
+            then: test -f ${PREFIX}/lib/lib${{ name }}.a
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: This is an implementation of Hypertext Transfer Protocol version 2.
+  description: |
+    This is an implementation of the Hypertext Transfer Protocol version 2 in C.
+
+    The framing layer of HTTP/2 is implemented as a reusable C library. On top
+    of that, we have implemented an HTTP/2 client, server and proxy. We have
+    also developed load test and benchmarking tools for HTTP/2.
+  homepage: http://github.com/nghttp2/nghttp2
+  repository: https://github.com/nghttp2/nghttp2
+  documentation: https://nghttp2.org/documentation/
+
+extra:
+  recipe-maintainers:
+    - cpaulik
+    - mariusvniekerk
+    - wolfv
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nghttp2
+  cfe-upstream-registry: github
+  cfe-upstream-name: nghttp2
+  cfe-purls:
+    - pkg:conda/nghttp2@${{ version }}?channel=conda-forge
+    - pkg:github/nghttp2@${{ version }}
+  cfe-upstream-repo: https://github.com/nghttp2/nghttp2
+  cfe-upstream-homepage: http://github.com/nghttp2/nghttp2
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nghttp2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

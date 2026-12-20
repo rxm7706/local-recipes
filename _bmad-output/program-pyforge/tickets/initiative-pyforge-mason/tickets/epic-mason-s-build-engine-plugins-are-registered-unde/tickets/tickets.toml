@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's build-engine plugins are registered under mason's name"
+description = "mason's plugins registered under mason's name"
+verify = "the conformance test's name check passes for mason, and `contract.md` and CAP-37 name the new registration, with the `engine_name` a caller selects by"
+covers = ["MASON-CAP-37", "UNIFY-CAP-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-1-mason-s-build-engine-plugins-are-registered-under-mason-s-name"

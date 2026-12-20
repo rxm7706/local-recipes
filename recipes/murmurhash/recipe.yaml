@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: murmurhash
+  version: "1.0.16"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 09794ace87d87d4adbefe6c614a31ecc5cc65ef815a5c61a02bf3055150bdbbf
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - if: win and match(python, "<3.5")
+      then: msinttypes
+    - cython
+    - python
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - murmurhash
+        - murmurhash.mrmr
+      pip_check: true
+  - requirements:
+      run:
+        - pytest
+    script:
+      - python run_test.py
+    files:
+      recipe:
+        - run_test.py
+
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Cython bindings for MurmurHash2
+  homepage: https://github.com/explosion/murmurhash/
+
+extra:
+  recipe-maintainers:
+    - rmax
+    - conda-forge/spacy
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: murmurhash
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: murmurhash
+  cfe-purls:
+    - pkg:conda/murmurhash@${{ version }}?channel=conda-forge
+    - pkg:pypi/murmurhash@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/explosion/murmurhash/
+  cfe-import-names: [murmurhash, murmurhash.mrmr]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/murmurhash-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:06:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

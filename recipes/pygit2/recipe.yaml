@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# must pin the appropiate libgit2 version documented here:
+# https://www.pygit2.org/install.html#version-numbers
+schema_version: 1
+
+context:
+  version: "1.21.0"
+
+package:
+  name: pygit2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pygit2/pygit2-${{ version }}.tar.gz
+  sha256: 1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f
+
+build:
+  number: 0
+  skip: match(python, "<3.11")
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cffi
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - cffi
+    - libgit2 1.9.*
+  run:
+    - python
+    - cffi
+
+tests:
+  - python:
+      imports:
+        - pygit2
+      pip_check: true
+
+about:
+  summary: Python bindings for libgit2.
+  license: GPL-2.0-only WITH GCC-exception-2.0
+  license_file: COPYING
+  homepage: http://github.com/libgit2/pygit2
+  repository: https://github.com/libgit2/pygit2
+  documentation: http://www.pygit2.org/
+
+extra:
+  recipe-maintainers:
+    - kszucs
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygit2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygit2
+  cfe-purls:
+    - pkg:conda/pygit2@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygit2@${{ version }}
+  cfe-upstream-repo: http://github.com/libgit2/pygit2
+  cfe-upstream-homepage: http://github.com/libgit2/pygit2
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pygit2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:48:14Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.20.0 -> 1.21.0; maintainers added: rxm7706
+####

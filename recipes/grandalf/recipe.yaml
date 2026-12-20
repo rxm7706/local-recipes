@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.8"
+
+package:
+  name: grandalf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/grandalf/grandalf-${{ version }}.tar.gz
+  sha256: 2813f7aab87f0d20f334a3162ccfbcbf085977134a17a5b516940a93a77ea974
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pyparsing
+
+tests:
+  - python:
+      imports:
+        - grandalf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/bdcht/grandalf
+  license: GPL-2.0-only
+  summary: Graph and drawing algorithms framework
+  description: |
+    Graph and drawing algorithms framework
+
+extra:
+  recipe-maintainers:
+    - shcheklein
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: grandalf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: grandalf
+  cfe-purls:
+    - pkg:conda/grandalf@${{ version }}?channel=conda-forge
+    - pkg:pypi/grandalf@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/bdcht/grandalf
+  cfe-import-names: [grandalf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/grandalf-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.8
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T09:34:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:34:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:43:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robotframework-seleniumtestability
+  version: "2.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/robotframework-seleniumtestability-${{ version }}.tar.gz
+  sha256: 2398489992a8b6cbfb5b6da38b76178c03826eff26a0e1d20f473f284efcc8ae
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6
+  run:
+    - furl
+    - python >=3.6
+    - robotframework-seleniumlibrary >=4.0.0
+    - wrapt
+
+tests:
+  - python:
+      imports:
+        - SeleniumTestability
+      pip_check: true
+
+about:
+  summary: SeleniumTestability library that helps speed up tests withasyncronous evens
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/rasjani/robotframework-seleniumtestability
+
+extra:
+  recipe-maintainers:
+    - conda-forge/rpaframework-core
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotframework-seleniumtestability
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotframework-seleniumtestability
+  cfe-purls:
+    - pkg:conda/robotframework-seleniumtestability@${{ version }}?channel=conda-forge
+    - pkg:pypi/robotframework-seleniumtestability@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/rasjani/robotframework-seleniumtestability
+  cfe-import-names: [SeleniumTestability]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

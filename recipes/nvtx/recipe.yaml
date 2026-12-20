@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nvtx
+  version: "0.2.16"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nvtx-${{ version }}.tar.gz
+  sha256: 252fdb870308be4a2beecb3ed174b1d59099eeb63c883f269944a765ce5f7720
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - cython
+    - nvtx-c
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - nvtx
+        - nvtx._lib
+      pip_check: true
+
+about:
+  summary: PyNVTX - Python code annotation library
+  license: Apache-2.0 WITH LLVM-exception
+  license_file: LICENSE.txt
+  homepage: https://github.com/NVIDIA/nvtx
+
+extra:
+  recipe-maintainers:
+    - guysz-nvidia
+    - conda-forge/cuda
+    - bdice
+    - shwina
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nvtx
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nvtx
+  cfe-purls:
+    - pkg:conda/nvtx@${{ version }}?channel=conda-forge
+    - pkg:pypi/nvtx@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/NVIDIA/nvtx
+  cfe-import-names: [nvtx, nvtx._lib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

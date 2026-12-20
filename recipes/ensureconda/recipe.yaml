@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ensureconda
+  version: "1.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/ensureconda/ensureconda-${{ version }}.tar.gz
+  sha256: 52b3279cd48002cd0ed5f42a00dd1e4a9086a99d1fa68375e8920fde95f77738
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - ensureconda = ensureconda.cli:ensureconda_cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=0.21.1
+    - hatch-vcs
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - appdirs
+    - click >=5.1
+    - filelock
+    - packaging
+    - requests >=2
+    - conda-package-streaming
+
+tests:
+  - python:
+      imports:
+        - ensureconda
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - ensureconda --help
+
+about:
+  summary: Lightweight bootstrapper for a conda executable
+  license: MIT
+  license_file: LICENSE-MIT
+  homepage: https://github.com/conda-incubator/ensureconda
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - maresb
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ensureconda
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ensureconda
+  cfe-purls:
+    - pkg:conda/ensureconda@${{ version }}?channel=conda-forge
+    - pkg:pypi/ensureconda@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/conda-incubator/ensureconda
+  cfe-import-names: [ensureconda]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

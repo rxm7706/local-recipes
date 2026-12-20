@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 3.8.0
+
+package:
+  name: pyproj
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pyproj/pyproj-${{ version }}.tar.gz
+  sha256: efa59725bba68bf97fa808b61302df32934acdceb6a5c92a8dd0e71dc266a876
+  patches:
+    - 0001-update-tests-for-proj-9.7.patch
+    - 0002-fix-tests-for-proj-9.8.patch
+    - 0003-fix-more-tests-for-proj-9.8.patch
+    - 0004-fix-yet-more-tests-for-proj-9.8.patch
+    - 0005-fix-still-more-tests-for-proj-9.8.patch
+    - 0006-fix-tests-for-proj-9.8.1.patch
+
+build:
+  number: 0
+  skip: match(python, "<3.11")
+  python:
+    entry_points:
+      - pyproj=pyproj.__main__:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - cython
+    - proj
+    - setuptools
+  run:
+    - python
+    - proj
+    - certifi
+
+tests:
+  - python:
+      imports:
+        - pyproj
+      pip_check: true
+  - files:
+      source:
+        - test
+    requirements:
+      run:
+        - pytest
+        - shapely
+        - numpy
+    script:
+      - pyproj --verbose
+      - if: unix
+        then:
+          - export "PROJ_NETWORK=ON"
+          - export "PYPROJ_GLOBAL_CONTEXT=ON"
+      - if: win
+        then:
+          - set "PROJ_NETWORK=ON"
+          - set "PYPROJ_GLOBAL_CONTEXT=ON"
+      - if: ppc64le
+        then: projsync --file us_noaa_nadcon5_nad27_nad83_1986_conus.tif
+      - python -m pytest -v -s
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+    - LICENSE_proj
+  summary: Python interface to PROJ library
+  homepage: https://github.com/pyproj4/pyproj
+
+extra:
+  recipe-maintainers:
+    - djhoese
+    - mingwandroid
+    - ocefpaf
+    - snowman2
+    - jorisvandenbossche
+    - xylar
+    - zklaus
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyproj
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyproj
+  cfe-purls:
+    - pkg:conda/pyproj@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyproj@${{ version }}
+  cfe-upstream-repo: https://github.com/pyproj4/pyproj
+  cfe-upstream-homepage: https://github.com/pyproj4/pyproj
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyproj-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:00:26Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:07:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 3.7.2 -> 3.8.0; maintainers added: rxm7706
+####

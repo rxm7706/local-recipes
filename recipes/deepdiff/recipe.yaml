@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.3.0"
+
+package:
+  name: deepdiff
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/deepdiff/deepdiff-${{ version }}.tar.gz
+  sha256: 9564b630bf16cdd82e1574ba936964dddc1bfe5eb33da75c33bdd39195c9128b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.11,<4
+  run:
+    - python >=${{ python_min }}
+    - cachebox <6,>=5.2
+    - orderly-set <6,>=5.5.0
+
+tests:
+  - python:
+      imports:
+        - deepdiff
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://zepworks.com/deepdiff/
+  license: MIT
+  license_file: LICENSE
+  summary: Deep Difference and Search of any Python object/data. Recreate objects by adding adding deltas to each other.
+  description: |
+    Deep Difference and Search of any Python object/data. Recreate objects by adding adding deltas to each other.
+  repository: https://github.com/qlustered/deepdiff
+  documentation: https://zepworks.com/deepdiff/
+
+extra:
+  recipe-maintainers:
+    - loriab
+    - seperman
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: deepdiff
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: deepdiff
+  cfe-purls:
+    - pkg:conda/deepdiff@${{ version }}?channel=conda-forge
+    - pkg:pypi/deepdiff@${{ version }}
+  cfe-upstream-repo: https://github.com/qlustered/deepdiff
+  cfe-upstream-homepage: https://zepworks.com/deepdiff/
+  cfe-import-names: [deepdiff]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/deepdiff-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:04:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:41:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:29:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -cachebox; run pin orderly-set (orderly-set <6,>=5.5.0 vs orderly-set >=5.5.0,<6))
+####

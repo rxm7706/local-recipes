@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  conda_name: python-attr
+  name: attr
+  version: 0.3.2
+
+package:
+  name: ${{ conda_name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/attr-${{ version }}.tar.gz
+  sha256: 1ceebca768181cdcce9827611b1d728e592be5d293911539ea3d0b0bfa1146f4
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - attr
+        - dry_attr
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  summary: Simple decorator to set attributes of target function or class in a DRY way.
+  license: MIT
+  license_file:
+    - LICENSE
+  homepage: https://github.com/denis-ryzhkov/attr
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-attr
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-attr-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:33:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ocefpaf

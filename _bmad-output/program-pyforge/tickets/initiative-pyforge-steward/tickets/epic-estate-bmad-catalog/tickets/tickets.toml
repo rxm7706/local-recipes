@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 60.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The catalog config names backends and sources"
+description = "git is the edit store and backends/sources are declared in config"
+verify = "git is the edit store and backends/sources are declared in config"
+covers = ["STEWRD-CAP-117"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "60-1-the-catalog-config-names-backends-and-sources"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Publish uses tools we wield; steward records the review"
+description = "a listing cannot appear without steward review, unless it is already"
+verify = "a listing cannot appear without steward review, unless it is already"
+covers = ["STEWRD-CAP-118"]
+after = ["60.1"]
+hitl = false
+risk = "low"
+v6_key = "60-2-publish-uses-tools-we-wield-steward-records-the-review"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Ship backends — conda channel default"
+description = "the default ship path is a pixi/conda index package on that channel"
+verify = "the default ship path is a pixi/conda index package on that channel"
+covers = ["STEWRD-CAP-119"]
+after = ["60.1"]
+hitl = false
+risk = "low"
+v6_key = "60-3-ship-backends-conda-channel-default"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Frame index and a thin browse list"
+description = "a read-only list shows modules and Frames (name, tier, link or"
+verify = "a read-only list shows modules and Frames (name, tier, link or"
+covers = ["STEWRD-CAP-120", "STEWRD-CAP-123"]
+after = ["60.1"]
+hitl = false
+risk = "low"
+v6_key = "60-4-frame-index-and-a-thin-browse-list"

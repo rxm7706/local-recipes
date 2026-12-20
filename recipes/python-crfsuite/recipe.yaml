@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.12"
+  cov_fail_under: "91"
+
+package:
+  name: python-crfsuite
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-crfsuite/python_crfsuite-${{ version }}.tar.gz
+  sha256: db37fccc3bd8f0c49c28a7697ca79c89d67b3fd5bf119122866169240ac4c480
+
+build:
+  number: 0
+  script:
+    file: build-pycrfsuite.sh
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - cython
+        - python
+        - setuptools >=42
+  host:
+    - cython
+    - pip
+    - python
+    - setuptools >=42
+  run:
+    - python
+
+tests:
+  - python:
+      imports: pycrfsuite
+      pip_check: true
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - pytest-cov
+    script:
+      - coverage run --source=pycrfsuite --branch -m pytest -vv --tb=long --color=yes
+      - coverage report --show-missing --skip-covered --fail-under=${{ cov_fail_under }}
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE.txt
+    - liblbfgs/COPYING
+    - crfsuite/COPYING
+  summary: Python binding for CRFsuite
+  homepage: https://github.com/scrapinghub/python-crfsuite
+  repository: https://github.com/scrapinghub/python-crfsuite
+  documentation: https://python-crfsuite.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - wyseguy7
+    - rmax
+    - mcs07
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-crfsuite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-crfsuite
+  cfe-purls:
+    - pkg:conda/python-crfsuite@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-crfsuite@${{ version }}
+  cfe-upstream-repo: https://github.com/scrapinghub/python-crfsuite
+  cfe-upstream-homepage: https://github.com/scrapinghub/python-crfsuite
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-crfsuite-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:06:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

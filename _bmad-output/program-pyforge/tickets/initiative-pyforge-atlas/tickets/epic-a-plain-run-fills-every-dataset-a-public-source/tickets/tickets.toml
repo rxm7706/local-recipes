@@ -1,0 +1,181 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "endoflife.date and the SPDX list arrive as records the seed-gap reports read"
+description = "`pypi_endoflife_raw` and `seed_spdx_upstream_list_raw` to load parsed JSON"
+verify = "it returns the decoded JSON (endoflife.date's product list; SPDX's `licenses` document), the SPDX report holds rows on a fixture and on a live run, and an unreachable host degrades per AD-13"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-endoflife-date-and-the-spdx-list-arrive-as-records-the-seed-gap-reports-read"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The Phase C mapping fills from the conda-forge bot's name mapping"
+description = "`pypi_parselmouth_mapping_raw` to read the bot's published `mappings/pypi/name_mapping.yaml`"
+verify = "the raw source loads the bot's YAML over `APIDataset` (`raw.githubusercontent.com/conda-forge/conda-forge-bot-data/main/mappings/pypi/name_mapping.yaml`), `pypi_conda_mapping` holds rows within the story's tolerance of legacy Phase C (11,005 matched conda rows, 2026-10-18), the g10 spelling and no-clobber rules hold, and `export_pypi_conda_map` stays the flat file's one writer"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-2-the-phase-c-mapping-fills-from-the-conda-forge-bot-s-name-mapping"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Dependencies, feedstock health and maintainers read the bot's split graph repos"
+description = "`core_cf_graph_raw` to read `node_attrs`, `pr_info` and `version_pr_info` from the repos the conda-forge bot now publishes them in"
+verify = "it reads the three split tarballs, walks the sharded paths, emits a `maintainers` column, and `core_dependencies`, `core_feedstock_health`, `vcs_maintainers` and `vcs_package_maintainers` hold rows; the feedstock count is checked against the bot's `all_feedstocks.json` (legacy reads nothing since the split, so it is not the oracle here)"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-3-dependencies-feedstock-health-and-maintainers-read-the-bot-s-split-graph-repos"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The download tables fill from Anaconda's monthly parquet"
+description = "`S3DownloadStatsDataset` to read Anaconda's public monthly download parquet"
+verify = "the five download tables hold rows within the story's tolerance of legacy Phase F (31,041 packages, 2026-10-18), month files cache incrementally, and `fetch_one` requests the key it is given"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-4-the-download-tables-fill-from-anaconda-s-monthly-parquet"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The five OS-distro indexes refresh themselves"
+description = "the Homebrew, Nixpkgs, Spack, Debian and Fedora stores to own a public refresher"
+verify = "each store fetches its index over `APIDataset`, holds rows, and `pypi_tier3_channel_flags` holds rows"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-5-the-five-os-distro-indexes-refresh-themselves"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The public discovery stores refresh themselves"
+description = "GitHub trending, the about-maintainers list, the purl associator, the Anaconda distribution 2026.x list and the AOSS premium list to own public refreshers"
+verify = "each fetches over `APIDataset`, holds rows, and the three downstream datasets hold rows"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-6-the-public-discovery-stores-refresh-themselves"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The vulnerability stores refresh themselves"
+description = "the vdb and OSV stores to own their refreshers"
+verify = "the vdb store builds through `pyforge.core.process` (the vuln-db env's `vdb-refresh`) and is normalized to the store format, the OSV store fetches the public bucket, and both rollups hold rows within the story's tolerance of legacy Phase G (33,841 scanned, 2026-10-18)"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.4"]
+hitl = false
+risk = "low"
+v6_key = "34-7-the-vulnerability-stores-refresh-themselves"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Migration status fills through a driver node"
+description = "a single-writer node to drive the migration category and detail datasets"
+verify = "a driver node reads the bot's `status/migration_json` publicly, one partition per migration, and `vcs_migration_readiness` holds rows"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.4"]
+hitl = false
+risk = "low"
+v6_key = "34-8-migration-status-fills-through-a-driver-node"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Phase P fills from the public ClickHouse mirror"
+description = "`pypi_downloads_monthly` to read legacy's free ClickHouse source"
+verify = "`pypi_downloads_monthly` holds rows from the ClickHouse mirror within the story's tolerance of legacy Phase P (1,000 rows, top by 90-day downloads, 2026-10-18), and no BigQuery call is made"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-9-phase-p-fills-from-the-public-clickhouse-mirror"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Phase H covers every mapped PyPI project, gated by its serial"
+description = "the PyPI-JSON fan-out to fetch every mapped project that was never fetched, whose PyPI serial moved, or whose copy is 30 days old"
+verify = "the fan-out's batch is that eligible set (serials from `pypi_universe_serial_snapshots`, stored per row at fetch), rate-limited and uncapped by default (`PYPI_JSON_FANOUT_LIMIT` stays an explicit cap), a 429 or 503 is retried with `Retry-After` as legacy Phase H does (Story 34.2 counts every `DatasetError`, 429/503 and timeouts included, as a per-project miss), and `pypi_current_versions` holds ro"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-10-phase-h-covers-every-mapped-pypi-project-gated-by-its-serial"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The Phase C mapping fills legacy's name-coincidence and recipe-source tiers"
+description = "the PyPI-to-conda mapping to fill the two tiers legacy fills after parselmouth"
+verify = "`pypi_conda_mapping` carries `name_coincidence` and `recipe_source_url` rows, each only for a package the tier before left unmapped, and its PyPI names cover legacy Phase H's universe within the story's tolerance, measured the same day"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.2", "34.3"]
+hitl = false
+risk = "low"
+v6_key = "34-11-the-phase-c-mapping-fills-legacy-s-name-coincidence-and-recipe-source-tiers"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A vulnerability feed that cannot be reached keeps its last good copy"
+description = "the CISA KEV, FIRST EPSS and MITRE CWE feeds to keep their last good frame when a fetch fails"
+verify = "the dataset serves its last good frame from `raw/<entry>/last_good.parquet` (or, on a fresh root, the empty frame of the feed's columns) under the AD-13 `.staleness.json` marker, never raises, and the run goes on; the bootstrap-index-health board shows the entry `stale` (on a fresh root `missing`) with the marker's reason, and provenance reports the copy's age"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-12-a-vulnerability-feed-that-cannot-be-reached-keeps-its-last-good-copy"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Atlas declares the brotli its nixpkgs store decodes"
+description = "the package to declare the brotli module its nixpkgs Tier-3 store imports"
+verify = "both manifests declare it at `>=1.2`, `pixi.lock` records that string for every pyforge-atlas source entry, and a fresh pixi installs the env `--locked`"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-13-atlas-declares-the-brotli-its-nixpkgs-store-decodes"
+
+[[entry]]
+id = 14
+type = "story"
+title = "A plain run on a fresh data root exits 0"
+description = "`__default__` to hold only the pipelines a fresh data root can feed"
+verify = "a plain run over a fresh data root, its public fetches served from recorded responses under the socket guard in `tests/conftest.py`, exits 0, and its assertion names `pypi_intelligence_scored` and the three vulnerability feeds (`vulnerability_cisa_kev_raw`, `vulnerability_epss_raw`, `vulnerability_cwe_catalog_raw`); a second run over the filled root with every fetch refused exits 0 and keeps each "
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-14-a-plain-run-on-a-fresh-data-root-exits-0"
+
+[[entry]]
+id = 15
+type = "story"
+title = "The three core sources keep last-good when the network is refused"
+description = "the feedstock-outputs archive, conda-forge's `current_repodata.json` set and the PyPI simple index to keep their last good frame when a fetch fails"
+verify = "the dataset serves its last good frame from `raw/<entry>/last_good.parquet` (on a fresh root, the empty frame of its columns) under the AD-13 `.staleness.json` marker, never raises, and the run goes on; a second plain run over the root Story 34.14's run test filled, with every fetch refused, exits 0 and every public store that run filled keeps its last-good file under its `stale` marker"
+covers = ["ATLAS-CAP-64", "ATLAS-REQ-72"]
+after = ["34.14"]
+hitl = false
+risk = "low"
+v6_key = "34-15-the-three-core-sources-keep-last-good-when-the-network-is-refused"

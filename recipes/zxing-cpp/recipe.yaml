@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.2.2"
+
+package:
+  name: zxing-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/zxing-cpp/zxing-cpp/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 0eedf11b78ec465538c5b168b27fcfcdf702cf6b554e054c8127ceeb7f97f503
+
+build:
+  number: 0
+  script:
+    file: ${{ "build.sh" if unix else "build.bat" }}
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - ninja
+  run_exports:
+    - ${{ pin_subpackage('zxing-cpp', upper_bound='x.x') }}
+
+tests:
+  - package_contents:
+      lib:
+        - ZXing
+      include:
+        - ZXing/ReadBarcode.h
+        - ZXing/MultiFormatWriter.h
+      files:
+        - "**/cmake/ZXing/ZXingConfig.cmake"
+  - script:
+      - if: unix
+        then:
+          - cmake -G Ninja -S test/ -B build-test/ ${CMAKE_ARGS}
+          - cmake --build build-test/
+          - ./build-test/test_zxing_cpp
+        else:
+          - cmake -G Ninja -S test/ -B build-test/ %CMAKE_ARGS%
+          - cmake --build build-test/
+          - build-test\test_zxing_cpp.exe
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - cmake
+        - ninja
+    files:
+      recipe:
+        - test/
+
+about:
+  homepage: https://github.com/zxing-cpp/zxing-cpp
+  summary: Multi-format 1D/2D barcode image processing library in C++
+  description: |
+    ZXing-C++ ("zebra crossing") is an open-source, multi-format
+    linear/matrix barcode image processing library implemented in C++.
+    It was originally ported from the ZXing Java library, but has
+    been developed further to include many improvements.
+    This package installs only the C++ library, headers and CMake
+    config (ZXing::ZXing). Barcode reading is fully supported; barcode
+    writing/generation uses the self-contained legacy backend rather
+    than the zint-based one (which lives in an un-vendored git
+    submodule and cannot be built from a source tarball offline). The
+    C API and Python bindings are not built (see the conda-forge
+    zxing-cpp-python package for Python).
+
+    Note for reviewers: this feedstock previously built Python bindings
+    under the zxing-cpp name, which its own maintainers agreed in #2 was
+    a naming mistake, and migrated those bindings to
+    zxing-cpp-python-feedstock, leaving this recipe unmaintained/stale
+    (stuck on 2.3.0, two pending bot-automerge PRs unmerged). This PR
+    repurposes the now-freed zxing-cpp name for the actual C++ library
+    it names upstream, rather than leaving it to bit-rot. This is a
+    breaking change for anyone still depending on `zxing-cpp` for the
+    Python module (use zxing-cpp-python instead) — flagging for
+    @carlodri / @rxm7706 / conda-forge/core sign-off before merge.
+  license: Apache-2.0
+  license_file: LICENSE
+  repository: https://github.com/zxing-cpp/zxing-cpp
+
+extra:
+  recipe-maintainers:
+    - carlodri
+    - rxm7706
+    - TomNysWF
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zxing-cpp
+  cfe-upstream-registry: github
+  cfe-upstream-name: zxing-cpp
+  cfe-purls:
+    - pkg:conda/zxing-cpp@${{ version }}?channel=conda-forge
+  cfe-upstream-repo: https://github.com/zxing-cpp/zxing-cpp
+  cfe-upstream-homepage: https://github.com/zxing-cpp/zxing-cpp
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zxing-cpp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T14:50:00Z
+  cfe-generated-by-version: 8.99.10
+  cfe-generated-at-datetime: 2026-10-10T14:50:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:44:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.9: re-mirrored C++ library feedstock (AC 13); PyPI bindings recipe replaced
+#    # 2026-11-01 Story 25.17: first local build (the record was not-attempted with no reason). conda-forge.yml re-mirrored byte-for-byte from the feedstock (drops the local azure.store_build_artifacts leftover and adds the feedstock's osx_arm64 provider); the recipe-dir conda_build_config.yaml (a noarch_platform selector list) is removed, as the feedstock has none (G94).
+####

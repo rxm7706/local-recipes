@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Retire the second Lane-3 runtime"
+description = "`grep -rn \"atlas\\.views\"` across the repo returns nothing, `pixi run -e pyforge-atlas dashboard-dryrun` stays green, `pixi run -e pyforge-atlas pyforge-atlas-test` stays green, and the F1 singularity gate is green with no dynamic-import evasion left in the tree to keep it that way"
+verify = "`grep -rn \"atlas\\.views\"` across the repo returns nothing, `pixi run -e pyforge-atlas dashboard-dryrun` stays green, `pixi run -e pyforge-atlas pyforge-atlas-test` stays green, and the F1 singularity gate is green with no dynamic-import evasion left in the tree to keep it that way"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-retire-the-second-lane-3-runtime"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Materialize CAP-8's canonical Parquets — one recorded run"
+description = "`identity_complete_export.parquet` and `enterprise_jfrog_consumption.parquet` both exist with non-zero rows, the run record is cited from the Dream's Realization log, and `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` → `realized` in the same commit that records the run"
+verify = "`identity_complete_export.parquet` and `enterprise_jfrog_consumption.parquet` both exist with non-zero rows, the run record is cited from the Dream's Realization log, and `docs/dreams/atlas-kedro-catalog-expansion.md` moves `specified` → `realized` in the same commit that records the run"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-2-materialize-cap-8-s-canonical-parquets-one-recorded-run"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Atlas's MCP tools pass the CLI⇄tool parity gate"
+description = "`pixi run -e pyforge-atlas pyforge-atlas-test` runs a gated `tests/meta/test_cli_tool_parity.py` that fails on injected drift in both directions, the live inventory passes clean, and every allowlisted CLI-only verb carries the sentence saying why — an allowlist is a declaration with a reason, never a way to reach green"
+verify = "`pixi run -e pyforge-atlas pyforge-atlas-test` runs a gated `tests/meta/test_cli_tool_parity.py` that fails on injected drift in both directions, the live inventory passes clean, and every allowlisted CLI-only verb carries the sentence saying why — an allowlist is a declaration with a reason, never a way to reach green"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-3-atlas-s-mcp-tools-pass-the-cli-tool-parity-gate"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A live Artifactory transport exists for the attended operator to plug in"
+description = "the concrete HTTP client stays constructed OUTSIDE package import time (no top-level `requests`/`urllib` call, no credential read at import) — the factory is called explicitly by the attended operator's own run, at run time only"
+verify = "the concrete HTTP client stays constructed OUTSIDE package import time (no top-level `requests`/`urllib` call, no credential read at import) — the factory is called explicitly by the attended operator's own run, at run time only"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-4-a-live-artifactory-transport-exists-for-the-attended-operator-to-plug-in"

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyclipper
+  version: "1.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pyclipper-${{ version }}.tar.gz
+  sha256: 9882bd889f27da78add4dd6f881d25697efc740bf840274e749988d25496c8e1
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - wheel
+    - cython >=0.28
+    - setuptools_scm >=1.11.1
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - pyclipper
+      pip_check: true
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+  summary: Cython wrapper for the C++ translation of the Angus Johnson's Clipper library (ver. 6.4.2)
+  description: |
+    "Pyclipper is a Cython wrapper exposing public functions and classes of the C++
+    translation of the Angus Johnson’s Clipper library (ver. 6.4.2)."
+  homepage: https://github.com/fonttools/pyclipper
+  repository: https://github.com/fonttools/pyclipper
+
+extra:
+  recipe-maintainers:
+    - jakakokosar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyclipper
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyclipper
+  cfe-purls:
+    - pkg:conda/pyclipper@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyclipper@${{ version }}
+  cfe-upstream-repo: https://github.com/fonttools/pyclipper
+  cfe-upstream-homepage: https://github.com/fonttools/pyclipper
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyclipper-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T02:59:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:59:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:56:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

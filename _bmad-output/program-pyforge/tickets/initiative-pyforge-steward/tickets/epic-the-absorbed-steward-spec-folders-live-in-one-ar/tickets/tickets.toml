@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 116.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's absorbed Spec folders and the intake drops move to the archive home"
+description = "the station's 35 absorbed Spec folders to live under `archive/<original path>`, each with its pointer, memlog and record companions"
+verify = "no folder under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` reads `status: absorbed`, each moved folder keeps its files, and every live pointer names the file's new path"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "116-1-steward-s-absorbed-spec-folders-and-the-intake-drops-move-to-the-archive-home"

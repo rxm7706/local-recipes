@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald deck status slug"
+description = "Herald deck status slug"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-herald-deck-status-slug"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Stale hand mirror detection"
+description = "Stale hand mirror detection"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-stale-hand-mirror-detection"

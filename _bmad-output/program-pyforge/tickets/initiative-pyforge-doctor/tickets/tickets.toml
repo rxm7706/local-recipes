@@ -1,0 +1,613 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-pre-flight-check"
+title = "Pre-flight Check (walking skeleton)"
+description = "Stand up the `pyforge-doctor` package, freeze its `Finding`/`Source`/`DoctorReport` contract and exit-code module, then deliver `doctor check` end-to-end: warden's wrapped self-check, tri-state individually addressable checks, the new credential-hygiene detector, and JSON output."
+covers = ["DOCTOR-REQ-1", "DOCTOR-REQ-2", "DOCTOR-REQ-3", "DOCTOR-REQ-9", "DOCTOR-CAP-4"]
+
+[[epic]]
+id = 2
+slug = "epic-fleet-pulse"
+title = "Fleet Pulse (doctor monitor --fleet)"
+description = "Deliver `doctor monitor --fleet` end-to-end: an atlas gather filter with the MCP-first/CLI-fallback rule proven on one axis, then extended to all three named Watch axes, then wired into the verb with `--json`."
+covers = ["DOCTOR-REQ-4", "DOCTOR-REQ-5", "DOCTOR-REQ-9", "DOCTOR-CAP-4"]
+
+[[epic]]
+id = 3
+slug = "epic-diagnose-prescribe"
+title = "Diagnose & Prescribe (doctor diagnose --prescribe)"
+description = "Deliver `diagnose --target … --prescribe` end-to-end: partition, then rank, then root-cause naming, then CLI wiring with `--json`."
+covers = ["DOCTOR-REQ-6", "DOCTOR-REQ-7", "DOCTOR-REQ-8", "DOCTOR-REQ-9", "DOCTOR-CAP-4"]
+
+[[epic]]
+id = 4
+slug = "epic-the-frontier-decomposed"
+title = "The frontier, decomposed (v1.x — added 2026-08-02)"
+description = "Four extensions to the walking skeleton, each a pure synthesis/wiring layer over Epics 1-3's already-shipped output — zero new gather paths, zero new scanning instruments."
+covers = ["DOCTOR-REQ-10", "DOCTOR-REQ-11", "DOCTOR-REQ-12", "DOCTOR-REQ-13", "DOCTOR-CAP-5", "DOCTOR-CAP-6", "DOCTOR-CAP-7", "DOCTOR-CAP-8"]
+
+[[epic]]
+id = 6
+slug = "epic-every-verdict-comes-home"
+title = "Every verdict comes home (Charter §6, generalized)"
+description = "Value delivered."
+covers = ["DOCTOR-REQ-15", "DOCTOR-REQ-16", "DOCTOR-CAP-20", "DOCTOR-CAP-21"]
+
+[[epic]]
+id = 5
+slug = "epic-the-verdict-on-the-marshal-s-own-row"
+title = "The verdict on the Marshal's own row"
+description = "Value delivered."
+covers = ["DOCTOR-REQ-14"]
+after = [{ epic = 6, needs = "Story 5.2 waits on Story 6.1" }]
+
+[[epic]]
+id = 7
+slug = "epic-deferred-work-visibility"
+title = "Deferred-work visibility"
+description = "> CONFIRMED by the operator, 2026-08-10 (in-session) — the Phase-3 hold is lifted: > `spec-deferred-work-visibility` is de-registered from `DEFERRED_SPECS` (its landed > decomposition is this epic; 6-9's sequencing dependency landed as PR #394; the four > questions closed at PR #396)."
+covers = []
+
+[[epic]]
+id = 8
+slug = "epic-the-legacy-deferred-work-backlog-comes-home"
+title = "The legacy deferred-work backlog comes home"
+description = "> CONFIRMED by the operator, 2026-08-15 (in-session) — decomposes CAP-4..7 of > `spec-deferred-work-visibility`, added to that Spec the same day."
+covers = []
+
+[[epic]]
+id = 9
+slug = "epic-the-hygiene-sweep-generalizes-and-staleness-surf"
+title = "The hygiene sweep generalizes, and staleness surfaces itself"
+description = "> QUEUED, NOT CLEARED TO DISPATCH, 2026-08-15 (operator, in-session)."
+covers = []
+
+[[epic]]
+id = 10
+slug = "epic-doctor-notices-when-bmad-method-s-own-installed"
+title = "Doctor notices when BMAD-METHOD's own installed core falls behind upstream"
+description = "Decomposes `spec-bmad-method-version-drift` CAP-1..3."
+covers = []
+
+[[epic]]
+id = 11
+slug = "epic-tracked-deferred-work-entries-get-periodically-r"
+title = "Tracked deferred-work entries get periodically re-verified against live code"
+description = "Decomposes `spec-deferred-work-resolution-sweep` CAP-1..8."
+covers = []
+
+[[epic]]
+id = 12
+slug = "epic-the-fleet-s-own-hygiene-verification-tooling-get"
+title = "The fleet's own hygiene/verification tooling gets its documented sharp edges fixed"
+description = "Decomposes `spec-fleet-hygiene-verification-exemplar-program` CAP-1..5 — deliberately narrow, since the source Dream is an explicit catalog (\"Not a commitment to build all of this..."
+covers = []
+
+[[epic]]
+id = 13
+slug = "epic-backlog-intake-surfaces-deferred-entries-during"
+title = "Backlog-intake surfaces deferred entries during story drafting"
+description = "Spec binding."
+covers = ["DOCTOR-CAP-10"]
+
+[[epic]]
+id = 14
+slug = "epic-the-bmad-suite-s-lag-is-as-visible-as-the-core-s"
+title = "The bmad-suite's lag is as visible as the core's"
+description = "Decomposes `spec-bmad-method-version-drift` CAP-4 (added 2026-08-21, superseding the former \"core only\" non-goal)."
+covers = []
+
+[[epic]]
+id = 15
+slug = "epic-the-suite-pipeline-s-drift-is-ambient-at-every-s"
+title = "The suite pipeline's drift is ambient at every stage"
+description = "Decomposes `spec-bmad-suite-channel-product` CAP-5 (steward-owned chain, detection relayed here per the version-drift split — same day as steward Epic 15)."
+covers = []
+
+[[epic]]
+id = 16
+slug = "epic-sibling-dreams-directories-don-t-drift-silently"
+title = "Sibling dreams directories don't drift silently"
+description = "Decomposes `spec-sibling-dreams-drift` CAP-1 (seeded 2026-08-22 from the seven-repo analysis — the sibling PyForge instantiation shares 13/15 dream titles, independently evolving, owners diverging)."
+covers = []
+
+[[epic]]
+id = 17
+slug = "epic-gather-prescribe-hook-spec"
+title = "Gather/prescribe hook spec"
+description = "FR-45."
+covers = []
+
+[[epic]]
+id = 18
+slug = "epic-doctor-owns-its-skill-persona-and-one-portal-job"
+title = "Doctor owns its skill, persona, and one portal job"
+description = "Does not copy Canopy 18–30."
+covers = []
+after = [{ epic = 17, needs = "Story 18.1 waits on Story 17.1" }]
+
+[[epic]]
+id = 19
+slug = "epic-suite-drift-matches-the-channel-catalog"
+title = "Suite drift matches the channel catalog (registry-aware upstream)"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 20
+slug = "epic-doctor-reads-the-whole-suite-and-guards-the-esta"
+title = "Doctor reads the whole suite and guards the estate's two blind spots"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 21
+slug = "epic-realization-gate-hygiene"
+title = "Realization-gate hygiene (fleet readiness 2026-09-09)"
+description = "Spec binding."
+covers = ["DOCTOR-CAP-69", "DOCTOR-CAP-57", "DOCTOR-CAP-71", "DOCTOR-CAP-28", "DOCTOR-CAP-34", "DOCTOR-CAP-19", "DOCTOR-CAP-72", "DOCTOR-CAP-74", "DOCTOR-CAP-76", "DOCTOR-CAP-109", "DOCTOR-REQ-41"]
+
+[[epic]]
+id = 22
+slug = "epic-general-documentation-stops-contradicting-itself"
+title = "General documentation stops contradicting itself, and stays that way (spec-general-docs-consistency CAP-1..6)"
+description = "Minted 2026-09-11 from `spec-general-docs-consistency` (owner Dream `docs/dreams/general-docs-consistency.md`, `bmad-spec`-derived, self-validate PASS on both passes)."
+covers = []
+
+[[epic]]
+id = 23
+slug = "epic-leftover-docs-fold-into-diataxis"
+title = "Leftover docs fold into Diátaxis (spec-docs-shelf-alignment CAP-1..7)"
+description = "Minted 2026-09-14 from `spec-docs-shelf-alignment` (owner Dream `docs/dreams/docs-shelf-alignment.md`, `ready`)."
+covers = []
+
+[[epic]]
+id = 24
+slug = "epic-the-coverage-gate-ships-outside-every-station-it"
+title = "The coverage gate ships outside every station it judges (spec-coverage-gate-independence CAP-1..3)"
+description = "Minted 2026-09-14 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/coverage-gate-independence.md`, `owner: guild` by the Charter §5 amendment of the same day — the only Dream besides the Charter to carry it)."
+covers = []
+
+[[epic]]
+id = 25
+slug = "epic-one-chain-per-station-the-sprawl-gate-the-fr-che"
+title = "One chain per station — the sprawl gate, the FR check, and a ledger that survives a rebase (spec-one-chain-per-station CAP-2, CAP-5, CAP-3(g))"
+description = "Minted 2026-09-16 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild` — the second instance of the Charter §5 shape amended 2026-09-14: a gate that judges all eight Smiths, registered in `guild_dreams` the same day, PR #1384)."
+covers = []
+
+[[epic]]
+id = 26
+slug = "epic-the-map-of-what-no-agent-can-verify-without-a-li"
+title = "The map of what no agent can verify without a live proof (spec-pyforge-doctor CAP-77)"
+description = "Minted 2026-09-18 from `spec-pyforge-doctor` CAP-77, seeded the same day in `docs/dreams/pyforge-doctor.md`'s Realization log (Dream-append-first; no new Dream file, doctor's canonical chain)."
+covers = ["DOCTOR-CAP-77"]
+
+[[epic]]
+id = 27
+slug = "epic-a-pr-is-judged-at-its-merge-base-and-a-merge-sub"
+title = "A PR is judged at its merge-base, and a merge subject names its station (spec-pyforge-doctor CAP-78)"
+description = "Minted 2026-09-18 from `spec-pyforge-doctor` CAP-78, seeded the same day in `docs/dreams/pyforge-doctor.md`'s Realization log (Dream-append-first)."
+covers = ["DOCTOR-CAP-78", "DOCTOR-CAP-79", "DOCTOR-CAP-80"]
+
+[[epic]]
+id = 28
+slug = "epic-a-frontmatter-reader-that-stops-at-the-fence-not"
+title = "A frontmatter reader that stops at the fence, not at the first dashes (spec-pyforge-doctor CAP-81)"
+description = "Minted 2026-09-19 from `spec-pyforge-doctor` CAP-81, seeded 2026-09-18 (night) in `docs/dreams/pyforge-doctor.md`'s Realization log (Dream-append-first)."
+covers = ["DOCTOR-CAP-81"]
+
+[[epic]]
+id = 29
+slug = "epic-the-sibling-drift-check-records-a-human-acknowle"
+title = "The sibling drift check records a human acknowledgement and knows where the sibling went (spec-pyforge-doctor CAP-82)"
+description = "Minted 2026-09-19 (evening) from `spec-pyforge-doctor` CAP-82, seeded the same evening in `docs/dreams/pyforge-doctor.md`'s Realization log (Dream-append-first)."
+covers = ["DOCTOR-CAP-82"]
+
+[[epic]]
+id = 30
+slug = "epic-the-documentation-is-right-and-refreshing-it-is"
+title = "The documentation is right, and refreshing it is repeatable (spec-pyforge-doctor CAP-83, CAP-84)"
+description = "Minted 2026-09-19 (night) from `spec-pyforge-doctor` CAP-83/84, seeded the same night in `docs/dreams/pyforge-doctor.md`'s Realization log at the review of PR #1529 (a parallel session's documentation PR: 14 authored pages with day-one errors, 130 README stubs inside skill dirs, a map check that scanned everything `docs/MAP.md` excludes, ten laundering re-stamps, a hand-written Spec whose CAP-82 / Epic 29 collided with #1526's)."
+covers = ["DOCTOR-CAP-83", "DOCTOR-CAP-84", "DOCTOR-REQ-17"]
+
+[[epic]]
+id = 31
+slug = "epic-doctor-names-the-refs-it-judges-by-their-full-re"
+title = "Doctor names the refs it judges by their full refname (spec-pyforge-doctor CAP-85)"
+description = "Minted 2026-09-27 (late) from the station Dream's entry of the same name: marshal Stories 60.1 and 61.1 closed the short-name shadowing trap inside marshal's package, and 61.1's third review left one reader in Doctor (`DW-marshal-doctor-route3-short-main-2026-09-27`); a sweep found four more Doctor sources reading a branch by short name, all of them in `detectors-ci`, `ledger-regression` a blocking one."
+covers = ["DOCTOR-CAP-85", "DOCTOR-REQ-18"]
+
+[[epic]]
+id = 32
+slug = "epic-the-coverage-gate-diffs-against-the-remote-track"
+title = "The coverage gate diffs against the remote-tracking ref (spec-coverage-gate-independence CAP-4)"
+description = "Minted 2026-09-27 (late) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-4 (owner Dream `docs/dreams/coverage-gate-independence.md`, `owner: guild`), whose mechanism Smith is Doctor — Epic 24's relay shape; the citations here are the only place the governance Spec's stories are enumerated."
+covers = []
+
+[[epic]]
+id = 33
+slug = "epic-a-recommended-follow-up-review-is-carried-checke"
+title = "A recommended follow-up review is carried, checked on every PR (spec-pyforge-doctor CAP-86)"
+description = "Minted 2026-09-28 from the station Dream's entry of the same name (operator ruling of the same date)."
+covers = ["DOCTOR-CAP-86", "DOCTOR-REQ-19"]
+
+[[epic]]
+id = 34
+slug = "epic-every-capability-ships-behind-a-flag-the-rule-th"
+title = "Every capability ships behind a flag — the rule, the gate outside every station, and the retrofit inventory (spec-feature-flag-governance CAP-1, CAP-2, CAP-7; CAP-4's gate clause)"
+description = "Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild` — the third instance of the Charter §5 shape, after coverage-gate-independence and one-chain-per-station)."
+covers = []
+
+[[epic]]
+id = 35
+slug = "epic-capability-ledger-s-post-pin-check-reads-only-li"
+title = "Capability-ledger's post-PIN check reads only live Specs (spec-pyforge-doctor CAP-87)"
+description = "Minted 2026-09-28 (night) from the station Dream's entry of the same name and the operator's ruling of that night."
+covers = ["DOCTOR-CAP-87", "DOCTOR-REQ-20"]
+
+[[epic]]
+id = 36
+slug = "epic-a-fold-is-proven-complete-before-its-file-moves"
+title = "A fold is proven complete before its file moves, and the sibling check follows the archive (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`)."
+covers = []
+
+[[epic]]
+id = 37
+slug = "epic-the-legacy-intake-spec-tier-retires-and-the-inta"
+title = "The legacy intake-spec tier retires, and the intake inbox keeps only its README (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`)."
+covers = []
+
+[[epic]]
+id = 38
+slug = "epic-doctor-stops-letting-deferrals-and-dead-checks-p"
+title = "Doctor stops letting deferrals and dead checks pile up (spec-pyforge-doctor CAP-29, CAP-88, CAP-42, CAP-1)"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date and the operator's rulings of that date: the deferral burn-down's \"stop the inflow\" changes run before its Phase 2, and `sources/hygiene.py` is wired in warn-only."
+covers = ["DOCTOR-CAP-1", "DOCTOR-CAP-29", "DOCTOR-CAP-42", "DOCTOR-CAP-88", "DOCTOR-REQ-21"]
+
+[[epic]]
+id = 39
+slug = "epic-pr-preflight-runs-every-step-of-the-detectors-sc"
+title = "`pr-preflight` runs every step of the Detectors scripts lane (spec-pyforge-doctor CAP-42, CAP-43)"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date (evening) and the operator's ruling of that date."
+covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
+after = [{ epic = 38, needs = "Story 39.1 waits on Story 38.5" }]
+
+[[epic]]
+id = 40
+slug = "epic-phase-2-of-the-deferral-burn-down-doctor-s-high"
+title = "Phase 2 of the deferral burn-down: doctor's high deferrals"
+description = "Minted 2026-10-02 from the station Dream's entry of the same date and the operator's ruling to start Phase 2 after the inflow wave."
+covers = []
+
+[[epic]]
+id = 41
+slug = "epic-phases-4-and-5-of-the-deferral-burn-down-doctor"
+title = "Phases 4 and 5 of the deferral burn-down: doctor's medium and low deferrals"
+description = "Minted 2026-10-03 from the station Dream's entry of the same date and the operator's ruling to run Phases 4 and 5 together on the idle station lanes: every open medium deferral is fixed, each fix also closes the low rows in the modules it touches, and no row closes without a landed fix, a `resolution:` and a cited `verified:` line."
+covers = []
+
+[[epic]]
+id = 42
+slug = "epic-a-repeated-frontmatter-key-in-a-story-spec-turns"
+title = "A repeated frontmatter key in a story spec turns Detectors red (spec-pyforge-doctor CAP-81, CAP-86)"
+description = "Minted 2026-10-11 from the station Dream's entry of the same date (duplicate frontmatter keys in story specs), on the operator's ask \"Do this task here: Stop story specs gaining duplicate frontmatter keys\"."
+covers = ["DOCTOR-CAP-81", "DOCTOR-CAP-86"]
+
+[[epic]]
+id = 43
+slug = "epic-bmad-drift-knows-the-files-marshal-dispatch-writ"
+title = "bmad-drift knows the files marshal dispatch writes into Tier-3 (spec-pyforge-doctor CAP-11, CAP-12)"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date (bmad-drift knows dispatch run artifacts), on the operator's ask \"Do this task here: Teach bmad-drift about dispatch recall-feedback files\"."
+covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-12"]
+
+[[epic]]
+id = 44
+slug = "epic-the-doctor-check-speed-budget-holds-under-prefli"
+title = "The doctor check speed budget holds under preflight load (spec-pyforge-doctor CAP-1, NFR-4)"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date (the speed budget under preflight load), on the operator's ask \"yes, chain the doctor budget test fix too\"."
+covers = ["DOCTOR-CAP-1"]
+
+[[epic]]
+id = 45
+slug = "epic-doctor-names-the-ci-surfaces-that-drifted-stuck"
+title = "Doctor names the CI surfaces that drifted, stuck or outlived their review date (spec-pyforge-doctor CAP-89)"
+description = "Minted 2026-10-14 from the station Dream's entries of 2026-10-12 and 2026-10-14 (ci pause drift) and the plan `docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md` (§ 4.4, § 5, § 6), once steward Story 99.3 had landed `pyforge steward ci status --json` (`spec-pyforge-steward:CAP-166`)."
+covers = ["DOCTOR-CAP-89", "DOCTOR-REQ-22"]
+
+[[epic]]
+id = 46
+slug = "epic-the-env-hygiene-scan-stops-growing-with-the-test"
+title = "The env-hygiene scan stops growing with the test suite (spec-pyforge-doctor CAP-1, NFR-4)"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date."
+covers = ["DOCTOR-CAP-1"]
+
+[[epic]]
+id = 47
+slug = "epic-the-detectors-scripts-lane-finishes-inside-its-t"
+title = "The Detectors scripts lane finishes inside its timeout (spec-pyforge-doctor CAP-42, CAP-43)"
+description = "Minted 2026-10-14 from the station Dream's entry of the same date, at the operator's ask \"raise timeout-minutes for that job (to about 25) and make those two test files faster\"."
+covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
+
+[[epic]]
+id = 48
+slug = "epic-one-registry-orders-the-whole-pages-site-and-a-s"
+title = "One registry orders the whole Pages site, and a stale site tells on itself (spec-pyforge-doctor CAP-90, CAP-91)"
+description = "Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and a stale site tells on itself), via `bmad-spec` (CAP-90 / FR-23, CAP-91 / FR-24; AD-14 added), after herald's chain for the Pages redesign (CAP-60 / CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`)."
+covers = ["DOCTOR-CAP-90", "DOCTOR-CAP-91", "DOCTOR-REQ-23", "DOCTOR-REQ-24"]
+
+[[epic]]
+id = 49
+slug = "epic-the-detector-registry-finds-each-detector-s-task"
+title = "The detector registry finds each detector's task by its path (spec-pyforge-doctor FR-15)"
+description = "Minted 2026-10-17 from the station Dream's entry of the same date."
+covers = []
+
+[[epic]]
+id = 50
+slug = "epic-every-requirement-arrow-resolves-to-a-defined-ca"
+title = "Every requirement arrow resolves to a defined capability (spec-pyforge-doctor CAP-92, CAP-93; FR-14..FR-16)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit (\"yes forbid it\")."
+covers = ["DOCTOR-CAP-92", "DOCTOR-CAP-93"]
+
+[[epic]]
+id = 51
+slug = "epic-the-flag-inventory-and-the-gate-measure-the-cap"
+title = "The flag inventory and the gate measure the CAP-7 retrofit as ruled (a fix under spec-pyforge-doctor CAP-20; the Guild flag rule's rulings R4, R6, R8 of 2026-10-26)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8)."
+covers = ["DOCTOR-CAP-20"]
+
+[[epic]]
+id = 53
+slug = "epic-the-archived-doctor-dreams-live-in-one-archive-h"
+title = "The archived doctor Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 54
+slug = "epic-the-absorbed-doctor-spec-folders-live-in-one-arc"
+title = "The absorbed doctor Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 55
+slug = "epic-the-repo-scope-detectors-and-the-doctor-suite-an"
+title = "The repo-scope detectors and the doctor suite answer in seconds (fixes under spec-pyforge-doctor CAP-20 and CAP-42; relay of spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-10-27 from the station Dream's entry of the same date and the steward Dream's fleet picture (operator rulings D1–D4, 2026-10-27): `detectors-ci` is 481 s at the median locally and 343 s in CI, and two of its 48 detectors are the time — `bmad-output-hygiene` (190 s; ~238 full-tree `git grep`s, two per candidate) and `chain_currency_sweep_check` (49 s; eight serial subprocesses re-importing `fleet_scan` where AD-1 asks for a library call); `pyforge-doctor-test` pins four xdist workers in its own cmd and so overrides the preflight's share (487 s in a full run; 62 s on 2026-09-27); and the suite runs on every planning, dreams, governance, archive, recipe, skills and `src/` edit because Story 98.1 derives `doctor_paths` from the readers in it."
+covers = ["DOCTOR-CAP-20", "DOCTOR-CAP-42"]
+
+[[epic]]
+id = 56
+slug = "epic-the-cutover-s-detectors-read-the-real-ledger-and"
+title = "The cutover's detectors read the real ledger and the writer lock, and a source that measured nothing is never a pass (spec-pyforge-doctor CAP-93, CAP-94, CAP-95, CAP-100)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (the cutover readiness audit) and the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, the three 2026-11-10 entries; 'Accept all, run mint')."
+covers = ["DOCTOR-CAP-93", "DOCTOR-CAP-94", "DOCTOR-CAP-95", "DOCTOR-CAP-100", "DOCTOR-REQ-25", "DOCTOR-REQ-26", "DOCTOR-REQ-27", "DOCTOR-REQ-32"]
+
+[[epic]]
+id = 57
+slug = "epic-the-doctor-spec-says-what-the-code-does-and-its"
+title = "The doctor Spec says what the code does, and its public contract is written once (spec-pyforge-doctor CAP-96..CAP-99; decisions D1 and D4)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date and the operator's rulings of 2026-11-10."
+covers = ["DOCTOR-CAP-94", "DOCTOR-CAP-95", "DOCTOR-CAP-96", "DOCTOR-CAP-97", "DOCTOR-CAP-98", "DOCTOR-CAP-99", "DOCTOR-CAP-100", "DOCTOR-CAP-26", "DOCTOR-CAP-27", "DOCTOR-CAP-30", "DOCTOR-CAP-31", "DOCTOR-CAP-32", "DOCTOR-CAP-33", "DOCTOR-CAP-35", "DOCTOR-CAP-37", "DOCTOR-CAP-38", "DOCTOR-CAP-39", "DOCTOR-CAP-40", "DOCTOR-CAP-41", "DOCTOR-CAP-44", "DOCTOR-CAP-45", "DOCTOR-CAP-46", "DOCTOR-CAP-47", "DOCTOR-CAP-48", "DOCTOR-CAP-49", "DOCTOR-CAP-50", "DOCTOR-CAP-51", "DOCTOR-CAP-52", "DOCTOR-CAP-53", "DOCTOR-CAP-54", "DOCTOR-CAP-55", "DOCTOR-CAP-56", "DOCTOR-CAP-58", "DOCTOR-CAP-60", "DOCTOR-CAP-61", "DOCTOR-CAP-63", "DOCTOR-CAP-64", "DOCTOR-CAP-65", "DOCTOR-CAP-66", "DOCTOR-CAP-67", "DOCTOR-CAP-68", "DOCTOR-CAP-70", "DOCTOR-REQ-29", "DOCTOR-REQ-30", "DOCTOR-REQ-31", "DOCTOR-REQ-28"]
+after = [{ epic = 56, needs = "Story 57.2 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5; Story 57.3 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5" }]
+
+[[epic]]
+id = 58
+slug = "epic-the-package-local-half-is-the-rebuild-oracle-and"
+title = "The package-local half is the rebuild oracle, and the branch's baselines name only live Specs (spec-pyforge-doctor CAP-97, CAP-59)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date."
+covers = ["DOCTOR-CAP-59", "DOCTOR-CAP-97", "DOCTOR-REQ-33"]
+after = [{ epic = 56, needs = "Story 58.1 waits on Story 56.4; Story 58.2 waits on Story 56.4; Story 58.4 waits on Stories 56.1, 56.2, 56.3, 56.4, 56.5" }, { epic = 57, needs = "Story 58.4 waits on Stories 57.1, 57.2, 57.3" }]
+
+[[epic]]
+id = 59
+slug = "epic-every-registered-page-is-read-and-the-documentat"
+title = "Every registered page is read, and the documentation currency checks fail (spec-pyforge-doctor CAP-84)"
+description = "Minted 2026-11-17 from the station Dream's entry of the same date, *the full documentation refresh*, on the operator's ruling (\"one PR, fold into docs, do all phases - do in parallel\")."
+covers = ["DOCTOR-CAP-84"]
+
+[[epic]]
+id = 60
+slug = "epic-the-documentation-refresh-s-deferred-rows-close"
+title = "The documentation refresh's deferred rows close (spec-pyforge-doctor CAP-84, CAP-2, CAP-3)"
+description = "Minted 2026-11-18 from the station Dream's entry of the same date on the operator ruling of 2026-11-18: \"THIS MACHINE WILL BE A FIRST CLASS DEVELOPMENT HOST -- JUST FIX ALL THE DEFERRED ROW ITEMS NOW.."
+covers = ["DOCTOR-CAP-2", "DOCTOR-CAP-3", "DOCTOR-CAP-84"]
+
+[[epic]]
+id = 61
+slug = "epic-the-documentation-says-what-the-tree-does"
+title = "The documentation says what the tree does (spec-pyforge-doctor CAP-84)"
+description = "Minted 2026-11-24 from the station Dream's entry of the same date on the operator rulings of 2026-11-24: \"documentation update and verification - we want to ensure all documents are up to date accurate and verfied to be current\", \"do a deep code, .md, github pages content review across the entire repo\", and, on the review's findings, \"Docs and high code\"."
+covers = ["DOCTOR-CAP-84"]
+
+[[epic]]
+id = 62
+slug = "epic-the-kill-switch-writes-the-flag-tree-whole-and-r"
+title = "The kill switch writes the flag tree whole and reports its reason (spec-pyforge-doctor CAP-96)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["DOCTOR-CAP-96"]
+
+[[epic]]
+id = 63
+slug = "epic-doctor-s-verdict-takes-its-exit-codes-from-the-d"
+title = "Doctor's verdict takes its exit codes from the declaration (spec-pyforge-steward:CAP-184)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"Unify for real\"."
+covers = []
+
+[[epic]]
+id = 64
+slug = "epic-a-tag-of-another-spine-is-written-qualified"
+title = "A tag of another spine is written qualified (spec-one-chain-per-station:CAP-9)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the four open convention items: \"go with your recommendations, start in the suggested order\"."
+covers = []
+
+[[epic]]
+id = 65
+slug = "epic-doctor-s-verbs-take-both-spellings-for-json"
+title = "Doctor's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: one way to ask for JSON, by accepting both spellings on every station)."
+covers = []
+
+[[epic]]
+id = 66
+slug = "epic-the-detector-run-measures-the-doctor-sources-bes"
+title = "The detector run measures the doctor sources beside the script detectors (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of that day (\"Approve plan\", on the ranked preflight and CI report steward's Dream entry records)."
+covers = []
+after = [{ epic = 55, needs = "Story 66.1 waits on Story 55.3" }]
+
+[[epic]]
+id = 67
+slug = "epic-the-contract-mutation-tests-analyse-each-module"
+title = "The contract mutation tests analyse each module once (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of that day (\"Approved\", on the root-cause breakdown and plan steward's Dream entry of 2026-11-26 records)."
+covers = ["DOCTOR-CAP-97"]
+after = [{ epic = 57, needs = "Story 67.1 waits on Story 57.2" }]
+
+[[epic]]
+id = 68
+slug = "epic-capability-effect-runs-a-project-s-git-greps-sid"
+title = "Capability-effect runs a project's git greps side by side (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator ruling of 2026-11-27: \"lets do everything as one pr now\"."
+covers = []
+after = [{ epic = 21, needs = "Story 68.1 waits on Story 21.9" }]
+
+[[epic]]
+id = 69
+slug = "epic-the-chain-currency-sweep-scans-the-fleet-once"
+title = "The chain-currency sweep scans the fleet once (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator ruling of 2026-11-27: \"Chain-currency sweep\"."
+covers = []
+after = [{ epic = 55, needs = "Story 69.1 waits on Story 55.2" }]
+
+[[epic]]
+id = 70
+slug = "epic-the-flag-scripts-read-each-story-spec-once-and-e"
+title = "The flag scripts read each story spec once and each path without walking its parents (spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator ruling of that day (\"Detectors library part\")."
+covers = []
+after = [{ epic = 34, needs = "Story 70.1 waits on Story 34.4" }]
+
+[[epic]]
+id = 71
+slug = "epic-the-live-writer-lock-proof-runs-on-a-dispatched"
+title = "The live writer-lock proof runs on a dispatched branch run (spec-pyforge-doctor CAP-100)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator ruling of that day (\"Looks like the doctor live test failed again\")."
+covers = ["DOCTOR-CAP-100"]
+after = [{ epic = 57, needs = "Story 71.1 waits on Story 57.3" }]
+
+[[epic]]
+id = 72
+slug = "epic-the-sample-s-skill-description-finding-reaches-d"
+title = "The sample's skill-description finding reaches doctor (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = []
+
+[[epic]]
+id = 73
+slug = "epic-doctor-s-skill-citations-are-checked-at-their-li"
+title = "Doctor's skill citations are checked at their lines (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28 (\"Yes, one PR\"): the stricter skill-citation test of EGM sample finding S59 (PR #2453) reaches doctor."
+covers = []
+
+[[epic]]
+id = 74
+slug = "epic-doctor-judges-whether-herald-s-outputs-are-curre"
+title = "Doctor judges whether herald's outputs are current (spec-pyforge-doctor CAP-101; CAP-84 amended)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date (doctor judges whether herald's outputs are current) on the operator's rulings of that day (\"all of heralds work needs refresh = and this should became a repeatable task\"; \"laptop plus cloud routine for check\"; \"include the herald docs pages too\"; \"Everything in one PR\"), beside herald Epic 67, which ships the check script, the rewritten docs pages and the roadmap."
+covers = ["DOCTOR-CAP-101", "DOCTOR-REQ-34"]
+
+[[epic]]
+id = 75
+slug = "epic-doctor-warns-once-per-drifted-deck"
+title = "Doctor warns once per drifted deck (spec-pyforge-doctor CAP-101 amended)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date (doctor warns once per drifted deck) on the operator's rulings of 2026-11-29 on the two questions the doctor Epic 74 retrospective left: \"One per drifted deck\" (`DW-doctor-74-1-1`, this epic) and \"Keep commit dating\" (`DW-doctor-74-2-1`, closed as ruled with no code change: a page is judged against what landed)."
+covers = ["DOCTOR-CAP-101"]
+after = [{ epic = 74, needs = "Story 75.1 waits on Story 74.1" }]
+
+[[epic]]
+id = 76
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 77
+slug = "epic-a-resolved-row-carries-its-proof-and-its-fix-sur"
+title = "A resolved row carries its proof, and its fix survives the branch (spec-pyforge-doctor CAP-29 amended; CAP-102)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"a resolved row carries its proof, and its fix survives the branch\", on the operator's rulings D1 and D7 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 3 and 6)."
+covers = ["DOCTOR-CAP-29", "DOCTOR-CAP-102"]
+
+[[epic]]
+id = 79
+slug = "epic-the-skills-catalog-reads-only-the-skill-director"
+title = "The skills catalog reads only the skill directories git keeps (spec-pyforge-doctor CAP-84)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"the skills catalog reads only the skill directories git keeps\", on the operator ruling of 2026-09-29 (a fix to repo tooling that no Story carries mints its own Story under the Spec that owns the tool)."
+covers = ["DOCTOR-CAP-84"]
+after = [{ epic = 30, needs = "Story 79.1 waits on Story 30.3" }]
+
+[[epic]]
+id = 80
+slug = "epic-capability-effect-greps-only-the-python-files-it"
+title = "Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"capability-effect greps only the Python files it counts\", on the operator's ruling of that day (\"Do this task here\", on the proposed task \"Stop capability-effect's git greps exhausting memory\") and the ruling of 2026-09-29 (a tooling fix no Story carries mints its own Story)."
+covers = ["DOCTOR-CAP-17"]
+after = [{ epic = 21, needs = "Story 80.1 waits on Story 21.9" }, { epic = 68, needs = "Story 80.1 waits on Story 68.1" }]
+
+[[epic]]
+id = 81
+slug = "epic-the-review-s-findings-on-stories-79-1-and-80-1-a"
+title = "The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"the review's findings on Stories 79.1 and 80.1 are fixed\", on the operator's ruling of that day (\"Fix them here\") and the ruling of 2026-09-29 (a tooling fix no Story carries mints its own Story; Epics 79 and 80 are done)."
+covers = ["DOCTOR-CAP-17", "DOCTOR-CAP-84"]
+after = [{ epic = 79, needs = "Story 81.1 waits on Story 79.1" }, { epic = 80, needs = "Story 81.1 waits on Story 80.1" }]
+
+[[epic]]
+id = 78
+slug = "epic-the-cursor-pilot-s-audit-closes-doctor-s-four-ga"
+title = "The Cursor pilot's audit closes doctor's four gate gaps (spec-pyforge-doctor CAP-29 and CAP-102 amended; CAP-103)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"the Cursor pilot's audit closes doctor's four gate gaps\", on the operator's rulings D30 (\"One PR for all\") and D31 (\"Mint all, others blocked\") of 2026-11-30 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1 and 6, Phase 3)."
+covers = ["DOCTOR-CAP-29", "DOCTOR-CAP-102", "DOCTOR-CAP-103", "DOCTOR-REQ-36"]
+
+[[epic]]
+id = 82
+slug = "epic-the-drift-check-classifies-an-attended-smoke-rec"
+title = "The drift check classifies an attended-smoke record (spec-pyforge-doctor CAP-11 and CAP-12; no capability text moves)"
+description = "Minted 2026-12-03 from the station Dream's entry of the same date, \"the drift check classifies an attended-smoke record\", on the operator ruling of the same day (\"Yes, fix both\")."
+covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-12"]
+
+[[epic]]
+id = 83
+slug = "epic-doctor-s-detectors-read-the-v7-ticket-tree"
+title = "Doctor's detectors read the v7 ticket tree (spec-pyforge-doctor CAP-104, CAP-105 and CAP-106; CAP-9, CAP-11, CAP-13, CAP-14, CAP-18, CAP-22, CAP-36, CAP-42, CAP-57, CAP-59, CAP-73, CAP-75, CAP-78, CAP-79, CAP-86, CAP-87, CAP-88, CAP-92, CAP-93, CAP-95 and CAP-103 amended; CAP-84, CAP-17, CAP-62 and CAP-11 realized by Story 83.14 with no text change)"
+description = "Minted 2026-12-06 from the station Dream's entry of the same date, \"Doctor's detectors read the v7 ticket tree\", on the operator's rulings (a) to (k) of that day, recorded on `docs/dreams/pyforge-steward.md` (\"The operator rules the shape of the move to BMAD v7\"), and the Spec pass that minted `spec-pyforge-doctor` CAP-104 to CAP-106 (`ready`) and amended 21 capabilities, each by one dated sentence tagged `(unbuilt; Story 83.n)`; registered as FR-37 to FR-39."
+covers = ["DOCTOR-CAP-9", "DOCTOR-CAP-11", "DOCTOR-CAP-13", "DOCTOR-CAP-14", "DOCTOR-CAP-17", "DOCTOR-CAP-18", "DOCTOR-CAP-22", "DOCTOR-CAP-36", "DOCTOR-CAP-42", "DOCTOR-CAP-59", "DOCTOR-CAP-62", "DOCTOR-CAP-73", "DOCTOR-CAP-75", "DOCTOR-CAP-78", "DOCTOR-CAP-79", "DOCTOR-CAP-84", "DOCTOR-CAP-86", "DOCTOR-CAP-87", "DOCTOR-CAP-88", "DOCTOR-CAP-92", "DOCTOR-CAP-93", "DOCTOR-CAP-95", "DOCTOR-CAP-103", "DOCTOR-CAP-104", "DOCTOR-CAP-105", "DOCTOR-CAP-106", "DOCTOR-REQ-37", "DOCTOR-REQ-35", "DOCTOR-CAP-15", "DOCTOR-CAP-16", "DOCTOR-CAP-23", "DOCTOR-CAP-24", "DOCTOR-CAP-25", "DOCTOR-REQ-38", "DOCTOR-REQ-39"]
+
+[[epic]]
+id = 84
+slug = "epic-doctor-s-converted-history-passes-v7-s-rules-and"
+title = "Doctor's converted history passes v7's rules, and the two checks become gates (spec-pyforge-doctor CAP-107; the rewrite under spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"The operator's answers reach doctor's part of the move to BMAD v7\", on the operator's rulings (am), \"Judge everything by v7 rules\", (an), \"Rewrite until clean\", and (au), \"After the merge; gates flip when clean (Recommended)\", recorded on `docs/dreams/pyforge-steward.md` (\"The operator answers what the plan of the move to BMAD v7 left open\"), and the Spec pass that minted `spec-pyforge-doctor` CAP-107 (`ready`), registered as FR-40."
+covers = ["DOCTOR-CAP-105", "DOCTOR-CAP-106", "DOCTOR-CAP-107", "DOCTOR-CAP-108", "DOCTOR-REQ-40"]
+after = [{ epic = 83, needs = "Story 84.1 waits on Stories 83.11, 83.12; Story 84.2 waits on Stories 83.11, 83.12" }]
+
+[[epic]]
+id = 85
+slug = "epic-the-live-writer-lock-proof-runs-on-a-pull-reques"
+title = "The live writer-lock proof runs on a pull request into another base (spec-pyforge-doctor CAP-100)"
+description = "Minted 2026-12-11 from the station Dream's entry of the same date, \"the live writer-lock proof fails on a pull request into the execution branch\", on the operator's answers of that day (\"Hold for a CI fix\", then \"fix the ci first\")."
+covers = ["DOCTOR-CAP-100"]
+after = [{ epic = 57, needs = "Story 85.1 waits on Story 57.3" }, { epic = 71, needs = "Story 85.1 waits on Story 71.1" }]
+
+[[epic]]
+id = 86
+slug = "epic-agent-behaviour-rules-are-checked-at-the-merge"
+title = "Agent-behaviour rules are checked at the merge bar (DOCTOR-CAP-110 to DOCTOR-CAP-112)"
+description = "Minted 2026-12-19 from the steward Dream's entry of that day (\"Every rule an agent learns reaches every machine and every harness, and binds where it bites\"), on operator ruling (ek) of that day."
+covers = ["DOCTOR-CAP-110", "DOCTOR-CAP-111", "DOCTOR-CAP-112"]

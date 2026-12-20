@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.66.0"
+  python_check_max: "3.14"
+
+package:
+  name: playwright-python
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Microsoft/playwright-python/archive/v${{ version }}.tar.gz
+  sha256: 289640a34953e7011f3f7150ff43a966af64b741e8089d2f0b014e293aa324e3
+  patches:
+    - auditwheel.patch  # auditwheel is only available for linux, so we remove it from the build requirements
+    - setup.patch       # Disable download of binaries
+    - driver.patch      # Fix playwright nodejs location
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - playwright = playwright.__main__:main
+  script:
+    env:
+      SETUPTOOLS_SCM_PRETEND_VERSION: ${{ version }}
+    content:
+      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools ==80.9.0
+    - setuptools-scm ==8.3.1
+    - wheel ==0.45.1
+  run:
+    - greenlet >=3.1.1,<4
+    - playwright
+    - pyee >=13,<14
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports: playwright
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      file: run_test.py
+
+about:
+  homepage: https://github.com/Microsoft/playwright-python
+  summary: Python version of the Playwright testing and automation library.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: playwright-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: playwright-python
+  cfe-purls:
+    - pkg:conda/playwright-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/playwright-python@${{ version }}
+  cfe-upstream-repo: https://github.com/Microsoft/playwright-python
+  cfe-upstream-homepage: https://github.com/Microsoft/playwright-python
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/playwright-python-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T02:59:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:59:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.0.0"
+
+package:
+  name: backports.functools-lru-cache
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/backports.functools-lru-cache/backports.functools_lru_cache-${{ version }}.tar.gz
+  sha256: dcbfa5e0dae8a014168807c9e026d33eead71df5af76c1fb78fd248bf07f6f99
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=56
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - backports
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jaraco/backports.functools_lru_cache
+  license: MIT
+  license_file: LICENSE
+  summary: Backport of functools.lru_cache
+  description: |
+    Backport of functools.lru_cache
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - stuertz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: backports.functools_lru_cache
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backports-functools-lru-cache
+  cfe-purls:
+    - pkg:conda/backports.functools_lru_cache@${{ version }}?channel=conda-forge
+    - pkg:pypi/backports-functools-lru-cache@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jaraco/backports.functools_lru_cache
+  cfe-import-names: [backports]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/backports.functools_lru_cache-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:34:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:34:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T00:53:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

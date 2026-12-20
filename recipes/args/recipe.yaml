@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: args
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/args-${{ version }}.tar.gz
+  sha256: a785b8d837625e9b61c39108532d95b85274acd679693b71ebb5156848fcf814
+
+build:
+  number: 1004
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+
+tests:
+  - python:
+      imports:
+        - args
+      pip_check: true
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Command Arguments for Humans
+  homepage: https://github.com/kennethreitz/args
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: args
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: args
+  cfe-purls:
+    - pkg:conda/args@${{ version }}?channel=conda-forge
+    - pkg:pypi/args@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/kennethreitz/args
+  cfe-import-names: [args]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

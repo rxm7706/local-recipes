@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: apache-airflow-providers-google
+  version: "23.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ba/d5/a39f9e4bc488674211cd0bbf333b48c805494db2dfec51dfff42a66541c5/apache_airflow_providers_google-23.1.0.tar.gz
+  sha256: 973f3fa22229af47049270271dbece329c2825b55b8c8ce49bbf7114e9a5d7f9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core ==3.12.0
+    - pip
+  run:
+    - httpx2
+    - python >=${{ python_min }}
+    # temporarily constrain to earlier airflow and task-sdk to prevent solver troubles
+    - apache-airflow >=2.11.0,<3.1.3
+
+    - apache-airflow-providers-common-compat >=1.10.0
+    - apache-airflow-providers-common-sql >=1.27.0
+    - asgiref >=3.5.2
+    - dill >=0.2.3
+    - gcloud-aio-auth >=5.2.0
+    - gcloud-aio-bigquery >=6.1.2
+    - gcloud-aio-storage >=9.0.0
+    - gcsfs >=2023.10.0
+    - google-ads >=26.0.0,!=28.0.0.post2
+    - google-analytics-admin >=0.9.0
+    - google-api-core >=2.30.3
+    - google-api-python-client >=2.0.2
+    - google-auth >=2.29.0
+    - google-auth-httplib2 >=0.0.1
+    - google-cloud-aiplatform >=1.164.0
+
+    # google-cloud-aiplatform[evaluation]
+    - pandas >=1.0.0
+    - scikit-learn >=1.7.2
+    - jsonschema
+    - ruamel.yaml
+    - pyyaml
+
+    # more restrictive for python <3.13
+    - ray-default >=2.55.0
+    # more restrictive for python <3.13
+    - google-cloud-bigquery-storage >=2.31.0
+    - google-cloud-alloydb >=0.4.0
+    - google-cloud-bigquery-core >=3.24.0
+    - google-cloud-bigquery-datatransfer >=3.13.0
+    - google-cloud-bigtable >=2.17.0
+    - google-cloud-build >=3.31.0
+    - google-cloud-compute >=1.10.0
+    - google-cloud-container >=2.52.0
+    - google-cloud-dataflow-client >=0.8.6
+    - google-cloud-dataform >=0.5.0
+    - google-cloud-dataplex >=2.6.0
+    - google-cloud-dataproc >=5.32.0
+    - google-cloud-dataproc-metastore >=1.12.0
+    - google-cloud-dlp >=3.12.0
+    - google-cloud-kms >=2.15.0
+    - google-cloud-language >=2.9.0
+    - google-cloud-logging >=3.5.0
+    - google-cloud-managedkafka >=0.1.6
+    - google-cloud-memcache >=1.7.0
+    - google-cloud-monitoring >=2.18.0
+    - google-cloud-orchestration-airflow >=1.10.0
+    - google-cloud-os-login >=2.9.1
+    - google-cloud-pubsub >=2.21.3
+    - google-cloud-redis >=2.12.0
+    - google-cloud-secret-manager >=2.16.0
+    - google-cloud-spanner >=3.50.0
+    - google-cloud-speech >=2.18.0
+    - google-cloud-storage >=2.9.0
+    - google-cloud-storage-transfer >=1.13.0
+    - google-cloud-tasks >=2.13.0
+    - google-cloud-texttospeech >=2.14.1
+    - google-cloud-translate >=3.16.0
+    - google-cloud-videointelligence >=2.11.0
+    - google-cloud-vision >=3.4.0
+    - google-cloud-workflows >=1.10.0
+    - google-cloud-run >=0.10.0
+    - google-cloud-batch >=0.13.0
+    - looker-sdk >=22.4.0,!=24.18.0
+    - pandas-gbq >=0.7.0
+    # more restrictive for python >=3.13
+    - pandas >=2.2.3
+    - proto-plus >=1.26.0
+    # more restrictive for python >=3.13
+    - pyarrow >=18.0.0
+    - python-slugify >=7.0.0
+    - sqlalchemy-bigquery >=1.2.1
+    - sqlalchemy-spanner >=1.6.2
+    - tenacity >=8.3.0
+    - immutabledict >=4.2.0
+
+    - google-genai >=2.8.0
+    - tqdm >=4.23.0
+    - google-cloud-bigquery >=3.24.0
+    - pydantic >=2.13.1
+tests:
+  - python:
+      imports:
+        - airflow.providers.google
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Provider package apache-airflow-providers-google for Apache Airflow
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+  homepage: https://github.com/apache/airflow/
+  repository: https://github.com/apache/airflow/
+  documentation: https://airflow.apache.org/docs/apache-airflow-providers-google/stable/index.html
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apache-airflow-providers-google
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: apache-airflow-providers-google
+  cfe-purls:
+    - pkg:conda/apache-airflow-providers-google@${{ version }}?channel=conda-forge
+    - pkg:pypi/apache-airflow-providers-google@${{ version }}
+  cfe-upstream-repo: https://github.com/apache/airflow/
+  cfe-upstream-homepage: https://github.com/apache/airflow/
+  cfe-import-names: [airflow.providers.google]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/apache-airflow-providers-google-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - version-update-to-22.3.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T19:59:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:22:41Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:58:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: patch file deleted: it removed the litellm pins from pyproject and nothing named it. The feedstock, now at 22.8.0, carries no patch; this recipe stays at 22.3.0.
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-genai +httpx2 +pydantic +tqdm -apache-airflow-task-sdk -google-cloud-automl -google-cloud-datacatalog -grpcio-gcp -httpx -litellm -pyopenssl -types-protobuf; run pin google-api-core (google-api-core >=2.11.0,!=2.16.0,!=2.18.0 vs google-api-core >=2.30.3); run pin google-cloud-aiplatform (google-cloud-aiplatform >=1.98.0 vs google-cloud-aiplatform >=1.164.0); run pin scikit-learn (scikit-learn <1.6.0 vs scikit-learn >=1.7.2); run pin ray-default (ray-default >=2.42.0 vs ray-default >=2.55.0); run pin google-cloud-dataproc (google-cloud-dataproc >=5.21.0 vs google-cloud-dataproc >=5.32.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +httpx2 -apache-airflow-task-sdk -google-cloud-automl -google-cloud-bigquery -google-cloud-datacatalog -grpcio-gcp -httpx -litellm -pyopenssl -ruamel-yaml -types-protobuf; run pin google-api-core (google-api-core >=2.11.0,!=2.16.0,!=2.18.0 vs google-api-core >=2.30.3); run pin google-cloud-aiplatform (google-cloud-aiplatform >=1.98.0 vs google-cloud-aiplatform >=1.164.0); run pin scikit-learn (scikit-learn <1.6.0 vs scikit-learn >=1.7.2); run pin ray-default (ray-default >=2.42.0 vs ray-default >=2.55.0); run pin google-cloud-dataproc (google-cloud-dataproc >=5.21.0 vs google-cloud-dataproc >=5.32.0))
+####

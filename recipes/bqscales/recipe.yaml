@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bqscales
+  version: 0.3.7
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 061488c68efba046ba166bbb9f87c8908c93b0bbe1a4636c36ca680553a121c1
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - jupyter-packaging
+    - hatchling
+    - hatch-nodejs-version
+    - hatch-build-scripts
+    - hatch-jupyter-builder
+    - jupyterlab >=4,<5
+    - yarn =3
+  run:
+    - traittypes
+    - python >=${{ python_min }}
+    - ipywidgets >=8.0.1,<9
+    - numpy
+
+tests:
+  - python:
+      imports:
+        - bqscales
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/share/jupyter/nbextensions/bqscales/extension.js
+      - if: unix
+        then: test -f ${PREFIX}/share/jupyter/nbextensions/bqscales/index.js
+      - if: unix
+        then: test -f ${PREFIX}/share/jupyter/labextensions/bqscales/package.json
+      - if: win
+        then: if not exist %PREFIX%\\share\\jupyter\\nbextensions\\bqscales\\extension.js (exit 1)
+      - if: win
+        then: if not exist %PREFIX%\\share\\jupyter\\nbextensions\\bqscales\\index.js (exit 1)
+      - if: win
+        then: if not exist %PREFIX%\\share\\jupyter\\labextensions\\bqscales\\package.json (exit 1)
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Grammar of Graphics Scales for bqplot and other Jupyter Widgets libraries
+  homepage: https://github.com/bqplot/bqscales
+  repository: https://github.com/bqplot/bqscales
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: bqscales
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bqscales-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:45:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - SylvainCorlay
+    - jasongrout
+    - ibdafna
+    - kaiayoung
+    - ChakriCherukuri
+    - martinRenou

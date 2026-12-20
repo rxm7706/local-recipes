@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.10"
+
+package:
+  name: docx2txt
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/docx2txt/docx2txt-${{ version }}.tar.gz
+  sha256: 410cc053bd8629a70c22e931ffda9dbada0c2fcfce4c58c394408a995eb3f60d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - docx2txt
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ankushshah89/python-docx2txt
+  license: MIT
+  license_file: LICENSE.txt
+  summary: A pure python-based utility to extract text and images from docx files.
+  description: |
+    A pure python-based utility to extract text and images from docx files.
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - rxm7706
+    - nikicc
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: docx2txt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: docx2txt
+  cfe-purls:
+    - pkg:conda/docx2txt@${{ version }}?channel=conda-forge
+    - pkg:pypi/docx2txt@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ankushshah89/python-docx2txt
+  cfe-import-names: [docx2txt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/docx2txt-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T20:24:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:05:17Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:33:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: licence and license_file taken from the feedstock.
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.9 -> 0.10
+####

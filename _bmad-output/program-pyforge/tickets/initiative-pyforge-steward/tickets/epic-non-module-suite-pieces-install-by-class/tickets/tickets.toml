@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Class-keyed playbook is the operator path"
+description = "`steward provision --help` names the"
+verify = "`steward provision --help` names the"
+covers = ["STEWRD-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-class-keyed-playbook-is-the-operator-path"
+
+[[entry]]
+id = 2
+type = "story"
+title = "wired-or-not is class-correct"
+description = "each of the six is judged by"
+verify = "each of the six is judged by"
+covers = ["STEWRD-CAP-28"]
+after = ["15.1"]
+hitl = false
+risk = "low"
+v6_key = "31-2-wired-or-not-is-class-correct"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Fresh clone class-path is proven"
+description = "method core is installed, loop is provisionable via"
+verify = "method core is installed, loop is provisionable via"
+covers = ["STEWRD-CAP-29"]
+after = ["31.1"]
+hitl = false
+risk = "low"
+v6_key = "31-3-fresh-clone-class-path-is-proven"

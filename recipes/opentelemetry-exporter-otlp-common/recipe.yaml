@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.67b1"
+
+package:
+  name: opentelemetry-exporter-otlp-common
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-otlp-common/opentelemetry_exporter_otlp_common-${{ version }}.tar.gz
+  sha256: 86e3687eccce3a4c6adc4c499050c51c8f88c8b8bb4708373500ed7a8df947fb
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-sdk ~=1.46.1
+
+tests:
+  - python:
+      imports:
+        - opentelemetry.exporter.otlp.common
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenTelemetry OTLP exporter common code.
+  description: |
+    Shared code for the OpenTelemetry OTLP exporters.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-exporter-otlp-common
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-exporter-otlp-common
+  cfe-purls:
+    - pkg:conda/opentelemetry-exporter-otlp-common@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-exporter-otlp-common@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python
+  cfe-import-names: [opentelemetry.exporter.otlp.common]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:35Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:35Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.5.0"
+
+package:
+  name: flake8
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/9a/da/b0d00f8c4c676212284edd3cc3d371588ce0e36a349373c3a01e188b5639/flake8-7.5.0.tar.gz
+  sha256: 0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - mccabe <0.8.0,>=0.7.0
+    - pycodestyle <2.15.0,>=2.14.0
+    - pyflakes >=4.1.0,<4.2.0
+
+tests:
+  - python:
+      imports:
+        - flake8
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pycqa/flake8
+  license: MIT
+  license_file: LICENSE
+  summary: "the modular source code checker: pep8 pyflakes and co"
+  description: |
+    the modular source code checker: pep8 pyflakes and co
+
+extra:
+  recipe-maintainers:
+    - aydinhan
+    - croth1
+    - dopplershift
+    - goanpeca
+    - sigmavirus24
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flake8
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flake8
+  cfe-purls:
+    - pkg:conda/flake8@${{ version }}?channel=conda-forge
+    - pkg:pypi/flake8@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pycqa/flake8
+  cfe-import-names: [flake8]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flake8-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-7.3.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:38:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:15:34Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:17:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin pyflakes (pyflakes <3.5.0,>=3.4.0 vs pyflakes >=4.1.0,<4.2.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin pyflakes (pyflakes <3.5.0,>=3.4.0 vs pyflakes >=4.1.0,<4.2.0))
+####

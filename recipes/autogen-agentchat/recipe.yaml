@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.7.5"
+
+package:
+  name: autogen-agentchat
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/autogen-agentchat/autogen_agentchat-${{ version }}.tar.gz
+  sha256: 8d9c718db52ef24a518806b3a0ef848f0e4c1902877675dc0abed73a8e6e7755
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - autogen-core >=0.7.5
+tests:
+  - python:
+      imports:
+        - autogen_agentchat
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/autogen-agentchat/
+  license: MIT
+  summary: AutoGen agents and teams library
+  description: |
+    AutoGen agents and teams library
+
+extra:
+  recipe-maintainers:
+    - raybellwaves
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: autogen-agentchat
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: autogen-agentchat
+  cfe-purls:
+    - pkg:conda/autogen-agentchat@${{ version }}?channel=conda-forge
+    - pkg:pypi/autogen-agentchat@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/autogen-agentchat/
+  cfe-import-names: [autogen_agentchat]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/autogen-agentchat-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T08:09:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:09:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:03:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

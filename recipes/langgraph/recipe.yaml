@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.3.3"
+
+package:
+  name: langgraph
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/langgraph/langgraph-${{ version }}.tar.gz
+  sha256: 971ad22dcb0c3e613ca58f1a1d63a1baa7661cec108ef23eb10b573e0ca5a978
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - bench
+    - langchain-core <2,>=1.4.7
+    - langgraph-checkpoint <5.0.0,>=4.1.0
+    - langgraph-prebuilt <1.2.0,>=1.1.0
+    - langgraph-sdk <0.5.0,>=0.4.2
+    - pydantic >=2.7.4
+    - python-xxhash >=3.5.0
+
+tests:
+  - python:
+      imports:
+        - bench
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.langchain.com/oss/python/langgraph/overview
+  license: MIT
+  license_file: LICENSE
+  summary: Building stateful, multi-actor applications with LLMs
+  description: |
+    Building stateful, multi-actor applications with LLMs
+  repository: https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph
+  documentation: https://reference.langchain.com/python/langgraph/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langgraph
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langgraph
+  cfe-purls:
+    - pkg:conda/langgraph@${{ version }}?channel=conda-forge
+    - pkg:pypi/langgraph@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph
+  cfe-upstream-homepage: https://docs.langchain.com/oss/python/langgraph/overview
+  cfe-import-names: [bench]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langgraph-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.2.11
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:11:12Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:06:40Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:23:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['bench']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -bench)
+####

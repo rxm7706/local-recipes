@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  use_noarch: true
+  name: fonttools
+  version: "4.69.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/fonttools-${{ version }}.tar.gz
+  sha256: d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe
+
+build:
+  number: 0
+  noarch: ${{ 'python' if use_noarch else '' }}
+  script:
+    - if: use_noarch
+      then: export FONTTOOLS_WITH_CYTHON=0
+    - ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - fonttools = fontTools.__main__:main
+      - ttx = fontTools.ttx:main
+      - pyftsubset = fontTools.subset:main
+      - pyftmerge = fontTools.merge:main
+#   track_features:
+#     - if: use_noarch
+#       then: fonttools_no_compile
+
+requirements:
+  build:
+    - if: build_platform != target_platform and not use_noarch
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - cython
+    - pip
+    - setuptools
+    - if: use_noarch
+      then: python ${{ python_min }}.*
+    - if: not use_noarch
+      then: python
+  run:
+    - if: use_noarch
+      then: python >=${{ python_min }}
+    - if: not use_noarch
+      then: python
+    - brotli
+    - munkres
+    - if: use_noarch or match(python, "<=3.12")
+      then: unicodedata2 >=15.1.0
+
+tests:
+  - python:
+      imports:
+        - fontTools
+        - fontTools.ttLib
+        - fontTools.cffLib
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - fonttools --help
+      - fonttools subset --help
+      - ttx -h
+      - pyftsubset --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: fontTools is a library for manipulating fonts, written in Python.
+  description: |
+    fontTools is a library for manipulating fonts, written in Python. The
+    project includes the TTX tool, that can convert TrueType and OpenType
+    fonts to and from an XML text format, which is also called TTX. It
+    supports TrueType, OpenType, AFM and to an extent Type 1 and some
+    Mac-specific formats. The project has a BSD-style open-source licence.
+
+  homepage: https://github.com/fonttools/fonttools
+  repository: https://github.com/fonttools/fonttools
+  documentation: https://groups.google.com/forum/#!forum/fonttools
+
+extra:
+  recipe-maintainers:
+    - CJ-Wright
+    - dopplershift
+    - tacaswell
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fonttools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fonttools
+  cfe-purls:
+    - pkg:conda/fonttools@${{ version }}?channel=conda-forge
+    - pkg:pypi/fonttools@${{ version }}
+  cfe-upstream-repo: https://github.com/fonttools/fonttools
+  cfe-upstream-homepage: https://github.com/fonttools/fonttools
+  cfe-import-names: [fontTools, fontTools.ttLib, fontTools.cffLib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fonttools-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:28:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sspilib
+  version: "0.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/0d/70/946df678028019b3bbdd6e4fa1fb46f7ccdf46fab1b807813e79aff30e84/sspilib-0.6.0.tar.gz
+  sha256: b4d4e3402230f14cd93999f3953619163075bcaca3e13dcf2ab5942c269627f4
+
+build:
+  number: 0
+  skip: not win or match(python, "<3.8")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - cython >=3.2.1,<4.0.0
+    - setuptools >=77.0.3
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - sspilib
+      pip_check: true
+
+about:
+  summary: SSPI API bindings for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jborean93/sspilib
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sspilib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sspilib
+  cfe-purls:
+    - pkg:conda/sspilib@${{ version }}?channel=conda-forge
+    - pkg:pypi/sspilib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jborean93/sspilib
+  cfe-import-names: [sspilib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sspilib-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

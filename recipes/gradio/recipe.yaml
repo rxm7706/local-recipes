@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.33.0"
+
+package:
+  name: gradio
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gradio/gradio-${{ version }}.tar.gz
+  sha256: 1ac90d724574f314b6dbab90eb18dcd49eea3257e45c04b25b8e321d3c3887e8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27
+    - hatch-requirements-txt
+    - hatch-fancy-pypi-readme >=22.5.0
+    - aiofiles
+    - anyio
+    - audioop-lts
+    - brotli-python
+    - fastapi
+    - ffmpy
+    - gradio-client
+    - groovy-python
+    - hf-gradio
+    - httpx
+    - huggingface_hub >=1.16.0,<3.0
+    - jinja2
+    - markupsafe
+    - numpy
+    - orjson
+    - packaging
+    - pandas
+    - pillow
+    - pydantic
+    - pydub
+    - python-multipart
+    - pytz
+    - pyyaml
+    - ruff
+    - safehttpx
+    - semantic_version >=2.0,<3.0
+    - starlette
+    - tomlkit
+    - typer
+    - typing-extensions
+    - urllib3
+    - uvicorn
+  run:
+    - python >=${{ python_min }}
+    - anyio <5.0,>=3.0
+    - audioop-lts <=0.2.2
+    - brotli >=1.1.0
+    - fastapi <1.0,>=0.115.2
+    - gradio-client >=2.6.0
+    - groovy-python ~=0.1
+    - hf-gradio <1.0,>=0.4.1
+    - httpx <1.0,>=0.24.1
+    - huggingface_hub >=1.16.0,<3.0
+    - jinja2 <4.0
+    - markupsafe <4.0,>=2.0
+    - numpy <3.0,>=1.0
+    - orjson ~=3.0
+    - packaging
+    - pandas <4.0,>=1.0
+    - pillow <13.0,>=8.0
+    - pydantic <=3.0,>=2.0
+    - pydub <1.0
+    - python-multipart <1.0,>=0.0.18
+    - pytz >=2017.2
+    - pyyaml <7.0,>=5.0
+    - safehttpx <0.2.0,>=0.1.7
+    - semantic_version ~=2.0
+    - starlette <2.0,>=1.0.1
+    - tomlkit <0.15.0,>=0.12.0
+    - typer <1.0,>=0.12
+    - typing_extensions ~=4.0
+    - uvicorn >=0.14.0
+
+    - aiofiles
+    - brotli-python
+    - ffmpy
+    - ruff
+    - urllib3
+tests:
+  - python:
+      imports:
+        - gradio
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/gradio-app/gradio
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python library for easily interacting with trained machine learning models
+  description: |
+    Python library for easily interacting with trained machine learning models
+
+extra:
+  recipe-maintainers:
+    - freddyaboulton
+    - jeongseok-meta
+    - abidlabs
+    - Sclare87
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gradio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gradio
+  cfe-purls:
+    - pkg:conda/gradio@${{ version }}?channel=conda-forge
+    - pkg:pypi/gradio@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gradio-app/gradio
+  cfe-import-names: [gradio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gradio-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T02:29:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:49:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-15T21:00:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +aiofiles +anyio +audioop-lts +brotli-python +fastapi +ffmpy +gradio-client +groovy-python +hf-gradio +httpx +huggingface-hub +jinja2 +markupsafe +numpy +orjson +packaging +pandas +pillow +pydantic +pydub +python-multipart +pytz +pyyaml +ruff +safehttpx +semantic-version +starlette +tomlkit +typer +typing-extensions +urllib3 +uvicorn; run +aiofiles +brotli-python +ffmpy +ruff +urllib3 -brotli)
+#    # 2026-12-16 refresh_wave A-ot-conda-lob-ready-0-2026-12-15: needs-review, dependency-fix (run -brotli)
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (run -brotli)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (run -brotli)
+####

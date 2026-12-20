@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: python_min|default("3.8")
+  name: pyexcel-io
+  version: "0.6.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 2c33d8df505e21a13bed585ac6ab7d30ec826a9f156b758394af5d22359bddb9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - lml >=0.0.4
+
+tests:
+  - python:
+      imports:
+        - pyexcel_io
+        - pyexcel_io.database
+        - pyexcel_io.database.exporters
+        - pyexcel_io.database.importers
+        - pyexcel_io.readers
+        - pyexcel_io.writers
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: One interface to read and write the data in various excel formats, import the data into and export the data from databases
+  description: |
+    'A python library to read and write structured data in csv, zipped csv ' +
+    'format and to/from databases' +
+    ''
+  homepage: https://github.com/pyexcel/pyexcel-io
+  repository: https://github.com/pyexcel/pyexcel-io
+  documentation: https://readthedocs.org/projects/pyexcel-io/
+
+extra:
+  recipe-maintainers:
+    - williamjamir
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyexcel-io
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyexcel-io
+  cfe-purls:
+    - pkg:conda/pyexcel-io@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyexcel-io@${{ version }}
+  cfe-upstream-repo: https://github.com/pyexcel/pyexcel-io
+  cfe-upstream-homepage: https://github.com/pyexcel/pyexcel-io
+  cfe-import-names: [pyexcel_io, pyexcel_io.database, pyexcel_io.database.exporters, pyexcel_io.database.importers, pyexcel_io.readers, pyexcel_io.writers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

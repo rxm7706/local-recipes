@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: requests-negotiate-sspi
+  version: "0.5.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/brandond/${{ name }}/archive/${{ version }}.tar.gz
+  sha256: ada9105eab78e4f11081f13be63b61e1e9be80b705f6e132e05e4d7f7bfa429e
+
+build:
+  number: 5
+  skip: not win
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+    - pywin32 >=223
+    - requests >=2.0
+
+tests:
+  - python:
+      imports:
+        - requests_negotiate_sspi
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Windows SSPI-based Negotiate authentication support for Requests
+  homepage: https://github.com/brandond/requests-negotiate-sspi
+  repository: https://github.com/brandond/requests-negotiate-sspi
+
+extra:
+  recipe-maintainers:
+    - theavey
+    - dhirschfeld
+    - rzillman
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: requests-negotiate-sspi
+  cfe-upstream-registry: github
+  cfe-upstream-name: requests-negotiate-sspi
+  cfe-purls:
+    - pkg:conda/requests-negotiate-sspi@${{ version }}?channel=conda-forge
+    - pkg:github/requests-negotiate-sspi@${{ version }}
+  cfe-upstream-repo: https://github.com/brandond/requests-negotiate-sspi
+  cfe-upstream-homepage: https://github.com/brandond/requests-negotiate-sspi
+  cfe-import-names: [requests_negotiate_sspi]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/requests-negotiate-sspi-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

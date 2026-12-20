@@ -1,0 +1,162 @@
+# The BMAD module set: every source the Skills CLI installs the estate's BMAD skills from, its ref, the commit that
+# ref resolved to, and the skills taken from it; and the harnesses the set is installed for.
+#
+# STEWRD-CAP-191 (steward Story 164.1). `skills-lock.json` at the repository root is what the Skills
+# CLI wrote when it installed this set; `scripts/skill_lock_check.py` (`pixi run -e pyforge-guild skill-lock-check`)
+# holds the lock and the three skill folders to this file and to `estate-skills.toml`, with no installer and no
+# network. Change this file and the lock together: install the changed source with the CLI below, then commit both.
+#
+# A ref is a release tag or a full commit, never a branch. `commit` is the commit the ref resolved to when the set
+# was installed; the check holds each lock entry's `commit` to it, so a moved tag shows.
+
+schema = 1
+
+# The seven harness ids the set is installed for: operator rulings 2026-12-07 (x), 'Several harnesses', and (aa),
+# 'All seven'. The lock records no harness, so this file holds the list. `claude-code` reads `.claude/skills/`,
+# `devin` reads `.devin/skills/`, and the other five read `.agents/skills/`, where the CLI lays every skill.
+harnesses = ["claude-code", "cursor", "antigravity", "codex", "github-copilot", "devin", "gemini-cli"]
+
+# The Skills CLI that installs the set is the copy the locked `bmad-method` conda package carries
+# (`lib/node_modules/bmad-method/node_modules/skills/`), never `npx` (the station Dream's 2026-12-11 entry "The Skills
+# CLI that writes the lock is the copy inside the bmad-method package"). `pixi.lock` fixes it through the sha256 of
+# the `bmad-method` record; these lines name it so a reader need not open the package.
+[skills_cli]
+package = "skills"
+version = "1.9.1"
+carried_by = "bmad-method 7.2.1"
+records = ["bmad-method-7.2.1-hb68f8a3_0 (linux-64, osx-arm64)", "bmad-method-7.2.1-h3ae0c29_0 (win-64)"]
+
+# BMAD-METHOD's five modules at v7.2.1 (operator ruling 2026-12-11 (by)), core tools first. The installer names each
+# by its code: `bmad-method install -m core-tools#v7.2.1,<code>#v7.2.1 -t <the seven> -y --no-telemetry`.
+
+[[source]]
+name = "core-tools"
+repo = "bmad-code-org/BMAD-METHOD"
+path = "skills/core-tools"
+ref = "v7.2.1"
+commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+skills = [
+  "bmad",
+  "bmad-advanced-elicitation",
+  "bmad-brainstorming",
+  "bmad-customize",
+  "bmad-deep-recon",
+  "bmad-facilitate",
+  "bmad-forge-idea",
+  "bmad-ingest",
+  "bmad-party-mode",
+  "bmad-review",
+  "bmad-shard-pro",
+  "bmod-core-tools",
+]
+
+[[source]]
+name = "method"
+repo = "bmad-code-org/BMAD-METHOD"
+path = "skills/method"
+ref = "v7.2.1"
+commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+skills = [
+  "bmad-agent-analyst",
+  "bmad-agent-architect",
+  "bmad-agent-dev",
+  "bmad-agent-pm",
+  "bmad-agent-po",
+  "bmad-agent-ux-designer",
+  "bmad-build",
+  "bmad-build-auto",
+  "bmad-code-review",
+  "bmad-project-context",
+  "bmad-qa-generate-e2e-tests",
+  "bmad-retrospective",
+  "bmad-walkthrough",
+  "bmod-method",
+]
+
+[[source]]
+name = "toolsmith"
+repo = "bmad-code-org/BMAD-METHOD"
+path = "skills/toolsmith"
+ref = "v7.2.1"
+commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+skills = ["bmad-eval", "bmad-toolsmith", "bmod-toolsmith"]
+
+[[source]]
+name = "creative"
+repo = "bmad-code-org/BMAD-METHOD"
+path = "skills/creative"
+ref = "v7.2.1"
+commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+skills = ["bmad-creative-agent-director"]
+
+[[source]]
+name = "founder"
+repo = "bmad-code-org/BMAD-METHOD"
+path = "skills/founder"
+ref = "v7.2.1"
+commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+skills = ["bmad-founder-agent-advisor"]
+
+# TEA at v4.10.3 (CAP-191). The installer's code `tea`.
+[[source]]
+name = "tea"
+repo = "bmad-code-org/bmad-method-test-architecture-enterprise"
+path = "skills"
+ref = "v4.10.3"
+commit = "c54253c304c812c7e6ac8a313378a526b019c73d"
+skills = [
+  "bmad-tea",
+  "bmad-tea-automate",
+  "bmad-tea-evaluate",
+  "bmad-tea-framework",
+  "bmad-tea-nfr",
+  "bmad-tea-teach-me-testing",
+  "bmad-tea-test-design",
+  "bmad-tea-test-review",
+  "bmad-tea-trace",
+  "bmod-tea",
+]
+
+# bmad-loop's three skills at its released tag v0.13.2: operator ruling 2026-12-07 (z), 'Lock at released tag
+# (Recommended)'. The tag has no top-level `skills/`, so the installer's code `bmad-loop` cannot name it; the
+# installer takes it as a custom source, `bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v0.13.2`.
+[[source]]
+name = "bmad-loop"
+repo = "bmad-code-org/bmad-loop"
+path = "src/bmad_loop/data/skills"
+ref = "v0.13.2"
+commit = "4a5c45390ff46c0fc28d316004ffe0ed7c8eea60"
+skills = ["bmad-loop-resolve", "bmad-loop-setup", "bmad-loop-sweep"]
+
+# The utility skills, kept by ruling 2026-12-06 (h), 'Keep, tracked', at the commit `recipes/bmad-utility-skills`
+# (2.0.0) pins. Ten come from upstream; `bmad-os-docs-audit` is the estate's own (doctor Story 30.1) and is on the
+# estate's list. The installer takes it as a custom source, `bmad-code-org/bmad-utility-skills/skills#<commit>`.
+[[source]]
+name = "utility"
+repo = "bmad-code-org/bmad-utility-skills"
+path = "skills"
+ref = "904e694573afcb76d554277f5137e94d578e5136"
+commit = "904e694573afcb76d554277f5137e94d578e5136"
+skills = [
+  "bmad-os-audit-file-refs",
+  "bmad-os-changelog",
+  "bmad-os-changelog-social",
+  "bmad-os-diataxis",
+  "bmad-os-editorial-review-translation",
+  "bmad-os-findings-triage",
+  "bmad-os-gh-triage",
+  "bmad-os-review-pr",
+  "bmad-os-root-cause-analysis",
+  "bmad-os-skill-to-bundle",
+]
+
+# The four labs skills, kept by ruling 2026-12-06 (h), at the commit `recipes/bmad-labs-skills` pins (upstream's
+# `main` no longer holds `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
+# Skills CLI runs directly with the four named: `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <four>`.
+[[source]]
+name = "labs"
+repo = "bmad-labs/skills"
+path = "skills"
+ref = "81fe19ede7ad5c40191267fe455248eed0a06f97"
+commit = "81fe19ede7ad5c40191267fe455248eed0a06f97"
+skills = ["mcp-builder", "multi-repo-git-ops", "release-please", "slides-generator"]

@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "twisted-iocpsupport"
+  version: 25.10.1
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/t/twisted-iocpsupport/twisted_iocpsupport-${{ version }}.tar.gz
+  sha256: 7e1533a93d7d4b21586215f9efa1154781b8e785047a176a73be73fa266b06eb
+
+build:
+  number: 0
+  # not win, and Python older than 3.5, both skip the build
+  skip: not win or py<35
+  script: ${{  PYTHON  }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{  compiler('c')  }}
+    - ${{  stdlib("c")  }}
+  host:
+    - cython
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+
+tests:
+  - script:
+      - pip check
+    requirements:
+      run:
+        - pip
+  - python:
+      imports:
+        - twisted_iocpsupport
+
+about:
+  homepage: https://github.com/twisted/twisted-iocpsupport
+  summary: An extension for use in the twisted I/O Completion Ports reactor.
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: twisted-iocpsupport
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/twisted-iocpsupport-feedstock
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - nehaljwani
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

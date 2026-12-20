@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.0.1"
+
+package:
+  name: heapdict
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/HeapDict/HeapDict-${{ version }}.tar.gz
+  sha256: 8495f57b3e03d8e46d5f1b2cc62ca881aca392fd5cc048dc0aa2e1a6d23ecdb6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - heapdict
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://stutzbachenterprises.com/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: a heap with decrease-key and increase-key operations
+  description: |
+    a heap with decrease-key and increase-key operations
+
+extra:
+  recipe-maintainers:
+    - mrocklin
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: heapdict
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: heapdict
+  cfe-purls:
+    - pkg:conda/heapdict@${{ version }}?channel=conda-forge
+    - pkg:pypi/heapdict@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://stutzbachenterprises.com/
+  cfe-import-names: [heapdict]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/heapdict-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:56:51Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:56:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:24:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

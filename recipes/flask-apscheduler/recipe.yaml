@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.13.1"
+
+package:
+  name: flask-apscheduler
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/Flask-APScheduler/Flask-APScheduler-${{ version }}.tar.gz
+  sha256: b929846f026fb339b76360b0e4fc75da78b75c6d08625715bd0d37949bd607da
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - dateutil
+    - flask
+    - werkzeug
+    - apscheduler
+
+tests:
+  - python:
+      imports:
+        - flask_apscheduler
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/viniciuschiele/flask-apscheduler
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Adds APScheduler support to Flask
+  description: |
+    Adds APScheduler support to Flask
+
+extra:
+  recipe-maintainers:
+    - igortg
+    - lvoliveira
+    - edetec
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flask-apscheduler
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flask-apscheduler
+  cfe-purls:
+    - pkg:conda/flask-apscheduler@${{ version }}?channel=conda-forge
+    - pkg:pypi/flask-apscheduler@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/viniciuschiele/flask-apscheduler
+  cfe-import-names: [flask_apscheduler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flask-apscheduler-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.13.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:17:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:17:47Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:21:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['apscheduler']
+#    # added run deps from import test: ['werkzeug']
+#    # added run deps from import test: ['flask']
+#    # added run deps from import test: ['dateutil']
+####

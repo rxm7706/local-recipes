@@ -1,0 +1,169 @@
+# One [[entry]] per `### Story 49.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The verified column on every capability"
+description = "it names which success clause has a live exercise (artifact, deployed check, measured number) and which is fixture-only, with file:line; eleven read fully verified today and six read partial, and the line is the input `capability-effect-check` reads"
+verify = "it names which success clause has a live exercise (artifact, deployed check, measured number) and which is fixture-only, with file:line; eleven read fully verified today and six read partial, and the line is the input `capability-effect-check` reads"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "49-1-the-verified-column-on-every-capability"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The capability effect check"
+description = "it reports every capability whose ledger stories are all `done` but whose `verified:` line names an unexercised clause — advisory, exit-code domain unchanged, never a second PR verdict — and runs in `detectors` beside `story-status`"
+verify = "it reports every capability whose ledger stories are all `done` but whose `verified:` line names an unexercised clause — advisory, exit-code domain unchanged, never a second PR verdict — and runs in `detectors` beside `story-status`"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-2-the-capability-effect-check"
+
+[[entry]]
+id = 3
+type = "story"
+title = "CAP-4 in effect — start and get on all eight, with a real disconnect"
+description = "the agent retrieves the result after reconnect on every station, and CAP-4's `verified:` line reads fully exercised"
+verify = "the agent retrieves the result after reconnect on every station, and CAP-4's `verified:` line reads fully exercised"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-3-cap-4-in-effect-start-and-get-on-all-eight-with-a-real-disconnect"
+
+[[entry]]
+id = 4
+type = "story"
+title = "CAP-7 in effect — the real board, or the criterion says fixture"
+description = "either Atlas's real board is reachable through the host under the isolation pattern with the same two-users test passing against it, or CAP-7's success criterion is rewritten to name the fixture as the deliverable with a dated ruling — one or the other"
+verify = "either Atlas's real board is reachable through the host under the isolation pattern with the same two-users test passing against it, or CAP-7's success criterion is rewritten to name the fixture as the deliverable with a dated ruling — one or the other"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-4-cap-7-in-effect-the-real-board-or-the-criterion-says-fixture"
+
+[[entry]]
+id = 5
+type = "story"
+title = "CAP-11 in effect — the eviction test"
+description = "no queued task, stream entry or PEL entry is lost, and the test fails without the split"
+verify = "no queued task, stream entry or PEL entry is lost, and the test fails without the split"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-5-cap-11-in-effect-the-eviction-test"
+
+[[entry]]
+id = 6
+type = "story"
+title = "CAP-12 in effect — revocation on the next request"
+description = "revoking a role at the IdP removes portal access on the user's next request, proven by a test that fails on the login-time path"
+verify = "revoking a role at the IdP removes portal access on the user's next request, proven by a test that fails on the login-time path"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-6-cap-12-in-effect-revocation-on-the-next-request"
+
+[[entry]]
+id = 7
+type = "story"
+title = "CAP-14 in effect — real semantic recall, or the criterion says lexical"
+description = "either recall is backed by a real embedding model over the plane's `vss` index with a test that lexical overlap fails, or the criterion is rewritten honestly — and in either branch the story states which mode (`lexical` or `semantic`) the criterion is graded against, and records that the Spec's \"dual-write\" wording mis-described a correct design rather than naming a gap (scribe readiness pass 2026-09-09, E-1)"
+verify = "either recall is backed by a real embedding model over the plane's `vss` index with a test that lexical overlap fails, or the criterion is rewritten honestly — and in either branch the story states which mode (`lexical` or `semantic`) the criterion is graded against, and records that the Spec's \"dual-write\" wording mis-described a correct design rather than naming a gap (scribe readiness pass 2026"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-7-cap-14-in-effect-real-semantic-recall-or-the-criterion-says-lexical"
+
+[[entry]]
+id = 8
+type = "story"
+title = "CAP-17 in effect — marshal publishes run state to the supervisor"
+description = "the front door shows a live bmad-loop run in a deployed namespace with no operator-home access, a completed run's timing survives the workstation, and marshal and doctor no longer read `~/.bmad-loops`"
+verify = "the front door shows a live bmad-loop run in a deployed namespace with no operator-home access, a completed run's timing survives the workstation, and marshal and doctor no longer read `~/.bmad-loops`"
+covers = ["STEWRD-CAP-54"]
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-8-cap-17-in-effect-marshal-publishes-run-state-to-the-supervisor"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Index — marshal realization-gate effect stories"
+description = "this row flips `done` and `capability-effect-check` stops reporting them"
+verify = "this row flips `done` and `capability-effect-check` stops reporting them"
+covers = []
+after = ["49.2"]
+hitl = false
+risk = "low"
+v6_key = "49-9-index-marshal-realization-gate-effect-stories"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Index — atlas realization-gate effect stories"
+description = "this row flips `done`; the Unifying Dream's Kinships line has already been corrected here to say `retired 2026-09-09`"
+verify = "this row flips `done`; the Unifying Dream's Kinships line has already been corrected here to say `retired 2026-09-09`"
+covers = []
+after = ["49.2"]
+hitl = false
+risk = "low"
+v6_key = "49-10-index-atlas-realization-gate-effect-stories"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Index — herald realization-gate effect stories"
+description = "this row flips `done`"
+verify = "this row flips `done`"
+covers = []
+after = ["49.2"]
+hitl = false
+risk = "low"
+v6_key = "49-11-index-herald-realization-gate-effect-stories"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Index — mason realization-gate effect stories"
+description = "this row flips `done`"
+verify = "this row flips `done`"
+covers = []
+after = ["49.2"]
+hitl = false
+risk = "low"
+v6_key = "49-12-index-mason-realization-gate-effect-stories"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Index — scribe realization-gate effect stories"
+description = "this row flips `done`"
+verify = "this row flips `done`"
+covers = []
+after = ["49.2"]
+hitl = false
+risk = "low"
+v6_key = "49-13-index-scribe-realization-gate-effect-stories"
+
+[[entry]]
+id = 14
+type = "story"
+title = "CAP-10 in effect — the resilience primitives get a real caller, or the criterion says test-only"
+description = "either a real call site is wired to each (the inter-station HTTP client for the breaker; confirmed live on Mason's actual boot path for reconciliation, not only its test) and CAP-10's own success criterion is tightened to require a production caller, matching its five siblings, or the criterion is formally kept test-only with a dated, stated reason why CAP-10 is deliberately held to a different bar than the other six"
+verify = "either a real call site is wired to each (the inter-station HTTP client for the breaker; confirmed live on Mason's actual boot path for reconciliation, not only its test) and CAP-10's own success criterion is tightened to require a production caller, matching its five siblings, or the criterion is formally kept test-only with a dated, stated reason why CAP-10 is deliberately held to a different ba"
+covers = []
+after = ["49.1"]
+hitl = false
+risk = "low"
+v6_key = "49-14-cap-10-in-effect-the-resilience-primitives-get-a-real-caller-or-the-criterion-says-test-only"

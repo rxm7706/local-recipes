@@ -1,0 +1,30 @@
+Resolve THIRD_PARTY and DEPENDENCIES from the running environment's
+prefix.
+
+1. Problem: config.py derives THIRD_PARTY and DEPENDENCIES from ROOT,
+   which falls back to Path.cwd() for a `pip install` from a tarball.
+   So the vendored third_party/ overlays are never found, and the pinned
+   dependencies/ clones get re-done fresh under whatever directory the
+   shell happens to be in.
+
+2. Solution: a conda-installed harness2 always runs via its own
+   environment's interpreter, so `sys.prefix` reliably resolves to
+   the env root. Both paths point to the ones obtained from sys.prefix:
+   THIRD_PARTY to the read-only vendored copy under
+   $PREFIX/share/harness2/third_party, and DEPENDENCIES's default
+   *location* to $PREFIX/share/harness2/dependencies, so repeated setup
+   runs reuse the same clone instead of re-cloning.
+
+diff -Naur a/harness2/config.py b/harness2/config.py
+--- a/harness2/config.py
++++ b/harness2/config.py
+@@ -23,7 +23,7 @@
+
+ PKG = Path(__file__).resolve().parent
+ ROOT = PKG.parent if (PKG.parent / "pyproject.toml").is_file() else Path.cwd()
+-THIRD_PARTY = ROOT / "third_party"
++THIRD_PARTY = Path(sys.prefix) / "share" / "harness2" / "third_party"
+ METHOD_VERSION = 2
+
+-DEPENDENCIES = ROOT / "dependencies"
++DEPENDENCIES = Path(sys.prefix) / "share" / "harness2" / "dependencies"

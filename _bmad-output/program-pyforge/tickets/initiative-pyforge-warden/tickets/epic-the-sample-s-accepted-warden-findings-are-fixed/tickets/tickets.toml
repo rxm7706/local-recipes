@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The fleet clone and solver run inside a stated trust boundary"
+description = "EGM sample finding(s) S56, S58 fixed"
+verify = "offline tests fail when a clone or solver gets the full environment or a clone runs hooks"
+covers = ["WARDEN-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A vanished or renamed repository goes inactive in the fleet inventory"
+description = "EGM sample finding(s) S54 fixed"
+verify = "tests cover a vanished row, a rename, an incomplete listing and a reappearance"
+covers = ["WARDEN-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Warden's epics, skill test and skill description say what is true"
+description = "EGM sample finding(s) S55, S59, S60 fixed"
+verify = "the strengthened test fails when an export name is not at its source line"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true"

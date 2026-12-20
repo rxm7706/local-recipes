@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 55.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Atlas's skill description says the persona consults it"
+description = "EGM sample finding(s) S60 fixed"
+verify = "atlas's suites pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "55-1-atlas-s-skill-description-says-the-persona-consults-it"

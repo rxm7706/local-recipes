@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 56.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "django-debug-toolbar on platform-dev only"
+description = "`platform-dev` to load `config.settings.local`"
+verify = "that env imports `debug_toolbar` and can `django.setup()` under"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-1-django-debug-toolbar-on-platform-dev-only"

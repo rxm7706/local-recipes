@@ -1,0 +1,157 @@
+# One [[entry]] per `### Story 82.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Gate evaluate finds the real repository under an installed package and never passes having run nothing"
+description = "the gate to find the repository it is gating, or say that it cannot"
+verify = "the repository root resolves to that checkout's git common root (the `cli/init.py:640-649` `repo_common_root`"
+covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-1-gate-evaluate-finds-the-real-repository-under-an-installed-package-and-never-passes-having-run-nothing"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Marshal land keeps a live run's branch and home while its engine is alive, even when its supervisor is dead"
+description = "a run whose engine is still alive treated as live even when its supervisor sidecar is dead, and its home left alone"
+verify = "`is_run_live` (`core/status.py:1255-1296`, today `not facts.finished and facts.supervisor_alive is True`) reports"
+covers = ["MARSHL-REQ-22", "MARSHL-REQ-23", "MARSHL-REQ-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-2-marshal-land-keeps-a-live-run-s-branch-and-home-while-its-engine-is-alive-even-when-its-supervisor-is-dead"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A landing claims only committed promotions, rejects a malformed merge template, and stamps only reconciled drift"
+description = "every reported promotion committed, a malformed merge template refused at composition, and every drifted co-governor reconciled before a stamp that accepts only the paths a memlog names"
+verify = "`data[\"promoted\"]` and `promoted_count` list only committed keys (today `promoted.append` at `:957` runs before the"
+covers = ["MARSHL-REQ-36", "MARSHL-REQ-37"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-3-a-landing-claims-only-committed-promotions-rejects-a-malformed-merge-template-and-stamps-only-reconciled-drift"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The supervisor attaches despite a quarantined launch, journals its spawn and every stop, and fails closed on tampering"
+description = "the supervisor to watch a run whose launch line is unreadable, to journal its own spawn and every way it stops, and to refuse to be silenced through the journal"
+verify = "it attaches and supervises, journaling a `supervisor-attach` that carries the quarantine count and a new MRS-SUPV"
+covers = ["MARSHL-REQ-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-4-the-supervisor-attaches-despite-a-quarantined-launch-journals-its-spawn-and-every-stop-and-fails-closed-on-tampering"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Budget and idle signals judge staleness monotonically, keep a story's breach story-scoped, and read only real idleness"
+description = "usage staleness judged on a clock that cannot jump over a window that fits a real session, a story's ceiling breach kept to that story, and an unobservable or redrawing pane never read as idleness"
+verify = "the sample is usable: staleness is measured on the monotonic clock from when the supervisor first saw that mtime"
+covers = ["MARSHL-REQ-12", "MARSHL-REQ-13", "MARSHL-REQ-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-5-budget-and-idle-signals-judge-staleness-monotonically-keep-a-story-s-breach-story-scoped-and-read-only-real-idleness"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A resumed run escalates against the ceilings it launched under and journals before it rewrites policy"
+description = "retry escalation judged against the ceilings that run was launched under, and every policy rewrite journaled before it reaches disk"
+verify = "escalation fires, because `_apply_retry_escalation` (`cli/spin.py:1928`; today it reads the on-disk `policy.toml`"
+covers = ["MARSHL-REQ-33"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-6-a-resumed-run-escalates-against-the-ceilings-it-launched-under-and-journals-before-it-rewrites-policy"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Factory spin refuses a second live run and reports a child that dies before it starts"
+description = "a launch whose child dies before it starts reported as failed"
+verify = "the poll ends at once (today `_poll_for_harness_run_id(self, log_path)` never asks whether the child is alive) and"
+covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-7-factory-spin-refuses-a-second-live-run-and-reports-a-child-that-dies-before-it-starts"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Status reads landings the way deploy does and filters findings with rows, and teardown keeps nested worktrees"
+description = "status to judge landings from the refs `deploy promote` reads, to say when `main` shows no merge history, and to filter its findings with its rows, and teardown to keep nested work"
+verify = "it reads `origin/main` and `main` combined, as `cli/deploy.py:765` does (today `cli/status.py:1491` and"
+covers = ["MARSHL-REQ-26", "MARSHL-REQ-6", "MARSHL-REQ-65"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-8-status-reads-landings-the-way-deploy-does-and-filters-findings-with-rows-and-teardown-keeps-nested-worktrees"
+
+[[entry]]
+id = 9
+type = "story"
+title = "VCS commit text is declared egress and gate evaluate writes a redacted gate record"
+description = "commit text treated as egress and every story-scoped gate evaluation to leave a redacted record"
+verify = "commit message text is accepted only as `Redacted` on an egress-classified port, and a bare-`str` commit message"
+covers = ["MARSHL-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-9-vcs-commit-text-is-declared-egress-and-gate-evaluate-writes-a-redacted-gate-record"
+
+[[entry]]
+id = 10
+type = "story"
+title = "A parallel wave journals each member's own outcome and refuse predicate"
+description = "each wave member's outcome journaled on its own, a refused member's with its own detail and refuse predicate"
+verify = "the journal carries the refused member's own row with its detail and refuse predicate (today"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-10-a-parallel-wave-journals-each-member-s-own-outcome-and-refuse-predicate"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Seed apply refuses an escaping manifest path per entry and guards never-write paths through symlinks and directories"
+description = "a manifest path that escapes the repository refused for that entry alone, and the never-write set to hold through a symlinked ancestor and on a directory node"
+verify = "it fails with a manifest error naming the entry (today `seed/model/manifest.py:294` checks only non-blank text)"
+covers = ["MARSHL-REQ-105", "MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109", "MARSHL-REQ-122", "MARSHL-REQ-140", "MARSHL-REQ-88", "MARSHL-REQ-93"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-11-seed-apply-refuses-an-escaping-manifest-path-per-entry-and-guards-never-write-paths-through-symlinks-and-directories"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Seed apply binds a plan to its repository, refuses a directory target with a remedy, and honours a skip on a hand-edit"
+description = "a plan bound to the repository it was built for, a directory target refused with a remedy, and `--skip` honoured for a hand-edited managed file"
+verify = "`fingerprint_drift` reports the repository mismatch and apply refuses (today `RepoFingerprint`,"
+covers = ["MARSHL-REQ-105", "MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109"]
+after = ["82.11"]
+hitl = false
+risk = "low"
+v6_key = "82-12-seed-apply-binds-a-plan-to-its-repository-refuses-a-directory-target-with-a-remedy-and-honours-a-skip-on-a-hand-edit"
+
+[[entry]]
+id = 13
+type = "story"
+title = "A marker opt-out is representable for every artifact, accepted by preconditions, and recorded per region"
+description = "every legal artifact id representable as an opt-out, preconditions to accept the deletion, and each region of a hybrid file recorded on its own"
+verify = "one grammar governs both: an id with whitespace or `#` is refused where the manifest loads, and the schema no"
+covers = ["MARSHL-REQ-134"]
+after = ["82.12"]
+hitl = false
+risk = "low"
+v6_key = "82-13-a-marker-opt-out-is-representable-for-every-artifact-accepted-by-preconditions-and-recorded-per-region"

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.38.2"
+
+package:
+  name: pyhanko
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/0a/a0/3e3f62eee1e90d5b245a2b21bd5099c53c2d95bb7821db30c6bf415b3a6d/pyhanko-0.38.2.tar.gz
+  sha256: 2c18ab33367ee8df2df81637a2a321951d769ed7194d9c5aa04a5b5041c33d82
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=80.8.0
+  run:
+    - aiohttp
+    - python >=${{ python_min }}
+    - asn1crypto >=1.5.1
+    - tzlocal >=4.3
+    - pyhanko-certvalidator <0.32,>=0.31.4
+    - requests >=2.31.0
+    - cryptography >=48.0.0
+    - lxml >=5.4.0
+
+tests:
+  - python:
+      imports:
+        - pyhanko_testing_commons
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/MatthiasValvekens/pyHanko
+  license: MIT
+  license_file: LICENSE
+  summary: Tools for stamping and signing PDF files
+  description: |
+    Tools for stamping and signing PDF files
+  repository: https://github.com/MatthiasValvekens/pyHanko
+  documentation: https://docs.pyhanko.eu/
+
+extra:
+  recipe-maintainers:
+    - mrakitin
+    - killua156
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyhanko
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyhanko
+  cfe-purls:
+    - pkg:conda/pyhanko@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyhanko@${{ version }}
+  cfe-upstream-repo: https://github.com/MatthiasValvekens/pyHanko
+  cfe-upstream-homepage: https://github.com/MatthiasValvekens/pyHanko
+  cfe-import-names: [pyhanko_testing_commons]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyhanko-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.36.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:50Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:43:42Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['pyhanko-testing-commons']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aiohttp -pyhanko-testing-commons -requests)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +aiohttp -pyhanko-testing-commons -requests)
+####

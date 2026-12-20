@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: py2vega
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 56e7f7c338db8014658e728fa4c698d316b6ca2513d5ce9cc91007617e6aba90
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - gast  >=0.7,<0.8
+
+tests:
+  - python:
+      imports:
+        - py2vega
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A Python to Vega-expression transpiler.
+  homepage: http://github.com/QuantStack/py2vega
+  repository: https://github.com/QuantStack/py2vega
+
+extra:
+  recipe-maintainers:
+    - martinRenou
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: py2vega
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: py2vega
+  cfe-purls:
+    - pkg:conda/py2vega@${{ version }}?channel=conda-forge
+    - pkg:pypi/py2vega@${{ version }}
+  cfe-upstream-repo: https://github.com/QuantStack/py2vega
+  cfe-upstream-homepage: http://github.com/QuantStack/py2vega
+  cfe-import-names: [py2vega]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

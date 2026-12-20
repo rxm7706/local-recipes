@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: isosurfaces
+  version: "0.1.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/isosurfaces-${{ version }}.tar.gz
+  sha256: fa51ebe864ea9355b26830e27fdd6a41d5a58b419fa8d4b47e3b8b80718d6e21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.8
+  run:
+    - numpy
+    - python >=3.8
+
+tests:
+  - python:
+      imports:
+        - isosurfaces
+      pip_check: true
+
+about:
+  summary: Construct isolines/isosurfaces over a 2D/3D scalar field defined by a function (not a uniform grid)
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jared-hughes/isosurfaces
+
+extra:
+  recipe-maintainers:
+    - gauranshkumar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: isosurfaces
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: isosurfaces
+  cfe-purls:
+    - pkg:conda/isosurfaces@${{ version }}?channel=conda-forge
+    - pkg:pypi/isosurfaces@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jared-hughes/isosurfaces
+  cfe-import-names: [isosurfaces]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

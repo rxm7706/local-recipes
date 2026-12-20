@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The live-attach fixture Postgres starts under any basetemp"
+description = "it opens no Unix socket (`-c unix_socket_directories=''` in place of `-k`, with no socket directory under `tmp_path`), and `test_federated_read_across_two_schemas` and `test_write_through_attach_is_refused` pass, not skip, under that basetemp when PostgreSQL binaries are present"
+verify = "it opens no Unix socket (`-c unix_socket_directories=''` in place of `-k`, with no socket directory under `tmp_path`), and `test_federated_read_across_two_schemas` and `test_write_through_attach_is_refused` pass, not skip, under that basetemp when PostgreSQL binaries are present"
+covers = ["ATLAS-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-1-the-live-attach-fixture-postgres-starts-under-any-basetemp"

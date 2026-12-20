@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The upload and the job views answer only to the warden role"
+description = "the upload, the job status and the job report to refuse a caller without that role"
+verify = "a caller with no token or another station's role gets 403 from all three and nothing is stored or enqueued, a warden-role upload returns 202 with its job id, and an oversized file gets 413 and never reaches the blob root (a body over the limit by more than the multipart allowance is refused before it is read)"
+covers = ["WARDEN-CAP-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-1-the-upload-and-the-job-views-answer-only-to-the-warden-role"

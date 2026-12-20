@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 60.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every remote-tracking read names the full ref"
+description = "marshal to ask git for `refs/remotes/origin/main` everywhere it means the remote"
+verify = "each uses the remote-tracking tip, never the shadow's commit, and publishing the ledger onto the remote tip never pushes the shadow's commit"
+covers = ["MARSHL-CAP-270", "MARSHL-REQ-216"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "60-1-every-remote-tracking-read-names-the-full-ref"

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every docs page renders its body and its links resolve"
+description = "each page to show the text its markdown file holds, with links that go somewhere"
+verify = "every shelf page's markdown container holds its file's text; every local link in a shelf body resolves inside the artifact under the base path (a `README.md` link to its directory index; a link to a repo file the shelf does not publish to that file's repository page); no shelf page loads an image from another origin"
+covers = ["HERALD-CAP-52"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-1-every-docs-page-renders-its-body-and-its-links-resolve"

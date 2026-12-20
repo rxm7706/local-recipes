@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-countries
+  version: "9.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-countries/django_countries-${{ version }}.tar.gz
+  sha256: c1027417e1d1ebad5ac8fbc45a7578fc400c4fc895d6b865e001c16ba4be0939
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.9.6,<0.10.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - asgiref
+    - typing_extensions
+    - django >=3.2,<6.0
+
+tests:
+  - python:
+      imports:
+        - django_countries
+        - django_countries.graphql
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Provides a country field for Django models.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/SmileyChris/django-countries/
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-countries
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-countries
+  cfe-purls:
+    - pkg:conda/django-countries@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-countries@${{ version }}
+  cfe-upstream-repo: https://github.com/SmileyChris/django-countries
+  cfe-upstream-homepage: https://github.com/SmileyChris/django-countries/
+  cfe-import-names: [django_countries]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-countries-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T09:27:41Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:19:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-5: refreshed 9.0.0 -> 9.1.0
+####

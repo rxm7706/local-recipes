@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The fleet-picture ATTENTION test stubs the CI-pause probe"
+description = "the fleet-picture ATTENTION test to stub every probe `main()` calls"
+verify = "the three tests pass, and the CFE meta suite passes"
+covers = ["MASON-CAP-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe"

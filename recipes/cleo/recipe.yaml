@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cleo
+  version: "2.1.0"
+
+package:
+  name: cleo
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/cleo-${{ version }}.tar.gz
+  sha256: 0b2c880b5d13660a7ea651001fb4acb527696c01f15c9ee650f377aa543fd523
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.1.0
+  run:
+    - python >=${{ python_min }}
+    - crashtest >=0.4.1,<0.5.0
+    - rapidfuzz >=3.0.0,<4.0.0
+
+tests:
+  - python:
+      imports:
+        - cleo
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Cleo allows you to create beautiful and testable command-line interfaces.
+  license: MIT
+  license_file: LICENSE
+  description: Cleo allows you to create beautiful and testable command-line interfaces.
+  homepage: https://github.com/python-poetry/cleo
+  repository: https://github.com/sdispater/cleo
+
+extra:
+  recipe-maintainers:
+    - nick-youngblut
+    - ocefpaf
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cleo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cleo
+  cfe-purls:
+    - pkg:conda/cleo@${{ version }}?channel=conda-forge
+    - pkg:pypi/cleo@${{ version }}
+  cfe-upstream-repo: https://github.com/sdispater/cleo
+  cfe-upstream-homepage: https://github.com/python-poetry/cleo
+  cfe-import-names: [cleo]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

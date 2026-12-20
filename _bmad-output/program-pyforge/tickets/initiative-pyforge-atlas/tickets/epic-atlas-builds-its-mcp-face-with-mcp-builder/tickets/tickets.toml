@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`mcp-builder` is atlas-wielded for the MCP face"
+description = "the register names atlas as sole wielder, the routing line states the grammar constraint, and CLAUDE.md is untouched"
+verify = "the register names atlas as sole wielder, the routing line states the grammar constraint, and CLAUDE.md is untouched"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-mcp-builder-is-atlas-wielded-for-the-mcp-face"

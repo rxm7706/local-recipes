@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: crc32c
+  version: "1.1.2"
+
+package:
+  name: lib${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/google/crc32c/archive/${{ version }}.tar.gz
+  sha256: ac07840513072b7fcebda6e821068aa04889018f24e10e46181068fb214d7e56
+
+build:
+  number: 0
+  script:
+    - if: unix
+      then: build.sh
+    - if: win
+      then: build.bat
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+  host:
+  run:
+  run_exports:
+    - ${{ pin_subpackage("libcrc32c", upper_bound="x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/lib/libcrc32c${SHLIB_EXT}
+      - if: unix
+        then: test -f $PREFIX/include/crc32c/crc32c.h
+      - if: unix
+        then: test -f $PREFIX/lib/cmake/Crc32c/Crc32cTargets.cmake
+      - if: win
+        then: if not exist %PREFIX%\\Library\\bin\\crc32c.dll exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\lib\\crc32c.lib exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\include\\crc32c\\crc32c.h exit 1
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: CRC32C implementation with support for CPU-specific acceleration instructions
+  homepage: https://github.com/google/crc32c
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libcrc32c
+  cfe-upstream-registry: github
+  cfe-upstream-name: crc32c
+  cfe-purls:
+    - pkg:conda/libcrc32c@${{ version }}?channel=conda-forge
+    - pkg:github/crc32c@${{ version }}
+  cfe-upstream-repo: https://github.com/google/crc32c
+  cfe-upstream-homepage: https://github.com/google/crc32c
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libcrc32c-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:45:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

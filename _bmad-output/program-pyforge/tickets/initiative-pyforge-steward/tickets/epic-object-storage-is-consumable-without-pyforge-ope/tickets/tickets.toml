@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Silo conda-forge recipe exists and is pixi-installable"
+description = "the recipe is genuinely buildable and testable locally"
+verify = "the recipe is genuinely buildable and testable locally"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-1-the-silo-conda-forge-recipe-exists-and-is-pixi-installable"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Local-dev object storage — Silo default, Garage alternative, pixi-provisioned"
+description = "`platform-object-storage-up`/`-down`/`-status` pixi tasks start/stop/report a real local"
+verify = "`platform-object-storage-up`/`-down`/`-status` pixi tasks start/stop/report a real local"
+covers = ["STEWRD-CAP-96"]
+after = ["50.1"]
+hitl = false
+risk = "low"
+v6_key = "50-2-local-dev-object-storage-silo-default-garage-alternative-pixi-provisioned"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A minimal S3-client seam proves the exception end-to-end"
+description = "the same client code proves out against the local Story-50.2 backend in a test"
+verify = "the same client code proves out against the local Story-50.2 backend in a test"
+covers = []
+after = ["50.2"]
+hitl = false
+risk = "low"
+v6_key = "50-3-a-minimal-s3-client-seam-proves-the-exception-end-to-end"

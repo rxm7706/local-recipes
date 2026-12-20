@@ -1,0 +1,49 @@
+{% set version = "0.67b1" %}
+
+package:
+  name: opentelemetry-semantic-conventions
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-semantic-conventions/opentelemetry_semantic_conventions-{{ version }}.tar.gz
+  sha256: 5df8882bf844fb44d1a8e9be1ac71264fbb8a810e3a88bc677677f486c8e6208
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - hatchling
+    - pip
+  run:
+    - typing_extensions >=4.5.0
+    - python >={{ python_min }}
+    - opentelemetry-api ==1.46.1
+    - typing-extensions >=4.5.0
+    # - typing_extensions >=4.5.0
+
+test:
+  imports:
+    - opentelemetry
+    - opentelemetry.semconv
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-semantic-conventions
+  summary: OpenTelemetry Semantic Conventions
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - rxm7706
+    - mariusvniekerk
+    - conda-forge/opentelemetry-api

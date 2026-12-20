@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.13.1"
+
+package:
+  name: conda-pypi
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/conda-pypi/conda_pypi-${{ version }}.tar.gz
+  sha256: e82817d8295d535aa22f09e3c9bc38ddaf7c73c082daffdb6325898b131dd0ba
+
+build:
+  # can't be noarch because we can't place EXTERNALLY-MANAGED in stdlib (first level is site-packages)
+  # However, EXTERNALLY-MANAGED is temporarily disabled, so go back to noarch
+  noarch: python
+  number: 0
+  script:
+    - if: unix
+      then: set -x
+    - if: win
+      then: "@ECHO ON"
+    - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.26
+    - hatch-vcs >=0.2.0
+  run:
+    - python >=${{ python_min }}
+    - packaging
+    - unearth
+    - python-build
+    - python-installer >=1.0
+    - platformdirs
+    - conda-index >=0.13.0
+    - conda-package-streaming >=0.11
+  run_constraints:
+    # eMudhra certificate compromise
+    - certifi >=2026.10.19
+    # This is technically a `run` dependency (we do import it), but
+    # conda already depends on conda-pypi, so it creates a
+    # dependency cycle that complicates migrations
+    - conda >=26.1.0
+
+tests:
+  - python:
+      imports:
+        - conda_pypi
+        - conda_pypi.main
+      # pip check runs in the script test below, where ruamel.yaml can be
+      # pinned; python tests do not support extra requirements.
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        # conda 26.7.2 pip metadata requires ruamel-yaml <0.19, but the
+        # conda-forge conda package allows <0.20, so the solver can install
+        # ruamel.yaml 0.19.x and break pip check. Remove once conda's pip
+        # metadata allows ruamel.yaml 0.19.
+        - ruamel.yaml >=0.11.14,<0.19
+    script:
+      - pip check
+      - python -m conda pypi --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Better PyPI interoperability for the conda ecosystem
+  homepage: https://github.com/conda/conda-pypi
+  repository: https://github.com/conda/conda-pypi
+  documentation: https://conda.github.io/conda-pypi
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: conda-pypi
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/conda-pypi-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:21:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - danyeaw
+    - ryanskeith
+    - jaimergp
+    - jezdez

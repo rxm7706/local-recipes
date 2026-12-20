@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 80.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Platform CI `test` job runs the chart tests, and a skipped one fails there"
+description = "the `test` job to have helm, and a chart test that would skip there to fail"
+verify = "`kubernetes-helm` is a `platform-ci-test` dependency at the pin `platform-dev` uses, and `requires_helm` fails a"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "80-1-the-platform-ci-test-job-runs-the-chart-tests-and-a-skipped-one-fails-there"

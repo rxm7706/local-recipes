@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.21.0"
+
+package:
+  name: google-cloud-automl
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-automl/google_cloud_automl-${{ version }}.tar.gz
+  sha256: 1495c9f244194ee3c69e93f2fa489eb9e0fa2fb53bf35bb908d578f3054a2620
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+    - google-api-core-grpc
+tests:
+  - python:
+      imports:
+        - google.cloud.automl
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-automl
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Automl API client library
+  description: |
+    Google Cloud Automl API client library
+
+extra:
+  recipe-maintainers:
+    - parthea
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-automl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-automl
+  cfe-purls:
+    - pkg:conda/google-cloud-automl@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-automl@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-automl
+  cfe-import-names: [google.cloud.automl]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-automl-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:12:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:08:05Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:53:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-api-core-grpc -google-api-core; run pin protobuf (protobuf <8.0.0,>=4.25.8 vs protobuf >=6.33.5,<8.0.0))
+####

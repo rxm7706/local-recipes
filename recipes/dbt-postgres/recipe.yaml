@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.11.0"
+
+package:
+  name: dbt-postgres
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/dbt-postgres/dbt_postgres-${{ version }}.tar.gz
+  sha256: 0a8558e03776231969a9614075eb31eb7daca03bcee1db7bc36f85f027826965
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    # Note: psycopg2-binary is noarch, and works also for linux, so instead of adding
+    # an os-dependent requirement, we instead use psycopg2-binary for simplicity.
+    - python >=${{ python_min }}
+    - psycopg2-binary >=2.9,<3.0
+    - dbt-adapters >=1.7.0,<2.0
+    - dbt-core >=1.8.0
+    - dbt-common >=1.0.4,<2.0
+    - agate >=1.0,<2.0
+
+tests:
+  - python:
+      imports:
+        - dbt.adapters.postgres
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: The dbt-postgres package contains all of the code enabling dbt to work with a Postgres database.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/dbt-labs/dbt-postgres
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-postgres
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dbt-postgres
+  cfe-purls:
+    - pkg:conda/dbt-postgres@${{ version }}?channel=conda-forge
+    - pkg:pypi/dbt-postgres@${{ version }}
+  cfe-upstream-repo: https://github.com/dbt-labs/dbt-postgres
+  cfe-upstream-homepage: https://github.com/dbt-labs/dbt-postgres
+  cfe-import-names: [dbt.adapters.postgres]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dbt-postgres-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - source-url-pypi-org-canonical
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T10:55:00Z
+  cfe-generated-by-version: 8.99.6
+  cfe-generated-at-datetime: 2026-10-10T10:55:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:03:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Mirror source: conda-forge/dbt-postgres-feedstock @ c18adc1194e1e6649867c7ee20230d0df5e75d8f (2026-10-10).
+#    # v0 feedstock meta.yaml kept byte-identical (C1); recipe.yaml is local v1 via conda-recipe-manager convert.
+#    # source.url: canonical pypi.org literal (sha256 verified); parked under cfe-forge-recipe-updates-needed.
+####

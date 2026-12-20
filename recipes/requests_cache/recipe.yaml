@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: requests_cache
+  version: 1.3.3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/32/ab/a340c7f529646f16e5656a8ba1424ed0de406203e4554868491786628730/requests_cache-1.3.3.tar.gz
+  sha256: 79b72d5ac5143992d1836ad78f4d8e65666061dd44e220548caab3723089826b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - attrs
+    - cattrs
+    - platformdirs
+    - url-normalize
+    - urllib3
+    - python
+    - requests >=1.1.0
+
+tests:
+  - python:
+      imports:
+        - requests_cache
+        - requests_cache.backends
+        - requests_cache.backends.storage
+      pip_check: false
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: Persistent cache for requests library
+  description: |
+    Requests-cache is a transparent persistent cache for requests (version >= 1.1.0) library.
+  homepage: https://github.com/reclosedev/requests-cache
+  repository: https://github.com/reclosedev/requests-cache
+  documentation: https://requests-cache.readthedocs.io/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: requests_cache
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/requests_cache-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:14:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - andreyz4k

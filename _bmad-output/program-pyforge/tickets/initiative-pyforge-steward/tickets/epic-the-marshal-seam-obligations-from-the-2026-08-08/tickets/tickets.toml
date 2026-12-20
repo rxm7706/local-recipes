@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Retire `provision --runner bmad-loop` in favour of `marshal init`"
+description = "one command that provisions a loop home"
+verify = "it either delegates to `marshal init` or exits with a finding naming"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-retire-provision-runner-bmad-loop-in-favour-of-marshal-init"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Consume the sprint ledger; never derive story status"
+description = "`steward deploy dashboard` to publish exactly what the ledger says"
+verify = "it reads story status from the ledger only — never from git subjects, the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-consume-the-sprint-ledger-never-derive-story-status"

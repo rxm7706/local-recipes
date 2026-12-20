@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 144.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every station verb that prints JSON accepts both spellings"
+description = "`--json` and `--format json` to both work on every verb that can print JSON"
+verify = "every steward verb that took `--json` also takes `--format {text,json}` with the same result, a verb whose `--format` names formatters is unchanged, the kernel's tests fail when a twin is missing, writes another destination or is added twice, and `tests/scripts/test_json_output_spellings.py` fails when a station's built parser has a verb with exactly one spelling"
+covers = ["STEWRD-CAP-185", "CORE-CAP-3", "STEWRD-REQ-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "144-1-every-station-verb-that-prints-json-accepts-both-spellings"

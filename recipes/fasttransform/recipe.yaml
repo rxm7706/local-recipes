@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.0.6"
+
+package:
+  name: fasttransform
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fasttransform/fasttransform-${{ version }}.tar.gz
+  sha256: 09780ce1690b28432c232f1a4455fb44e7f23a5a5e668eb44531591be1c4fe1f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64.0
+  run:
+    - python >=${{ python_min }}
+    - pkg-resources
+    - fastcore
+    - plum-dispatch
+
+tests:
+  - python:
+      imports:
+        - fasttransform
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/AnswerDotAI/fasttransform
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Transform is the main building block of data pipelines in fastai. And elsewhere if you want.
+  description: |
+    Transform is the main building block of data pipelines in fastai. And elsewhere if you want.
+
+extra:
+  recipe-maintainers:
+    - tonyhoo
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fasttransform
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fasttransform
+  cfe-purls:
+    - pkg:conda/fasttransform@${{ version }}?channel=conda-forge
+    - pkg:pypi/fasttransform@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/AnswerDotAI/fasttransform
+  cfe-import-names: [fasttransform]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fasttransform-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.0.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:12:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:12:05Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:17:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['pkg-resources']
+####

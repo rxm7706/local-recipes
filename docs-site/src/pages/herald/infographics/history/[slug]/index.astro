@@ -1,0 +1,97 @@
+---
+/**
+ * /herald/infographics/history/<slug>/ -- one gallery infographic's History page (Story 69.2, spec-pyforge-herald
+ * CAP-67): every committed version of its poster, newest first, each with its date, commit and subject, a link to its
+ * page (./[version].html.ts, the back-bar around the version's twin) and a download of that twin. Built only with
+ * `pyforge.herald.deck_history` on (`src/loaders/herald-pages-loader.ts` `loadPosterHistories`); git is the history,
+ * and these pages are build output, never tracked.
+ */
+import HeraldLayout from '../../../../../layouts/HeraldLayout.astro';
+import type { PosterHistory } from '../../../../../lib/poster-history';
+import { loadHeraldPages, loadPosterHistories } from '../../../../../loaders/herald-pages-loader';
+
+export function getStaticPaths() {
+  return loadPosterHistories().map((history) => ({ params: { slug: history.slug }, props: { history } }));
+}
+
+interface Props {
+  history: PosterHistory;
+}
+
+const { history } = Astro.props;
+const site = loadHeraldPages().site;
+const count = history.versions.length;
+/** From this page to the /herald/ mount. */
+const rel = '../../../';
+/** The deck the poster belongs to, `presentations/<deck>/`, which `herald deck history` takes. */
+const deck = history.source.startsWith('presentations/') ? history.source.split('/')[1] : null;
+---
+
+<HeraldLayout
+  title={`${history.title} history — ${site.name}`}
+  description={`Every committed version of the ${history.title} poster, newest first, each rendered from git and downloadable.`}
+  rel={rel}
+  current="herald/infographics/"
+  favicon={site.favicon}
+  shortName={site.short_name ?? site.name}
+>
+  <div class="page">
+    <div class="lander">
+      <div class="kicker"><span class="dot"></span>{history.title} &middot; poster history</div>
+      <h1>History</h1>
+      <p class="blurb">
+        Every version of this poster the repository has committed, newest first. Each one opens here as it was
+        committed, read from git when the site was built (only its font links point at the site's own fonts), and
+        downloads as that same file.
+      </p>
+    </div>
+
+    <div class="downloads">
+      <h2>{count} committed version{count === 1 ? '' : 's'}</h2>
+      {
+        count ? (
+          <ul class="download-list history-list">
+            {history.versions.map((version, index) => (
+              <li>
+                <a href={version.file}>{version.date}</a>
+                <code class="dl-meta">{version.sha10}</code>
+                <span class="history-subject">
+                  {version.subject}
+                  {index === 0 ? <span class="dl-meta"> &middot; latest</span> : null}
+                  {version.path !== history.source ? (
+                    <span class="dl-meta"> &middot; committed as {version.path.split('/').pop()}</span>
+                  ) : null}
+                </span>
+                <a class="history-download" href={`${rel}${version.twin}`} download={version.downloadName}>
+                  Download
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="soft-note">No version of {history.source} is committed yet.</p>
+        )
+      }
+    </div>
+
+    <p class="soft-note history-note">
+      {
+        deck ? (
+          <Fragment>
+            Git holds each version byte for byte: <code>herald deck history {deck}</code> lists them and{' '}
+            <code>herald deck history {deck} --at &lt;commit&gt; --out &lt;dir&gt;</code> writes one out.{' '}
+          </Fragment>
+        ) : null
+      }
+      The repository host shows the same history as commits: <a href={history.commitsUrl}>{history.source}</a>.
+    </p>
+
+    <footer>
+      <span>
+        <a href={`../../${history.outName}`}>&larr; Current version</a>
+        &nbsp;&middot;&nbsp;
+        <a href="../../index.html">All infographics</a>
+      </span>
+    </footer>
+  </div>
+</HeraldLayout>

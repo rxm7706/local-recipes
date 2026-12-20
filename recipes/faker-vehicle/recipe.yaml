@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: faker-vehicle
+  version: 0.2.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/faker_vehicle-${{ version }}.tar.gz
+  sha256: 3a7f1065da54b998f8875785282d3b1da4a422bc14fe0776a4a4ff4c1872a3b5
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - faker
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - faker_vehicle
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  summary: Vehicle related Provider for the Faker Python package.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/kennethwsmith/faker_vehicle
+
+extra:
+  recipe-maintainers:
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: faker-vehicle
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: faker-vehicle
+  cfe-purls:
+    - pkg:conda/faker-vehicle@${{ version }}?channel=conda-forge
+    - pkg:pypi/faker-vehicle@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/kennethwsmith/faker_vehicle
+  cfe-import-names: [faker_vehicle]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:26Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:26Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

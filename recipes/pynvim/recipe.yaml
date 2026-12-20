@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pynvim
+  version: 0.6.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 0ffcb879322d08f9e9061e1123dd58ba3a5ccfbd4999bb1157bac525822aa590
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pytest-runner
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - msgpack-python >=0.5.0
+    - greenlet
+    - typing_extensions
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - pynvim
+        - pynvim.api
+        - pynvim.msgpack_rpc
+        - pynvim.msgpack_rpc.event_loop
+        - pynvim.plugin
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python client to neovim
+  description: |
+    Python client to neovim
+  homepage: http://github.com/neovim/pynvim
+  repository: https://github.com/neovim/pynvim
+
+extra:
+  recipe-maintainers:
+    - curtisalexander
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pynvim
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pynvim
+  cfe-purls:
+    - pkg:conda/pynvim@${{ version }}?channel=conda-forge
+    - pkg:pypi/pynvim@${{ version }}
+  cfe-upstream-repo: https://github.com/neovim/pynvim
+  cfe-upstream-homepage: http://github.com/neovim/pynvim
+  cfe-import-names: [pynvim, pynvim.api, pynvim.msgpack_rpc, pynvim.msgpack_rpc.event_loop, pynvim.plugin]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:39Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:39Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "django-pyforge is the only chrome"
+description = "one installable chrome package with an AppConfig registration protocol"
+verify = "chrome markup is byte-identical and sourced from `django-pyforge`"
+covers = ["STEWRD-REQ-1", "STEWRD-REQ-2", "UNIFY-CAP-1", "UNIFY-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-django-pyforge-is-the-only-chrome"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The switcher shows only what the user may reach"
+description = "the app switcher to list only stations my IdP roles permit"
+verify = "that station is absent from the switcher"
+covers = ["STEWRD-REQ-3", "UNIFY-CAP-1", "UNIFY-CAP-12"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "18-2-the-switcher-shows-only-what-the-user-may-reach"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Two clients, one RS256 assertion"
+description = "every portal and CLI call to carry the same audience-bound JWT"
+verify = "both pass the same RS256 verification (`sub`, `roles`, `aud=mcp:<station>`, `exp`≤5m from `iat`, `delegated_by=pyforge-host`)"
+covers = ["STEWRD-REQ-14", "STEWRD-REQ-15", "UNIFY-CAP-6"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "18-3-two-clients-one-rs256-assertion"

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Finalize carries a recommended follow-up review into the deferred-work ledger"
+description = "`dispatch_land_finalize` to write that recommendation into the station's tracked deferred-work ledger when the story lands"
+verify = "exactly one `### DW-FRR-51-2:` row is published onto `origin/main` with `origin: dispatch-followup-review`,"
+covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "66-1-finalize-carries-a-recommended-follow-up-review-into-the-deferred-work-ledger"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every landed follow-up recommendation is backfilled and held by a meta test"
+description = "a one-time backfill that gives every `done`-and-flagged tracked spec its carrying row, and a meta test that keeps it so"
+verify = "`test_followup_review_carried.py` finds, for every such spec across the eight projects, a row in its own project's ledger"
+covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
+after = ["66.1"]
+hitl = false
+risk = "low"
+v6_key = "66-2-every-landed-follow-up-recommendation-is-backfilled-and-held-by-a-meta-test"

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: trino
+  version: "0.338.0"
+
+package:
+  name: trino-python-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/trino-${{ version }}.tar.gz
+  sha256: 1103d249cb96ba8f88f699588581965e2be088c16b9f8178e34cb64aa8a6c011
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - lz4
+    - orjson >=3.11.0
+    - python-dateutil
+    - pytz
+    - requests >=2.32.4
+    - tzlocal
+    - zstandard
+
+tests:
+  - python:
+      imports:
+        - trino
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Client for the Trino distributed SQL Engine
+  license: Apache-2.0
+  license_file: LICENSE
+  description: |
+    Client for Trino (https://trino.io), a distributed SQL engine for
+    interactive and batch big data processing. Provides a low-level client and
+    a DBAPI 2.0 implementation.
+  homepage: https://github.com/trinodb/trino-python-client
+  repository: https://github.com/trinodb/trino-python-client
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: trino-python-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: trino-python-client
+  cfe-purls:
+    - pkg:conda/trino-python-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/trino-python-client@${{ version }}
+  cfe-upstream-repo: https://github.com/trinodb/trino-python-client
+  cfe-upstream-homepage: https://github.com/trinodb/trino-python-client
+  cfe-import-names: [trino]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:48Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:48Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####
+  feedstock-name: trino

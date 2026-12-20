@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.6.0"
+
+package:
+  name: conda-package-handling
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/conda-package-handling/conda_package_handling-${{ version }}.tar.gz
+  sha256: 84ea1d53df6a01b8985382a7b64e8e0231881777d84761fd3a9df01704999177
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+    - conda-package-streaming >=0.12.0
+    - requests
+    - zstandard >=0.15
+
+tests:
+  - python:
+      imports:
+        - conda_package_handling
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/conda/conda-package-handling
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Create and extract conda packages of various formats.
+  description: |
+    Create and extract conda packages of various formats.
+  documentation: https://conda.github.io/conda-package-handling/
+
+extra:
+  recipe-maintainers:
+    - beckermr
+    - dbast
+    - dholth
+    - jezdez
+    - msarahan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: conda-package-handling
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: conda-package-handling
+  cfe-purls:
+    - pkg:conda/conda-package-handling@${{ version }}?channel=conda-forge
+    - pkg:pypi/conda-package-handling@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/conda/conda-package-handling
+  cfe-import-names: [conda_package_handling]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/conda-package-handling-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T07:11:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:11:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:21:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

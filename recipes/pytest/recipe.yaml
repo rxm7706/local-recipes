@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.2.0"
+
+package:
+  name: pytest
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz
+  sha256: 97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - exceptiongroup >=1
+    - iniconfig >=1.0.1
+    - packaging >=22
+    - pluggy <2,>=1.5
+    - pygments >=2.7.2
+    - tomli >=1
+    - if: win
+      then:
+        - colorama
+
+tests:
+  - python:
+      imports:
+        - pytest
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.pytest.org/en/latest/
+  license: MIT
+  license_file: LICENSE
+  summary: "pytest: simple powerful testing with Python"
+  description: |
+    pytest: simple powerful testing with Python
+  repository: https://github.com/pytest-dev/pytest
+
+extra:
+  recipe-maintainers:
+    - flub
+    - goanpeca
+    - nicoddemus
+    - ocefpaf
+    - mingwandroid
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest
+  cfe-purls:
+    - pkg:conda/pytest@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest
+  cfe-upstream-homepage: https://docs.pytest.org/en/latest/
+  cfe-import-names: [pytest]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:03Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:06:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:35:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+####

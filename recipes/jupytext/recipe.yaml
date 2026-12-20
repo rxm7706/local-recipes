@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.19.8"
+
+package:
+  name: jupytext
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupytext/jupytext-${{ version }}.tar.gz
+  sha256: ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5.0
+    - hatch-jupyter-builder >=0.5
+    - jupyter-builder >=1.0.0
+  run:
+    - python >=${{ python_min }}
+    - markdown-it-py >=1.0
+    - mdit-py-plugins
+    - nbformat
+    - packaging
+    - pyyaml
+    - tomli
+
+tests:
+  - python:
+      imports:
+        - jupytext
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jupytext/jupytext
+  license: MIT
+  license_file: LICENSE
+  summary: Jupyter notebooks as Markdown documents, Julia, Python or R scripts
+  description: |
+    Jupyter notebooks as Markdown documents, Julia, Python or R scripts
+  repository: https://github.com/jupytext/jupytext
+  documentation: https://jupytext.org
+
+extra:
+  recipe-maintainers:
+    - grst
+    - mwouts
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupytext
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupytext
+  cfe-purls:
+    - pkg:conda/jupytext@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupytext@${{ version }}
+  cfe-upstream-repo: https://github.com/jupytext/jupytext
+  cfe-upstream-homepage: https://github.com/jupytext/jupytext
+  cfe-import-names: [jupytext]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupytext-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.19.5
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:00:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:46:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:27:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +jupyterlab +nodejs +python-build)
+####

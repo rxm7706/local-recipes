@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Declare eight stations five-tier complete"
+description = "the five-tier check to treat the roster as complete"
+verify = "every cell is present"
+covers = ["UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = ["29.3"]
+hitl = false
+risk = "low"
+v6_key = "37-1-declare-eight-stations-five-tier-complete"

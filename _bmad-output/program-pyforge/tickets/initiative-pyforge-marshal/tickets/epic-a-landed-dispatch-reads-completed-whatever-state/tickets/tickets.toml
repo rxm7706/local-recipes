@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A landed dispatch reads completed when the primary checkout cannot be fast-forwarded"
+description = "the dispatch supervisor to read the landing it journaled before it judges the session from repository facts"
+verify = "it journals `dispatch-completion` `completed` with `stop_reason: null` and publishes `completed`, with the branch retired"
+covers = ["MARSHL-CAP-276", "MARSHL-REQ-222"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-1-a-landed-dispatch-reads-completed-when-the-primary-checkout-cannot-be-fast-forwarded"

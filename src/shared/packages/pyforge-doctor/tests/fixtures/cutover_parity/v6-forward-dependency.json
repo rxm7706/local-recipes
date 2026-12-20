@@ -1,0 +1,129 @@
+[
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-atlas: only 118 of 179 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-atlas",
+      "readable": 118,
+      "total": 179,
+      "examples": [
+        "0.1.",
+        "A1."
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-doctor: only 213 of 226 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-doctor",
+      "readable": 213,
+      "total": 226,
+      "examples": [
+        "55.3",
+        "doctor 57.2"
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-herald: only 146 of 165 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-herald",
+      "readable": 146,
+      "total": 165,
+      "examples": [
+        "steward 102.2 (the Guild step that writes `fleet-status.json` into the build input)",
+        "steward 102.4 (downloads `kedro-viz-export` into the build input), atlas 30.1 (produces "
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-marshal: only 590 of 616 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-marshal",
+      "readable": 590,
+      "total": 616,
+      "examples": [
+        "28.12",
+        "28.21"
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-mason: only 116 of 146 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-mason",
+      "readable": 116,
+      "total": 146,
+      "examples": [
+        "Story 1.4 (informs cost of the \"add two more recipes\" branch)",
+        "Epic 1 (Story 1.4's allowlist analysis should confirm the browser binary's mirror/vendor"
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-scribe: only 89 of 95 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-scribe",
+      "readable": 89,
+      "total": 95,
+      "examples": [
+        "24.4",
+        "doctor 77.1 (the citation rule the rows follow)"
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "partial",
+    "status": "warn",
+    "message": "pyforge-steward: only 534 of 635 dependency declaration(s) are machine-readable \u2014 the rest state a real dependency in a grammar DEP_RE cannot parse, so they are NOT checked for forward-epic references. Rewrite as `S-<epic>.<num>` / `S-<epic>.*` / `<station>:S-<epic>.<num>`; prose may follow as trailing context.",
+    "evidence": {
+      "station": "pyforge-steward",
+      "readable": 534,
+      "total": 635,
+      "examples": [
+        "the three open questions",
+        "14.2"
+      ]
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "no-dispatch",
+    "status": "ok",
+    "message": "pyforge-warden: no structured **Deps:** field, but the tracked ledger shows 0 of 103 stories actionable \u2014 nothing can be dispatched early. NOT a parse-cleanliness claim.",
+    "evidence": {
+      "station": "pyforge-warden",
+      "ledger_stories": 103
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "coverage",
+    "status": "ok",
+    "message": "forward-dependency coverage: 0 measured, 7 partial, 1 no-dispatch, 0 unmeasured \u2014 'no-dispatch' and 'unmeasured' assert nothing about Deps parse-cleanliness.",
+    "evidence": {
+      "measured": 0,
+      "partial": 7,
+      "no_dispatch": 1,
+      "unmeasured": 0
+    }
+  }
+]

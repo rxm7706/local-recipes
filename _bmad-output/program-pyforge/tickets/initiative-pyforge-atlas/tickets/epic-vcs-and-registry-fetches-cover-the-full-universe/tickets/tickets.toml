@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One opt-in switch, and GitHub authenticates"
+description = "`PYFORGE_ATLAS_CREDENTIALED=1` to be the one switch every credentialed dataset reads, and GitHub requests to carry a bearer header"
+verify = "without the switch it keeps last-good under `stale` and sends nothing; with it, GitHub requests carry `Authorization: Bearer` to the GitHub host only"
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-one-opt-in-switch-and-github-authenticates"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The VCS batches come from the whole universe"
+description = "the GitHub, GitLab, Codeberg and registry batches built from the actionable conda-forge universe"
+verify = "the batches come from package enumeration joined with node_attrs' repo, dev and homepage URLs and registry names, upstream (K) separate from feedstock (E.5, N), and a population test proves identity no longer drives them"
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = ["34.3", "34.7", "35.1"]
+hitl = false
+risk = "low"
+v6_key = "35-2-the-vcs-batches-come-from-the-whole-universe"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Upstream versions and feedstock health come from GitHub"
+description = "the GitHub query to read releases and tags for upstream repos and health for feedstock repos, batched"
+verify = "the three datasets hold rows within the story's tolerance of legacy K (23,896 fetched), N (28,682 feedstocks) and E.5 (864 archived), all measured 2026-10-18"
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = ["35.1", "35.2"]
+hitl = false
+risk = "low"
+v6_key = "35-3-upstream-versions-and-feedstock-health-come-from-github"
+
+[[entry]]
+id = 4
+type = "story"
+title = "GitLab, Codeberg and the eight registries fill"
+description = "the GitLab, Codeberg and registry stores fetched live for the universe population"
+verify = "`vcs_registry_versions` holds rows within the story's tolerance of legacy L (375, 2026-10-18), and GitLab and Codeberg upstream versions within legacy K's GitLab (400) and Codeberg (26) counts; public registries send no credential"
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = ["35.2"]
+hitl = false
+risk = "low"
+v6_key = "35-4-gitlab-codeberg-and-the-eight-registries-fill"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The legacy VCS branch honours the credentialed switch"
+description = "a VCS host or registry request on the flag-off branch to carry no credential"
+verify = "without the switch the request carries no credential and a no-op auth keeps `~/.netrc` out; with `PYFORGE_ATLAS_CREDENTIALED=1` the flag-off branch sends the catalog credential as it does today, so a staging or production run that means the credentialed request sets the switch explicitly"
+covers = ["ATLAS-CAP-65", "ATLAS-REQ-73"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-5-the-legacy-vcs-branch-honours-the-credentialed-switch"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.16.0"
+
+package:
+  name: rope
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/r/rope/rope-${{ version }}.tar.gz
+  sha256: 396896fe82f58c0f3af8e886461be77e65746e4365bcc0cfcfe25a7c007158a2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pytoolconfig >=1.2.2
+
+tests:
+  - python:
+      imports:
+        - rope
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/rope/
+  license: LGPL-3.0-or-later
+  license_file: LICENSE
+  summary: a python refactoring library...
+  description: |
+    a python refactoring library...
+  repository: https://github.com/python-rope/rope
+  documentation: https://rope.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - jan-janssen
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rope
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rope
+  cfe-purls:
+    - pkg:conda/rope@${{ version }}?channel=conda-forge
+    - pkg:pypi/rope@${{ version }}
+  cfe-upstream-repo: https://github.com/python-rope/rope
+  cfe-upstream-homepage: https://pypi.org/project/rope/
+  cfe-import-names: [rope]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/rope-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.14.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T06:55:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:04:20Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:14:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.14.0 -> 1.16.0; maintainers added: rxm7706
+####

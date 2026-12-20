@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.3.1"
+
+package:
+  name: pip
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/a0/8b/08f444d34df3d628402a0ab6ba23de930808fe69f56f4a6cd25aecbf7609/pip-26.3.1.tar.gz
+  sha256: ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - flit-core
+    - wheel
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - ca-certificates
+    - setuptools
+    - wheel
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pip
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pip.pypa.io/
+  license: MIT
+  license_file: LICENSE
+  summary: The PyPA recommended tool for installing Python packages.
+  description: |
+    The PyPA recommended tool for installing Python packages.
+  repository: https://github.com/pypa/pip
+  documentation: https://pip.pypa.io
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - msarahan
+    - pelson
+    - ocefpaf
+    - mingwandroid
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pip
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pip
+  cfe-purls:
+    - pkg:conda/pip@${{ version }}?channel=conda-forge
+    - pkg:pypi/pip@${{ version }}
+  cfe-upstream-repo: https://github.com/pypa/pip
+  cfe-upstream-homepage: https://pip.pypa.io/
+  cfe-import-names: [pip]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pip-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-26.2.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:18:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:00:17Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +flit-core +wheel -pip; run +ca-certificates +setuptools +wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +flit-core +wheel -pip; run +ca-certificates +setuptools +wheel)
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The translator wraps a factory tool over stdio and never claims to be the CRC fix"
+description = "a stdio process that speaks MCP 1.x-legal traffic to a FastMCP 3 / mcp 1.x child"
+verify = "the"
+covers = ["STEWRD-CAP-71", "STEWRD-CAP-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-the-translator-wraps-a-factory-tool-over-stdio-and-never-claims-to-be-the-crc-fix"

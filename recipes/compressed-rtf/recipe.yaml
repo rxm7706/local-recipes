@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: compressed-rtf
+  version: "1.0.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/compressed_rtf-${{ version }}.tar.gz
+  sha256: 7c30859334839f3cdc7d10796af5b434bb326b9df7cb5a65e95a8eacb2951b0e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - compressed_rtf
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Compressed Rich Text Format (RTF) compression and decompression package
+  homepage: https://github.com/delimitry/compressed_rtf
+  repository: https://github.com/delimitry/compressed_rtf
+  documentation: https://msdn.microsoft.com/en-us/library/cc463890(v=exchg.80).aspx
+
+extra:
+  recipe-maintainers:
+    - oblute
+    - rluria14
+    - ndmaxar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: compressed-rtf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: compressed_rtf
+  cfe-purls:
+    - pkg:conda/compressed-rtf@${{ version }}?channel=conda-forge
+    - pkg:pypi/compressed-rtf@${{ version }}
+  cfe-upstream-repo: https://github.com/delimitry/compressed_rtf
+  cfe-upstream-homepage: https://github.com/delimitry/compressed_rtf
+  cfe-import-names: [compressed_rtf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/compressed-rtf-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:38:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

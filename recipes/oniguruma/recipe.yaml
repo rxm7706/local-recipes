@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.9.10"
+
+package:
+  name: oniguruma
+  version: ${{ version }}
+
+source:
+  url: https://github.com/kkos/oniguruma/releases/download/v${{ version }}/onig-${{ version }}.tar.gz
+  sha256: 2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+
+build:
+  number: 1
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: win
+      then: cmake
+    - make
+  host:
+    - if: win
+      then: msinttypes
+  run_exports:
+    - ${{ pin_subpackage('oniguruma', upper_bound='x.x') }}
+
+tests:
+  - package_contents:
+      include:
+        - oniggnu.h
+        - onigposix.h
+        - oniguruma.h
+      lib:
+        - onig
+      files:
+        - if: unix
+          then:
+            - lib/libonig.a
+            - lib/pkgconfig/oniguruma.pc
+  - script:
+      - if: unix
+        then: onig-config --version
+
+about:
+  license: BSD-2-Clause
+  license_file: COPYING
+  summary: A regular expression library.
+  homepage: https://github.com/kkos/oniguruma
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - kkos
+    - wolfv
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: oniguruma
+  cfe-upstream-registry: github
+  cfe-upstream-name: oniguruma
+  cfe-purls:
+    - pkg:conda/oniguruma@${{ version }}?channel=conda-forge
+    - pkg:github/oniguruma@${{ version }}
+  cfe-upstream-repo: https://github.com/kkos/oniguruma
+  cfe-upstream-homepage: https://github.com/kkos/oniguruma
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

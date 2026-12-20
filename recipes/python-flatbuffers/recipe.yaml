@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-flatbuffers
+  pypi_name: flatbuffers
+  version: "26.12.11"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/google/flatbuffers/archive/v${{ version }}.tar.gz
+  sha256: e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301
+
+build:
+  number: 0
+  noarch: python
+  script: cd python && VERSION=v${{ version }} ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - flatbuffers
+        - flatbuffers.builder
+        - flatbuffers.table
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: Apache-2.0
+  summary: Python runtime library for use with the Flatbuffers serialization format.
+  description: |
+    FlatBuffers is an efficient cross platform serialization library for C++, C#, C, Go, Java, JavaScript, Lobster, Lua, TypeScript, PHP, Python, and Rust. It was originally created at Google for game development and other performance-critical applications. This package is the python runtime library. The flatc compiler is in the flatbuffers conda package.
+  homepage: https://google.github.io/flatbuffers/
+  repository: https://github.com/google/flatbuffers
+  documentation: https://google.github.io/flatbuffers/
+
+extra:
+  recipe-maintainers:
+    - kalefranz
+    - njzjz
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-flatbuffers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-flatbuffers
+  cfe-purls:
+    - pkg:conda/python-flatbuffers@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-flatbuffers@${{ version }}
+  cfe-upstream-repo: https://github.com/google/flatbuffers
+  cfe-upstream-homepage: https://google.github.io/flatbuffers/
+  cfe-import-names: [flatbuffers, flatbuffers.builder, flatbuffers.table]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-flatbuffers-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:34:02Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:22:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:31:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=1: Fetching info for python-flatbuffers...
+#    Error: Failed to fetch PyPI metadata for 'python-flatbuffers' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/python-flatbuffers/json
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: refreshed 25.12.19 -> 26.12.11; maintainers added: rxm7706
+
+####

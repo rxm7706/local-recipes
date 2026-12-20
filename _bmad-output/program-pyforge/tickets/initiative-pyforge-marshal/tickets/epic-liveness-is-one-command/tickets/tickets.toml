@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal gains the missing liveness primitive"
+description = "a"
+verify = "a"
+covers = ["MARSHL-CAP-64", "MARSHL-REQ-195"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-marshal-gains-the-missing-liveness-primitive"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The operator answer is one documented command"
+description = "the supported one-command check is the primary"
+verify = "the supported one-command check is the primary"
+covers = ["MARSHL-CAP-65", "MARSHL-REQ-195"]
+after = ["24.1"]
+hitl = false
+risk = "low"
+v6_key = "24-2-the-operator-answer-is-one-documented-command"
+
+[[entry]]
+id = 3
+type = "story"
+title = "An UNSUPERVISED row has a cheap, documented double-check"
+description = "the"
+verify = "the"
+covers = ["MARSHL-CAP-66", "MARSHL-REQ-195"]
+after = ["24.1"]
+hitl = false
+risk = "low"
+v6_key = "24-3-an-unsupervised-row-has-a-cheap-documented-double-check"

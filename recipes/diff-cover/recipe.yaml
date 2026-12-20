@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "12.0.0"
+
+package:
+  name: diff-cover
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/diff-cover/diff_cover-${{ version }}.tar.gz
+  sha256: 2781d647f53f05745fda6e429de4de8d4c21acac423daa9914c94b564f5d4b83
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.7
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - jinja2 >=2.7.1
+    - pygments <3.0.0,>=2.19.1
+    - chardet >=3.0.0
+    - pluggy <2,>=0.13.1
+
+tests:
+  - python:
+      imports:
+        - diff_cover
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Bachmann1234/diff-cover
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Run coverage and linting reports on diffs
+  description: |
+    Run coverage and linting reports on diffs
+  repository: https://github.com/Bachmann1234/diff-cover
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: diff-cover
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: diff-cover
+  cfe-purls:
+    - pkg:conda/diff-cover@${{ version }}?channel=conda-forge
+    - pkg:pypi/diff-cover@${{ version }}
+  cfe-upstream-repo: https://github.com/Bachmann1234/diff-cover
+  cfe-upstream-homepage: https://github.com/Bachmann1234/diff-cover
+  cfe-import-names: [diff_cover]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/diff-cover-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-10.5.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:08:17Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:44:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:30:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatchling -poetry-core; run pin pluggy (pluggy <2,>=0.13.1 vs pluggy >=0.13.1,<2))
+####

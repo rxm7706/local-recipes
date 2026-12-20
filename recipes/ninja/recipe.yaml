@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.13.2"
+
+package:
+  name: ninja
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ninja-build/ninja/archive/v${{ version }}.tar.gz
+  sha256: 974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17
+
+build:
+  number: 1
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - if: unix
+      then:
+        - make
+
+tests:
+  - package_contents:
+      bin:
+        - ninja
+  - script:
+      - ninja --version
+
+about:
+  license: Apache-2.0
+  license_file: COPYING
+  summary: A small build system with a focus on speed
+  homepage: https://ninja-build.org/
+
+extra:
+  recipe-maintainers:
+    - frol
+    - xhochy
+    - henryiii
+    - baszalmstra
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ninja
+  cfe-upstream-registry: github
+  cfe-upstream-name: ninja
+  cfe-purls:
+    - pkg:conda/ninja@${{ version }}?channel=conda-forge
+    - pkg:github/ninja@${{ version }}
+  cfe-upstream-repo: https://github.com/ninja-build/ninja
+  cfe-upstream-homepage: https://ninja-build.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

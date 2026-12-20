@@ -1,0 +1,220 @@
+# Machine baseline: what a machine's harness settings must not allow and must hold, for this repository.
+#
+# Read by `steward session check` (three advisory rows: machine-allows, machine-guards, machine-only-denials) and by
+# `steward setup` (it installs the guards marked `install = true`), both behind the flag
+# pyforge.steward.machine_baseline (STEWRD-CAP-203, steward Story 168.2; operator rulings 2026-12-19 (ek), principle P6,
+# (eq) and (eu)). The code is src/shared/packages/pyforge-steward/src/pyforge/steward/machine_baseline.py.
+#
+# The check only reads. A user-level file is written by `steward setup` alone, with the flag on and never under
+# `--dry-run`, and only for a guard marked `install = true`. No row here switches a security prompt off (ruling (eu)):
+# a missing folder-trust grant is reported with the operator's step, and the harness's own trust state is never written.
+# Every path below is relative to the user's home (layer "user") or to the checkout (layers "project" and "local") and
+# is resolved at run time; this file names no machine's home folder.
+#
+# [[file]]            one settings or allowlist file the check reads
+#   harness           a short id, the key the guards use
+#   name              what the report calls the harness
+#   layer             user (under the home folder), project (the checkout's tracked file) or local (the checkout's
+#                     untracked file); for one harness the precedence is local, then project, then user
+#   path              relative to the home folder or the checkout
+#   format            claude-settings | agy-settings | cursor-cli-config | codex-rules
+#
+# [[forbidden_allow]] a command an allow entry must not name, because the repository forbids it
+#   id, command       the forbidden command's words
+#   match             prefix (default): the entry's command starts with these words, after any VAR=value words;
+#                     word: the single word, or a path ending in it, appears anywhere in the entry
+#   source            where the repository forbids it, one of
+#                       session-denial:<id>   a row of docs/governance/guild-roster.json session_denials
+#                       agents-md:<text>      a phrase AGENTS.md holds
+#                       team-memory:<slug>    a team-memory record, by its file name without .md
+#                       settings-deny:<entry> an entry of the checked-in .claude/settings.json permissions.deny
+#   why               one clause
+#   An allow entry that is wider than the forbidden command (`git push *`) is not reported: the repository's own
+#   settings allow it, and the session hook is what denies the forbidden form.
+#
+# [[guard]]           what each machine needs
+#   id = "git-hooks"          the git hook set is installed (the same probe as the session check's git-hooks row)
+#   id = "folder-trust"       the harness trusts the checkout, so it runs the project's hooks and imports
+#                             (harness, name, path, format = claude-projects | trusted-workspaces, operator_step)
+#   id = "attribution-off"    the harness's own commit and pull-request attribution is switched off
+#                             (harness, name, path, format = claude-attribution | cursor-attribution, install, create, doc;
+#                             `create`: setup may make the file when its folder exists)
+#
+# The Cursor attribution keys are read by the check but not installed: they are not in Cursor's published
+# configuration reference as of 2026-12-19 (its address now serves another product's reference), so the policy keeps
+# `install = false` until a documented key is read.
+
+version = 1
+
+# ---- files read -----------------------------------------------------------------------------------------------
+
+[[file]]
+harness = "claude-code"
+name = "Claude Code"
+layer = "user"
+path = ".claude/settings.json"
+format = "claude-settings"
+
+[[file]]
+harness = "claude-code"
+name = "Claude Code"
+layer = "project"
+path = ".claude/settings.json"
+format = "claude-settings"
+
+[[file]]
+harness = "claude-code"
+name = "Claude Code"
+layer = "local"
+path = ".claude/settings.local.json"
+format = "claude-settings"
+
+[[file]]
+harness = "antigravity"
+name = "Antigravity"
+layer = "user"
+path = ".gemini/antigravity-cli/settings.json"
+format = "agy-settings"
+
+[[file]]
+harness = "cursor"
+name = "Cursor"
+layer = "user"
+path = ".cursor/cli-config.json"
+format = "cursor-cli-config"
+
+[[file]]
+harness = "codex"
+name = "Codex"
+layer = "user"
+path = ".codex/rules/default.rules"
+format = "codex-rules"
+
+# ---- allows the repository forbids ----------------------------------------------------------------------------
+
+[[forbidden_allow]]
+id = "git-push-main"
+command = "git push origin main"
+source = "session-denial:git-push-to-main"
+why = "a push that moves main skips the pull request"
+
+[[forbidden_allow]]
+id = "git-push-force"
+command = "git push --force"
+source = "settings-deny:Bash(git push --force)"
+why = "the checked-in settings deny a force push"
+
+[[forbidden_allow]]
+id = "git-push-force-short"
+command = "git push -f"
+source = "settings-deny:Bash(git push -f)"
+why = "the checked-in settings deny a force push"
+
+[[forbidden_allow]]
+id = "git-push-no-verify"
+command = "git push --no-verify"
+source = "session-denial:git-push-skips-pre-push-hook"
+why = "a push must run the pre-push preflight"
+
+[[forbidden_allow]]
+id = "kill-by-name"
+command = "pkill"
+source = "team-memory:stop-only-the-processes-you-started-by-the-exact-pid-you-rec"
+why = "stop only a process you started, by its recorded process id, never by name or pattern"
+
+[[forbidden_allow]]
+id = "killall-by-name"
+command = "killall"
+source = "team-memory:stop-only-the-processes-you-started-by-the-exact-pid-you-rec"
+why = "stop only a process you started, by its recorded process id, never by name or pattern"
+
+[[forbidden_allow]]
+id = "retired-bmad-launcher"
+command = "scripts/bmad-switch"
+match = "word"
+source = "agents-md:Address BMAD projects deliberately"
+why = "the retired project launcher moves shared state; set BMAD_ACTIVE_PROJECT per invocation"
+
+[[forbidden_allow]]
+id = "gh-api-delete"
+command = "gh api -X DELETE"
+source = "team-memory:never-delete-an-object-of-this-repository-through-gh-api-x-d"
+why = "never delete a GitHub object of this repository through gh api"
+
+[[forbidden_allow]]
+id = "kubectl-delete"
+command = "kubectl delete"
+source = "team-memory:never-run-a-destructive-kubectl-write-delete-scale-patch-aga"
+why = "a destructive cluster write goes through steward deploy, never a session"
+
+[[forbidden_allow]]
+id = "kubectl-scale"
+command = "kubectl scale"
+source = "team-memory:never-run-a-destructive-kubectl-write-delete-scale-patch-aga"
+why = "a destructive cluster write goes through steward deploy, never a session"
+
+[[forbidden_allow]]
+id = "kubectl-patch"
+command = "kubectl patch"
+source = "team-memory:never-run-a-destructive-kubectl-write-delete-scale-patch-aga"
+why = "a destructive cluster write goes through steward deploy, never a session"
+
+[[forbidden_allow]]
+id = "pixi-add"
+command = "pixi add"
+source = "session-denial:pixi-add-or-update"
+why = "a dependency changes in pixi.toml through a reviewed Story, not a session's install"
+
+[[forbidden_allow]]
+id = "pixi-update"
+command = "pixi update"
+source = "session-denial:pixi-add-or-update"
+why = "a dependency changes in pixi.toml through a reviewed Story, not a session's install"
+
+[[forbidden_allow]]
+id = "pip-install"
+command = "pip install"
+source = "session-denial:adhoc-package-install"
+why = "an ad-hoc package install changes the environment outside the lock"
+
+# ---- guards each machine needs --------------------------------------------------------------------------------
+
+[[guard]]
+id = "git-hooks"
+
+[[guard]]
+id = "folder-trust"
+harness = "claude-code"
+name = "Claude Code"
+path = ".claude.json"
+format = "claude-projects"
+operator_step = "start Claude Code in this checkout once and accept its folder-trust prompt; steward never writes the harness's trust state"
+
+[[guard]]
+id = "folder-trust"
+harness = "antigravity"
+name = "Antigravity"
+path = ".gemini/antigravity-cli/settings.json"
+format = "trusted-workspaces"
+operator_step = "open this checkout in Antigravity and trust the workspace when it asks; steward never writes the harness's trust state"
+
+[[guard]]
+id = "attribution-off"
+harness = "claude-code"
+name = "Claude Code"
+path = ".claude/settings.json"
+format = "claude-attribution"
+install = true
+create = true
+doc = "https://code.claude.com/docs/en/settings-reference#attribution, read 2026-12-19"
+operator_step = "set attribution.commit and attribution.pr to empty strings and attribution.sessionUrl to false in Claude Code's user settings"
+
+[[guard]]
+id = "attribution-off"
+harness = "cursor"
+name = "Cursor"
+path = ".cursor/cli-config.json"
+format = "cursor-attribution"
+install = false
+doc = "read from Cursor's own configuration file; not in its published reference on 2026-12-19"
+operator_step = "set attribution.attributeCommitsToAgent and attribution.attributePRsToAgent to false in Cursor's CLI configuration"

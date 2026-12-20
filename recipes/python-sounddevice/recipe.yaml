@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-sounddevice
+  pypi_name: sounddevice
+  version: "0.5.5"
+  sha256: 22487b65198cb5bf2208755105b524f78ad173e5ab6b445bdab1c989f6698df3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ pypi_name[0] }}/${{ pypi_name }}/${{ pypi_name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ pypi_name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: cffi
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: python
+    - setuptools
+  host:
+    - cffi
+    - pip
+    - python
+    - setuptools
+  run:
+    - cffi
+    - portaudio
+    - numpy
+    - python
+
+tests:
+  - python:
+      imports:
+        - sounddevice
+      pip_check: false
+  - requirements:
+      run:
+        - python
+
+about:
+  license: MIT
+  license_file: ${{ env.get("RECIPE_DIR") }}/LICENSE
+  summary: Play and Record Sound with Python
+  homepage: https://python-sounddevice.readthedocs.io/
+  repository: https://github.com/spatialaudio/python-sounddevice/
+
+extra:
+  recipe-maintainers:
+    - MementoRC
+    - tyrius02
+    - scopatz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-sounddevice
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-sounddevice
+  cfe-purls:
+    - pkg:conda/python-sounddevice@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-sounddevice@${{ version }}
+  cfe-upstream-repo: https://github.com/spatialaudio/python-sounddevice/
+  cfe-upstream-homepage: https://python-sounddevice.readthedocs.io/
+  cfe-import-names: [sounddevice]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:41Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

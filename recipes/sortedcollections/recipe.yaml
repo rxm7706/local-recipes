@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.1.0"
+
+package:
+  name: sortedcollections
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sortedcollections/sortedcollections-${{ version }}.tar.gz
+  sha256: d8e9609d6c580a16a1224a3dc8965789e03ebc4c3e5ffd05ada54a2fed5dcacd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - sortedcontainers
+
+tests:
+  - python:
+      imports:
+        - sortedcollections
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://www.grantjenks.com/docs/sortedcollections/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python Sorted Collections
+  description: |
+    Python Sorted Collections
+
+extra:
+  recipe-maintainers:
+    - grantjenks
+    - mrocklin
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sortedcollections
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sortedcollections
+  cfe-purls:
+    - pkg:conda/sortedcollections@${{ version }}?channel=conda-forge
+    - pkg:pypi/sortedcollections@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://www.grantjenks.com/docs/sortedcollections/
+  cfe-import-names: [sortedcollections]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sortedcollections-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:39:02Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:39:02Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:17:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: node-semver
+  version: "0.9.0"
+  sha256: 04aa0b0016dbc06748d6378c42d8cf82a343415bd9fca6284f488041d08b33bb
+
+package:
+  name: python-${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+
+tests:
+  - python:
+      imports:
+        - nodesemver
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: ${{ env.get("RECIPE_DIR") }}/LICENSE
+  summary: port of node-semver
+  homepage: https://github.com/podhmo/python-semver
+  repository: https://github.com/podhmo/python-semver
+
+extra:
+  recipe-maintainers:
+    - windelbouwman
+    - abloemert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-node-semver
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-semver
+  cfe-purls:
+    - pkg:conda/python-node-semver@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-semver@${{ version }}
+  cfe-upstream-repo: https://github.com/podhmo/python-semver
+  cfe-upstream-homepage: https://github.com/podhmo/python-semver
+  cfe-import-names: [nodesemver]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

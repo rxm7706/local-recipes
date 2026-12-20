@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Any named pixi environment materializes with one command"
+description = "`steward provision --env <name>` to resolve `<name>` against pixi.toml's `[environments]` table and run `pixi install -e <name>`"
+verify = "it shells out to `pixi install -e pyforge-atlas` (per AD-5 — no reimplemented resolution logic) and the environment materializes successfully"
+covers = ["STEWRD-REQ-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-any-named-pixi-environment-materializes-with-one-command"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A bmad-loop runner and its environment materialize together"
+description = "`steward provision --runner bmad-loop --env <name>` to wrap `scripts/bmad-loop-worktree` and materialize a worktree + its named pixi environment in one call"
+verify = "it invokes `scripts/bmad-loop-worktree` (subprocess, per AD-1/AD-5 — Steward never reimplements or forks worktree logic) and the named environment is materialized inside the resulting worktree"
+covers = ["STEWRD-REQ-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-a-bmad-loop-runner-and-its-environment-materialize-together"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The operator can see every environment that exists, before picking one"
+description = "`steward provision --list` to enumerate every environment in pixi.toml's `[environments]` table with its composing features"
+verify = "every environment name is listed with its composing `features` list, read-only (Steward never writes to `pixi.toml` — per AD-5)"
+covers = ["STEWRD-REQ-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-the-operator-can-see-every-environment-that-exists-before-picking-one"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The environment.yaml sync gate is one command away, not a remembered incantation"
+description = "`steward provision --verify` to wrap the existing `environment.yaml` ↔ `pixi.toml` sync-gate check and report drift"
+verify = "it reports clean and exits 0"
+covers = ["STEWRD-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-the-environment-yaml-sync-gate-is-one-command-away-not-a-remembered-incantation"

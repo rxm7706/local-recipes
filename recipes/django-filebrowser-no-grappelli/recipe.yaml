@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.0.2"
+
+package:
+  name: django-filebrowser-no-grappelli
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-filebrowser-no-grappelli/django-filebrowser-no-grappelli-${{ version }}.tar.gz
+  sha256: 521673218aa3cd858fae353e092db8062348b3cc4a1bf15635c987326b364758
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - six
+
+tests:
+  - python:
+      imports:
+        - filebrowser
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/smacker/django-filebrowser-no-grappelli
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Media-Management no Grappelli
+  description: |
+    Media-Management no Grappelli
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-filebrowser-no-grappelli
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-filebrowser-no-grappelli
+  cfe-purls:
+    - pkg:conda/django-filebrowser-no-grappelli@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-filebrowser-no-grappelli@${{ version }}
+  cfe-upstream-repo: https://github.com/smacker/django-filebrowser-no-grappelli
+  cfe-upstream-homepage: https://github.com/smacker/django-filebrowser-no-grappelli
+  cfe-import-names: [filebrowser]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:24Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:24Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:20:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+# Q (build-backend): Which PEP 517 build backend should the recipe list in host requirements?
+#   options: setuptools, hatchling, flit-core, poetry-core, pdm-backend, scikit-build-core, maturin
+#   default taken: setuptools
+####

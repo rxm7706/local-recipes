@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 138.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story 59.2's capability is re-homed and two Story lines name what they build"
+description = "Stories 59.2, 111.1 and 41.4 to cite records that define what each built"
+verify = "Story 59.2 cites spec-pyforge-steward CAP-132, Story 111.1 cites `spec-foundry-regenerate-not-fold CAP-5` (B's starting five-fields; the memlog's `CAP-7` entries are spec-one-chain-per-station CAP-7's, which the line already cites), and Story 41.4 cites spec-pyforge-unifying-strategy's 2026-09-02 red-team Constraint that names it (`rediss://` verifies the chain) beside pap:CAP-6, with no bare id l"
+covers = ["STEWRD-CAP-132"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "138-1-story-59-2-s-capability-is-re-homed-and-two-story-lines-name-what-they-build"

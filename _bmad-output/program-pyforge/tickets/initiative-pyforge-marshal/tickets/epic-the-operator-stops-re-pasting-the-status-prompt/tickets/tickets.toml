@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`marshal watch` ports the operator's ritual into a real CLI verb"
+description = "a `marshal watch` CLI verb that gathers ground truth for a pinned run, a station's current run, or the whole fleet, diffs it against the last observation, and reports only what changed plus a recommended next-check delay"
+verify = "the report states only what changed (a story's phase or `commit_sha`, the run's overall"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-1-marshal-watch-ports-the-operators-ritual-into-a-real-cli-verb"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`marshal watch` is reachable over MCP"
+description = "`marshal watch`'s report available as a named tool on `POST /stations/marshal/mcp`"
+verify = "it returns the same report shape Story 44.1 produces, and is callable by the"
+covers = ["MARSHL-CAP-156"]
+after = ["44.1"]
+hitl = false
+risk = "low"
+v6_key = "44-2-marshal-watch-is-reachable-over-mcp"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Marshal persona can offer \"watch a run\" as a menu action"
+description = "a menu entry that dispatches `pyforge marshal watch ...` grammar"
+verify = "the persona issues a `grammar` action kind starting `pyforge marshal watch`, and the"
+covers = []
+after = ["44.1"]
+hitl = false
+risk = "low"
+v6_key = "44-3-the-marshal-persona-can-offer-watch-a-run-as-a-menu-action"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`marshal watch`'s report is viewable in the portal"
+description = "to see `marshal watch`'s report for a project or run I select, without a terminal"
+verify = "the new view renders Story 44.1's report for that selection, with no terminal required"
+covers = ["MARSHL-CAP-158"]
+after = ["44.1"]
+hitl = false
+risk = "low"
+v6_key = "44-4-marshal-watchs-report-is-viewable-in-the-portal"

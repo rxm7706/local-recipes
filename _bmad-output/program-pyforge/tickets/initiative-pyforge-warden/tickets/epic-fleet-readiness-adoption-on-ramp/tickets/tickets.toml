@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Actionable diagnostics & safe-by-default posture"
+description = "the failure to tell me how to fix it, not just that it failed"
+verify = "it names the offending package(s), the finding (advisory id + severity + fixed-version, or the hygiene rule), the source manifest + location, and a remediation path — surfaced as concrete remediation content in the report/diagnostics, not a re-wrap of 1.7's typed errors and not a new subcommand (an `explain` verb stays post-v1 per the PRD; reworded 2026-07-12) (NFR-U1 — \"fail with a fix\")."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-actionable-diagnostics-safe-by-default-posture"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Fleet-scale validation + corpus/oracle maturation"
+description = "the gate deterministic, parallel, and provably robust at scale"
+verify = "the corpus is a committed, versioned fixture set augmented with a small adversarial out-of-repo recipe set (exotic selectors, `{% for %}`, unicode, oversized files — sourced in part from `prefix-dev/rattler-build-parser-tests`, the renderer's own parser-stress corpus; the in-repo corpus is a friendly, CFE-curated distribution; added 2026-07-12)."
+covers = ["WARDEN-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-fleet-scale-validation-corpus-oracle-maturation"

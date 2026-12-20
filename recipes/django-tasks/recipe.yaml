@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  name: django-tasks
+  version: "0.12.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django_tasks-${{ version }}.tar.gz
+  sha256: 58be66c1e487da32a3ce7320bd1949d0d1dc381b9004819f92591eb37fb2c1b8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=4.2
+    - typing_extensions
+    - django-stubs-ext
+
+tests:
+  - python:
+      imports:
+        - django_tasks
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  summary: An implementation and backport of background workers and tasks in Django
+  homepage: https://github.com/RealOrangeOne/django-tasks
+  description: |
+    An implementation and backport of background workers and tasks in Django, as defined in [DEP 0014](https://github.com/django/deps/blob/main/accepted/0014-background-workers.rst)
+  repository: https://github.com/RealOrangeOne/django-tasks
+  documentation: https://github.com/RealOrangeOne/django-tasks/blob/master/README.md
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - darynwhite
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-tasks
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-tasks
+  cfe-purls:
+    - pkg:conda/django-tasks@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-tasks@${{ version }}
+  cfe-upstream-repo: https://github.com/RealOrangeOne/django-tasks
+  cfe-upstream-homepage: https://github.com/RealOrangeOne/django-tasks
+  cfe-import-names: [django_tasks]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-tasks-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:14:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

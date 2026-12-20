@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.67b1
+
+package:
+  name: opentelemetry-instrumentation-exceptions
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-exceptions/opentelemetry_instrumentation_exceptions-${{ version }}.tar.gz
+  sha256: c90a939c6843a999610b200e357f78592da0ebfd40b3a29c4c2f93313ebc1f2a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.42
+    - opentelemetry-instrumentation ==${{ version }}
+    - opentelemetry-semantic-conventions ==${{ version }}
+
+tests:
+  - python:
+      imports:
+        - opentelemetry.instrumentation.exceptions
+      pip_check: true
+      python_version:
+        - '*'
+        - ${{ python_min }}.*
+  - requirements:
+      run:
+        - pytest
+        - opentelemetry-test-utils ==${{ version }}
+    files:
+      source:
+        - tests/
+    script:
+      - pytest -vv tests
+
+about:
+  summary: OpenTelemetry unhandled exceptions instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-exceptions
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-exceptions
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-instrumentation-exceptions-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:44:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jsmolic

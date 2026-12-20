@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Canonical suite manifest"
+description = "a tracked ``recipes/bmad-suite/suite-members.yaml`` catalog"
+verify = "see the plan's criteria"
+covers = ["STEWRD-CAP-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-1-canonical-suite-manifest"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Metapackage recipe"
+description = "a ``noarch: generic`` ``bmad-suite`` metapackage pinning every active member"
+verify = "see the plan's criteria"
+covers = ["STEWRD-CAP-41"]
+after = ["39.1"]
+hitl = false
+risk = "low"
+v6_key = "39-2-metapackage-recipe"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Generator and batch build"
+description = "``generate-bmad-suite`` / ``build-bmad-suite`` to refresh pins from registry class"
+verify = "see the plan's criteria"
+covers = ["STEWRD-CAP-42"]
+after = ["39.2"]
+hitl = false
+risk = "low"
+v6_key = "39-3-generator-and-batch-build"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Optional pixi feature bundle (suite:CAP-4)"
+description = "``feature.bmad-suite-full`` to depend on ``bmad-suite`` instead of 13 pins"
+verify = "see the plan's criteria"
+covers = ["STEWRD-CAP-43"]
+after = ["39.3"]
+hitl = false
+risk = "low"
+v6_key = "39-4-optional-pixi-feature-bundle-suite-cap-4"

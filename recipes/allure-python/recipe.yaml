@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.16.2"
+
+package:
+  name: allure-python-commons
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/allure-python-commons/allure_python_commons-${{ version }}.tar.gz
+  sha256: 2df87131ae5cbd941e656a56261000189862ebcb71e4c4435879ee2a7c07daa1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - attrs >=16.0.0
+    - pluggy >=0.4.0
+
+tests:
+  - python:
+      imports:
+        - allure
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://allurereport.org/
+  license: Apache-2.0
+  summary: Contains the API for end users as well as helper functions and classes to build Allure adapters for Python test frameworks
+  description: |
+    Contains the API for end users as well as helper functions and classes to build Allure adapters for Python test frameworks
+  repository: https://github.com/allure-framework/allure-python
+
+extra:
+  recipe-maintainers:
+    - kenodegard
+    - nsoranzo
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: allure-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: allure-python-commons
+  cfe-purls:
+    - pkg:conda/allure-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/allure-python-commons@${{ version }}
+  cfe-upstream-repo: https://github.com/allure-framework/allure-python
+  cfe-upstream-homepage: https://allurereport.org/
+  cfe-import-names: [allure]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/allure-python-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.16.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T00:27:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:50:49Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:24:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -attrs -pluggy -python)
+####

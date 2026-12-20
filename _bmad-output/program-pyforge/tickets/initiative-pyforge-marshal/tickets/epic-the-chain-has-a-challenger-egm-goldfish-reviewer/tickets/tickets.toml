@@ -1,0 +1,229 @@
+# One [[entry]] per `### Story 113.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "marshal factory challenge runs a fresh-context review of one chain artifact"
+description = "one verb that points goldfish reviewers at one chain artifact and writes their flat deficiency report under Tier 3"
+verify = "the stage's reviewer group (`egm:egm-zoom-out`, `egm:egm-design`, `egm:egm-comprehension`, `egm:egm-implementation-readiness`, `egm:egm-codebase-details`, `egm:egm-synthesizer`, as the stage selects) is spawned through the harness session, one flat deficiency report lands under `implementation-artifacts/egm/<run>/`, the run journal carries an intent entry before the first spawn and an outcome afte"
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-1-marshal-factory-challenge-runs-a-fresh-context-review-of-one-chain-artifact"
+
+[[entry]]
+id = 2
+type = "story"
+title = "the challenge policy block configures the challenger and absent means off"
+description = "a `[challenge]` block in my policy file that turns the challenger on, names its stages, reviewers, model, standards and artifact folder, and turns it off by its absence"
+verify = "the reviewer receives exactly the target artifact, the Spec's `glossary.md`, the Dream entry the artifact cites and the stage's standard (`CHAIN-STANDARD.md` plus the five-field shape for a Spec or `epics.md`; the story-spec template for a story spec) as absolute paths, every spawn asserts `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`, `model` resolves against `model_cost_catalog`, and the "
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = ["113.1"]
+hitl = false
+risk = "low"
+v6_key = "113-2-the-challenge-policy-block-configures-the-challenger-and-absent-means-off"
+
+[[entry]]
+id = 3
+type = "story"
+title = "dispatch runs the readiness stage before the dev session starts"
+description = "the readiness stage to read a story spec cold before the harness launches, and to report only"
+verify = "the `readiness` stage (the `implementation-readiness` persona alone) runs on the story spec before the run is minted, the challenge run journals its own intent/outcome pair, the dispatch-launch intent carries `readiness_challenge`, and a red report is `MRS-DISP-067` (WARN) in the dispatch envelope (`marshal watch` display: DW-marshal-113-3-1)"
+covers = ["MARSHL-CAP-300", "MARSHL-REQ-242"]
+after = ["113.1", "113.2"]
+hitl = false
+risk = "low"
+v6_key = "113-3-dispatch-runs-the-readiness-stage-before-the-dev-session-starts"
+
+[[entry]]
+id = 4
+type = "story"
+title = "the drift stage reads an epic's code against its Spec at retro time"
+description = "someone who has never seen the epic to read its code against its story specs and the Spec's success lines"
+verify = "the `codebase-details` and `zoom-out` personas read the story specs and the named `src/` paths, the report lands under Tier 3, and the retro's customization names the verb as an activation step so the retro cites the report as an input"
+covers = ["MARSHL-CAP-301", "MARSHL-REQ-243"]
+after = ["113.1", "113.2"]
+hitl = false
+risk = "low"
+v6_key = "113-4-the-drift-stage-reads-an-epic-s-code-against-its-spec-at-retro-time"
+
+[[entry]]
+id = 5
+type = "story"
+title = "one audit sweep reports where the fleet stands"
+description = "one sweep over every station's Dream, Spec and `epics.md` and over the repo's own rules"
+verify = "the `rules` stage reads `AGENTS.md`, `CHAIN-STANDARD.md` and every `.claude/skills/pyforge-<station>/SKILL.md`, the `mint` and `decompose` stages read every station's Dream, `SPEC.md` and `epics.md`, one fleet report and one report per station land under Tier 3, and the exit code is 0 (amended 2026-11-01 in place: SKF compiles each station skill to `.claude/skills/pyforge-<station>/active/pyforge-"
+covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
+after = ["113.1", "113.2"]
+hitl = false
+risk = "low"
+v6_key = "113-5-one-audit-sweep-reports-where-the-fleet-stands"
+
+[[entry]]
+id = 6
+type = "story"
+title = "an accepted finding travels the chain's only write path"
+description = "each finding I accept to become a memlog line on the owning Spec and each I reject to stay in the report"
+verify = "one `memlog.py` entry per accepted finding (the acceptance text, the finding id, the report path) is appended to the owning Spec's `.memlog.md`, the rejected ids and reasons are written back into the report, and `SPEC.md`, every ledger and every story spec `status` are untouched"
+covers = ["MARSHL-CAP-303", "MARSHL-REQ-245"]
+after = ["113.1"]
+hitl = false
+risk = "low"
+v6_key = "113-6-an-accepted-finding-travels-the-chain-s-only-write-path"
+
+[[entry]]
+id = 7
+type = "story"
+title = "the first fleet audit runs and lands its residue"
+description = "the one-time audit run over the existing stations, the repo rules and the current state, with its accepted findings on the record"
+verify = "one `research/egm-audit-2026-11.md` per station records the findings, the operator's accept/reject per finding and the headline counts, each accepted finding is a memlog event on its Spec, and the marshal Dream's Realization log names the run"
+covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
+after = ["113.5"]
+hitl = false
+risk = "low"
+v6_key = "113-7-the-first-fleet-audit-runs-and-lands-its-residue"
+
+[[entry]]
+id = 8
+type = "story"
+title = "a challenge that did not fully run never reads as clean, and watch shows the readiness result"
+description = "a report that misses a dispatched reviewer, lists none or names another stage to be unevaluable, an audit in which any station errors to be unevaluable, and `marshal watch` and `marshal status` to show a dispatch's readiness result"
+verify = "a report whose `reviewers` list misses any dispatched `agent_type(persona)`, is empty, or whose `stage` differs from the one requested is unevaluable: outcome `error`, exit 1, and `MRS-DISP-067` from the dispatch readiness hook; an `--audit` in which any station errors returns `exit_code_for(Verdict.UNEVALUABLE)`; `marshal watch` and `marshal status` show a dispatch's `readiness_challenge` (its re"
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-242", "MARSHL-REQ-244"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-8-a-challenge-that-did-not-fully-run-never-reads-as-clean-and-watch-shows-the-readiness-result"
+
+[[entry]]
+id = 9
+type = "story"
+title = "the challenger model is a Claude entry of marshal's own catalog"
+description = "`[challenge].model` checked against marshal's own `model_cost_catalog`, Anthropic entries only, for every `--project`, and compared after alias normalisation with every model the station runs"
+verify = "the render reads marshal's own `model_cost_catalog` for every `--project` and accepts only an id for which `provider_declaring_model(catalog, model)` (`core/model_cost.py:95`) is `anthropic`, refusing any other with the usage code and a reason; the id is checked against the claude profile's `[model_list]` aliases and normalised before the same-model check; `session_models` adds the `[adapter]` and"
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-9-the-challenger-model-is-a-claude-entry-of-marshal-s-own-catalog"
+
+[[entry]]
+id = 10
+type = "story"
+title = "the challenge session carries no house context, checked at runtime"
+description = "the challenge session's own settings to turn hooks off, drop the `AGENTS.md` instruction-file mode, deny reads of the house's instruction and memory files, and launch outside the repo"
+verify = "the challenge `--settings` sets `disableAllHooks: true` (or limits `--setting-sources`), strips the `instructionFiles` plugin config, carries `enabledPlugins` `{\"egm@egm\": true}`, and adds `Read` deny rules for `AGENTS.md`, `CLAUDE.md`, `/.memlog.md` and `.claude/memory/` with the target excepted; the session launches from a cwd outside the repo; `plugin_refusal` checks the same `enabledPlugins` s"
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-10-the-challenge-session-carries-no-house-context-checked-at-runtime"
+
+[[entry]]
+id = 11
+type = "story"
+title = "the challenger checks its preconditions before it spawns a reviewer"
+description = "the verb to refuse a Claude Code older than 2.1.271 before any spawn, and the Spec to state the challenger's pin, mechanism, switch matrix and rules targets as built"
+verify = "`plugin_refusal` (`cli/challenge.py:172`) runs `claude --version` and refuses anything below 2.1.271 with the usage code before any spawn, journaled like the other refusals; the `core/challenge.py` docstring names `[challenge].plugin_version`; a test in `test_factory_challenge.py` composes `policy.compose(repo_defaults={\"challenge\": BLOCK})` and asserts `REPO_DEFAULTS` provenance without reading a"
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-11-the-challenger-checks-its-preconditions-before-it-spawns-a-reviewer"
+
+[[entry]]
+id = 12
+type = "story"
+title = "each stage names its standard, and decompose reads its Spec's capability range"
+description = "the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-spec` template, and the Spec to name each stage's reviewers and standard and to separate target from context"
+verify = "`default_standards(\"decompose\")` returns `CHAIN-STANDARD.md` and the station `SPEC.md` (`spec_path(root, slug)`), and `default_standards(\"mint\")` adds `.claude/skills/bmad-spec/assets/spec-template.md` (mint only, never decompose); a test in `test_factory_challenge.py` pins each of the five stages' default standards"
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-12-each-stage-names-its-standard-and-decompose-reads-its-spec-s-capability-range"
+
+[[entry]]
+id = 13
+type = "story"
+title = "resolve writes only marshal's Spec and prints the memlog command for any other"
+description = "`resolve` to append only to marshal's own Spec, to print the exact `memlog.py` command for any other owning Spec, and rules findings to carry the Spec that governs their path"
+verify = "`resolve` derives the expected owning Spec from `--project` (or from a rules target's owner override) and refuses with the usage code a report whose `spec_workspace` matches neither; it runs `memlog.py` only when the owning Spec is `spec-pyforge-marshal`, and for any other it writes nothing there and prints one exact `uv run _bmad/scripts/memlog.py append --workspace <spec-folder> --type event --t"
+covers = ["MARSHL-CAP-303", "MARSHL-REQ-245"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-13-resolve-writes-only-marshal-s-spec-and-prints-the-memlog-command-for-any-other"
+
+[[entry]]
+id = 14
+type = "story"
+title = "a challenge run has a ceiling, and --audit a section selector"
+description = "a configured per-stage timeout on every challenge run and a section selector that slices a Dream heading, a CAP range or an epic range into a Tier-3 target"
+verify = "`[challenge].timeout_s`, a per-stage map with a short `readiness` default, joins `CHALLENGE_BLOCK_KEYS` and `ClaudeChallengeRunner` reads it in place of `_DEFAULT_TIMEOUT_S`, with a turn cap in the challenge argv if the claude profile supports one; a section selector (a Dream heading, a CAP range or an epic range) writes the slice to a Tier-3 target the way `write_drift_target` does, for `--target"
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240", "MARSHL-REQ-241", "MARSHL-REQ-244"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-14-a-challenge-run-has-a-ceiling-and-audit-a-section-selector"
+
+[[entry]]
+id = 15
+type = "story"
+title = "the challenge session can write its report"
+description = "the session's write bound rendered in the form Claude Code matches"
+verify = "the session's allow and deny are `Edit(<run folder>/)` and `Edit(<run folder>/slices/)`, no `Write(<path>)` rule is rendered, and `MultiEdit`, which Claude Code reports as matching no known tool, leaves `DENIED_TOOLS`"
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-15-the-challenge-session-can-write-its-report"
+
+[[entry]]
+id = 16
+type = "story"
+title = "a Sonnet can challenge every station"
+description = "a Sonnet to pass the challenger's model check on every station and to launch"
+verify = "`adapter_models` returns a baseline only for a stage some tier leaves unset, both baselines when the station declares no tier map, and the catalog's Sonnet is `claude-sonnet-5-5` at the same rates"
+covers = ["MARSHL-CAP-299", "MARSHL-REQ-241"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-16-a-sonnet-can-challenge-every-station"
+
+[[entry]]
+id = 17
+type = "story"
+title = "drift refuses a model a spin session can run on"
+description = "the one stage that reads a dev session's work to compare what `marshal factory spin` really runs on"
+verify = "`spin_models` reads the `dev` and `review` models of the policy spin renders for each tier and for no declared difficulty, and `--stage drift` refuses, before any spawn, a `model` that, aliases normalised, is one of them"
+covers = ["MARSHL-CAP-301", "MARSHL-REQ-241", "MARSHL-REQ-243"]
+after = ["113.16"]
+hitl = false
+risk = "low"
+v6_key = "113-17-drift-refuses-a-model-a-spin-session-can-run-on"
+
+[[entry]]
+id = 18
+type = "story"
+title = "The first automated audit lands its residue"
+description = "the first `marshal factory challenge --audit` recorded on the chain, each high finding with a decision and a reason"
+verify = "eight `research/egm-audit-2026-11-05.md` files carry every high finding's decision and reason and count the 918 findings not triaged, one memlog event per accepted finding sits on its owning Spec, CAP-70, CAP-71 and CAP-72 (atlas), CAP-93 (doctor), CAP-35 (mason), CAP-32 (scribe) and CAP-26 (warden) are re-derived, and the rules, notes and Story 118.3 text changes land"
+covers = ["MARSHL-CAP-302", "MARSHL-REQ-244", "MARSHL-REQ-245"]
+after = ["113.17"]
+hitl = false
+risk = "low"
+v6_key = "113-18-the-first-automated-audit-lands-its-residue"
+
+[[entry]]
+id = 19
+type = "story"
+title = "An audit run reads the Dream entry its slice cites"
+description = "each run to read the Dream entry its slice really cites, and the report to say when it could not"
+verify = "a slice's citation by date and title selects that entry among those sharing the date, a dated bullet, in a Realization log or a fold section, can serve as the Dream context, and `fleet.md` and each station report name every run's `dream_choice` and count the `newest` runs"
+covers = ["MARSHL-CAP-302", "MARSHL-REQ-244"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-19-an-audit-run-reads-the-dream-entry-its-slice-cites"

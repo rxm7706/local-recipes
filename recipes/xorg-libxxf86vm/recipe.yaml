@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  xorg_name: "libXxf86vm"
+  xorg_category: "lib"
+  name: "xorg-libXxf86vm"
+  version: 1.1.7
+  sha256: "ae50c0f669e0af5a67cc4cd0f54f21d64a64d2660af883e80e95d3fe51b945d8"
+  am_version: 1.16
+  lib_idents: ["Xxf86vm"]
+
+ # keep synchronized with build.sh
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  url: https://www.x.org/releases/individual/${{  xorg_category  }}/${{  xorg_name  }}-${{  version  }}.tar.xz
+  sha256: ${{  sha256  }}
+
+build:
+  number: 1
+requirements:
+  run_exports:
+    - ${{  pin_subpackage(name|lower)  }}
+
+  build:
+    - if: win
+      then: m2-autoconf
+    - if: win
+      then: m2-automake${{  am_version  }}
+    - if: win
+      then: m2-libtool
+    - if: unix
+      then: pkg-config
+    - if: win
+      then: m2-pkg-config
+    - if: unix
+      then: gnuconfig
+    - if: win
+      then: m2-base
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+    - if: unix
+      then: ${{  stdlib("c")  }}
+    - if: unix
+      then: ${{  compiler("c")  }}
+    - if: win
+      then: ${{  stdlib("m2w64_c")  }}
+    - if: win
+      then: ${{  compiler("m2w64_c")  }}
+    - if: unix
+      then: autoconf
+    - if: unix
+      then: automake
+    - if: unix
+      then: gettext
+    - if: unix
+      then: libtool
+  host:
+    - pthread-stubs
+    - xorg-util-macros
+    - xorg-xorgproto
+    - xorg-libx11
+    - xorg-libxext
+
+tests:
+  - script:
+      - if: osx
+        then: test -f $PREFIX/lib/libXxf86vm.dylib
+      - if: linux
+        then: test -f $PREFIX/lib/libXxf86vm.so
+      - if: win
+        then: if not exist %PREFIX%/Library/lib/libXxf86vm.dll.a exit /b 1
+      - if: win
+        then: if not exist %PREFIX%/Library/bin/msys-Xxf86vm-*.dll exit /b 1
+
+about:
+  homepage: https://www.x.org/
+  license: MIT
+  license_family: MIT
+  license_file: COPYING
+  summary: Xlib-based library for the XFree86-VidMode X extension
+  repository: https://cgit.freedesktop.org/xorg/lib/libXxf86vm
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: xorg-libxxf86vm
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xorg-libxxf86vm-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - hmaarrfk
+    - pkgw
+    - ehfd

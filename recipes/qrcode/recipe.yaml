@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "8.2"
+
+package:
+  name: qrcode
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/q/qrcode/qrcode-${{ version }}.tar.gz
+  sha256: 35c3f2a4172b33136ab9f6b3ef1c00260dd2f66f858f24d88418a015f446506c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+    - if: win
+      then:
+        - colorama
+
+tests:
+  - python:
+      imports:
+        - qrcode
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/lincolnloop/python-qrcode
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: QR Code image generator
+  description: |
+    QR Code image generator
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: qrcode
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: qrcode
+  cfe-purls:
+    - pkg:conda/qrcode@${{ version }}?channel=conda-forge
+    - pkg:pypi/qrcode@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/lincolnloop/python-qrcode
+  cfe-import-names: [qrcode]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/qrcode-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-8.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:40:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:40:35Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:37:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

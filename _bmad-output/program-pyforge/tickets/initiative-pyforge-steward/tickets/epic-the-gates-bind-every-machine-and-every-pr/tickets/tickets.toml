@@ -1,0 +1,63 @@
+# One [[entry]] per `### Story 155.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the detectors workflow blocks on the citation and hunk-survival verdicts"
+description = "the detectors workflow to red a pull request on a bare closure or a reverted hunk"
+verify = "a replay of each step's command against a fixture with a bare post-cutoff closure, and against the range `29ed526669..870b8c6437`, exits non-zero, and each exits 0 on this branch"
+covers = ["DOCTOR-CAP-102", "DOCTOR-CAP-29", "MARSHL-CAP-97"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts"
+notes = ["needs: doctor:77.1", "needs: doctor:77.2"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "the preflight scratch lands on disk and the session hook fails closed on a bad interpreter"
+description = "`steward init` to name a tmpfs temp dir and an interpreter the session hook cannot run on, and the preflight and the hook to fail safe on their own"
+verify = "`steward init` on a tmpfs `TMPDIR` reports `tmpdir-on-disk` not ok with an agent remedy, and a unit test shows the hook exiting 2 when `tomllib` cannot be imported"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-183"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter"
+
+[[entry]]
+id = 3
+type = "story"
+title = "cloud sessions install the git hooks and session check reports a missing one"
+description = "the attribution refusal and the pre-push preflight to run where I commit"
+verify = "a `steward session check` on a checkout without the hooks reports the `git-hooks` finding not ok, and one with all three reports it ok"
+covers = ["STEWRD-CAP-154"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one"
+
+[[entry]]
+id = 4
+type = "story"
+title = "a durable how-to says how a deferral burn-down runs"
+description = "one tracked page that says how the run is shaped and what each closure must prove"
+verify = "the page has its `docs/map.yaml` row with `sources:` and `verified:`, and `docs-currency-check` exits 0"
+covers = ["STEWRD-CAP-186", "DOCTOR-CAP-102", "DOCTOR-CAP-29", "DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs"
+notes = ["needs: doctor:77.1"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "a required-check ruleset and an admin-merge denial make the blocking steps bind"
+description = "a red required check to stop a merge, and no session to merge around it"
+verify = "the hook's tests deny `gh pr merge 1 --admin` and allow `gh pr merge 1 --merge`, the hook's matchers equal the 21 ids of `session_denials`, the rulesets check exits 0 on the tracked document and 1 on a fixture with no operator bypass, a check no workflow runs, or a check whose workflow filters `pull_request` by path, and `pr-preflight`'s lane selection still runs lint-types for a `src/shared/packa"
+covers = ["STEWRD-CAP-165", "SCRIBE-CAP-27"]
+after = ["155.1"]
+hitl = false
+risk = "low"
+v6_key = "155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind"

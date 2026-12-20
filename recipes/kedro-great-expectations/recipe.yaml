@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.0.1"
+
+package:
+  name: kedro-great-expectations
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/kedro-great-expectations/kedro_great_expectations-${{ version }}.tar.gz
+  sha256: a1fbbe14e03c705805bfa7103fa4b92e7c266959f0307d75a8978b492b6fd8fc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - kedro_great_expectations
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Kedro Integration with Great Expectations
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://pypi.org/project/kedro-great-expectations/
+  repository: https://github.com/deepyaman/kedro-great-expectations
+  documentation: https://github.com/deepyaman/kedro-great-expectations/blob/main/README.md
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-great-expectations
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-great-expectations
+  cfe-purls:
+    - pkg:conda/kedro-great-expectations@${{ version }}?channel=conda-forge
+    - pkg:pypi/kedro-great-expectations@${{ version }}
+  cfe-upstream-repo: https://github.com/deepyaman/kedro-great-expectations
+  cfe-upstream-homepage: https://pypi.org/project/kedro-great-expectations/
+  cfe-import-names: [kedro_great_expectations]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-great-expectations-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:40:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

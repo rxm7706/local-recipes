@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 1.11.4
+
+package:
+  name: python-blosc
+  version: ${{  version  }}
+
+source:
+  url: https://pypi.org/packages/source/b/blosc/blosc-${{  version  }}.tar.gz
+  sha256: e0b312d9554d3aea93c75af4ad70dfa8b815ef4fe2b658c313b2f27ed0f41d37
+
+build:
+  number: 1
+  skip:
+    - py<39
+  script:
+    - if: unix
+      then: export USE_SYSTEM_BLOSC=1
+    - if: win
+      then: set "USE_SYSTEM_BLOSC=1"
+    - ${{  PYTHON  }} -m pip install . -vv --no-deps --no-build-isolation
+    # When cross-compiling scikit-build will link to libpython.dylib which results
+    # in segfaults. Let's replace that with libc++
+    - if: build_platform != target_platform and osx
+      then: ${INSTALL_NAME_TOOL} -change @rpath/libpython${PY_VER}.dylib @rpath/libc++.1.dylib ${PREFIX}/lib/python${PY_VER}/site-packages/blosc/blosc_extension.cpython-${{  py  }}-darwin.so
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{  target_platform  }}
+    - ${{  compiler('c')  }}
+    - ${{  stdlib("c")  }}
+    - ${{  compiler('cxx')  }}
+    - cmake
+    - make
+  host:
+    - python
+    - pip
+    - blosc
+    - setuptools
+    - wheel
+    - scikit-build
+  run:
+    - python
+
+tests:
+  - script:
+      - pip check
+      - python -c "import blosc; blosc.print_versions()"
+      - python -c "import blosc; blosc.test()"
+    requirements:
+      run:
+        - pip
+        - numpy
+        - psutil
+  - python:
+      imports:
+        - blosc
+
+about:
+  homepage: https://github.com/Blosc/python-blosc
+  license_family: BSD
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+  repository: https://github.com/Blosc/python-blosc
+  documentation: http://python-blosc.blosc.org/
+  summary: A Python wrapper for the extremely fast Blosc compression library
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-blosc
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-blosc-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:38:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - FrancescElies
+    - ocefpaf

@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 4.0.0
+
+recipe:
+  name: mpdecimal
+  version: ${{  version  }}
+
+source:
+  url: https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-${{  version  }}.tar.gz
+  sha256: 942445c3245b22730fd41a67a7c5c231d11cb1b9936b9c0f76334fb7d0b4468c
+  patches:
+    - fix-dll-name.diff
+    - fix-win-arm64-config.diff
+
+build:
+  number: 2
+
+outputs:
+  - package:
+      name: libmpdec
+    build:
+      files:
+        - lib/libmpdec.so.*
+        - lib/libmpdec.*.dylib
+        - Library/bin/libmpdec-*.dll
+    requirements:
+      build:
+        - ${{  compiler('c')  }}
+        - ${{  stdlib('c')  }}
+    tests:
+      - script:
+          - if: linux
+            then: test -f ${PREFIX}/lib/libmpdec.so.4
+          - if: osx
+            then: test -f ${PREFIX}/lib/libmpdec.4.dylib
+          - if: win
+            then: if not exist %LIBRARY_BIN%\libmpdec-4.dll exit 1
+
+  - package:
+      name: libmpdecxx
+    build:
+      files:
+        - lib/libmpdec++.so.*
+        - lib/libmpdec++.*.dylib
+        - Library/bin/libmpdec++-*.dll
+    requirements:
+      build:
+        - ${{  compiler('cxx')  }}
+        - ${{  stdlib('c')  }}
+      host:
+        - ${{  pin_subpackage("libmpdec", exact=true)  }}
+      run:
+        - ${{  pin_subpackage("libmpdec", exact=true)  }}
+    tests:
+      - script:
+          - if: linux
+            then: test -f ${PREFIX}/lib/libmpdec++.so.4
+          - if: osx
+            then: test -f ${PREFIX}/lib/libmpdec++.4.dylib
+          - if: win
+            then: if not exist %LIBRARY_BIN%\libmpdec++-4.dll exit 1
+
+  - package:
+      name: libmpdec-devel
+    build:
+      files:
+        - lib/libmpdec.so
+        - lib/libmpdec.dylib
+        - lib/pkgconfig/libmpdec.pc
+        - include/mpdecimal.h
+        - Library/lib/mpdec.lib
+        - Library/include/mpdecimal.h
+    requirements:
+      run_exports:
+        - ${{  pin_subpackage("libmpdec")  }}
+      run:
+        - ${{  pin_subpackage("libmpdec", exact=true)  }}
+    tests:
+      - script:
+          - if: linux
+            then: test -f ${PREFIX}/lib/libmpdec.so
+          - if: osx
+            then: test -f ${PREFIX}/lib/libmpdec.dylib
+          - if: win
+            then: if not exist %LIBRARY_LIB%\mpdec.lib exit 1
+
+  - package:
+      name: libmpdecxx-devel
+    build:
+      files:
+        - lib/libmpdec++.so
+        - lib/libmpdec++.dylib
+        - lib/pkgconfig/libmpdec++.pc
+        - include/decimal.hh
+        - Library/lib/mpdec++.lib
+        - Library/include/decimal.hh
+    requirements:
+      run_exports:
+        - ${{  pin_subpackage("libmpdecxx")  }}
+      run:
+        - ${{  pin_subpackage("libmpdecxx", exact=true)  }}
+        - ${{  pin_subpackage("libmpdec-devel", exact=true)  }}
+    tests:
+      - script:
+          - if: linux
+            then: test -f ${PREFIX}/lib/libmpdec++.so
+          - if: osx
+            then: test -f ${PREFIX}/lib/libmpdec++.dylib
+          - if: win
+            then: if not exist %LIBRARY_LIB%\mpdec++.lib exit 1
+
+about:
+  homepage: https://www.bytereef.org/mpdecimal/index.html
+  summary: A package for correctly-rounded arbitrary precision decimal floating point arithmetic
+  license: BSD-2-Clause
+  license_file: COPYRIGHT.txt
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: mpdecimal
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mpdecimal-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:27:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - isuruf

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-sql-dashboard
+  version: "1.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django-sql-dashboard-${{ version }}.tar.gz
+  sha256: 7bc8ee6cb212d74147216e31ec392e29f5c16bdcb5cc8e76a3715f0d527713a9
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=3.0
+    - markdown
+    - bleach
+
+tests:
+  - python:
+      imports:
+        - django_sql_dashboard
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: Django app for building dashboards using raw SQL queries
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/simonw/django-sql-dashboard
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-sql-dashboard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-sql-dashboard
+  cfe-purls:
+    - pkg:conda/django-sql-dashboard@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-sql-dashboard@${{ version }}
+  cfe-upstream-repo: https://github.com/simonw/django-sql-dashboard
+  cfe-upstream-homepage: https://github.com/simonw/django-sql-dashboard
+  cfe-import-names: [django_sql_dashboard]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-sql-dashboard-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:57:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

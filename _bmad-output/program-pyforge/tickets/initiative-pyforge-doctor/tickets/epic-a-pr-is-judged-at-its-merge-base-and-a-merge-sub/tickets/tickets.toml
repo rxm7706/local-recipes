@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A PR is judged at its merge-base, and a merge subject names its station"
+description = "the PR #1465 fixture reports `ok` and a fixture branch that genuinely flips a `done` row to `backlog` still"
+verify = "the PR #1465 fixture reports `ok` and a fixture branch that genuinely flips a `done` row to `backlog` still"
+covers = ["DOCTOR-CAP-78"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-a-pr-is-judged-at-its-merge-base-and-a-merge-subject-names-its-station"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`ledger-direction` reads the station's rekey map"
+description = "`ledger-direction-check` on today's `main` reports no atlas `landed-but-unpromoted` row, the fixture with a map reports nothing and the same fixture without it reports the row (mutation test), and the exit-code domain `{0, 2, 130}` is untouched"
+verify = "`ledger-direction-check` on today's `main` reports no atlas `landed-but-unpromoted` row, the fixture with a map reports nothing and the same fixture without it reports the row (mutation test), and the exit-code domain `{0, 2, 130}` is untouched"
+covers = ["DOCTOR-CAP-79"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-2-ledger-direction-reads-the-stations-rekey-map"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A station's legacy-template history stays attributed after its template changes"
+description = "marshal `34-3` reads as merged and `story-status` on `main` reports no finding for it, a fixture where the bare subject names a key the querying station's ledger does not know still attributes nothing, the scoped form still attributes, and CAP-78's PR #1465 replay stays `ok`"
+verify = "marshal `34-3` reads as merged and `story-status` on `main` reports no finding for it, a fixture where the bare subject names a key the querying station's ledger does not know still attributes nothing, the scoped form still attributes, and CAP-78's PR #1465 replay stays `ok`"
+covers = ["DOCTOR-CAP-80"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-3-a-stations-legacy-template-history-stays-attributed"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A bare-form merge is attributed by the paths its diff touches"
+description = "`story-status` on `main` reports no finding for marshal `34-3`; a fixture where a bare `Merge 34-3 into main` diff touches only another station's paths attributes nothing to the querying station even though its ledger knows 34-3; a merge touching no station path attributes nothing; the scoped form still attributes; CAP-78's PR #1465 replay and CAP-79's rekey replay stay green"
+verify = "`story-status` on `main` reports no finding for marshal `34-3`; a fixture where a bare `Merge 34-3 into main` diff touches only another station's paths attributes nothing to the querying station even though its ledger knows 34-3; a merge touching no station path attributes nothing; the scoped form still attributes; CAP-78's PR #1465 replay and CAP-79's rekey replay stay green"
+covers = ["DOCTOR-CAP-80"]
+after = ["27.3"]
+hitl = false
+risk = "low"
+v6_key = "27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A rekey map translates only the merges that came before it"
+description = "`ledger-direction-check` on today's `main` reports no atlas `landed-but-unpromoted` row; a fixture whose post-map merge names a key the current ledger holds is `ok`; a fixture whose shift map holds `13-1 -> 12-1` and `12-1 -> 11-1` resolves a pre-map `13-1` merge to `12-1`, not `11-1`; Story 27.2's live 13-5 / 14-4 / 15-3 rows and its chained-maps fixture stay clean"
+verify = "`ledger-direction-check` on today's `main` reports no atlas `landed-but-unpromoted` row; a fixture whose post-map merge names a key the current ledger holds is `ok`; a fixture whose shift map holds `13-1 -> 12-1` and `12-1 -> 11-1` resolves a pre-map `13-1` merge to `12-1`, not `11-1`; Story 27.2's live 13-5 / 14-4 / 15-3 rows and its chained-maps fixture stay clean"
+covers = ["DOCTOR-CAP-79"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "27-6-a-rekey-map-translates-only-the-merges-that-came-before-it"

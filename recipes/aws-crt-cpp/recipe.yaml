@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.44.7"
+
+package:
+  name: aws-crt-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/aws-crt-cpp/archive/v${{ version }}.tar.gz
+  sha256: 3e107a0a2769a8dc1a25219d5b4b504d10d5a38bdd4cc41f02c042b270a33642
+  patches:
+    - patches/0001-use-C-style-for-including-inttypes-in-bin-mqtt5_cana.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - cmake
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - ninja
+  host:
+    - aws-c-common
+    - aws-c-cal
+    - aws-c-io
+    - aws-c-event-stream
+    - aws-c-http
+    - aws-c-auth
+    - aws-c-mqtt
+    - aws-c-s3
+    - aws-c-sdkutils
+  run_exports:
+    - ${{ pin_subpackage("aws-crt-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libaws-c-io${SHLIB_EXT}
+          - test -f $PREFIX/include/aws/io/io.h
+      - if: win
+        then:
+          - if not exist %LIBRARY_INC%\\aws\\io\\io.h exit 1
+          - if not exist %PREFIX%\\Library\\bin\\aws-c-io.dll exit 1
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: C++ wrapper around the aws-c-* libraries. Provides Cross-Platform Transport Protocols and SSL/TLS implementations for C++.
+  homepage: https://github.com/awslabs/aws-crt-cpp
+  repository: https://github.com/awslabs/aws-crt-cpp
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-crt-cpp
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-crt-cpp
+  cfe-purls:
+    - pkg:conda/aws-crt-cpp@${{ version }}?channel=conda-forge
+    - pkg:github/aws-crt-cpp@${{ version }}
+  cfe-upstream-repo: https://github.com/awslabs/aws-crt-cpp
+  cfe-upstream-homepage: https://github.com/awslabs/aws-crt-cpp
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-crt-cpp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:04:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,160 @@
+[
+  {
+    "source": "forward-dependency",
+    "check": "forward-dep",
+    "status": "fail",
+    "message": "pyforge-marshal/139.20 (\"marshal's skill and persona read v7\"): after=['139.1', '139.2', '139.3', '139.4', '139.5', '139.6', '139.7', '139.8', '139.9', '139.10', '139.11', '139.12', '139.13', '139.14', '139.15', '139.16', '139.17', '139.18', '139.19', '139.21', '139.22'] waits on 139.21 (planned), 139.22 (planned), later in build order and not done, but the entry reads 'planned' (actionable). tickets.py counts an in-review or built prerequisite as met, so the entry can be picked before its prerequisite lands. Mark it `blocked` (`tickets.py mark`), or move the prerequisite before it in build order.",
+    "evidence": {
+      "station": "pyforge-marshal",
+      "story": "139.20",
+      "v6_key": "139-20-marshal-s-skill-and-persona-read-v7",
+      "deps": [
+        "139.1",
+        "139.2",
+        "139.3",
+        "139.4",
+        "139.5",
+        "139.6",
+        "139.7",
+        "139.8",
+        "139.9",
+        "139.10",
+        "139.11",
+        "139.12",
+        "139.13",
+        "139.14",
+        "139.15",
+        "139.16",
+        "139.17",
+        "139.18",
+        "139.19",
+        "139.21",
+        "139.22"
+      ],
+      "forward": [
+        "139.21",
+        "139.22"
+      ],
+      "forward_epics": [
+        "139"
+      ],
+      "ledger_status": "planned"
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "forward-dep",
+    "status": "fail",
+    "message": "pyforge-doctor/83.12 (\"Doctor's contract, skill and pages say what the so\"): after=['83.2', '83.3', '83.4', '83.5', '83.6', '83.7', '83.8', '83.9', '83.10', '83.11', '83.13', '83.14'] waits on 83.13 (planned), 83.14 (planned), later in build order and not done, but the entry reads 'planned' (actionable). tickets.py counts an in-review or built prerequisite as met, so the entry can be picked before its prerequisite lands. Mark it `blocked` (`tickets.py mark`), or move the prerequisite before it in build order.",
+    "evidence": {
+      "station": "pyforge-doctor",
+      "story": "83.12",
+      "v6_key": "83-12-doctor-s-contract-skill-and-pages-say-what-the-sources-read-and-the-guard-s-baseline-is-empty",
+      "deps": [
+        "83.2",
+        "83.3",
+        "83.4",
+        "83.5",
+        "83.6",
+        "83.7",
+        "83.8",
+        "83.9",
+        "83.10",
+        "83.11",
+        "83.13",
+        "83.14"
+      ],
+      "forward": [
+        "83.13",
+        "83.14"
+      ],
+      "forward_epics": [
+        "83"
+      ],
+      "ledger_status": "planned"
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "forward-dep",
+    "status": "fail",
+    "message": "pyforge-steward/109.4 ('The teammate CLI bmp shares the catalog engine'): after=['109.3', '109.5'] waits on 109.5 (in-progress), later in build order and not done, but the entry reads 'backlog' (actionable). tickets.py counts an in-review or built prerequisite as met, so the entry can be picked before its prerequisite lands. Mark it `blocked` (`tickets.py mark`), or move the prerequisite before it in build order.",
+    "evidence": {
+      "station": "pyforge-steward",
+      "story": "109.4",
+      "v6_key": "109-4-the-teammate-cli-bmp-shares-the-catalog-engine",
+      "deps": [
+        "109.3",
+        "109.5"
+      ],
+      "forward": [
+        "109.5"
+      ],
+      "forward_epics": [
+        "109"
+      ],
+      "ledger_status": "backlog"
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "forward-dep",
+    "status": "fail",
+    "message": "pyforge-steward/165.9 ('the cutover has an order, and the way back is run '): after=['164.6', '164.7', '164.8', '164.10', '164.11', '164.12', '164.13', '165.2', '165.3', '165.6', '165.7', '165.8', '165.10', '165.11', '165.12', '165.13'] waits on 165.10 (planned), 165.11 (planned), 165.12 (planned), 165.13 (planned), later in build order and not done, but the entry reads 'planned' (actionable). tickets.py counts an in-review or built prerequisite as met, so the entry can be picked before its prerequisite lands. Mark it `blocked` (`tickets.py mark`), or move the prerequisite before it in build order.",
+    "evidence": {
+      "station": "pyforge-steward",
+      "story": "165.9",
+      "v6_key": "165-9-the-cutover-has-an-order-and-the-way-back-is-run-before-the-merge",
+      "deps": [
+        "164.6",
+        "164.7",
+        "164.8",
+        "164.10",
+        "164.11",
+        "164.12",
+        "164.13",
+        "165.2",
+        "165.3",
+        "165.6",
+        "165.7",
+        "165.8",
+        "165.10",
+        "165.11",
+        "165.12",
+        "165.13"
+      ],
+      "forward": [
+        "165.10",
+        "165.11",
+        "165.12",
+        "165.13"
+      ],
+      "forward_epics": [
+        "165"
+      ],
+      "ledger_status": "planned"
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "no-dispatch",
+    "status": "ok",
+    "message": "pyforge-warden: 0 of 103 entries are actionable \u2014 nothing can be dispatched early. NOT a parse-cleanliness claim.",
+    "evidence": {
+      "station": "pyforge-warden",
+      "ledger_stories": 103
+    }
+  },
+  {
+    "source": "forward-dependency",
+    "check": "coverage",
+    "status": "ok",
+    "message": "forward-dependency coverage: 7 measured, 0 partial, 1 no-dispatch, 0 unmeasured \u2014 'no-dispatch' and 'unmeasured' assert nothing about Deps parse-cleanliness.",
+    "evidence": {
+      "measured": 7,
+      "partial": 0,
+      "no_dispatch": 1,
+      "unmeasured": 0
+    }
+  }
+]

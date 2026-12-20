@@ -1,0 +1,127 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One command reports the whole pipeline's truth"
+description = "one command reports upstream latest (npm AND"
+verify = "one command reports upstream latest (npm AND"
+covers = ["STEWRD-CAP-21"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-one-command-reports-the-whole-pipelines-truth"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One command advances a stale package end-to-end"
+description = "one command chains autotick"
+verify = "one command chains autotick"
+covers = ["STEWRD-CAP-22"]
+after = ["15.1"]
+hitl = false
+risk = "low"
+v6_key = "15-2-one-command-advances-a-stale-package-end-to-end"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Five modules wire through the provisioning verb"
+description = "tea, cis, utility-skills, and manticore join (their conda"
+verify = "tea, cis, utility-skills, and manticore join (their conda"
+covers = ["STEWRD-CAP-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-3-five-modules-wire-through-the-provisioning-verb"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The upgrade gate spot-checks one native path per class"
+description = "the verification gate exercises ≥1"
+verify = "the verification gate exercises ≥1"
+covers = ["STEWRD-CAP-24"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-4-the-upgrade-gate-spot-checks-one-native-path-per-class"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The cluster bring-up is documented, reproducible, and key-disciplined"
+description = "the documented flow reaches cluster Running + `oc` authenticated + the"
+verify = "the documented flow reaches cluster Running + `oc` authenticated + the"
+covers = ["STEWRD-CAP-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-the-cluster-bring-up-is-documented-reproducible-and-key-disciplined"
+notes = ["v6 Story 12.4 sits under v6 Epic 15"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "The DB-GPT sidecar joins the chart"
+description = "the chart renders a sidecar"
+verify = "the chart renders a sidecar"
+covers = ["STEWRD-CAP-63"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-5-the-db-gpt-sidecar-joins-the-chart"
+notes = ["v6 Story 12.5 sits under v6 Epic 15"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Redis is hardened, still ephemeral"
+description = "AUTH arrives via an `existingSecret` key"
+verify = "AUTH arrives via an `existingSecret` key"
+covers = ["STEWRD-CAP-64"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-6-redis-is-hardened-still-ephemeral"
+notes = ["v6 Story 12.6 sits under v6 Epic 15"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "The 12.1 Tier-3 items are verified on the live cluster"
+description = "the four"
+verify = "the four"
+covers = ["STEWRD-CAP-65"]
+after = ["15.5", "15.6", "15.7"]
+hitl = false
+risk = "low"
+v6_key = "12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster"
+notes = ["v6 Story 12.7 sits under v6 Epic 15"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "GitHub Projects V2 lands in github_metrics via dlt"
+description = "a custom dlt GraphQL source (no verified source covers Projects V2;"
+verify = "a custom dlt GraphQL source (no verified source covers Projects V2;"
+covers = ["STEWRD-CAP-66"]
+after = ["15.5"]
+hitl = false
+risk = "low"
+v6_key = "12-8-github-projects-v2-lands-in-github-metrics-via-dlt"
+notes = ["v6 Story 12.8 sits under v6 Epic 15"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "OCP as a portability profile"
+description = "an optional Platform CI job (`ocp-portability-smoke`, default off) pushes the shared"
+verify = "an optional Platform CI job (`ocp-portability-smoke`, default off) pushes the shared"
+covers = ["STEWRD-CAP-78", "STEWRD-CAP-79", "STEWRD-CAP-80", "STEWRD-CAP-103"]
+after = ["12.1", "12.2"]
+hitl = false
+risk = "low"
+v6_key = "12-9-ocp-as-a-portability-profile"
+notes = ["v6 Story 12.9 sits under v6 Epic 15"]

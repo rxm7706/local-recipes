@@ -1,0 +1,51 @@
+{% set name = "rise" %}
+{% set version = "5.7.1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/rise-{{ version }}.tar.gz
+  sha256: 641db777cb907bf5e6dc053098d7fd213813fa9a946542e52b900eb7095289a6
+
+build:
+  number: 5
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - notebook >=6.0,<7.0
+  run:
+    - python >={{ python_min }}
+    - notebook >=6.0,<7.0
+
+test:
+  imports:
+    - rise
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/damianavila/RISE
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE.md
+  summary: 'RISE: Live Reveal.js Jupyter/IPython Slideshow Extension'
+  description: Reveal.js - Jupyter/IPython Slideshow Extension, also known as live_reveal. Quickly turn your Jupyter Notebooks into a live presentation.
+  doc_url: http://rise.readthedocs.io
+  dev_url: https://github.com/damianavila/RISE
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - sannykr
+    - damianavila
+    - parmentelat
+    - rxm7706

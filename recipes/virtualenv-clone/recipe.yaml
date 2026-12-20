@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.7"
+
+package:
+  name: virtualenv-clone
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/v/virtualenv-clone/virtualenv-clone-${{ version }}.tar.gz
+  sha256: 418ee935c36152f8f153c79824bb93eaf6f0f7984bae31d3f48f350b9183501a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - virtualenv-clone
+
+tests:
+  - python:
+      imports: []
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/edwardgeorge/virtualenv-clone
+  license: MIT
+  license_file: LICENSE
+  summary: script to clone virtualenvs.
+  description: |
+    script to clone virtualenvs.
+
+extra:
+  recipe-maintainers:
+    - holgern
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: virtualenv-clone
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: virtualenv-clone
+  cfe-purls:
+    - pkg:conda/virtualenv-clone@${{ version }}?channel=conda-forge
+    - pkg:pypi/virtualenv-clone@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/edwardgeorge/virtualenv-clone
+  cfe-import-names: [virtualenv_clone]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/virtualenv-clone-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.5.7
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T07:07:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:07:29Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['virtualenv-clone']
+####

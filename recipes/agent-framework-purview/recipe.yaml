@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0b260521"
+
+package:
+  name: agent-framework-purview
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/agent-framework-purview/agent_framework_purview-${{ version }}.tar.gz
+  sha256: d7aa309c1a22e15e71a6317b2ae261257fe7df01741ee0b9e6d363390bfea66d
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core <4.0,>=3.9
+  run:
+    - python >=${{ python_min }}
+    - agent-framework-core <2,>=1.6.0
+    - azure-core <2,>=1.30.0
+    - httpx <0.29,>=0.27.0
+
+tests:
+  - python:
+      imports:
+        - agent_framework_purview
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: |
+    Microsoft Purview (Graph dataSecurityAndGovernance) integration for Microsoft Agent Framework.
+  homepage: https://pypi.org/project/agent-framework-purview/
+  repository: https://github.com/microsoft/agent-framework
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: agent-framework-purview
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: agent-framework-purview
+  cfe-purls:
+    - pkg:conda/agent-framework-purview@${{ version }}?channel=conda-forge
+    - pkg:pypi/agent-framework-purview@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/agent-framework
+  cfe-upstream-homepage: https://pypi.org/project/agent-framework-purview/
+  cfe-import-names: [agent_framework_purview]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

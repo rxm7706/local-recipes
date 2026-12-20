@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Retired skill IDs are purged and guarded"
+description = "no retired ID survives in live docs, seed"
+verify = "no retired ID survives in live docs, seed"
+covers = ["MARSHL-CAP-33"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-retired-skill-ids-are-purged-and-guarded"
+
+[[entry]]
+id = 2
+type = "story"
+title = "bmad-loop's repo skills match the installed package"
+description = "a diff-reviewed refresh lands and `bmad-loop validate` stays clean across all 8"
+verify = "a diff-reviewed refresh lands and `bmad-loop validate` stays clean across all 8"
+covers = ["MARSHL-CAP-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-2-bmad-loops-repo-skills-match-the-installed-package"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every spec folder accepts a 6.11 bmad-spec update"
+description = "each gains"
+verify = "each gains"
+covers = ["MARSHL-CAP-35"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-3-every-spec-folder-accepts-a-6-11-bmad-spec-update"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The 0.10/0.11 policy knobs are governable"
+description = "each flows through the"
+verify = "each flows through the"
+covers = ["MARSHL-CAP-36"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-4-the-0-10-0-11-policy-knobs-are-governable"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Marshal speaks the 0.11 status vocabulary"
+description = "each is named where operators look (`marshal status`,"
+verify = "each is named where operators look (`marshal status`,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-5-marshal-speaks-the-0-11-status-vocabulary"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A hand-driven run's deferrals reach the ledger unaided"
+description = "the pipeline ingests it into the tracked ledger without a"
+verify = "the pipeline ingests it into the tracked ledger without a"
+covers = ["MARSHL-CAP-38"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-6-a-hand-driven-runs-deferrals-reach-the-ledger-unaided"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The factory's living docs are re-grounded, with a named owner"
+description = "`architecture-bmad-infra.md` describes the"
+verify = "`architecture-bmad-infra.md` describes the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-7-the-factorys-living-docs-are-re-grounded-with-a-named-owner"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The living factory docs are re-grounded and the drift baseline is stamped after the reconcile"
+description = "them re-grounded against what the conda-forge-expert skill shipped since the 2026-10-04 baseline, and the baseline stamped only after that"
+verify = "`pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line, and `detectors-ci` exits 0 with no warning on its `bmad-drift` row"
+covers = ["MARSHL-CAP-39"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-stamped-after-the-reconcile"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The living factory docs follow conda-forge-expert v8.109.0"
+description = "the CFE MINOR that steward Story 100.15's retro shipped reflected in them, and the drift baseline stamped after that"
+verify = "`pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line"
+covers = ["MARSHL-CAP-39"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The epics file's frontmatter counts match its epics and stories"
+description = "the `epicCount` and `storyCount` fields the file calls its up-to-date totals to equal its headings"
+verify = "`epicCount` and `storyCount` equal the headings and the ledger's `epic-N` and story keys, and `chain_currency_sweep_check.py --project pyforge-marshal` exits 0"
+covers = ["MARSHL-CAP-39"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories"

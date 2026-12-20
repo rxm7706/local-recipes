@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.10.0"
+
+package:
+  name: git-pkgs-licenses
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/git-pkgs/licenses/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 7470d2eadee94735bfa0aa0dc7f061ac9696dad7988e2159e0e72f9dd353a771
+  - url: https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/CC-BY-4.0.txt
+    sha256: d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744
+    file_name: LICENSE-CC-BY-4.0.txt
+
+build:
+  number: 0
+  script:
+    - go-licenses save ./cmd/licenses --save_path library_licenses
+    - if: unix
+      then:
+        - go build -v -o ${{ PREFIX }}/bin/licenses -ldflags="-s -w -X main.version=${{ version }}" ./cmd/licenses
+      else:
+        - go build -v -o %PREFIX%\bin\licenses.exe -ldflags="-s -w -X main.version=${{ version }}" ./cmd/licenses
+
+requirements:
+  build:
+    - ${{ compiler('go-nocgo') }}
+    - go-licenses
+
+tests:
+  - script:
+      - licenses -version
+  - package_contents:
+      strict: true
+      bin:
+        - licenses
+
+about:
+  homepage: https://github.com/git-pkgs/licenses
+  repository: https://github.com/git-pkgs/licenses
+  license: MIT AND CC-BY-4.0 AND Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+    - LICENSE-CC-BY-4.0.txt
+    - library_licenses/
+  summary: Fast license detection and repository scanning against ScanCode's rule corpus
+  description: |
+    licenses detects the license of a file or a whole repository by matching
+    its text against the ScanCode rule corpus, which ships embedded so no
+    network access or external data directory is needed. It reports SPDX
+    identifiers with the matched text and evidence, and is usable as a Go
+    library or from the command line.
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: git-pkgs-licenses
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/git-pkgs-licenses-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:48:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - killua156

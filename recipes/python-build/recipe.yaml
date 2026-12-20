@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.1"
+
+package:
+  name: python-build
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-build/python-build-${{ version }}.tar.gz
+  sha256: 51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - flit-core
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - colorama
+    - importlib-metadata
+    - packaging
+    - pyproject-hooks
+    - tomli
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - python_build
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: UNKNOWN
+  license: MIT
+  license_file: LICENSE
+  summary: Tool to download and build python based upon pyenv.
+  description: |
+    Tool to download and build python based upon pyenv.
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - henryiii
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-build
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-build
+  cfe-purls:
+    - pkg:conda/python-build@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-build@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: UNKNOWN
+  cfe-import-names: [python_build]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-build-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - version-update-to-0.2.13
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:33:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:48:23Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +flit-core -setuptools; run +colorama +importlib-metadata +packaging +pyproject-hooks +tomli)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +flit-core -setuptools; run +colorama +importlib-metadata +packaging +pyproject-hooks +tomli)
+####

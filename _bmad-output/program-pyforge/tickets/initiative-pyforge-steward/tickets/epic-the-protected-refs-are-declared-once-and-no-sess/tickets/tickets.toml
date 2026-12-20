@@ -1,0 +1,109 @@
+# One [[entry]] per `### Story 85.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The session hook refuses deleting protected branches and loop homes"
+description = "the session hook to refuse deleting a `loop/`, `attempt-preserve/` or `main` branch and removing a loop home"
+verify = "it denies with the `protected-ref-deletion` reason naming the sanctioned form"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-1-the-session-hook-refuses-deleting-protected-branches-and-loop-homes"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The protected-ref list is declared once and the live rulesets are proven to match it"
+description = "a ruleset document rendered from the roster and a runtime check that the live rulesets match it"
+verify = "it exits 0 when they match, 1 naming each missing or extra pattern, rule (`deletion`, `update`, `non_fast_forward`, `creation`) or bypass actor, and 2 when `gh api rate_limit` shows no authenticated quota or any call fails, never passing"
+covers = ["STEWRD-CAP-165"]
+after = ["85.1"]
+hitl = false
+risk = "low"
+v6_key = "85-2-the-protected-ref-list-is-declared-once-and-the-live-rulesets-are-proven-to-match-it"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The pre-push gate skips a push it can prove carries only preserve or archive tags"
+description = "the pre-push gate to skip a push it can prove is tag-only under `preserve/` or `archive/`, journaled"
+verify = "it skips the preflight and journals the refs and shas"
+covers = ["STEWRD-CAP-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-3-the-pre-push-gate-skips-a-push-it-can-prove-carries-only-preserve-or-archive-tags"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The hook denies every protected-ref deletion and any deletion that orphans commits"
+description = "the session hook to deny every deletion form for a listed ref, and any branch or tag deletion whose commits no other ref reaches"
+verify = "it denies with the widened `protected-ref-deletion` reason"
+covers = ["STEWRD-CAP-165"]
+after = ["85.1"]
+hitl = false
+risk = "low"
+v6_key = "85-4-the-hook-denies-every-protected-ref-deletion-and-any-deletion-that-orphans-commits"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Workspace clean parks unlanded commits as a preserve tag before removing the worktree"
+description = "`workspace clean` to tag them under `preserve/` before it removes the worktree"
+verify = "a local `preserve/<slug>/<N.M>/workspace-<sha8>` (or `preserve/unbound/workspace-<sha8>`) tag exists first and the result names it; its push goes through the content gate or is reported as debt"
+covers = ["STEWRD-CAP-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Every command a session denial names as the sanctioned form exists"
+description = "every `session_denials` reason to name only commands that exist, with a test over the roster that proves it"
+verify = "every repo-owned command a reason names in backticks resolves: a `python scripts/<x>.py` or `uv run _bmad/scripts/<x>.py` path exists and its parser accepts every flag the reason names; a `pixi run -e <env> <task>` names an environment and a task `pixi.toml` declares; a `pyforge <station> …` form names a verb path that station's parser accepts; a placeholder (`<branch>`, `{task}`) stands for an ar"
+covers = ["STEWRD-CAP-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-6-every-command-a-session-denial-names-as-the-sanctioned-form-exists"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The session-denial form check never stamps the real spec-surface baseline"
+description = "the check to decide whether a script's parser accepts the argv without running the script's body"
+verify = "it runs a `sys.executable -c` bootstrap that wraps argparse's parse entry points with a depth counter, runs the script with `runpy.run_path(script, run_name=\"__main__\")`, `sys.argv = [script, *argv]` and the script's directory on `sys.path`, and ends the process with exit 0 when the outermost parse succeeds, before any of the script's body runs; a rejection still prints `unrecognized arguments` or"
+covers = ["STEWRD-CAP-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-7-the-session-denial-form-check-never-stamps-the-real-spec-surface-baseline"
+
+[[entry]]
+id = 8
+type = "story"
+title = "An agent session never writes outside this repository"
+description = "the session hook to deny every push, PR, issue, fork, API write, submission or upload aimed outside `rxm7706/local-recipes`, naming what stays open"
+verify = "the hook denies it with one of four new reasons (`outward-git-push`, `outward-github-write`, `outward-package-submission`, `outward-mcp-submission`)"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-8-an-agent-session-never-writes-outside-this-repository"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The session hook reads its denial roster from its own tree"
+description = "the session hook to read `docs/governance/guild-roster.json` from the tree the hook script lives in, not from the tree of the tool call's cwd"
+verify = "both roster reads take the hook's own tree (`Path(__file__).resolve().parents[2]`, the root `_hook_install_repo_root()` at `:1126` names), so the hook decides from its own"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-9-the-session-hook-reads-its-denial-roster-from-its-own-tree"

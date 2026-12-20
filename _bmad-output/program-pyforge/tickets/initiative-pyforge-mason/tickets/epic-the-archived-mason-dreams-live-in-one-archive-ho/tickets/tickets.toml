@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's twelve archived Dreams leave the live tree"
+description = "mason's 12 archived satellite Dreams to live under `archive/docs/dreams/<same name>`, each with its whole body verbatim in `docs/dreams/pyforge-mason.md`"
+verify = "`fold-complete` reads each of the 12 as a complete fold and no mason Dream in `docs/dreams/` reads `status: archived`; every live pointer that named a moved file names its archive path"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-mason-s-twelve-archived-dreams-leave-the-live-tree"

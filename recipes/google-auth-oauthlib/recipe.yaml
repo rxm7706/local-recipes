@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.0"
+
+package:
+  name: google-auth-oauthlib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/fc/57/8955d928f3279af1d66e064130ae401b986f93e592fb19144c321fe3533a/google_auth_oauthlib-1.6.0.tar.gz
+  sha256: 654fa95d015fd3968167fcb10251759b2becf07afde10f4c5fd33f09661e66b3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - click
+    - python >=${{ python_min }}
+    - google-auth !=2.43.0,!=2.44.0,!=2.45.0,<3.0.0,>=2.15.0
+    - requests-oauthlib >=0.7.0
+
+tests:
+  - python:
+      imports:
+        - google_auth_oauthlib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth-oauthlib
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Authentication Library
+  description: |
+    Google Authentication Library
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - cpcloud
+    - jreback
+    - parthea
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-auth-oauthlib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-auth-oauthlib
+  cfe-purls:
+    - pkg:conda/google-auth-oauthlib@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-auth-oauthlib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth-oauthlib
+  cfe-import-names: [google_auth_oauthlib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-auth-oauthlib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.4.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:52:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:53:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:40:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +click)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +click)
+####

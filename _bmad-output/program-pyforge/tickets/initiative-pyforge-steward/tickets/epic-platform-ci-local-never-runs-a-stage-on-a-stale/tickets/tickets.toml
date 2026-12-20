@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 96.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`platform-ci-local` never runs a stage on a stale env"
+description = "every run to sync each env its stages use to the checkout's `pixi.lock` before anything starts"
+verify = "after it takes the lock and before any service or stage starts, it runs `pixi install --frozen --manifest-path \"$ROOT/pixi.toml\" -e <env>` once for each env its stages use (`test`: `platform-ci-test`, `platform-dev`; `images`: none; `container`: `platform-dev`; `promotion`: `platform-ci-test`, `pyforge-warden`), with the lock's descriptor closed and each install's output in a log under the work di"
+covers = ["STEWRD-CAP-152"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "96-1-platform-ci-local-never-runs-a-stage-on-a-stale-env"

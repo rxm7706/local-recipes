@@ -1,0 +1,145 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`deck-trio` derives the Infographic head from the standalone"
+description = "the head's body is byte-identical to the standalone's modulo those three mechanical differences, it renders, and a second run changes nothing"
+verify = "the head's body is byte-identical to the standalone's modulo those three mechanical differences, it renders, and a second run changes nothing"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-deck-trio-derives-the-infographic-head-from-the-standalone"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`deck-trio` derives the Infographic Deck from the standalone"
+description = "the slide count equals the standalone's numbered-section count plus its act bands, every slide carries a `data-label`, the file renders, and a second run changes nothing"
+verify = "the slide count equals the standalone's numbered-section count plus its act bands, every slide carries a `data-label`, the file renders, and a second run changes nothing"
+covers = []
+after = ["21.1"]
+hitl = false
+risk = "low"
+v6_key = "21-2-deck-trio-derives-the-infographic-deck-from-the-standalone"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`deck-facts` refreshes every marked surface, not just the poster"
+description = "one `--refresh` after a tracked ledger changes leaves every surface at 0 `mismatch`, `--check` names the surface on every finding, and a deck whose extra surfaces carry no marks behaves exactly as today"
+verify = "one `--refresh` after a tracked ledger changes leaves every surface at 0 `mismatch`, `--check` names the surface on every finding, and a deck whose extra surfaces carry no marks behaves exactly as today"
+covers = ["HERALD-CAP-21", "HERALD-CAP-32"]
+after = ["21.1", "21.2"]
+hitl = false
+risk = "low"
+v6_key = "21-3-deck-facts-refreshes-every-marked-surface-not-just-the-poster"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The ten decks' trios re-derived, refreshed and pushed"
+description = "every head and Infographic Deck matches its standalone, every surface reports 0 `mismatch`, each README records the new etags, and no README says \"standalone ahead\""
+verify = "every head and Infographic Deck matches its standalone, every surface reports 0 `mismatch`, each README records the new etags, and no README says \"standalone ahead\""
+covers = ["HERALD-CAP-21"]
+after = ["21.1", "21.2", "21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-4-the-ten-decks-trios-re-derived-refreshed-and-pushed"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The exec summaries and the export set follow the same ledger"
+description = "all six companions per deck are current and dated the rebuild day, and `deck-facts <slug> --check` reports the exec summary and marp surfaces clean"
+verify = "all six companions per deck are current and dated the rebuild day, and `deck-facts <slug> --check` reports the exec summary and marp surfaces clean"
+covers = ["HERALD-CAP-22"]
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-5-the-exec-summaries-and-the-export-set-follow-the-same-ledger"
+
+[[entry]]
+id = 6
+type = "story"
+title = "unity-data-stack rebuilt to the standard"
+description = "it meets every floor, reports 0 unmarked / 0 mismatch, renders clean at 1240 px, and is pushed and read back byte-identical"
+verify = "it meets every floor, reports 0 unmarked / 0 mismatch, renders clean at 1240 px, and is pushed and read back byte-identical"
+covers = []
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-6-unity-data-stack-rebuilt-to-the-standard"
+
+[[entry]]
+id = 7
+type = "story"
+title = "wasm-analytics-stack rebuilt to the standard"
+description = "wasm-analytics-stack rebuilt to the standard"
+verify = "see the plan's criteria"
+covers = []
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-7-wasm-analytics-stack-rebuilt-to-the-standard"
+
+[[entry]]
+id = 8
+type = "story"
+title = "deckcraft rebuilt to the standard"
+description = "deckcraft rebuilt to the standard"
+verify = "see the plan's criteria"
+covers = []
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-8-deckcraft-rebuilt-to-the-standard"
+
+[[entry]]
+id = 9
+type = "story"
+title = "presenton-pixi-image rebuilt to the standard"
+description = "presenton-pixi-image rebuilt to the standard"
+verify = "see the plan's criteria"
+covers = []
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-9-presenton-pixi-image-rebuilt-to-the-standard"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The registry sees all fourteen decks"
+description = "`herald deck status --repo-root .` reports all fourteen decks linked with their project ids, and a fresh clone reproduces it from the READMEs alone"
+verify = "`herald deck status --repo-root .` reports all fourteen decks linked with their project ids, and a fresh clone reproduces it from the READMEs alone"
+covers = []
+after = ["21.6", "21.7", "21.8", "21.9"]
+hitl = false
+risk = "low"
+v6_key = "21-10-the-registry-sees-all-fourteen-decks"
+
+[[entry]]
+id = 11
+type = "story"
+title = "One deck proves the Design loop end to end"
+description = "git holds the improved bytes, the read-back is byte-identical, the README records the etag and the date, and `deck-facts <slug> --check` still reports 0 `mismatch` (the visual pass must not break a mark)"
+verify = "git holds the improved bytes, the read-back is byte-identical, the README records the etag and the date, and `deck-facts <slug> --check` still reports 0 `mismatch` (the visual pass must not break a mark)"
+covers = []
+after = ["21.4"]
+hitl = false
+risk = "low"
+v6_key = "21-11-one-deck-proves-the-design-loop-end-to-end"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The transport speaks the `mcp` SDK it actually has pinned"
+description = "the reproducer import no longer fails, a real `herald deck push` against a live Design project round-trips (push, then read back byte-identical), and `deck-facts <slug> --check` reports 0 `mismatch` afterward"
+verify = "the reproducer import no longer fails, a real `herald deck push` against a live Design project round-trips (push, then read back byte-identical), and `deck-facts <slug> --check` reports 0 `mismatch` afterward"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-12-the-transport-speaks-the-mcp-sdk-it-actually-has-pinned"

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: msal_extensions
+  version: "1.3.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/AzureAD/microsoft-authentication-extensions-for-python/archive/${{ version }}.tar.gz
+  sha256: 4fd784f391e19a56d1f86c2288f878fb00b2f9e8658b6396dea5eea6baace58b
+
+build:
+  number: 1
+  skip: match(python, "<3.9")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+    - if: not win
+      then: libsecret
+    - msal >=1.29,<2
+    - portalocker >=1.6,<4
+    - if: not win
+      then: pygobject >=3,<4
+
+tests:
+  - python:
+      imports:
+        - msal_extensions
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Microsoft Authentication extensions for MSAL.Python
+  description: |
+    Microsoft Authentication extensions for MSAL.Python
+  homepage: https://github.com/AzureAD/microsoft-authentication-extensions-for-python
+  repository: https://github.com/AzureAD/microsoft-authentication-extensions-for-python
+  documentation: https://github.com/AzureAD/microsoft-authentication-extensions-for-python
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - roederja
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: msal_extensions
+  cfe-upstream-registry: github
+  cfe-upstream-name: microsoft-authentication-extensions-for-python
+  cfe-purls:
+    - pkg:conda/msal_extensions@${{ version }}?channel=conda-forge
+    - pkg:github/microsoft-authentication-extensions-for-python@${{ version }}
+  cfe-upstream-repo: https://github.com/AzureAD/microsoft-authentication-extensions-for-python
+  cfe-upstream-homepage: https://github.com/AzureAD/microsoft-authentication-extensions-for-python
+  cfe-import-names: [msal_extensions]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/msal_extensions-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:05:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

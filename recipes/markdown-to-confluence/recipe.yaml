@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.6.6
+
+package:
+  name: markdown-to-confluence
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/markdown-to-confluence/markdown_to_confluence-${{ version }}.tar.gz
+  sha256: ab8e791be7b6c674d711b8cf49d543480d3a57938509543332409010b39fba53
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - md2conf = md2conf.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=80.0
+    - pip
+  run:
+    - python >=${{ python_min }},<4
+    - cattrs >=26.1
+    - lxml >=6.1
+    - markdown >=3.10
+    - orjson >=3.11
+    - pymdown-extensions >=11.0
+    - pyyaml >=6.0
+    - requests >=2.34
+    - truststore >=0.10
+    - typing_extensions >=4.16
+    - pathspec >=1.1
+  run_constraints:
+    - matplotlib >=3.10
+
+tests:
+  - python:
+      imports:
+        - md2conf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - md2conf --help
+
+about:
+  summary: Publish Markdown files to Confluence wiki
+  homepage: https://github.com/hunyadi/md2conf
+  repository: https://github.com/hunyadi/md2conf
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: markdown-to-confluence
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: markdown-to-confluence
+  cfe-purls:
+    - pkg:conda/markdown-to-confluence@${{ version }}?channel=conda-forge
+    - pkg:pypi/markdown-to-confluence@${{ version }}
+  cfe-upstream-repo: https://github.com/hunyadi/md2conf
+  cfe-upstream-homepage: https://github.com/hunyadi/md2conf
+  cfe-import-names: [md2conf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/markdown-to-confluence-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-0.6.1]
+  cfe-last-checked: 2026-12-13T22:05:25Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:05:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 refresh_wave A-W19-1: refreshed 0.6.4 -> 0.6.5
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.6.5 -> 0.6.6
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Register GraphStore as CAP-18 plugins"
+description = "`FlatFileGraphStore` (and the Epic 28 PG driver) as plugins on the shared contract"
+verify = "today's flat-file backend is the default plugin"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-register-graphstore-as-cap-18-plugins"

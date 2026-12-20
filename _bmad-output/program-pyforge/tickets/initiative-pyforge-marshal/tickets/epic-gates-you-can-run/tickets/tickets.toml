@@ -1,0 +1,98 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Standalone verify-command runner, project-scoped"
+description = "to run this project's gates without a loop in flight"
+verify = "each command runs and pass/fail is reported per command with captured output"
+covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44"]
+after = ["1.1", "1.3"]
+hitl = false
+risk = "low"
+v6_key = "2-1-standalone-verify-command-runner-project-scoped"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Verdict aggregation that never false-greens"
+description = "any check that cannot reach a definite pass to be a failure"
+verify = "it is the maximum over emitted findings' classifications plus the command-declared floor, and no module assigns a verdict directly (AD-31)"
+covers = ["MARSHL-REQ-49"]
+after = ["2.1"]
+hitl = false
+risk = "low"
+v6_key = "2-2-verdict-aggregation-that-never-false-greens"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Frozen-surface scope check, narrowing only"
+description = "a story's changed files checked against both its declared surface and every frozen surface"
+verify = "the effective surface is computed as `policy_surface ∩ spec_surface`, and a meta-test asserts no other combinator is used (AD-27)"
+covers = ["MARSHL-REQ-45"]
+after = ["1.2", "2.2", "3.2"]
+hitl = false
+risk = "low"
+v6_key = "2-3-frozen-surface-scope-check-narrowing-only"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Doc-only story classification"
+description = "stories that legitimately produce no source change to pass"
+verify = "it does not fail on \"no changes in worktree\""
+covers = ["MARSHL-REQ-46"]
+after = ["2.2"]
+hitl = false
+risk = "low"
+v6_key = "2-4-doc-only-story-classification"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Gate mode ladder with autonomy labels"
+description = "the run's approval policy to be selectable and labelled with what autonomy level it represents"
+verify = "`per-story-spec-approval`, `per-epic` and `none` are supported"
+covers = ["MARSHL-REQ-47"]
+after = ["1.3", "2.2"]
+hitl = false
+risk = "low"
+v6_key = "2-5-gate-mode-ladder-with-autonomy-labels"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Gate evidence record with redaction at egress"
+description = "every gate evaluation to leave a durable, redacted record"
+verify = "it captures commands run, exit codes, scope-check verdict, tree revision, and a UTC ISO-8601 timestamp"
+covers = ["MARSHL-REQ-48"]
+after = ["2.2"]
+hitl = false
+risk = "low"
+v6_key = "2-6-gate-evidence-record-with-redaction-at-egress"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A gate binds to the spec's Success signal *(added 2026-08-01 — FR-64 / AD-49)*"
+description = "gate evaluation to confirm it is still running the verify commands the story's tracked spec named as its Success signal"
+verify = "the verify commands run are confirmed against the ones named in the spec's Success signal"
+covers = ["MARSHL-REQ-51", "MARSHL-CAP-99"]
+after = ["2.1"]
+hitl = false
+risk = "low"
+v6_key = "2-7-a-gate-binds-to-the-specs-success-signal"
+notes = ["waited on 4.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:607); kept as a note by ruling (dr)"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "A low-risk story's review runs lighter, never absent *(added 2026-08-11 — FR-185)*"
+description = "a story mechanically classified as low-risk to run review at reduced cost — fewer cycles, or a cheaper pass — while the independent reviewer still runs on every story with no exception"
+verify = "classification is a pure function of already-gathered facts — no I/O, no model call,"
+covers = ["MARSHL-REQ-35"]
+after = ["2.4"]
+hitl = false
+risk = "low"
+v6_key = "2-8-a-low-risk-storys-review-runs-lighter-never-absent"

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: line_profiler
+  version: "5.1.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 5717a2dccf0ced65fd19ba5e479581c47412831fe768bc211c6d0f5ba1ad9b47
+
+build:
+  number: 0
+  script:
+    - if: osx and arm64
+      then: "export CMAKE_OSX_ARCHITECTURES=\"arm64\""
+    - ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - kernprof = kernprof:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython >=3.0.3
+        - scikit-build
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    - python
+    - pip
+    - cython >=3.0.3
+    - scikit-build >=0.17
+    - setuptools
+  run:
+    - python
+    - if: match(python, "<3.11")
+      then: tomli
+    - typing_extensions
+  run_constraints:
+    - ipython >=8.14.0
+    - rich >=12.3.0
+
+tests:
+  - python:
+      imports:
+        - kernprof
+        - line_profiler
+      pip_check: true
+  - script:
+      - kernprof --help
+      - python -m kernprof --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A module for monitoring memory usage of a python program
+  homepage: https://github.com/pyutils/line_profiler
+  repository: https://github.com/pyutils/line_profiler
+  documentation: https://github.com/pyutils/line_profiler
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - grlee77
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: line_profiler
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: line_profiler
+  cfe-purls:
+    - pkg:conda/line_profiler@${{ version }}?channel=conda-forge
+    - pkg:pypi/line-profiler@${{ version }}
+  cfe-upstream-repo: https://github.com/pyutils/line_profiler
+  cfe-upstream-homepage: https://github.com/pyutils/line_profiler
+  cfe-import-names: [kernprof, line_profiler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/line_profiler-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:55:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

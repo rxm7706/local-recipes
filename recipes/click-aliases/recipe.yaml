@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: click-aliases
+  version: "1.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: f48012077e0788eb02f4f8ee458fef3601873fec6c998e9ea8b4554394e705a3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - click
+    - pip
+    - python >=3
+  run:
+    - click
+    - python >=3
+
+tests:
+  - python:
+      imports:
+        - click_aliases
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Enable aliases for Click
+  homepage: https://github.com/click-contrib/click-aliases
+
+extra:
+  recipe-maintainers:
+    - tedil
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: click-aliases
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: click-aliases
+  cfe-purls:
+    - pkg:conda/click-aliases@${{ version }}?channel=conda-forge
+    - pkg:pypi/click-aliases@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/click-contrib/click-aliases
+  cfe-import-names: [click_aliases]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

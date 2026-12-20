@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 148.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Python 3.14.10 is declared once, and every environment locks it"
+description = "one Python declaration in `pixi.toml` that every environment composes"
+verify = "every environment locks Python 3.14.10 on every platform"
+covers = ["STEWRD-CAP-153"]
+after = ["66.1", "124.3"]
+hitl = false
+risk = "low"
+v6_key = "148-1-python-3-14-10-is-declared-once-and-every-environment-locks-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "pixi 0.85.0 at every pin site"
+description = "every pixi pin and every `setup-pixi` action at the latest release"
+verify = "`pixi-version-check` exits 0 at 0.85.0 and pixi 0.85.0 reads the manifest without a warning"
+covers = ["STEWRD-CAP-153"]
+after = ["148.1"]
+hitl = false
+risk = "low"
+v6_key = "148-2-pixi-0-85-0-at-every-pin-site"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every workflow sets Python up from the one declaration"
+description = "every job that runs Python outside pixi to take the version from `pixi.toml`"
+verify = "`target-version-check` reds a second declaration, an environment without the `interpreter` feature, a lock off the declared version, another `actions/setup-python` step, or a step that starts `python` before its job has an interpreter"
+covers = ["STEWRD-CAP-153"]
+after = ["148.1", "117.27"]
+hitl = false
+risk = "low"
+v6_key = "148-3-every-workflow-sets-python-up-from-the-one-declaration"

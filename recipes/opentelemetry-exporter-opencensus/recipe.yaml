@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-exporter-opencensus
+  version: "0.67b1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-opencensus/opentelemetry_exporter_opencensus-${{ version }}.tar.gz
+  sha256: 08bb3886803e8f768180818e90f17ca18f55aef3d15ad80b7408571160444513
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - grpcio <2.0.0,>=1.84.0
+    - opencensus-proto <1.0.0,>=0.1.0
+    - opentelemetry-api >=1.46.1
+    - opentelemetry-sdk >=1.15
+    - protobuf ~=3.13
+    - setuptools >=16.0
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.exporter
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script: {}
+
+about:
+  summary: OpenCensus Exporter
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-opencensus
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-exporter-opencensus
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-exporter-opencensus
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-opencensus
+  cfe-import-names: [opentelemetry, opentelemetry.exporter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-exporter-opencensus-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-14T06:00:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

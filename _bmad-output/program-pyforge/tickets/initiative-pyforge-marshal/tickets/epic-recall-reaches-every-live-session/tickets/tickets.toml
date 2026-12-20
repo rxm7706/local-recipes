@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 93.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every live session gets the recall its layer promises, and the run records the outcome"
+description = "both engines to call the recall fold before a session starts when `[context.recall]` is enabled, and every run to record what that recall did"
+verify = "marshal calls the existing fold before the session starts: the dispatch prompt ends with the grounded block (`scribe recall <query> --mode memory`, no `--scope`, its `.claude/memory/` citation kept), and a `bmad-loop` dev or review session receives the same block through bmad-loop's `pre_session` hook. One `scribe recall` runs per story dispatch; a later session of the same dispatch reads the cach"
+covers = ["MARSHL-CAP-288"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "93-1-every-live-session-gets-the-recall-its-layer-promises-and-the-run-records-the-outcome"

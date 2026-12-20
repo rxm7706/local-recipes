@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.21.0"
+
+package:
+  name: datarobot
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/datarobot/datarobot-${{ version }}.tar.gz
+  sha256: 49a102b08d732921d198bf039ffad87f35536eea1172c7fdfdc3bfb075e806d4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - pytest-runner
+  run:
+    - python >=${{ python_min }}
+    - pandas >=0.15
+    - numpy
+    - pyyaml >=3.11
+    - requests >=2.28.1
+    - requests-toolbelt >=0.6
+    - trafaret !=1.1.0,<2.2,>=0.7
+    - urllib3 >=1.23
+    - typing_extensions <5,>=4.3.0
+    - strenum >=0.4.15
+    - pytz >=2020.1
+    - python-dateutil >=2.8.2
+
+    - mypy-extensions
+tests:
+  - python:
+      imports:
+        - datarobot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://datarobot.com
+  license: LicenseRef-DataRobot-Tool-and-Utility-Agreement
+  summary: This client library is designed to support the DataRobot API.
+  description: |
+    This client library is designed to support the DataRobot API.
+  documentation: https://docs.datarobot.com/en/docs/api/reference/sdk/index.html
+
+extra:
+  recipe-maintainers:
+    - dsakagi
+    - asuslov
+    - ajalon1
+    - alevan10
+    - c-h-russell-walker
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: datarobot
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: datarobot
+  cfe-purls:
+    - pkg:conda/datarobot@${{ version }}?channel=conda-forge
+    - pkg:pypi/datarobot@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://datarobot.com
+  cfe-import-names: [datarobot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/datarobot-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.18.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-12-15T01:54:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:31:50Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:21:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner -setuptools; run +mypy-extensions; run pin python-dateutil (python-dateutil >=2.8.2 vs python-dateutil))
+####

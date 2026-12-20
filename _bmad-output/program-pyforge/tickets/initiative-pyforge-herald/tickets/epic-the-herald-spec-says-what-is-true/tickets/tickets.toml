@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every herald capability's marker and text say what is true"
+description = "every capability marker and body to say what the code and the ledger show today"
+verify = "62 capability lines each open with one dated `ready`, `shipped` or `retired` marker; none reads `in-progress`; `ready` survives on CAP-46 and CAP-62 only; CAP-6 reads retired, CAP-45 and CAP-49 read retired and carried by CAP-61; CAP-44, CAP-52, CAP-53, CAP-56 and CAP-61 read shipped; CAP-36, CAP-50 and CAP-61 name their unmet clause and its row; CAP-47 and CAP-59 name the open operator act; CAP-3"
+covers = ["HERALD-CAP-1", "HERALD-CAP-4", "HERALD-CAP-6", "HERALD-CAP-8", "HERALD-CAP-10", "HERALD-CAP-11", "HERALD-CAP-15", "HERALD-CAP-16", "HERALD-CAP-20", "HERALD-CAP-21", "HERALD-CAP-22", "HERALD-CAP-23", "HERALD-CAP-24", "HERALD-CAP-25", "HERALD-CAP-26", "HERALD-CAP-27", "HERALD-CAP-28", "HERALD-CAP-29", "HERALD-CAP-30", "HERALD-CAP-31", "HERALD-CAP-32", "HERALD-CAP-33", "HERALD-CAP-34", "HERALD-CAP-35", "HERALD-CAP-36", "HERALD-CAP-37", "HERALD-CAP-38", "HERALD-CAP-39", "HERALD-CAP-40", "HERALD-CAP-41", "HERALD-CAP-42", "HERALD-CAP-43", "HERALD-CAP-44", "HERALD-CAP-45", "HERALD-CAP-46", "HERALD-CAP-47", "HERALD-CAP-48", "HERALD-CAP-49", "HERALD-CAP-50", "HERALD-CAP-51", "HERALD-CAP-52", "HERALD-CAP-53", "HERALD-CAP-54", "HERALD-CAP-55", "HERALD-CAP-56", "HERALD-CAP-57", "HERALD-CAP-58", "HERALD-CAP-59", "HERALD-CAP-60", "HERALD-CAP-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-1-every-herald-capability-s-marker-and-text-say-what-is-true"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The herald Spec has its Constraints, Non-goals and Assumptions again, and the chain closes on what landed"
+description = "the Spec's Constraints, Non-goals and Assumptions back, its Why measured, its companions dated, CAP-46 and CAP-62 marked shipped, and the PRD, spine, brief, epics and Dream re-stamped"
+verify = "`## Constraints`, `## Non-goals` and `## Assumptions` exist, each rendering every live memlog entry of its type; no capability reads `ready`; CAP-46 names only check keys `verify_claims.py` has; every governed path the change moved has a reconcile line naming its full path"
+covers = ["HERALD-CAP-46", "HERALD-CAP-62"]
+after = ["50.1", "50.3", "50.4", "51.1", "51.2", "52.1", "52.2"]
+hitl = false
+risk = "low"
+v6_key = "50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Herald's public contract is one companion, and a meta-test holds the code to it"
+description = "every CLI verb and flag, MCP tool, flag key, environment variable, error class and exit code herald exposes listed in one companion that a test keeps equal to the code"
+verify = "the test exits 0 on the tree, and its planted cases (at least 10) fail naming an extra verb, option, MCP tool, `*_FLAG` constant, exported `flags.ts` function other than `envFlagOn` with no documented key, environment variable read as `process.env.X`, environment variable read as `env.X`, or error class, a contract row the code lacks, and a source that imports `pyforge.core.cutover_root` against a"
+covers = ["UNIFY-CAP-20", "HERALD-REQ-50"]
+after = ["52.1"]
+hitl = false
+risk = "low"
+v6_key = "50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Herald's source comments and docstrings cite the folded Spec's capability ids"
+description = "every comment and docstring citation under `src/shared/packages/pyforge-herald/src` to name the folded Spec's capability id"
+verify = "each site's line text at `82a2b18828` is gone from its module, unless the story spec's Planned deferral section names it as `<module>:<line>` with its reason (at least `registry.py:437`, an f-string the push-and-prove ledger writes; `registry.py:447`, the docstring quoting it; and `transport/base.py:117` and `transport/mcp_transport.py:129`, attribute docstrings of `MODERNIST_DESIGN_SYSTEM_ID` and"
+covers = []
+after = ["50.1", "50.3", "52.2"]
+hitl = false
+risk = "low"
+v6_key = "50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids"

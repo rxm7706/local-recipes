@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Read-only live attach"
+description = "DuckDB to attach a fixture multi-schema Postgres read-only"
+verify = "a federated read succeeds and a write is refused"
+covers = ["UNIFY-CAP-19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-read-only-live-attach"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Kedro writes the Parquet cache"
+description = "a named Kedro pipeline to extract heavy tables to compressed Parquet"
+verify = "the Parquet cache exists"
+covers = ["UNIFY-CAP-19"]
+after = ["34.1"]
+hitl = false
+risk = "low"
+v6_key = "34-2-kedro-writes-the-parquet-cache"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Vectors persist on the plane"
+description = "HNSW ranking on the plane writer"
+verify = "`FLOAT[N]` + `vss` nearest-neighbor returns the planted row"
+covers = ["UNIFY-CAP-19"]
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-3-vectors-persist-on-the-plane"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Agents cannot reach OLTP"
+description = "DB-GPT and Langflow estate reads pointed at the plane"
+verify = "the estate read DSN is the plane (cache / views / optional HTTP face)"
+covers = ["UNIFY-CAP-19"]
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-4-agents-cannot-reach-oltp"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Scribe semantic recall uses the plane"
+description = "`scribe recall --semantic` to rank on the plane behind the store port"
+verify = "a no-overlap query still hits"
+covers = ["UNIFY-CAP-19"]
+after = ["34.3"]
+hitl = false
+risk = "low"
+v6_key = "34-5-scribe-semantic-recall-uses-the-plane"

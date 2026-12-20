@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.25.0"
+  name: thrift
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/apache/thrift/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: f6aa5fadd01320e17c73e0c1f3b22c858bd235fe5214a5dd9cd5c830822c4529
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install lib/py --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - thrift
+        - thrift.protocol
+        - thrift.server
+        - thrift.transport
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python bindings for the Apache Thrift RPC system
+  homepage: http://thrift.apache.org
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - mariusvniekerk
+    - marshall245
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: thrift
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: thrift
+  cfe-purls:
+    - pkg:conda/thrift@${{ version }}?channel=conda-forge
+    - pkg:pypi/thrift@${{ version }}
+  cfe-upstream-repo: http://thrift.apache.org
+  cfe-upstream-homepage: http://thrift.apache.org
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/thrift-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T23:44:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:45:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 0.24.0 -> 0.25.0; maintainers added: rxm7706
+####

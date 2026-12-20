@@ -1,0 +1,48 @@
+{% set name = "factory_boy" %}
+{% set version = "3.3.3" %}
+{% set bundle = "tar.gz" %}
+{% set hash = "866862d226128dfac7f2b4160287e899daf54f2612778327dd03d0e2cb1e3d03" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  fn: {{ name }}-{{ version }}.{{ bundle }}
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.{{ bundle }}
+  sha256: {{ hash }}
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools >=0.8.0
+
+  run:
+    - python >={{ python_min }}
+    - faker >=0.7.0
+
+test:
+  requires:
+    - python {{ python_min }}
+  imports:
+    - factory
+
+about:
+  home: https://github.com/FactoryBoy/factory_boy
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  summary: A versatile test fixtures replacement based on thoughtbot's factory_girl for Ruby.
+  dev_url: https://github.com/FactoryBoy/factory_boy
+  doc_url: https://factoryboy.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - dhirschfeld

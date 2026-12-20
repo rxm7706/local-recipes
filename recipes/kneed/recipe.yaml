@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.0"
+
+package:
+  name: kneed
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/kneed/kneed-${{ version }}.tar.gz
+  sha256: 61ace9fa33332d8da50107d1f8d713476a5b4606d15798a4806eef18c80e2a7d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.14.2
+    - scipy >=1.0.0
+
+tests:
+  - python:
+      imports:
+        - kneed
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/arvkevi/kneed
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Knee-point detection in Python
+  description: |
+    Knee-point detection in Python
+  documentation: https://kneed.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - arvkevi
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kneed
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kneed
+  cfe-purls:
+    - pkg:conda/kneed@${{ version }}?channel=conda-forge
+    - pkg:pypi/kneed@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/arvkevi/kneed
+  cfe-import-names: [kneed]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kneed-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.8.6
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T09:58:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:58:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:29:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

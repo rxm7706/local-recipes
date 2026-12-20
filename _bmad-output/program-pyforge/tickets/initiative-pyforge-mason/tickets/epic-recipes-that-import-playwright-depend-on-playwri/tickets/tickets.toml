@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Recipes that import playwright depend on playwright-python"
+description = "every recipe whose package imports `playwright` to depend on the bindings, not on the Node CLI alone"
+verify = "the check passes, and putting bare `playwright` back in any of the 15 fails it"
+covers = ["MASON-CAP-18", "MASON-CAP-23"]
+after = ["29.1"]
+hitl = false
+risk = "low"
+v6_key = "30-1-recipes-that-import-playwright-depend-on-playwright-python"

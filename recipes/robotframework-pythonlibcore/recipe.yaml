@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.6.0"
+  python_check_max: "3.14"
+  # space-delimited paths to undiscoverable test tiles
+  ## - test_get_keyword_source.py needs pytest-mockito
+  test_rm: utest/test_get_keyword_source.py
+  test_cov_run: coverage run --source=robotlibcore --branch
+  test_cov_fail_under: "85"
+
+package:
+  name: robotframework-pythonlibcore
+  version: ${{ version }}
+
+source:
+  - target_directory: dist
+    url: https://pypi.org/packages/source/r/robotframework-pythonlibcore/robotframework_pythonlibcore-${{ version }}.tar.gz
+    sha256: c45acbdf781b35a5cbac8e1c019fedab87d99f34ff29a6c99b774fbd95313f27
+  - target_directory: src
+    url: https://github.com/robotframework/PythonLibCore/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: c124e61ebaca59cb685cbce5ff57054bbcd29f7254750cb1c8d6daf94f6782b1
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - cd dist
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - robotframework
+
+tests:
+  - python:
+      imports: robotlibcore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - files:
+      source:
+        - src/utest
+        - src/atest
+    requirements:
+      run:
+        - approvaltests >=11.1.1
+        - coverage
+        - pytest
+        - python ${{ python_min }}.*
+        - robotframework
+        - robotstatuschecker
+        # needs packaging
+        # - pytest-mockito
+    script:
+      - cd src
+      - ${{ ("del " if win else "rm ") ~ test_rm if test_rm else "echo no tests deleted" }}
+      - if: unix
+        then: export "PYTHONPATH=$(pwd)/atest:$(pwd)/utest/helpers"
+        else: set "PYTHONPATH=%cd%\atest;%cd%\utest\helpers"
+      - echo "tool.coverage.run.patch = ['subprocess']" > pyproject.toml
+      - ${{ test_cov_run }} -m pytest -vv --tb=long --color=yes
+      - ${{ test_cov_run }} atest/run.py
+      - coverage combine
+      - coverage report --show-missing --skip-covered --fail-under=${{ test_cov_fail_under }}
+
+about:
+  summary: Tools to ease creating larger test libraries for Robot Framework using Python.
+  license: Apache-2.0
+  license_file:
+    - dist/LICENSE.txt
+    - dist/COPYRIGHT.txt
+  homepage: https://pypi.org/project/robotframework-pythonlibcore
+  repository: https://github.com/robotframework/PythonLibCore
+  description: |-
+    The Robot Framework hybrid and dynamic library API gives more flexibility for
+    library than the static library API, but they also sets requirements for
+    libraries which needs to be implemented in the library side. PythonLibCore
+    eases the problem by providing simpler interface and handling all the
+    requirements towards the Robot Framework library APIs.
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+    - martinRenou
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotframework-pythonlibcore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotframework-pythonlibcore
+  cfe-purls:
+    - pkg:conda/robotframework-pythonlibcore@${{ version }}?channel=conda-forge
+    - pkg:pypi/robotframework-pythonlibcore@${{ version }}
+  cfe-upstream-repo: https://github.com/robotframework/PythonLibCore
+  cfe-upstream-homepage: https://pypi.org/project/robotframework-pythonlibcore
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robotframework-pythonlibcore-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:44:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

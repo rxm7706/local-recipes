@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "IdP bearer is verified before mint"
+description = "`/assertion/mint/` to verify the presented IdP bearer (signature via the configured JWKS, `iss`, `aud`, `exp`) before signing a station assertion"
+verify = "the response is 401 and nothing is minted"
+covers = ["UNIFY-CAP-12", "UNIFY-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-idp-bearer-is-verified-before-mint"
+
+[[entry]]
+id = 2
+type = "story"
+title = "redis-broker is durable and bounded"
+description = "`redis-broker` on a PVC with AOF, a required `maxmemory` below a required memory limit, no stored Celery results, and TTL on applied-id keys"
+verify = "the broker mounts a PVC at `/data` with `--appendonly yes --appendfsync everysec --maxmemory <v> --maxmemory-policy noeviction`, and the cache is unchanged (`emptyDir`, `allkeys-lru`)"
+covers = ["UNIFY-CAP-11", "UNIFY-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-2-redis-broker-is-durable-and-bounded"

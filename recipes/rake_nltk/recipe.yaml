@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: rake_nltk
+  version: "1.0.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/rake-nltk-${{ version }}.tar.gz
+  sha256: 7813d680b2ce77b51cdac1757f801a87ff47682c9dbd2982aea3b66730346122
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.6,<4.0
+    - pip
+    - poetry
+  run:
+    - python >=3.6,<4.0
+    - nltk >=3.6.2,<4.0.0
+    - nltk_data
+
+tests:
+  - python:
+      imports:
+        - rake_nltk
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: RAKE short for Rapid Automatic Keyword Extraction algorithm
+  description: |
+    RAKE short for Rapid Automatic Keyword Extraction algorithm, is a domain independent
+    keyword extraction algorithm which tries to determine key phrases in a body of text
+    by analyzing the frequency of word appearance and its co-occurance with other words
+    in the text.
+  homepage: https://github.com/csurfer/rake-nltk
+  repository: https://github.com/csurfer/rake-nltk
+
+extra:
+  recipe-maintainers:
+    - cu8blank
+    - Ryan-Dmello
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rake_nltk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rake-nltk
+  cfe-purls:
+    - pkg:conda/rake_nltk@${{ version }}?channel=conda-forge
+    - pkg:pypi/rake-nltk@${{ version }}
+  cfe-upstream-repo: https://github.com/csurfer/rake-nltk
+  cfe-upstream-homepage: https://github.com/csurfer/rake-nltk
+  cfe-import-names: [rake_nltk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

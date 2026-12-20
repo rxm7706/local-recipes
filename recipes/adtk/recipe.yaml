@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: adtk
+  version: "0.6.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 6cfafb44b5ad26a2ffd640aeb79d84fc5383d2d42c97a47420695badbee27be8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.5
+  run:
+    - python >=3.5
+    - pandas >=0.23
+    - numpy >=1.15
+    - matplotlib-base >=3.0
+    - scikit-learn >=0.20
+    - statsmodels <0.11,>=0.9
+    - packaging >=17.0
+    - tabulate >=0.8
+
+tests:
+  - python:
+      imports:
+        - adtk
+      pip_check: false
+
+about:
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: A package for unsupervised time series anomaly detection
+  description: |
+    This package offers a set of common detectors, transformers and aggregators
+    with unified APIs, as well as pipe classes that connect them together into
+    models. It also provides some functions to process and visualize
+    time series and anomaly events.
+
+
+  homepage: https://github.com/arundo/adtk
+
+extra:
+  recipe-maintainers:
+    - rpanai
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: adtk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: adtk
+  cfe-purls:
+    - pkg:conda/adtk@${{ version }}?channel=conda-forge
+    - pkg:pypi/adtk@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/arundo/adtk
+  cfe-import-names: [adtk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:17Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:17Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

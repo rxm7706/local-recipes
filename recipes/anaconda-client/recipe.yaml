@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.17.0"
+
+package:
+  name: anaconda-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/anaconda-client/anaconda_client-${{ version }}.tar.gz
+  sha256: 0a581ec6e2bfcb8a898c315d46cdf580ba9120457396cbf6782576994059b94f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs >=0.3
+    - setuptools-scm >=7.1
+    - hatch-requirements-txt
+  run:
+    - python >=${{ python_min }}
+    - anaconda-auth >=0.11.0
+    - anaconda-cli-base >=0.5.3
+    - conda-package-handling >=1.7.3
+    - defusedxml >=0.7.1
+    - nbformat >=4.4.0
+    - platformdirs <5.0,>=3.10.0
+    - python-dateutil >=2.6.1
+    - pytz >=2021.3
+    - pyyaml >=3.12
+    - requests-toolbelt >=0.9.1
+    - requests >=2.20.0
+    - setuptools >=58.0.4
+    - tqdm >=4.56.0
+    - urllib3 >=1.26.4
+
+    - anaconda-opentelemetry >=1.2.2
+    - click ==8.4.1
+    - typer <0.26,>=0.17
+tests:
+  - python:
+      imports:
+        - binstar_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/anaconda-client/
+  license: BSD-3-Clause
+  summary: Client library and CLI plugin for anaconda.org
+  description: |
+    Client library and CLI plugin for anaconda.org
+  repository: https://github.com/anaconda/anaconda-client
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - goanpeca
+    - mbargull
+    - mattkram
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: anaconda-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: anaconda-client
+  cfe-purls:
+    - pkg:conda/anaconda-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/anaconda-client@${{ version }}
+  cfe-upstream-repo: https://github.com/anaconda/anaconda-client
+  cfe-upstream-homepage: https://pypi.org/project/anaconda-client/
+  cfe-import-names: [binstar_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/anaconda-client-feedstock
+  cfe-forge-recipe-updates-needed:
+    - version-update-to-1.15.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T00:28:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:52:04Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:08:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +anaconda-opentelemetry +click +conda-package-streaming +packaging +pillow)
+####

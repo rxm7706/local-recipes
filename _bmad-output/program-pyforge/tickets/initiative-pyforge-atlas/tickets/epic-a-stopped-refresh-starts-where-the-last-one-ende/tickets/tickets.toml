@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A stopped refresh starts where the last one ended"
+description = "a refresh that a host stops to start next time with the rows it did not reach, and the log to say what the host said about its limit"
+verify = "it asks the identifiers never asked first, then the rest longest since asked first (asked in the same second: a row with a version before one without, then the order given); every identifier it asks is marked with the time, in a column `load` never returns, and a mark writes over no last-good value; a row it did not reach keeps its old time; and a 429's rate-limit headers are logged once a run and"
+covers = ["ATLAS-CAP-64", "ATLAS-CAP-65"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-1-a-stopped-refresh-starts-where-the-last-one-ended"

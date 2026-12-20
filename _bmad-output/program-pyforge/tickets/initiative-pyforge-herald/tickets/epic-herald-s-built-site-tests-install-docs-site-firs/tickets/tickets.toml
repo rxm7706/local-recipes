@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's built-site tests install docs-site first, in preflight and CI"
+description = "CI and the preflight to install docs-site before herald's suite, and CI to fail when the install is missing"
+verify = "`docs-site-install` (`npm ci` in the `site` environment) runs before herald's suite: CI's step runs `pyforge-herald-test-built` (the install, then `pyforge-herald-test`), and the preflight selects the install from that step, declares it first among the docs-site lanes and keeps it in a touched run; the same fresh tree reports 2074 passed and 5 skipped (the 25 built-site tests run, plus this story'"
+covers = ["HERALD-CAP-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-1-the-built-site-tests-install-docs-site-first"

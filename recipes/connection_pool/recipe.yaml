@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: connection_pool
+  version: "0.0.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/c/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: bf429e7aef65921c69b4ed48f3d48d3eac1383b05d2df91884705842d974d0dc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - connection_pool
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A simple thread-safe pure-python connection pool
+  homepage: https://github.com/zhouyl/ConnectionPool
+
+extra:
+  recipe-maintainers:
+    - jmeppley
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: connection_pool
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: connection_pool
+  cfe-purls:
+    - pkg:conda/connection_pool@${{ version }}?channel=conda-forge
+    - pkg:pypi/connection-pool@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/zhouyl/ConnectionPool
+  cfe-import-names: [connection_pool]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:23Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:23Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

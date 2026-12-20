@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: fzf
+  version: "0.76.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/junegunn/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: 9e2d0314b6c580c56a64c23cafa652a61df43ca6682b8dcdc8f03187f452a811
+  target_directory: src
+
+build:
+  number: 0
+  script:
+    - cd src
+    - if: unix
+      then: go build -ldflags "-X main.revision=conda-forge" -v -o "$PREFIX/bin/fzf"
+    - if: win
+      then: go build -ldflags "-X main.revision=conda-forge" -v -o "%LIBRARY_BIN%\fzf.exe"
+    - bash -c "mkdir -p ${PREFIX}/share/fzf/shell; cp -v shell/* ${PREFIX}/share/fzf/shell/"
+    - bash -c "mkdir -p ${PREFIX}/share/fzf/plugin; cp -v plugin/* ${PREFIX}/share/fzf/plugin/"
+    - bash -c "mkdir -p ${PREFIX}/share/man/man1; cp -v man/man1/*.1 ${PREFIX}/share/man/man1/"
+    - go-licenses save . --save_path ../library_licenses
+    - if: unix
+      then: chmod -R u+w $(go env GOPATH) && rm -r $(go env GOPATH)
+
+requirements:
+  build:
+    - ${{ compiler('go-nocgo') }}
+    - go-licenses
+
+tests:
+  - package_contents:
+      bin:
+        - fzf
+  - script:
+      - fzf --version
+
+about:
+  homepage: https://github.com/junegunn/fzf
+  repository: https://github.com/junegunn/fzf
+  license: MIT
+  license_family: MIT
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  summary: A command-line fuzzy finder
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: fzf
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fzf-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:42:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - dbast

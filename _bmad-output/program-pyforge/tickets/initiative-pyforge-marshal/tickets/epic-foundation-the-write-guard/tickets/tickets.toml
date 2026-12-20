@@ -1,0 +1,75 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The seed module tree inside pyforge-marshal"
+description = "the `pyforge.marshal.seed` subpackage scaffolded inside the existing `pyforge-marshal` member with the `seed` noun group stubbed on the shipped argparse tree"
+verify = "`src/pyforge/marshal/seed/` exists with the architecture § 4 module tree as"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-the-seed-module-tree-inside-pyforge-marshal"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Error taxonomy and exit codes"
+description = "distinct, documented exit codes per failure mode"
+verify = "exactly one exception type from a closed hierarchy is raised, each mapped to a"
+covers = ["MARSHL-REQ-148"]
+after = ["7.1", "14.3"]
+hitl = false
+risk = "low"
+v6_key = "7-2-error-taxonomy-and-exit-codes"
+notes = ["v6 Deps names 16.8, which is no story of this station"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "The `fs` write primitive and the never-write guard"
+description = "every byte written to a target repo to pass through one guarded primitive"
+verify = "the target path is resolved to an absolute, symlink-resolved form *before* any"
+covers = []
+after = ["7.2", "14.2"]
+hitl = false
+risk = "low"
+v6_key = "7-3-the-fs-write-primitive-and-the-never-write-guard"
+notes = ["v6 Deps names 16.8, which is no story of this station"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Manifest schema, loader, and model-version ranges"
+description = "the model declared as validated data addressed by stable artifact ids"
+verify = "each entry validates against a schema requiring: `id` (stable, unique), `class`"
+covers = []
+after = ["7.2"]
+hitl = false
+risk = "low"
+v6_key = "7-4-manifest-schema-loader-and-model-version-ranges"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The V1 extraction manifest (the model, as data)"
+description = "the operating model declared completely and correctly"
+verify = "every artifact named in PRD § *The V1 manifest* has an entry with the class the PRD"
+covers = ["MARSHL-REQ-140", "MARSHL-REQ-88", "MARSHL-REQ-93", "MARSHL-CAP-18", "MARSHL-REQ-141"]
+after = ["7.4"]
+hitl = false
+risk = "low"
+v6_key = "7-5-the-v1-extraction-manifest-the-model-as-data"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Spike-0 — Copier API fit (CRITICAL GATE)"
+description = "the five load-bearing Copier behaviors proven on 9.17 before E10 is built"
+verify = "`run_copy(..., pretend=True)` performs zero writes and returns a usable result"
+covers = ["MARSHL-REQ-142"]
+after = ["7.1"]
+hitl = false
+risk = "low"
+v6_key = "7-6-spike-0-copier-api-fit-critical-gate"

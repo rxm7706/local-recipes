@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.1"
+
+package:
+  name: hatch-ziglang
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/hatch-ziglang/hatch_ziglang-${{ version }}.tar.gz
+  sha256: 4827e55dce94d24ba785023a443e761081f70d549b5ad6e84c13a6c7d487e32a
+
+build:
+  number: 0
+  noarch: python
+  script:
+    env:
+      UV_DYNAMIC_VERSIONING_BYPASS: ${{ version }}
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.32
+    - uv-dynamic-versioning >=0.8
+  run:
+    - python >=${{ python_min }}
+    - hatchling >=1.32
+
+tests:
+  - python:
+      imports:
+        - hatch_ziglang
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Kludex/hatch-ziglang
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A Hatch build hook that compiles a Zig extension into the wheel.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hatch-ziglang
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hatch-ziglang
+  cfe-purls:
+    - pkg:conda/hatch-ziglang@${{ version }}?channel=conda-forge
+    - pkg:pypi/hatch-ziglang@${{ version }}
+  cfe-upstream-repo: https://github.com/Kludex/hatch-ziglang
+  cfe-upstream-homepage: https://github.com/Kludex/hatch-ziglang
+  cfe-import-names: [hatch_ziglang]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-08T00:00:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-08T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-09T05:32:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+#    # The sdist has no git tag. UV_DYNAMIC_VERSIONING_BYPASS supplies 0.2.1
+#    # so the built package is not version 0.0.0.
+####

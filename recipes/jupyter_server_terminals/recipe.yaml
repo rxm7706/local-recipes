@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.4"
+
+package:
+  name: jupyter-server-terminals
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyter-server-terminals/jupyter_server_terminals-${{ version }}.tar.gz
+  sha256: bbda128ed41d0be9020349f9f1f2a4ab9952a73ed5f5ac9f1419794761fb87f5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5
+  run:
+    - python >=${{ python_min }}
+    - pywinpty >=2.0.3
+    - terminado >=0.8.3
+
+tests:
+  - python:
+      imports:
+        - jupyter_server_terminals
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A Jupyter Server Extension Providing Terminals.
+  description: |
+    A Jupyter Server Extension Providing Terminals.
+  repository: https://github.com/jupyter-server/jupyter_server_terminals
+  documentation: https://jupyter-server-terminals.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - conda-forge/jupyter_server
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyter_server_terminals
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyter-server-terminals
+  cfe-purls:
+    - pkg:conda/jupyter_server_terminals@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyter-server-terminals@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter-server/jupyter_server_terminals
+  cfe-upstream-homepage: https://jupyter.org
+  cfe-import-names: [jupyter_server_terminals]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyter_server_terminals-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:34:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:34:30Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:23:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.8.1"
+
+package:
+  name: luigi
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/luigi/luigi-${{ version }}.tar.gz
+  sha256: 2fa5eb5d3474e495de09bd964f502936c08f8b1eb6e0f3ca3c8a69116c38d0c3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - python-dateutil <3,>=2.7.5
+    - tenacity >=9
+    - tornado <7,>=5.0
+    - typing_extensions >=4.12.2
+    - if: win
+      then:
+        - python-daemon
+
+tests:
+  - python:
+      imports:
+        - luigi
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/spotify/luigi
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Workflow mgmgt + task scheduling + dependency resolution.
+  description: |
+    Workflow mgmgt + task scheduling + dependency resolution.
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - kwilcox
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: luigi
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: luigi
+  cfe-purls:
+    - pkg:conda/luigi@${{ version }}?channel=conda-forge
+    - pkg:pypi/luigi@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/spotify/luigi
+  cfe-import-names: [luigi]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/luigi-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:07:03Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:07:03Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:24:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

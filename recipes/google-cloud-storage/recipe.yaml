@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.18.1"
+
+package:
+  name: google-cloud-storage
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-storage/google_cloud_storage-${{ version }}.tar.gz
+  sha256: d75c8222b753427ee46e9d57277e0fea27be2934b6e6be2ebd90600c98a43401
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-auth <3.0.0,>=2.26.1
+    - google-api-core <3.0.0,>=2.27.0
+    - google-cloud-core <3.0.0,>=2.4.2
+    - google-resumable-media <3.0.0,>=2.7.2
+    - requests <3.0.0,>=2.22.0
+    - google-crc32c <2.0.0,>=1.6.0
+
+tests:
+  - python:
+      imports:
+        - google.cloud.storage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-storage
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Storage API client library
+  description: |
+    Google Cloud Storage API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - andreyz4k
+    - johanneskoester
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-storage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-storage
+  cfe-purls:
+    - pkg:conda/google-cloud-storage@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-storage@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-storage
+  cfe-import-names: [google.cloud.storage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-storage-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:37:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:37:16Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:58:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

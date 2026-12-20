@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.8"
+  build_number: "1"
+
+package:
+  name: dataclasses
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/d/dataclasses/dataclasses-${{ version }}.tar.gz
+  sha256: 8479067f342acf957dc82ec415d355ab5edb7e7646b90dc6e2fd1d96ad084c97
+
+build:
+#   {% if build_script == 'noop' %}
+  number: ${{ build_number | int * 2 + 1 }}
+  script: bash ${{ RECIPE_DIR }}/noop.sh
+#   {% else %}
+#   number: ${{ build_number | int * 2 }}
+#   script: ${{ PYTHON }} -m pip install --no-deps --ignore-installed .
+#   {% endif %}
+  noarch: python
+
+requirements:
+  host:
+#     {% if build_script == 'noop' %}
+    - python >=3.7
+#     {% else %}
+#     - python >=3.6,<3.7
+#     {% endif %}
+    - pip
+  run:
+#     {% if build_script == 'noop' %}
+    - python >=3.7
+#     {% else %}
+#     - python >=3.6,<3.7
+#     {% endif %}
+
+
+tests:
+#   requires:
+#     - setuptools
+
+  - python:
+      imports:
+        - dataclasses
+  - script:
+      - python -c "from dataclasses import dataclass"
+      - python -c "import pkg_resources as p; p.get_distribution('dataclasses')"
+about:
+  homepage: https://github.com/ericvsmith/dataclasses
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: 'An implementation of PEP 557: Data Classes'
+
+extra:
+  recipe-maintainers:
+    - jaimergp
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dataclasses
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dataclasses
+  cfe-purls:
+    - pkg:conda/dataclasses@${{ version }}?channel=conda-forge
+    - pkg:pypi/dataclasses@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ericvsmith/dataclasses
+  cfe-import-names: [dataclasses]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dataclasses-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:14:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

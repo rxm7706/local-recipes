@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The factory-island build is a mason capability, and its error names only what exists"
+description = "`mason recipe build factory/recipes/<r>` to resolve the island natively and, when it cannot, to name only what I can set"
+verify = "only `factory/recipes/<r>` and `./factory/recipes/<r>` are island paths, and 12 or more tests cover every native branch, including exit 1 through `main()` with a fake CFE root"
+covers = ["MASON-CAP-36", "CUTOVR-CAP-4", "MASON-REQ-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists"
+
+[[entry]]
+id = 2
+type = "story"
+title = "conda-forge-expert gets its own Spec after the root of record flips"
+description = "conda-forge-expert's own Spec Story to exist with a stable key before the flip"
+verify = "the story decides the form of CFE's Spec, its surface, the argv contract Mason's adapters rely on, the requirements CAP-19 and CAP-21..CAP-26 owe once rebuilt, and the portability of the scripts that name this repository"
+covers = ["MASON-CAP-19", "MASON-CAP-21", "MASON-CAP-25", "MASON-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips"

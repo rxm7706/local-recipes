@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.15.0"
+
+package:
+  name: etils
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/etils/etils-${{ version }}.tar.gz
+  sha256: 7a7e242b299813f454d3c2910b8428fd5758ef3c6df58af4808fd0a511f0a032
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.8,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - etils
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/google/etils
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Collection of common python utils
+  description: |
+    Collection of common python utils
+  documentation: https://etils.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - ngam
+    - traversaro
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: etils
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: etils
+  cfe-purls:
+    - pkg:conda/etils@${{ version }}?channel=conda-forge
+    - pkg:pypi/etils@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/google/etils
+  cfe-import-names: [etils]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/etils-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.14.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:04:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:04:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-08-17T08:04:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

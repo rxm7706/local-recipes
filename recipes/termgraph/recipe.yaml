@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "0.7.6"
+
+package:
+  name: termgraph
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/t/termgraph/termgraph-${{ version }}.tar.gz
+    sha256: 0a86f6033cec461785ca4ffae19b394c788820fa9beab17f9d2eb83068e1fe60
+
+build:
+  script: ${{ PYTHON }} -m pip install .
+  python:
+    entry_points:
+      - termgraph = termgraph.termgraph:main
+  noarch: python
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - colorama >=0.4.6
+
+tests:
+  - python:
+      imports:
+        - termgraph
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - script:
+      - termgraph --help
+
+about:
+  homepage: https://github.com/mkaz/termgraph
+  license: MIT
+  license_file: LICENSE.txt
+  summary: A python command-line tool which draws basic graphs in the terminal
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - claudiushaag
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: termgraph
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: termgraph
+  cfe-purls:
+    - pkg:conda/termgraph@${{ version }}?channel=conda-forge
+    - pkg:pypi/termgraph@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mkaz/termgraph
+  cfe-import-names: [termgraph]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:47Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

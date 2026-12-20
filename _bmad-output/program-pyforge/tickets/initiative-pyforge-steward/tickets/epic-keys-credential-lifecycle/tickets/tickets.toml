@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward exists as an installable CLI"
+description = "`pyforge-steward` to install and run as a real package (`steward --version` works) the same way `pyforge-warden` does today"
+verify = "`pixi run -e pyforge-steward steward --version` prints a version string and exits 0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-steward-exists-as-an-installable-cli"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Credentials never attach outside their declared host, and the JFrog leak can never recur silently"
+description = "any credential Steward resolves to be attached only to requests targeting its declared host allowlist, with the historical `JFROG_API_KEY` cross-host leak closed as a named automated test"
+verify = "no credential-bearing header is returned"
+covers = ["STEWRD-REQ-7", "STEWRD-REQ-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Secrets Steward stores live encrypted in Git, never as plaintext"
+description = "`steward keys encrypt`/`decrypt` to wrap the `age` CLI"
+verify = "the output file is `age`-encrypted and unreadable without the identity"
+covers = ["STEWRD-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Rotating a key never breaks what already trusted it"
+description = "`steward keys rotate --scope <name>` to generate a new `age` identity, re-encrypt every secret currently encrypted to the old one, and mark the old identity retired"
+verify = "every one of those secrets decrypts correctly under the newly generated identity"
+covers = ["STEWRD-REQ-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-rotating-a-key-never-breaks-what-already-trusted-it"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The operator can see every credential Steward knows about, never a secret value"
+description = "`steward keys list` to enumerate known credential identities with scope and last-rotated metadata"
+verify = "output includes that identity's name, scope, last-rotated timestamp, and a `provenance` field of `issued` (Steward-minted)"
+covers = ["STEWRD-REQ-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-the-operator-can-see-every-credential-steward-knows-about-never-a-secret-value"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The operator can ask \"is anything host-unscoped right now?\" and get a real answer"
+description = "`steward keys audit --drift` to scan this repo's tracked scripts/config for HTTP-credential-attachment code paths that are not host-scoped"
+verify = "it reports clean against the current, already-fixed `_http.py`"
+covers = ["STEWRD-REQ-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-the-operator-can-ask-is-anything-host-unscoped-right-now-and-get-a-real-answer"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Retiring a credential leaves a record, not a silent gap"
+description = "`steward keys revoke --scope <name>` to mark an identity retired and print manual remediation guidance"
+verify = "the inventory entry is marked retired (visible in a subsequent `steward keys list`)"
+covers = ["STEWRD-REQ-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-7-retiring-a-credential-leaves-a-record-not-a-silent-gap"

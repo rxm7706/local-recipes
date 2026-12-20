@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: picologging
+  version: "0.9.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/picologging-${{ version }}.tar.gz
+  sha256: 6921f86ea0875ac85e252188627e9f04b872895327a7028e06c825ddb888a825
+
+build:
+  number: 1
+  skip: (match(python, "<3.7")) or (python_impl == 'pypy')
+  script:
+    - if: osx
+      then: export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+  host:
+    - cmake >=3.18
+    - if: linux
+      then: make
+    - ninja
+    - pip
+    - python
+    - scikit-build >=0.17.0
+    - setuptools >=65.4.1
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - picologging
+      pip_check: true
+  - files:
+      source:
+        - tests
+    requirements:
+      run:
+        - pip
+        - pytest
+    script:
+      - pytest -vvv --capture=tee-sys tests
+
+about:
+  summary: A fast and lightweight logging library for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/microsoft/picologging
+
+extra:
+  recipe-maintainers:
+    - tonybaloney
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: picologging
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: picologging
+  cfe-purls:
+    - pkg:conda/picologging@${{ version }}?channel=conda-forge
+    - pkg:pypi/picologging@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/microsoft/picologging
+  cfe-import-names: [picologging]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

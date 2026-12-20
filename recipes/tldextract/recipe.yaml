@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "5.4.0"
+
+package:
+  name: tldextract
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tldextract/tldextract-${{ version }}.tar.gz
+  sha256: 6c9223212c15c25c0da2bf7313893c14f175cb36b64a0c42da67a468e0c61ee3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=80
+    - setuptools-scm >=8
+  run:
+    - python >=${{ python_min }}
+    - idna
+    - requests >=2.1.0
+    - requests-file >=1.4
+    - filelock >=3.0.8
+
+tests:
+  - python:
+      imports:
+        - tldextract
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/john-kurkowski/tldextract
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Accurately separates a URL's subdomain, domain, and public suffix, using the Public Suffix List (PSL). By default, this includes the public ICANN TLDs and their exceptions. You can optionally support the Public Suffix List's private domains as well.
+  description: |
+    Accurately separates a URL's subdomain, domain, and public suffix, using the Public Suffix List (PSL). By default, this includes the public ICANN TLDs and their exceptions. You can optionally support the Public Suffix List's private domains as well.
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - jan-janssen
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tldextract
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tldextract
+  cfe-purls:
+    - pkg:conda/tldextract@${{ version }}?channel=conda-forge
+    - pkg:pypi/tldextract@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/john-kurkowski/tldextract
+  cfe-import-names: [tldextract]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tldextract-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.3.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:43:10Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:39:22Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:43:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 5.3.2 -> 5.4.0; maintainers added: rxm7706
+####

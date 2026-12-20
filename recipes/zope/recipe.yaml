@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.4"
+
+package:
+  name: zope
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/38/14/244f2d773afe1656e9459be185f18d9ad7b6a30c18e969abeade530c8b01/zope-6.4.tar.gz
+  sha256: 8419daac75f0dc7b2b89f9b93755b0bd07ddcd49d40620724320574d7cea1023
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=78.1.1,<82
+  run:
+    - python >=${{ python_min }}
+    - accesscontrol
+    - acquisition
+    - btrees
+    - chameleon
+    - datetime
+    - documenttemplate
+    - extensionclass
+    - multimapping
+    - pastedeploy
+    - persistence
+    - restrictedpython
+    - zconfig
+    - zodb
+    - multipart
+    - transaction
+    - waitress
+    - zexceptions
+    - z3c.pt
+    - zope.browser
+    - zope.browsermenu
+    - zope.browserpage
+    - zope.browserresource
+    - zope.component
+    - zope.configuration
+    - zope.container
+    - zope.contentprovider
+    - zope.contenttype
+    - zope.datetime
+    - zope.deferredimport
+    - zope.event
+    - zope.exceptions
+    - zope.globalrequest
+    - zope.i18n
+    - zope.i18nmessageid
+    - zope.interface
+    - zope.lifecycleevent
+    - zope.location
+    - zope.pagetemplate
+    - zope.processlifetime
+    - zope.proxy
+    - zope.ptresource
+    - zope.publisher
+    - zope.schema
+    - zope.security
+    - zope.sequencesort
+    - zope.site
+    - zope.size
+    - zope.tal
+    - zope.tales
+    - zope.testbrowser
+    - zope.testing
+    - zope.traversing
+    - zope.viewlet
+
+tests:
+  - python:
+      imports:
+        - App
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/Zope/
+  license: ZPL-2.1
+  license_file: LICENSE
+  summary: Zope application server / web framework
+  description: |
+    Zope application server / web framework
+  repository: https://github.com/zopefoundation/Zope
+  documentation: https://zope.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zope
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: Zope
+  cfe-purls:
+    - pkg:conda/zope@${{ version }}?channel=conda-forge
+    - pkg:pypi/zope@${{ version }}
+  cfe-upstream-repo: https://github.com/zopefoundation/Zope
+  cfe-upstream-homepage: https://pypi.org/project/Zope/
+  cfe-import-names: [App]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:47:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T00:11:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -wheel; run -z3c-pt -zope-browser -zope-browsermenu -zope-browserpage -zope-browserresource -zope-component -zope-configuration -zope-container -zope-contentprovider -zope-contenttype -zope-datetime -zope-deferredimport -zope-event -zope-exceptions -zope-globalrequest -zope-i18nmessageid -zope-interface -zope-lifecycleevent -zope-location -zope-pagetemplate -zope-processlifetime -zope-proxy -zope-ptresource -zope-publisher -zope-schema -zope-security -zope-sequencesort -zope-site -zope-size -zope-tal -zope-tales -zope-testbrowser -zope-testing -zope-traversing -zope-viewlet)
+####

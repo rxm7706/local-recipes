@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lckr_jupyterlab_variableinspector
+  version: "3.2.4"
+
+package:
+  name: jupyterlab-variableinspector
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 9bad61401ef24cbdd4bc000d882038bbdd9d79550f624bd1930978dd56dddf7b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - hatch-jupyter-builder >=0.5
+    - hatch-nodejs-version
+    - hatchling >=1.5.0
+    - jupyterlab =4
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - jupyterlab >=3.0.0
+
+tests:
+  - requirements:
+      run:
+        - jupyterlab =4
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - jupyter labextension list
+      - jupyter labextension list 2>&1 | grep -ie "@lckr/jupyterlab_variableinspector.*OK.*(python, lckr_jupyterlab_variableinspector)"
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Variable Inspector extension for Jupyterlab.
+  homepage: https://github.com/jupyterlab-contrib/jupyterlab-variableInspector
+
+extra:
+  recipe-maintainers:
+    - martinRenou
+    - fcollonval
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterlab-variableinspector
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterlab-variableinspector
+  cfe-purls:
+    - pkg:conda/jupyterlab-variableinspector@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterlab-variableinspector@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jupyterlab-contrib/jupyterlab-variableInspector
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

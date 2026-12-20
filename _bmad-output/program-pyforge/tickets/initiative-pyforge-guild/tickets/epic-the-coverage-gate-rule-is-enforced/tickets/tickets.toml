@@ -1,0 +1,53 @@
+# One [[entry]] per station Story that built a mechanism of this Spec's rules, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "doctor Story 24.1: The evaluator and the thresholds move out of marshal's package, together"
+description = "Built by doctor Story 24.1, not by a guild Story; this entry records that Story as the work that enforces GATCOV-CAP-1, GATCOV-CAP-2. `scripts/coverage_gate.py` and `docs/governance/coverage-thresholds.toml` sit outside every `pyforge.<station>` package, so no station evaluates the CI gate that judges it or holds the floor that binds it."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-ships-outside-every-station-it/tickets/story-the-evaluator-and-the-thresholds-move-out-of-mar-plan.md"
+covers = ["GATCOV-CAP-1", "GATCOV-CAP-2"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-ships-outside-every-station-it/tickets/story-the-evaluator-and-the-thresholds-move-out-of-mar-plan.md"]
+notes = ["Built by doctor Story 24.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 2
+type = "story"
+title = "doctor Story 24.2: An import-linter contract catches the class structurally"
+description = "Built by doctor Story 24.2, not by a guild Story; this entry records that Story as the work that enforces GATCOV-CAP-3. An import-linter contract in `src/shared/packages/pyforge-marshal/pyproject.toml` forbids any `pyforge.<station>` module from importing or defining the gate evaluator, and `src/shared/packages/pyforge-doctor/tests/meta/test_coverage_gate_stays_outside_every_station.py` fails on a planted reintroduction."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-ships-outside-every-station-it/tickets/story-an-import-linter-contract-catches-the-class-stru-plan.md"
+covers = ["GATCOV-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-ships-outside-every-station-it/tickets/story-an-import-linter-contract-catches-the-class-stru-plan.md"]
+notes = ["Built by doctor Story 24.2; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 3
+type = "story"
+title = "doctor Story 32.1: The gate's base normalizer names the remote-tracking ref"
+description = "Built by doctor Story 32.1, not by a guild Story; this entry records that Story as the work that enforces GATCOV-CAP-4. `_normalize_base` in `scripts/coverage_gates_ci.py` names `refs/remotes/origin/<name>` for a bare branch name and for `origin/<name>`, and `tests/scripts/test_coverage_gates_ci_driver.py` holds the cases."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-diffs-against-the-remote-track/tickets/story-the-gate-s-base-normalizer-names-the-remote-trac-plan.md"
+covers = ["GATCOV-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-coverage-gate-diffs-against-the-remote-track/tickets/story-the-gate-s-base-normalizer-names-the-remote-trac-plan.md"]
+notes = ["Built by doctor Story 32.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]
+
+[[entry]]
+id = 4
+type = "story"
+title = "marshal Story 63.1: The station-tests lane picks suites from the remote-tracking ref"
+description = "Built by marshal Story 63.1, not by a guild Story; this entry records that Story as the work that enforces GATCOV-CAP-4. The `pull_request` base of `.github/workflows/pyforge-station-tests.yml` names `refs/remotes/origin/${GITHUB_BASE_REF}`, and `tests/scripts/test_workflow_diff_bases_name_full_refs.py` fails on a workflow that builds a base from a short `origin/${...}`."
+verify = "The station Story's plan is the evidence and reads done: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-station-tests-lane-picks-suites-from-the-rem/tickets/story-the-station-tests-lane-picks-suites-from-the-rem-plan.md"
+covers = ["GATCOV-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+references = ["plan — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-station-tests-lane-picks-suites-from-the-rem/tickets/story-the-station-tests-lane-picks-suites-from-the-rem-plan.md"]
+notes = ["Built by marshal Story 63.1; no baseline_revision is written here (operator ruling 2026-12-19 (dx))."]

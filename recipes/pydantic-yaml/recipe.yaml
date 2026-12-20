@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pydantic-yaml
+  version: "1.8.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/pydantic_yaml-${{ version }}.tar.gz
+  sha256: 96803729cc8da863be6b57e988dcec8fbfd57002b33e6598be8a5c299e12e20b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*
+    - hatchling >=1.29.0
+    - hatch-vcs >=0.5.0
+    - pip
+  run:
+    - typing_extensions >=4.5.0
+    - python >=${{ python_min }}
+    - pydantic >=1.10.0,<3
+    - ruamel.yaml >=0.17.0,<0.20.0
+    - importlib-metadata
+
+tests:
+  - python:
+      imports:
+        - pydantic_yaml
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Adds some YAML functionality to the excellent `pydantic` library.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/NowanIlfideme/pydantic-yaml
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydantic-yaml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pydantic-yaml
+  cfe-purls:
+    - pkg:conda/pydantic-yaml@${{ version }}?channel=conda-forge
+    - pkg:pypi/pydantic-yaml@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/pydantic_yaml/
+  cfe-upstream-homepage: https://pypi.org/project/pydantic_yaml/
+  cfe-import-names: [src.pydantic_yaml]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pydantic-yaml-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-1.7.0, meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-07-03T11:07:01Z
+  cfe-generated-by-version: 8.65.0
+  cfe-generated-at-datetime: 2026-07-03T04:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:31:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-07-03 punch-list full-gate pass (tracker issue -> local verification).
+####

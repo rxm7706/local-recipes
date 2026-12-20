@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-bakery
+  version: "0.8.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-bakery/wagtail-bakery-${{ version }}.tar.gz
+  sha256: 6ed7bfca032ef69daa51267ea820d4a9780620783559122684f92569c1467ebc
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django-bakery >=0.13.1,<0.14.0
+    - wagtail >=4.1
+
+tests:
+  - python:
+      imports:
+        - wagtailbakery
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A set of helpers for baking your Django Wagtail site out as flat files
+  description: |
+    Wagtail-bakery is built on top of Django bakery. Wagtail-bakery is not limited to
+    build Wagtail pages specifically, mixed content is possible!
+  homepage: https://github.com/wagtail-nest/wagtail-bakery/
+  repository: https://github.com/wagtail-nest/wagtail-bakery/
+  documentation: hhttps://wagtail-bakery.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - rxm7706
+    - sannykr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-bakery
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-bakery
+  cfe-upstream-homepage: https://github.com/wagtail-nest/wagtail-bakery/
+  cfe-import-names: [wagtailbakery]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-bakery-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:58:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

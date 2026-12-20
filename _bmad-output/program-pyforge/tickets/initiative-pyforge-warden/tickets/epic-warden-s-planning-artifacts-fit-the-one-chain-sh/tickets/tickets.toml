@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden's archived compliance-gates Spec folder moves to the archive home"
+description = "the archived `spec-pyforge-warden-compliance-gates` folder to sit under `archive/`, at its original path"
+verify = "`git` reports two renames and no deletion, the station `specs/` directory holds no `status: archived` folder, `chain-sprawl-check` lists one fewer baseline folder, and `spec-surface-check`, `governance-currency`, `fold-complete-check`, `bmad-drift-check` and `detectors-ci` exit 0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-warden-s-archived-compliance-gates-spec-folder-moves-to-the-archive-home"

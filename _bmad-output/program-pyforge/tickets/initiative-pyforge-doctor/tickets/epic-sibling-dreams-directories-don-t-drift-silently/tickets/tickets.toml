@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The shared-title diff is an ambient finding"
+description = "a doctor source"
+verify = "a doctor source"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-the-shared-title-diff-is-an-ambient-finding"

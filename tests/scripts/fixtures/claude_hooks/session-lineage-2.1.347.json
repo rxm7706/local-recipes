@@ -1,0 +1,143 @@
+{
+  "$comment": [
+    "steward Story 168.4 (STEWRD-CAP-205): what a PreToolUse hook can read to tell a child session from its parent, on",
+    "Claude Code 2.1.347 in the desktop app, 2026-12-19. Four payloads: an Agent call and a start_session call made by the",
+    "lead's own conversation, a tool call made inside a subagent, and a tool call made inside a session another session",
+    "started. They are not a stdin capture: capturing the hook's stdin needs a capture hook registered in a settings file,",
+    "which is the operator's to add, and the lane that built this Story started no session or subagent. Each envelope is",
+    "the PreToolUse input the Claude Code hooks reference documents (common input fields, and agent_id and agent_type for a",
+    "hook that fires inside a subagent; read 2026-12-19). Each tool_input carries the keys the lead's transcript recorded",
+    "for that tool on 2026-12-19. Values are scrubbed: ids zeroed, paths and prompts as placeholders the tests fill.",
+    "scratchpad_dir (documented since 2.1.257) is on each envelope, and mcp_server ({name, source}, documented for an MCP",
+    "tool) on the start_session one; its source is the reference's value for a server an SDK host supplies, not read",
+    "from a capture.",
+    "",
+    "transcript_heads holds the first line of a session's transcript, the file transcript_path names. The desktop app",
+    "writes a derived-from record there. For a session another Claude Code session launched, the record names the",
+    "launching session (type claude_code_session, via launch, id that session's id, started this session's own id): 35 of",
+    "the 187 local-recipes transcripts on the lead's machine on 2026-12-19 began with one. The lead's own transcript began",
+    "with lineage unknown (type unknown, id null). The other 142 began with a queue-operation line. The record is not",
+    "documented, and the transcript is written asynchronously, so a reader of it is advisory: it must allow when the line is missing or unreadable.",
+    "",
+    "child_signal states, for each harness, which field or environment value tells a child session from its parent."
+  ],
+  "claude_code_version": "2.1.347",
+  "payloads": {
+    "PreToolUse:Agent:from-the-lead": {
+      "session_id": "00000000-0000-0000-0000-000000000000",
+      "prompt_id": "00000000-0000-0000-0000-000000000000",
+      "transcript_path": "{transcript_path}",
+      "cwd": "{workspace}",
+      "scratchpad_dir": "{scratchpad_dir}",
+      "permission_mode": "auto",
+      "effort": {"level": "xhigh"},
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Agent",
+      "tool_input": {
+        "description": "{description}",
+        "prompt": "{prompt}",
+        "subagent_type": "general-purpose",
+        "model": "opus",
+        "run_in_background": true
+      },
+      "tool_use_id": "toolu_00000000000000000000000000"
+    },
+    "PreToolUse:mcp__ccd_session__start_session:from-the-lead": {
+      "session_id": "00000000-0000-0000-0000-000000000000",
+      "prompt_id": "00000000-0000-0000-0000-000000000000",
+      "transcript_path": "{transcript_path}",
+      "cwd": "{workspace}",
+      "scratchpad_dir": "{scratchpad_dir}",
+      "permission_mode": "auto",
+      "effort": {"level": "xhigh"},
+      "hook_event_name": "PreToolUse",
+      "tool_name": "mcp__ccd_session__start_session",
+      "mcp_server": {"name": "ccd_session", "source": "sdk"},
+      "tool_input": {
+        "title": "{title}",
+        "name": "{name}",
+        "prompt": "{prompt}",
+        "context": "{context}",
+        "initiation": "user_asked",
+        "background": true,
+        "use_worktree": false
+      },
+      "tool_use_id": "toolu_00000000000000000000000000"
+    },
+    "PreToolUse:Bash:inside-a-subagent": {
+      "session_id": "00000000-0000-0000-0000-000000000000",
+      "prompt_id": "00000000-0000-0000-0000-000000000000",
+      "transcript_path": "{transcript_path}",
+      "cwd": "{workspace}",
+      "scratchpad_dir": "{scratchpad_dir}",
+      "permission_mode": "auto",
+      "effort": {"level": "xhigh"},
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "{command}",
+        "description": "{description}"
+      },
+      "tool_use_id": "toolu_00000000000000000000000000",
+      "agent_id": "a000000000000000",
+      "agent_type": "general-purpose"
+    },
+    "PreToolUse:Bash:inside-a-launched-session": {
+      "session_id": "00000000-0000-0000-0000-000000000001",
+      "prompt_id": "00000000-0000-0000-0000-000000000000",
+      "transcript_path": "{transcript_path}",
+      "cwd": "{workspace}",
+      "scratchpad_dir": "{scratchpad_dir}",
+      "permission_mode": "auto",
+      "effort": {"level": "xhigh"},
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "{command}",
+        "description": "{description}"
+      },
+      "tool_use_id": "toolu_00000000000000000000000000"
+    }
+  },
+  "transcript_heads": {
+    "launched-by-a-session": {
+      "type": "derived-from",
+      "v": 1,
+      "sessionId": "00000000-0000-0000-0000-000000000001",
+      "sessions": [
+        {
+          "type": "claude_code_session",
+          "id": "00000000-0000-0000-0000-000000000000",
+          "via": "launch",
+          "started": "00000000-0000-0000-0000-000000000001"
+        }
+      ]
+    },
+    "lineage-unknown": {
+      "type": "derived-from",
+      "v": 1,
+      "sessionId": "00000000-0000-0000-0000-000000000000",
+      "sessions": [
+        {
+          "type": "unknown",
+          "id": null,
+          "via": "launch",
+          "started": "00000000-0000-0000-0000-000000000000"
+        }
+      ]
+    },
+    "queue-operation": {
+      "type": "queue-operation",
+      "operation": "enqueue",
+      "sessionId": "00000000-0000-0000-0000-000000000000",
+      "timestamp": "2026-12-19T00:00:00.000Z",
+      "content": "{prompt}"
+    }
+  },
+  "child_signal": {
+    "claude_code_subagent": "agent_id: present on a hook that fires inside a subagent, absent in the main conversation (documented). agent_type alone also marks a session started with --agent, so it is no signal.",
+    "claude_code_launched_session": "No input field: the envelope of a session another session started equals the lead's. transcript_path leads to the transcript's first line, which names the launching session (undocumented). CLAUDE_CODE_CHILD_SESSION is set in every hook's environment (documented), so it tells nothing. The desktop sets CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS on the session process, and Claude Code strips it from the Bash tool's shells (seen 2026-12-19); its value in a hook's environment is unverified.",
+    "cursor": "None in preToolUse: the captured payloads (cursor_hooks/payloads-2026.10.22.json) carry conversation_id, generation_id and session_id and no parent. Cursor's subagentStart event carries parent_conversation_id, which names the spawner but not whether the spawner is itself a subagent; .cursor/hooks.json does not register it.",
+    "antigravity": "Unverified: the payloads carry rootConversationId beside conversationId (antigravity_hooks/payloads-1.5.22.json), but the scrub zeroed both and no capture shows a sub-conversation."
+  }
+}

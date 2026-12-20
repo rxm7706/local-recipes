@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.17.0"
+
+package:
+  name: pymongo
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pymongo/pymongo-${{ version }}.tar.gz
+  sha256: 70ffa08ba641468cc068cf46c06b34f01a8ce3489f6411309fcb5ceabe6b2fc0
+
+build:
+  # Three tests seem to fail on PPC64LE and PyPy
+  # test_monitoring test_gridfs_spec test_legacy_api
+  number: 0
+  script:
+    secrets:
+      - python_impl
+      - target_platform
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-cache-dir --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - hatch-requirements-txt >=0.4.1
+    - hatchling >1.24
+    - setuptools >=65.0
+    - python
+    - pip
+  run:
+    - python
+    - dnspython <3.0.0,>=2.6.1
+
+tests:
+  - python:
+      imports:
+        - bson
+        - gridfs
+        - pymongo
+      pip_check: true
+  - files:
+      recipe:
+        - run_the_tests.sh
+      source:
+        - .
+    requirements:
+      run:
+        - if: not win
+          then: mongodb
+        - if: not win
+          then: setuptools
+        - pytest >=8.2
+        - pytest-asyncio >=0.24.0
+        - mockupdb
+        - pip
+    script:
+      - if: unix and not (ppc64le or python_impl=='pypy')
+        then: bash run_the_tests.sh
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python driver for MongoDB http://www.mongodb.org
+  homepage: https://github.com/mongodb/mongo-python-driver
+  repository: https://github.com/mongodb/mongo-python-driver
+
+extra:
+  recipe-maintainers:
+    - sleepystick
+    - noahstapp
+    - aclark4life
+    - caseyclements
+    - jibola
+    - xylar
+    - ShaneHarvey
+    - blink1073
+    - licode
+    - tacaswell
+    - CJ-Wright
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pymongo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pymongo
+  cfe-purls:
+    - pkg:conda/pymongo@${{ version }}?channel=conda-forge
+    - pkg:pypi/pymongo@${{ version }}
+  cfe-upstream-repo: https://github.com/mongodb/mongo-python-driver
+  cfe-upstream-homepage: https://github.com/mongodb/mongo-python-driver
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pymongo-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T05:06:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (run pin dnspython (dnspython <3.0.0,>=2.6.1 vs dnspython <3.0.0,>=2.7.0))
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (run pin dnspython (dnspython <3.0.0,>=2.6.1 vs dnspython <3.0.0,>=2.7.0))
+####

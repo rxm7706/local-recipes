@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 54.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "herald deck pull --commit commits, and three CLI defects are closed"
+description = "`deck pull --commit` to commit, a ship from the checkout that holds the day's record to keep the day's figures, a malformed date refused when I enter it, and a misused flag to exit as a usage error"
+verify = "`deck pull --commit` commits the deck, a commit that fails leaves the etag unrecorded, a deck that already matches HEAD is reported as not committed (`(nothing to commit)`, exit 0) with its etag recorded, a same-day ship from the checkout that holds the day's record keeps the figures already recorded, a malformed `--shipped-date` or `--deadline` exits 1 and stores nothing, `progress --update` with"
+covers = ["HERALD-CAP-1", "HERALD-CAP-4", "HERALD-CAP-11", "HERALD-CAP-12", "HERALD-CAP-13", "HERALD-CAP-38", "HERALD-CAP-54"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "54-1-herald-deck-pull-commit-commits-and-three-cli-defects-are-closed"

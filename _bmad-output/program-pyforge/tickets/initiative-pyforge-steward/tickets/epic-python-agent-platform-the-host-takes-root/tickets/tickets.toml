@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The host renders into src/platform"
+description = "`src/platform/manage.py check` passes against PostgreSQL + Redis with no other"
+verify = "`src/platform/manage.py check` passes against PostgreSQL + Redis with no other"
+covers = ["PLTFRM-CAP-1", "ACCEL-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-the-host-renders-into-src-platform"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One factory-sourced environment"
+description = "`pixi install -e python-agent-platform` solves reproducibly, and"
+verify = "`pixi install -e python-agent-platform` solves reproducibly, and"
+covers = ["PLTFRM-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-2-one-factory-sourced-environment"
+
+[[entry]]
+id = 3
+type = "story"
+title = "One image, both engines"
+description = "the image builds under BOTH `docker build` and `podman build`"
+verify = "the image builds under BOTH `docker build` and `podman build`"
+covers = ["PLTFRM-CAP-6"]
+after = ["10.1", "10.2"]
+hitl = false
+risk = "low"
+v6_key = "10-3-one-image-both-engines"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The bcrypt pin stops blocking 3.14"
+description = "two lanes run: (a) the upstream ask — an issue/PR proposing"
+verify = "two lanes run: (a) the upstream ask — an issue/PR proposing"
+covers = ["PLTFRM-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-4-the-bcrypt-pin-stops-blocking-3-14"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The DB-GPT sidecar image + docker-compose wiring"
+description = "a `docker-compose.yml` service builds and runs DB-GPT as its own container (model"
+verify = "a `docker-compose.yml` service builds and runs DB-GPT as its own container (model"
+covers = ["PLTFRM-CAP-6"]
+after = ["10.3"]
+hitl = false
+risk = "low"
+v6_key = "10-5-the-db-gpt-sidecar-image-docker-compose-wiring"

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The contract mutation tests analyse each module once"
+description = "the contract module's mutation tests to analyse each module once, not the whole package again per case"
+verify = "every test passes with the assertions it had, and the module takes under a quarter of its time alone"
+covers = ["DOCTOR-CAP-97", "STEWRD-CAP-175"]
+after = ["57.2"]
+hitl = false
+risk = "low"
+v6_key = "67-1-the-contract-mutation-tests-analyse-each-module-once"

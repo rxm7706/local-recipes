@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Static view catalog (CAP-1)"
+description = "it"
+verify = "it"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-static-view-catalog-cap-1"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Pluggable widget registry (CAP-3)"
+description = "a small registry maps name → renderer for both the static-fragment and WebSocket"
+verify = "a small registry maps name → renderer for both the static-fragment and WebSocket"
+covers = ["ATLAS-CAP-46"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "13-2-pluggable-widget-registry-cap-3"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Bokeh WebSocket interactivity (CAP-2)"
+description = "filter/drill/re-sort execute against `cf_atlas.db` over a Bokeh WebSocket"
+verify = "filter/drill/re-sort execute against `cf_atlas.db` over a Bokeh WebSocket"
+covers = ["ATLAS-CAP-45"]
+after = ["14.2"]
+hitl = false
+risk = "low"
+v6_key = "13-3-bokeh-websocket-interactivity-cap-2"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Air-gap asset rewriting (CAP-4)"
+description = "Bokeh/Panel asset URLs resolve to locally-served or mirrored"
+verify = "Bokeh/Panel asset URLs resolve to locally-served or mirrored"
+covers = ["ATLAS-CAP-47"]
+after = ["14.3"]
+hitl = false
+risk = "low"
+v6_key = "13-4-air-gap-asset-rewriting-cap-4"

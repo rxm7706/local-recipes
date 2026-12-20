@@ -1,0 +1,61 @@
+# The entries of Epic 46, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the private-only rules reach their topic hubs with their enforcement tier, and the stale records are pruned"
+description = "Each live, reusable rule the 2026-12-19 audit found only in private memory becomes a team record under its topic hub, naming its enforcement tier; stale records are corrected or archived; ruling (eo) becomes a dated record and ruling (ep) corrects the burn-down how-to."
+verify = "the Result maps every private-only rule of the audit to its record or the reason it stays private; each new record carries one `Enforcement:` line and sits in one topic hub; the (eo) record exists and no live hub line states D4's or D23's routing; the how-to cites path:line only; each stale record the audit named is corrected or archived; scribe's two suites exit 0"
+covers = ["SCRIBE-CAP-39"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19, principles P2 and P3", "ruling (eo) of 2026-12-19: 'No Fable, supersede D23 (Recommended)'", "ruling (ep) of 2026-12-19: 'path:line only (Recommended)'", "the 20 pending atlas captures first", "pruning the operator's private notes is the lead's act, outside this Story"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "the promotion works from any worktree, refuses receipts and secrets, and reports its lag"
+description = "`scribe capture --promote` refuses receipts and spent state, files each rule under its topic hub, finds the shared private-memory folder from any worktree and keeps the note's original text; every capture refuses a secret-shaped value; a local advisory check reports each unpromoted rule's age."
+verify = "unit tests, each red on today's code, show receipts and spent state classified out, a rule landing in its topic hub, the default source resolving from a linked worktree, the original text kept, and a secret-shaped capture refused with nothing written; the lag check lists a fixture's unpromoted rules with their ages and exits 0; scribe's two suites and its exit-code declaration test exit 0"
+covers = ["SCRIBE-CAP-40"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19, principle P3", "ruling (em) of 2026-12-19: 'At session close, advisory (Recommended)'; the lag check is local and never blocks"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "a check holds every team-memory record to the tree, the retired names and an enforcement line"
+description = "A scribe meta-test fails a team-memory record that cites a repository path that does not exist, names a retired name, or, as a feedback record, carries no `Enforcement:` line; records kept as written are named in a list that only shrinks."
+verify = "the meta-test fails on fixture records for each defect and passes on the live tree; its kept list names each kept record with a reason and fails a row no record needs; scribe's live suite exits 0"
+covers = ["SCRIBE-CAP-41"]
+after = [1]
+hitl = false
+risk = "low"
+notes = ["ruling (ek) of 2026-12-19, principles P2 and P4", "it lands after Story 46.1 corrects or archives the stale records the audit named"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "the team-memory index reaches every harness's always-on surface"
+description = "One generator renders the team-memory index into each harness's always-on surface (Claude Code's and Gemini's `@` imports, a Cursor always-apply rule Devin also reads, the Copilot instruction file) and names each harness with none, held by the parity test."
+verify = "`scripts/harness_projection.py` exits 0 on the tree and 1 on a drifted or untracked copy; the parity meta-test fails on a copy that differs from a fresh render and on a harness row with neither a surface nor a reason; AGENTS.md and the card stay within their budgets; scribe's two suites exit 0"
+covers = ["SCRIBE-CAP-42"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19, principle P1", "within AGENTS.md's 16,384 bytes and the invariants card's 2,048"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "team memory moves to a neutral home"
+description = "Team memory moves from `.claude/memory/` to a neutral home with every import, test, scribe path, hub link, skill, document and generated harness copy re-pointed; the archive keeps its old path."
+verify = "no tracked file stays under `.claude/memory/`; no live file names it outside the records never rewritten, each remainder listed; `scribe capture` writes under the new home from the primary checkout and a worktree; the index, retired-names, currency and parity tests pass; every harness copy renders from the new path; scribe's two suites and `detectors-ci` exit 0"
+covers = ["SCRIBE-CAP-43"]
+after = [1, 2, 3, 4]
+hitl = false
+risk = "high"
+notes = ["ruling (el) of 2026-12-19: 'Move to neutral path (Recommended)'", "steward Story 168.5 waits on this Story"]

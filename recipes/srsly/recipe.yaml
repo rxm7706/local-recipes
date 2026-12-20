@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.0.1"
+
+package:
+  name: srsly
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/df/f5/a66bb23771c32d1bdccdb53ebff081268ef5896c5576b88ee6273e3d0558/srsly-3.0.1.tar.gz
+  sha256: fd56c1876df09eebd0456175a72d7dd9a40f7fad545f777bcb2c40df8c4b0de9
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - wheel
+    - cython
+  run:
+    - python
+    - catalogue >=2.0.3,<2.1.0
+    - cloudpickle >=3.1.2,<4
+    - msgpack-python >=1.1,<2
+    - ruamel.yaml >=0.18.16,<1
+    - ujson >=5.11.0,<6
+
+tests:
+  - python:
+      imports:
+        - srsly
+        - srsly.tests
+      pip_check: true
+  - requirements:
+      run:
+        - pytest
+        - pytz
+        - mock
+        - numpy >=1.15.0
+        - psutil
+        - pip
+    script:
+      - python -m pytest --tb=native --pyargs srsly
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Modern high-performance serialization utilities for Python
+  homepage: http://github.com/explosion/srsly
+  repository: https://github.com/explosion/srsly
+  documentation: https://github.com/explosion/srsly
+
+extra:
+  recipe-maintainers:
+    - conda-forge/spacy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: srsly
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: srsly
+  cfe-purls:
+    - pkg:conda/srsly@${{ version }}?channel=conda-forge
+    - pkg:pypi/srsly@${{ version }}
+  cfe-upstream-repo: https://github.com/explosion/srsly
+  cfe-upstream-homepage: http://github.com/explosion/srsly
+  cfe-import-names: [srsly, srsly.tests]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/srsly-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:18:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

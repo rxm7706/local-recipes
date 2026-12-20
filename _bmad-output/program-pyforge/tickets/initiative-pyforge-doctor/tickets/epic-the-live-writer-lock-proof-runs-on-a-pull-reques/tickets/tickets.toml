@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 85.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The live writer-lock proof runs on a pull request into another base"
+description = "`doctor-live-test` to find the merge base of `origin/main` and the pull request on that run"
+verify = "the step, run as the workflow states it on a two-commit checkout of #2541's merge commit fetched from GitHub, resolves the merge base where the execution branch left `main`, and `writer_lock.gather` reads OK where CI read the failure's message; on simulated checkouts a pull request into `main` and a dispatched branch run still read OK"
+covers = ["DOCTOR-CAP-100"]
+after = ["57.3", "71.1"]
+hitl = false
+risk = "low"
+v6_key = "85-1-the-live-writer-lock-proof-runs-on-a-pull-request-into-another-base"

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "eval-quality joins the suite"
+description = "`bmad-eval-quality` packaged, enrolled and pinned like every other suite member"
+verify = "it is green and `eval-quality --version` prints `0.2.0`, `--help` lists `score`, and `compile` on a shipped corpus contract exits 0"
+covers = ["STEWRD-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-1-eval-quality-joins-the-suite"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The reviewer is measured against a planted defect"
+description = "one twin-run contract that runs the `edge-case-hunter` review layer against a clean diff and a diff with one planted boundary flip at `pkg/discount.py:17`"
+verify = "the shipped corpus compiles and the pilot contract compiles"
+covers = ["STEWRD-CAP-8"]
+after = ["45.1"]
+hitl = false
+risk = "low"
+v6_key = "45-2-the-reviewer-is-measured-against-a-planted-defect"

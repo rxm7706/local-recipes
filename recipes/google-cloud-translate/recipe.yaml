@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.29.0"
+
+package:
+  name: google-cloud-translate
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-translate/google_cloud_translate-${{ version }}.tar.gz
+  sha256: 559182e144fb09f32164844eb0670d721d442c67b4ffdcec9698042f9e964934
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - google-cloud-core <3.0.0,>=2.0.0
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+    - grpc-google-iam-v1 <1.0.0,>=0.14.0
+
+tests:
+  - python:
+      imports:
+        - google.cloud.translate
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-translate
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Translate API client library
+  description: |
+    Google Cloud Translate API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - BrentDorsey
+    - parthea
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-translate
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-translate
+  cfe-purls:
+    - pkg:conda/google-cloud-translate@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-translate@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-translate
+  cfe-import-names: [google.cloud.translate]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-translate-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:41:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:41:16Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:58:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

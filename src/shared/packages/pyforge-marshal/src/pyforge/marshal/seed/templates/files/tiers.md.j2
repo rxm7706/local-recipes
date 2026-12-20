@@ -1,0 +1,13 @@
+| Tier | Location | Purpose | Git |
+|---|---|---|---|
+| **0 — Dream** | `docs/dreams/*.md` | The raw human aspiration / starting point (BMAD — *Build More Architect Dreams*); Herald renders it into a deck, and BMAD turns it into the spec | tracked, permanent |
+| **2 — Spec & planning (BMAD v7)** | `_bmad-output/program-<program>/` (each initiative under `tickets/initiative-<slug>/`), a bare `_bmad-output/initiative-<slug>/`, or `_bmad-output/backlog/` | The ticket tree, produced from the Dream: an initiative's own file (`initiative-<slug>.md`) is its spec; `tickets.toml` files list its epics and their entries; each story's plan (`story-<slug>-plan.md`) owns its status. **The active spec lives here.** | tracked, permanent |
+| **3 — Execution output** | `_bmad-output/projects/<slug>/implementation-artifacts/` (BMAD); your own tool dir for others | run journals, test outputs, retros | **local-only / gitignored** |
+
+**Rules:**
+- The **active spec is the initiative's own file in Tier 2** — produced from a Tier-0 Dream. Never
+  drop a spec into a Tier-3 output dir.
+- Each tool writes its working output into **its own** area (BMAD → `implementation-artifacts/`;
+  Cursor → `.cursor/`; etc.) and **reads the spec from the planning store** (Tier 2); statuses are
+  read with `_bmad/method/scripts/tickets.py`, never from a copy.
+- `implementation-artifacts/` is gitignored/local-only — **nothing there should be git-tracked.**

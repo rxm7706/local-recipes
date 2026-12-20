@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cleantext
+  version: "1.1.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/cleantext-${{ version }}.tar.gz
+  sha256: 854003de912406d8d821623774b307dc6f0626fd9fac0bdc5d24864ee3f37578
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - nltk
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cleantext
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: An open-source python package to clean raw text data
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/prasanthg3/cleantext
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cleantext
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cleantext
+  cfe-purls:
+    - pkg:conda/cleantext@${{ version }}?channel=conda-forge
+    - pkg:pypi/cleantext@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/prasanthg3/cleantext
+  cfe-import-names: [cleantext]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,194 @@
+# One [[entry]] per `### Story 100.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The pin policy is declared once and an upgrade is judged against it"
+description = "one tracked policy naming every held package with its clause, reason, authority and retirement condition, and a check that holds `pixi.toml` and any change to it against that policy"
+verify = "`python scripts/pin_policy_check.py --check` exits 0 on the tree and exits 1 naming package, feature and clause on each planted fixture: a `<` cap with no row, a `{ channel = … }` table with no row, a row naming a package no feature declares, a pointer line that differs from `--render-command`; `--diff <base-ref>` over the 2026-10-13 batch (a fixture pair committed under `tests/scripts/fixtures/`)"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "100-1-the-pin-policy-is-declared-once-and-an-upgrade-is-judged-against-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One command moves the library pins on the policy and restores what the upgrade loses"
+description = "`pyforge steward estate plan|refresh|status`"
+verify = "it runs `pixi upgrade --dry-run --json` with the rendered excludes and prints one row per move (package, feature, from, to, held-by), the BMAD table (pinned floor, installed `_bmad/_config/manifest.yaml`, upstream latest through doctor's `bmad_method` reader, fail-open offline) and the days since the last journal; `--due` exits non-zero past 30 days and 0 otherwise; the plan writes nothing, so an "
+covers = ["STEWRD-CAP-167"]
+after = ["100.1"]
+hitl = false
+risk = "low"
+v6_key = "100-2-one-command-moves-the-library-pins-on-the-policy-and-restores-what-the-upgrade-loses"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every derived surface regenerates from the lock by its own generator"
+description = "`estate reconcile` to regenerate every derived surface by its own generator, run every check, and write the memlog line and scoped stamp on each governing Spec"
+verify = "it regenerates, each by its own generator and never by regex: `environment.yaml` (`pixi project export conda-environment -e build`), the library catalog's floors (`llms_full_check.py --fix-floors`: only the version floors of existing rows move, prose byte-identical, a new or ghost row stays a finding), the BMAD-estate catalog (`scribe catalog bmad-estate --write`), the env matrix (`pixi_env_matrix"
+covers = ["STEWRD-CAP-167"]
+after = ["100.2"]
+hitl = false
+risk = "low"
+v6_key = "100-3-every-derived-surface-regenerates-from-the-lock-by-its-own-generator"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The refreshed estate proves itself in every environment and every station suite"
+description = "`estate verify` to install the environments, run every lane CI would run and every realization probe, in a tree that has never been installed into"
+verify = "it creates a detached worktree at the branch tip (`git worktree add --detach`, removed when done, kept under `--keep`), runs `pixi install --frozen -e <env>` for the default tier — `pyforge-guild`, `pyforge-core`, `pyforge-testing-kit`, the eight station envs, `platform-ci-test`, `pyforge-foundry-full` — and for every environment in `[environments]` under `--all` (36 today; a feature whose `platfo"
+covers = ["STEWRD-CAP-167"]
+after = ["100.2", "100.5"]
+hitl = false
+risk = "low"
+v6_key = "100-4-the-refreshed-estate-proves-itself-in-every-environment-and-every-station-suite"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A moved pin is realized, not just locked"
+description = "every library with an install side effect declared once with how it is re-applied, how its liveness is probed and which test exercises it, and a refresh that re-applies and confirms each moved one"
+verify = "the register holds one row per library whose install has a side effect beyond the environment, each with `package`, `env`, `class`, `realize` (argv or none; `operator_gate: true` where it rewrites installer-owned or settings files), `probe` (argv and `expect`), `test`, `owner`, `authority`: class `installer-tree` — `bmad-method` (realize `steward upgrade bmad-core --apply` then `upgrade prove-land"
+covers = ["STEWRD-CAP-167"]
+after = ["100.2"]
+hitl = false
+risk = "low"
+v6_key = "100-5-a-moved-pin-is-realized-not-just-locked"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The hand sequence is retired by one how-to and one pointer"
+description = "the hand sequence replaced by one how-to and one pointer"
+verify = "`docs/how-to/refresh-the-estate.md`, registered in `docs/map.yaml`, documents the policy file and its hold classes, the realization register and its classes, the six verbs (`plan`, `refresh`, `realize`, `reconcile`, `verify`, `status`), the operator-only `--transitive` and `realize --yes`, the station pin fan-out, the verify tiers and the per-platform confirmation, the journal, the monthly cadence"
+covers = ["STEWRD-CAP-167"]
+after = ["100.3", "100.4", "100.5"]
+hitl = false
+risk = "low"
+v6_key = "100-6-the-hand-sequence-is-retired-by-one-how-to-and-one-pointer"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The first refresh lands through the path"
+description = "the first refresh to run through the path and land as one PR with its journal"
+verify = "the journal records every move and every restored loss; the nine loss classes of the hand batch yield zero findings after the restore; every environment on this platform installs; every lane is green; the PR carries the `maintenance` label and lands with the marshal subject; the hand batch on the operator's working tree is superseded and the operator discards it"
+covers = ["STEWRD-CAP-167"]
+after = ["100.6"]
+hitl = false
+risk = "low"
+v6_key = "100-7-the-first-refresh-lands-through-the-path"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The bmad-method pin is capped below 7 until the move to v7 lifts it"
+description = "the `bmad-method` pin to carry a ceiling below 7, declared in the pin policy"
+verify = "`pin-policy-check` exits 0, and exits 1 (`moved-hold`) when the cap is added with the row left `never-move`; every environment still locks `bmad-method` 6.12.2 and no other package moves in the lock; `environment.yaml` carries the capped clause"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-lifts-it"
+
+[[entry]]
+id = 9
+type = "story"
+title = "BMAD core moves to 6.12.4, the last 6.x release, through the upgrade path"
+description = "the installed core on the last 6.x release first, moved by the upgrade duty and not by hand"
+verify = "the pre-flight names 6.12.4 as installed and as target, the two gates of `prove-landed` that read this tree pass, the installed manifest reads 6.12.4, every local edit to an installer-owned file survives, and `_bmad/custom/` is byte-identical"
+covers = ["STEWRD-CAP-167"]
+after = ["100.8"]
+hitl = false
+risk = "low"
+v6_key = "100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Skill Forge moves to 12.0.0 with the core, through the same apply"
+description = "the pin, the lock, the module tree and the skills on one release"
+verify = "the module manifest reads 12.0.0, every `.claude/skills/skf-*` folder equals the packaged 12.0.0 source, and so do the `shared` and `knowledge` folders beside them, `_bmad/skf/config.yaml` keeps the estate's values, and the two tests that guard mason's scripts pass"
+covers = ["STEWRD-CAP-167"]
+after = ["100.9"]
+hitl = false
+risk = "low"
+v6_key = "100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-apply"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The eight station briefs pass Skill Forge's brief validator and name the active version"
+description = "every station brief to pass the brief validator and to carry the version its skill is at"
+verify = "the installed 12.0.0 brief validator exits 0 on each of the eight briefs, each brief's `version` equals the version in its active package's `metadata.json`, and no other line of any brief changes"
+covers = []
+after = ["100.10"]
+hitl = false
+risk = "low"
+v6_key = "100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-and-name-the-active-version"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The apply lays a custom module's skill folders from the locked package"
+description = "the apply to leave a custom module's skill folders, and the shared folders its scripts load from, equal to the package the lock holds"
+verify = "on a tree whose skill folders, `shared` or `knowledge` differ from the packaged source, the custom-module phase leaves each equal to it and its report names each folder it laid; on a tree already equal it writes nothing; a module with no packaged source is reported and left alone; and the verification reports a named folder that differs or is missing"
+covers = ["STEWRD-CAP-15"]
+after = ["100.10"]
+hitl = false
+risk = "low"
+v6_key = "100-12-the-apply-lays-a-custom-module-s-skill-folders-from-the-locked-package"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The suite generator takes its moves from the lock and never raises a held package"
+description = "the suite metapackage's floors to follow what the lock holds, and the generator to leave a held package alone"
+verify = "`--lock-diff` against the merge base writes `bmad-method >=6.12.4` and `bmad-module-skill-forge >=12.0.0` and changes no other run floor, a second run changes nothing, the mode needs no network, and it is refused together with `--journal` or `--offline`; and in every mode a held member is never raised above the higher of its suite floor and its locked version, or above its suite floor alone when t"
+covers = ["STEWRD-CAP-167"]
+after = ["100.10"]
+hitl = false
+risk = "low"
+v6_key = "100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-raises-a-held-package"
+
+[[entry]]
+id = 14
+type = "story"
+title = "prove-landed's loop-home gate asks marshal"
+description = "the loop-home part of that verdict to come from the station that owns the loop homes"
+verify = "a home passes when marshal lists it as not desynced and its preflight check, of that home and no other, reads ok, and fails with marshal's finding codes otherwise; a root given to the duty selects among the homes marshal lists, and a root with none under it is a failed gate that refreshes nothing; with `--no-init` the gate runs no command that writes in a loop home; a machine where `marshal` is no"
+covers = ["STEWRD-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "100-14-prove-landed-s-loop-home-gate-asks-marshal"
+notes = ["needs: marshal:136.9"]
+
+[[entry]]
+id = 15
+type = "story"
+title = "The suite metapackage carries the pin policy's cap and passes its own test"
+description = "the metapackage to carry the cap the estate runs under, and its local build to end in a test that passed"
+verify = "the run block reads `bmad-method >=6.12.4,<7` and `bmad-module-skill-forge >=12.0.0,<13`, no floor moves and no other member gains a cap; a second run of the generator changes nothing; a cap that appears, changes or goes moves the version stamp; a `hold: cap` row with no cap, two caps for one member, or a floor at or above its cap stops the generator; a local `build-bmad-suite` run from an empty l"
+covers = ["STEWRD-CAP-167"]
+after = ["100.13"]
+hitl = false
+risk = "low"
+v6_key = "100-15-the-suite-metapackage-carries-the-pin-policy-s-cap-and-passes-its-own-test"
+
+[[entry]]
+id = 16
+type = "story"
+title = "The bmad-drift-check task says when it exits non-zero"
+description = "`bmad-drift-check` and the guide that lists it to say when the check exits non-zero"
+verify = "neither text claims a non-zero exit on drift, the guide's `bmad-preflight` row names the command it runs since Story 126.3, and `DW-steward-100-15-4` is closed with its evidence"
+covers = ["STEWRD-CAP-184"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero"

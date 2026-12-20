@@ -1,0 +1,31 @@
+From d91f8114f77b1197996de97c971befa88eed5a20 Mon Sep 17 00:00:00 2001
+From: "Uwe L. Korn" <uwe.korn@quantco.com>
+Date: Wed, 28 Jan 2026 20:46:00 +0100
+Subject: [PATCH 2/6] Make extensions prefix-free
+
+---
+ extension/extension_build_tools.cmake | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/extension/extension_build_tools.cmake b/extension/extension_build_tools.cmake
+index 977a4b2e36..181af34548 100644
+--- a/extension/extension_build_tools.cmake
++++ b/extension/extension_build_tools.cmake
+@@ -284,9 +284,17 @@
+     set_target_properties(${TARGET_NAME} PROPERTIES DEFINE_SYMBOL "")
+     set_target_properties(${TARGET_NAME} PROPERTIES OUTPUT_NAME ${NAME})
+     set_target_properties(${TARGET_NAME} PROPERTIES PREFIX "")
++    if(APPLE)
++      set_target_properties(${TARGET_NAME} PROPERTIES INSTALL_RPATH "@loader_path/../../../../lib")
++      set_target_properties(${TARGET_NAME} PROPERTIES BUILD_RPATH "@loader_path/../../../../lib")
++      add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
++          COMMAND install_name_tool -delete_rpath "$ENV{PREFIX}/lib" $<TARGET_FILE:${TARGET_NAME}>
++          COMMENT "Removing absolute RPATH to ensure we don't do prefix replacement on the library"
++      )
++    endif()
+     if(NOT EXTENSION_STATIC_BUILD)
+         set_property(TARGET ${TARGET_NAME} PROPERTY DUCKDB_DYNAMIC_LOADABLE_EXTENSION TRUE)
+     endif()
+     if(${IGNORE_WARNINGS} GREATER -1)
+         disable_target_warnings(${TARGET_NAME})
+     endif()

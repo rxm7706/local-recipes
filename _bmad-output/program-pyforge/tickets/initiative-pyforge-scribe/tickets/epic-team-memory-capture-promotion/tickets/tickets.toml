@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Package scaffold + direct capture into team memory"
+description = "a `scribe` CLI that scaffolds the `pyforge-scribe` package and lets me capture a decision directly into `.claude/memory/`"
+verify = "`src/shared/packages/pyforge-scribe/pyproject.toml` exists with a hatchling backend and `[project.scripts] scribe = \"pyforge.scribe.cli:main\"`, `src/pyforge/scribe/` contains `cli.py` (typer app with three stub/real subcommands matching FR-14), and the root `pixi.toml` gains a `[feature.pyforge-scribe.dependencies]` + at least one test task, mirroring the `pyforge-warden` precedent exactly (AD-7, "
+covers = ["SCRIBE-REQ-1", "SCRIBE-REQ-2", "SCRIBE-REQ-7", "SCRIBE-REQ-8", "SCRIBE-REQ-14", "SCRIBE-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-package-scaffold-direct-capture-into-team-memory"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`CLAUDE.md` wiring — team memory loads automatically"
+description = "`CLAUDE.md` to import `.claude/memory/MEMORY.md`"
+verify = "a fresh Claude Code session in the repo has the index content in context, verifiable by asking Claude to \"list every entry currently in team memory.\""
+covers = ["SCRIBE-REQ-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-claude-md-wiring-team-memory-loads-automatically"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Promotion workflow — proposal-then-confirm, team-voice rewrite"
+description = "`scribe capture --promote` to scan my user-local auto-memory, propose which entries are team-relevant, and rewrite them in team voice"
+verify = "it produces a structured proposal (files to write, full content, updated `MEMORY.md`) and halts — no file under `.claude/memory/` changes on disk until explicit confirmation (FR-3)."
+covers = ["SCRIBE-REQ-3", "SCRIBE-REQ-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-promotion-workflow-proposal-then-confirm-team-voice-rewrite"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Pointer-stub write-back + idempotent re-invocation"
+description = "a promoted user-local entry replaced with a pointer stub, and re-running the promotion command to skip already-promoted entries"
+verify = "each promoted user-local entry is rewritten to the pointer-stub format (`promoted: true` frontmatter + a redirect body naming the promoted file's path and an ISO `YYYY-MM-DD` date) — the original body content is not preserved in user-local memory after promotion (FR-5)."
+covers = ["SCRIBE-REQ-5", "SCRIBE-REQ-6", "SCRIBE-REQ-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-pointer-stub-write-back-idempotent-re-invocation"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Seed promotion — the end-to-end proof"
+description = "the two existing BMAD↔CFE feedback rules promoted as Epic 1's seed content, performed by invoking `scribe capture --promote` itself"
+verify = "both are classified team-relevant, proposed, confirmed, and written to `.claude/memory/feedback/` in team voice, `MEMORY.md` lists both with one-line hooks, and both source user-local entries become pointer stubs — matching the legacy spec's Story 6/AC-4/AC-5 exactly."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-seed-promotion-the-end-to-end-proof"

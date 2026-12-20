@@ -1,0 +1,161 @@
+# The cutover parity of doctor Story 83.4 (Epic 83's HARD boundaries): each difference between the union of files
+# the 14 v6 spec-surface keys governed at the cutover commit 0ecb71b28e (v6-governed.json.gz, that commit's own
+# reader) and the union the converted tree's 18 keys govern at 48424758c1 (v7-governed.json.gz, this Story's
+# reader), a moved v6 path joined by its home (join.json, from steward Story 164.3's homes record). Read by
+# tests/unit/test_cutover_parity_spec_surface.py, which fails on a difference no row lists, on a listed one that
+# does not occur, on a row with no reason and on a row whose key does not govern its path on its side. A row
+# names its side (v6-only: only the v6 union holds the path; v7-only: only the converted tree's), the key that
+# governs each subject on that side, and its subjects (paths). Recorded once, 2026-12-16.
+
+[[row]]
+side = "v6-only"
+key = "pyforge-atlas/spec-pyforge-atlas"
+subjects = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
+]
+reason = "pyforge-atlas/spec-pyforge-atlas governed each of these at the cutover under its v6 planning path; the conversion (steward Story 164.3) moved each to the home join.json gives, and the fold (steward Story 164.4) kept the surface glob naming the v6 path, which now matches nothing (a stale-surface WARN). The home is governed by no Spec and covered by the `_bmad-output/**` allowlist line. Cleared when the fold's repair re-points the glob to the home (a deferral of this Story)."
+
+[[row]]
+side = "v6-only"
+key = "pyforge-marshal/spec-pyforge-marshal"
+subjects = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/marshal-policy.toml",
+]
+reason = "pyforge-marshal/spec-pyforge-marshal governed each of these at the cutover under its v6 planning path; the conversion (steward Story 164.3) moved each to the home join.json gives, and the fold (steward Story 164.4) kept the surface glob naming the v6 path, which now matches nothing (a stale-surface WARN). The home is governed by no Spec and covered by the `_bmad-output/**` allowlist line. Cleared when the fold's repair re-points the glob to the home (a deferral of this Story)."
+
+[[row]]
+side = "v6-only"
+key = "pyforge-steward/spec-pyforge-steward"
+subjects = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md",
+]
+reason = "pyforge-steward/spec-pyforge-steward governed each of these at the cutover under its v6 planning path; the conversion (steward Story 164.3) moved each to the home join.json gives, and the fold (steward Story 164.4) kept the surface glob naming the v6 path, which now matches nothing (a stale-surface WARN). The home is governed by no Spec and covered by the `_bmad-output/**` allowlist line. Cleared when the fold's repair re-points the glob to the home (a deferral of this Story)."
+
+[[row]]
+side = "v6-only"
+key = "pyforge-marshal/spec-pyforge-testing-charter"
+subjects = [
+  "_bmad/scripts/bmad_tea_playwright.py",
+]
+reason = "moved to scripts/bmad_tea_playwright.py after the cutover by 0229e76680 (Move the TEA generator out of _bmad/scripts/ into scripts/); the testing-charter surface still names the old path (a stale-surface WARN) and the new path is governed by no Spec and named by no allowlist line (an `ungoverned` FAIL on the converted tree, a deferral of this Story)."
+
+[[row]]
+side = "v6-only"
+key = "pyforge-marshal/spec-pyforge-marshal"
+subjects = [
+  "src/shared/packages/pyforge-marshal/tests/unit/test_deploy_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_land_live_tree.py",
+]
+reason = "deleted from the tree after the cutover by marshal's Stories of the move (58d07b5a5e, 5f507b85c6, 623e0c7516, 82a7535e58), so no tree governs them; not a conversion difference."
+
+[[row]]
+side = "v7-only"
+key = "guild/coverage-gate-independence"
+subjects = [
+  "docs/governance/coverage-thresholds.toml",
+  "scripts/coverage_gate.py",
+  "scripts/coverage_gates_ci.py",
+  "scripts/run_station_coverage_gate.py",
+]
+reason = "read for the first time: no v6 reader took the four governance Specs' surfaces and the v6 baseline held no key for them; the fold (steward Story 164.10) carried this Spec's surface into the guild's initiative. docs/governance/coverage-thresholds.toml is also under the `docs/governance/**` allowlist line, which stays for what remains there; the three scripts each had an allowlist line of their own, which this Story drops (it would read stale-allowlist once the Spec governs them): each keeps its governance."
+
+[[row]]
+side = "v7-only"
+key = "guild/pyforge-charter"
+subjects = [
+  "docs/dreams/README.md",
+  "docs/dreams/pyforge-charter.md",
+]
+reason = "read for the first time: no v6 reader took the four governance Specs' surfaces (they sat under docs/governance/, outside the v6 SPEC.md glob) and the v6 baseline held no key for them; the fold (steward Story 164.10) carried this Spec's surface into the guild's initiative. Both files are also under the `docs/dreams/**` allowlist line, which stays for the other Dreams; each keeps its governance."
+
+[[row]]
+side = "v7-only"
+key = "doctor/pyforge-doctor"
+subjects = [
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py",
+  "src/shared/packages/pyforge-doctor/tests/fixtures/ticket_tree/program.py",
+  "src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json",
+  "src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_readers_v7.py",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py",
+]
+reason = "added to the tree after the cutover commit by Stories of the move (23bac681e8, 91b3e5ecaa, ac6279737d), under one of doctor/pyforge-doctor's globs; not a conversion difference."
+
+[[row]]
+side = "v7-only"
+key = "marshal/pyforge-marshal"
+subjects = [
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py",
+  "src/shared/packages/pyforge-marshal/tests/_support/build_session_render.py",
+  "src/shared/packages/pyforge-marshal/tests/integration/test_dispatch_worktree_project_root.py",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_landing_path_names_no_feed_or_ledger.py",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_sprintstatus_stays_in_the_harness_seam.py",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_ticket_mark_done_has_one_caller.py",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/_landing_store_support.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_build_session_rules_render.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize_marks_the_plan_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_marks_the_plan.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_marks_the_plan_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_ticket_refusals.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_loop_homes_parked.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_policy_home.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_policy_home_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_seed_model_follows_the_v7_store.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_seed_state_follows_the_v7_store_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_structure_graph_benchmark_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_ticket_status.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_v6_switch_launcher_absent_live_tree.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git_commit_onto_remote_tip.py",
+]
+reason = "added to the tree after the cutover commit by Stories of the move (10c35ff120, 15482c77b8, 1b73290086, 2d7e93e01f, 55c5ebf808, 623e0c7516, 6b6286b072, 782c62579b, a742040e74, b0f85ee961, b4a6ccd624, ba6d6b58ce, cc60034648, ce3b3661d2, d290f3f74a, d2e1070c2f, f6bd12c2d2), under one of marshal/pyforge-marshal's globs; not a conversion difference."
+
+[[row]]
+side = "v7-only"
+key = "marshal/pyforge-testing-charter"
+subjects = [
+  "src/shared/packages/pyforge-testing-kit/tests/unit/_ticket_store_at_139_3.py",
+  "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store_reader_fields.py",
+  "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store_writes_what_139_3_wrote.py",
+]
+reason = "added to the tree after the cutover commit by Stories of the move (dd197af901, ef00a7dd44), under one of marshal/pyforge-testing-charter's globs; not a conversion difference."
+
+[[row]]
+side = "v7-only"
+key = "scribe/pyforge-scribe"
+subjects = [
+  "src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py",
+  "src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py",
+]
+reason = "added to the tree after the cutover commit by Stories of the move (6d69c4a8be, f478f2c266), under one of scribe/pyforge-scribe's globs; not a conversion difference."
+
+[[row]]
+side = "v7-only"
+key = "steward/pyforge-steward"
+subjects = [
+  "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py",
+  "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py",
+  "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py",
+  "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py",
+  "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py",
+  "src/shared/packages/pyforge-steward/tests/unit/upgrade_testkit.py",
+]
+reason = "added to the tree after the cutover commit by Stories of the move (536fd35f08, 651bd7c328, 6c5933afd4, bedbbc183b, ce0333706a), under one of steward/pyforge-steward's globs; not a conversion difference."

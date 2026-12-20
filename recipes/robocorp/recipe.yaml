@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robocorp
+  version: "3.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robocorp/robocorp-${{ version }}.tar.gz
+  sha256: c0841af4eb506a8119757057fe04b5ba98344624568db20fa8249112fe0bab85
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - if: win
+      then: echo f | xcopy /f /y /S %RECIPE_DIR%\README.md %SRC_DIR%\README.md
+    - if: unix
+      then: cp -R ${{ RECIPE_DIR }}/README.md ${{ SRC_DIR }}/README.md
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - robocorp-tasks >=4.1.1,<5.0.0
+    - robocorp-log >=3.1.6,<4.0.0
+    - robocorp-workitems >=1.5.1,<2.0.0
+    - robocorp-vault >=1.4.2,<2.0.0
+    - robocorp-storage >=1.1.1,<2.0.0
+
+tests:
+  - python:
+      imports:
+        - robocorp
+        - robocorp.tasks
+        - robocorp.log
+        - robocorp.workitems
+        - robocorp.vault
+        - robocorp.storage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Robocorp core libraries for Python automation
+  description: This is a metapackage for installing the core libraries of Robocorp Python automation framework. The following packages are currently included robocorp-tasks robocorp-log robocorp-workitems robocorp-vault robocorp-storage
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/robocorp/
+  repository: https://github.com/robocorp/robo#libraries
+  documentation: https://robocorp.com/docs/python/robocorp
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - zaigner
+    - conda-forge/robocorp-tasks
+    - conda-forge/robocorp-log
+    - conda-forge/robocorp-workitems
+    - conda-forge/robocorp-vault
+    - conda-forge/robocorp-storage
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robocorp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robocorp
+  cfe-purls:
+    - pkg:conda/robocorp@${{ version }}?channel=conda-forge
+    - pkg:pypi/robocorp@${{ version }}
+  cfe-upstream-repo: "https://github.com/robocorp/robo#libraries"
+  cfe-upstream-homepage: https://github.com/robocorp/robocorp/
+  cfe-import-names: [robocorp, robocorp.tasks, robocorp.log, robocorp.workitems, robocorp.vault, robocorp.storage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robocorp-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:46:20Z
+  cfe-generated-by-version: 8.102.2
+  cfe-generated-at-datetime: 2026-11-02T03:34:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:41:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 mason Story 25.18: canonical CFE block added by hand before refresh-wave (no-cfe-block)
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 3.1.1 -> 3.1.6
+#    # 2026-11-01 mason Story 25.18 hand steps before refresh-wave: source.url rewritten to the literal pypi.org form; run pins synced to the feedstock (robocorp-log/-workitems/-vault/-storage floors); host python pin given .* (v1 match spec)
+####

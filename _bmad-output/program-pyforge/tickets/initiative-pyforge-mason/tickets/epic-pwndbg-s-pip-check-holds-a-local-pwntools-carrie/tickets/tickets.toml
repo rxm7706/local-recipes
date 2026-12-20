@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "pwndbg passes pip check with a local pwntools that carries the upstream unicorn fix"
+description = "a pwntools build that accepts unicorn 2.1.4 and refuses MIPS emulation on it, and a pwndbg recipe whose dependencies `pip check` accepts"
+verify = "both build green on linux-64 with `pixi run -e local-recipes recipe-build`, the pwndbg test environment resolves"
+covers = ["MASON-CAP-18", "MASON-CAP-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-pwndbg-passes-pip-check-with-a-local-pwntools-that-carries-the-upstream-unicorn-fix"

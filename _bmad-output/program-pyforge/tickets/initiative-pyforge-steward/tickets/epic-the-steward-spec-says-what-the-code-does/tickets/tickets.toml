@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 122.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The steward Spec's markers, numbers and names match the tree, and restore and revoke have a capability"
+description = "every capability marker, count, verb, path and companion citation in `spec-pyforge-steward` to match the tree, and the two shipped duties `restore --drill` and `revoke --sub` to have the capability no Spec gave them"
+verify = "every capability heading leads its parenthesis with a marker (182 headings), only the capabilities with an open story read `ready` (CAP-153 and CAP-166 among them while Stories 124.3 and 124.2 of this PR are open; Story 122.5 flips them), no capability id is defined twice, no Spec, PRD or spine line names the gone verb or the never-written script without saying so, and CAP-46, CAP-53 and CAP-180 r"
+covers = ["STEWRD-CAP-2", "STEWRD-CAP-4", "STEWRD-CAP-5", "STEWRD-CAP-6", "STEWRD-CAP-7", "STEWRD-CAP-26", "STEWRD-CAP-43", "STEWRD-CAP-46", "STEWRD-CAP-53", "STEWRD-CAP-146", "STEWRD-CAP-153", "STEWRD-CAP-159", "STEWRD-CAP-161", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-180", "STEWRD-CAP-166", "STEWRD-CAP-169", "STEWRD-CAP-170", "STEWRD-CAP-172", "STEWRD-CAP-173", "STEWRD-CAP-174", "STEWRD-REQ-53"]
+after = ["120.1", "120.2", "120.3", "120.4", "120.5"]
+hitl = false
+risk = "low"
+v6_key = "122-1-the-steward-spec-s-markers-numbers-and-names-match-the-tree-and-restore-and-revoke-have-a-capability"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Steward's public contract is one companion and a test fails when the code has more"
+description = "every verb, flag, MCP tool, flag key, environment variable, exit code and entry point steward exposes written in one companion, `contract.md`, with a meta-test that fails when the code has one the contract lacks"
+verify = "the contract test exits 0, and each family's check fires on a planted extra (at least seven `fires` tests); all 30 steward flag keys are rows; the MCP tools and targets and the three retired verbs are named; `estate plan`'s exit 3 and `root_layout`'s constants are rows; the README points at the contract and lists exit 3"
+covers = ["STEWRD-CAP-179", "STEWRD-REQ-52"]
+after = ["121.2", "122.1", "123.2", "123.3"]
+hitl = false
+risk = "low"
+v6_key = "122-2-steward-s-public-contract-is-one-companion-and-a-test-fails-when-the-code-has-more"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Steward's help and output cite today's capability ids"
+description = "every capability id steward prints to be today's `spec-pyforge-steward` id"
+verify = "the citation test exits 0 and fires on an undefined id, an id outside the module's set, a help string citing a capability its duty lacks and a re-key pair the map does not hold; no pre-fold phrase is left in a string constant; `steward --help` cites CAP-9..CAP-13, CAP-21, CAP-22, CAP-54, CAP-55 and CAP-116 where it names them; no line is added or removed in an existing source or test file"
+covers = ["STEWRD-CAP-179"]
+after = ["121.2", "122.2", "123.1", "123.2", "123.3"]
+hitl = false
+risk = "low"
+v6_key = "122-3-steward-s-help-and-output-cite-today-s-capability-ids"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Comments and docstrings in steward's source and tests cite today's capability ids"
+description = "every capability id in a comment, docstring or package-data description to be today's"
+verify = "the citation test exits 0 over every `.py` under the package's src and tests and fires on a planted comment and docstring; the `rekey_pairs` guard passes; every modified file's syntax tree, docstrings blanked, equals its tree at `$BASE`; no line is added or removed; no pre-fold phrase is left under steward's source or data; each changed data file parses to the same value with every `description` b"
+covers = []
+after = ["120.5", "121.1", "121.2", "121.3", "121.6", "121.7", "122.3", "124.2", "124.3"]
+hitl = false
+risk = "low"
+v6_key = "122-4-comments-and-docstrings-in-steward-s-source-and-tests-cite-today-s-capability-ids"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The steward and host Specs close on what landed: shipped markers and one Surface reconcile each"
+description = "CAP-153, CAP-166, CAP-179, CAP-181 and CAP-182 flipped to `shipped`, one Surface reconcile event on each of `spec-pyforge-steward` and `spec-pyforge-unifying-strategy`, the steward deferred rows tracked and the chain re-stamped"
+verify = "CAP-153, CAP-166 and CAP-179..CAP-182 read `shipped`; `cutover_ledger_check.check` returns no finding with no exemption (Story 121.7's `pyforge-steward:CAP-181` exemption has lapsed), that row stays `rebuild` and `plan --check` exits 0; no Spec is behind its memlog; no unreconciled drift row names either Spec; both Dreams record the close; `chain-currency-sweep-check -- --project pyforge-steward` "
+covers = ["STEWRD-CAP-153", "STEWRD-CAP-166", "STEWRD-CAP-179", "STEWRD-CAP-181", "STEWRD-CAP-182"]
+after = ["29.5", "120.5", "121.1", "121.2", "121.6", "121.7", "122.2", "122.3", "122.4", "123.1", "123.2", "123.3", "124.1", "124.2", "124.3", "124.4"]
+hitl = false
+risk = "low"
+v6_key = "122-5-the-steward-and-host-specs-close-on-what-landed-shipped-markers-and-one-surface-reconcile-each"

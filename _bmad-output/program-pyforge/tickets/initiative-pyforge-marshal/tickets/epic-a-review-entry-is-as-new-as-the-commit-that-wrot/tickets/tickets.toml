@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 94.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The review gate orders review entries by their real commit times"
+description = "every line `git blame` reports to carry its own commit's committer time"
+verify = "every committed line carries its own commit's committer time, whether or not it is the first line of that commit in the blame output (through `git blame --line-porcelain`, or by keeping each commit's time by sha while parsing); a committed line whose time cannot be read is left out of the map, so the gate reads the log as unevaluable and refuses, never as time 0; the all-zero sha of an uncommitted"
+covers = ["MARSHL-CAP-169"]
+after = ["93.1"]
+hitl = false
+risk = "low"
+v6_key = "94-1-the-review-gate-orders-review-entries-by-their-real-commit-times"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A held PR is marked ready when its landing review passes"
+description = "a landing whose spec reads `landing_review: passed` to mark its draft PR ready before it merges"
+verify = "after the check wait and the hold decision, and immediately before `forge.merge_pr`, the landing marks the PR ready through `set_pr_draft(draft=False)`, records `marked_ready_for_review: true` in its envelope data (copied into the land-only dispatch's data and the supervisor's `dispatch-land` OUTCOME payload, as `landing_checks` is), and merges; a ready call that raises, or whose answer still read"
+covers = ["MARSHL-CAP-169"]
+after = ["94.1"]
+hitl = false
+risk = "low"
+v6_key = "94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes"

@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: git-pkgs-downstream
+  # git-pkgs/downstream has no tagged releases yet, so this pins the latest
+  # main commit instead of a release archive. Bump to a real tag once one
+  # exists.
+  version: "0.0.0+20260930084255.d2dbe63"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/git-pkgs/downstream/archive/d2dbe63e4fd7f1c1600cfd4d8657f83efdb352a0.tar.gz
+    sha256: e6b16b2eb85e3d30bf982a5fd6bcda40e24162fe5491834afc0b223178f6a46e
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+      LDFLAGS_VERSION: -X github.com/git-pkgs/downstream/cmd.version=${{ version }}
+    content:
+      - go-licenses save . --save_path library_licenses
+        --ignore github.com/git-pkgs/registries
+        --ignore github.com/oapi-codegen/nullable
+      - if: unix
+        then:
+          - mkdir -p library_licenses/github.com/oapi-codegen/nullable
+          - cp $(go list -m -f '{{.Dir}}' github.com/oapi-codegen/nullable)/LICENSE* library_licenses/github.com/oapi-codegen/nullable/
+        else:
+          - for /f "usebackq delims=" %%d in (`go list -m -f "{{.Dir}}" github.com/oapi-codegen/nullable`) do (mkdir "library_licenses\github.com\oapi-codegen\nullable" & copy "%%d\LICENSE*" "library_licenses\github.com\oapi-codegen\nullable\")
+      - if: unix
+        then: go build -v -trimpath -o $PREFIX/bin/${{ name }} -ldflags="-s -w $LDFLAGS_VERSION" .
+        else: go build -v -trimpath -o %LIBRARY_BIN%\${{ name }}.exe -ldflags="-s %LDFLAGS_VERSION%" .
+      - if: unix
+        then:
+          - mkdir -p $PREFIX/share/zsh/site-functions $PREFIX/share/bash-completion/completions $PREFIX/share/fish/vendor_completions.d
+          - $PREFIX/bin/${{ name }} completion zsh > $PREFIX/share/zsh/site-functions/_${{ name }}
+          - $PREFIX/bin/${{ name }} completion bash > $PREFIX/share/bash-completion/completions/${{ name }}
+          - $PREFIX/bin/${{ name }} completion fish > $PREFIX/share/fish/vendor_completions.d/${{ name }}.fish
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }} >=1.26.7
+    - go-licenses
+
+tests:
+  - script:
+      - ${{ name }} --help
+      - ${{ name }} --version
+  - package_contents:
+      bin:
+        - ${{ name }}
+      files:
+        - if: unix
+          then:
+            - share/bash-completion/completions/${{ name }}
+            - share/fish/vendor_completions.d/${{ name }}.fish
+            - share/zsh/site-functions/_${{ name }}
+      strict: true
+
+about:
+  homepage: https://github.com/git-pkgs/downstream
+  summary: Tests a library against the projects that depend on it.
+  description: |
+    downstream tests a library against the projects that depend on it: it
+    clones a set of dependents, runs their tests against the published
+    version of the library to establish a baseline, replaces the dependency
+    with a local checkout or branch, runs the tests again, and reports which
+    dependents the change breaks.
+  license: MIT
+  license_file:
+    - LICENSE
+    - library_licenses/
+  documentation: https://pkg.go.dev/github.com/git-pkgs/downstream
+  repository: https://github.com/git-pkgs/downstream
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-pkgs-downstream
+  cfe-upstream-registry: github
+  cfe-upstream-name: downstream
+  cfe-purls:
+    - pkg:conda/git-pkgs-downstream@${{ version }}?channel=conda-forge
+    - pkg:github/downstream@${{ version }}
+  cfe-upstream-repo: https://github.com/git-pkgs/downstream
+  cfe-upstream-homepage: https://github.com/git-pkgs/downstream
+  cfe-import-names: []
+  cfe-source-kind: github-commit
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

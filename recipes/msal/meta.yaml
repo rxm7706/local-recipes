@@ -1,0 +1,53 @@
+{% set name = "msal" %}
+{% set version = "1.40.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 333d1bd95a4cf81034b187b96077db46d7e501a2e4eb3ccad10e3d842ea92b8b
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - requests <3,>=2.0.0
+    - pyjwt <3,>=1.0.0
+    - cryptography <51,>=2.5
+
+test:
+  requires:
+    - python {{ python_min }}
+  imports:
+    - msal
+    - msal.oauth2cli
+
+about:
+  home: https://github.com/AzureAD/microsoft-authentication-library-for-python
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Microsoft Authentication Library (MSAL) for Python makes it easy to authenticate to Azure Active Directory
+
+  description: |
+    The MSAL library for Python enables your app to access the Microsoft Cloud by supporting
+    authentication of users with Microsoft Azure Active Directory accounts and Microsoft Accounts
+    using industry standard OAuth2 and OpenID Connect.
+  doc_url: https://msal-python.readthedocs.io
+  dev_url: https://github.com/AzureAD/microsoft-authentication-library-for-python
+
+extra:
+  recipe-maintainers:
+    - janjagusch
+    - roederja
+    - dhirschfeld

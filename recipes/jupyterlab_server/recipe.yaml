@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.29.0"
+
+package:
+  name: jupyterlab-server
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyterlab-server/jupyterlab_server-${{ version }}.tar.gz
+  sha256: 6253ab24fda184633dfbf12239a742e24a1f795eadf221f97032e1db0ce19b77
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.7
+  run:
+    - python >=${{ python_min }}
+    - babel >=2.10
+    - importlib-metadata >=4.8.3
+    - jinja2 >=3.0.3
+    - json5 >=0.9.0
+    - jsonschema >=4.18.0
+    - jupyter-server <3,>=1.21
+    - packaging >=21.3
+    - requests >=2.31
+
+tests:
+  - python:
+      imports:
+        - jupyterlab_server
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://jupyterlab-server.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A set of server components for JupyterLab and JupyterLab like applications.
+  description: |
+    A set of server components for JupyterLab and JupyterLab like applications.
+  repository: https://github.com/jupyterlab/jupyterlab_server
+  documentation: https://jupyterlab-server.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - jasongrout
+    - blink1073
+    - afshin
+    - SylvainCorlay
+    - bollwyvl
+    - jtpio
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterlab_server
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterlab-server
+  cfe-purls:
+    - pkg:conda/jupyterlab_server@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterlab-server@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyterlab/jupyterlab_server
+  cfe-upstream-homepage: https://jupyterlab-server.readthedocs.io
+  cfe-import-names: [jupyterlab_server]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterlab_server-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:00:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:43:58Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:23:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -hatchling -pip -python; run -babel -importlib-metadata -jinja2 -json5 -jsonschema -jupyter-server -packaging -python -requests)
+####

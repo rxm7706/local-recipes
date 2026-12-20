@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.20.1"
+
+package:
+  name: alembic
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/alembic/alembic-${{ version }}.tar.gz
+  sha256: 83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+    - sqlalchemy >=1.4.23
+    - mako
+    - typing_extensions >=4.12
+    - tomli
+
+tests:
+  - python:
+      imports:
+        - alembic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://alembic.sqlalchemy.org
+  license: MIT
+  license_file: LICENSE
+  summary: A database migration tool for SQLAlchemy.
+  description: |
+    A database migration tool for SQLAlchemy.
+  repository: https://github.com/sqlalchemy/alembic/
+  documentation: https://alembic.sqlalchemy.org/en/latest/
+
+extra:
+  recipe-maintainers:
+    - anguslees
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: alembic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: alembic
+  cfe-purls:
+    - pkg:conda/alembic@${{ version }}?channel=conda-forge
+    - pkg:pypi/alembic@${{ version }}
+  cfe-upstream-repo: https://github.com/sqlalchemy/alembic/
+  cfe-upstream-homepage: https://alembic.sqlalchemy.org
+  cfe-import-names: [alembic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/alembic-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:27:51Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:49:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T19:57:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -tomli)
+####

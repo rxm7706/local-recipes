@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 142.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The declaration names the exit-code domains of mason, herald, steward, scribe and atlas"
+description = "the exit codes of the mason, herald, steward, scribe and atlas command lines declared beside the five already declared, by name and number"
+verify = "ten domains are declared by member name and number, the live-tree test still fails when the Python table and the JSON key differ, `test_exit_code_domains_are_declared.py` fails when the glossary's row for any of the ten differs from the declaration, and steward's meta-test fails when a dispatcher constant, the documented exit set, or any `EXIT_*` constant in the package falls outside the `steward`"
+covers = ["STEWRD-CAP-184", "CORE-CAP-3", "STEWRD-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas"

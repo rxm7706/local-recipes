@@ -1,0 +1,62 @@
+# One [[entry]] per `### Story 87.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The platform host boots without Herald and says why"
+description = "the host to start without herald's routes and say why"
+verify = "`import config.asgi` succeeds, and herald v1 is not registered (`iter_station_apps()` lists no herald entry). One WARNING record names herald, the missing module and the remedy. `GET /stations/herald/api/v1/health`, `GET …/openapi.json` and `POST …/webhooks/on-ship` each return 404 with a JSON `detail` that says herald is not installed on this host. An unknown station keeps its exact `{\"detail\": \""
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-1-the-platform-host-boots-without-herald-and-says-why"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The platform host boots without Langflow, and the full-stack env runs it"
+description = "the host to start without Langflow and `pyforge-foundry-full-stack` to carry the host's own packages"
+verify = "with Langflow absent, `import config.asgi` succeeds and one WARNING record names Langflow and the missing module. `/langflow/…`, `/health` and `/health_check` return 404 with a `detail` that says Langflow is not installed on this host. The lifespan reaches `lifespan.startup.complete` and `lifespan.shutdown.complete`, with the FastAPI and MCP lifespans still entered. In `pyforge-foundry-full-stack`"
+covers = ["CUTOVR-CAP-12", "CUTOVR-CAP-13"]
+after = ["87.1"]
+hitl = false
+risk = "low"
+v6_key = "87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it"
+notes = ["dropped: spec-87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it.md reads superseded and names no successor; its v6 ledger row read blocked"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "The host forwards Herald's webhooks to the mcp-host sidecar"
+description = "herald's webhook served by the mcp-host sidecar and reached through the host"
+verify = "a signed `on-ship` sent to the host reaches the sidecar with its method, path, query and body byte-identical and `content-type`, `X-Hub-Signature-256` and `X-Hub-Timestamp` intact, never `Authorization` or `Cookie`; herald verifies the signature in the sidecar; the caller gets the sidecar's status and body; an unreachable sidecar is a 502 and one ERROR log. With the flag OFF or the URL unset, the "
+covers = []
+after = ["87.1"]
+hitl = false
+risk = "low"
+v6_key = "87-3-the-host-forwards-herald-s-webhooks-to-the-mcp-host-sidecar"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The herald webhook forward closes its review findings"
+description = "the host to forward only herald's two webhook paths, read no more than herald would, and prove it through its real entry point"
+verify = "only herald's `ON_SHIP_PATH` and `ON_PR_CLOSE_PATH` are forwarded, to the matched literal with no query string, and any other path under the prefix gets the host's 404 with nothing sent and no log record carrying the path. A body over herald's caps (1,000,000 bytes, 10,000 messages) gets a 413 before the sidecar is contacted. A test loads herald by module name and asserts the literals and caps equ"
+covers = []
+after = ["87.3"]
+hitl = false
+risk = "low"
+v6_key = "87-4-the-herald-webhook-forward-closes-its-review-findings"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The herald webhook forward survives a client disconnect and proves AC 6 in any order"
+description = "the host's body read to stop on a client disconnect, the forward to leave Story 87.1's answers alone while it is inactive, and the tests to prove the forward through the host's real entry point in any order"
+verify = "`_read_webhook_body` stops on `http.disconnect` (and on any message that is not `http.request`) without contacting the sidecar and without spinning, and a test of a partial body then a disconnect asserts a bounded number of `receive()` calls and no sidecar request. With the flag OFF or the URL unset, every path under the prefix keeps Story 87.1's behaviour (the in-process herald or 87.1's 404 with"
+covers = []
+after = ["87.4"]
+hitl = false
+risk = "low"
+v6_key = "87-5-the-herald-webhook-forward-survives-a-client-disconnect-and-proves-ac-6-in-any-order"

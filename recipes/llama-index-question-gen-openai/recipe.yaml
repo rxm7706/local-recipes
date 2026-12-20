@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.1"
+
+package:
+  name: llama-index-question-gen-openai
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/llama-index-question-gen-openai/llama_index_question_gen_openai-${{ version }}.tar.gz
+  sha256: 5e9311b433cc2581ff8a531fa19fb3aa21815baff75aaacdef11760ac9522aa9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - llama-index-core <0.13,>=0.12.0
+    - llama-index-llms-openai <0.5,>=0.4.0
+    - llama-index-program-openai <0.4,>=0.3.0
+
+tests:
+  - python:
+      imports:
+        - llama_index.question_gen.openai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/llama-index-question-gen-openai/
+  license: MIT
+  license_file: LICENSE
+  summary: llama-index question_gen openai integration
+  description: |
+    llama-index question_gen openai integration
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - pavelzw
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: llama-index-question-gen-openai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: llama-index-question-gen-openai
+  cfe-purls:
+    - pkg:conda/llama-index-question-gen-openai@${{ version }}?channel=conda-forge
+    - pkg:pypi/llama-index-question-gen-openai@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/llama-index-question-gen-openai/
+  cfe-import-names: [llama_index.question_gen.openai]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/llama-index-question-gen-openai-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:26:03Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:26:03Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-08-17T04:26:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+####

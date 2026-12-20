@@ -1,0 +1,67 @@
+context:
+  version: "26.11.0"
+
+package:
+  name: conda-rattler-solver
+  version: ${{ version }}
+
+source:
+  url: https://github.com/conda/conda-rattler-solver/archive/${{ version }}.tar.gz
+  sha256: 4e1c62b6ddf164f3b7424321e1af2a70290e0ff8af2dfbb88bfedd0f0d57e536
+
+build:
+  noarch: python
+  script: SETUPTOOLS_SCM_PRETEND_VERSION="${{ version }}" python -m pip install . -vv
+  number: 1
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=0.12.2
+    - hatch-vcs >0.2.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - py-rattler >=0.28.1,<0.29.0a0
+  run_constraints:
+    # conda depends on this package, so a run dependency would be a cycle
+    - conda >=26.7.0
+
+tests:
+  - python:
+      imports:
+        - conda_rattler_solver
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - conda
+    script:
+      - python -m conda create --dry-run --solver=rattler --channel=conda-forge python
+
+about:
+  homepage: https://github.com/conda/conda-rattler-solver
+  summary: 'The fast, Rust-based solver for conda'
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: conda-rattler-solver
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/conda-rattler-solver-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:22:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - danyeaw
+    - jaimergp

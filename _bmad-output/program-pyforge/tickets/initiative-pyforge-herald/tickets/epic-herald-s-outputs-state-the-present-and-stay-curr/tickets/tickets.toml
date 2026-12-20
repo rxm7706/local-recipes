@@ -1,0 +1,242 @@
+# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Design-only files herald keeps land in the repository"
+description = "the Design-only files herald keeps to be tracked in the repository"
+verify = "each path is tracked and equals the fetched copy apart from the removed names, and the generator regenerates each Design System artifact's sources from the mirror"
+covers = ["HERALD-CAP-1", "HERALD-CAP-30", "HERALD-REQ-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-1-the-design-only-files-herald-keeps-land-in-the-repository"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Five decks retire to archive/presentations/"
+description = "the decks no station carries out of `presentations/`"
+verify = "`presentations/` holds none of the five, `git ls-files archive/presentations` lists each, and herald's suites pass"
+covers = ["HERALD-CAP-23", "HERALD-REQ-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-2-five-decks-retire-to-archive-presentations"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Design bridge retires with every consumer"
+description = "the Design bridge and everything that calls it out of the tree"
+verify = "`pixi run -e pyforge-herald pyforge-herald-test` and `pyforge-herald-live-test` exit 0, with `test_public_contract.py` holding a `contract.md` that lists none of the five verbs"
+covers = ["HERALD-CAP-4", "HERALD-CAP-17", "HERALD-CAP-24", "HERALD-CAP-25", "HERALD-CAP-29", "HERALD-CAP-31", "HERALD-CAP-34", "HERALD-CAP-48", "HERALD-CAP-50", "HERALD-REQ-58"]
+after = ["67.2"]
+hitl = false
+risk = "low"
+v6_key = "67-3-the-design-bridge-retires-with-every-consumer"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A currency check judges each deck's structural drift from a clean clone"
+description = "one check that says whether each deck still matches the tree"
+verify = "with `--json` it prints one report, a `verdict` of `current` or `drifted` and `findings` that each name a deck, a surface and a line, exits 0 on either verdict and 2 when it cannot run (a `--root` that is not a readable tree among the causes), and runs from a blobless clone"
+covers = ["HERALD-CAP-66", "HERALD-REQ-56"]
+after = ["67.3", "67.6"]
+hitl = false
+risk = "low"
+v6_key = "67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The refresh run re-derives every deck from hashed inputs after a hand merge"
+description = "one run that merges artifact edits and re-derives only what changed"
+verify = "a second run on unchanged inputs writes nothing, a pptx is re-exported only when its inputs changed, and each stamp names its input hash and tool versions"
+covers = ["HERALD-CAP-66", "HERALD-REQ-57", "HERALD-CAP-9", "HERALD-CAP-21", "HERALD-CAP-22", "HERALD-CAP-32", "HERALD-CAP-33", "HERALD-CAP-36"]
+after = ["67.3", "67.4", "67.6"]
+hitl = false
+risk = "low"
+v6_key = "67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Each deck's facts record its station's roster, verbs and capabilities by marker"
+description = "each deck's facts to carry the structural rows it judges"
+verify = "every station deck's `facts.yaml` carries those rows, and a date row never moves a verdict"
+covers = ["HERALD-CAP-15", "HERALD-REQ-59"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The standard states the present, tests hold it, and the Design-wrapped head retires"
+description = "the present-tense rule written down and held by tests"
+verify = "the tests fail by name on a Story, Epic or pull-request id, an unmarked date in running text, a seed, programs-shipped or receipts section, or a retired capability shown live, with the roadmap exempt"
+covers = ["HERALD-CAP-65", "HERALD-REQ-54", "HERALD-CAP-14"]
+after = ["67.2"]
+hitl = false
+risk = "low"
+v6_key = "67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires"
+notes = ["needs: marshal:132.1"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "The roadmap shows shipped capabilities by quarter and what is next, from repository data"
+description = "one roadmap that shows progression and plan from the repository"
+verify = "every figure is counted at build, and the history test exempts only this progression"
+covers = ["HERALD-CAP-65", "HERALD-REQ-55"]
+after = ["67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Herald's docs pages state the present"
+description = "herald's docs pages to say what the tree does today"
+verify = "`test_deck_history.py` passes for each page, doctor's `docs-currency` passes on the eight `docs/map.yaml` registers (spec-pyforge-doctor:CAP-84), and doctor's deck-currency source passes on `docs-site/README.md` (spec-pyforge-doctor:CAP-101)"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "DOCTOR-CAP-84", "HERALD-REQ-54", "HERALD-REQ-56", "HERALD-REQ-57"]
+after = ["67.3", "67.4", "67.5"]
+hitl = false
+risk = "low"
+v6_key = "67-9-herald-s-docs-pages-state-the-present"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The Atlas deck states the present"
+description = "the Atlas deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-atlas`, `deck-facts pyforge-atlas --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-10-the-atlas-deck-states-the-present"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The Doctor deck states the present"
+description = "the Doctor deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-doctor`, `deck-facts pyforge-doctor --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-11-the-doctor-deck-states-the-present"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The Genesis deck states the present"
+description = "the Genesis deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-genesis`, `deck-facts pyforge-genesis --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-12-the-genesis-deck-states-the-present"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The Herald deck states the present"
+description = "the Herald deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-herald`, `deck-facts pyforge-herald --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-13-the-herald-deck-states-the-present"
+
+[[entry]]
+id = 14
+type = "story"
+title = "The Marshal deck states the present"
+description = "the Marshal deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-marshal`, `deck-facts pyforge-marshal --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-14-the-marshal-deck-states-the-present"
+
+[[entry]]
+id = 15
+type = "story"
+title = "The Mason deck states the present"
+description = "the Mason deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-mason`, `deck-facts pyforge-mason --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-15-the-mason-deck-states-the-present"
+
+[[entry]]
+id = 16
+type = "story"
+title = "The Scribe deck states the present"
+description = "the Scribe deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-scribe`, `deck-facts pyforge-scribe --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-16-the-scribe-deck-states-the-present"
+
+[[entry]]
+id = 17
+type = "story"
+title = "The Steward deck states the present"
+description = "the Steward deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-steward`, `deck-facts pyforge-steward --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-17-the-steward-deck-states-the-present"
+
+[[entry]]
+id = 18
+type = "story"
+title = "The Unifying Strategy deck states the present"
+description = "the Unifying Strategy deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-unifying-strategy`, `deck-facts pyforge-unifying-strategy --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7"]
+hitl = false
+risk = "low"
+v6_key = "67-18-the-unifying-strategy-deck-states-the-present"
+
+[[entry]]
+id = 19
+type = "story"
+title = "The Warden deck states the present"
+description = "the Warden deck to say what the tree is today"
+verify = "`deck_currency.py` reports no finding in `pyforge-warden`, `deck-facts pyforge-warden --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed"
+covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
+after = ["67.5", "67.6", "67.7", "67.1"]
+hitl = false
+risk = "low"
+v6_key = "67-19-the-warden-deck-states-the-present"
+
+[[entry]]
+id = 20
+type = "story"
+title = "The agentic-sdlc deck uses the fleet's current names"
+description = "its station, verb and flag names to be today's"
+verify = "`deck-currency` reports no dead command, flag or station name in the deck"
+covers = ["HERALD-CAP-65", "HERALD-REQ-54"]
+after = ["67.1", "67.4"]
+hitl = false
+risk = "low"
+v6_key = "67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names"

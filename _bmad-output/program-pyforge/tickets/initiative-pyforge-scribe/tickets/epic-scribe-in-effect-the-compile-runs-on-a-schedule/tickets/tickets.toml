@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The nightly compile gets a trigger the estate owns, and a freshness signal that proves it fired"
+description = "the compile fires on schedule on the machine that holds the three surfaces, four consecutive scheduled runs are recorded (run log or graph mtime series), and the trigger's definition is reviewable in git"
+verify = "the compile fires on schedule on the machine that holds the three surfaces, four consecutive scheduled runs are recorded (run log or graph mtime series), and the trigger's definition is reviewable in git"
+covers = []
+after = ["3.3"]
+hitl = false
+risk = "low"
+v6_key = "8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The nightly compile keeps the graphify code surface"
+description = "ingest uses the callable (`graphify.extract.extract` when the attribute is a module) and writes `code:` nodes through `open_graph_store`"
+verify = "ingest uses the callable (`graphify.extract.extract` when the attribute is a module) and writes `code:` nodes through `open_graph_store`"
+covers = ["SCRIBE-CAP-6", "SCRIBE-CAP-7"]
+after = ["6.1"]
+hitl = false
+risk = "low"
+v6_key = "8-2-the-nightly-compile-keeps-the-graphify-code-surface"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Herald fact ledgers join the compile"
+description = "each file is one `kind=doc` `GraphNode` written through `open_graph_store`, citation `presentations/<slug>/facts.yaml`"
+verify = "each file is one `kind=doc` `GraphNode` written through `open_graph_store`, citation `presentations/<slug>/facts.yaml`"
+covers = ["SCRIBE-CAP-8"]
+after = ["2.2"]
+hitl = false
+risk = "low"
+v6_key = "8-3-herald-fact-ledgers-join-the-compile"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The compile keeps knowledge layers honest"
+description = "that node is not flagged stale; stale requires the commit author date after this compile's `compiled_at`"
+verify = "that node is not flagged stale; stale requires the commit author date after this compile's `compiled_at`"
+covers = ["SCRIBE-CAP-11"]
+after = ["6.3"]
+hitl = false
+risk = "low"
+v6_key = "8-4-the-compile-keeps-knowledge-layers-honest"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Default recall omits the code surface"
+description = "the result is `no grounded answer found`"
+verify = "the result is `no grounded answer found`"
+covers = ["SCRIBE-CAP-14"]
+after = ["2.4"]
+hitl = false
+risk = "low"
+v6_key = "8-5-default-recall-omits-the-code-surface"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Session path names scribe recall"
+description = "it is instructed to run `scribe recall` (default omits `code:`)"
+verify = "it is instructed to run `scribe recall` (default omits `code:`)"
+covers = ["SCRIBE-CAP-15"]
+after = ["8.5"]
+hitl = false
+risk = "low"
+v6_key = "8-6-session-path-names-scribe-recall"

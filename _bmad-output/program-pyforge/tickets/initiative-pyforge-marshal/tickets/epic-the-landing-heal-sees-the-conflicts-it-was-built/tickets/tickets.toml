@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 58.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`merge_tree_conflict_paths` reads git's own conflicted-file list"
+description = "the landing heal to see each conflicted path"
+verify = "it returns all three paths; a clean merge returns none; an unknown branch, or a conflict that names no file, raises `VcsCommandError`"
+covers = ["MARSHL-CAP-268", "MARSHL-REQ-214"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "58-1-merge-tree-conflict-paths-reads-gits-own-conflicted-file-list"

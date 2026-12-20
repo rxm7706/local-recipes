@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "git-pkgs builds green from source as a local recipe"
+description = "a local conda recipe that builds the `git-pkgs` CLI from source"
+verify = "`pixi run -e local-recipes recipe-build recipes/git-pkgs` exits 0 on linux-64, and its test sees"
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-git-pkgs-builds-green-from-source-as-a-local-recipe"
+
+[[entry]]
+id = 2
+type = "story"
+title = "forge builds green from source as a local recipe"
+description = "a local conda recipe that builds the `forge` CLI from source"
+verify = "`pixi run -e local-recipes recipe-build recipes/forge` exits 0 on linux-64, and its test sees `forge version`"
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-2-forge-builds-green-from-source-as-a-local-recipe"
+
+[[entry]]
+id = 3
+type = "story"
+title = "gitgres builds green against PostgreSQL 17 from a pinned commit"
+description = "a local conda recipe that builds its PostgreSQL extension and libgit2 backend against PostgreSQL 17"
+verify = "`pixi run -e local-recipes recipe-build recipes/gitgres` exits 0 on linux-64. Its test initdbs a throwaway"
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-3-gitgres-builds-green-against-postgresql-17-from-a-pinned-commit"
+
+[[entry]]
+id = 4
+type = "story"
+title = "opengrep is repackaged from its release binaries as a local-only recipe"
+description = "a local conda recipe that installs the `opengrep` release binary for each platform"
+verify = "`pixi run -e local-recipes recipe-build recipes/opengrep` exits 0 on linux-64. Its test sees"
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-4-opengrep-is-repackaged-from-its-release-binaries-as-a-local-only-recipe"
+
+[[entry]]
+id = 5
+type = "story"
+title = "pptxgenjs-plus-jsx builds green beside its pptxgenjs-plus sibling"
+description = "a local conda recipe for the JSX companion, next to a `pptxgenjs-plus` at the version it pins"
+verify = "`pixi run -e local-recipes recipe-build recipes/pptxgenjs-plus` and"
+covers = ["MASON-CAP-31", "MASON-REQ-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-5-pptxgenjs-plus-jsx-builds-green-beside-its-pptxgenjs-plus-sibling"

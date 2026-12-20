@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.23.0"
+
+package:
+  name: fastapi-sso
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fastapi-sso/fastapi_sso-${{ version }}.tar.gz
+  sha256: be2858b30603a6337ad59aba82049099f5536ebc1eb41b036ad498a95f06ce29
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.0
+  run:
+    - python >=${{ python_min }}
+    - fastapi >=0.80
+    - httpx >=0.23.0
+    - oauthlib >=3.1.0
+    - pydantic >=1.8.0
+    - pyjwt <3.0.0,>=2.10.1
+    - typing_extensions <5.0.0,>=4.12.2
+
+tests:
+  - python:
+      imports:
+        - fastapi_sso
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://tomasvotava.github.io/fastapi-sso/
+  license: MIT
+  summary: FastAPI plugin to enable SSO to most common providers (such as Facebook login, Google login and login via Microsoft Office 365 Account)
+  description: |
+    FastAPI plugin to enable SSO to most common providers (such as Facebook login, Google login and login via Microsoft Office 365 Account)
+  repository: https://github.com/tomasvotava/fastapi-sso
+  documentation: https://tomasvotava.github.io/fastapi-sso/
+
+extra:
+  recipe-maintainers:
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fastapi-sso
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fastapi-sso
+  cfe-purls:
+    - pkg:conda/fastapi-sso@${{ version }}?channel=conda-forge
+    - pkg:pypi/fastapi-sso@${{ version }}
+  cfe-upstream-repo: https://github.com/tomasvotava/fastapi-sso
+  cfe-upstream-homepage: https://tomasvotava.github.io/fastapi-sso/
+  cfe-import-names: [fastapi_sso]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fastapi-sso-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T02:47:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:13:02Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:27:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin typing-extensions (typing_extensions <5.0.0,>=4.12.2 vs typing_extensions >=4.12.2,<5.0.0))
+####

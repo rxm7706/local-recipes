@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: exchange-calendars
+  version: "4.8"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/exchange_calendars-${{ version }}.tar.gz
+  sha256: 70d1f2dce712fb193aa56f67df17a292221a4c24589a0077fac3f41aaf5e0a29
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - ecal = exchange_calendars.ecal:main
+
+requirements:
+  host:
+    - pip
+    - python 3.10.*
+    - setuptools
+    - setuptools_scm >=6.2
+  run:
+    - korean_lunar_calendar
+    - numpy
+    - pandas >=1.1
+    - pyluach
+    - python >=${{ python_min }}
+    - tzdata
+    - toolz
+
+tests:
+  - python:
+      imports:
+        - exchange_calendars
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - ecal XNYS 2020
+
+about:
+  summary: exchange_calendars is a Python library with securities exchange calendars
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/gerrymanoim/exchange_calendars
+
+extra:
+  recipe-maintainers:
+    - stefan-jansen
+    - yehoshuadimarsky
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: exchange-calendars
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: exchange-calendars
+  cfe-purls:
+    - pkg:conda/exchange-calendars@${{ version }}?channel=conda-forge
+    - pkg:pypi/exchange-calendars@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gerrymanoim/exchange_calendars
+  cfe-import-names: [exchange_calendars]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

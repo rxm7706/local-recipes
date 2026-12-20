@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jupyterlab-drawio
+  version: "0.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/jupyterlab-drawio-${{ version }}.tar.gz
+  sha256: 972cf2007ee654d97a836a1fa4c32c0eed9955db84c576ea7d9e52e5c62cc626
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - jupyter-packaging >=0.7.9,<0.8
+  run:
+    - jupyterlab >=3.0.0,<4
+    - python >=${{ python_min }}
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - if: unix
+        then: test -f "${PREFIX}/share/jupyter/labextensions/jupyterlab-drawio/package.json"
+      - if: win
+        then: if exist %PREFIX%\\share\\jupyter\\labextensions\\jupyterlab-drawio\\package.json (exit 0) else (exit 1)
+
+about:
+  summary: A JupyterLab extension for embedding drawio / mxgraph.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/QuantStack/jupyterlab-drawio
+
+extra:
+  recipe-maintainers:
+    - jtpio
+    - hbcarlos
+    - wolfv
+    - SylvainCorlay
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterlab-drawio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterlab-drawio
+  cfe-purls:
+    - pkg:conda/jupyterlab-drawio@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterlab-drawio@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/QuantStack/jupyterlab-drawio
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

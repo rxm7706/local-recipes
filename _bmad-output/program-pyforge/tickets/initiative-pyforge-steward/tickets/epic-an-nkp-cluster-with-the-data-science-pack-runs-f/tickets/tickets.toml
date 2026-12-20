@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 118.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "steward deploy nic brings up and tears down an NKP cluster on local kind"
+description = "`steward deploy nic` to bring up, report on and tear down an NKP cluster on this host's kind from one tracked config"
+verify = "`up` reaches every NKP ArgoCD Application `Healthy` (`kubectl get applications -n argocd`), `outputs` prints `nebari.local` and the Keycloak issuer, `https://nebari.local` signs in as `admin`, and `down` removes the cluster; the attended run is recorded in the story spec's Auto Run Result with the measured minutes"
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-3", "STEWRD-CAP-56", "STEWRD-CAP-62", "STEWRD-CAP-65", "STEWRD-CAP-176", "STEWRD-CAP-178", "STEWRD-REQ-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "118-1-steward-deploy-nic-brings-up-and-tears-down-an-nkp-cluster-on-local-kind"
+
+[[entry]]
+id = 2
+type = "story"
+title = "nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns"
+description = "nebi-pack and then the data-science pack installed from the same config as ArgoCD Applications on the kind cluster"
+verify = "`https://hub.nebari.local` signs in through Keycloak, a `small-instance` server spawns with `/shared` mounted, the landing page shows the JupyterHub and Nebi cards, the Keycloak bootstrap job completes, and both Applications read `Healthy`; the Keycloak-on-kind question (NIC issue #613) is answered on the memlog from this run (amended 2026-11-01 in place: `/shared` is waived on rootless kind by th"
+covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
+after = ["118.1"]
+hitl = false
+risk = "low"
+v6_key = "118-2-nebi-pack-and-the-data-science-pack-reach-healthy-on-kind-and-a-notebook-spawns"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The gitops branch of the monorepo is the GitOps source and a Hetzner cluster runs on it"
+description = "a cloud config to use `rxm7706/local-recipes` on `gitops/<project_name>` as its GitOps source, protected like the other operational branches, and a Hetzner k3s cluster with both packs to run from it"
+verify = "`gitops/<project_name>` holds the generated Applications and every commit in `origin/main..origin/gitops/<project_name>` is `Nebari Infrastructure Core <nic[bot]@users.noreply.github.com>`, every Application and both packs read `Healthy` on the Hetzner cluster, `https://hub.<domain>` signs in, and `down` removes the cluster and its load balancer; the live-ruleset proof lists `refs/heads/gitops/`; "
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-176", "STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-51"]
+after = ["118.1", "118.2", "118.8", "118.9"]
+hitl = false
+risk = "low"
+v6_key = "118-3-the-gitops-branch-of-the-monorepo-is-the-gitops-source-and-a-hetzner-cluster-runs-on-it"
+
+[[entry]]
+id = 4
+type = "story"
+title = "steward deploy nic down tears the cluster down without a prompt"
+description = "`steward deploy nic down` to run `nic destroy --auto-approve`"
+verify = "`deploy nic down` removes the kind cluster and journals `{verb: down, exit: 0}`, the argv test pins `--auto-approve` on `destroy` and its absence on the other four verbs, the how-to names the inotify limit and the loopback port-forward the rootless host needed, and DW-steward-118-1 closes with the run's measured minutes"
+covers = ["STEWRD-CAP-176", "STEWRD-REQ-49"]
+after = ["118.1"]
+hitl = false
+risk = "low"
+v6_key = "118-4-steward-deploy-nic-down-tears-the-cluster-down-without-a-prompt"
+
+[[entry]]
+id = 5
+type = "story"
+title = "deploy nic up installs the packs under nebari-apps and waits for the sync it rendered"
+description = "`steward deploy nic up` to install nebi-pack and the data-science pack under NIC's `nebari-apps` Argo CD project and to return only when the sync of the Applications it rendered is `Succeeded` and `Healthy`"
+verify = "`deploy nic up` on the tracked config exits 0 with both packs `Healthy` only after their sync, `https://hub.nebari.local` signs in through Keycloak and spawns a `small-instance` server, the landing page shows the JupyterHub and Nebi cards, the pack's Keycloak bootstrap job completes, the Keycloak-on-kind decision is one memlog entry and a how-to section, and DW-steward-118-2 / DW-steward-118-2-2 c"
+covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
+after = ["118.2"]
+hitl = false
+risk = "low"
+v6_key = "118-5-deploy-nic-up-installs-the-packs-under-nebari-apps-and-waits-for-the-sync-it-rendered"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The attended NKP sign-in, spawn and landing probes are tracked commands"
+description = "the sign-in, spawn and landing-card checks the attended kind runs relied on to be tracked probes behind one pixi task"
+verify = "one pixi task in `[feature.pyforge-steward.tasks]` runs them (`pyforge-steward-test` and `pyforge-steward-live-test` still collect only `tests/unit` and `tests/meta`), `docs/how-to/host-nebari.md` names that command, and DW-steward-118-1, DW-steward-118-2 and DW-steward-118-2-2 each carry a dated note citing it; the Keycloak bootstrap job keeps the tracked `kubectl` check of Story 118.2's spec and"
+covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
+after = ["118.5"]
+hitl = false
+risk = "low"
+v6_key = "118-6-the-attended-nkp-sign-in-spawn-and-landing-probes-are-tracked-commands"
+
+[[entry]]
+id = 7
+type = "story"
+title = "deploy nic finds kubectl and helm in the pyforge-steward environment"
+description = "`kubectl` and `helm` provisioned in the `pyforge-steward` environment and a missing one refused by name"
+verify = "`pixi run -e pyforge-steward kubectl version --client` and `pixi run -e pyforge-steward helm version` exit 0; with either CLI absent the pack step returns a refusing `DutyResult` that names the missing CLI and runs no subprocess, pinned by a unit test in `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py`; the how-to's prerequisites line names the `pyforge-steward` environmen"
+covers = ["STEWRD-CAP-176", "STEWRD-REQ-49", "STEWRD-REQ-50"]
+after = ["118.5"]
+hitl = false
+risk = "low"
+v6_key = "118-7-deploy-nic-finds-kubectl-and-helm-in-the-pyforge-steward-environment"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The gitops branch has one named writer, enforced"
+description = "CAP-178's writer named, its enforcement stated as what the server and the hook actually do, and Story 118.3's spec amended to match before it is dispatched"
+verify = "Story 118.3's spec is amended before dispatch: AC1 names the force-push denial's real source; AC2's branch refusal runs in `run_nic` for every action, `up` included, before `nic` starts, with a unit test pinning `up` refused on `main` with usage code 2; the flag fallback refuses every action on a `repository.existing` config; AC4 uses the identity probe; the Approach writes pack Applications into "
+covers = ["STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-50", "STEWRD-REQ-51"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "118-8-the-gitops-branch-has-one-named-writer-enforced"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The gitops branch is guarded before any cloud run"
+description = "the guards Story 118.3's Hetzner run needs (the protected `gitops/` branch and its declared ruleset, the branch refusal on every action, the kill switch, the secret scans, the deploy key's inventory row and the consent gate) built and tested before that run"
+verify = "a unit test pins `up` on branch `main` refused with usage code 2 and no subprocess; both flag states are tested (OFF refuses every action on a `repository.existing` config with usage code 2, kind unaffected); a test feeds a secret-shaped last line and finds it absent from the summary; the deploy key's missing row refuses with usage code 2 before `.env` is read; the tracked Hetzner config `src/plat"
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-51"]
+after = ["118.8"]
+hitl = false
+risk = "low"
+v6_key = "118-9-the-gitops-branch-is-guarded-before-any-cloud-run"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The guild image's secret scan passes on the test keypair"
+description = "no package source the guild image ships, and no module compiled from one, to hold a line the secret table matches, and a pull request to scan both"
+verify = "`GOLDEN_PRIVATE_PEM`, `GOLDEN_PUBLIC_PEM` and both token sets are unchanged, the sources and their compiled code scan clean, the new test passes, and it fails on `main`'s `golden.py` and on `main`'s `hygiene.py`"
+covers = ["STEWRD-CAP-129", "STEWRD-REQ-51"]
+after = ["118.9"]
+hitl = false
+risk = "low"
+v6_key = "118-10-the-guild-image-s-secret-scan-passes-on-the-test-keypair"

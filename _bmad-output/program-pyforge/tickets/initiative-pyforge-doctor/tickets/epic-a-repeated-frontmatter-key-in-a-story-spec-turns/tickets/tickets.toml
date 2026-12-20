@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A repeated frontmatter key in a story spec turns Detectors red"
+description = "a Doctor source in `detectors-ci` to fail every tracked story spec that repeats a frontmatter key, naming the file, the key, both lines and both values"
+verify = "the new `frontmatter-duplicate-keys` source fails once per repeat, naming the file, the key (a dotted path when nested), both lines and both values, with marshal Story 96.1's remedy; `detectors-ci` exits 1; a block it cannot bound or load is one WARN naming the file; a clean tree gives the OK row"
+covers = ["DOCTOR-CAP-81", "DOCTOR-CAP-86"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-1-a-repeated-frontmatter-key-in-a-story-spec-turns-detectors-red"

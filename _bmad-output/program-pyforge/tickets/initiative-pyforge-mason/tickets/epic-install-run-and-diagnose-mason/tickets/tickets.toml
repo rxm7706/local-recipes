@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Workspace member scaffold and dual-artifact build"
+description = "**`pyforge-mason` to build as both a conda package and a wheel from one manifest**"
+verify = "`src/shared/packages/pyforge-mason/pyproject.toml` exists with `hatchling.build`,"
+covers = ["MASON-REQ-36", "MASON-REQ-37", "MASON-REQ-38", "MASON-REQ-39", "MASON-REQ-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-workspace-member-scaffold-and-dual-artifact-build"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CLI noun-verb structure and global flags"
+description = "**`mason <noun> <verb>` with consistent global flags**"
+verify = "the nouns `recipe`, `package`, `environment` and the top-level `doctor` are listed"
+covers = ["MASON-REQ-30", "MASON-REQ-35"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-cli-noun-verb-structure-and-global-flags"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Error taxonomy and exit-code contract"
+description = "**stable exit codes and typed errors**"
+verify = "a `MasonError` subclass is raised carrying a stable colon-delimited identifier"
+covers = ["MASON-REQ-32", "MASON-REQ-33"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-error-taxonomy-and-exit-code-contract"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Dual output format with stream discipline"
+description = "**exactly one JSON document on stdout and every diagnostic on stderr**"
+verify = "stdout carries exactly one JSON document, or nothing"
+covers = ["MASON-REQ-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-dual-output-format-with-stream-discipline"
+
+[[entry]]
+id = 5
+type = "story"
+title = "CFE root resolution chain"
+description = "**Mason to find the conda-forge-expert installation predictably**"
+verify = "the chain is: `--cfe-root` → `MASON_CFE_ROOT` → upward walk from cwd for a directory"
+covers = ["MASON-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-cfe-root-resolution-chain"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Interpreter selection and CFE import-floor probe"
+description = "**Mason to detect that its interpreter cannot run the CFE scripts**"
+verify = "the chain is `--cfe-python` → `MASON_CFE_PYTHON` → `sys.executable`, first match wins"
+covers = ["MASON-REQ-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-interpreter-selection-and-cfe-import-floor-probe"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Degradation when CFE is unavailable"
+description = "**Mason to tell me precisely what is missing and keep working where it can**"
+verify = "the command exits `3` with a message naming all four resolution steps and how to satisfy each"
+covers = ["MASON-REQ-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-7-degradation-when-cfe-is-unavailable"
+
+[[entry]]
+id = 8
+type = "story"
+title = "`mason doctor`"
+description = "**one command that reports what Mason can see**"
+verify = "it reports the Mason version, the resolved CFE root and which resolution step found it,"
+covers = ["MASON-REQ-31", "MASON-REQ-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-8-mason-doctor"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Fake CFE root fixture and test harness"
+description = "**a fixture CFE installation the test suite drives**"
+verify = "it mirrors the real layout (`.claude/scripts/conda-forge-expert/<script>.py`) with stub"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-9-fake-cfe-root-fixture-and-test-harness"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Configuration surface, logging, and child-output streaming"
+description = "**to see progress as it happens and to tune behaviour without a config file**"
+verify = "`--cfe-root`/`MASON_CFE_ROOT`, `--cfe-python`/`MASON_CFE_PYTHON`,"
+covers = ["MASON-REQ-48", "MASON-REQ-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-10-configuration-surface-logging-and-child-output-streaming"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.20.0"
+
+package:
+  name: python-socketio
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/76/32/d21f690e28c97805b2aff6696793487640b63d20170b927558cf8908dc08/python_socketio-5.20.0.tar.gz
+  sha256: 095733dc7d6812ca26befdcaba3972c54c882675fd2bfc428cc6e66bbbe38194
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - bidict >=0.21.0
+    - python-engineio >=4.13.2
+
+tests:
+  - python:
+      imports:
+        - socketio
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/miguelgrinberg/python-socketio
+  license: MIT
+  license_file: LICENSE
+  summary: Socket.IO server and client for Python
+  description: |
+    Socket.IO server and client for Python
+
+extra:
+  recipe-maintainers:
+    - ReimarBauer
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-socketio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-socketio
+  cfe-purls:
+    - pkg:conda/python-socketio@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-socketio@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/miguelgrinberg/python-socketio
+  cfe-import-names: [socketio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-socketio-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:35:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:54:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:41:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin python-engineio (python-engineio >=4.13.2 vs python-engineio >=4.15.1))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin python-engineio (python-engineio >=4.13.2 vs python-engineio >=4.15.1))
+####

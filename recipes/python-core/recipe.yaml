@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ydata-core
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ydataai/python-core/archive/${{ version }}.tar.gz
+  sha256: 8655a78b478139dc7c8cf6e0ab29cd9bd1ab74e684502ab1422147d5002ae459
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+
+tests:
+  - python:
+      imports:
+        - core
+        - datascience
+      pip_check: false
+      python_version: ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/ydataai/python-core
+  summary: Core functionality for all python packages at YData
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-core
+  cfe-upstream-registry: github
+  cfe-upstream-name: python-core
+  cfe-purls:
+    - pkg:conda/python-core@${{ version }}?channel=conda-forge
+    - pkg:github/python-core@${{ version }}
+  cfe-upstream-repo: https://github.com/ydataai/python-core
+  cfe-upstream-homepage: https://github.com/ydataai/python-core
+  cfe-import-names: [core, datascience]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

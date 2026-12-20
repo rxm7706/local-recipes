@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pycares
+  version: 5.2.1
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3e89edc56a3745046676207958bf3dbf2971c5df0d64de9f7a893eba8bf255b4
+
+build:
+  number: 0
+  script:
+    - if: unix
+      then: export PYCARES_USE_SYSTEM_LIB=1
+      else: set PYCARES_USE_SYSTEM_LIB=1
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cffi
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - cffi >=1.5.0
+    - setuptools
+    - c-ares
+  run:
+    - python
+    - cffi >=1.5.0
+
+tests:
+  - python:
+      imports:
+        - pycares
+  - script:
+      - python -m pycares google.com
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python interface for c-ares
+  description: |
+    pycares is a Python module which provides an interface to c-ares. c-ares
+    is a C library that performs DNS requests and name resolutions
+    asynchronously.
+  homepage: https://pypi.org/project/pycares/
+  repository: https://github.com/saghul/pycares
+  documentation: http://readthedocs.org/docs/pycares/
+
+extra:
+  recipe-maintainers:
+    - CurtLH
+    - xhochy
+    - rfiorella
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pycares
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pycares
+  cfe-purls:
+    - pkg:conda/pycares@${{ version }}?channel=conda-forge
+    - pkg:pypi/pycares@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/pycares/
+  cfe-upstream-homepage: https://pypi.org/project/pycares/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pycares-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:46:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:47:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 5.0.1 -> 5.2.1; maintainers added: rxm7706
+####

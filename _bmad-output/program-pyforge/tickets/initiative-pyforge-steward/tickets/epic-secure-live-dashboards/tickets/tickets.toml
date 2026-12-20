@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Identity at the boundary, declared isolation, and the cache invariant"
+description = "identity and role arrive from the request at the ASGI boundary"
+verify = "identity and role arrive from the request at the ASGI boundary"
+covers = ["STEWRD-CAP-109", "STEWRD-CAP-110"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-identity-at-the-boundary-declared-isolation-and-the-cache-invariant"
+
+[[entry]]
+id = 2
+type = "story"
+title = "An unauthorized page is absent, not hidden"
+description = "the navigation tree is constructed from it — a page the"
+verify = "the navigation tree is constructed from it — a page the"
+covers = ["STEWRD-CAP-111"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-2-an-unauthorized-page-is-absent-not-hidden"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The audit trail records what was seen"
+description = "a durable role-isolated trail"
+verify = "a durable role-isolated trail"
+covers = ["STEWRD-CAP-112"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-3-the-audit-trail-records-what-was-seen"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Export gated server-side"
+description = "authorization is enforced server-side (no client-side"
+verify = "authorization is enforced server-side (no client-side"
+covers = ["STEWRD-CAP-113"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-4-export-gated-server-side"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The perimeter ships with the pattern"
+description = "they receive a production-shaped runtime rather than assembling"
+verify = "they receive a production-shaped runtime rather than assembling"
+covers = ["STEWRD-CAP-114"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-5-the-perimeter-ships-with-the-pattern"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Isolation proven by tests that cannot pass vacuously"
+description = "it impersonates distinct identities and fails loudly if"
+verify = "it impersonates distinct identities and fails loudly if"
+covers = ["STEWRD-CAP-115"]
+after = ["9.2", "9.3", "9.4", "9.5"]
+hitl = false
+risk = "low"
+v6_key = "9-6-isolation-proven-by-tests-that-cannot-pass-vacuously"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Hosted or static, no fork"
+description = "the same definition publishes as a static"
+verify = "the same definition publishes as a static"
+covers = ["STEWRD-CAP-116"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-7-hosted-or-static-no-fork"

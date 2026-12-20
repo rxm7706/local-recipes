@@ -1,0 +1,37 @@
+# The entries of Epic 86, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "an id two branches mint with different text fails at the merge bar"
+description = "A doctor source lists each capability, requirement, Epic and Story id the branch adds over `main` and fails when another branch's tip holds the same id with different text; it is a row of `detectors-ci`, and CI fetches the remote's branch heads first."
+verify = "on fixture repositories the source fails a collision naming the id, both branches and both texts, passes the same text and different ids, and reports it could not evaluate with no other branch; `detectors.py --list` shows it at repo scope; doctor's suites and `detectors-ci` exit 0; its time on the operator's clone is recorded"
+covers = ["DOCTOR-CAP-110"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19, principle P5", "on 2026-12-19 two side sessions minted one doctor capability id on two branches"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "no repo document cites a home-directory or private-memory file"
+description = "A doctor source fails a tracked skill, ticket, document, instruction file or team record that cites a file in a home directory or in an agent's private memory; the conda-forge-expert skill's and the mason feedstock-refresh ticket's citations are fixed."
+verify = "the source fails a fixture for each citation form and passes each location form; it passes on the live tree after the fixes; the skill and the ticket hold no private-memory citation; `detectors-ci` runs it; doctor's suites and the conda-forge-expert meta suite exit 0"
+covers = ["DOCTOR-CAP-111"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["ruling (ek) of 2026-12-19, principle P4", "the existing links in the conda-forge-expert skill and the mason feedstock-refresh ticket are fixed in this Story"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "each AGENTS.md Policy line names its enforcer"
+description = "An enforcer map names, for each bullet of AGENTS.md's Policy, the hook row, detector or test that enforces it, or a prose-only reason; a doctor source fails a bullet with no row, an enforcer that does not exist, and a row whose bullet is gone."
+verify = "the source fails a fixture for each defect and passes on the live tree; the map covers every Policy bullet; `detectors-ci` runs it; doctor's suites exit 0"
+covers = ["DOCTOR-CAP-112"]
+after = []
+hitl = false
+risk = "low"
+notes = ["needs: steward:168.3", "ruling (ek) of 2026-12-19, principle P2", "the 2026-12-19 audit found 7 of AGENTS.md's 15 Policy bullets with no enforcer"]

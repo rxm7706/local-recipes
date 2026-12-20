@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 126.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The checkout is clean on a case-insensitive filesystem"
+description = "the uppercase directory and its warden corpus twin are removed and the warden Spec is reconciled and stamped"
+verify = "`git status` is clean after a fresh checkout on macOS, `spec-surface-check` exits 0 on Linux and macOS, and warden's corpus regression still passes"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every environment carries git, and macOS carries bash 4 and GNU find"
+description = "`git` joins every environment on every platform, `bash` and `findutils` join them on osx-arm64, the lock is re-solved without moving an unrelated pin, and the derived surfaces are regenerated"
+verify = "inside any `pixi run` on macOS `git`, `bash` and `find` resolve inside the environment, the git-argument, GNU-find and bash-4 probes pass, and only tests that need a file name APFS refuses still skip"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-2-every-environment-carries-git-and-macos-carries-bash-4-and-gnu-find"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Steward's remaining Linux assumptions and stale operator text are corrected"
+description = "each is corrected at its source and the studio joins the preflight how-to's prerequisites"
+verify = "`shell-init` completes every duty the parser has (a test derives the list); the named texts match the code; the two stages have portable fallbacks; the corridor how-to names a working environment or says plainly that none exists"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text-are-corrected"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Marshal reads a zombie without /proc, and its remedies name commands that exist"
+description = "the zombie check reads the process table where there is no `/proc` (proved on a real zombie), the two remedy strings name what an operator can run, and the docstring says what the callers do"
+verify = "marshal's two lanes exit 0 on macOS and Linux; the remedy reference page and its sync test agree; no test is skipped by platform name"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-4-marshal-reads-a-zombie-without-proc-and-its-remedies-name-commands-that-exist"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The four compiled station skills match their CLIs"
+description = "each of the four is updated through `skf-update-skill` against the live CLI and the skills catalog is regenerated"
+verify = "each mismatch the audit listed is gone, no other skill directory changes, and the scribe instruction-surface parity test passes"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-5-the-four-compiled-station-skills-match-their-clis"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Every row this change opened is closed, and the preflight is green with fewer skips"
+description = "each row reads resolved with its commit (or names the one operator act left), every governing Spec is reconciled and stamped, and the full preflight is run on the final head"
+verify = "`PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` exits 0 on macOS and PR #2373's CI is green"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-green-with-fewer-skips"

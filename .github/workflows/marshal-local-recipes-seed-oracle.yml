@@ -1,0 +1,89 @@
+name: marshal-local-recipes-seed-oracle
+
+# Story 86.2 / NFR-M2: SC-02 empty-plan oracle against the control-plane repo.
+
+# Story 117.7 (STEWRD-CAP-175): the oracle plans `marshal seed adopt --dry-run` over the
+# managed artifacts, the instruction-surface tree the manifest writes and marshal's own code, so it fires
+# on those paths and not on every PR (pull_request and push lists identical: steward's
+# test_workflow_path_filters_match.py).
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/marshal-local-recipes-seed-oracle.yml'
+      - '.marshal/**'
+      - 'src/shared/packages/pyforge-marshal/**'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - 'scripts/bmad-loop-worktree'
+      - 'scripts/detectors.py'
+      - '.github/workflows/detectors.yml'
+      - 'docs/dreams/README.md'
+      - 'docs/specs/**'
+      - '.gitignore'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'GEMINI.md'
+      - '.claude/**'
+      # The skills' real folder (steward Story 164.11): the harness folders hold only links to it, and git
+      # tracks nothing below a link.
+      - '.agents/skills/**'
+      # The neutral folders of the session guard and the conda-forge-expert wrappers (steward Story 168.5).
+      - '.agents/hooks/**'
+      - '.agents/scripts/**'
+      - '.cursor/**'
+      - '.gemini/**'
+      - '.github/copilot-instructions.md'
+      - '_bmad-output/harness-profiles/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marshal-local-recipes-seed-oracle.yml'
+      - '.marshal/**'
+      - 'src/shared/packages/pyforge-marshal/**'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - 'scripts/bmad-loop-worktree'
+      - 'scripts/detectors.py'
+      - '.github/workflows/detectors.yml'
+      - 'docs/dreams/README.md'
+      - 'docs/specs/**'
+      - '.gitignore'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'GEMINI.md'
+      - '.claude/**'
+      # The skills' real folder (steward Story 164.11): the harness folders hold only links to it, and git
+      # tracks nothing below a link.
+      - '.agents/skills/**'
+      # The neutral folders of the session guard and the conda-forge-expert wrappers (steward Story 168.5).
+      - '.agents/hooks/**'
+      - '.agents/scripts/**'
+      - '.cursor/**'
+      - '.gemini/**'
+      - '.github/copilot-instructions.md'
+      - '_bmad-output/harness-profiles/**'
+  workflow_dispatch:
+
+jobs:
+  oracle:
+    # ci-surfaces: marshal-local-recipes-seed-oracle.oracle
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_MARSHAL_LOCAL_RECIPES_SEED_ORACLE != 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-marshal
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+          frozen: true
+      - name: local-recipes seed adopt empty-plan oracle
+        run: pixi run --frozen -e pyforge-marshal marshal-local-recipes-seed-oracle

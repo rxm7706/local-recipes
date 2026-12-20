@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 108.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`estate reconcile` reds on a failed generator, and a retired CI row is never paused by the master"
+description = "every reconcile generator to run as its script expects and any failure to red the run by name, and a retired row never to read paused by the master"
+verify = "the `env-matrix` generator runs `--update --dream docs/dreams/pyforge-unifying-strategy.md`, which the script's own parser accepts; the BMAD-estate catalog generator runs in `pyforge-guild` (`pixi run --as-is -x -e pyforge-guild python -m pyforge.scribe.cli catalog bmad-estate --write`), so every generator runs in an env that carries what it imports; every generator's journal row carries its label"
+covers = ["STEWRD-CAP-167", "STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master"

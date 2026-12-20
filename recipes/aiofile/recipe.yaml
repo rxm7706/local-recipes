@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.14.0"
+
+package:
+  name: aiofile
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/aiofile/aiofile-${{ version }}.tar.gz
+  sha256: f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - caio ~=1.0.0
+
+tests:
+  - python:
+      imports:
+        - aiofile
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/mosquito/aiofile
+  license: Apache-2.0
+  summary: Asynchronous file operations.
+  description: |
+    Asynchronous file operations.
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aiofile
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aiofile
+  cfe-purls:
+    - pkg:conda/aiofile@${{ version }}?channel=conda-forge
+    - pkg:pypi/aiofile@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mosquito/aiofile
+  cfe-import-names: [aiofile]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aiofile-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.12.3
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-17T05:40:31Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:40:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T09:45:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

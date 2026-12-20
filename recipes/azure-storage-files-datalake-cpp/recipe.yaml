@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# https://github.com/Azure/azure-sdk-for-cpp/blob/main/sdk/storage/azure-storage-files-datalake/vcpkg/vcpkg.json
+schema_version: 1
+
+context:
+  version: 12.17.0
+  sha256: 5acf2ee69dbe78db3306ea39b29ae3121924d999999c9387e9ebe1208d7a5bce
+
+package:
+  name: azure-storage-files-datalake-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-files-datalake_${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 1
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    # The azure-sdk-for-cpp libs are pinned in conda-forge-pinning-feedstock
+    - azure-core-cpp
+    - azure-storage-common-cpp
+    - azure-storage-blobs-cpp
+  run_exports:
+    - ${{ pin_subpackage("azure-storage-files-datalake-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - CMakeLists.txt
+    requirements:
+      run:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libazure-storage-files-datalake${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_BIN%\azure-storage-files-datalake.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\azure-storage-files-datalake.lib exit 1
+      - if: unix
+        then: test -f ${PREFIX}/include/azure/storage/files/datalake/datalake_directory_client.hpp
+      - if: win
+        then: if not exist %LIBRARY_INC%\azure\storage\files\datalake\datalake_directory_client.hpp exit 1
+      - if: unix
+        then: test -f ${PREFIX}/share/azure-storage-files-datalake-cpp/azure-storage-files-datalake-cppTargets.cmake
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\share\azure-storage-files-datalake-cpp\azure-storage-files-datalake-cppTargets.cmake exit 1
+      - if: unix
+        then: cmake $CMAKE_ARGS -G Ninja -S $RECIPE_DIR -B test-find-package
+      - if: win
+        then: cmake %CMAKE_ARGS% -G Ninja -S %RECIPE_DIR% -B test-find-package
+
+about:
+  summary: Azure Storage Files Data Lake Client Library for C++
+  description: >-
+    Azure Data Lake includes all the capabilities required to make it easy for developers, data scientists, and analysts to store data of any size, shape, and speed, and do all types of processing and analytics across platforms and languages. It removes the complexities of ingesting and storing all of your data while making
+    it faster to get up and running with batch, streaming, and interactive analytics.
+  license: MIT
+  license_file:
+    - LICENSE.txt
+    - sdk/storage/azure-storage-files-datalake/NOTICE.txt
+  homepage: https://github.com/Azure/azure-sdk-for-cpp/
+  repository: https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-files-datalake/
+  documentation: https://azure.github.io/azure-sdk-for-cpp/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: azure-storage-files-datalake-cpp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-storage-files-datalake-cpp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:03:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - teo-tsirpanis
+    - jdblischak
+    - jjerphan
+    - Shelnutt2

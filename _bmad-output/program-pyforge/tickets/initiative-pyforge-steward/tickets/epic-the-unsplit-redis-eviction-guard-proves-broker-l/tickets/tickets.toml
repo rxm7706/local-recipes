@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 92.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The unsplit-Redis eviction guard proves broker loss on every run"
+description = "the unsplit-Redis guard to keep applying cache pressure, a bounded number of times, until it sees the broker lose state"
+verify = "after the 49.5 fill it writes turnover rounds (`2 * maxmemory // _FILL_VALUE_BYTES` fresh keys each, under a round-unique name), reads the broker after each and stops at the first round that shows loss, at most `_BROKER_LOSS_MAX_ROUNDS` (20); the shared instance stays `allkeys-lru`, and `broker_lost` keeps its four conditions and its message, which also names the rounds run and `evicted_keys` when"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "92-1-the-unsplit-redis-eviction-guard-proves-broker-loss-on-every-run"

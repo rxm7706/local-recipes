@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "FR-15, FR-61 and FR-63 name what realizes them"
+description = "FR-61 and FR-63 to cite the capabilities their stories delivered, and FR-15 to cite the constraint it states"
+verify = "`spec-pyforge-atlas` declares CAP-70 and CAP-71 with the memlog decision's text, FR-61 cites CAP-70, FR-63 cites CAP-71, FR-15 cites its constraint, both CAPs are classified in the capability ledger, and `DW-atlas-39-1` reads closed"
+covers = ["ATLAS-CAP-70", "ATLAS-CAP-71"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-fr-15-fr-61-and-fr-63-name-what-realizes-them"

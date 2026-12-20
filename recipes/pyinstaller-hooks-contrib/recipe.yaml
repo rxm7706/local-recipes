@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.11"
+
+package:
+  name: pyinstaller-hooks-contrib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/3f/e8/6b548b5b5a43e830406ba8bbcaffaa15e1488d4ea5f5abd774db96976d0b/pyinstaller_hooks_contrib-2026.11.tar.gz
+  sha256: f7e95f6fccc8a7120464fb3cd2bcaad8e89009665290cedb1e72231fc0314de8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - setuptools
+    - python >=${{ python_min }}
+    - importlib-metadata >=4.6
+    - packaging >=22.0
+
+tests:
+  - python:
+      imports:
+        - _pyinstaller_hooks_contrib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pyinstaller/pyinstaller-hooks-contrib
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Community maintained hooks for PyInstaller
+  description: |
+    Community maintained hooks for PyInstaller
+
+extra:
+  recipe-maintainers:
+    - soapy1
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyinstaller-hooks-contrib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyinstaller-hooks-contrib
+  cfe-purls:
+    - pkg:conda/pyinstaller-hooks-contrib@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyinstaller-hooks-contrib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pyinstaller/pyinstaller-hooks-contrib
+  cfe-import-names: [_pyinstaller_hooks_contrib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyinstaller-hooks-contrib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2026.6
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:21:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:25:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +setuptools)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +setuptools)
+####

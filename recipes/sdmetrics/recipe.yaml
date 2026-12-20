@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.33.1"
+
+package:
+  name: sdmetrics
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/43/27/7a17a161e9c889960059e4d7d680dde3690f210fcab2a949496de3d4d81d/sdmetrics-0.33.1.tar.gz
+  sha256: 720c56c8a74815b25b82429a84e39ef6b4f995028c23b75653d2f10e25540517
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pytest-runner
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.22.2
+    - pandas <3.0.0,>=1.4.0
+    - scikit-learn >=1.0.2
+    - scipy >=1.7.3
+    - copulas >=0.12.1
+    - tqdm >=4.29
+    - plotly >=5.19.0
+
+tests:
+  - python:
+      imports:
+        - sdmetrics
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/sdmetrics/
+  license: MIT
+  license_file: LICENSE
+  summary: Metrics for Synthetic Data Generation Projects
+  description: |
+    Metrics for Synthetic Data Generation Projects
+  repository: https://github.com/sdv-dev/SDMetrics
+
+extra:
+  recipe-maintainers:
+    - conda-forge/sdv
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sdmetrics
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sdmetrics
+  cfe-purls:
+    - pkg:conda/sdmetrics@${{ version }}?channel=conda-forge
+    - pkg:pypi/sdmetrics@${{ version }}
+  cfe-upstream-repo: https://github.com/sdv-dev/SDMetrics
+  cfe-upstream-homepage: https://pypi.org/project/sdmetrics/
+  cfe-import-names: [sdmetrics]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sdmetrics-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.28.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:06:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:16:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:05:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner -wheel; run pin plotly (plotly >=5.19.0 vs plotly >=5.19.0,<6))
+####

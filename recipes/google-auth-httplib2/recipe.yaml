@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.4.4"
+
+package:
+  name: google-auth-httplib2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-auth-httplib2/google_auth_httplib2-${{ version }}.tar.gz
+  sha256: b931de392c20cfaa351cd789274922bd8cdc001e0e9e96de31b39d71347f8e16
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-auth <3.0.0,>=2.14.1
+    - httplib2 <1.0.0,>=0.19.0
+
+tests:
+  - python:
+      imports:
+        - google_auth_httplib2
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/packages/google-auth-httplib2
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: "Google Authentication Library: httplib2 transport"
+  description: |
+    Google Authentication Library: httplib2 transport
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - jreback
+    - parthea
+    - theacodes
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-auth-httplib2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-auth-httplib2
+  cfe-purls:
+    - pkg:conda/google-auth-httplib2@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-auth-httplib2@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/packages/google-auth-httplib2
+  cfe-import-names: [google_auth_httplib2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-auth-httplib2-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:12:20Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:52:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:52:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin httplib2 (httplib2 <1.0.0,>=0.19.0 vs httplib2 >=0.19.0,<1.0.0))
+####

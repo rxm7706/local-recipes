@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "e76c7e2e7a859f048aa8274deb07c86e2574b56161746db1ec202c28b3713721",
+      "source": "presentations/pyforge-mason/project/PyForge Mason Infographic standalone.html",
+      "url": "https://claude.ai/artifact/RN4Hfp65TLshx81F2kx83K",
+      "version": "1795945165-3845"
+    }
+  ]
+}

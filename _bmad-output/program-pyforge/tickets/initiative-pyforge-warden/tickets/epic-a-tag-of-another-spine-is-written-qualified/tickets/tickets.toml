@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden's source cites the suite spine's decisions qualified"
+description = "a decision of another spine cited with that spine's prefix"
+verify = "`ad-citation-check` reports no bare tag in warden's source that warden's spine does not define"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-warden-s-source-cites-the-suite-spine-s-decisions-qualified"

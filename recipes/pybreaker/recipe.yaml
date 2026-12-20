@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.4.1"
+
+package:
+  name: pybreaker
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pybreaker/pybreaker-${{ version }}.tar.gz
+  sha256: 8df2d245c73ba40c8242c56ffb4f12138fbadc23e296224740c2028ea9dc1178
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.9
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pybreaker
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pybreaker/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python implementation of the Circuit Breaker pattern
+  description: |
+    Python implementation of the Circuit Breaker pattern
+  repository: http://github.com/danielfm/pybreaker
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pybreaker
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pybreaker
+  cfe-purls:
+    - pkg:conda/pybreaker@${{ version }}?channel=conda-forge
+    - pkg:pypi/pybreaker@${{ version }}
+  cfe-upstream-repo: http://github.com/danielfm/pybreaker
+  cfe-upstream-homepage: https://pypi.org/project/pybreaker/
+  cfe-import-names: [pybreaker]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pybreaker-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T11:18:23Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:18:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:41:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

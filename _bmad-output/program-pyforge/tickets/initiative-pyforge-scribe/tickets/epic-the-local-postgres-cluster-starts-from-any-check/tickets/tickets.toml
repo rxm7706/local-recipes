@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`scribe-pg-up` succeeds from a long-path worktree"
+description = "the cluster's Unix socket to live in a short per-user directory"
+verify = "`pixi run -e pyforge-scribe-pg scribe-pg-up` exits 0 from such a worktree and `scribe-pg-status` reports the cluster listening on 127.0.0.1:5433 with the socket directory it used; the data directory is unchanged (`var/scribe-pg/data`); a cluster already listening is reused, not re-initialised"
+covers = ["SCRIBE-CAP-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-1-scribe-pg-up-succeeds-from-a-long-path-worktree"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`scribe-pg-down` stops only this checkout's cluster"
+description = "`scribe-pg-down` to stop only this checkout's cluster and to say so when that cluster is not running"
+verify = "it prints `[scribe-pg] not running` and exits 0 without calling `pg_ctl`; with `postmaster.pid` present it stops this checkout's cluster as today; with no `PG_VERSION` it prints `no cluster to stop` and exits 0 as today"
+covers = ["SCRIBE-CAP-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-2-scribe-pg-down-stops-only-this-checkout-s-cluster"

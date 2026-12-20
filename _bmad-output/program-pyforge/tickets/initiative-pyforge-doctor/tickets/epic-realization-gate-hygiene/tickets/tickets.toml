@@ -1,0 +1,216 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`DEFERRED_SPECS` stops reading as a live exemption when it is not one"
+description = "`spec-agentic-sdlc-autonomy` and `spec-artifact-chain-reconciliation` are deleted; `spec-chain-currency-sweep` is deleted iff its Spec reads a terminal status at implementation time (it flips to `shipped` this same pass); the `spec-golden-path-conda-blind-spot` entry's open-question list is corrected to the Spec's actual five (selector grammar, provisioning, coverage floor, warn-promotability, unscoped-union default — `spec-golden-path-conda-blind-spot/SPEC.md:13-17`; only the first two of the four currently listed match), its de-registration criterion kept verbatim; the `spec-intelligence-hub` entry's rationale drops the factually wrong \"only nebari-infrastructure-core is absent\" clause (`recipes/nebari-infrastructure-core/recipe.yaml` landed 2026-09-07) and the entry is de-registered iff that Spec reads `ready` at implementation time; `spec-pyforge-charter` is registered with the reason \"a constitutive Spec whose CAP-1/4/5/6/8 are document-integrity properties no story can pick up\" (`in-progress`, eight capabilities, zero epics, zero ledger keys, registered nowhere today); the comment above the dict carries the invariant *every slug in this dict names a Spec whose `status:` is in `OPEN_SPEC_STATUSES`* plus the second exit condition the rule lacks (*or its Spec reaches a terminal status, at which point `:716` exempts it anyway*); and a unit test asserts every entry's named Spec resolves to an open status, so the next inert entry fails the suite instead of accumulating"
+verify = "`spec-agentic-sdlc-autonomy` and `spec-artifact-chain-reconciliation` are deleted; `spec-chain-currency-sweep` is deleted iff its Spec reads a terminal status at implementation time (it flips to `shipped` this same pass); the `spec-golden-path-conda-blind-spot` entry's open-question list is corrected to the Spec's actual five (selector grammar, provisioning, coverage floor, warn-promotability, uns"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-1-deferred_specs-stops-reading-as-a-live-exemption-when-it-is-not-one"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A Spec with no `status:` line is a finding, not a silent exemption"
+description = "a `spec-status-missing` finding names the Spec with the remedy \"add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason\"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; no implied status is guessed (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectively-shipped station flagships, for a bookkeeping omission); the branch mirrors the Dream-side check that already exists (`chain.py:993`, `Dream {slug!r} has no status: in frontmatter`); and a fixture carrying a status-less SPEC.md fires while today's tree — after the Class-B flips of this same pass — reports zero"
+verify = "a `spec-status-missing` finding names the Spec with the remedy \"add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason\"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; no implied status is guessed (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectiv"
+covers = ["DOCTOR-CAP-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-2-a-spec-with-no-status-line-is-a-finding-not-a-silent-exemption"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`sibling-dreams-drift` joins on the key the two trees actually share"
+description = "`_local_fingerprints` and `_fetch_sibling_fingerprints` key on the path stem, `_diff_shared_titles` intersects on slug, `title` joins `(\"status\",\"owner\",\"content_hash\")` in the compared axes, and the eight shared filenames report their real divergence (at least `developer-machine-bootstrap`, local `specified` vs sibling `dreamt`); the token-absent and fetch-failed paths emit a warn-only `sibling-dreams-unreachable` finding naming the reason instead of `return ()`, so \"could not look\" never renders as \"looked and agreed\"; and the unit test is rebuilt on the real 8-shared-filename shape rather than today's single synthetic `_DECK_TITLE`, which by construction cannot reproduce the live failure"
+verify = "`_local_fingerprints` and `_fetch_sibling_fingerprints` key on the path stem, `_diff_shared_titles` intersects on slug, `title` joins `(\"status\",\"owner\",\"content_hash\")` in the compared axes, and the eight shared filenames report their real divergence (at least `developer-machine-bootstrap`, local `specified` vs sibling `dreamt`); the token-absent and fetch-failed paths emit a warn-only `sibling-d"
+covers = ["DOCTOR-CAP-71"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-3-sibling-dreams-drift-joins-on-the-key-the-two-trees-actually-share"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`CONSTITUTIVE` is derived from the roster, not hardcoded beside it"
+description = "the last unguarded mirror of a constitutional constant is gone (the \"derive, don't declare\" rule the roster consolidation was introduced to enforce), the gate at `:634` is unchanged in behaviour for today's single-entry roster, a roster carrying a second `guild_dreams` entry is honoured without a code edit, and an unreadable/absent roster degrades to today's value with a named warn rather than an empty set"
+verify = "the last unguarded mirror of a constitutional constant is gone (the \"derive, don't declare\" rule the roster consolidation was introduced to enforce), the gate at `:634` is unchanged in behaviour for today's single-entry roster, a roster carrying a second `guild_dreams` entry is honoured without a code edit, and an unreadable/absent roster degrades to today's value with a named warn rather than an "
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-4-constitutive-is-derived-from-the-roster-not-hardcoded-beside-it"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The deferred-work verifier resolves a project-relative `source_spec` from the project root"
+description = "every entry using the project-relative `source_spec` form resolves, an entry is never re-stamped `still-open` on the strength of a path the verifier failed to find, a regression test over `DW-FU-15-1` pins the behaviour, and the verdict text distinguishes \"spec absent\" from \"spec not located by this resolver\" — this is the false-stamp class that re-marks resolvable entries open without reading them"
+verify = "every entry using the project-relative `source_spec` form resolves, an entry is never re-stamped `still-open` on the strength of a path the verifier failed to find, a regression test over `DW-FU-15-1` pins the behaviour, and the verdict text distinguishes \"spec absent\" from \"spec not located by this resolver\" — this is the false-stamp class that re-marks resolvable entries open without reading the"
+covers = ["DOCTOR-CAP-28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-5-the-deferred-work-verifier-resolves-a-project-relative-source_spec-from-the-project-root"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`dreams-hygiene` reconciles every Dream file, and README:71 is enforced"
+description = "a Dream file with no README row is a named warn-only finding; `docs/dreams/README.md:71` is enforced — a Dream at `status: specified` whose Spec is not at `ready` or beyond is reported (today `django-accelerator-framework` violates it and passes both `dream-chain-check` and `dream-chain --dreams`); every `[[…]]` Kinship wikilink is resolved against `docs/dreams/` and an unresolvable target is a warn naming the source file and the dead link (D3 — the 2026-09-09 currency review found broken links and no detector validates them); and each of the three new classes ships with a fixture proving it fires and a measured count against the live tier, so a class that would flood the report is narrowed before it joins `detectors` rather than after"
+verify = "a Dream file with no README row is a named warn-only finding; `docs/dreams/README.md:71` is enforced — a Dream at `status: specified` whose Spec is not at `ready` or beyond is reported (today `django-accelerator-framework` violates it and passes both `dream-chain-check` and `dream-chain --dreams`); every `[[…]]` Kinship wikilink is resolved against `docs/dreams/` and an unresolvable target is a wa"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-6-dreams-hygiene-reconciles-every-dream-file-and-readme-71-is-enforced"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The pixi candidate ledgers get their staleness check"
+description = "it reports how far each of the Dream's four ledgers has fallen behind `pixi.toml`'s own commit history, the staleness threshold is a declared policy value rather than a literal buried in the module, the finding is `warn` at most and never gates (the fleet's one fail-closed gate is not doctor's), it degrades to a named finding when a ledger or `pixi.toml` cannot be read, and CAP-1/2/3/5 are left alone — they are descriptions of ledgers the Dream already contains, satisfied by its own content, not by code"
+verify = "it reports how far each of the Dream's four ledgers has fallen behind `pixi.toml`'s own commit history, the staleness threshold is a declared policy value rather than a literal buried in the module, the finding is `warn` at most and never gates (the fleet's one fail-closed gate is not doctor's), it degrades to a named finding when a ledger or `pixi.toml` cannot be read, and CAP-1/2/3/5 are left al"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-7-the-pixi-candidate-ledgers-get-their-staleness-check"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Deferred-work intake refuses an entry that cites nothing checkable"
+description = "a new entry with no checkable claim cannot enter a ledger silently, an entry already in a ledger is never rewritten (the sweep is read-only and stays so), the refusal names the missing field and what a resolvable one looks like, and the never-verified population stops growing — the companion's own recommendation #1, and the reason CAP-2/CAP-3/CAP-6 are left as written rather than rewritten to describe their own inertness"
+verify = "a new entry with no checkable claim cannot enter a ledger silently, an entry already in a ledger is never rewritten (the sweep is read-only and stays so), the refusal names the missing field and what a resolvable one looks like, and the never-verified population stops growing — the companion's own recommendation #1, and the reason CAP-2/CAP-3/CAP-6 are left as written rather than rewritten to desc"
+covers = ["DOCTOR-CAP-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-8-deferred-work-intake-refuses-an-entry-that-cites-nothing-checkable"
+
+[[entry]]
+id = 9
+type = "story"
+title = "A capability with no caller outside its own tests is a finding"
+description = "it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are documents rather than modules reports \"not applicable, document surface\" rather than a false \"no callers\"; the reach is a bounded whole-word textual scan and says so in the finding text; and an unreadable `epics.md` or an absent surface path degrades to a named finding, never to silence"
+verify = "it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are docu"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-9-a-capability-with-no-caller-outside-its-own-tests-is-a-finding"
+
+[[entry]]
+id = 10
+type = "story"
+title = "A `verified:` line on a capability is read and rendered"
+description = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes"
+verify = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes"
+covers = []
+after = ["21.9"]
+hitl = false
+risk = "low"
+v6_key = "21-10-a-verified-line-on-a-capability-is-read-and-rendered"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The effect check renders beside `story-status-check`"
+description = "one `detectors` run answers both questions on adjacent lines — did the story land, is the capability reached — the finding reaches the doctor report and the fleet-picture ATTENTION block, the two checks stay separate modules with separate check names (this is not a re-implementation of `story-status-check`), and the meta-tests still pass: the verdict stays sole-owned by `verdict.exit_code_for` (`tests/meta/test_verdict_sole_ownership.py`) and the new source imports no station package it judges (`tests/meta/test_source_independence.py`)"
+verify = "one `detectors` run answers both questions on adjacent lines — did the story land, is the capability reached — the finding reaches the doctor report and the fleet-picture ATTENTION block, the two checks stay separate modules with separate check names (this is not a re-implementation of `story-status-check`), and the meta-tests still pass: the verdict stays sole-owned by `verdict.exit_code_for` (`t"
+covers = ["DOCTOR-CAP-19"]
+after = ["21.9"]
+hitl = false
+risk = "low"
+v6_key = "21-11-the-effect-check-renders-beside-story-status-check"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A body that says \"3 of 9\" under `realized` is a finding"
+description = "it fires on `docs/dreams/pyforge-scribe.md:69` (*\"3 of 9 stories complete overall\"* under `status: realized`) and on `spec-pyforge-scribe`, which repeats the same stale figure under `shipped`; the finding names the line it read and never renders a verdict on the document; it stays silent across the rest of the live tier, with that count recorded; and it is warn-only, read-only and fail-open — an unparseable document is a named finding, never silence"
+verify = "it fires on `docs/dreams/pyforge-scribe.md:69` (*\"3 of 9 stories complete overall\"* under `status: realized`) and on `spec-pyforge-scribe`, which repeats the same stale figure under `shipped`; the finding names the line it read and never renders a verdict on the document; it stays silent across the rest of the live tier, with that count recorded; and it is warn-only, read-only and fail-open — an u"
+covers = ["DOCTOR-CAP-72"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-12-a-body-that-says-3-of-9-under-realized-is-a-finding"
+
+[[entry]]
+id = 13
+type = "story"
+title = "`open_questions: []` over a live memlog question is a finding"
+description = "the Charter's Spec fires with both line numbers cited; a Spec whose memlog question is followed by a closing decision does not; a Spec with no memlog is `ok`, not an error; and the check reports the contradiction without proposing text — reconciliation belongs to the `chain-currency-sweep` loop, never to the detector"
+verify = "the Charter's Spec fires with both line numbers cited; a Spec whose memlog question is followed by a closing decision does not; a Spec with no memlog is `ok`, not an error; and the check reports the contradiction without proposing text — reconciliation belongs to the `chain-currency-sweep` loop, never to the detector"
+covers = []
+after = ["21.12"]
+hitl = false
+risk = "low"
+v6_key = "21-13-open_questions-over-a-live-memlog-question-is-a-finding"
+
+[[entry]]
+id = 14
+type = "story"
+title = "Promissory language under a terminal status is measured before it ships"
+description = "it must both fire on the herald pair and stay quiet elsewhere before it joins `detectors`; if it cannot do both, the honest outcome is to ship it measured-and-rejected with the precision number recorded in the Spec's memlog rather than to widen the threshold until it looks clean; and either way the signal's measured precision at ship time is recorded beside it"
+verify = "it must both fire on the herald pair and stay quiet elsewhere before it joins `detectors`; if it cannot do both, the honest outcome is to ship it measured-and-rejected with the precision number recorded in the Spec's memlog rather than to widen the threshold until it looks clean; and either way the signal's measured precision at ship time is recorded beside it"
+covers = ["DOCTOR-CAP-74"]
+after = ["21.12"]
+hitl = false
+risk = "low"
+v6_key = "21-14-promissory-language-under-a-terminal-status-is-measured-before-it-ships"
+
+[[entry]]
+id = 15
+type = "story"
+title = "A status comment that contradicts its own ledger is a finding"
+description = "the contradiction is a warn naming both the comment and the ledger row; a comment naming no key is ignored rather than guessed at; and a key absent from every ledger is reported as unresolvable, not as agreement"
+verify = "the contradiction is a warn naming both the comment and the ledger row; a comment naming no key is ignored rather than guessed at; and a key absent from every ledger is reported as unresolvable, not as agreement"
+covers = []
+after = ["21.12"]
+hitl = false
+risk = "low"
+v6_key = "21-15-a-status-comment-that-contradicts-its-own-ledger-is-a-finding"
+
+[[entry]]
+id = 16
+type = "story"
+title = "The status/body check renders where the operator already looks"
+description = "its findings appear in the doctor report and the fleet-picture ATTENTION block beside `dream-vocab` and Story 21.2's `spec-status-missing`; each signal that joins carries its measured precision over the live tier; a signal rejected under Story 21.14 does not join; and the meta-tests still pass — verdict sole ownership, source independence, and read-only"
+verify = "its findings appear in the doctor report and the fleet-picture ATTENTION block beside `dream-vocab` and Story 21.2's `spec-status-missing`; each signal that joins carries its measured precision over the live tier; a signal rejected under Story 21.14 does not join; and the meta-tests still pass — verdict sole ownership, source independence, and read-only"
+covers = ["DOCTOR-CAP-76"]
+after = ["21.12", "21.13", "21.15"]
+hitl = false
+risk = "low"
+v6_key = "21-16-the-status-body-check-renders-where-the-operator-already-looks"
+
+[[entry]]
+id = 17
+type = "story"
+title = "The pixi-currency staleness check retires with the campaigns it watched"
+description = "`detectors-ci` and steward's `estate reconcile` run no `pixi-currency-staleness-check`, and the warning is gone"
+verify = "`detectors-ci` and steward's `estate reconcile` run no `pixi-currency-staleness-check`, and the warning is gone"
+covers = ["DOCTOR-CAP-69"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-watched"
+
+[[entry]]
+id = 18
+type = "story"
+title = "A verbatim fold is history: the realized check skips its paragraphs"
+description = "the status/body check skips a paragraph under a dated `(folded from X)` heading that X's archive copy carries verbatim, so the folded phrases in pyforge-doctor and pyforge-herald stop firing, while own text in the same Dream still fires"
+verify = "a folded paragraph verbatim in its archive produces no finding; the same phrase in own text still fires; a dated entry after a fold, a folded paragraph not verbatim in its archive, and a Dream with no archive file each still fire; both suites pass"
+covers = ["DOCTOR-CAP-109", "DOCTOR-REQ-41"]
+after = ["21.12"]
+hitl = false
+risk = "low"

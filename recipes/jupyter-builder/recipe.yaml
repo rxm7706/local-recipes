@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.4.0"
+  nodejs_min: "22"
+  python_check_max: "3.15"
+  cov_fail_under: "61"
+  pytest_k: not watch
+
+recipe:
+  name: jupyter-builder-split
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/j/jupyter-builder/jupyter_builder-${{ version }}.tar.gz
+  sha256: 55ca9b5fe7710065a43c8efa144ef648370319765810fe365355ec878c94b4ef
+
+build:
+  number: 0
+  noarch: python
+
+outputs:
+  - package:
+      name: jupyter-builder
+    build:
+      noarch: python
+      script:
+        - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
+      python:
+        entry_points:
+          - jupyter-builder = jupyter_builder.main:main
+          - jlpm = jupyter_builder.jlpm:main
+    requirements:
+      host:
+        - hatch-nodejs-version >=0.3.2
+        - hatchling >=1.21.1
+        - pip
+        - python ${{ python_min }}.*
+      run:
+        - jupyter_core
+        - python >=${{ python_min }}
+        - traitlets
+      run_constraints:
+        - nodejs >=${{ nodejs_min }}
+    tests:
+      - python:
+          imports: jupyter_builder
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - ${{ python_check_max }}.*
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+        script:
+          - jupyter-builder --help
+      - package_contents:
+          strict: true
+          site_packages:
+            - jupyter_builder/**
+            - jupyter_builder-${{ version }}.dist-info/**
+
+  - package:
+      name: jupyter-builder-with-nodejs
+    build:
+      noarch: generic
+    requirements:
+      run:
+        - ${{ pin_subpackage("jupyter-builder", exact=True) }}
+        - nodejs >=${{ nodejs_min }}
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - nodejs ${{ nodejs_min }}.*
+        script:
+          - jlpm --help
+      - requirements:
+          run:
+            - copier >=9.3,<10
+            - coverage >=7.10.6
+            - deptry
+            - jinja2-time
+            - jsonschema
+            - mypy
+            - nodejs ${{ nodejs_min }}.*
+            - pytest >=7.3
+            - python ${{ python_min }}.*
+        files:
+          source:
+            - .yarnrc.yml
+            - package.json
+            - pyproject.toml
+            - src/
+            - tests/
+            - tsconfig.json
+            - yarn.lock
+        script:
+          - coverage run --source=jupyter_builder --branch -m pytest -vv --tb=long --color=yes -k "${{ pytest_k }}"
+          - coverage report --show-missing --skip-covered --fail-under=${{ cov_fail_under }}
+          - mypy -p jupyter_builder --exclude "debug_log_file_mixin\.py"
+      - downstream: notebook
+      # see: https://github.com/conda-forge/jupyterlab-feedstock/issues/466
+      # - downstream: jupyterlab
+    about:
+      summary: JupyterLab build tools (with nodejs)
+
+about:
+  summary: JupyterLab build tools
+  license: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT
+  license_file:
+    - LICENSE
+    - THIRD_PARTY_LICENSES/
+  homepage: https://pypi.org/project/jupyter-builder
+  repository: https://github.com/jupyterlab/jupyter-builder
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: jupyter-builder
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyter-builder-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:25:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  feedstock-name: jupyter-builder
+  recipe-maintainers:
+    - darshan808
+    - krassowski
+    - bollwyvl

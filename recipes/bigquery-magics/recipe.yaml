@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.15.3"
+
+package:
+  name: bigquery-magics
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bigquery-magics/bigquery_magics-${{ version }}.tar.gz
+  sha256: 2446a3905133adee668b1d483ee528f77f6992623110cc02168a6d83dc0d7508
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - db-dtypes <2.0.0,>=1.1.1
+    - google-cloud-bigquery <4.0.0,>=3.41.0
+    - ipywidgets >=7.7.1
+    - ipython >=7.23.1
+    - ipykernel >=5.5.6
+    - packaging >=24.2.0
+    - pandas >=1.5.3
+    - pyarrow >=12.0.0
+    - pydata-google-auth >=1.5.0
+    - tqdm <5.0.0,>=4.7.4
+    - pyopenssl >=23.3.0
+
+    - google-cloud-bigquery-core
+tests:
+  - python:
+      imports:
+        - bigquery_magics
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/bigquery-magics
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google BigQuery magics for Jupyter and IPython
+  description: |
+    Google BigQuery magics for Jupyter and IPython
+
+extra:
+  recipe-maintainers:
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bigquery-magics
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bigquery-magics
+  cfe-purls:
+    - pkg:conda/bigquery-magics@${{ version }}?channel=conda-forge
+    - pkg:pypi/bigquery-magics@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/bigquery-magics
+  cfe-import-names: [bigquery_magics]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bigquery-magics-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.15.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:59:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:39:15Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:13:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-cloud-bigquery-core -google-cloud-bigquery)
+####

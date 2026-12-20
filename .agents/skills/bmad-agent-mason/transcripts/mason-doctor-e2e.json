@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "consult_content_skill",
+    "skill": "pyforge-mason",
+    "path": ".agents/skills/pyforge-mason/active/pyforge-mason/SKILL.md"
+  },
+  {
+    "kind": "consult_content_skill",
+    "skill": "conda-forge-expert",
+    "path": ".agents/skills/conda-forge-expert/SKILL.md"
+  },
+  {
+    "kind": "grammar",
+    "argv": ["pyforge", "mason", "self-check"]
+  },
+  {
+    "kind": "mcp",
+    "method": "POST",
+    "path": "/stations/mason/mcp"
+  }
+]

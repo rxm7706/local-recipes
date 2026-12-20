@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.10.1"
+
+package:
+  name: cssselect2
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/c/cssselect2/cssselect2-${{ version }}.tar.gz
+  sha256: 83b0d820ef589dabaf693289b647c2f5b410f76d285f56deba911ffa75a7b9d1
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+    - tinycss2
+    - webencodings
+
+tests:
+  - python:
+      imports:
+        - cssselect2
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://doc.courtbouillon.org/cssselect2/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: CSS selectors for Python ElementTree
+  description: |
+    CSS selectors for Python ElementTree
+  repository: https://github.com/Kozea/cssselect2/
+  documentation: https://doc.courtbouillon.org/cssselect2/
+
+extra:
+  recipe-maintainers:
+    - johanneskoester
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cssselect2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cssselect2
+  cfe-purls:
+    - pkg:conda/cssselect2@${{ version }}?channel=conda-forge
+    - pkg:pypi/cssselect2@${{ version }}
+  cfe-upstream-repo: https://github.com/Kozea/cssselect2/
+  cfe-upstream-homepage: https://doc.courtbouillon.org/cssselect2/
+  cfe-import-names: [cssselect2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cssselect2-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-09T23:36:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:21:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:41:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-09 refresh_wave B-B2-apply: refreshed 0.9.0 -> 0.10.1
+####

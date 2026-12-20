@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's self-diagnosis is mason self-check, and mason doctor is its old name"
+description = "the self-diagnosis called `mason self-check`"
+verify = "both report the same data with exit 0, the envelope names the command as it was called, and only `doctor` prints one line on stderr saying it is renamed"
+covers = ["MASON-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-1-mason-s-self-diagnosis-is-mason-self-check-and-mason-doctor-is-its-old-name"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Mason's doctor is gone, and self-check is the one name"
+description = "one name for the self-diagnosis"
+verify = "`mason doctor` is an invalid choice (exit 2), and CAP-29's grammar list and the `companions:` comments say what is true"
+covers = ["MASON-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-2-mason-s-doctor-is-gone-and-self-check-is-the-one-name"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The mason station skill documents mason self-check"
+description = "the skill to name `pyforge mason self-check`"
+verify = "the skill names `pyforge mason self-check` and no `mason doctor`"
+covers = ["MASON-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-3-the-mason-station-skill-documents-mason-self-check"

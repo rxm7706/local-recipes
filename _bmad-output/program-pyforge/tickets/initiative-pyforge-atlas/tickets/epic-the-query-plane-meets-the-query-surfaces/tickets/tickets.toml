@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One boot script raises both plane faces (CAP-5)"
+description = "the in-process library face is available by default (AD-16 local-first;"
+verify = "the in-process library face is available by default (AD-16 local-first;"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-one-boot-script-raises-both-plane-faces-cap-5"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Face parity is part of done (CAP-5)"
+description = "results agree row-for-row And a"
+verify = "results agree row-for-row And a"
+covers = []
+after = ["20.1"]
+hitl = false
+risk = "low"
+v6_key = "19-2-face-parity-is-part-of-done-cap-5"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Named-pipeline derivation of the dashboard stores (CAP-6)"
+description = "the composed semantic stores the"
+verify = "the composed semantic stores the"
+covers = ["ATLAS-CAP-49"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-3-named-pipeline-derivation-of-the-dashboard-stores-cap-6"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The CIS two-spine specs exist (CAP-7)"
+description = "both spine"
+verify = "both spine"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-4-the-cis-two-spine-specs-exist-cap-7"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Port the remaining nineteen Vizro pages (CAP-7)"
+description = "all 28 pages render with stable"
+verify = "all 28 pages render with stable"
+covers = []
+after = ["20.3", "20.4"]
+hitl = false
+risk = "low"
+v6_key = "19-5-port-the-remaining-nineteen-vizro-pages-cap-7"

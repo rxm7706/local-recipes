@@ -1,0 +1,181 @@
+# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The capability ledger and the move-list manifest"
+description = "every capability of the estate given one mode — `rebuild`, `move`, or `retire` — on scored signals, and every tracked path under a `move` capability resolved to exactly one destination"
+verify = "100 % of the 24,858 tracked paths carry exactly one destination by ordered precedence, a `source_sha` and the foundry epoch SHA; a path matched by two equal-precedence rules is row kind `ambiguous` and blocks"
+covers = ["CUTOVR-CAP-2"]
+after = ["44.13"]
+hitl = false
+risk = "low"
+v6_key = "44-1-the-capability-ledger-and-the-move-list-manifest"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The red-team document fixes"
+description = "R-23, R-24 and R-25 landed and the two stale Python-floor pins corrected"
+verify = "`readOnlyRootFilesystem` and the Windows / free-threading claims match the shipped Containerfile and `pixi.toml` platforms, Keycloak is pinned once at `26.4.0`, the \"zero domain models\" constraint reads \"no station-domain models on `django-<station>`\", and `stack.md` / `convergence.md` no longer pin Python `3.12.*`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-2-the-red-team-document-fixes"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Open the foundry"
+description = "`rxm7706/python-foundry` created as a fresh, recipe-free, lean-pixi estate with estate-only CI"
+verify = "it is green, no `recipes/` directory exists, `pixi.toml` is `name = \"pyforge\"` with no solver-farm tooling, and `environment.yaml` is either workflow-produced or absent"
+covers = ["CUTOVR-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-3-open-the-foundry"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Fold the packages"
+description = "`src/shared/packages/*` under `src/packages/` in foundry with every consumer path rewritten from manifest rows and no source copied into the host image"
+verify = "every station env solves, the host boots, no `src/shared/` exists, the Containerfile has none of its ten `COPY src/shared/packages/...` lines and no `COPY . /app` of package source, each of the seven `django-*` packages carries a `pixi.toml` (workspace member, as the ten `pyforge-*` already do), and `five_tier.py` / `script_map_from_packages_root` / `marshal-policy.toml` / Spec `surface:` globs / "
+covers = ["CUTOVR-CAP-2"]
+after = ["44.3", "44.12"]
+hitl = false
+risk = "low"
+v6_key = "44-4-fold-the-packages"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Move the estate"
+description = "the skills tree, the BMAD chain, the decks and the Dreams in foundry with IDE directories as symlink adapters"
+verify = "estate-authored skills — the eight station personas included — live under `skills/{stations,personas,domain}/` with SKF export writing there, no adapter is tracked (the 44.11 link step generates `.claude/skills/<x>` on every machine and `.cursor/skills/<x>` where Cursor is detected), installer-written `bmad-*` / `skf-*` dirs are untouched, the CFE cell is left in place for 44.6 (`fnd:AD-13`), and "
+covers = ["CUTOVR-CAP-2"]
+after = ["44.4", "14.9"]
+hitl = false
+risk = "low"
+v6_key = "44-5-move-the-estate"
+
+[[entry]]
+id = 6
+type = "story"
+title = "CFE comes home"
+description = "the authoritative conda-forge-expert skill, scripts and tools resolving from `skills/domain/conda-forge-expert` in foundry with Mason reaching the island by manifest path"
+verify = "the whole CFE cell (skill, `scripts/`, `tools/conda_forge_server.py`, the 76 `pixi.toml` references) lives under `skills/domain/conda-forge-expert/`, `_CFE_MARKER` and both detectors' path literals are rewritten, `MASON_CFE_ROOT` resolves there as a repo root, recipe build / submit / update are `pixi run --manifest-path factory/pixi.toml` subprocesses, and `mason-cfe-surface-check` + `cfe-rebuild-"
+covers = ["CUTOVR-CAP-3"]
+after = ["44.5"]
+hitl = false
+risk = "low"
+v6_key = "44-6-cfe-comes-home"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The factory island"
+description = "`factory/` with its own `pixi.toml` and lock, the recipe tooling, and a recipes-only CI"
+verify = "it matches today's CFE wrap, the estate lock carries no solver-farm dependency, and island CI triggers on `paths: factory/` only"
+covers = ["CUTOVR-CAP-4"]
+after = ["44.3"]
+hitl = false
+risk = "low"
+v6_key = "44-7-the-factory-island"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The working set"
+description = "only in-flight and sole-maintainer recipes in `factory/recipes/`"
+verify = "`factory/recipes/` is exactly that set and island CI asserts its directory count is at most the list's length"
+covers = ["CUTOVR-CAP-5", "CUTOVR-CAP-8"]
+after = ["44.7"]
+hitl = false
+risk = "low"
+v6_key = "44-8-the-working-set"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Mason submits to conda-forge"
+description = "`submit` targeting staged-recipes or the bot fork and `update` targeting the feedstock maintainer-edit path from foundry"
+verify = "the target is staged-recipes or the bot fork, never `local-recipes` (asserted in a test on the submit path), and feedstock updates use the maintainer-edit path"
+covers = ["CUTOVR-CAP-6"]
+after = ["44.6", "44.8"]
+hitl = false
+risk = "low"
+v6_key = "44-9-mason-submits-to-conda-forge"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Archive local-recipes"
+description = "`local-recipes` read-only with its README superseded, Azure disabled, the last SHA pinned in foundry, history kept, and the worktree residue retired"
+verify = "the README opens with the supersession banner, Azure pipelines are disabled, the final SHA is pinned in the foundry manifest and the Dream's Realization log, history is kept, the 268 registered worktrees are retired, and a fresh clone of foundry is the default working tree"
+covers = ["CUTOVR-CAP-7"]
+after = ["44.1", "44.2", "44.3", "44.4", "44.5", "44.6", "44.7", "44.8", "44.9"]
+hitl = false
+risk = "low"
+v6_key = "44-10-archive-local-recipes"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Windows-native estate"
+description = "the estate to clone and run natively — links generated as junctions, paths under the limit, no shell-only tasks — with the host reached remotely"
+verify = "every runtime link (`.claude/skills/<x>`, the two BMAD planning links, `.cursor/skills/<x>` where Cursor is detected) exists as a junction, none is tracked in git, and a doctor preflight reports them healthy"
+covers = ["CUTOVR-CAP-1", "CUTOVR-CAP-2", "CUTOVR-CAP-3"]
+after = ["44.3"]
+hitl = false
+risk = "low"
+v6_key = "44-11-windows-native-estate"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Cutover flag and replay harness"
+description = "one flag that names the root of record and a harness that regenerates, appends and replays the cutover plan"
+verify = "the host reads it in-process and the CLIs read it through a `pyforge-core` reader; its value alone decides the ledger of record, Mason's targets and the loop-home remotes, and flipping it back restores them"
+covers = ["CUTOVR-CAP-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-12-cutover-flag-and-replay-harness"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Memlog fidelity"
+description = "every hand-edit in a rendered `SPEC.md` folded back into its memlog and every Spec proven to re-render without loss"
+verify = "the result is byte-equivalent to the rendered file, or every difference is recorded as a memlog entry and the re-derive is repeated until equivalent"
+covers = ["CUTOVR-CAP-2", "CUTOVR-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-13-memlog-fidelity"
+
+[[entry]]
+id = 14
+type = "story"
+title = "Rebuild harness and oracle gate"
+description = "a rebuild path in foundry — Dream and memlog to re-derived Spec, spine and epics, drained by Marshal — that cannot pass without the archived suite passing against it"
+verify = "its Spec, spine and epics are re-derived from Dream plus memlog read from A at the pinned SHA, Marshal drains its stories under the metered `steward budget` ceiling (44.15), and the archived Scribe suite passes against the rebuilt code before the row reads `verified-in-foundry`"
+covers = ["CUTOVR-CAP-9"]
+after = ["44.12", "44.15"]
+hitl = false
+risk = "low"
+v6_key = "44-14-rebuild-harness-and-oracle-gate"
+
+[[entry]]
+id = 15
+type = "story"
+title = "Actions-minutes metering"
+description = "`steward budget check` to meter the account's GitHub Actions minutes against the plan's included minutes and my declared ceiling"
+verify = "it reads the account's Actions billing API, reports included, used and remaining minutes with the private-repo multipliers applied, and returns a real under/over verdict — `EXIT_BUDGET_NOT_CONFIGURED` only when no metering source is configured"
+covers = ["CUTOVR-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-15-actions-minutes-metering"

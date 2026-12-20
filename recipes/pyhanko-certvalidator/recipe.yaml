@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.33.1"
+
+package:
+  name: pyhanko-certvalidator
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/cc/6a/60655ae82fefa671cd4ae9232b4c69cbffa9ddb06f70e94188d142b8abdd/pyhanko_certvalidator-0.33.1.tar.gz
+  sha256: b393848acd48e4727b4a8cd3fdc168afcea169b5d3b13781947034de0fac848e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=80.8.0
+  run:
+    - aiohttp
+    - certifi
+    - python >=${{ python_min }}
+    - asn1crypto >=1.5.1
+    - oscrypto >=1.1.0
+    - cryptography >=48.0.0
+    - uritools >=3.0.1
+    - requests >=2.31.0
+
+tests:
+  - python:
+      imports:
+        - pyhanko_certvalidator
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator
+  license: MIT
+  license_file: LICENSE
+  summary: Validates X.509 certificates and paths; forked from wbond/certvalidator
+  description: |
+    Validates X.509 certificates and paths; forked from wbond/certvalidator
+
+extra:
+  recipe-maintainers:
+    - mrakitin
+    - killua156
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyhanko-certvalidator
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyhanko-certvalidator
+  cfe-purls:
+    - pkg:conda/pyhanko-certvalidator@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyhanko-certvalidator@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator
+  cfe-import-names: [pyhanko_certvalidator]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyhanko-certvalidator-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.31.4
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:51Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:44:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:25:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aiohttp +certifi)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +aiohttp +certifi)
+####

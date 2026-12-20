@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-compression-middleware
+  version: "0.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django-compression-middleware-${{ version }}.tar.gz
+  sha256: 0df50f12d774659abc8bbc88e4c794f2785a8f11f30b5bb267c314b85d941b73
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools <81.0.0
+  run:
+    - python >=${{ python_min }},<4
+    - django
+    - zstandard
+    - brotli
+    - brotli-python
+
+tests:
+  - python:
+      imports:
+        - compression_middleware
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Django middleware to compress responses using several algorithms.
+  license: MPL-2.0
+  license_file: LICENSE
+  homepage: https://github.com/friedelwolff/django-compression-middleware
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-compression-middleware
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-compression-middleware
+  cfe-purls:
+    - pkg:conda/django-compression-middleware@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-compression-middleware@${{ version }}
+  cfe-upstream-repo: https://github.com/friedelwolff/django-compression-middleware
+  cfe-upstream-homepage: https://github.com/friedelwolff/django-compression-middleware
+  cfe-import-names: [compression_middleware]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-compression-middleware-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:17:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

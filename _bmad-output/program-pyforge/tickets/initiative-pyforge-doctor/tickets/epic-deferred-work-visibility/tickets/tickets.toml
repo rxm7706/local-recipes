@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The emitter mints identity at defer time"
+description = "the entry carries an id under the station's own convention (`DW-FU-<story>` for"
+verify = "the entry carries an id under the station's own convention (`DW-FU-<story>` for"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-the-emitter-mints-identity-at-defer-time"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Grandfather the 470 at a dated cut-off"
+description = "the dated"
+verify = "the dated"
+covers = []
+after = ["7.1"]
+hitl = false
+risk = "low"
+v6_key = "7-2-grandfather-the-470-at-a-dated-cut-off"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The detector sees anonymous Tier-3 entries"
+description = "`_anonymous()` runs on the Tier-3 file too, new anonymous entries are findings, the"
+verify = "`_anonymous()` runs on the Tier-3 file too, new anonymous entries are findings, the"
+covers = []
+after = ["7.2"]
+hitl = false
+risk = "low"
+v6_key = "7-3-the-detector-sees-anonymous-tier-3-entries"
+
+[[entry]]
+id = 4
+type = "story"
+title = "One severity, both sides"
+description = "both carry the same severity, asserted by a test that plants one on each side"
+verify = "both carry the same severity, asserted by a test that plants one on each side"
+covers = []
+after = ["7.3"]
+hitl = false
+risk = "low"
+v6_key = "7-4-one-severity-both-sides"

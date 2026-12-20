@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.3.15"
+
+package:
+  name: django-url-filter
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-url-filter/django-url-filter-${{ version }}.tar.gz
+  sha256: 12d66e4ff0150e10fd4efd1ec292a06a2cec6311ec2e4bd1fc99b2fea18e2a7b
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - cached-property
+    - django >=1.8
+    - enum-compat
+    - six
+    - setuptools
+
+tests:
+  - python:
+      imports:
+        - url_filter
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/miki725/django-url-filter
+  license: MIT
+  license_file: LICENSE.rst
+  summary: Django URL Filter provides a safe way to filter data via human-friendly URLs.
+  description: |
+    Django URL Filter provides a safe way to filter data via human-friendly URLs.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-url-filter
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-url-filter
+  cfe-purls:
+    - pkg:conda/django-url-filter@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-url-filter@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/miki725/django-url-filter
+  cfe-import-names: [url_filter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-url-filter-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.3.15
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T09:01:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:01:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:26:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: license_file and run taken from the feedstock.
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

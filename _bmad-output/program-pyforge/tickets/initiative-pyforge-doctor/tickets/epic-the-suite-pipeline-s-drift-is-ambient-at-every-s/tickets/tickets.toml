@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "GitHub releases unblind the npm-invisible packages"
+description = "upstream latest falls back to GitHub releases/tags through the"
+verify = "upstream latest falls back to GitHub releases/tags through the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-github-releases-unblind-the-npm-invisible-packages"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Channel and recipe staleness are ambient findings"
+description = "channel-vs-recipe and recipe-vs-upstream drift are warn-only findings on the"
+verify = "channel-vs-recipe and recipe-vs-upstream drift are warn-only findings on the"
+covers = []
+after = ["15.1"]
+hitl = false
+risk = "low"
+v6_key = "15-2-channel-and-recipe-staleness-are-ambient-findings"

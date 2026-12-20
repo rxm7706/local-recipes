@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: realtime
+  version: "2.31.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 9e641cb4d77ca0fe768515f8cf9f83550c79f49ce1550a95afc2dc0e252be8c9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry
+  run:
+    - python >=${{ python_min }}
+    - websockets >=11,<16
+    - typing-extensions >=4.14.0
+    - pydantic >=2.11.7,<3.0.0
+    # - aiohttp >=3.12.14
+    # - python-dateutil >=2.8.1
+
+tests:
+  - python:
+      imports:
+        - realtime
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A Python Client for Phoenix Channels
+  description: A Python Client for Phoenix Channels
+  homepage: https://github.com/supabase/supabase-py/tree/main/src/realtime
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - J0
+    - anand2312
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: realtime
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: realtime
+  cfe-purls:
+    - pkg:conda/realtime@${{ version }}?channel=conda-forge
+    - pkg:pypi/realtime@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/supabase/supabase-py/tree/main/src/realtime
+  cfe-import-names: [realtime]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

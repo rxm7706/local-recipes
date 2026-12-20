@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: multivolumefile
+  version: "0.2.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: a0648d0aafbc96e59198d5c17e9acad7eb531abea51035d08ce8060dcad709d6
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=42.0
+    - setuptools-scm >=3.5.0
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - multivolumefile
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: multi volume file wrapper library
+  license: LGPL-2.1-only
+  license_file: LICENSE
+  homepage: https://github.com/miurahr/multivolume
+
+extra:
+  recipe-maintainers:
+    - sarthakpati
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: multivolumefile
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: multivolumefile
+  cfe-purls:
+    - pkg:conda/multivolumefile@${{ version }}?channel=conda-forge
+    - pkg:pypi/multivolumefile@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/miurahr/multivolume
+  cfe-import-names: [multivolumefile]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

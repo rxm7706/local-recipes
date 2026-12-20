@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.0.3"
+
+package:
+  name: imagehash
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/i/ImageHash/imagehash-5.0.3.tar.gz
+  sha256: 17d2755c25dea836daeb66f55da6e736a2ea32bd4b9f001dfb7a655a6e8c15d7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pywavelets
+    - numpy
+    - pillow
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - imagehash
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/JohannesBuchner/imagehash
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: Image Hashing library
+  description: |
+    Image Hashing library
+
+extra:
+  recipe-maintainers:
+    - JohannesBuchner
+    - bjlittle
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: imagehash
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: imagehash
+  cfe-purls:
+    - pkg:conda/imagehash@${{ version }}?channel=conda-forge
+    - pkg:pypi/imagehash@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/JohannesBuchner/imagehash
+  cfe-import-names: [imagehash]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/imagehash-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.3.2
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-17T23:47:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:47:54Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:19:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

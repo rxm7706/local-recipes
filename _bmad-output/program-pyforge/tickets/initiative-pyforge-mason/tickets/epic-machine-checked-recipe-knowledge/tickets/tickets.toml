@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The failure catalog derives from the skill spec"
+description = "`failure-catalog.yaml` regenerates deterministically —"
+verify = "`failure-catalog.yaml` regenerates deterministically —"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-the-failure-catalog-derives-from-the-skill-spec"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The pointers lint and the drift gates"
+description = "every non-null `enforced_by` resolves against the live CFE"
+verify = "every non-null `enforced_by` resolves against the live CFE"
+covers = []
+after = ["7.1"]
+hitl = false
+risk = "low"
+v6_key = "7-2-the-pointers-lint-and-the-drift-gates"

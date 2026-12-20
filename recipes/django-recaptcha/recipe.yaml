@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.1.0"
+
+package:
+  name: django-recaptcha
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-recaptcha/django_recaptcha-${{ version }}.tar.gz
+  sha256: 73097b958733f65b729d4e4630c51fc2bf147aca6f026017d18898dfc25cb4c5
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - django
+
+tests:
+  - python:
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - script:
+      - python -c "from django.conf import settings; settings.configure(); import django_recaptcha"
+
+about:
+  homepage: https://github.com/django-recaptcha/django-recaptcha
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Django recaptcha form field/widget app.
+  description: |
+    Django recaptcha form field/widget app.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-recaptcha
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-recaptcha
+  cfe-purls:
+    - pkg:conda/django-recaptcha@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-recaptcha@${{ version }}
+  cfe-upstream-repo: https://github.com/django-recaptcha/django-recaptcha
+  cfe-upstream-homepage: https://github.com/django-recaptcha/django-recaptcha
+  cfe-import-names: [django_recaptcha]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-recaptcha-feedstock
+  cfe-forge-recipe-updates-needed:
+    - version-update-to-4.1.0
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-08T00:00:00Z
+  cfe-generated-by-version: 8.109.2
+  cfe-generated-at-datetime: 2026-12-08T00:00:00Z
+  cfe-local-build-status: not-built
+  cfe-local-build-datetime: 2026-12-08T00:00:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####

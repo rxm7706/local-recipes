@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 127.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The platform host installs steward's corridor app"
+description = "the `django-steward` portal package declares the station apps the host installs, and the platform's settings add every portal's declared apps by name"
+verify = "`pyforge.steward.dashboard` is in the platform's `INSTALLED_APPS` and its eight migrations are in the platform's migration plan; `src/platform/` still imports no `pyforge.*`; a portal that declares nothing changes nothing"
+covers = ["STEWRD-CAP-139", "STEWRD-CAP-141", "STEWRD-CAP-143"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "127-1-the-platform-host-installs-steward-s-corridor-app"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The corridor duties run against the platform's database"
+description = "the duties are run with the platform's settings in `-e platform-dev` against a PostgreSQL 17 database the platform's migrations built"
+verify = "`load inbound`, `passport mint`, `quarantine shelf` and `glass` run there, the how-to gives that setup and keeps the SQLite one as a laptop fallback, and the how-to's `sources:` and `verified:` are current"
+covers = ["STEWRD-CAP-139", "STEWRD-CAP-141", "STEWRD-CAP-143"]
+after = ["127.1"]
+hitl = false
+risk = "low"
+v6_key = "127-2-the-corridor-duties-run-against-the-platform-s-database"

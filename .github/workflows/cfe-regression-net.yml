@@ -1,0 +1,171 @@
+name: CFE regression net
+
+# Story 12.2 (pyforge-mason, spec-conda-forge-expert-rebuild CAP-3 / re-scope
+# pre-condition (a)): before this workflow existed, NO CI ran the
+# conda-forge-expert regression suite at all — the only pytest in
+# .github/workflows was platform-ci.yml's unrelated Django suite
+# (campaign-state.yaml GATHERED GAPS #2).
+#
+# CFE-rebuild-campaign closure (mason Story 15.1, 2026-09-10): the campaign's
+# two compiled Skill-Forge mirror packages (`cfe-recipe-generation`,
+# `cfe-recipe-lifecycle`) were retired — zero callers ever
+# flipped to either, and every CFE release paid a recurring byte-re-port tax
+# into both for zero behavioral change (see campaign-state.yaml and
+# spec-conda-forge-expert-rebuild/SPEC.md's "Endgame declared" section). The
+# equivalence-harness concern this workflow used to also cover (divergence
+# between the live skill and a parallel compiled replacement) is retired
+# along with the mirrors and their `test_slice{1,2}_equivalence.py` tests.
+# This workflow's REMAINING job — CI coverage for the legacy CFE skill's own
+# regression suite — stands on its own and is NOT retired: no other workflow
+# runs it, and `test_cve_manager.py` still carries `@pytest.mark.slow`, so
+# `test-ci`'s `not network` (not `not network and not slow`) marker selection
+# is still the correct one.
+#
+# WHAT RUNS: `pixi run --frozen -e cfe test-ci` — the CFE regression
+# suite (unit + integration + meta), EXCLUDING network-marked tests (an
+# offline runner must not flake on unreachable live calls). Neither
+# pre-existing task matched that selection: `test` is
+# 'not network and not slow' (skips test_cve_manager.py's slow cases too),
+# `test-all` is everything incl. network. See pixi.toml's test-ci task.
+#
+# BLOCKING, deliberately: this job's exit code stands. A red here is a real
+# regression in the skill.
+#
+# PATH-FILTERED, deliberately: the regression suite can only be affected by
+# touching the live CFE tree, the wrapper/MCP layers, or the env/task
+# definitions — exactly the paths below. This same
+# `pixi run --frozen -e cfe test-ci` also reruns on workflow_dispatch.
+#
+# Steward Story 159.4 (STEWRD-CAP-187): the full net runs in the
+# recipe factory's `cfe` environment (about 2 GB). `local-recipes` is the
+# operator's personal lab and nothing the estate runs invokes it, so the
+# disk-freeing step its ~9.8 GB install needed is gone.
+#
+# Story 117.8 (STEWRD-CAP-175, operator ruling D1, 2026-10-27): the
+# full net runs on push-to-main and workflow_dispatch; a pull_request runs the
+# `cfe-meta` job (the skill's tests/meta in pyforge-guild, ~80 s) instead. The
+# path filters below stay: they decide which pull requests get the meta lane.
+#
+# This net is NEW GROUND on top of the existing offline pyforge-mason-test /
+# platform-ci.yml jobs (SPEC.md: "the test net is the safety rail") — it
+# replaces and narrows nothing that already runs elsewhere.
+
+on:
+  pull_request:
+    paths:
+      # The skill's real folder and its two harness links (steward Story 164.11): git tracks nothing below a link,
+      # and a changed link changes the skill a harness loads. Kept equal to the testing kit's cfe_surface.py by
+      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
+      - '.agents/skills/conda-forge-expert/**'
+      - '.claude/skills/conda-forge-expert'
+      - '.devin/skills/conda-forge-expert'
+      - '.agents/scripts/conda-forge-expert/**'
+      - '.agents/mcp/conda_forge_server.py'
+      - '.agents/mcp/mcp_call.py'
+      # Repo-root scripts the CFE meta tests load by path (steward Story 104.1). Kept in step with the tests by
+      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
+      - 'scripts/fleet_picture.py'
+      - 'scripts/fleet_scan.py'
+      - 'scripts/loop_stall_check.py'
+      - 'scripts/spec_surface_check.py'
+      - 'scripts/unpushed_work_check.py'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - '.github/workflows/cfe-regression-net.yml'
+  push:
+    branches: [main]
+    paths:
+      # The skill's real folder and its two harness links (steward Story 164.11): git tracks nothing below a link,
+      # and a changed link changes the skill a harness loads. Kept equal to the testing kit's cfe_surface.py by
+      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
+      - '.agents/skills/conda-forge-expert/**'
+      - '.claude/skills/conda-forge-expert'
+      - '.devin/skills/conda-forge-expert'
+      - '.agents/scripts/conda-forge-expert/**'
+      - '.agents/mcp/conda_forge_server.py'
+      - '.agents/mcp/mcp_call.py'
+      # Repo-root scripts the CFE meta tests load by path (steward Story 104.1). Kept in step with the tests by
+      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
+      - 'scripts/fleet_picture.py'
+      - 'scripts/fleet_scan.py'
+      - 'scripts/loop_stall_check.py'
+      - 'scripts/spec_surface_check.py'
+      - 'scripts/unpushed_work_check.py'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - '.github/workflows/cfe-regression-net.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfe-regression-net-${{ github.event.pull_request.number || github.ref }}
+  # Scoped to pull_request only: unconditional cancel-in-progress would let a
+  # second rapid push to main cancel an in-flight run of this BLOCKING job,
+  # silently losing its signal for the cancelled commit (unlike detectors.yml,
+  # which is advisory-only and has no blocking guarantee to lose).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
+jobs:
+  cfe-regression-net:
+    # ci-surfaces: cfe-regression-net.cfe-regression-net
+    # render: python scripts/ci_surface_gates.py --render
+    # Story 117.8 (STEWRD-CAP-175, ruling D1): the full net runs on push-to-main and workflow_dispatch
+    # in `cfe` (steward Story 159.4), under pytest-xdist with its skip guard on (mason Story 51.1; the task sets both,
+    # so this step's command does not move); a pull_request runs the `cfe-meta` job below instead
+    # (registry row cfe-regression-net.cfe-regression-net, trigger: main).
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name != 'pull_request')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: cfe
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+
+      # A strictly read-only pytest invocation — the exit code stands (no
+      # `|| true`, no trailing `exit 0`). The marker selection lives in the
+      # pixi task, not here, so local runs and CI run the identical command.
+      - name: CFE regression suite
+        # mason Story 51.1: on two workers this suite took 93 s (run 47406463950), on four 52 s (run 47409776619); the
+        # workflow-level PYTEST_XDIST_AUTO_NUM_WORKERS above gives it four.
+        run: pixi run --frozen -e cfe test-ci
+
+  cfe-meta:
+    # ci-surfaces: cfe-regression-net.cfe-meta
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name == 'pull_request')) }}
+    # Story 117.8 (STEWRD-CAP-175, ruling D1): the pull-request lane -- the skill's tests/meta alone
+    # (7,792 tests, ~80 s) in the slim pyforge-guild env, with no `cfe` restore. The same pixi task runs
+    # locally. BLOCKING like the full net: its exit code stands.
+    runs-on: ubuntu-latest
+    # steward Story 160.1: two workers, not the workflow's four. The meta suite is many cheap tests, and four ran slower
+    # than its two-worker median in both samples (PR #2488 and run 47409776619).
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-guild
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+
+      - name: CFE meta suite (the pull-request lane)
+        run: pixi run --frozen -e pyforge-guild test-ci-meta

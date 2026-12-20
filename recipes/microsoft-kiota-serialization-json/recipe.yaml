@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  name: microsoft-kiota-serialization-json
+  version: "1.10.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/microsoft_kiota_serialization_json-${{ version }}.tar.gz
+  sha256: 71792246fd1f28f73ffb5d916a63763062f84055f197d282ed59c37181ba09c9
+
+build:
+  noarch: python
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.0
+  run:
+    - python >=${{ python_min }},<4.0
+    - microsoft-kiota-abstractions ${{ version }}.*
+
+tests:
+  - python:
+      imports:
+        - kiota_serialization_json
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/microsoft/kiota-python/tree/main/packages/serialization/json
+  summary: Core abstractions for kiota generated libraries in Python
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: microsoft-kiota-serialization-json
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: microsoft-kiota-serialization-json
+  cfe-purls:
+    - pkg:conda/microsoft-kiota-serialization-json@${{ version }}?channel=conda-forge
+    - pkg:pypi/microsoft-kiota-serialization-json@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/microsoft/kiota-python/tree/main/packages/serialization/json
+  cfe-import-names: [kiota_serialization_json]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

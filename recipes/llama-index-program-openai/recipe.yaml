@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.2"
+
+package:
+  name: llama-index-program-openai
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/llama-index-program-openai/llama_index_program_openai-${{ version }}.tar.gz
+  sha256: 04c959a2e616489894bd2eeebb99500d6f1c17d588c3da0ddc75ebd3eb7451ee
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - llama-index-agent-openai <0.5,>=0.4.0
+    - llama-index-core <0.13,>=0.12.0
+    - llama-index-llms-openai <0.5,>=0.4.0
+
+tests:
+  - python:
+      imports:
+        - llama_index.program.openai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/llama-index-program-openai/
+  license: MIT
+  license_file: LICENSE
+  summary: llama-index program openai integration
+  description: |
+    llama-index program openai integration
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - pavelzw
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: llama-index-program-openai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: llama-index-program-openai
+  cfe-purls:
+    - pkg:conda/llama-index-program-openai@${{ version }}?channel=conda-forge
+    - pkg:pypi/llama-index-program-openai@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/llama-index-program-openai/
+  cfe-import-names: [llama_index.program.openai]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/llama-index-program-openai-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:26:00Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:26:00Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-08-17T04:26:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+####

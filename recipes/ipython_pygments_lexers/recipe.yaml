@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ipython_pygments_lexers
+  version: "1.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: d610f5400a7a0d81db15fb96b0a066d422b574b1f1af7c93910435b5f4a34d68
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core
+  run:
+    - python >=${{ python_min }}
+    - pygments
+
+tests:
+  - python:
+      imports:
+        - ipython_pygments_lexers
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Pygments lexers for syntax-highlighting IPython code & sessions
+  description: |
+    A Pygments plugin containing lexers for IPython code (including special syntax such
+    as magics and shell commands), and IPython sessions (including prompts, output and
+    tracebacks).
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/ipython/ipython-pygments-lexers
+
+extra:
+  recipe-maintainers:
+    - takluyver
+    - Carreau
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ipython_pygments_lexers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ipython_pygments_lexers
+  cfe-purls:
+    - pkg:conda/ipython_pygments_lexers@${{ version }}?channel=conda-forge
+    - pkg:pypi/ipython-pygments-lexers@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ipython/ipython-pygments-lexers
+  cfe-import-names: [ipython_pygments_lexers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ipython_pygments_lexers-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:29:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 2025.06.13
+
+package:
+  name: opencl-headers
+  version: ${{ version }}
+
+source:
+  url: https://github.com/KhronosGroup/OpenCL-Headers/archive/v${{ version }}.zip
+  sha256: 0712908889a95f76dc0266b4f5c16d13fae58af2ab44f28ce75e1248e9b71b08
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - ninja
+    - python *
+  host:
+  run:
+    - if: linux
+      then: __linux
+    - if: osx
+      then: __osx
+    - if: win
+      then: __win
+
+tests:
+  - script:
+      - if: win
+        then: if not exist %LIBRARY_INC%\\CL\\cl.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\pkgconfig\\OpenCL-Headers.pc exit 1
+      - if: osx
+        then: test -f $PREFIX/include/OpenCL/cl.h
+      - if: unix
+        then: test -f $PREFIX/include/CL/cl.h
+      - if: unix
+        then: test -f $PREFIX/lib/pkgconfig/OpenCL-Headers.pc
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenCL headers
+  homepage: https://www.khronos.org/registry/cl/
+  repository: https://github.com/KhronosGroup/OpenCL-Headers
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: opencl-headers
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opencl-headers-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:55:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - isuruf

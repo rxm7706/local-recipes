@@ -1,0 +1,11 @@
+[[epic]]
+id = 1
+slug = "epic-1-the-resolver"
+title = "The resolver"
+description = "One resolver and one reader."
+
+[[epic]]
+id = 2
+slug = "epic-2-the-loop-homes"
+title = "The loop homes"
+description = "The loop homes are parked."

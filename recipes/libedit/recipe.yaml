@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+context:
+  version: "3.1"
+  date: 20250104
+
+package:
+  name: libedit
+  version: ${{ version }}.${{ date }}
+
+source:
+  url: http://thrysoee.dk/editline/libedit-${{ date }}-${{ version }}.tar.gz
+  sha256: 23792701694550a53720630cd1cd6167101b5773adddcb4104f7345b73a568ac
+
+build:
+  number: 1
+  skip: win
+  script: build.sh
+
+requirements:
+  build:
+    - if: unix
+      then: libtool
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - automake
+    - perl
+    - make
+    - m4
+  host:
+    - ncurses
+  run:
+    - ncurses
+  run_exports:
+    - ${{ pin_subpackage('libedit', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libedit${SHLIB_EXT}
+          - test ! -f $PREFIX/lib/libedit.a
+about:
+  license: BSD-2-Clause
+  license_file: COPYING
+  summary: Editline Library (libedit)
+  description: |
+    This is an autotool- and libtoolized port of the NetBSD Editline library
+    (libedit). This Berkeley-style licensed command line editor library provides
+    generic line editing, history, and tokenization functions, similar to those
+    found in GNU Readline
+
+
+  homepage: http://thrysoee.dk/editline/
+
+extra:
+  recipe-maintainers:
+    - djsutherland
+    - scopatz
+    - zbowling
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libedit
+  cfe-upstream-registry: generic
+  cfe-upstream-name: libedit
+  cfe-purls:
+    - pkg:conda/libedit@${{ version }}?channel=conda-forge
+    - pkg:generic/libedit@${{ version }}
+  cfe-upstream-repo: http://thrysoee.dk/editline/
+  cfe-upstream-homepage: http://thrysoee.dk/editline/
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libedit-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:46:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

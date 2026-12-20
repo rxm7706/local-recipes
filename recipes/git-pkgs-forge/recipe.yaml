@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.11.0"
+
+package:
+  name: git-pkgs-forge
+  version: ${{ version }}
+
+source:
+  url: https://github.com/git-pkgs/forge/archive/v${{ version }}.tar.gz
+  sha256: eb3b7ba99ed4e459aa10df347bb95f782106062816833a157a3c2f62a96a4d20
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('go-nocgo') }}
+    - go-licenses
+
+tests:
+  - script:
+      - forge version
+      - forge --help
+  - package_contents:
+      bin:
+        - forge
+      strict: true
+
+about:
+  homepage: https://git-pkgs.dev
+  summary: Go library and CLI for working with git forges
+  description: |
+    forge is a Go library and command-line tool for working with git
+    forges. It supports GitHub, GitLab, Gitea, Forgejo, Bitbucket Cloud,
+    Gerrit, and Tangled through a single interface, so the same commands
+    work for managing repositories, issues, pull requests, branches,
+    releases, and CI pipelines regardless of which forge is hosting the
+    project.
+  license: MIT
+  license_file:
+    - LICENSE
+  repository: https://github.com/git-pkgs/forge
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: git-pkgs-forge
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/git-pkgs-forge-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:26:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - pb01ka

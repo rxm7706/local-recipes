@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.9.4"
+
+package:
+  name: pytest-repeat
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-repeat/pytest_repeat-${{ version }}.tar.gz
+  sha256: d92ac14dfaa6ffcfe6917e5d16f0c9bc82380c135b03c2a5f412d2637f224485
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+    - pytest
+
+tests:
+  - python:
+      imports:
+        - pytest_repeat
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-repeat
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: pytest plugin for repeating tests
+  description: |
+    pytest plugin for repeating tests
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-repeat
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-repeat
+  cfe-purls:
+    - pkg:conda/pytest-repeat@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-repeat@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-repeat
+  cfe-import-names: [pytest_repeat]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-repeat-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T11:39:39Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:39:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:14:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

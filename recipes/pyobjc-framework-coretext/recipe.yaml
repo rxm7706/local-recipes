@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyobjc-framework-CoreText
+  version: "13.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pyobjc-framework-coretext/pyobjc_framework_coretext-${{ version }}.tar.gz
+  sha256: 9f5fbf067ad6990c178d79b888ed6da0ed7547c428f589ab3d905e1bca1f5d09
+
+build:
+  number: 0
+  skip: (not osx) or match(python, ">=2,<3") or python_impl == 'pypy'
+  script:
+    # force pyobjc to use conda-forge's chosen SDK
+    - export CFLAGS="${CFLAGS} -isysroot ${SDKROOT:-$CONDA_BUILD_SYSROOT}"
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - setuptools
+    - wheel
+    - pip
+  #- libffi
+  run:
+    - python
+    - pyobjc-core >=${{ version }}
+    - pyobjc-framework-cocoa >=${{ version }}
+    - pyobjc-framework-quartz >=${{ version }}
+
+tests:
+  - python:
+      imports:
+        - PyObjCTools
+        - CoreText
+      pip_check: true
+
+about:
+  summary: Wrappers for the framework CoreText on macOS
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/ronaldoussoren/pyobjc
+  documentation: https://pythonhosted.org/pyobjc-framework-CoreText/
+
+extra:
+  recipe-maintainers:
+    - Tobias-Fischer
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyobjc-framework-coretext
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyobjc-framework-coretext
+  cfe-purls:
+    - pkg:conda/pyobjc-framework-coretext@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyobjc-framework-coretext@${{ version }}
+  cfe-upstream-repo: https://github.com/ronaldoussoren/pyobjc
+  cfe-upstream-homepage: https://github.com/ronaldoussoren/pyobjc
+  cfe-import-names: [PyObjCTools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyobjc-framework-coretext-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-12.2.1, meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T13:58:48Z
+  cfe-generated-by-version: 8.65.0
+  cfe-generated-at-datetime: 2026-07-03T04:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-10-10T13:59:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: canonical source.url (AC 2)
+#    # 2026-07-03 punch-list full-gate pass (tracker issue -> local verification).
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 12.2.1 -> 12.2.2
+####

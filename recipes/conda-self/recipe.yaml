@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.4.0
+
+package:
+  name: conda-self
+  version: ${{ version }}
+
+source:
+  url: https://github.com/conda-incubator/conda-self/archive/${{ version }}.tar.gz
+  sha256: ec39c951869b1854237b8c8f6ef072ca0c3cdebf9997312c28ff8bc55f3fd9c8
+
+build:
+  number: 0
+  noarch: python
+  script:
+    env:
+      SETUPTOOLS_SCM_PRETEND_VERSION: ${{ version }}
+    content:
+      - python -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.12.2
+    - hatch-vcs >=0.2.0
+  run:
+    - python >=${{ python_min }}
+  run_constraints:
+    - conda >=26.11.0
+
+tests:
+  - python:
+      imports:
+        - conda_self
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - conda
+    script:
+      - conda self --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A `self` command for conda
+  homepage: https://github.com/conda-incubator/conda-self
+  repository: https://github.com/conda-incubator/conda-self
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: conda-self
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/conda-self-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:22:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jezdez
+    - jaimergp
+    - soapy1

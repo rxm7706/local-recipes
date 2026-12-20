@@ -1,0 +1,53 @@
+{% set name = "django-model-utils" %}
+{% set version = "5.0.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 041cdd6230d2fbf6cd943e1969318bce762272077f4ecd333ab2263924b4e5eb
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 2
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - setuptools-scm
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - django >=3.2
+
+test:
+  imports:
+    - model_utils
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/jazzband/django-model-utils
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE.txt
+  summary: Django model mixins and utilities.
+  description: Django model mixins and utilities. django-model-utils supports Django 1.8 through 1.10 (latest bugfix release in each series only) on Python 2.7, 3.3 (Django 1.8 only), 3.4 and 3.5.
+  doc_url: https://django-model-utils.readthedocs.io/en/latest/
+  dev_url: https://github.com/jazzband/django-model-utils
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
+    - rxm7706
+    - millsks
+    - elanqo
+    - zaigner

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-zstd
+  version: 1.5.7.3
+  zstd_version: "1.5.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/z/zstd/zstd-${{ version }}.tar.gz
+  sha256: 403e5205f4ac04b92e6b0cda654be2f51de268228a0db0067bc087faacf2f495
+  patches:
+    - if: win
+      then: win.patch
+
+build:
+  number: 2
+  script:
+    - if: not win
+      then: export ZSTD_EXTERNAL=1
+    - if: win
+      then: set ZSTD_EXTERNAL=1
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - pkg-config
+  host:
+    - python
+    - setuptools
+    - pip
+    - zstd =${{ zstd_version }}
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - zstd
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  summary: ZSTD Bindings for Python
+  license: BSD-2-Clause
+  license_file: LICENSE
+  homepage: https://github.com/sergey-dryabzhinsky/python-zstd
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-zstd
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-zstd-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:42:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - jan-janssen

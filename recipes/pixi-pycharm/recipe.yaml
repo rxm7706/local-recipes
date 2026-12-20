@@ -1,0 +1,80 @@
+context:
+  build_win: false
+  version: "0.0.13"
+  build: 0
+
+package:
+  name: pixi-pycharm
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/pavelzw/pixi-pycharm/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 1c833847a45ceba99089c5bb59c9fb84686c33778135bc9db2203add7553d0cf
+
+build:
+  string: ${{ 'win' if build_win else 'unix' }}_h${{ hash }}_${{ build }}
+  noarch: generic
+  script:
+    - if: build_win
+      then:
+        - mkdir -p $PREFIX/libexec
+        - cp conda $PREFIX/libexec/conda.py
+        - sed -i '1d' $PREFIX/libexec/conda.py
+        - cp conda.bat $PREFIX/libexec/conda.bat
+      else:
+        - mkdir -p $PREFIX/libexec
+        - echo "#!$PREFIX/bin/python" > $PREFIX/libexec/conda
+        - cat conda >> $PREFIX/libexec/conda
+        - sed -i '2d' $PREFIX/libexec/conda
+        - chmod +x $PREFIX/libexec/conda
+  number: ${{ build }}
+
+requirements:
+  build:
+    - sed
+  run:
+    - if: build_win
+      then: __win
+      else: __unix
+    - python >=3.8
+
+tests:
+  - script:
+      - if: not build_win
+        then:
+          - test -x $PREFIX/libexec/conda
+  - package_contents:
+      strict: true
+      files:
+        - if: build_win
+          then:
+            - libexec/conda.py
+            - libexec/conda.bat
+          else:
+            - libexec/conda
+
+about:
+  homepage: https://pixi.sh/latest/integration/editor/jetbrains
+  documentation: https://pixi.sh/latest/integration/editor/jetbrains
+  summary: Conda shim for PyCharm that proxies pixi
+  license: BSD-3-Clause
+  license_file: LICENSE
+  repository: https://github.com/pavelzw/pixi-pycharm
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: pixi-pycharm
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pixi-pycharm-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T08:14:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - pavelzw

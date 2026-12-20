@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: markdown2
+  version: "2.5.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/markdown2-${{ version }}.tar.gz
+  sha256: 44242359111d68fd6fc8bf9d04f4dc86f61937dcb70d248cd509228cb36e39bf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - markdown2 = markdown2:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - markdown2
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - markdown2 --help
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: A fast and complete Python implementation of Markdown
+  homepage: https://github.com/trentm/python-markdown2
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - pelson
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: markdown2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: markdown2
+  cfe-purls:
+    - pkg:conda/markdown2@${{ version }}?channel=conda-forge
+    - pkg:pypi/markdown2@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/trentm/python-markdown2
+  cfe-import-names: [markdown2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/markdown2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:00:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

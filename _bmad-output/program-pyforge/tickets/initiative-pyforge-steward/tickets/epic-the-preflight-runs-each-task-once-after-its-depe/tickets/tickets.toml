@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 88.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The preflight runs each task once, after its dependencies"
+description = "each task in a preflight to run once, after its dependencies are green"
+verify = "every task with a `cmd` is one lane that carries its dependencies from `pixi.toml`. A lane starts only after its dependencies finish `ok` and runs as `pixi run --frozen --skip-deps -e <env> <task>`, so within one preflight no task runs twice, and the journal holds one row per task. Lanes with no order between them stay concurrent"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "88-1-the-preflight-runs-each-task-once-after-its-dependencies"

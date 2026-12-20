@@ -1,0 +1,44 @@
+{% set name = "json_stream" %}
+{% set version = "2.5.5" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 70c001dbc16f2cacf092c021cd137a43dde2c91654ca23c6e0cb695666135869
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - setuptools
+    - wheel
+    - pip
+  run:
+    - python >={{ python_min }},<4.0
+    - json-stream-rs-tokenizer >=0.4.17
+
+test:
+  imports:
+    - json_stream
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  summary: Streaming JSON encoder and decoder
+  home: https://github.com/daggaz/json-stream
+  license: MIT
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - rxm7706

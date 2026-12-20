@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "15.2.0"
+
+  libs: ["harfbuzz", "harfbuzz-cairo", "harfbuzz-gobject", "harfbuzz-gpu", "harfbuzz-icu", "harfbuzz-raster", "harfbuzz-subset", "harfbuzz-vector"]
+
+recipe:
+  name: harfbuzz-split
+  version: ${{ version }}
+
+source:
+  url: https://github.com/harfbuzz/harfbuzz/archive/${{ version }}.tar.gz
+  sha256: 4e0a74d85b38a5ade5e4556e00d07fbfb9fa6b0ef24816949d46518fea89e2df
+  patches:
+    - patches/0001-Revert-meson-fix-generating-introspection.patch  # [win]
+
+build:
+  number: 1
+
+# requirements:
+#   build:
+#     - meson
+#     - ninja
+#     - pkg-config
+#     - ${{ stdlib("c") }}
+#     - ${{ compiler("c") }}
+#     - ${{ compiler("cxx") }}
+#     - cairo           # [build_platform != target_platform]
+#     - freetype        # [build_platform != target_platform]
+#     - glib            # [build_platform != target_platform]
+#     - gobject-introspection  # [build_platform != target_platform]
+#     - graphite2       # [build_platform != target_platform]
+#     - icu             # [build_platform != target_platform]
+#     - libpng          # [build_platform != target_platform]
+#     - pthread-stubs   # [build_platform != target_platform]
+#     # needed for development files:
+#     - expat           # [build_platform != target_platform]
+#     - xorg-xorgproto  # [build_platform != target_platform]
+#     - zlib            # [build_platform != target_platform]
+#     # necessary binaries that we need at build time in all cases
+#     - g-ir-build-tools
+#   host:
+#     - cairo
+#     - freetype
+#     - glib
+#     - gobject-introspection
+#     - graphite2
+#     - icu
+#     - libpng
+#     - pthread-stubs             # [unix]
+#     # needed for development files:
+#     - expat
+#     - xorg-xorgproto
+#     - zlib
+
+outputs:
+  - package:
+      name: libharfbuzz
+    build:
+      script:
+        - if: "unix"
+          then: "install_pkg.sh"
+        - if: "win"
+          then: "install_pkg.bat"
+      files:
+        - lib/libharfbuzz*.so*        # [linux]
+        - lib/libharfbuzz*.dylib      # [osx]
+        - Library/bin/harfbuzz*.dll   # [win]
+        - lib/girepository-1.0/HarfBuzz-0.0.typelib        # [linux or osx]
+        - Library/lib/girepository-1.0/HarfBuzz-0.0.typelib    # [win]
+    requirements:
+      build:
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("cxx") }}
+        - meson
+        - ninja
+        - pkg-config
+        # for bin/g-ir-scanner
+        - g-ir-build-tools
+        # for bin/g-ir-compiler
+        - g-ir-host-tools           # [osx]
+        # for bin/glib-mkenums
+        - glib                      # [build_platform != target_platform]
+      host:
+        - cairo
+        - expat                     # [win]
+        - freetype
+        - glib
+        - gobject-introspection
+        - graphite2
+        - icu
+        - libpng
+        - pthread-stubs             # [unix]
+        - zlib
+tests:
+        # shared ibraries
+#         {% for lib in libs %}
+#         {% endfor %}
+
+        # gobject-introspection metadata
+
+#     script: install_pkg.sh  # [unix]
+#     script: install_pkg.bat  # [win]
+#     build:
+#       run_exports:
+        # "We will never break the ABI."
+        # https://github.com/conda-forge/harfbuzz-feedstock/issues/123
+        # https://github.com/harfbuzz/harfbuzz/discussions/5245#discussioncomment-12728609
+#     requirements:
+#       build:
+        # for bin/g-ir-scanner
+        # for bin/g-ir-compiler
+        # for bin/glib-mkenums
+#       host:
+#       run:
+        # necessary for pkg-config metadata
+#     test:
+#       requires:
+#       files:
+#       source_files:
+        # Headers
+
+        # gobject-introspection metadata
+
+        # CLI tests.
+
+        # test that pkg-config metadata is satisfied
+
+        # basic compilation
+
+        # python integration
+
+  # compatibility wrapper
+#     build:
+#       run_exports:
+        # see above
+#     requirements:
+#       host:
+#       run:
+#     test:
+
+  - script:
+      - test -f $PREFIX/lib/lib${{ lib }}${SHLIB_EXT}      # [unix]
+      - if not exist %LIBRARY_BIN%\${{ lib }}.dll exit 1   # [win]
+      - test -f $PREFIX/lib/girepository-1.0/HarfBuzz-0.0.typelib                 # [unix]
+      - if not exist %LIBRARY_LIB%\girepository-1.0\HarfBuzz-0.0.typelib exit 1   # [win]
+      # name: libharfbuzz-devel
+      - libharfbuzz >=${{ version }}
+      - ${{ stdlib("c") }}
+      - ${{ compiler("c") }}
+      - ${{ compiler("cxx") }}
+      - meson
+      - ninja
+      - pkg-config
+      - g-ir-build-tools
+      - g-ir-host-tools           # [osx]
+      - glib                      # [build_platform != target_platform]
+      - ${{ pin_subpackage("libharfbuzz", exact=True) }}
+      - cairo
+      - expat                     # [win]
+      - freetype
+      - glib
+      - gobject-introspection
+      - graphite2
+      - icu
+      - libpng
+      - pthread-stubs             # [unix]
+      - zlib
+      - ${{ pin_subpackage("libharfbuzz", exact=True) }}
+      - freetype
+      - glib      # [win]
+      - ${{ compiler("c") }}
+      - pkg-config
+      - pygobject
+      - run_test.py
+      - test-consumer.c
+      - test-consumer.sh      # [unix]
+      - test-consumer.bat     # [win]
+      - test/api/fonts/Inconsolata-Regular.abc.ttf
+      - test/COPYING
+      - test -f $PREFIX/include/harfbuzz/hb-ft.h              # [unix]
+      - if not exist %LIBRARY_INC%\harfbuzz\hb-ft.h exit 1    # [win]
+      - test -f $PREFIX/share/gir-1.0/HarfBuzz-0.0.gir                            # [unix]
+      - if not exist %LIBRARY_PREFIX%\share\gir-1.0\HarfBuzz-0.0.gir exit 1       # [win]
+      - hb-view --version
+      - pkg-config --print-errors --exact-version "${{ version }}" harfbuzz
+      - bash test-consumer.sh     # [unix]
+      - call test-consumer.bat    # [win]
+      - python run_test.py
+      # name: harfbuzz
+      - libharfbuzz >=${{ version }}
+      - ${{ pin_subpackage("libharfbuzz-devel", exact=True) }}
+      - ${{ pin_subpackage("libharfbuzz-devel", exact=True) }}
+      - echo "pure metapackage"
+about:
+  homepage: https://harfbuzz.github.io/
+  license: MIT
+  license_file: COPYING
+  summary: An OpenType text shaping engine.
+  description: |
+    HarfBuzz is a text shaping library. New Harbuzz targets various font
+    technologies while Old HarfBuzz targets only OpenType fonts.
+  documentation: https://harfbuzz.github.io/
+  repository: https://github.com/harfbuzz/harfbuzz
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - pkgw
+    - tschoonj
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: harfbuzz-split
+  cfe-upstream-registry: github
+  cfe-upstream-name: harfbuzz
+  cfe-purls:
+    - pkg:conda/harfbuzz-split@${{ version }}?channel=conda-forge
+    - pkg:github/harfbuzz@${{ version }}
+  cfe-upstream-repo: https://github.com/harfbuzz/harfbuzz
+  cfe-upstream-homepage: https://harfbuzz.github.io/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/harfbuzz-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:30:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####
+  feedstock-name: harfbuzz

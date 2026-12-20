@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.21.0"
+
+package:
+  name: pygments
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/Pygments/pygments-${{ version }}.tar.gz
+  sha256: 610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pygments
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pygments.org
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: Pygments is a syntax highlighting package written in Python.
+  description: |
+    Pygments is a syntax highlighting package written in Python.
+  repository: https://github.com/pygments/pygments
+  documentation: https://pygments.org/docs
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - pelson
+    - ocefpaf
+    - scopatz
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygments
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygments
+  cfe-purls:
+    - pkg:conda/pygments@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygments@${{ version }}
+  cfe-upstream-repo: https://github.com/pygments/pygments
+  cfe-upstream-homepage: https://pygments.org
+  cfe-import-names: [pygments]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pygments-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.20.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:49:36Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:31:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:50:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.20.0 -> 2.21.0; maintainers added: rxm7706
+####

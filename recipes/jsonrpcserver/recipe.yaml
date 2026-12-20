@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.2.0"
+
+package:
+  name: jsonrpcserver
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jsonrpcserver/jsonrpcserver-${{ version }}.tar.gz
+  sha256: e85c9147d30198cdaf10801b3e8974f7aa9341ada7865180b0047d0555dc9019
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - flit-core
+  run:
+    - python >=${{ python_min }}
+    - jsonschema
+    - oslash <1
+
+tests:
+  - python:
+      imports:
+        - jsonrpcserver
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/explodinglabs/jsonrpcserver
+  license: MIT
+  license_file: LICENSE
+  summary: Process JSON-RPC requests
+  description: |
+    Process JSON-RPC requests
+
+extra:
+  recipe-maintainers:
+    - bcb
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jsonrpcserver
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jsonrpcserver
+  cfe-purls:
+    - pkg:conda/jsonrpcserver@${{ version }}?channel=conda-forge
+    - pkg:pypi/jsonrpcserver@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/explodinglabs/jsonrpcserver
+  cfe-import-names: [jsonrpcserver]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jsonrpcserver-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.0.9
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:52:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:53:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:24:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['oslash']
+#    # added run deps from import test: ['jsonschema']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +flit-core -setuptools; run pin oslash (oslash vs oslash <1))
+####

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.6.0"
+
+package:
+  name: w3lib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c1/4a/76a2b98d6d93eb1d7e69b382faf3290f571547d9eb13f612d5ddab740f60/w3lib-2.6.0.tar.gz
+  sha256: 821f78cfdeb9e675c736ffe0b874bd1e50e9e02997e675ce046b373c009f27be
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - frostwork
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27.0
+  run:
+    - frostwork
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - w3lib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/scrapy/w3lib
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Library of web-related functions
+  description: |
+    Library of web-related functions
+  repository: https://github.com/scrapy/w3lib
+  documentation: https://w3lib.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: w3lib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: w3lib
+  cfe-purls:
+    - pkg:conda/w3lib@${{ version }}?channel=conda-forge
+    - pkg:pypi/w3lib@${{ version }}
+  cfe-upstream-repo: https://github.com/scrapy/w3lib
+  cfe-upstream-homepage: https://github.com/scrapy/w3lib
+  cfe-import-names: [w3lib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/w3lib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.4.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:45:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:09:03Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +frostwork; run +frostwork)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +frostwork; run +frostwork)
+####

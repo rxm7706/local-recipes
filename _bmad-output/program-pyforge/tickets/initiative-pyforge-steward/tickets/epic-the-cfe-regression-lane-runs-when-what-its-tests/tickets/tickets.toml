@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 104.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "cfe-regression-net runs when a script its tests load changes"
+description = "the conda-forge-expert regression lane to run when I change a script its tests load"
+verify = "`cfe-regression-net` runs, because both filters list all five"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "104-1-cfe-regression-net-runs-when-a-script-its-tests-load-changes"

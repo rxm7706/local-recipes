@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "langflow-base onnxruntime pin admits Python 3.14"
+description = "`python=3.14.* + langflow + dbgpt + django` solves, `pip check` passes on 3.12 and 3.14, and `import langflow.main` works on 3.14."
+verify = "`python=3.14.* + langflow + dbgpt + django` solves, `pip check` passes on 3.12 and 3.14, and `import langflow.main` works on 3.14."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-langflow-base-onnxruntime-pin-admits-python-3-14"
+
+[[entry]]
+id = 2
+type = "story"
+title = "dbgpt-client sqlalchemy cap admits Python 3.14"
+description = "`python=3.14.* + dbgpt + dbgpt-serve + dbgpt-app + django` solves and the sidecar REST round-trip passes on 3.14."
+verify = "`python=3.14.* + dbgpt + dbgpt-serve + dbgpt-app + django` solves and the sidecar REST round-trip passes on 3.14."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14"

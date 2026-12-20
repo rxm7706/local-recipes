@@ -1,0 +1,136 @@
+---
+/**
+ * `/status/` -- the fleet board (Story 42.1, HERALD-CAP-60; ported from the retired Jinja path by Story
+ * 43.7, CAP-61): one row per entry of its input, counted from each station's ticket tree when the site was built, and
+ * an attention block of every blocked and backlog story. Story 74.2 shows each station's `built` count (steward Story
+ * 165.11 writes it) in a column of its own, as built and not yet accepted, never as done. The input is `fleet-status.json`, which a Guild step of steward's
+ * Pages workflow writes from `sprint-ledger-query --format json` (`src/lib/status.ts` reads and shapes it; a missing or
+ * malformed input fails the build naming the file). A snapshot: it names its snapshot time, links the live view on
+ * Lane 1 only once `site.yml`'s `lane1.href` is an absolute URL, and carries no date of its own -- what built it is the
+ * footer's built-from line, like every page. Emitted only with `pyforge.herald.status_pages` on. Story 67.8 (CAP-65)
+ * adds the roadmap: the capabilities shipped per quarter and the now / next / blocked figures, from
+ * `scripts/docs_roadmap.py --emit` (the `roadmap` collection `src/loaders/roadmap-loader.ts` fills), linking the
+ * generated roadmap page and the roadmap deck (`/status/roadmap/`).
+ */
+import { Badge } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+import { fleetStatus, lane1, roadmap } from '../../lib/agent-data.ts';
+import { statusPages } from '../../lib/flags.ts';
+import { readableDate } from '../../lib/reader-text.ts';
+import { board, progression } from '../../lib/status.ts';
+
+export function getStaticPaths() {
+  return statusPages() ? [{ params: { index: undefined } }] : [];
+}
+
+const view = board(fleetStatus());
+const live = lane1();
+const n = view.stations.length;
+// Story 67.8 (CAP-65): the roadmap's progression and its now / next / blocked figures, from the data
+// `docs/reference/roadmap.md` is generated from.
+const plan = await roadmap();
+const rows = progression(plan);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Status',
+    description: `The fleet board: ${n} station${n === 1 ? '' : 's'} from the ticket tree, a build-time snapshot.`,
+  }}
+>
+  <p class="status-intro">
+    One row per station, counted from each station's ticket tree when this site was built. A snapshot: nothing on
+    this page is live.
+  </p>
+  <p class="status-snapshot">
+    {
+      view.generatedAt ? (
+        <>Snapshot taken <time datetime={view.generatedAt}>{readableDate(view.generatedAt)}</time>.</>
+      ) : (
+        <>Snapshot time not recorded in the input.</>
+      )
+    }{' '}
+    <a href="ci/">Guild CI status</a> &middot; <a href="runs/">Runs and progress</a> &middot;
+    <a href="roadmap/">Roadmap deck</a>
+    {live && (<> &middot; <a href={live.href}>{live.label}</a></>)}
+  </p>
+
+  <h2 id="stations">Stations</h2>
+  <table class="status-table">
+    <thead>
+      <tr><th>Station</th><th>Epics</th><th>Done / total</th><th>In progress</th><th>Backlog</th><th>Blocked</th><th>Built, not yet accepted</th><th>Done</th></tr>
+    </thead>
+    <tbody>
+      {
+        view.stations.map((s) => (
+          <tr data-station={s.name}>
+            <th scope="row">{s.name}</th>
+            <td data-label="Epics">{s.epics}</td>
+            <td data-label="Done / total">{s.done} / {s.total}</td>
+            <td data-label="In progress">{s.in_progress}</td>
+            <td data-label="Backlog">{s.backlog}</td>
+            <td data-label="Blocked">{s.blocked}</td>
+            <td data-label="Built, not yet accepted">{s.built}</td>
+            <td data-label="Done">
+              {/* the label beside the bar is its text; the bar carries none, so the percentage reads once (43.7 review) */}
+              <progress max="100" value={s.width} data-width={s.width} aria-label={`${s.width}% done`} />{' '}
+              {s.width}%
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="attention">Attention</h2>
+  {
+    view.attention.length > 0 && (
+      <ul class="status-attention">
+        {view.attention.map((a) => (
+          <li data-key={`${a.station} ${a.story_id}`}>
+            <Badge text={a.status} variant={a.status === 'blocked' ? 'danger' : 'caution'} /> <b>{a.station}</b>{' '}
+            <code>{a.story_id}</code>
+            {a.title && ` ${a.title}`}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {view.attentionNote && <p class="status-attention-note">{view.attentionNote}</p>}
+
+  <h2 id="roadmap">Roadmap</h2>
+  <p class="status-roadmap-intro">
+    Capabilities shipped per quarter, counted from the capability id map's <code>(shipped &lt;date&gt;)</code> markers when
+    this site was built. The full roadmap, with what is being built now and next, is the <a href="../reference/roadmap/">roadmap
+    page</a>; the <a href="roadmap/">roadmap deck</a> shows the same data.
+  </p>
+  <table class="status-table roadmap-table">
+    <thead>
+      <tr><th>Station</th>{plan.quarters.map((q) => <th>{q}</th>)}<th>Total</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr data-roadmap-row={r.name}>
+            <th scope="row">{r.name}</th>
+            {r.counts.map((c, i) => <td data-label={plan.quarters[i]}>{c}</td>)}
+            <td data-label="Total">{r.total}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <ul class="status-roadmap-figures">
+    <li><b>Now:</b> {plan.now.length} epic{plan.now.length === 1 ? '' : 's'} with work started</li>
+    <li><b>Next:</b> {plan.next.length} epic{plan.next.length === 1 ? '' : 's'} whose open stories are all backlog</li>
+    <li><b>Blocked:</b> {plan.blocked.length} stor{plan.blocked.length === 1 ? 'y' : 'ies'}</li>
+    <li><b>Ready:</b> {plan.ready.length} capabilit{plan.ready.length === 1 ? 'y' : 'ies'} contracted and not yet met</li>
+  </ul>
+
+  <p class="status-source">
+    Rendered from <code>fleet-status.json</code>, which a Guild step of steward's Pages workflow writes from
+    <code>sprint-ledger-query --format json</code>; the counts are steward's. The roadmap is counted by
+    <code>scripts/docs_roadmap.py</code>.
+  </p>
+</StarlightPage>

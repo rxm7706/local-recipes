@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden inventories an operator-designated GitHub organisation's repos"
+description = "every repo the organisation lists (`GET /orgs/{org}/repos`, every page) is one `FleetRepo` row (full name, default branch, clone URL, archived flag), refreshed idempotently, and the client issues `GET` only"
+verify = "every repo the organisation lists (`GET /orgs/{org}/repos`, every page) is one `FleetRepo` row (full name, default branch, clone URL, archived flag), refreshed idempotently, and the client issues `GET` only"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-warden-inventories-a-ghe-organisation-s-repos"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A fleet run scans each inventoried repo, one verdict per repo"
+description = "one `FleetRun` row and one `FleetRepoScan` row per repo persist, each per-repo row carrying that repo's own `warden scan` report and exit code from the existing scan call — no fleet-level verdict, and no status outside the job vocabulary and the frozen lattice"
+verify = "one `FleetRun` row and one `FleetRepoScan` row per repo persist, each per-repo row carrying that repo's own `warden scan` report and exit code from the existing scan call — no fleet-level verdict, and no status outside the job vocabulary and the frozen lattice"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = ["16.1"]
+hitl = false
+risk = "low"
+v6_key = "16-2-a-fleet-run-scans-each-inventoried-repo-one-verdict-per-repo"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Each fleet fix waits in a proposal queue for operator approval"
+description = "each planned fix is one queued `FixProposal` (repo, finding id, target, planned diff summary) and no forge call has been made"
+verify = "each planned fix is one queued `FixProposal` (repo, finding id, target, planned diff summary) and no forge call has been made"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43", "WARDEN-REQ-41"]
+after = ["16.2", "14.3"]
+hitl = false
+risk = "low"
+v6_key = "16-3-each-fleet-fix-waits-in-a-proposal-queue-for-operator-approval"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Non-Python lockfiles scan through osv-scanner's own parsers"
+description = "the security axis reports a `vuln:` finding for it through osv-scanner's own lockfile parser, and hygiene, license and currency are honestly `not-applicable` for that component"
+verify = "the security axis reports a `vuln:` finding for it through osv-scanner's own lockfile parser, and hygiene, license and currency are honestly `not-applicable` for that component"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-4-non-python-lockfiles-scan-through-osv-scanner-s-own-parsers"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Warden inventories the items of the operator-designated GitHub Projects"
+description = "warden to inventory the items of the GitHub Projects I designated in the fleet's organisation"
+verify = "each item of each designated project is one entry in a gitignored JSON export (project number, content type, title, state, repository full name, `Status` value, updated-at), every page read, rewritten whole on a re-run"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = ["16.1"]
+hitl = false
+risk = "low"
+v6_key = "16-5-warden-inventories-the-items-of-the-operator-designated-github-projects"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Fleet approve re-solves and delivers the fix it queued"
+description = "the approve to re-solve the fix on a fresh clone with the candidates and manifest locations the scan recorded, and to open the edit it produces"
+verify = "the queued `FixProposal.target` is the resolved version, not the package name; the approve re-clones, builds `manifest_locations` on the clone through the public helper, passes the stored `fixed_version_candidates`, and the real `run_actuator`, driven through its `client` parameter with a fake forge client, opens one draft PR on a `warden/fix/` branch whose one commit carries the manifest edit"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43", "WARDEN-REQ-41"]
+after = ["14.4"]
+hitl = false
+risk = "low"
+v6_key = "16-6-fleet-approve-re-solves-and-delivers-the-fix-it-queued"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A fleet run is time-bounded, and an approval re-scans before it opens"
+description = "every fleet task and clone bounded in time, the run's failed and skipped repos counted, and an approval to re-scan and to expire"
+verify = "`scan_fleet_repo` and `open_fix_proposal` carry soft and hard time limits on `run_fleet_inventory`'s pattern, `shallow_clone` gives `git clone` a timeout, the hung repo's row ends `FAILED`, and the run row records its failed and skipped repo counts while the run itself ends `SUCCEEDED` as a job (Story 16.2's decision)"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = ["16.6"]
+hitl = false
+risk = "low"
+v6_key = "16-7-a-fleet-run-is-time-bounded-and-an-approval-re-scans-before-it-opens"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The fleet worker scans non-Python lockfiles against provisioned offline DBs"
+description = "the fleet worker to read a provisioned offline OSV database for each of those ecosystems, and a vulnerability in one of them never to queue a proposal"
+verify = "osv-scanner reads the npm database offline through the worker's cache setting, and the security axis reports the `vuln:` finding instead of `offline-db-unavailable-ecosystem` (`native_lockfiles.py` about :220-221); with no database for an ecosystem the axis stays `indeterminate`, never `clean`"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = ["16.6"]
+hitl = false
+risk = "low"
+v6_key = "16-8-the-fleet-worker-scans-non-python-lockfiles-against-provisioned-offline-dbs"
+
+[[entry]]
+id = 9
+type = "story"
+title = "A non-Python repo's license and currency rows report what ran"
+description = "the license and currency rows to count the components those axes judged"
+verify = "the license and currency rows count the npm components that drew `license:unknown` and `currency:unknown` findings instead of `deps_total=0`; those findings warn when the axis is ungated and route to `indeterminate` when it is gated; the test pins the composed status of both fixtures"
+covers = ["WARDEN-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-9-a-non-python-repo-s-license-and-currency-rows-report-what-ran"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The fleet export carries each repo's head_sha"
+description = "each exported repo row to carry `head_sha`, the tip of the repo's default branch"
+verify = "each `repos[]` row carries `full_name`, `default_branch`, `clone_url`, `archived` and `head_sha`, the default branch's tip read through the `GET`-only client; a repo whose tip cannot be read (an empty repo) is listed under `skipped` with its reason, never as a row without `head_sha`"
+covers = ["WARDEN-CAP-26", "ATLAS-CAP-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-10-the-fleet-export-carries-each-repo-s-head-sha"

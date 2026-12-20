@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pandera
+  version: 0.36.0
+
+package:
+  name: ${{ name|lower }}-core
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 70194c6c9c8e3e950d62d9018d1fa6ba2b4371d1abc62c124574173f71432d80
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.0
+    - setuptools-scm >=8.0.1
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.24.4
+    - pandas >=2.1.1
+    - typing_extensions
+    - typeguard >=3.0.2
+    - typing_inspect >=0.6.0
+    - packaging
+    - pydantic
+
+tests:
+  - python:
+      imports:
+        - pandera
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: The open source framework for precision data testing
+  description: |
+    A simple, zero-configuration Python library to help you build
+    confidence in the quality of your dataframe-like containers through
+    data validation and property-based testing.
+  homepage: https://github.com/pandera-dev/pandera
+  repository: https://github.com/unionai-oss/pandera
+  documentation: https://pandera.readthedocs.io/en/latest/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: pandera-core
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pandera-core-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:10:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - cosmicBboy

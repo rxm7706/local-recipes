@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 49.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's absorbed Spec folders move to the archive home"
+description = "the station's 9 absorbed Spec folders to live under `archive/<original path>`, each with its pointer, memlog and record companions"
+verify = "no folder under `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/` reads `status: absorbed`, each moved folder keeps its files, and every live pointer names the file's new path"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "49-1-herald-s-absorbed-spec-folders-move-to-the-archive-home"

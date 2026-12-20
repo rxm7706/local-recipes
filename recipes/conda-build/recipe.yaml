@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.11.0"
+
+package:
+  name: conda-build
+  version: ${{ version }}
+
+source:
+  url: https://github.com/conda/conda-build/releases/download/{{
+  sha256: ad52d4d7c5b7937331cc2dda42f79e72605fa151a9392434a3cc52140d5a88bc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-vcs
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - --linux
+    - --osx
+    - --win
+    - beautifulsoup4
+    - cctools
+    - chardet
+    - conda-index
+    - conda-launchers
+    - conda-package-handling
+    - evalidate
+    - frozendict
+    - jinja2
+    - jsonschema
+    - m2-patch
+    - menuinst
+    - packaging
+    - patch
+    - patchelf
+    - pkginfo
+    - psutil
+    - py-lief
+    - py-rattler-build
+    - python-libarchive-c
+    - pyyaml
+    - ripgrep
+    - tqdm
+    - python >=${{ python_min }}
+    - conda
+    - filelock
+    - requests
+
+tests:
+  - python:
+      imports:
+        - conda_build
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/conda/conda-build
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: tools for building conda packages
+  description: |
+    tools for building conda packages
+
+extra:
+  recipe-maintainers:
+    - chenghlee
+    - isuruf
+    - jakirkham
+    - mingwandroid
+    - msarahan
+    - mwcraig
+    - ocefpaf
+    - patricksnape
+    - pelson
+    - scopatz
+    - stuertz
+    - CJ-Wright
+    - xhochy
+    - cjmartian
+    - dbast
+    - jezdez
+    - kenodegard
+    - beeankha
+    - beckermr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: conda-build
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: conda-build
+  cfe-purls:
+    - pkg:conda/conda-build@${{ version }}?channel=conda-forge
+    - pkg:pypi/conda-build@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/conda/conda-build
+  cfe-import-names: [conda_build]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/conda-build-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1.5
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-12-15T20:21:15Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:10:21Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:11:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatch-vcs +hatchling -setuptools; run +--linux +--osx +--win +beautifulsoup4 +cctools +chardet +conda-index +conda-launchers +conda-package-handling +evalidate +frozendict +jinja2 +jsonschema +m2-patch +menuinst +packaging +patch +patchelf +pkginfo +psutil +py-lief +py-rattler-build +python-libarchive-c +pyyaml +ripgrep +tqdm)
+####

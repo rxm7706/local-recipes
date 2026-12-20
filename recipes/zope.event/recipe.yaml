@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "6.2"
+
+package:
+  name: zope.event
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/z/zope.event/zope_event-${{ version }}.tar.gz
+  sha256: b97d5d6327067ee6b9dfcbdf606ade9ade70991e19c162e808ea39e5fcf0f8d3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=78.1.1,<82
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - zope.event
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/zope.event/
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: Very basic event publishing system
+  description: |
+    Very basic event publishing system
+  repository: https://github.com/zopefoundation/zope.event
+  documentation: https://zopeevent.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zope.event
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zope-event
+  cfe-purls:
+    - pkg:conda/zope.event@${{ version }}?channel=conda-forge
+    - pkg:pypi/zope-event@${{ version }}
+  cfe-upstream-repo: https://github.com/zopefoundation/zope.event
+  cfe-upstream-homepage: https://pypi.org/project/zope.event/
+  cfe-import-names: [zope.event]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zope.event-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T07:32:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:32:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:31:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

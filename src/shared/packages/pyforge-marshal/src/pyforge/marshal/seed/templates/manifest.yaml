@@ -1,0 +1,355 @@
+# The V1 extraction manifest (Story 7.5, AD-55) -- the operating model
+# declared as data, loaded and validated by
+# ``pyforge.marshal.seed.model.manifest.load_manifest`` (Story 7.4).
+#
+# Companion doc: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
+# spec-pyforge-marshal/extraction-manifest.md -- the audited classification rationale this file
+# encodes as loadable data. PRD section "The Extraction Manifest"
+# (FR-66..FR-71) and architecture AD-55 are the normative contracts this
+# file is judged against.
+#
+# 33 entries: 10 referenced, 1 copied-managed, 7 copied-seeded,
+# 7 generated-derived, 5 hybrid-managed-region, 3 unclassified-deferred.
+#
+# Marshal Story 139.17 (MARSHL-CAP-201, MARSHL-CAP-278) follows the
+# BMAD v7 store: the planning store is `_bmad-output/program-*/` with its
+# initiatives (or a bare `_bmad-output/initiative-*/`, or the
+# `_bmad-output/backlog/` of a repository with no program), and a project is
+# selected by `BMAD_ACTIVE_PROJECT` alone. So the never-write set names that
+# store where it named the v6 `**/planning-artifacts/**` (Tier 3,
+# `**/implementation-artifacts/**`, stays); the active-project switch launcher
+# under `scripts/` (operator ruling 2026-12-07 (ao)), the two top-level
+# artifact links and the v6 specs README leave; and the referenced set is the
+# module set the estate installs: `bmad-builder`, `bmad-creative-intelligence-
+# suite`, `bmad-dashboard`, `bmad-labs-skills` and `bmad-utility-skills` leave
+# the suite (operator rulings 2026-12-07 (aq) and (ar)), as does
+# `bmad-module-template` (ruled 2026-12-06, the text under ruling (h)), and
+# the BMAD installer and its skills are floored at the 7.2.1 module set.
+#
+# Story 97.1 (operator ruling 2026-10-12) moves `detector-registry`,
+# `dreams-readme` and `detectors-ci-workflow` from copied-managed to
+# copied-seeded: a class assigned wrong is fixed here, in the manifest, not in
+# the engine. `copied-managed` promises "regenerated wholesale", which no
+# packaged payload can deliver for these three files (the template ships none),
+# so all the class added was a hash guard against the repo's own maintainers.
+# `model_version` stays 1.0.0: no installed repo has to write anything, a
+# migration can only emit file actions, and the change is to the guard.
+#
+# Story 11.2 reclassifies `projects-index` from generated-derived to
+# hybrid-managed-region: `_bmad-output/PROJECTS.md`'s Projects table is a
+# derived FRAGMENT inside a hand-authored file (the config-layering table,
+# "Adding a new project" section, and everything else in that file is
+# repo-owned prose that must survive byte-identical), not a whole file --
+# exactly the shape hybrid-managed-region already exists to describe.
+#
+# Two deliberate dedups (see the companion doc's own Design Notes): the
+# `.gitignore` model block and `CLAUDE.md`'s tier head-matter are each ONE
+# hybrid-managed-region entry, not also a copied-managed / generated-derived
+# entry. The two rest on DIFFERENT sources, and only the first on the PRD:
+#   - `.gitignore`: its own PRD copied-managed row resolves it outright --
+#     "delivered as a managed region in a repo-owned `.gitignore`".
+#   - `CLAUDE.md`: the PRD does NOT resolve it. Its generated-derived table
+#     lists CLAUDE.md, and the summary sentence under that table counts "the
+#     four agent-adapter files" before naming only three, so the PRD points
+#     both ways. AD-63 is the dispositive source: "`CLAUDE.md` and
+#     `AGENTS.md` receive it as a managed region (FR-117); Cursor, Gemini,
+#     and Copilot files are whole-file generated-derived" -- exactly the
+#     three whole-file adapters carried below.
+
+model_version: "1.0.0"
+
+never_write:
+  - "docs/dreams/*.md"
+  - "_bmad-output/program-*/**"
+  - "_bmad-output/initiative-*/**"
+  - "_bmad-output/backlog/**"
+  - "**/implementation-artifacts/**"
+  - "docs/specs/*.md"
+  - "_bmad/method/**"
+  - "_bmad/skf/**"
+
+artifacts:
+  # --- REFERENCED (10): not materialized, verified presence + floor only.
+  # path is "n/a" for every entry here (Story 7.4's own fixture convention;
+  # a referenced artifact has no repo path to name).
+  - id: bmad-method
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      upstream product, installed at the module set
+      `docs/governance/bmad-module-set.toml` names (BMAD-METHOD 7.2.1, operator
+      ruling 2026-12-11 (by)); capped below 8 like the live pixi.toml, since
+      the next major moves only by the operator's ruling; never vendored
+    pin: ">=7.2.1,<8"
+  - id: bmad-loop
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      Marshal's orchestrator; Genesis declares the floor, Marshal operates
+      it. The floor is 0.11.0 because that is the load-bearing requirement:
+      pyforge-marshal's own pyproject.toml declares `bmad-loop>=0.11.0,<0.12`
+      as a hard runtime dependency, and 0.9.x hardcodes /bmad-dev-auto (the retired 6.x name) in
+      session prompts, which stalls unattended runs on BMAD >=6.11 (the
+      0.9.1 rename hotfix resolves the dev primitive on disk instead).
+      Matches the live pixi.toml.
+    pin: ">=0.11.0"
+  - id: copier
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: Genesis's own template engine
+    pin: ">=9.17,<10"
+  - id: tmux
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: the loop spawns agent sessions in it; Linux/macOS only
+    pin: ">=3.7b_"
+  - id: bmad-installed-skills
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      _bmad/method/** is installer-owned, regenerated by `bmad-method install`
+      (BMAD v7's tree; v6's _bmad/bmm/ and _bmad/core/ are gone); also in the never-write set. Floored with the
+      installer at the 7.2.1 module set.
+    pin: ">=7.2.1,<8"
+  - id: pixi
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: preview = ["pixi-build"] requires it
+    pin: ">=0.76.1"
+  - id: bmad-method-test-architecture-enterprise
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      risk-based test strategy (TEA); added in the 2026-07-31 re-audit.
+      Spelled as the real package name -- `id` is the only handle FR-95's
+      presence/floor check has on a referenced entry (there is no separate
+      `package` field), so an abbreviated id reports a missing dependency
+      that is in fact installed and at floor.
+    pin: ">=1.23.2"
+  - id: bmad-skill-forge
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      Skill Forge (_bmad/skf/**, 59 dirs + 16 skf-* skills), installed via
+      `bmad-method install` like bmm/core; also in the never-write set --
+      the largest single omission the 2026-07-31 re-audit found.
+    pin: ">=6.11.0"
+  - id: bmad-manticore
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: >-
+      installed but barely exercised; keep/wrap/remove is an open operator
+      triage call (archive/docs/dreams/one-front-door.md). Classified referenced
+      provisionally so coverage can pass honestly rather than by omission.
+    pin: ">=3.1.0.dev0"
+  - id: bmad-method-wds-expansion
+    class: referenced
+    path: "n/a"
+    applies_to: both
+    rationale: installed but barely exercised; same triage-open status as bmad-manticore
+    pin: ">=0.4.3"
+
+  # --- COPIED-MANAGED (1): materialized, tool-owned, regenerated wholesale.
+  - id: bmad-loop-worktree
+    class: copied-managed
+    path: "scripts/bmad-loop-worktree"
+    applies_to: both
+    rationale: >-
+      concurrent loop homes: executable model machinery whose bug fixes must
+      propagate to installed repos. It lays each home's nested Tier-3 link
+      itself since marshal Story 139.17.
+
+  # --- COPIED-SEEDED (7): materialized once, then repo-owned forever.
+  - id: starter-dream
+    class: copied-seeded
+    path: "docs/dreams/{{ slug }}.md"
+    applies_to: init
+    rationale: it is the repo's content from the moment it is written
+  - id: project-config
+    class: copied-seeded
+    path: "_bmad-output/projects/{{ slug }}/.bmad-config.toml"
+    applies_to: both
+    rationale: per-project config the team tunes
+  - id: bmad-custom-config
+    class: copied-seeded
+    path: "_bmad/custom/config.toml"
+    applies_to: both
+    rationale: the global custom config layer exists precisely so teams customize it
+  - id: deck-scaffolding
+    class: copied-seeded
+    path: "presentations/{{ slug }}/"
+    applies_to: both
+    rationale: Herald's surface; Genesis lays the directory, Herald owns the content
+  - id: detector-registry
+    class: copied-seeded
+    path: "scripts/detectors.py"
+    applies_to: both
+    rationale: >-
+      repo-owned from the day it is laid down (Story 97.1, operator ruling
+      2026-10-12): it must run locally and offline in the adopting repo's CI,
+      and every new local detector or Doctor source adds a row to its own
+      hand-kept lists, so a hash guard against the repo's own edits refused
+      routine work. The registry discovers detectors from the filesystem
+      rather than naming one by hand; no packaged payload regenerates it.
+  - id: dreams-readme
+    class: copied-seeded
+    path: "docs/dreams/README.md"
+    applies_to: both
+    rationale: >-
+      repo-owned from the day it is laid down (Story 97.1, operator ruling
+      2026-10-12): the Tier-0 contract (Dream frontmatter schema, flow,
+      conventions) is where the repo's own Dream table lives, and every new
+      Dream adds a row to it; the repo owns its content.
+  - id: detectors-ci-workflow
+    class: copied-seeded
+    path: ".github/workflows/detectors.yml"
+    applies_to: both
+    rationale: >-
+      repo-owned from the day it is laid down (Story 97.1, operator ruling
+      2026-10-12): the repo's own CI wiring, which a repo extends with its
+      own lanes; no packaged payload regenerates it, and a repo that hand-owns
+      its workflow is not one the guard should refuse.
+
+  # --- GENERATED-DERIVED (7): computed from the neutral contract and/or
+  # repo state, recomputed every run.
+  - id: bmad-loop-policy
+    class: generated-derived
+    path: ".bmad-loop/policy.toml"
+    applies_to: both
+    required_in: loop-home
+    rationale: >-
+      rendered whole from the canonical EffectivePolicy on every
+      `marshal config --write-harness-policy` run (Story 1.10, AD-12/AD-35) --
+      review found this manifest's first draft classified it copied-seeded,
+      contradicting the already-shipped, gitignored, never-hand-edited
+      behavior this exact path has in this repo today. Required in loop homes
+      only (Story 70.1, operator ruling 2026-09-28): every writer renders it
+      into a loop home (`~/.bmad-loops/<slug>`, branch `loop/<slug>`), and a
+      primary checkout never holds one.
+  - id: cursor-rules
+    class: generated-derived
+    path: ".cursor/rules/specs.mdc"
+    applies_to: both
+    rationale: >-
+      a mechanical projection of the neutral contract's tier table,
+      per-tool framing only.
+  - id: gemini-md
+    class: generated-derived
+    path: "GEMINI.md"
+    applies_to: both
+    rationale: same projection as cursor-rules, for the Gemini CLI
+  - id: copilot-instructions
+    class: generated-derived
+    path: ".github/copilot-instructions.md"
+    applies_to: both
+    rationale: same projection as cursor-rules, for GitHub Copilot
+  - id: dreams-dir
+    class: generated-derived
+    path: "docs/dreams/"
+    applies_to: both
+    rationale: directory skeleton computed from the manifest; created if missing
+  - id: specs-dir-legacy
+    class: generated-derived
+    path: "docs/specs/"
+    applies_to: adopt
+    rationale: >-
+      legacy Tier-1 skeleton, created only when adopting a repo that
+      already carries the legacy convention -- a fresh init never creates
+      it.
+  - id: project-subtree
+    class: generated-derived
+    path: "_bmad-output/projects/{{ slug }}/"
+    applies_to: both
+    rationale: directory skeleton computed from the manifest and the project slug
+
+  # --- HYBRID-MANAGED-REGION (5): repo-owned file, tool-owned span inside.
+  - id: projects-index
+    class: hybrid-managed-region
+    path: "_bmad-output/PROJECTS.md"
+    applies_to: both
+    rationale: >-
+      the Projects table is computed from the planning store's initiatives
+      (the program's tickets/tickets.toml, marshal Story 139.17); everything
+      else in this file (the config-layering table, "Adding a new project"
+      section, etc.) is repo-owned prose that must survive untouched.
+    format: html
+    regions:
+      - name: projects-table
+        anchor: ["## Projects"]
+  - id: agents-md
+    class: hybrid-managed-region
+    path: "AGENTS.md"
+    applies_to: both
+    rationale: the neutral contract must upgrade; the rest of the file is the repo's own
+    format: html
+    regions:
+      - name: tiers
+        anchor: ["## The tiers"]
+      - name: portability-contract
+        anchor: ["## Portability contract"]
+      - name: dream-first-workflow
+        anchor: ["## Dream-first workflow"]
+  - id: claude-md
+    class: hybrid-managed-region
+    path: "CLAUDE.md"
+    applies_to: both
+    rationale: >-
+      in an adopting repo this file commonly carries substantial
+      repo-specific guidance around a small model core; the core must
+      upgrade, the rest must never be touched.
+    format: html
+    regions:
+      - name: tiers
+        anchor: ["### Spec-driven, framework-neutral layout"]
+      - name: bmad-multiproject
+        anchor: ["### Multi-Project Pattern"]
+  - id: gitignore
+    class: hybrid-managed-region
+    path: ".gitignore"
+    applies_to: both
+    rationale: the tier rules made executable, inside a file every repo owns
+    format: hash
+    regions:
+      - name: model-ignores
+        anchor: ["<top>"]
+  - id: readme-badge
+    class: hybrid-managed-region
+    path: "README.md"
+    applies_to: both
+    rationale: >-
+      opt-in, off by default -- no schema field for that exists yet, so
+      this is descriptive only, not enforced here.
+    format: html
+    regions:
+      - name: model-badge
+        anchor: ["<top>"]
+
+  # --- unclassified-deferred (3): model-adjacent, too repo-specific to
+  # classify confidently at V1 -- recorded so deferral is explicit, not a gap.
+  - id: claude-skills
+    class: unclassified-deferred
+    # 2026-12-16 (Story 139.21): the real skill tree since steward Story 164.9; it was .claude/skills/** before.
+    path: ".agents/skills/**"
+    applies_to: both
+    rationale: skill content is model-adjacent but too repo-specific to classify confidently at V1
+  - id: pixi-toml-tasks
+    class: unclassified-deferred
+    path: "pixi.toml"
+    applies_to: both
+    rationale: >-
+      pixi.toml task blocks are model-adjacent but too repo-specific to
+      classify confidently at V1.
+  - id: library-llms-full
+    class: unclassified-deferred
+    path: "docs/reference/library-llms-full.md"
+    applies_to: both
+    rationale: model-adjacent but too repo-specific to classify confidently at V1

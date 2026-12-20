@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.3"
+
+package:
+  name: astunparse
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/astunparse/astunparse-${{ version }}.tar.gz
+  sha256: 5ad93a8456f0d084c3456d059fd9a92cce667963232cbf763eac3bc5b7940872
+  patches:
+    - 0000-no-wheel-run-dep.patch
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - six >=1.6.1,<2.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - astunparse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -m astunparse --help
+      - echo "print('hello world')" > hello.py
+      - python -m astunparse hello.py
+
+about:
+  license: BSD-3-Clause AND PSF-2.0
+  license_file: LICENSE
+  summary: An AST unparser for Python.
+  description: |
+    This is a factored out version of unparse found in the Python source
+    distribution; under Demo/parser in Python 2 and under Tools/parser in
+    Python 3.
+  homepage: https://github.com/simonpercivall/astunparse
+  repository: https://github.com/simonpercivall/astunparse
+  documentation: http://astunparse.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - goanpeca
+    - hoechenberger
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: astunparse
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: astunparse
+  cfe-purls:
+    - pkg:conda/astunparse@${{ version }}?channel=conda-forge
+    - pkg:pypi/astunparse@${{ version }}
+  cfe-upstream-repo: https://github.com/simonpercivall/astunparse
+  cfe-upstream-homepage: https://github.com/simonpercivall/astunparse
+  cfe-import-names: [astunparse]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/astunparse-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.6.3
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:25:17Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:25:17Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:25:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

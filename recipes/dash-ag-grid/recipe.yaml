@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dash-ag-grid
+  version: "35.3.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/dash-ag-grid/dash_ag_grid-${{ version }}.tar.gz
+  sha256: 012f7e7d5bff4862d1377ccb545ae2c80577e7909e118a88f1c408ff03a2403e
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - dash >=2
+
+tests:
+  - python:
+      imports:
+        - dash_ag_grid
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Dash wrapper around AG Grid, the best interactive data grid for the web.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://dash.plotly.com/dash-ag-grid
+  repository: https://github.com/plotly/dash-ag-grid
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - JohanMabille
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dash-ag-grid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dash-ag-grid
+  cfe-upstream-homepage: https://dash.plotly.com/dash-ag-grid
+  cfe-import-names: [dash_ag_grid]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dash-ag-grid-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:24:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

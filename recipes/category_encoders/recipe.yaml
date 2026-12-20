@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.13.0"
+
+package:
+  name: category-encoders
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/category-encoders/category_encoders-${{ version }}.tar.gz
+  sha256: 0ac6d59204a6e2b06301b2154558add92e8356dce3c0fd82a4f733ce11515db2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.14.0
+    - pandas >=1.0.5
+    - patsy >=0.5.1
+    - scikit-learn >=1.6.0
+    - scipy >=1.0.0
+    - statsmodels >=0.9.0
+
+tests:
+  - python:
+      imports:
+        - category_encoders
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/category-encoders/
+  license: BSD-3-Clause
+  summary: A package for encoding categorical variables for machine learning
+  description: |
+    A package for encoding categorical variables for machine learning
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+    - nirajd
+    - wdm0006
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: category_encoders
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: category-encoders
+  cfe-purls:
+    - pkg:conda/category_encoders@${{ version }}?channel=conda-forge
+    - pkg:pypi/category-encoders@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/category-encoders/
+  cfe-import-names: [category_encoders]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/category_encoders-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:07:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:54:49Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:26:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -patsy)
+####

@@ -1,0 +1,39 @@
+# One [[entry]] per `### Story 114.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every marshal capability carries a marker that matches the ledger, and the Spec records this change's two capabilities and seven amendments"
+description = "every capability to carry the marker the ledger and the tree bear out, and this change's capabilities and amendments rendered into `SPEC.md`"
+verify = "every capability heading carries `(shipped <date>)`, `(ready <date>[; <qualifier>])` only while a citing story is open, or `(retired <date>[: <reason>])`, and no other marker word; CAP-82 and CAP-93..CAP-96 read `(retired 2026-08-25: ...)` while CAP-80, CAP-81, CAP-84..CAP-86 and CAP-121 stay shipped; spec-pyforge-marshal:CAP-304 and spec-pyforge-marshal:CAP-305 read `(ready 2026-11-10)`, and so d"
+covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-CAP-208", "MARSHL-CAP-227", "MARSHL-CAP-23", "MARSHL-REQ-148", "MARSHL-REQ-158", "MARSHL-REQ-177", "MARSHL-REQ-246", "MARSHL-REQ-247", "MARSHL-REQ-248", "MARSHL-REQ-249", "MARSHL-REQ-250", "MARSHL-REQ-251", "MARSHL-REQ-252", "MARSHL-REQ-253", "MARSHL-REQ-254", "MARSHL-REQ-60", "MARSHL-CAP-206"]
+after = ["117.5", "118.2"]
+hitl = false
+risk = "low"
+v6_key = "114-1-every-marshal-capability-carries-a-marker-that-matches-the-ledger-and-the-spec-records-this-change-s-two-capabilities-and-seven-amendments"
+
+[[entry]]
+id = 2
+type = "story"
+title = "No marshal capability or Constraint names a file, flag, verb or skill that is gone"
+description = "no capability or Constraint to name a file, flag, verb or skill that is gone"
+verify = "a `live_tree` meta-test passes on the tree and fails on its own fixture (a capability naming `scripts/no_such_check.py`), every by-design name sits on its `ALLOW` table with a reason, the Constraint states `>=3.14` and the `marshal` and `marshal-mcp` entry points, only CAP-44 names `bmad-dev-auto` (the permanent `DevPolicy.skill` discriminator, the retired 6.x skill name), and the Spec states the "
+covers = []
+after = ["114.1"]
+hitl = false
+risk = "low"
+v6_key = "114-2-no-marshal-capability-or-constraint-names-a-file-flag-verb-or-skill-that-is-gone"
+notes = ["waited on 116.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11545); kept as a note by ruling (dr)"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Marshal's public contract is one companion, and a meta-test keeps it complete"
+description = "every way marshal is addressed and every signal it emits written in one companion beside the Spec"
+verify = "`contract.md` has six sections (CLI verbs and flags; MCP tools; Feature-flag keys; Environment variables; Diagnostic codes; Exit codes), the station face's tools are a sub-table read by AST from `django_marshal_portal/mcp_asgi.py`, and `test_public_contract.py` passes on the tree under `-m live_tree`"
+covers = ["MARSHL-CAP-304", "MARSHL-REQ-246"]
+after = ["115.3", "115.4"]
+hitl = false
+risk = "low"
+v6_key = "114-3-marshal-s-public-contract-is-one-companion-and-a-meta-test-keeps-it-complete"
+notes = ["waited on 116.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11561); kept as a note by ruling (dr)"]

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.4.1"
+
+package:
+  name: h2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/h2/h2-${{ version }}.tar.gz
+  sha256: 4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=82
+    - wheel >=0.46.3
+  run:
+    - python >=${{ python_min }}
+    - hyperframe <7,>=6.1
+    - hpack <5,>=4.2
+
+tests:
+  - python:
+      imports:
+        - h2
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python-hyper/h2/
+  license: MIT
+  license_file: LICENSE
+  summary: Pure-Python HTTP/2 protocol implementation
+  description: |
+    Pure-Python HTTP/2 protocol implementation
+  repository: https://github.com/python-hyper/h2/
+  documentation: https://python-hyper.org/
+
+extra:
+  recipe-maintainers:
+    - primozgodec
+    - wiphoo
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: h2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: h2
+  cfe-purls:
+    - pkg:conda/h2@${{ version }}?channel=conda-forge
+    - pkg:pypi/h2@${{ version }}
+  cfe-upstream-repo: https://github.com/python-hyper/h2/
+  cfe-upstream-homepage: https://github.com/python-hyper/h2/
+  cfe-import-names: [h2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/h2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:55:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:55:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:22:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

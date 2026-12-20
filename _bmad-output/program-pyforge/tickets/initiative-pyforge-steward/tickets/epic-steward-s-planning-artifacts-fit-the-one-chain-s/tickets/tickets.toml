@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 113.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's archived Spec folders and its superseded preparatory spec move to the archive home"
+description = "the two archived Spec folders and the superseded preparatory spec to sit under `archive/`, at their original paths"
+verify = "`git` reports renames and no deletion, the station `specs/` directory holds no `status: archived` folder and no loose `spec-<slug>.md`, `chain-sprawl-check` lists two fewer baseline folders, and `spec-surface-check`, `governance-currency`, `fold-complete-check`, `bmad-drift-check` and `detectors-ci` exit 0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "113-1-steward-s-archived-spec-folders-and-its-superseded-preparatory-spec-move-to-the-archive-home"

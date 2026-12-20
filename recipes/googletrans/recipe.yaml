@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.4.0"
+
+package:
+  name: googletrans
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/g/googletrans/googletrans-${{ version }}.tar.gz
+  sha256: bb4e2a6ee72a24870e696a14238b7305f855a05206ecae10bd50052651984cc5
+
+build:
+  number: 1001
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python
+    - pip
+    - requests
+  run:
+    - python
+    - requests
+
+tests:
+  - python:
+      imports:
+        - googletrans
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Free Google Translate API for Python. Translates totally free of charge
+  description: |
+    Googletrans is a free and unlimited python library that implemented Google Translate API. This uses the Google Translate Ajax API to make calls to such methods as detect and translate.
+    Compatible with Python 2.7+ and 3.4+. (Note: Python 2 support will be dropped in the next major release.)
+  homepage: https://github.com/ssut/py-googletrans
+  repository: https://py-googletrans.readthedocs.io/en/latest
+  documentation: https://github.com/ssut/py-googletrans
+
+extra:
+  recipe-maintainers:
+    - SekouD
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: googletrans
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: googletrans
+  cfe-purls:
+    - pkg:conda/googletrans@${{ version }}?channel=conda-forge
+    - pkg:pypi/googletrans@${{ version }}
+  cfe-upstream-repo: https://py-googletrans.readthedocs.io/en/latest
+  cfe-upstream-homepage: https://github.com/ssut/py-googletrans
+  cfe-import-names: [googletrans]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 103.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`steward ci status` reports the master switch, and every surface it pauses"
+description = "the CI status report to carry the master switch and mark every surface it skips as paused"
+verify = "the payload has one `master:PAUSE_ALL_CI` row (declared `live`, the variable's live value, `live` while off, `drift` with a detail while on); every row whose jobs read the master, derived from the workflow files by `_ci_surface_gates_lib`'s parser, reads `paused` with a detail while it is on, below `drift`, `stuck` and `overdue`, and carries `paused_by_master`; drift is still judged on each row's "
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`estate reconcile` writes the bmad-suite floors from the batch, not the network"
+description = "reconcile to set each bmad-suite floor from what the refresh moved and journal every floor with its source"
+verify = "it runs the generator in a new batch mode (`--journal <journal> --json`) that makes no upstream lookup: a member the batch moves gets the highest version the batch moved it to, any other member keeps the higher of its current floor and its member recipe's version, and no floor falls; reconcile writes the generator's per-member report (floor before and after, source, the move) to the journal and na"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`pyforge-ci` is stdlib-only, as its tasks say"
+description = "`pyforge-ci` to carry no runtime library, and every test that needs one to run where that library is declared"
+verify = "`pixi lock` changes only `pyforge-ci`'s packages (linux-64: 146 → 106) and `estate reconcile` regenerates `environment.yaml` and the generated docs; none of `yaml`, `jsonschema`, `ruamel.yaml`, `mcp`, `pydantic`, `httpx` or `openfeature` imports in `pyforge-ci`; each of the 32 files guards its libraries with a module-level `pytest.importorskip`, so `pyforge-doctor-scripts-test` has 0 failures and "
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The `ci-surface-gates` tests write their fixtures under `tmp_path`"
+description = "the CI-surface gate's tests to build every case they check in their own temporary directory"
+verify = "every test builds what it generates under its own `tmp_path`, and none writes into the repository tree; the 18 generated files leave git, because no test reads one it did not write and so none is a checked-in input; an autouse guard fails any test after which `git status --porcelain --untracked-files=all -- tests/scripts/fixtures/ci_surface_gates` is not empty, and a named test proves that the gua"
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-4-the-ci-surface-gates-tests-write-their-fixtures-under-tmp-path"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The preflight keys each lane by its task and its environment"
+description = "the runner to know each lane by its task and its environment wherever it selects, runs, journals, logs and budgets lanes"
+verify = "each lane keeps its own selection verdict, both lanes run, each in its own scratch directory and log named `<task>@<environment>`, and each is journaled with its environment, status, exit code and seconds; a lane that stops or blocks another is journaled with its environment too (`cancelled_by_environment`, `blocked_by_environment`, both optional); a CI pause on one lane never drops the other; the"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-5-the-preflight-keys-each-lane-by-its-task-and-its-environment"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A touched-scope preflight leaves the other lanes to CI, and `verify-deferred` catches up"
+description = "`pr-preflight` to run only what my diff touches and leave every other lane it would run to GitHub CI, chosen by a flag or an environment variable"
+verify = "of the lanes the selection and the CI pause filter leave, it runs a lane only when the diff (committed and working tree) changes its station package (`src/shared/packages/pyforge-<x>/` or `django-<x>/` for a lane in environment `pyforge-<x>`) or a path its own command line names, the five detectors in place of `detectors-ci` and in its environment, each lane those need, and every lane of the `lint"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-6-a-touched-scope-preflight-leaves-the-other-lanes-to-ci-and-verify-deferred-catches-up"
+
+[[entry]]
+id = 7
+type = "story"
+title = "`steward ci status` reads no runs for a retired row, so a landing records the CI pauses"
+description = "`steward ci status --json` to exit 0 with its envelope on stdout when every surface it judges was read, and to keep its envelope on stdout when a read is partial"
+verify = "no run list is read for a retired row, which reads `last_green_run` null and can be neither partial nor `stuck`, so the first read exits 0 with the envelope on stdout; the second still exits 1, and with `--json` prints its envelope on stdout carrying `partial: true` and `run_list_errors`, the failed row's `last_green_run` `unknown`, while the table form keeps stderr; the schema gains only the two "
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "103-7-steward-ci-status-reads-no-runs-for-a-retired-row-so-a-landing-records-the-ci-pauses"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.0.8"
+
+package:
+  name: atlassian-python-api
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/atlassian-python-api/atlassian_python_api-${{ version }}.tar.gz
+  sha256: b970129e8699b74a3ba8e73076826fc3c83f4e312dafcca8514d260bd2fc54fc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - deprecated
+    - requests
+    - oauthlib
+    - requests-oauthlib
+    - jmespath
+    - beautifulsoup4
+    - typing_extensions
+
+    - lxml
+    - requests-kerberos
+    - six
+tests:
+  - python:
+      imports:
+        - atlassian
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/atlassian-api/atlassian-python-api
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python Atlassian REST API Wrapper
+  description: |
+    Python Atlassian REST API Wrapper
+
+extra:
+  recipe-maintainers:
+    - dbast
+    - epilif1017a
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: atlassian-python-api
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: atlassian-python-api
+  cfe-purls:
+    - pkg:conda/atlassian-python-api@${{ version }}?channel=conda-forge
+    - pkg:pypi/atlassian-python-api@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/atlassian-api/atlassian-python-api
+  cfe-import-names: [atlassian]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/atlassian-python-api-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.0.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:41:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:27:16Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:05:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +lxml +requests-kerberos +six -typing-extensions)
+####

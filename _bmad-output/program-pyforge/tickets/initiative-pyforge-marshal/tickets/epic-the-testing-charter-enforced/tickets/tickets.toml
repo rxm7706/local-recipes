@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One generator produces every station's test architecture"
+description = "one automation path produces every `test-architecture.md`"
+verify = "one automation path produces every `test-architecture.md`"
+covers = ["MARSHL-REQ-151", "MARSHL-REQ-154"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-one-generator-produces-every-stations-test-architecture"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The shared test-support kit"
+description = "they ship"
+verify = "they ship"
+covers = ["MARSHL-REQ-152"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "19-2-the-shared-test-support-kit"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Coverage gates that name the module"
+description = "CI fails"
+verify = "CI fails"
+covers = ["MARSHL-REQ-153"]
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "19-3-coverage-gates-that-name-the-module"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Test architecture stays current as stories land"
+description = "re-running S-19.1's generator against the station's own"
+verify = "re-running S-19.1's generator against the station's own"
+covers = ["MARSHL-REQ-154", "MARSHL-REQ-193", "TEST-CAP-5"]
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "19-4-test-architecture-stays-current-as-stories-land"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The testing kit's own suite runs in CI"
+description = "the kit's own suite to run in CI and in the local station-tests twin"
+verify = "the kit's suite runs through its pixi task, and it passes on `main`"
+covers = ["MARSHL-REQ-152", "TEST-CAP-3", "TEST-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-5-the-testing-kit-s-own-suite-runs-in-ci"

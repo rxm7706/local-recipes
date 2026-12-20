@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: openllm-client
+  version: "0.5.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/openllm-client/openllm_client-${{ version }}.tar.gz
+  sha256: 5fa9ab4b5d65a149dce91328bf734123846b8e48af3cdc16ee183e809db61b00
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling ==1.18.0
+    - hatch-vcs ==0.3.0
+    - hatch-fancy-pypi-readme ==23.1.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - openllm-core
+    - httpx
+    - distro
+    - anyio
+
+tests:
+  - python:
+      imports:
+        - openllm_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: "OpenLLM Client: Interacting with OpenLLM HTTP/gRPC server, or any BentoML server."
+  license: Apache-2.0
+  license_file: LICENSE.md
+  homepage: https://github.com/bentoml/OpenLLM
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - conda-forge/openllm-core
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openllm-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openllm-client
+  cfe-upstream-homepage: https://github.com/bentoml/OpenLLM
+  cfe-import-names: [openllm_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openllm-client-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T05:53:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

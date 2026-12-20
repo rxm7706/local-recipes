@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 64.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The nine Frames go bare `type: frame` and the README pins the upstream heads"
+description = "all nine read `type: frame`; `frame-preflight` is green; the README names the #28 and #29 SHAs we conform to"
+verify = "all nine read `type: frame`; `frame-preflight` is green; the README names the #28 and #29 SHAs we conform to"
+covers = ["STEWRD-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "64-1-the-nine-frames-go-bare-type-frame-and-the-readme-pins-the-upstream-heads"
+
+[[entry]]
+id = 2
+type = "story"
+title = "PyForge publishes its Frame conformance profile"
+description = "the profile states all ten §7 items for the in-repo reader (reads Markdown, writes none, resolves no composition, `visibility` is declared intent, `specification: draft-mcandrew-frame-spec-00`) and declares under §9 that no trust configuration exists yet"
+verify = "the profile states all ten §7 items for the in-repo reader (reads Markdown, writes none, resolves no composition, `visibility` is declared intent, `specification: draft-mcandrew-frame-spec-00`) and declares under §9 that no trust configuration exists yet"
+covers = ["STEWRD-CAP-6"]
+after = ["64.1"]
+hitl = false
+risk = "low"
+v6_key = "64-2-pyforge-publishes-its-frame-conformance-profile"

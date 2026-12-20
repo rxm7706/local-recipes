@@ -1,0 +1,11 @@
+--- a/pyproject.toml	2026-12-08 19:29:25.117791275 -0600
++++ b/pyproject.toml	2026-12-08 19:29:25.117817063 -0600
+@@ -51,7 +51,7 @@
+     "loguru",
+     "posthog",
+     "requests",
+-    "apache-hamilton>=1.43.0",
++    "sf-hamilton>=1.43.0",
+     "sqlglot",
+ ]
+ 

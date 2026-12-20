@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pycairo
+  version: "1.29.2"
+  sha256: 4fbd26b4af24c9787d84cf5448e34eb8dca064b732479aaecd03109520eebd5f
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/pygobject/pycairo/releases/download/v${{ version }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489
+  patches:
+    - typing-test-workaround.patch
+
+build:
+  number: 0
+  prefix_detection:
+    ignore_binary_files: false
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - meson >=0.62
+    - pkg-config
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - cairo
+    - expat  # for pkg-config files
+    - flake8  # for testing during the build
+    - freetype  # for pkg-config files
+    - glib
+    - pytest  # for testing during the build
+    - python
+    - setuptools
+    - xorg-xorgproto  # for pkg-config files
+    - zlib  # for pkg-config files
+  run:
+    - python
+  ignore_run_exports:
+    by_name:
+      - libglib
+
+tests:
+  - python:
+      imports:
+        - cairo
+      pip_check: false
+  - requirements:
+      run:
+        - pkg-config
+    script:
+      - if: unix
+        then: test -f $PREFIX/lib/pkgconfig/py3cairo.pc
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\pkgconfig\\py3cairo.pc exit 1
+      - if: unix
+        then: test -f `pkg-config --variable=includedir --dont-define-prefix py3cairo`/pycairo/py3cairo.h
+      - if: win
+        then: for /f "usebackq tokens=*" %%a in (`pkg-config --variable=includedir --dont-define-prefix py3cairo`) do if not exist "%%a/pycairo/py3cairo.h" exit 1
+
+about:
+  license: LGPL-2.1-only OR MPL-1.1
+  license_file: COPYING
+  summary: Python bindings for the Cairo graphics library.
+  homepage: http://cairographics.org/pycairo/
+  repository: https://github.com/pygobject/pycairo/
+
+extra:
+  recipe-maintainers:
+    - pkgw
+    - ryanvolz
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pycairo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pycairo
+  cfe-purls:
+    - pkg:conda/pycairo@${{ version }}?channel=conda-forge
+    - pkg:pypi/pycairo@${{ version }}
+  cfe-upstream-repo: http://cairographics.org/pycairo/
+  cfe-upstream-homepage: http://cairographics.org/pycairo/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pycairo-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:46:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.29.1 -> 1.29.2; maintainers added: rxm7706
+####

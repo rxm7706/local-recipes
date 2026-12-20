@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's verbs take both spellings for JSON"
+description = "herald's verbs to take `--format {text,json}` as well as `--json`"
+verify = "each such verb also takes `--format {text,json}` with the same result, and `contract.md` lists it"
+covers = ["STEWRD-CAP-185"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "57-1-herald-s-verbs-take-both-spellings-for-json"

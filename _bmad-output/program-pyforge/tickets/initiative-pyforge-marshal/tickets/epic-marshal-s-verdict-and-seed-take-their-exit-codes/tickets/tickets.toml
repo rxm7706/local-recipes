@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 122.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal's verdict and seed take their exit codes from the declaration"
+description = "`pyforge.marshal.core.verdict` and `pyforge.marshal.seed.errors` to take their exit codes from the `marshal` and `marshal-seed` domains of `pyforge.core.exit_domains`"
+verify = "every verb exits with the same code for the same outcome as before, `GUARDED_EXIT_CODES` and `SEED_EXIT_CODES` are unchanged, and a meta-test fails when either differs from its declared domain"
+covers = ["MARSHL-CAP-304", "STEWRD-CAP-184"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "122-1-marshal-s-verdict-and-seed-take-their-exit-codes-from-the-declaration"

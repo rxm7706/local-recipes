@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.46.1"
+
+package:
+  name: opentelemetry-exporter-otlp-proto-http
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/opentelemetry-exporter-otlp-proto-http/opentelemetry_exporter_otlp_proto_http-${{ version }}.tar.gz
+  sha256: 3f568c0942f0ed12f9b51a416722d0d562830b4a387102ed64fb2b216023f957
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-exporter-http-transport >=0.67b1
+    - opentelemetry-exporter-otlp-common >=0.67b1
+    - deprecated >=1.2.6
+    - googleapis-common-protos ~=1.52
+    - opentelemetry-api ~=1.15
+    - opentelemetry-proto >=1.46.1
+    - opentelemetry-sdk ~=1.46.1
+    - opentelemetry-exporter-otlp-proto-common >=1.46.1
+    - requests ~=2.7
+    - typing-extensions >=4.5.0
+
+tests:
+  - python:
+      imports:
+        - opentelemetry.exporter.otlp.proto.http
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-http
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenTelemetry Collector Protobuf over HTTP Exporter
+  description: |
+    OpenTelemetry Collector Protobuf over HTTP Exporter
+  repository: https://github.com/open-telemetry/opentelemetry-python
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
+    - conda-forge/opentelemetry-api
+    - conda-forge/opentelemetry-proto
+    - conda-forge/opentelemetry-sdk
+    - conda-forge/opentelemetry-exporter-otlp-proto-common
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-exporter-otlp-proto-http
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-exporter-otlp-proto-http
+  cfe-purls:
+    - pkg:conda/opentelemetry-exporter-otlp-proto-http@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-exporter-otlp-proto-http@${{ version }}
+  cfe-upstream-repo: https://github.com/open-telemetry/opentelemetry-python
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-http
+  cfe-import-names: [opentelemetry.exporter.otlp.proto.http]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-exporter-otlp-proto-http-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.44.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T16:58:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:22:26Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:42:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-10: refreshed 1.44.0 -> 1.45.1
+####

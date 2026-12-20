@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  noarch_platform: "linux"
+  version: "7.4.0"
+
+package:
+  name: ipykernel
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/ipykernel/ipykernel-${{ version }}.tar.gz
+  sha256: 4330114d22b9b33575b2c7c68753fc8faabbbcfbc60b0cdff9f14dd4ce63742f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.22
+    - jupyter-client >=6
+    - comm
+    - debugpy
+    - ipython
+    - packaging
+    - psutil
+  run:
+    - python >=${{ python_min }}
+    - comm >=0.1.1
+    - debugpy >=1.6.5
+    - ipython >=7.23.1
+    - jupyter-client >=8.9.0
+    - jupyter-core !=6.0.*,>=5.1
+    - matplotlib-inline >=0.1
+    - nest-asyncio2 >=1.7.0
+    - packaging >=22
+    - psutil >=5.7
+    - pyzmq >=25
+    - tornado >=6.4.1
+    - traitlets >=5.4.0
+
+    - __${{ noarch_platform }}
+tests:
+  - python:
+      imports:
+        - ipykernel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://ipython.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: IPython Kernel for Jupyter
+  description: |
+    IPython Kernel for Jupyter
+  repository: https://github.com/ipython/ipykernel
+  documentation: https://ipykernel.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - blink1073
+    - bollwyvl
+    - Carreau
+    - jakirkham
+    - minrk
+    - ocefpaf
+    - pelson
+    - davidbrochart
+    - ianthomas23
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ipykernel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ipykernel
+  cfe-purls:
+    - pkg:conda/ipykernel@${{ version }}?channel=conda-forge
+    - pkg:pypi/ipykernel@${{ version }}
+  cfe-upstream-repo: https://github.com/ipython/ipykernel
+  cfe-upstream-homepage: https://ipython.org
+  cfe-import-names: [ipykernel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ipykernel-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:38:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:59:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:42:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +comm +debugpy +ipython +packaging +psutil; run +--$jinja-placeholder -psutil)
+####

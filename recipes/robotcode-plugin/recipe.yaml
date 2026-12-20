@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robotcode-plugin
+  version: 1.9.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/robotcode_plugin-${{ version }}.tar.gz
+  sha256: bc44dd4580aeaa88bce43191e06d59a96373c9fd7ef619bad16763e2711c5df8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.8
+    - hatchling
+    - pip
+  run:
+    - python >=3.8
+    - click >=8.1.0
+    - pluggy >=1.0.0
+    - tomli-w >=1.0.0
+    - colorama >=0.4.6
+
+tests:
+  - python:
+      imports:
+        - robotcode_plugin
+      pip_check: true
+
+about:
+  summary: Some classes for RobotCode plugin management
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  repository: https://github.com/robotcodedev/robotcode
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotcode-plugin
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotcode
+  cfe-purls:
+    - pkg:conda/robotcode-plugin@${{ version }}?channel=conda-forge
+    - pkg:pypi/robotcode@${{ version }}
+  cfe-upstream-repo: https://github.com/robotcodedev/robotcode
+  cfe-upstream-homepage: none
+  cfe-import-names: [robotcode_plugin]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

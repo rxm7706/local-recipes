@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "0.1.5"
+
+package:
+  name: aristaproto
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/aristaproto/aristaproto-${{ version }}.tar.gz
+  sha256: 8e736b3739bdc74989e6df5a146168570473a05ea150469cba45705be69c177f
+
+build:
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.0,<2
+  run:
+    - python >=${{ python_min }}
+    - grpclib >=0.4.1,<0.5
+    - python-dateutil >=2.8,<3
+    - typing-extensions >=4.7.1,<5
+
+tests:
+  - python:
+      imports:
+      - aristaproto
+      pip_check: true
+      python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  homepage: https://github.com/aristanetworks/python-aristaproto
+  summary: Arista Protobuf / Python gRPC bindings generator & library
+  description: |
+    aristaproto is a Protobuf/gRPC bindings generator and library for Python,
+    maintained by Arista Networks as a fork of betterproto. It provides
+    idiomatic Python dataclasses generated from .proto files, along with
+    async gRPC client/server support.
+  license: MIT
+  license_file: LICENSE.md
+  repository: https://github.com/aristanetworks/python-aristaproto
+
+extra:
+  recipe-maintainers:
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aristaproto
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aristaproto
+  cfe-purls:
+    - pkg:conda/aristaproto@${{ version }}?channel=conda-forge
+    - pkg:pypi/aristaproto@${{ version }}
+  cfe-upstream-repo: https://github.com/aristanetworks/python-aristaproto
+  cfe-upstream-homepage: https://github.com/aristanetworks/python-aristaproto
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

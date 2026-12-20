@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.69.0"
+
+package:
+  name: feast
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/feast/feast-${{ version }}.tar.gz
+  sha256: e03e969696205a11ac0a6b0d0b2294135edb76cb82a94db0bc313a2f6f62255c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core
+  run:
+    - python >=${{ python_min }}
+    - click <9.0.0,>=7.0.0
+    - colorama <1,>=0.3.9
+    - dill ~=0.3.0
+    - protobuf >=4.24.0
+    - jinja2 <4,>=2
+    - mmh3
+    - numpy <3,>=2.0.0
+    - pandas <3,>=1.4.3
+    - pyarrow >=21.0.0
+    - pydantic >=2.10.6
+    - pygments >=2.12.0,<3
+    - pyyaml >=5.4.0,<7
+    - requests
+    - sqlalchemy >1
+    - tabulate >=0.8.0,<1
+    - tenacity >=7,<9
+    - toml >=0.10.0,<1
+    - tqdm >=4,<5
+    - typeguard >=4.0.0
+    - fastapi >=0.68.0
+    - uvicorn >=0.30.6,<=0.34.0
+    - uvicorn-worker
+    - gunicorn
+    - dask-core >=2024.2.1
+    - prometheus_client >=0.20.0,<0.25.0
+    - psutil
+    - bigtree >=0.19.2
+    - pyjwt >=2.13.0
+    - attrs
+    - starlette >=1.0.1
+
+tests:
+  - python:
+      imports:
+        - feast
+      pip_check: true
+      # multiprocess 0.70.18 has requirement dill>=0.4.0, but you have dill 0.3.9.
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - feast --help
+
+about:
+  homepage: https://github.com/feast-dev/feast
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python SDK for Feast
+  description: |
+    Python SDK for Feast
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: feast
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: feast
+  cfe-purls:
+    - pkg:conda/feast@${{ version }}?channel=conda-forge
+    - pkg:pypi/feast@${{ version }}
+  cfe-upstream-repo: https://github.com/feast-dev/feast
+  cfe-upstream-homepage: https://github.com/feast-dev/feast
+  cfe-import-names: [go]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/feast-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-0.64.0]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T20:33:03Z
+  cfe-generated-by-version: 8.65.0
+  cfe-generated-at-datetime: 2026-07-03T04:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:33:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: requirements taken from the feedstock so the refresh can proceed: -jsonschema +attrs +starlette ~pyjwt.
+#    # 2026-07-03 punch-list full-gate pass (tracker issue -> local verification).
+#    # 2026-11-05 refresh_wave A-W19-5: refreshed 0.66.0 -> 0.67.0
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.67.0 -> 0.69.0
+####

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.31.0"
+
+package:
+  name: narwhals
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/narwhals/narwhals-${{ version }}.tar.gz
+  sha256: f41ade477d3e252841b2dc89b6085933f598560859fc32413f8b0dab636a8aec
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.11.0,<0.12.0
+  run:
+    - python >=${{ python_min }}
+    - if: linux
+      then:
+        - cudf-cu12
+
+tests:
+  - python:
+      imports:
+        - narwhals
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/narwhals-dev/narwhals
+  license: MIT
+  summary: Extremely lightweight compatibility layer between dataframe libraries
+  description: |
+    Extremely lightweight compatibility layer between dataframe libraries
+  repository: https://github.com/narwhals-dev/narwhals
+  documentation: https://narwhals-dev.github.io/narwhals/
+
+extra:
+  recipe-maintainers:
+    - MarcoGorelli
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: narwhals
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: narwhals
+  cfe-purls:
+    - pkg:conda/narwhals@${{ version }}?channel=conda-forge
+    - pkg:pypi/narwhals@${{ version }}
+  cfe-upstream-repo: https://github.com/narwhals-dev/narwhals
+  cfe-upstream-homepage: https://github.com/narwhals-dev/narwhals
+  cfe-import-names: [narwhals]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/narwhals-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:40:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:55:39Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -cudf-cu12)
+####

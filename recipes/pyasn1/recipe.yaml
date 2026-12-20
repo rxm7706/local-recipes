@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.6.5"
+
+package:
+  name: pyasn1
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pyasn1/pyasn1-${{ version }}.tar.gz
+  sha256: 6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pyasn1
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pyasn1/pyasn1
+  license: BSD-2-Clause
+  summary: Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208)
+  description: |
+    Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208)
+  repository: https://github.com/pyasn1/pyasn1
+  documentation: https://pyasn1.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyasn1
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyasn1
+  cfe-purls:
+    - pkg:conda/pyasn1@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyasn1@${{ version }}
+  cfe-upstream-repo: https://github.com/pyasn1/pyasn1
+  cfe-upstream-homepage: https://github.com/pyasn1/pyasn1
+  cfe-import-names: [pyasn1]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyasn1-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T05:39:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:24:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:56:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.6.4 -> 0.6.5; maintainers added: rxm7706
+####

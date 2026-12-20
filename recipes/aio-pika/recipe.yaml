@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: aio-pika
+  version: "10.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 96ec3ef748ca7a25a9d2fa6e511c16c3ffcfa6b1f40ade79b8a5baabba682efd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python 3.11.*
+    - pip
+    - uv-build
+  run:
+    - python >=${{ python_min }}
+    - aiormq >=7,<8
+    - yarl
+
+tests:
+  - python:
+      imports:
+        - aio_pika
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: aio-pika is a pure python AMQP client library
+  description: |
+    aio-pika is a pure python AMQP client library
+  homepage: https://github.com/mosquito/aio-pika
+  repository: https://github.com/mosquito/aio-pika
+  documentation: https://github.com/mosquito/aio-pika
+
+extra:
+  recipe-maintainers:
+    - akrherz
+    - gregfreeman
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aio-pika
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aio-pika
+  cfe-purls:
+    - pkg:conda/aio-pika@${{ version }}?channel=conda-forge
+    - pkg:pypi/aio-pika@${{ version }}
+  cfe-upstream-repo: https://github.com/mosquito/aio-pika
+  cfe-upstream-homepage: https://github.com/mosquito/aio-pika
+  cfe-import-names: [aio_pika]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

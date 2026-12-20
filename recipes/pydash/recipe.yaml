@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "8.1.0"
+
+package:
+  name: pydash
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ae/49/45cd795ce88bde203c7b4cfd7c911c9078b32582afa3b9af579824d8789d/pydash-8.1.0.tar.gz
+  sha256: 30914c3e9d377ea2cd0d3c0a4f252889b08392f730a5eb4d117e5b598cdf1d52
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions !=4.6.0,>3.10
+
+    - typing_extensions
+tests:
+  - python:
+      imports:
+        - pydash
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/dgilland/pydash
+  license: MIT
+  license_file: LICENSE
+  summary: The kitchen sink of Python utility libraries for doing "stuff" in a functional way. Based on the Lo-Dash Javascript library.
+  description: |
+    The kitchen sink of Python utility libraries for doing "stuff" in a functional way. Based on the Lo-Dash Javascript library.
+  repository: https://github.com/dgilland/pydash
+  documentation: https://pydash.readthedocs.org
+
+extra:
+  recipe-maintainers:
+    - souravsingh
+    - dbast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydash
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pydash
+  cfe-purls:
+    - pkg:conda/pydash@${{ version }}?channel=conda-forge
+    - pkg:pypi/pydash@${{ version }}
+  cfe-upstream-repo: https://github.com/dgilland/pydash
+  cfe-upstream-homepage: https://github.com/dgilland/pydash
+  cfe-import-names: [pydash]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pydash-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-8.0.6
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:29:21Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:19:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel; run pin typing-extensions (typing_extensions !=4.6.0,>3.10 vs typing_extensions))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -wheel; run pin typing-extensions (typing_extensions !=4.6.0,>3.10 vs typing_extensions))
+####

@@ -1,0 +1,157 @@
+# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Verification sees the merge result"
+description = "`dispatch land` to verify the tree `main` will actually contain — the merge of the branch onto `origin/main` — whenever the branch's baseline predates a sibling's landing on overlapping files"
+verify = "the 50.4/27.5 fixture refuses with the runtime `TypeError` named in the finding, a fixture with a clean"
+covers = ["MARSHL-CAP-249", "MARSHL-REQ-201"]
+after = ["51.2"]
+hitl = false
+risk = "low"
+v6_key = "51-1-verification-sees-the-merge-result"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The landing record follows the session's write, not the primary's directory"
+description = "`dispatch_land_finalize` to discover and promote that twin, and a land refused after the PR was opened to journal the PR it opened"
+verify = "the 50.4 fixture's tracked spec carries `## Auto Run Result` and its `deferred:` item reaches"
+covers = ["MARSHL-CAP-250", "MARSHL-REQ-202"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The campaign reads the ledger it just promoted"
+description = "the campaign's next cycle to read the ledger finalize just promoted onto `origin/main` without my `git pull`"
+verify = "a fixture replaying the herald sequence (ledger promoted remotely, primary one commit behind) reports the"
+covers = ["MARSHL-CAP-251"]
+after = ["51.2"]
+hitl = false
+risk = "low"
+v6_key = "51-3-the-campaign-reads-the-ledger-it-just-promoted"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A blocked outcome never lands"
+description = "a session that ends `blocked` (branch reverted to baseline, `status: blocked` written) OR hollow (no changed path outside the story's own tracked spec — the 51.3 shape: a harness-terminated session whose only commit was the spec's status flip) to produce no PR, no `done` promotion, and a journal fact carrying its reason"
+verify = "the 27.3 fixture (empty diff against baseline + `status: blocked`) and the 51.3 fixture (branch diff = the"
+covers = ["MARSHL-CAP-252"]
+after = ["51.1", "51.9"]
+hitl = false
+risk = "low"
+v6_key = "51-4-a-blocked-outcome-never-lands"
+
+[[entry]]
+id = 5
+type = "story"
+title = "MRS-DISP-043 speaks for an uncatalogued model"
+description = "the fails-safe guard to fire for a model catalogued under *no* provider, not only under a different one — while the chosen harness's own default and alias ids stay silent"
+verify = "a fixture tier map naming an id no provider declares raises MRS-DISP-043 before launch, `sonnet` on claude is"
+covers = ["MARSHL-CAP-253", "MARSHL-REQ-205"]
+after = ["51.4"]
+hitl = false
+risk = "low"
+v6_key = "51-5-mrs-disp-043-speaks-for-an-uncatalogued-model"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`marshal watch` follows the engine that is actually driving the station"
+description = "`marshal watch` to report the run whose journal moved last"
+verify = "a fixture with a `paused` loop row from 2026-08 and a dispatch run journaled today reports the dispatch run"
+covers = ["MARSHL-CAP-254"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Landing evidence is intent-scoped, not just station-scoped"
+description = "the dispatch consumers to corroborate a station-branch landing by the tracked spec's `status: done` on `origin/main` rather than by the branch's name"
+verify = "on the PR #1477 fixture 27.4 is absent from `promotion.corroborated_merged_story_keys` and present in"
+covers = ["MARSHL-CAP-255", "MARSHL-REQ-207"]
+after = ["51.8"]
+hitl = false
+risk = "low"
+v6_key = "51-7-landing-evidence-is-intent-scoped-not-just-station-scoped"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The banner-skip family is complete"
+description = "every marshal reader that skips a banner to tolerate leading whitespace or a BOM, and the last banner-blind sibling reachable through a promoted spec to skip it too"
+verify = "fixtures with a blank line, spaces and a BOM before `<!--` are valid in both parsers, and a banner-topped"
+covers = ["MARSHL-CAP-256", "MARSHL-REQ-208"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-8-the-banner-skip-family-is-complete"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The campaign reads the ledger it just promoted (re-mint of 51.3)"
+description = "the campaign's next cycle to read the ledger finalize just promoted onto `origin/main` without my `git pull`"
+verify = "a fixture replaying the herald sequence (ledger promoted remotely, primary one commit behind) reports the"
+covers = ["MARSHL-CAP-251"]
+after = ["51.2"]
+hitl = false
+risk = "low"
+v6_key = "51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The watch's marshal-status probe is executable and proven against the real interpreter"
+description = "the probe that reads each station's marshal home to invoke a module this interpreter can actually execute, proven by a test that runs it"
+verify = "`marshal watch --fleet` on that fleet names all three runs by `dispatch_run_id`, and the regression test fails on the"
+covers = ["MARSHL-CAP-257"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-10-the-watch-s-marshal-status-probe-is-executable-and-proven-against-the-real-interpreter"
+
+[[entry]]
+id = 11
+type = "story"
+title = "A session that halts blocked with its verdict uncommitted is a blocked outcome, not an operator stop"
+description = "a session that halts on an intent gap and exits with its blocked spec still uncommitted to be recorded as `dispatch-blocked`"
+verify = "the replay fixture yields `dispatch-blocked` (reason: intent gap) + completion verdict `blocked`, a branch commit carrying the"
+covers = ["MARSHL-CAP-258"]
+after = ["51.4", "51.7"]
+hitl = false
+risk = "low"
+v6_key = "51-11-a-session-that-halts-blocked-with-its-verdict-uncommitted-is-a-blocked-outcome-not-an-operator-stop"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A dispatch-only checkout still has fleet rows"
+description = "`marshal status` — and so `marshal watch` — to report a station whose Tier-3 in this checkout carries a dispatch run even when no `loop/<slug>` worktree exists here"
+verify = "the same command names run `pyforge-marshal-20260919T235245280Z-a215d473` with state `running`; the unit fixture (no worktrees,"
+covers = ["MARSHL-CAP-259"]
+after = ["51.10"]
+hitl = false
+risk = "low"
+v6_key = "51-12-a-dispatch-only-checkout-still-has-fleet-rows"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The watch reads the dispatch verdict in the supervisor's own vocabulary"
+description = "a running dispatch to read `running`, and only a completed, failed or externally-stopped one to read `finished`"
+verify = "the same row snapshots as status `running`, `finished: false`; the three live fleet runs read `running`"
+covers = ["MARSHL-CAP-260"]
+after = ["51.10"]
+hitl = false
+risk = "low"
+v6_key = "51-13-the-watch-reads-the-dispatch-verdict-in-the-supervisor-s-own-vocabulary"

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.1.0"
+
+package:
+  name: django-ratelimit
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-ratelimit/django-ratelimit-${{ version }}.tar.gz
+  sha256: 555943b283045b917ad59f196829530d63be2a39adb72788d985b90c81ba808b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - django
+
+tests:
+  - python:
+      imports:
+        - django_ratelimit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jsocol/django-ratelimit
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Cache-based rate-limiting for Django.
+  description: |
+    Cache-based rate-limiting for Django.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-ratelimit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-ratelimit
+  cfe-purls:
+    - pkg:conda/django-ratelimit@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-ratelimit@${{ version }}
+  cfe-upstream-repo: https://github.com/jsocol/django-ratelimit
+  cfe-upstream-homepage: https://github.com/jsocol/django-ratelimit
+  cfe-import-names: [django_ratelimit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-08T00:00:00Z
+  cfe-generated-by-version: 8.109.2
+  cfe-generated-at-datetime: 2026-12-08T00:00:00Z
+  cfe-local-build-status: not-built
+  cfe-local-build-datetime: 2026-12-08T00:00:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####

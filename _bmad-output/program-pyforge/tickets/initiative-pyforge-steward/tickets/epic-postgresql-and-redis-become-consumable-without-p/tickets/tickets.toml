@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 51.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A BYO-external-PostgreSQL deployment overlay exists, additive to the self-hosted default"
+description = "the chart deploys zero self-hosted Postgres resources"
+verify = "the chart deploys zero self-hosted Postgres resources"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-1-a-byo-external-postgresql-deployment-overlay-exists-additive-to-the-self-hosted-default"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A BYO-external-Redis deployment overlay exists, additive to the self-hosted default"
+description = "the chart deploys"
+verify = "the chart deploys"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "51-2-a-byo-external-redis-deployment-overlay-exists-additive-to-the-self-hosted-default"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The backup/PITR handoff is explicit when the BYO-PostgreSQL overlay is active"
+description = "the backup CronJob is not deployed — pyforge's chart does not create a"
+verify = "the backup CronJob is not deployed — pyforge's chart does not create a"
+covers = []
+after = ["51.1"]
+hitl = false
+risk = "low"
+v6_key = "51-3-the-backup-pitr-handoff-is-explicit-when-the-byo-postgresql-overlay-is-active"

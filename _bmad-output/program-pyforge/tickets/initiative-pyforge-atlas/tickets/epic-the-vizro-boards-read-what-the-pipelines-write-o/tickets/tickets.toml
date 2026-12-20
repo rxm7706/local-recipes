@@ -1,0 +1,157 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dashboard reads the data root Kedro writes"
+description = "the dashboard and its static export to read the data root Kedro writes"
+verify = "each wired board reads that run's data, and `PYFORGE_ATLAS_DATA_ROOT` still wins when set"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-1-the-dashboard-reads-the-data-root-kedro-writes"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The Pages Vizro export builds the public atlas data first"
+description = "the published boards built from a fresh public atlas run"
+verify = "it writes the credentials stub, runs `pyforge atlas run` over the public pipelines with no `PYFORGE_ATLAS_CREDENTIALED`, exports against that data root and uploads the artifact; credentialed and enterprise sources stay empty, and the identity boards show what public inputs give them (operator ruling 2026-10-21)"
+covers = ["ATLAS-CAP-63"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-2-the-pages-vizro-export-builds-the-public-atlas-data-first"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The seed-gap, version-download and distribution boards read their datasets"
+description = "the six boards whose content a pipeline already writes to read it"
+verify = "the six boards render those rows with their dimension names unchanged"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-3-the-seed-gap-version-download-and-distribution-boards-read-their-datasets"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Behind-upstream, whodepends, live-catalog coverage and the universe SBOM boards fill"
+description = "the two shell boards to get their models and the two coverage boards their projections"
+verify = "the four boards render rows; with the flag off they read as before"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-4-behind-upstream-whodepends-live-catalog-coverage-and-the-universe-sbom-boards-fill"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The cve-watcher reads a vulnerability history"
+description = "a node to append each run's vulnerability rollup as a dated snapshot and diff the two latest"
+verify = "cve-watcher renders the packages whose counts moved, with `since_days` and the KEV flag (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-5-the-cve-watcher-reads-a-vulnerability-history"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The release-cadence reads per-version upload times"
+description = "the per-version upload time legacy reads from `package_version_downloads.upload_unix`"
+verify = "release-cadence renders `releases_30d`, `releases_90d` and `releases_365d` per package (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-6-the-release-cadence-reads-per-version-upload-times"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The find-alternative scores candidates for archived packages"
+description = "a node that scores alternatives for each archived package as legacy `find_alternative.py` does per query"
+verify = "find-alternative renders candidates with `similarity_score` and `adoption_stage` (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-7-the-find-alternative-scores-candidates-for-archived-packages"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The export-purls lists the PURL artifacts"
+description = "the six legacy `export_purls.py` artifacts and a manifest of them"
+verify = "export-purls renders one row per artifact with `regenerated_at` and `row_count` (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-8-the-export-purls-lists-the-purl-artifacts"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The mapping-gap classifies the unmapped packages"
+description = "legacy `mapping_gap.py`'s classification over `pypi_conda_mapping`"
+verify = "mapping-gap renders `classification`, `match_source` and `match_confidence` per package (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-9-the-mapping-gap-classifies-the-unmapped-packages"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The bootstrap-index-health reports each catalog entry's freshness"
+description = "a node that reads every catalog entry's last write and row count"
+verify = "bootstrap-index-health renders `catalog_entry`, `tier`, `regenerated_at` and `row_count` (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-10-the-bootstrap-index-health-reports-each-catalog-entry-s-freshness"
+
+[[entry]]
+id = 11
+type = "story"
+title = "A board's note reads \"Data gap\" only where data is missing"
+description = "a board that shows data to describe it, not to call its own note a data gap"
+verify = "every board's label matches its data: over Story 37.2's public-run data root, 15 boards read \"About this board\" (each with a stamped dataset) and 15 read \"Data gap\" (each with an unavailable stamp)"
+covers = ["ATLAS-CAP-63", "ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The Pages data build keeps its last good copies between runs"
+description = "the Pages data build to start from the previous run's last good copies"
+verify = "it restores that run's `data/raw`, `data/stores/*` and vulnerability snapshot history (never `data/stores/vdb`, no other output-layer file) from the repository's Actions cache before the build and saves its own after a build that succeeds, so an unreachable public source serves the previous copy under its AD-13 marker (`stale`, with the reason) and the cve-watcher has an earlier snapshot to diff; "
+covers = ["ATLAS-CAP-63"]
+after = ["34.12"]
+hitl = false
+risk = "low"
+v6_key = "37-12-the-pages-data-build-keeps-its-last-good-copies-between-runs"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The cve-watcher marks an earlier run's diff stale"
+description = "the cve-watcher to date its diff by its latest snapshot and say when that snapshot is not the last run's"
+verify = "its AD-17 stamp is the older of its latest snapshot's time and the diff file's mtime, and the stamp line says `stale` with the reason while `SnapshotHistoryDataset` carries the AD-13 marker it writes on a save that appends no snapshot (removed by the next save that appends one); with no snapshot store the board reads as a data gap"
+covers = ["ATLAS-CAP-69", "ATLAS-REQ-77"]
+after = ["37.5", "37.12"]
+hitl = false
+risk = "low"
+v6_key = "37-13-the-cve-watcher-marks-an-earlier-run-s-diff-stale"

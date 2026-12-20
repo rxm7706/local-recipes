@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal's capabilities become named, typed tools"
+description = "its capabilities are exposed as named tools with"
+verify = "its capabilities are exposed as named tools with"
+covers = ["MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-REQ-175", "MARSHL-REQ-176"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-marshals-capabilities-become-named-typed-tools"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Parity and coverage are gated numbers"
+description = "a capability present in one and absent from the"
+verify = "a capability present in one and absent from the"
+covers = ["MARSHL-CAP-23", "MARSHL-CAP-24", "MARSHL-REQ-177", "MARSHL-REQ-178"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "18-2-parity-and-coverage-are-gated-numbers"

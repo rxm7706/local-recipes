@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: scrypt
+  version: "0.9.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 0d212010ba8c2e55475ba6258f30cee4da0432017514d8f6e855b7f1f8c55c77
+
+build:
+  number: 1
+  script:
+    - if: win
+      then: ${{ PYTHON }} %RECIPE_DIR%\fix_openssl_win.py setup.py
+    - ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cffi
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - openssl
+    - cffi >=1.7
+  run:
+    - python
+    - openssl
+    - cffi >=1.7
+
+tests:
+  - python:
+      imports:
+        - scrypt
+      pip_check: false
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: This is a set of Python bindings for the scrypt key derivation function.
+  homepage: https://github.com/holgern/py-scrypt
+  repository: https://github.com/holgern/py-scrypt
+  documentation: https://github.com/holgern/py-scrypt
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - holgern
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scrypt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: py-scrypt
+  cfe-purls:
+    - pkg:conda/scrypt@${{ version }}?channel=conda-forge
+    - pkg:pypi/py-scrypt@${{ version }}
+  cfe-upstream-repo: https://github.com/holgern/py-scrypt
+  cfe-upstream-homepage: https://github.com/holgern/py-scrypt
+  cfe-import-names: [scrypt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

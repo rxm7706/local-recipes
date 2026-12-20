@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pytest-variables
+  version: "3.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 4719b07f0f6e5d07829b19284a99d9159543a2e0336311f7bc4ee3b1617f595d
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.3
+    - hatchling >=1.13
+  run:
+    - python >=${{ python_min }}
+    - pytest >=7.0.0
+
+tests:
+  - python:
+      imports:
+        - pytest_variables
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: pytest plugin for providing variables to tests/fixtures
+  homepage: https://github.com/pytest-dev/pytest-variables
+
+extra:
+  recipe-maintainers:
+    - birdsarah
+    - davehunt
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-variables
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-variables
+  cfe-purls:
+    - pkg:conda/pytest-variables@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-variables@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-variables
+  cfe-import-names: [pytest_variables]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

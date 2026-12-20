@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 139.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The session hook reads the commands inside a substitution"
+description = "a command written inside `$(...)`, backticks or a process substitution refused as if it were written plainly"
+verify = "each such form is denied with the reason its plain form gets, a nested substitution is read at every level, and a substitution in single quotes, an escaped `\\$(`, an arithmetic `$((...))` or a here-document body (a commit message or PR body that only mentions a command) is still allowed"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "139-1-the-session-hook-reads-the-commands-inside-a-substitution"

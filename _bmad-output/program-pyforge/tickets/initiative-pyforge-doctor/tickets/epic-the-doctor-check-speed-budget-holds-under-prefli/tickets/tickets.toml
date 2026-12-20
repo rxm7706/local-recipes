@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The doctor check speed budget is judged on the CPU the check spends"
+description = "the budget judged on the CPU a `doctor check` run spends, with the wall time shown beside it"
+verify = "it judges the median CPU of the five runs (`os.times()` user plus system, self plus reaped children) against the unchanged 5.0 s budget. Its failure message shows each run's CPU and wall seconds. One `(wall, cpu)` helper is pinned by three tests: a CPU burn reads as CPU, a sleep does not, a waited child's CPU counts. `DW-doctor-44-1` records the scan's growth with its numbers"
+covers = ["DOCTOR-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-1-the-doctor-check-speed-budget-is-judged-on-the-cpu-the-check-spends"

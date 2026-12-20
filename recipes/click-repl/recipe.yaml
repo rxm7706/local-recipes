@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.4.1"
+
+package:
+  name: click-repl
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/click-repl/click_repl-${{ version }}.tar.gz
+  sha256: c32a1cf6f95e5bd6e92076f81ce24eafd33f2f0ffb0135887e335b8e446d1c0b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - click <9.0,>=7.0
+    - prompt_toolkit >=3.0.36
+    - typing-extensions >=4.7.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - click_repl
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/untitaker/click-repl
+  license: MIT
+  license_file: LICENSE
+  summary: REPL plugin for Click
+  description: |
+    REPL plugin for Click
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - izahn
+    - jsmolic
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: click-repl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: click-repl
+  cfe-purls:
+    - pkg:conda/click-repl@${{ version }}?channel=conda-forge
+    - pkg:pypi/click-repl@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/untitaker/click-repl
+  cfe-import-names: [click_repl]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/click-repl-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.3.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:50:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:01:28Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:18:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 refresh_wave B-25-18-b3: refreshed 0.3.0 -> 0.4.1; maintainers added: jsmolic
+#    # 2026-11-01 mason Story 25.18 hand steps: run synced to the feedstock (G96); sdist filename moved to click_repl- at 0.4.x
+####

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.2.3"
+
+package:
+  name: certipy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/certipy/certipy-${{ version }}.tar.gz
+  sha256: 4e8701e6a2f281e7a154c2f368cff4edf374009084d29788cbe8c3838897784f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+    - setuptools-scm >=7
+  run:
+    - python >=${{ python_min }}
+    - cryptography
+
+tests:
+  - python:
+      imports:
+        - certipy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/LLNL/certipy
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Utility to create and sign CAs and certificates
+  description: |
+    Utility to create and sign CAs and certificates
+
+extra:
+  recipe-maintainers:
+    - minrk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: certipy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: certipy
+  cfe-purls:
+    - pkg:conda/certipy@${{ version }}?channel=conda-forge
+    - pkg:pypi/certipy@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/LLNL/certipy
+  cfe-import-names: [certipy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/certipy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:56:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:56:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:09:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

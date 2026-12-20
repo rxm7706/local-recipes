@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Gate report interface"
+description = "one machine-readable report keyed by gate id (gate →"
+verify = "one machine-readable report keyed by gate id (gate →"
+covers = ["HERALD-CAP-28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-gate-report-interface"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Headless render gate"
+description = "headless Chromium (playwright-python, already in the pixi"
+verify = "headless Chromium (playwright-python, already in the pixi"
+covers = ["HERALD-CAP-26"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "14-2-headless-render-gate"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Image slot scan"
+description = "slides shipping with unfilled image"
+verify = "slides shipping with unfilled image"
+covers = ["HERALD-CAP-27"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "14-3-image-slot-scan"

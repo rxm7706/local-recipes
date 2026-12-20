@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# https://github.com/Azure/azure-sdk-for-cpp/blob/main/sdk/core/azure-core/vcpkg.json
+schema_version: 1
+
+context:
+  version: 1.16.5
+  sha256: 058bf5652bc3d70bf0fdb996e5df5296baba60db2ff54572a46c1dbc26ec4d0c
+
+package:
+  name: azure-core-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-core_${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  patches:
+    # https://github.com/Azure/azure-sdk-for-cpp/issues/4784
+    # https://github.com/Azure/azure-sdk-for-cpp/pull/4785
+    - 0001-remove-wil-from-exported-config.patch
+    - if: win
+      then: 0002-winhttp-wil-cxx17.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    - if: not win
+      then: libcurl
+    - if: not win
+      then: openssl
+    - if: win
+      then: wil >=1.0.260126.7
+  run_exports:
+    - ${{ pin_subpackage("azure-core-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - if: win and arm64
+          then: consumer
+    requirements:
+      run:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libazure-core${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_BIN%\azure-core.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\azure-core.lib exit 1
+      - if: unix
+        then: test -f ${PREFIX}/include/azure/core.hpp
+      - if: win
+        then: if not exist %LIBRARY_INC%\azure\core.hpp exit 1
+      - if: unix
+        then: test -f ${PREFIX}/share/azure-core-cpp/azure-core-cppTargets.cmake
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\share\azure-core-cpp\azure-core-cppTargets.cmake exit 1
+      - if: unix
+        then: cmake $CMAKE_ARGS -G Ninja -S $RECIPE_DIR/test-linking-src -B test-linking-bld
+      - if: win
+        then: cmake %CMAKE_ARGS% -G Ninja -S %RECIPE_DIR%\test-linking-src -B test-linking-bld
+      - cmake --build test-linking-bld
+      - cmake --build test-linking-bld --target test
+      - if: win and arm64
+        then: "cmake -S consumer -B consumer-build -G \"NMake Makefiles\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"%LIBRARY_PREFIX%\""
+      - if: win and arm64
+        then: cmake --build consumer-build
+      - if: win and arm64
+        then: consumer-build\azure_core_consumer.exe
+      - if: win and arm64
+        then: "dumpbin /headers consumer-build\\azure_core_consumer.exe | findstr /I /C:\"AA64 machine (ARM64)\""
+      - if: win and arm64
+        then: "dumpbin /headers %LIBRARY_BIN%\\azure-core.dll | findstr /I /C:\"AA64 machine (ARM64)\""
+
+about:
+  summary: Azure SDK Core Library for C++
+  description: >-
+    Azure::Core (`azure-core`) provides shared primitives, abstractions, and helpers for modern Azure SDK client libraries written in the C++
+  license: MIT
+  license_file:
+    - LICENSE.txt
+    - sdk/core/azure-core/NOTICE.txt
+  homepage: https://github.com/Azure/azure-sdk-for-cpp/
+  repository: https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/core/azure-core/
+  documentation: https://azure.github.io/azure-sdk-for-cpp/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: azure-core-cpp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-core-cpp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - teo-tsirpanis
+    - jdblischak
+    - jjerphan
+    - Shelnutt2

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ldap
+  version: "1.0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ead51179daa5dbe6f635f5dbac4357ac7a2c278b5455393064522efb172377e5
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 1
+  noarch: python
+  script: python -m pip install . --no-deps --ignore-installed
+  python:
+    entry_points:
+      - ldap = ldap:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - ldap3
+
+tests:
+  - python:
+      imports:
+        - ldap
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - ldap --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: LDAP utils.
+  description: LDAP utils
+  homepage: https://github.com/andreif/ldap
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ldap
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ldap
+  cfe-purls:
+    - pkg:conda/ldap@${{ version }}?channel=conda-forge
+    - pkg:pypi/ldap@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/andreif/ldap
+  cfe-import-names: [ldap]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

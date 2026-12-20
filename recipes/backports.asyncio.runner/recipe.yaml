@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: backports.asyncio.runner
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/backports.asyncio.runner/backports_asyncio_runner-${{ version }}.tar.gz
+  sha256: a5aa7b2b7d8f8bfcaa2b57313f70792df84e32a2a746f585213373f900b42162
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-fancy-pypi-readme
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - backports.asyncio.runner
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/samypr100/backports.asyncio.runner
+  license: PSF-2.0
+  summary: Backport of asyncio.Runner, a context manager that controls event loop life cycle.
+  description: |
+    Backport of asyncio.Runner, a context manager that controls event loop life cycle.
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: backports.asyncio.runner
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backports-asyncio-runner
+  cfe-purls:
+    - pkg:conda/backports.asyncio.runner@${{ version }}?channel=conda-forge
+    - pkg:pypi/backports-asyncio-runner@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/samypr100/backports.asyncio.runner
+  cfe-import-names: [backports.asyncio.runner]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/backports.asyncio.runner-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T08:16:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:16:44Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:03:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

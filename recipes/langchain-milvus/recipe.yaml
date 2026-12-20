@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.4.0"
+
+package:
+  name: langchain-milvus
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/langchain-milvus/langchain_milvus-${{ version }}.tar.gz
+  sha256: 5fd962874bd0fec1dfd87513610807fcf7abf8c1ec8a868819c0b02483c9708f
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - langchain-core >=1.4.9,<2.0.0
+    - pymilvus >=3.0.0,<4.0
+    - milvus-lite >=3.1.0,<4.0
+
+tests:
+- python:
+    imports:
+      - langchain_milvus
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  homepage: https://pypi.org/project/langchain-milvus/
+  license: MIT
+  license_file: LICENSE
+  summary: An integration package connecting Milvus and LangChain
+  repository: https://github.com/langchain-ai/langchain-milvus
+  documentation: https://github.com/langchain-ai/langchain-milvus/tree/main/libs/milvus
+  description: |
+    LangChain Milvus provides integration between LangChain, a framework for
+    building applications with large language models (LLMs), and Milvus, a
+    vector database designed for similarity search and AI applications. It
+    enables efficient vector storage and retrieval for use cases such as
+    semantic search, recommendation systems, and Retrieval Augmented
+    Generation (RAG).
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-milvus
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-milvus
+  cfe-name-aliases:
+    - langchain_milvus
+  cfe-purls:
+    - pkg:conda/langchain-milvus@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-milvus@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain-milvus
+  cfe-upstream-homepage: https://pypi.org/project/langchain-milvus/
+  cfe-import-names: [langchain_milvus]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-milvus-feedstock
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33894
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T03:34:21Z
+  cfe-generated-by-version: 8.30.1
+  cfe-generated-at-datetime: 2026-06-19T13:36:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:49:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: run pins and milvus-lite taken from the feedstock.
+#    # 2026-11-01 mason Story 25.18: current at the published version; maintainers added (G53): pb01ka
+#    # 2026-11-01 mason Story 25.18 review round: conda-forge/langchain-milvus-feedstock verified live; on-conda-forge status and feedstock set (G78)
+####

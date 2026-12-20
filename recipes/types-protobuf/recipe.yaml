@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.34.1.20260816"
+
+package:
+  name: types-protobuf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/types-protobuf/types_protobuf-${{ version }}.tar.gz
+  sha256: 6f43846e7a3cc2621abfa79e2bb03461e6769a74cdae7462efaddf84580fd5c1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - types_protobuf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python/typeshed
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Typing stubs for protobuf
+  description: |
+    Typing stubs for protobuf
+  repository: https://github.com/python/typeshed
+
+extra:
+  recipe-maintainers:
+    - fhoehle
+    - conda-forge/mypy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: types-protobuf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: types-protobuf
+  cfe-purls:
+    - pkg:conda/types-protobuf@${{ version }}?channel=conda-forge
+    - pkg:pypi/types-protobuf@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typeshed
+  cfe-upstream-homepage: https://github.com/python/typeshed
+  cfe-import-names: [types_protobuf]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/types-protobuf-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T05:23:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:57:07Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-08-18T06:57:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-ot-conda-lob-ready-3-2026-12-15: needs-review, dependency-fix (run +types-futures)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (run +types-futures)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (run +types-futures)
+####

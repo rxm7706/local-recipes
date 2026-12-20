@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.67b1"
+
+package:
+  name: opentelemetry-instrumentation-httpx
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-httpx/opentelemetry_instrumentation_httpx-${{ version }}.tar.gz
+  sha256: 292a02036c04a885148bade65b4e34f1d2d837cc1d0de84ce9d04385dff5a7f7
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
+    - opentelemetry-util-http ==0.67b1
+
+    - wrapt <3.0.0,>=1.0.0
+tests:
+  - python:
+      imports:
+        - opentelemetry.instrumentation.httpx
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-httpx
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenTelemetry HTTPX Instrumentation
+  description: |
+    OpenTelemetry HTTPX Instrumentation
+  repository: https://github.com/open-telemetry/opentelemetry-python-contrib
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
+    - conda-forge/opentelemetry-api
+    - conda-forge/opentelemetry-instrumentation
+    - conda-forge/opentelemetry-semantic-conventions
+    - conda-forge/opentelemetry-util-http
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-httpx
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-httpx
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-httpx@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-httpx@${{ version }}
+  cfe-upstream-repo: https://github.com/open-telemetry/opentelemetry-python-contrib
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-httpx
+  cfe-import-names: [opentelemetry.instrumentation.httpx]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-instrumentation-httpx-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.65b0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:58:24Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:40:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:55:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-11: refreshed 0.65b0 -> 0.66b1
+#    # 2026-11-05 refresh_wave B-W19-failed: needs-review, dependency-fix (run pin opentelemetry-util-http (opentelemetry-util-http ==0.66b2 vs opentelemetry-util-http ==0.66b2))
+#    # 2026-11-05 refresh_wave B-W19-fix1: refreshed 0.66b1 -> 0.66b2
+####

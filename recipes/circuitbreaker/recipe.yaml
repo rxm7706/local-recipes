@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.0"
+
+package:
+  name: circuitbreaker
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/circuitbreaker/circuitbreaker-${{ version }}.tar.gz
+  sha256: 8c5a3f39eea40a52ba09c0a356b8da872b7d71608408c79b66d3c7516632b8c2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - circuitbreaker
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fabfuel/circuitbreaker
+  license: BSD-3-Clause
+  summary: Python Circuit Breaker pattern implementation
+  description: |
+    Python Circuit Breaker pattern implementation
+
+extra:
+  recipe-maintainers:
+    - manics
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: circuitbreaker
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: circuitbreaker
+  cfe-purls:
+    - pkg:conda/circuitbreaker@${{ version }}?channel=conda-forge
+    - pkg:pypi/circuitbreaker@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/fabfuel/circuitbreaker
+  cfe-import-names: [circuitbreaker]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/circuitbreaker-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1.3
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-16T10:34:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:29:38Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:34:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.1.3 -> 2.2.0; maintainers added: rxm7706
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 2.2.0 -> 2.3.0
+####

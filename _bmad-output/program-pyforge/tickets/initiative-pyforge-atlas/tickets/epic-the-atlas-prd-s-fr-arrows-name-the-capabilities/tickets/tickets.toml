@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every atlas PRD FR arrow names the Spec capability that realizes it"
+description = "every `FR-n ← CAP-m` arrow to name the capability the Spec actually carries"
+verify = "each of the 23 headings carries the arrow in the spec-pyforge-atlas memlog's 2026-10-25 re-map table, every cited CAP exists, and FR-15, FR-61 and FR-63 are named as awaiting a source-capability decision"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-1-every-atlas-prd-fr-arrow-names-the-spec-capability-that-realizes-it"

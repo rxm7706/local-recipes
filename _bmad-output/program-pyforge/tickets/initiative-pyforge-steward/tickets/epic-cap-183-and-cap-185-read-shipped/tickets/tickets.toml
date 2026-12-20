@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 147.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CAP-183 and CAP-185 read shipped"
+description = "each capability's marker to say whether it is built"
+verify = "CAP-183 reads (shipped 2026-11-25) and CAP-185 (shipped 2026-11-26)"
+covers = ["STEWRD-CAP-183", "STEWRD-CAP-185"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "147-1-cap-183-and-cap-185-read-shipped"

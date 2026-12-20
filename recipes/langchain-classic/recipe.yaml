@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.0"
+
+package:
+  name: langchain-classic
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/langchain-classic/langchain_classic-${{ version }}.tar.gz
+  sha256: 770902e38ffec85bf74b80616ea536265f439aed1c918e3fe2b8b4c0ca7a29aa
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - async-timeout <5.0.0,>=4.0.0
+    - langchain-core <2.0.0,>=1.4.4
+    - langchain-text-splitters <2.0.0,>=1.1.2
+    - langsmith <1.0.0,>=0.1.17
+    - pydantic <3.0.0,>=2.7.4
+    - pyyaml <7.0.0,>=5.3.0
+    - requests <3.0.0,>=2.0.0
+    - sqlalchemy <3.0.0,>=1.4.0
+
+tests:
+  - python:
+      imports:
+        - langchain_classic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.langchain.com/
+  license: MIT
+  license_file: LICENSE
+  summary: Building applications with LLMs through composability
+  description: |
+    Building applications with LLMs through composability
+  repository: https://github.com/langchain-ai/langchain
+  documentation: https://reference.langchain.com/python/langchain_classic/
+
+extra:
+  recipe-maintainers:
+    - ccurme
+    - mdrxy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-classic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-classic
+  cfe-purls:
+    - pkg:conda/langchain-classic@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-classic@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain
+  cfe-upstream-homepage: https://docs.langchain.com/
+  cfe-import-names: [langchain_classic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-classic-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.0.8
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:08:55Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:59:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:43:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -async-timeout; run pin sqlalchemy (sqlalchemy <3.0.0,>=1.4.0 vs sqlalchemy >=1.4.0,<3.0.0))
+####

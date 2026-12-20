@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.4.1"
+  posix: ""
+
+package:
+  name: mpc
+  version: ${{ version }}
+
+source:
+  url: https://ftp.gnu.org/gnu/mpc/mpc-${{ version }}.tar.xz
+  sha256: 91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931
+
+build:
+  number: 0
+requirements:
+  run_exports:
+    - ${{ pin_subpackage("mpc") }}
+
+  build:
+    - libtool         # [unix]
+    - m4              # [unix]
+    - gnuconfig
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+
+    - m2-base  # [build_platform.startswith("win-")]
+
+    - m2-diffutils  # [build_platform.startswith("win-")]
+
+    - ${{ compiler('c') }}         # [unix]
+    - ${{ stdlib('c') }}           # [unix]
+    - ${{ compiler('m2w64_c') }}   # [win]
+    - ${{ stdlib('m2w64_c') }}     # [win]
+  host:
+    - gmp
+    - mpfr
+
+tests:
+
+  - script:
+      - if not exist %LIBRARY_INC%\\mpc.h exit 1                  # [win]
+      - if not exist %LIBRARY_LIB%\\mpc.lib exit 1                # [win]
+      - if not exist %LIBRARY_BIN%\\libmpc-3.dll exit 1           # [win]
+      - test -f ${PREFIX}/include/mpc.h                           # [unix]
+      - test -f ${PREFIX}/lib/libmpc.dylib                        # [osx]
+      - test -f ${PREFIX}/lib/libmpc.so                           # [linux]
+about:
+  homepage: http://www.multiprecision.org/
+  license: LGPL-3.0-or-later
+  license_file: COPYING.LESSER
+  summary: A C library for the arithmetic of complex numbers with arbitrarily high precision.
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - jakirkham
+    - saraedum
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mpc
+  cfe-upstream-registry: generic
+  cfe-upstream-name: mpc
+  cfe-purls:
+    - pkg:conda/mpc@${{ version }}?channel=conda-forge
+    - pkg:generic/mpc@${{ version }}
+  cfe-upstream-repo: http://www.multiprecision.org/
+  cfe-upstream-homepage: http://www.multiprecision.org/
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mpc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:27:13Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

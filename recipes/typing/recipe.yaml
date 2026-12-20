@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "2.7"
+  python_max: "3.5"
+  version: "3.10.0.0"
+
+package:
+  name: typing
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/typing/typing-${{ version }}.tar.gz
+  sha256: 13b4ad211f54ddbf93e5901a9967b1e07720c1d1b78d596ac6a439641aa1b130
+
+build:
+  number: 0
+  noarch: python
+  skip: match(python, ">=3.5")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<${{ python_max }}
+
+tests:
+  - python:
+      imports:
+        - typing
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.python.org/3/library/typing.html
+  license: PSF-2.0
+  license_file: LICENSE
+  summary: Type Hints for Python
+  description: |
+    Type Hints for Python
+  repository: https://github.com/python/typing
+
+extra:
+  recipe-maintainers:
+    - msarahan
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: typing
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: typing
+  cfe-purls:
+    - pkg:conda/typing@${{ version }}?channel=conda-forge
+    - pkg:pypi/typing@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typing
+  cfe-upstream-homepage: https://docs.python.org/3/library/typing.html
+  cfe-import-names: [typing]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/typing-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.10.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:58:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:58:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

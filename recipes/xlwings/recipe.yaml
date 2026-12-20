@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: xlwings
+  version: "0.37.17"
+  sha256: b864970bd16a0f36beb5b452d6600de4c2075af3cf62563029b597fbead3f887
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: a47ac3e6e68a2e49bd302cfe8c6246f648c30ff7bee6c222285fca276f143485
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  skip: match(python, "<3.9")
+  script:
+    env:
+      XLWINGS_LICENSE_KEY: noncommercial
+      BUILD_RUST: 1
+    content:
+      - if: win
+        then: del pyproject.toml
+      - ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - xlwings = xlwings.cli:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: maturin >=1,<2
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: not win
+      then: maturin >=1,<2
+    - if: win
+      then: setuptools-rust
+  run:
+    - python
+    - if: win
+      then: pywin32
+    - if: osx
+      then: psutil >=2.0
+    - if: osx
+      then: appscript >=1.0.1
+
+tests:
+  - python:
+      imports:
+        - xlwings
+        - xlwings.conversion
+      pip_check: false
+  - script:
+      - xlwings -h
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Interact with Excel from Python and vice versa
+  description: |
+    xlwings is a BSD-licensed Python library that makes it easy to call Python from Excel and vice versa.
+  homepage: https://www.xlwings.org/
+  repository: https://github.com/xlwings/xlwings
+  documentation: http://docs.xlwings.org/en/stable/index.html
+
+extra:
+  recipe-maintainers:
+    - fzumstein
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xlwings
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xlwings
+  cfe-purls:
+    - pkg:conda/xlwings@${{ version }}?channel=conda-forge
+    - pkg:pypi/xlwings@${{ version }}
+  cfe-upstream-repo: https://www.xlwings.org/
+  cfe-upstream-homepage: https://www.xlwings.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xlwings-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:06:23Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 0.36.14 -> 0.37.17; maintainers added: rxm7706
+####

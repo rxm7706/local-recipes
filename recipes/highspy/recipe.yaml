@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+context:
+  version: "1.16.1"
+
+recipe:
+  name: highspy
+  version: ${{ version }}
+
+source:
+  # url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/highspy-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/h/highspy/highspy-1.16.1.tar.gz
+  sha256: 09d0f85d61ca8b1caa0b7bcaa02e75a51d11aaa5ff789b9d19637a99db6c56d4
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: highspy
+      version: ${{ version }}
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then:
+            - python
+            - cross-python_${{ target_platform }}
+            - numpy
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+        - cmake
+        - if: unix
+          then: make
+      host:
+        - python
+        - pip
+        - scikit-build-core
+        - numpy
+        - pybind11
+      run:
+        - python
+        - numpy
+      ignore_run_exports:
+        from_package:
+          - numpy
+    build:
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    tests:
+      - python:
+          imports:
+            - highspy
+          pip_check: true
+      - script:
+          - python -m pytest highspy/tests/test_highspy.py
+        requirements:
+          run:
+            - python
+            - pytest
+        files:
+          source:
+            - highspy/tests/
+    about:
+      license: MIT
+      license_file: LICENSE.txt
+  - package:
+      name: highspy-extras
+      version: ${{ version }}
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then:
+            - python
+            - cross-python_${{ target_platform }}
+            - numpy
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+        - cmake
+        - if: unix
+          then: make
+      host:
+        - python
+        - pip
+        - scikit-build-core
+        - numpy
+        - pybind11
+        - if: not osx
+          then: openblas
+        - if: not osx
+          then: libopenblas
+      run:
+        - python
+        - numpy
+      ignore_run_exports:
+        from_package:
+          - numpy
+    build:
+      script: ${{ PYTHON }} -m pip install ./highspy-extras --config-settings=cmake.define.BUILD_OPENBLAS=OFF -vv --no-deps --no-build-isolation
+    tests:
+      - python:
+          imports:
+            - highspy_extras
+          pip_check: true
+      - script:
+          - python -m pytest highspy-extras/tests/test_highspy_extras.py
+        requirements:
+          run:
+            - python
+            - pytest
+        files:
+          source:
+            - highspy-extras/tests/
+      - script:
+          interpreter: python
+          content: |
+            import highspy
+            h = highspy.Highs()
+            h.readModel("check/instances/afiro.mps")
+            h.setOptionValue("solver", "hipo")
+            h.run()
+            assert h.getModelStatus() == highspy.HighsModelStatus.kOptimal
+        files:
+          source:
+            - check/instances/afiro.mps
+        requirements:
+          run:
+            - python
+            - highspy
+    about:
+      license: Apache-2.0 AND BSD-3-Clause
+      license_file: highspy-extras/THIRD_PARTY_NOTICES.md
+
+about:
+  summary: High performance serial and parallel solver for large scale sparse linear optimization problems
+  description: |
+    HiGHS is a high performance serial and parallel solver for large scale
+    sparse linear optimization problems of the form
+
+    min ½ xᵀ Q x + cᵀ x     s.t. L ≤ Ax ≤ U; l ≤ x ≤ u
+
+    where Q must be positive semi-definite and, if Q is zero, there may be a
+    requirement that some of the variables take integer values. Thus HiGHS can
+    solve linear programming (LP) problems, convex quadratic programming (QP)
+    problems, and mixed integer programming (MIP) problems. It is mainly written in
+    C++, but also has some C. It has been developed and tested on various Linux,
+    MacOS and Windows installations.
+  homepage: https://github.com/ERGO-Code/HiGHS
+  repository: https://github.com/ERGO-Code/HiGHS
+  documentation: https://ergo-code.github.io/HiGHS/stable/
+  license: MIT
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - galabovaa
+    - adament
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: highspy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: highspy
+  cfe-purls:
+    - pkg:conda/highspy@${{ version }}?channel=conda-forge
+    - pkg:pypi/highspy@${{ version }}
+  cfe-upstream-repo: https://github.com/ERGO-Code/HiGHS
+  cfe-upstream-homepage: https://github.com/ERGO-Code/HiGHS
+  cfe-import-names: [highspy, highspy_extras]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/highspy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:41:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

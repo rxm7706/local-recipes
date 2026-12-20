@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: silo
+  # silo has no tags or releases yet, so this is a snapshot of main, versioned
+  # by the commit date.
+  version: "0.0.0.20261005"
+  commit: 0379152e73d2500925a4fe5541f3556deb549150
+
+package:
+  name: git-pkgs-silo
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/git-pkgs/silo/archive/${{ commit }}.tar.gz
+    sha256: dd505c817e292433e43b85c892e77d598c1bcf3c67a9a0311921d8ab969e3aee
+    target_directory: src
+
+build:
+  number: 0
+  # internal/hooks uses syscall.Flock, which does not exist on Windows.
+  skip:
+    - win
+  script:
+    env:
+      CGO_ENABLED: "0"
+    content:
+      - cd src
+      # go-licenses cannot classify the short-form Apache-2.0 notices of the
+      # cyberphone and in-toto modules, so their licenses are copied by hand.
+      - go-licenses save ./cmd/silo --save_path ../library_licenses
+        --ignore github.com/cyberphone/json-canonicalization
+        --ignore github.com/in-toto/attestation
+        --ignore github.com/in-toto/in-toto-golang
+      - for m in github.com/cyberphone/json-canonicalization github.com/in-toto/attestation github.com/in-toto/in-toto-golang; do mkdir -p ../library_licenses/$m && cp $(go list -m -f '{{.Dir}}' $m)/LICENSE* ../library_licenses/$m/; done
+      - go build -v -trimpath -o $PREFIX/bin/${{ name }} -ldflags="-s -w -X main.version=${{ version }}" ./cmd/silo
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }} >=1.26.7
+    - go-licenses
+  run:
+    # gittuf shells out to git for some reads.
+    - git
+
+tests:
+  - script:
+      - ${{ name }} --help
+      - ${{ name }} --version
+      - mkdir data
+      - ${{ name }} keygen --data data
+      - ${{ name }} admin repo create alice/demo --data data
+  - package_contents:
+      bin:
+        - ${{ name }}
+      strict: true
+
+about:
+  homepage: https://github.com/git-pkgs/silo
+  summary: Prototype Git host with gittuf verification in the receive path.
+  description: |
+    silo is a small git host with gittuf wired into the receive path. Branch
+    protection lives in the repository as a signed policy ref, every accepted
+    push is recorded in a signed reference state log, and a clone carries both
+    with it, so it can be verified offline without trusting the server.
+  license: MIT
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  documentation: https://github.com/git-pkgs/silo/tree/main/docs
+  repository: https://github.com/git-pkgs/silo
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-pkgs-silo
+  cfe-upstream-registry: github
+  cfe-upstream-name: silo
+  cfe-purls:
+    - pkg:conda/git-pkgs-silo@${{ version }}?channel=conda-forge
+    - pkg:github/silo@${{ version }}
+  cfe-upstream-repo: https://github.com/git-pkgs/silo
+  cfe-upstream-homepage: https://github.com/git-pkgs/silo
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

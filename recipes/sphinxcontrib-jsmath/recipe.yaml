@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: sphinxcontrib-jsmath
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/59/02/4f334c7fc3e54c51d2364575a41cd2fae6847e7f53001949f0be5f32e18b/sphinxcontrib_jsmath-2.0.0.tar.gz
+  sha256: 551f780cf9687f9c3c74f0cf9f18aca06e0d6958853453f3803fe4d357c5b924
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - flit-core
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - sphinxcontrib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://sphinx-doc.org/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A sphinx extension which renders display math in HTML via JavaScript
+  description: |
+    A sphinx extension which renders display math in HTML via JavaScript
+
+extra:
+  recipe-maintainers:
+    - conda-forge/sphinx
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sphinxcontrib-jsmath
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sphinxcontrib-jsmath
+  cfe-purls:
+    - pkg:conda/sphinxcontrib-jsmath@${{ version }}?channel=conda-forge
+    - pkg:pypi/sphinxcontrib-jsmath@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://sphinx-doc.org/
+  cfe-import-names: [sphinxcontrib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sphinxcontrib-jsmath-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.0.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:48:00Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:48:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:17:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

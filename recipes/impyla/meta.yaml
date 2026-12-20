@@ -1,0 +1,61 @@
+{% set name = "impyla" %}
+{% set version = "0.24.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/impyla-{{ version }}.tar.gz
+  sha256: 7c0ee0579aab4cbf1a0c1278ed06acdc982369fad0df7d673a009f59d0e04b05
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }},<3.12
+    - six
+    - bitarray 
+    - thrift >=0.23.0
+    - thrift_sasl ==0.4.3
+    # TODO: see https://github.com/cloudera/impyla/issues/471
+    - pure-sasl >=0.6.2
+    # - thrift-sasl ==0.4.3
+    # - kerberos >=1.3.0
+    # - python-kerberos >=1.3.0
+    # - python-kerberos >=1.3.0
+    # - python-kerberos >=1.3.0
+    # - python-kerberos >=1.3.0
+    # - python-kerberos >=1.3.0
+
+test:
+  imports:
+    - impala
+    - impala.tests
+    - impala.thrift
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    # Disabled for now since we override these dependencies
+    # - pip check
+
+about:
+  home: https://github.com/cloudera/impyla
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Python client for the Impala distributed query engine
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - wesm
+    - kszucs
+    - cpcloud

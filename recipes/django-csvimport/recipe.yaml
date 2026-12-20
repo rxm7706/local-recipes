@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-csvimport
+  version: "3.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-csvimport/django_csvimport-${{ version }}.tar.gz
+  sha256: ad7cad94ce287360cc09dcf2c5c7910dc568ccbaef0ca828f0b8343b912a74bf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=4.2
+    - chardet
+    - dateparser
+
+tests:
+- python:
+    imports:
+      - csvimport
+    python_version: ${{ python_min }}.*
+    pip_check: true
+
+about:
+  summary: Import CSV files to django models
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/edcrewe/django-csvimport
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-csvimport
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-csvimport
+  cfe-purls:
+    - pkg:conda/django-csvimport@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-csvimport@${{ version }}
+  cfe-upstream-repo: https://github.com/edcrewe/django-csvimport
+  cfe-upstream-homepage: https://github.com/edcrewe/django-csvimport
+  cfe-import-names: [csvimport]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-csvimport-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T08:27:50Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:21:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+#    # 2026-11-01 Story 25.17 BFP: source.url named django-csvimport-3.3.tar.gz, which 404s; PyPI's sdist is django_csvimport-3.3.tar.gz. URL made literal with the underscore filename (sha256 unchanged). run django floor raised to >=4.2 to match the feedstock (G96). The local meta.yaml is gone: the feedstock is v1 (C2, G94).
+####

@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The flag rule has a closed exemption list, a rule-date baseline and one block shape"
+description = "a spec whose frontmatter carries a `flag:` block with `key`, `provider`, `default`, `scope`, `fallback` and"
+verify = "a spec whose frontmatter carries a `flag:` block with `key`, `provider`, `default`, `scope`, `fallback` and"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-the-flag-rule-has-a-closed-exemption-list-a-rule-date-baseline-and-one-block-shape"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The flag gate ships in scripts, outside every station, and runs in detectors-ci"
+description = "it FAILs (exit 1) on each of: a post-rule `type: feature` spec that is `neither`; a `flag-exempt:` value not on"
+verify = "it FAILs (exit 1) on each of: a post-rule `type: feature` spec that is `neither`; a `flag-exempt:` value not on"
+covers = []
+after = ["34.1"]
+hitl = false
+risk = "low"
+v6_key = "34-2-the-flag-gate-ships-in-scripts-outside-every-station-and-runs-in-detectors-ci"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The flag gate reads the tree metadata — per-environment defaults and the 90-day clock"
+description = "it FAILs on a tree flag whose ON-everywhere date is more than 90 days before the run date (Q4), naming the flag,"
+verify = "it FAILs on a tree flag whose ON-everywhere date is more than 90 days before the run date (Q4), naming the flag,"
+covers = []
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-3-the-flag-gate-reads-the-tree-metadata-per-environment-defaults-and-the-90-day-clock"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Each station has a checked-in flag inventory of its runtime capabilities"
+description = "each station's report lists every CAP whose code is reachable at runtime, the surface that reaches it, and the"
+verify = "each station's report lists every CAP whose code is reachable at runtime, the surface that reaches it, and the"
+covers = []
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-4-each-station-has-a-checked-in-flag-inventory-of-its-runtime-capabilities"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The flag gate reds a landed flagged story whose test does not run both states"
+description = "it FAILs when that spec's `## Verification` names no test file, or names only test files that neither reference the"
+verify = "it FAILs when that spec's `## Verification` names no test file, or names only test files that neither reference the"
+covers = []
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "34-5-the-flag-gate-reds-a-landed-flagged-story-whose-test-does-not-run-both-states"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A flag key shared by several done stories is judged against the latest one"
+description = "the per-environment check to judge a flag key that several `done` stories declare against the latest of them only"
+verify = "for a key that more than one `done` flagged story spec of one station declares, it judges the tree against the declaration with the highest story key only (the `spec-<epic>-<story>-` filename's epic number, then story number, compared as integers, so `87-11` follows `87-3`), and an earlier `done` spec's `flag.default` is history, never a finding; the 74.1/74.2 case reads zero FAIL, and reverting t"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-6-a-flag-key-shared-by-several-done-stories-is-judged-against-the-latest-one"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A retired flag leaves the tree only by its owner, and never while read"
+description = "the gate to accept a removed key only through a retirement story of the key's owning station, and to red while any reader still names it"
+verify = "a `done` spec's flag key that the tree no longer holds is not `flag-key-not-in-tree` only when a story spec of the key's owning station (the key's `pyforge.<station>.` prefix, else the tree's normalised `metadata.owner` while the tree holds the key) declares `retires-flag: <key>`; a `retires-flag:` declared by a story spec of another station FAILs `flag-retirement-not-owner` naming that spec, at a"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-7-a-retired-flag-leaves-the-tree-only-by-its-owner-and-never-while-read"

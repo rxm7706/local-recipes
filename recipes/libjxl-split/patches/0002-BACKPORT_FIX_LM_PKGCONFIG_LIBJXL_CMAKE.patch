@@ -1,0 +1,29 @@
+--- a/lib/CMakeLists.txt
++++ b/lib/CMakeLists.txt
+@@ -179,8 +179,8 @@
+ endif()
+
+ # MSVCRT bundles math functions so no explicit libm dependency is required.
+-if(MSVC)
++if(WIN32)
+   set(PKGCONFIG_MATH_LIB "")
+ else()
+   set(PKGCONFIG_MATH_LIB "-lm")
+ endif()
+--- a/lib/jxl.cmake
++++ b/lib/jxl.cmake
+@@ -283,12 +283,12 @@ set(JPEGXL_LIBRARY_REQUIRES
+ # MSVCRT bundles math functions so no explicit libm dependency is required
+ if (BUILD_SHARED_LIBS)
+   set(JPEGXL_REQUIRES_TYPE "Requires.private")
+-  if(NOT MSVC AND NOT APPLE)
++  if(NOT WIN32 AND NOT APPLE)
+     set(JPEGXL_PRIVATE_LIBS "-lm ${PKGCONFIG_CXX_LIB}")
+   endif()
+ else()
+   set(JPEGXL_REQUIRES_TYPE "Requires")
+-  if(NOT MSVC AND NOT APPLE)
++  if(NOT WIN32 AND NOT APPLE)
+     set(JPEGXL_PUBLIC_LIBS "-lm ${PKGCONFIG_CXX_LIB}")
+   endif()
+ endif()

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-autocomplete
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-autocomplete/wagtail_autocomplete-${{ version }}.tar.gz
+  sha256: 78733553759b531c4ce9866ecc5231afb5c314cb1dff0bca1a76070a8daaf0ef
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=4.1
+
+tests:
+- python:
+    imports:
+      - wagtailautocomplete
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
+about:
+  summary: An Autocomplete edit handler for Pages, Snippets, and more.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/wagtail/wagtail-autocomplete
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-autocomplete
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-autocomplete
+  cfe-purls:
+    - pkg:conda/wagtail-autocomplete@${{ version }}?channel=conda-forge
+    - pkg:pypi/wagtail-autocomplete@${{ version }}
+  cfe-upstream-repo: https://github.com/wagtail/wagtail-autocomplete
+  cfe-upstream-homepage: https://github.com/wagtail/wagtail-autocomplete
+  cfe-import-names: [wagtailautocomplete]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-autocomplete-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T08:27:50Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:58:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+####

@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.2.0"
+
+package:
+  name: flit
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/flit/flit-${{ version }}.tar.gz
+  sha256: 4ab00f544721a241b15e634648f1bfac7268a0ec637f106ce3150939c2e2f4d9
+  target_directory: source
+
+build:
+  number: 0
+  noarch: python
+  script: cd source/ && FLIT_ROOT_INSTALL=1 python -m flit install --deps=none
+  python:
+    entry_points:
+      - flit = flit:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - docutils
+    - requests
+    - tomli-w
+    - flit-core 4.0.2.*
+  run:
+    - python >=${{ python_min }}
+    - pip
+    - docutils
+    - requests
+    - tomli-w
+    - flit-core 4.0.2.*
+
+tests:
+  - python:
+      imports:
+        - flit
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - flit --version
+
+about:
+  license: BSD-3-Clause
+  license_file: source/LICENSE
+  summary: Simplified packaging of Python modules
+  homepage: https://flit.pypa.io/
+
+extra:
+  recipe-maintainers:
+    - Carreau
+    - minrk
+    - takluyver
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flit
+  cfe-purls:
+    - pkg:conda/flit@${{ version }}?channel=conda-forge
+    - pkg:pypi/flit@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://flit.pypa.io/
+  cfe-import-names: [flit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flit-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:17:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

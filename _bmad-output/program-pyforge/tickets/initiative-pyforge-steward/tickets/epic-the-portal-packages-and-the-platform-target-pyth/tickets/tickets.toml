@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 95.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The portal packages and the platform target Python 3.14"
+description = "the portal packages to require 3.14 and the portal packages and the platform to lint and type-check as 3.14, read from the one pixi pin"
+verify = "the nine portal packages require `>=3.14` and their tables target `py314`; `src/platform` targets ruff `py314` and mypy `3.14`; `target-version-check` derives `py314` / `3.14` from the pixi pin and checks the ten `pyforge-*` packages as today plus every `requires-python` floor, the nine portal packages' ruff target and `src/platform`'s ruff and mypy targets, with too few packages or no `src/platfo"
+covers = []
+after = ["93.1"]
+hitl = false
+risk = "low"
+v6_key = "95-1-the-portal-packages-and-the-platform-target-python-3-14"

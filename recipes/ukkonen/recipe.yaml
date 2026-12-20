@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.0"
+
+package:
+  name: ukkonen
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/u/ukkonen/ukkonen-${{ version }}.tar.gz
+  sha256: fc62ce0a5b5d57198d4dc0c6ebca406b41afca2b6681af5159a6709b47286377
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cffi >=1
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("cxx") }}
+  host:
+    - python
+    - setuptools
+    - pip
+    - pycparser
+    - cffi >=1
+  run:
+    - python
+    - cffi >=1
+
+tests:
+  - python:
+      imports:
+        - ukkonen
+      pip_check: true
+
+about:
+  summary: Implementation of bounded Levenshtein distance (Ukkonen)
+  license: MIT
+  license_file:
+    - LICENSE
+    - licenses/LICENSE
+  homepage: https://www.github.com/asottile/ukkonen
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: ukkonen
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ukkonen-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:44:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - tdegeus
+    - deadsnakes-issues-bot

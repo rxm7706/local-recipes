@@ -1,0 +1,65 @@
+# One [[entry]] per `### Story 43.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the AGENTS.md root is cut under a 16 KiB cap"
+description = "the root small enough for every harness to read whole"
+verify = "the root is at most 16,384 bytes and under 200 lines, the parity module asserts it, with a mutation case for each clause, Story 42.3's first-read mutation still reds a clause pushed past the first 16,384 bytes, and the draft, kept as a tracked companion file, and the final size each sit at most 16,128 bytes or within an operator's cap ruling recorded in the Change Log and the scribe memlog, the dr"
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-29", "SCRIBE-REQ-16"]
+after = ["43.3", "43.2"]
+hitl = false
+risk = "low"
+v6_key = "43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap"
+notes = ["needs: doctor:78.2", "needs: doctor:78.3", "needs: steward:157.3", "v6 Deps names 157.4, which is no story of this station", "v6 Deps names 158.1, which is no story of this station", "v6 Deps names 158.2, which is no story of this station", "v6 Deps names 158.6, which is no story of this station"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "a compact invariants card is re-injected after compaction"
+description = "the dozen rules I must not break put back in front of me"
+verify = "the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card clause with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case"
+covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
+after = ["43.3"]
+hitl = false
+risk = "low"
+v6_key = "43-2-a-compact-invariants-card-is-re-injected-after-compaction"
+notes = ["needs: steward:157.3", "v6 Deps names 157.4, which is no story of this station", "v6 Deps names 158.1, which is no story of this station", "v6 Deps names 158.2, which is no story of this station", "v6 Deps names 158.6, which is no story of this station", "v6 Deps names 43.1; as `after` it would close a cycle"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "the curated skills reach every harness through one generator"
+description = "the station skills and the planning skills where my harness looks"
+verify = "the meta-test reds a missing, extra, dangling or misnamed link, a tracked entry that is not a link, a missing depth-1 station link, and a curated name whose two trees resolve to different files, and the generator's check exits 1 naming each drifted path"
+covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-3-the-curated-skills-reach-every-harness-through-one-generator"
+notes = ["needs: marshal:136.4", "needs: doctor:78.2", "needs: steward:157.3", "v6 Deps names 78.3, which is no story of this station", "v6 Deps names 157.4, which is no story of this station", "v6 Deps names 158.1, which is no story of this station", "v6 Deps names 158.2, which is no story of this station", "v6 Deps names 158.6, which is no story of this station", "v6 Deps names 43.2; as `after` it would close a cycle"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "the parity meta-test checks each harness's caps and skills and hooks"
+description = "the parity meta-test to red a change that breaks any first-class harness"
+verify = "it exits 1, naming the clause, for an `AGENTS.md` past a harness's window, a curated skill a first-class harness cannot reach or reaches through a second file, a live-verified harness whose file does not register the session hook, or a tracked shadow file"
+covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
+after = ["43.1", "43.3"]
+hitl = false
+risk = "low"
+v6_key = "43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks"
+notes = ["needs: steward:158.2", "needs: marshal:136.2"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "the remaining personal rules are promoted and the stale ones deleted"
+description = "the rules one operator learned in team memory I can read"
+verify = "the team-memory index meta-test passes with every new record linked from exactly one hub, `scribe recall` on a compiled store cites a record this Story added, the added-record count equals the recorded tally, and no new record names a home-directory path"
+covers = ["SCRIBE-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted"

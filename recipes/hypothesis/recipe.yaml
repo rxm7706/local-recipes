@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.174.1"
+
+package:
+  name: hypothesis
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/hypothesis/hypothesis-${{ version }}.tar.gz
+  sha256: f673b65639d5edf49e14025580e3d0c47217ffdbbb69c9edb2ffce6633572864
+
+build:
+  number: 0
+  skip: match(python, "<3.10")
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - hypothesis = hypothesis.extra.cli:main
+
+requirements:
+  build:
+    - cargo-bundle-licenses
+    - ${{ compiler("c") }}
+    - ${{ compiler("rust") }}
+    - ${{ stdlib("c") }}
+    - maturin >=1.7,<2.0
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - maturin >=1.7,<2.0
+    # This is a maturin dep.
+    - puccinialin
+  run:
+    - python
+    - exceptiongroup >=1.0.0
+    - sortedcontainers >=2.1.0,<3.0.0
+tests:
+  - python:
+      imports:
+        - hypothesis
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - django
+        - pandas
+        - click
+    script:
+      - hypothesis --help
+
+about:
+  summary: The property-based testing library for Python
+  license: MPL-2.0
+  license_file: LICENSE.txt
+  homepage: https://pypi.org/project/hypothesis/
+
+extra:
+  recipe-maintainers:
+    - ericmjl
+    - jochym
+    - ocefpaf
+    - tadeu
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hypothesis
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hypothesis
+  cfe-purls:
+    - pkg:conda/hypothesis@${{ version }}?channel=conda-forge
+    - pkg:pypi/hypothesis@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/hypothesis/
+  cfe-upstream-homepage: https://pypi.org/project/hypothesis/
+  cfe-import-names: [hypothesis]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/hypothesis-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T02:41:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:44:31Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (host +python-abi3 -puccinialin; run -exceptiongroup)
+####

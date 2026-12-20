@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: immutables
+  version: "0.21"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: b55ffaf0449790242feb4c56ab799ea7af92801a0a43f9e2f4f8af2ab24dfc4a
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 2
+  skip: match(python, "<3.8")
+  script: python -m pip install . --no-deps --ignore-installed
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - immutables
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Immutable Collections
+  description: An immutable mapping type for Python.
+  homepage: https://github.com/MagicStack/immutables
+  repository: https://github.com/MagicStack/immutables
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: immutables
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: immutables
+  cfe-purls:
+    - pkg:conda/immutables@${{ version }}?channel=conda-forge
+    - pkg:pypi/immutables@${{ version }}
+  cfe-upstream-repo: https://github.com/MagicStack/immutables
+  cfe-upstream-homepage: https://github.com/MagicStack/immutables
+  cfe-import-names: [immutables]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.46.0"
+
+package:
+  name: headroom-ai
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/headroom-ai/headroom_ai-${{ version }}.tar.gz
+  sha256: d97e729ca2f0ca614b661daa81c20d46a8a2521ad16539af944581ab240405b6
+
+build:
+  number: 0
+  skip:
+    # ast-grep has NO win-64 build on conda-forge (linux-64, linux-aarch64,
+    # linux-ppc64le, osx-64, osx-arm64 only). headroom's code-analysis path
+    # shells out to that binary, so the package cannot function on Windows --
+    # the test env fails with "ast-grep >=0.30.0, for which no candidates were
+    # found".
+    - win
+    # litellm pulls the compiled fastuuid, which ships py311+ on macOS while
+    # linux gets py310 too. So the py310 variant has no solvable test env on
+    # osx: litellm >=1.86.2,<2.0 -> fastuuid >=0.14.0,<1.0 -> no candidate.
+    # The floor is genuinely per-platform, so skip only the osx+py310 cell
+    # rather than raising python_min everywhere and losing linux py310.
+    # (Same dependency and shape as SKILL.md G40's langchain-litellm case.)
+    - osx and match(python, "<3.11")
+  script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+    - python -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - headroom = headroom.cli:main
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    # esaxx-rs (pulled in transitively via tokenizers) compiles C++ sources in
+    # its build script, so a C++ toolchain is required. Without it the build
+    # fails hermetically -- 'failed to find tool "c++"' on linux and
+    # "src/esaxx.cpp: fatal error: 'cstdint' file not found" on osx -- even
+    # though a local build can pass by picking up a c++ that leaked from the
+    # host (SKILL.md G30).
+    - ${{ compiler("cxx") }}
+    - ${{ compiler("rust") }}
+    - cargo-bundle-licenses
+  host:
+    - python
+    - maturin >=1.5,<2.0
+    - pip
+  run:
+    - python
+    - tiktoken >=0.5.0
+    - pydantic >=2.0.0
+    - click >=8.3.3
+    - rich >=13.0.0
+    - opentelemetry-api >=1.24.0
+    - pyyaml >=6.0
+    - tomlkit >=0.13.0,<1.0
+    - litellm >=1.96.2,<2.0
+    - ast-grep >=0.30.0,!=0.44.1
+    # 0.32.x: the CLI eagerly imports headroom.providers.aider ->
+    # headroom.proxy.request_scope -> fastapi at module scope, so `headroom
+    # --help` hard-requires fastapi even though upstream still declares it
+    # only under the [proxy] extra. Verified by import-closure probe: fastapi
+    # is the ONLY module missing from the headroom.cli closure.
+    - fastapi
+    - if: match(python, "<3.11")
+      then:
+        - tomli >=2.0.0
+
+tests:
+  - python:
+      imports:
+        - headroom
+        - headroom._core
+      # ast-grep-cli is satisfied by the conda ast-grep binary package,
+      # which leaves no ast-grep-cli dist-info -> pip check cannot pass.
+      pip_check: false
+  - script:
+      - headroom --help
+
+about:
+  summary: The Context Optimization Layer for LLM Applications - Cut costs by 50-90%
+  description: |
+    Headroom compresses tool outputs, logs, files, and RAG chunks before
+    they reach the LLM — 60-95% fewer tokens, same answers. It ships as a
+    Python library (SmartCrusher, ContentRouter, CodeCompressor, CCR,
+    TOIN compressors with a Rust core), a transparent proxy, and an MCP
+    server.
+
+    This package provides the core library and CLI. Upstream optional
+    extras (proxy server, MCP, tree-sitter code compression, ML/Kompress,
+    memory/vector stacks, OCR, LangChain/Agno integrations) are not
+    included; install their dependencies separately as needed.
+  homepage: https://headroom-docs.vercel.app
+  repository: https://github.com/headroomlabs-ai/headroom
+  documentation: https://headroom-docs.vercel.app/docs
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+    - THIRDPARTY.yml
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: headroom-ai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: headroom-ai
+  cfe-purls:
+    - pkg:conda/headroom-ai@${{ version }}?channel=conda-forge
+    - pkg:pypi/headroom-ai@${{ version }}
+  cfe-upstream-repo: https://github.com/headroomlabs-ai/headroom
+  cfe-upstream-homepage: https://headroom-docs.vercel.app
+  cfe-import-names: [headroom]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "false:ast-grep-cli-satisfied-by-conda-ast-grep-binary"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [run-fastapi-kept-for-cli-import-closure, dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T11:43:08Z
+  cfe-generated-by-version: 8.76.0
+  cfe-generated-at-datetime: "2026-07-12T16:05:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:09:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Packaged 2026-07-12 (user request: token-usage reduction tooling,
+#    # alongside caveman). PyPI name headroom-ai (bare "headroom" on PyPI
+#    # is an unrelated CLI assistant). GitHub org renamed
+#    # chopratejas/headroom -> headroomlabs-ai/headroom; PyPI project_urls
+#    # still point at the old org (redirects).
+#    # 2026-10-10 refresh_wave B-25-6: needs-review, dependency-fix (run -fastapi)
+# build:
+#    # maturin/pyo3 (rust ext headroom._core, abi3 upstream wheels) ->
+#    # compiled per-python conda build; rust toolchain requires
+#    # compiler(c) + stdlib(c) per the compiled-recipe constraint.
+# run:
+#    # ast-grep-cli (PyPI binary-wheel distribution of the ast-grep CLI)
+#    # is not on conda-forge; the conda ast-grep package ships the same
+#    # binary, so it substitutes — but leaves no ast-grep-cli dist-info,
+#    # hence pip_check stays off (reason-coded in cfe-pip-check).
+#    # litellm gated to python <3.14 mirroring the upstream env marker
+#    # (lazily imported; core paths never touch it).
+#    # Only core deps are packaged; upstream [proxy]/[ml]/[code]/[memory]
+#    # etc. extras are deliberately omitted (Simplicity First).
+# run:
+#    # Feedstock 0.39.x dropped run:fastapi; kept here (comment above) so
+#    # `headroom --help` resolves headroom.proxy.request_scope (coordination
+#    # rule 2, landmine 12).
+####

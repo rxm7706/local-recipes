@@ -1,0 +1,99 @@
+# DO NOT HAND-EDIT -- this file is owned by `marshal seed`.
+#
+# It records what the tool established in this repository, and the tool
+# rewrites it in full on every run, so any edit you make here is lost at
+# the next write. Until that write, the tool BELIEVES what it reads: an
+# edit that still fits the schema is acted on as if the tool had made it
+# -- silently, with no warning that the file and the repository now
+# disagree. Only an edit that breaks the schema is reported (exit 5).
+#
+# To change what is recorded, run the `marshal seed` verb that owns it
+# (init / adopt / update). To stop managing an artifact or a region,
+# use the tool's own opt-out, never a manual deletion below.
+#
+# This file IS meant to be committed: it is how a clone learns what the
+# tool already owns here.
+model_version: 1.0.0
+seed_model_version: 0.1.0
+adopted_at: '2026-10-11T08:57:57Z'
+last_update: '2026-12-12T19:11:23Z'
+mode: adopt
+agents: []
+managed:
+- id: bmad-loop-worktree
+  path: scripts/bmad-loop-worktree
+  class: copied-managed
+  body_sha: 62e4dbaf
+  inserted_region_spans: []
+- id: detector-registry
+  path: scripts/detectors.py
+  class: copied-managed
+  body_sha: 20bf7374
+  inserted_region_spans: []
+- id: detectors-ci-workflow
+  path: .github/workflows/detectors.yml
+  class: copied-managed
+  body_sha: 80fc48bd
+  inserted_region_spans: []
+- id: dreams-readme
+  path: docs/dreams/README.md
+  class: copied-managed
+  body_sha: ff521d78
+  inserted_region_spans: []
+- id: gitignore
+  path: .gitignore
+  class: hybrid-managed-region
+  body_sha: 4d1c8fdb
+  inserted_region_spans:
+  - name: model-ignores
+    start: 75
+    end: 2674
+    body_sha: 4d1c8fdb
+- id: readme-badge
+  path: README.md
+  class: hybrid-managed-region
+  body_sha: 8dcfbbae
+  inserted_region_spans:
+  - name: model-badge
+    start: 80
+    end: 401
+    body_sha: 8dcfbbae
+- id: specs-dir-legacy
+  path: docs/specs/
+  class: generated-derived
+  body_sha: e3b0c442
+  inserted_region_spans: []
+skips:
+- .cursor/rules/specs.mdc
+- .github/copilot-instructions.md
+- AGENTS.md
+- CLAUDE.md
+- GEMINI.md
+- _bmad-output/PROJECTS.md
+- _bmad-output/implementation-artifacts
+- _bmad-output/planning-artifacts
+- docs/specs/
+legacy: []
+migrations_applied: []
+opted_out: []
+acceptances:
+- id: bmad-loop-worktree
+  region: null
+  path: scripts/bmad-loop-worktree
+  previous_sha: ea241146
+  accepted_sha: 451f5b20
+  accepted_at: '2026-10-27T10:11:07Z'
+  accepted_by: t <t@example.com>
+  head: e5e8c692d6429497201a183f468f862e218dd351
+  reason: 'PR #2330 (one-chain CAP-11 close-out) re-pointed the Spec comment in scripts/bmad-loop-worktree
+    to its archive path; the edit is intended, the baseline follows it'
+- id: bmad-loop-worktree
+  region: null
+  path: scripts/bmad-loop-worktree
+  previous_sha: 451f5b20
+  accepted_sha: 62e4dbaf
+  accepted_at: '2026-12-12T19:09:41Z'
+  accepted_by: t <t@example.com>
+  head: fcb077edeb5ba4aa3c497153bab30c0f50e7f2fc
+  reason: marshal Story 139.17 made the provisioner lay its own Tier-3 backlink now
+    the switch launcher retires; the edit is intended, the baseline follows it

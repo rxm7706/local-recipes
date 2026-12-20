@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.5"
+
+package:
+  name: progressbar
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/progressbar/progressbar-${{ version }}.tar.gz
+  sha256: 5d81cb529da2e223b53962afd6c8ca0f05c6670e40309a7219eacc36af9b6c63
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - progressbar
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://code.google.com/p/python-progressbar
+  license: BSD-3-Clause
+  summary: Text progress bar library for Python.
+  description: |
+    Text progress bar library for Python.
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: progressbar
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: progressbar
+  cfe-purls:
+    - pkg:conda/progressbar@${{ version }}?channel=conda-forge
+    - pkg:pypi/progressbar@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://code.google.com/p/python-progressbar
+  cfe-import-names: [progressbar]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/progressbar-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.5
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:15:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:15:04Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:48:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

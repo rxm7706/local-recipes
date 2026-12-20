@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.58.3"
+
+package:
+  name: phantomwright-driver
+  version: ${{ version }}
+
+source:
+  url: https://github.com/StudentWan/phantomwright-driver-python/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 471a5b81652d44b6d466e503c8992dd32ad04769fbc62a1f8afbf2c5173528e1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pyee <14,>=13
+    - greenlet <4.0.0,>=3.1.1
+
+tests:
+  - python:
+      imports:
+        - phantomwright_driver
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/StudentWan/phantomwright-driver-python
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Undetected Python version of the Playwright testing and automation library.
+  description: |
+    Undetected Python version of the Playwright testing and automation library.
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: phantomwright-driver
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: phantomwright-driver
+  cfe-purls:
+    - pkg:conda/phantomwright-driver@${{ version }}?channel=conda-forge
+    - pkg:pypi/phantomwright-driver@${{ version }}
+  cfe-upstream-repo: https://github.com/StudentWan/phantomwright-driver-python
+  cfe-upstream-homepage: https://github.com/StudentWan/phantomwright-driver-python
+  cfe-import-names: [phantomwright_driver]
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:30Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:26:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+# Q (build-backend): Which PEP 517 build backend should the recipe list in host requirements?
+#   options: setuptools, hatchling, flit-core, poetry-core, pdm-backend, scikit-build-core, maturin
+#   default taken: setuptools
+# Q (import-name): Which top-level Python import name should pip check import?
+#   options: phantomwright_driver
+#   default taken: phantomwright_driver
+####

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.0.39"
+
+package:
+  name: trustcall
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/trustcall/trustcall-${{ version }}.tar.gz
+  sha256: ec315818224501b9537ce6b7618dbc21be41210c6e8f2e239169a5a00912cd6e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - langgraph >=0.2.25
+    - dydantic >=0.0.8,<1.0.0
+    - jsonpatch >=1.33,<2.0
+
+tests:
+  - python:
+      imports:
+        - trustcall
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/hinthornw/trustcall
+  repository: https://github.com/hinthornw/trustcall
+  summary: Tenacious & trustworthy tool calling built on LangGraph
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: trustcall
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: trustcall
+  cfe-purls:
+    - pkg:conda/trustcall@${{ version }}?channel=conda-forge
+    - pkg:pypi/trustcall@${{ version }}
+  cfe-upstream-repo: https://github.com/hinthornw/trustcall
+  cfe-upstream-homepage: https://github.com/hinthornw/trustcall
+  cfe-import-names: [trustcall]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-approval-on-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33938
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []   # dydantic now on conda-forge (#33898 merged, v0.0.8 live)
+  cfe-last-checked: 2026-06-26T12:00:00Z
+  cfe-generated-by-version: 8.30.1
+  cfe-generated-at-datetime: 2026-06-19T13:36:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:59:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####

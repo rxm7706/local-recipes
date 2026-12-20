@@ -1,0 +1,60 @@
+# PyForge Doctor deck (`pyforge.doctor`)
+
+The station deck for **Doctor**, the Physician — the PyForge Guild's health and diagnostics
+authority: a pre-flight `check` before the line spins, a `monitor` pulse after anything ships,
+`diagnose --prescribe` for ranked prescriptions, and the standing verdict on every other station's
+artifacts. Motto: *"Check the vitals. Diagnose the fault. Keep the ecosystem alive."* Its story is
+the station's present state, drawn from `docs/dreams/pyforge-doctor.md`,
+doctor's initiative ticket and its `contract.md`, the skill at `.agents/skills/pyforge-doctor/` and the
+station's own `--help`. History lives in git and the memlogs, never on a slide.
+
+The method, the artifact dependency tree and the Standard export set are in
+`docs/how-to/presentation-deck.md`; the poster's floors are in
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md`.
+
+## Artifacts
+
+| File | Kind | Made by |
+|---|---|---|
+| `project/PyForge Doctor Infographic standalone.html` | the poster: six acts, Modernist palette, bundled fonts, renders offline | authored |
+| `project/PyForge Doctor.dc.html` | the slide prototype (1920×1080 sections) | authored |
+| `project/PyForge Doctor - Executive Summary.dc.html` | the one-slide executive summary | authored; `deck-export --format summary` writes its facts band |
+| `project/PyForge Doctor - Infographic Deck.dc.html` | the poster's acts and sections re-laid as slides | `deck-trio pyforge-doctor --deck` |
+| `src/slides/manifest.json`, `src/slides/fragments/*.html` | the React deck's slides | `npm run extract` |
+| `src/marp/pyforge-doctor-{deck,executive-summary,infographic}-<date>.md` | the Marp sources | authored |
+| `src/marp/pyforge-doctor-narration-<date>.md`, `src/marp/pyforge-doctor-infographic-deck-narration-<date>.md` | narration extracts | rewritten with their deck |
+| `src/marp/pyforge-doctor-infographic-standalone-<date>.html`, `src/pptx/*.pptx` | the Standard export set, each with a `.stamp.json` of its input hashes | `deck-export pyforge-doctor` |
+| `facts.yaml` | the facts ledger every marked literal resolves to | `deck-facts pyforge-doctor` |
+
+This deck has no `published.json`: no published artifact is recorded for it. Publishing to
+claude.ai is the operator's act; edits made there come back by hand at the next refresh
+(`herald deck hand-merge`, then `herald deck record-publish`).
+
+## Refresh the deck
+
+From the repository root, reading every exit code:
+
+```
+pixi run -e pyforge-guild deck-facts pyforge-doctor --refresh   # re-derive facts.yaml, rewrite marked literals
+(cd presentations/pyforge-doctor && npm run extract)              # React slides from the prototype
+pixi run -e pyforge-guild deck-trio pyforge-doctor --deck        # Infographic Deck from the poster
+pixi run -e pyforge-guild deck-export pyforge-doctor             # Marp HTML + PPTX, only where an input hash moved
+pixi run -e pyforge-guild deck-currency -- --json --deck pyforge-doctor
+pixi run -e pyforge-guild deck-facts pyforge-doctor --check
+pixi run -e pyforge-herald deck-qa pyforge-doctor                # after npm run build
+```
+
+`pixi run -e pyforge-herald deck-sync-all -- --slug pyforge-doctor` runs the facts and derive steps
+in one command. The React deck needs Node: `npm ci` once in this folder, then `npm run dev` to
+review and `npm run build` for the offline `dist/`.
+
+Keymap: `→`/`Space`/`PgDn` next · `←`/`PgUp` prev · `Home`/`End` first/last · `O` overview ·
+`S` presenter (notes + timer) · `F` fullscreen · `?` help · `Esc` back. The slide index mirrors to
+the URL hash (`#/12`). Engine files are byte-identical across every deck; apply an engine fix to all
+decks in the same change.
+
+## Ledger
+
+| Artifact | Measured | Notes |
+|---|---|---|
+| `PyForge Doctor Infographic standalone.html` | 21 sections · 6 acts · 4 SVG · 8 tables · 70 marks over 41 facts rows · 250,403 B | as of the tree `facts.yaml` records; page 19,003 px at 1240 px, no remote request; Infographic Deck derived from it (32 slides) |

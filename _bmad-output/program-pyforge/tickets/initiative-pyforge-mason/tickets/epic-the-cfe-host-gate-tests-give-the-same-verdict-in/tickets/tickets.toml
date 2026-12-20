@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CFE's host-gate tests pass in any developer shell"
+description = "the CFE host-gate tests to ignore the mirror and tool env vars my shell exports"
+verify = "the seven affected test modules pass with `ANTHROPIC_BASE_URL` set and without it, and `pr-preflight` exits 0"
+covers = ["MASON-CAP-34", "MASON-REQ-56"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-cfe-s-host-gate-tests-pass-in-any-developer-shell"

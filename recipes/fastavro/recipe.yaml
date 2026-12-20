@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: fastavro
+  version: "1.14.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 4f613bc4d666ccc25b6568197f223ecab691016147ed3ac9b851bd75446f0e75
+
+build:
+  number: 0
+  script:
+    env:
+      FASTAVRO_USE_CYTHON: "1"
+    content: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  python:
+    entry_points:
+      - fastavro = fastavro.__main__:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - cython
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - fastavro
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Fast read/write of AVRO files
+  homepage: https://github.com/fastavro/fastavro
+  repository: https://github.com/fastavro/fastavro
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - scottbelden
+    - tebeka
+    - fhoehle
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fastavro
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fastavro
+  cfe-purls:
+    - pkg:conda/fastavro@${{ version }}?channel=conda-forge
+    - pkg:pypi/fastavro@${{ version }}
+  cfe-upstream-repo: https://github.com/fastavro/fastavro
+  cfe-upstream-homepage: https://github.com/fastavro/fastavro
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fastavro-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T11:22:55Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:24:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.12.2 -> 1.14.0; maintainers added: rxm7706
+####

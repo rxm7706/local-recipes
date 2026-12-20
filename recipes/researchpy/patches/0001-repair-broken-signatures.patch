@@ -1,0 +1,50 @@
+--- a/researchpy/statistics/_statistics.py	2026-12-08 19:29:25.590445700 -0600
++++ b/researchpy/statistics/_statistics.py	2026-12-08 19:29:25.590471117 -0600
+@@ -198,21 +198,8 @@
+ 
+ 
+ 
+-def calculate_mean(arg1: Any = None,
+-                   arg2: Any = None,
+-                   /,
+-                   *,
+-                   dv: Optional[Union[str, List[str]]] = None,
+-                   iv: Optional[Union[str, List[str]]] = None,
+-                   by: Optional[Union[str, List[str]]] = None,
+-                   over: Optional[Union[str, List[str]]] = None,
+-                   data: Optional[Any] = None,
+-                   weights: Optional[str] = None,
+-                   casewise=casewise,
+-                   decimals=decimals,
+-                   return_type=return_type,
+-                   data: pd.DataFrame, variable: str,
+-                   group_by: str = None) -> pd.DataFrame:
++def calculate_mean(data: pd.DataFrame, variable: str,
++                   group_by: str = None) -> pd.DataFrame:
+     """
+     Compute the mean of a variable, optionally grouped by another variable.
+ 
+--- a/researchpy/utility.py	2026-12-08 19:29:25.592249076 -0600
++++ b/researchpy/utility.py	2026-12-08 19:29:25.592284803 -0600
+@@ -82,10 +82,10 @@
+ 
+ 
+ def as_numeric(value: object,
+-               numeric_dtype: Union[float | int | any] = float,
++               numeric_dtype: object = float,
+                errors: str = "raise",
+                ndigits: Optional[int] = None,
+-               ) -> Union[float | int | any]:
++               ) -> object:
+     """Converts a value to Python built-in numeric, and if not possible, returns original value if 'errors=raise' (default).
+ 
+     Parameters
+@@ -140,7 +140,7 @@
+     """
+ 
+     def _to_numeric(scalar,
+-                    _numeric_dtype: Union[float | int | any] = float,
++                    _numeric_dtype: object = float,
+                     _ndigits: int | None = None,
+                     ) -> Union[float, int, object]:
+         """

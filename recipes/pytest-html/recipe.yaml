@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.2.0"
+
+package:
+  name: pytest-html
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-html/pytest_html-${{ version }}.tar.gz
+  sha256: b6a88cba507500d8709959201e2e757d3941e859fd17cfd4ed87b16fc0c67912
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.3
+    - hatchling >=1.13
+  run:
+    - python >=${{ python_min }}
+    - jinja2 >=3
+    - pytest-metadata >=2
+    - pytest >=7
+
+tests:
+  - python:
+      imports:
+        - pytest_html
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-html
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: pytest plugin for generating HTML reports
+  description: |
+    pytest plugin for generating HTML reports
+  repository: https://github.com/pytest-dev/pytest-html
+
+extra:
+  recipe-maintainers:
+    - 0xbe7a
+    - birdsarah
+    - davehunt
+    - nicoddemus
+    - dbast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-html
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-html
+  cfe-purls:
+    - pkg:conda/pytest-html@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-html@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest-html
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-html
+  cfe-import-names: [pytest_html]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-html-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.2.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T11:34:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:34:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:10:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

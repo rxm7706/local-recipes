@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "qhull"
+  version: "2020.2"
+  qhull_libs: ["qhullcpp", "qhullstatic", "qhullstatic_r"]
+  qhull_dynlibs: ["qhull_r"]
+
+recipe:
+  name: ${{ name|lower }}
+  version: "${{ version }}"
+
+source:
+  url: https://github.com/qhull/${{ name }}/archive/${{ version }}.tar.gz
+  sha256: 59356b229b768e6e2b09a701448bfa222c37b797a84f87f864f97462d8dbc7c5
+  patches:
+    - fix-osx-rpath.patch
+    - windows.patch
+
+build:
+  number: 6
+outputs:
+  - package:
+      name: qhull
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage('qhull', max_pin='x.x') }}
+
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+        - make  # [unix]
+      host:
+      run:
+
+    tests:
+        # Check non-existence of static libs
+    #     {% for each_qhull_lib in qhull_libs %}
+    #     {% endfor %}
+        # Shared libs existence
+    #     {% for each_qhull_lib in qhull_dynlibs %}
+    #     {% endfor %}
+
+      - script:
+          - test ! -f $PREFIX/lib/libqhull_r.a                         # [unix]
+          - test -f $PREFIX/lib/libqhull_r${SHLIB_EXT}                 # [unix]
+          - if not exist %PREFIX%\\Library\\lib\\qhull_r.lib exit 1    # [win]
+          - if not exist %PREFIX%\\Library\\bin\\qhull_r.dll exit 1    # [win]
+          - rbox c P0 D2 | qvoronoi s o
+          - rbox c | qconvex FQ FV n | qhalf Fp
+          - rbox 1000 D3 | qhull C-1e-4 FO Ts
+  - package:
+      name: qhull-static
+    build:
+      script: build_static.sh
+      skip: true  # [win]
+      always_include_files:
+        # Must overwrite the CMake metadata from shared libprotobuf
+        - lib/cmake/Qhull/           # [unix]
+        - Library/lib/cmake/Qhull/   # [win]
+    requirements:
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+        - make  # [unix]
+      host:
+      run:
+        - ${{ pin_subpackage('qhull', exact=True) }}
+about:
+  homepage: http://www.qhull.org/
+  license: LicenseRef-Qhull
+  license_file: COPYING.txt
+  summary: Qhull computes the convex hull
+  documentation: http://www.qhull.org/html
+  repository: https://github.com/qhull/qhull
+
+extra:
+  recipe-maintainers:
+    - sirokujira
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: qhull
+  cfe-upstream-registry: github
+  cfe-upstream-name: qhull
+  cfe-purls:
+    - pkg:conda/qhull@${{ version }}?channel=conda-forge
+    - pkg:github/qhull@${{ version }}
+  cfe-upstream-repo: https://github.com/qhull/qhull
+  cfe-upstream-homepage: http://www.qhull.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/qhull-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:36Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

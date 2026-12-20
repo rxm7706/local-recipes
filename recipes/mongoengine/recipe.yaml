@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.29.3"
+
+package:
+  name: mongoengine
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/mongoengine/mongoengine-${{ version }}.tar.gz
+  sha256: 4267702aea433012845cb12b6334bff86a0a3084b5d141c1e4553ea20374a9b4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pymongo <5.0,>=3.4
+
+tests:
+  - python:
+      imports:
+        - mongoengine
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/MongoEngine/mongoengine
+  license: MIT
+  license_file: LICENSE
+  summary: MongoEngine is a Python Object-Document Mapper for working with MongoDB.
+  description: |
+    MongoEngine is a Python Object-Document Mapper for working with MongoDB.
+
+extra:
+  recipe-maintainers:
+    - JaRoSchm
+    - dgasmith
+    - lnaden
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mongoengine
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mongoengine
+  cfe-purls:
+    - pkg:conda/mongoengine@${{ version }}?channel=conda-forge
+    - pkg:pypi/mongoengine@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/MongoEngine/mongoengine
+  cfe-import-names: [mongoengine]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mongoengine-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:11:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:11:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:31:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

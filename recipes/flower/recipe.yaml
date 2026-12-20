@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: flower
+  version: "2.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/flower-${{ version }}.tar.gz
+  sha256: c4f4751942ff8b5069e6604a136e073b860971b7658859bdc61da1dc17a4bb32
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - flower = flower.__main__:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+    - setuptools
+    - celery >=5.0.5
+    - humanize
+    - prometheus_client >=0.8.0
+    - pytz
+    - tornado >=5.0.0,<7.0.0
+
+tests:
+  - python:
+      imports:
+        - flower
+        - flower.api
+      pip_check: false
+  - script:
+      - flower --help
+
+about:
+  license: BSD-3-Clause
+  summary: Celery Flower
+  license_file: LICENSE
+  homepage: https://github.com/mher/flower
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - thebestnom
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flower
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flower
+  cfe-purls:
+    - pkg:conda/flower@${{ version }}?channel=conda-forge
+    - pkg:pypi/flower@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mher/flower
+  cfe-import-names: [flower, flower.api]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flower-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:28:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 92.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch supervisor reads session liveness correctly and never treats a vanished worktree as live"
+description = "the supervisor to record completion only after the session's whole process group has exited, read that group with calls that exist, fall back to the identity-checked leader on a read error, and treat a run whose worktree is gone as stale"
+verify = "90.1's behaviour holds again (no completion while the session lives; a merge counts only past the launch baseline; a dirty exit is finalized) with a group read that works: membership through `os.getpgid` per process or psutil 7.2.2 APIs (never a `pgid` attribute), a member counted when it started at or after the launch (clock-granularity allowance below it, no upper bound), and a session whose pro"
+covers = ["MARSHL-CAP-160"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "92-1-the-dispatch-supervisor-reads-session-liveness-correctly-and-never-treats-a-vanished-worktree-as-live"

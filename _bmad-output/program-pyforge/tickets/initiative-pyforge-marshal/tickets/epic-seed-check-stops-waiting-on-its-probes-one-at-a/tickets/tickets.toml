@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 99.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Seed check probes its tools at once and says when a probe timed out"
+description = "the delegation and the tool probes started together, a timed-out probe reported as a timeout, and the real check timed again"
+verify = "the delegation and every CLI probe start together, and a successful delegation still wins. Local findings keep manifest order. A probe that times out names the command and the limit, never \"not installed\", with the same DRIFT severity and type. One `slow` test times the real `run_check` against 5 s in the serial slow lane, and `DW-marshal-98-1` closes with the before and after numbers"
+covers = ["MARSHL-CAP-13", "MARSHL-REQ-117"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "99-1-seed-check-probes-its-tools-at-once-and-says-when-a-probe-timed-out"

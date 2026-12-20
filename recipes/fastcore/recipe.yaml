@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.3.21"
+
+package:
+  name: fastcore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fastcore/fastcore-${{ version }}.tar.gz
+  sha256: 9d795b2a1f42d17b2c6bfb2e0659abac6d95c156da35d2198476847a88ef8414
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - fastcore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/fastcore/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python supercharged for fastai development
+  description: |
+    Python supercharged for fastai development
+  repository: https://github.com/AnswerDotAI/fastcore/
+  documentation: https://fastcore.fast.ai/
+
+extra:
+  recipe-maintainers:
+    - kai-tub
+    - synapticarbors
+    - thewchan
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fastcore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fastcore
+  cfe-purls:
+    - pkg:conda/fastcore@${{ version }}?channel=conda-forge
+    - pkg:pypi/fastcore@${{ version }}
+  cfe-upstream-repo: https://github.com/AnswerDotAI/fastcore/
+  cfe-upstream-homepage: https://pypi.org/project/fastcore/
+  cfe-import-names: [fastcore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fastcore-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:48:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:09:17Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:49:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.2.12 -> 2.3.20; maintainers added: rxm7706
+####

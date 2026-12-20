@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 91.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The stations index lists each station portal as mounted or absent, and why"
+description = "`/stations/` to list each station portal I may reach, mounted with its link or absent with its reason"
+verify = "a request with no station role, anonymous included, gets the 403 `require_station_role` gives. Any other request gets 200 and one row per discovered portal that `is_switcher_tile` admits for its roles, by station name. Each row is mounted, with a link to `/stations/<name>/`, or absent, with exactly 87.1's recorded reason and no link. The view loads `config.station_api` by module name on its first "
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "91-1-the-stations-index-lists-each-station-portal-as-mounted-or-absent-and-why"

@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Map existing Kedro hooks to CAP-18"
+description = "existing pipeline/project hooks to implement the shared registration shape"
+verify = "each named point is mapped to the FR-43 contract (or an explicit N/A with reason)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-1-map-existing-kedro-hooks-to-cap-18"
+notes = ["needs: steward:32.1"]

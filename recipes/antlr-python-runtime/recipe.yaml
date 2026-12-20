@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.13.2"
+
+package:
+  name: antlr4-python3-runtime
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/antlr4-python3-runtime/antlr4_python3_runtime-${{ version }}.tar.gz
+  sha256: 909b647e1d2fc2b70180ac586df3933e38919c85f98ccc656a96cd3f25ef3916
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - typing
+
+tests:
+  - python:
+      imports:
+        - antlr4
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://www.antlr.org
+  license: BSD-3-Clause
+  summary: ANTLR 4.13.2 runtime for Python 3
+  description: |
+    ANTLR 4.13.2 runtime for Python 3
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: antlr-python-runtime
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: antlr4-python3-runtime
+  cfe-purls:
+    - pkg:conda/antlr-python-runtime@${{ version }}?channel=conda-forge
+    - pkg:pypi/antlr4-python3-runtime@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://www.antlr.org
+  cfe-import-names: [antlr4]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/antlr-python-runtime-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.13.2
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-17T05:55:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:55:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:24:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

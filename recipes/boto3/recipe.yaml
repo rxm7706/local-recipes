@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.45.0"
+
+package:
+  name: boto3
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/boto3/boto3-${{ version }}.tar.gz
+  sha256: c21b47cb2a260b9cdd2d873c34c1ce068b2b007a5295017d7f60b579ebeda844
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - botocore >=1.45.0,<1.46.0
+    - jmespath <2.0.0,>=0.7.1
+    - s3transfer <0.20.0,>=0.19.0
+
+tests:
+  - python:
+      imports:
+        - boto3
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/boto/boto3
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: The AWS SDK for Python
+  description: |
+    The AWS SDK for Python
+  repository: https://github.com/boto/boto3
+  documentation: https://docs.aws.amazon.com/boto3/latest/
+
+extra:
+  recipe-maintainers:
+    - tkelman
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: boto3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: boto3
+  cfe-purls:
+    - pkg:conda/boto3@${{ version }}?channel=conda-forge
+    - pkg:pypi/boto3@${{ version }}
+  cfe-upstream-repo: https://github.com/boto/boto3
+  cfe-upstream-homepage: https://github.com/boto/boto3
+  cfe-import-names: [boto3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/boto3-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.43.72
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:02:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:44:53Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:21:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin s3transfer (s3transfer <0.20.0,>=0.19.0 vs s3transfer >=0.19.0,<0.20.0))
+####

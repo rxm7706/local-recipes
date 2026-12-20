@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: demjson3
+  version: "3.0.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 37c83b0c6eb08d25defc88df0a2a4875d58a7809a9650bd6eee7afd8053cdbac
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - jsonlint=jsonlint:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - demjson3
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - jsonlint --help
+
+about:
+  summary: encoder, decoder, and lint/validator for JSON (JavaScript Object Notation) compliant with RFC 7159.
+  license: LGPL-3.0-or-later
+  license_file: LICENSE.txt
+  homepage: https://nielstron.github.io/demjson3/
+  repository: https://github.com/nielstron/demjson3
+
+extra:
+  recipe-maintainers:
+    - marcobonifacio
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: demjson3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: demjson3
+  cfe-purls:
+    - pkg:conda/demjson3@${{ version }}?channel=conda-forge
+    - pkg:pypi/demjson3@${{ version }}
+  cfe-upstream-repo: https://github.com/nielstron/demjson3
+  cfe-upstream-homepage: https://nielstron.github.io/demjson3/
+  cfe-import-names: [demjson3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:24Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:24Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

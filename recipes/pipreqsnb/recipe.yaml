@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.4"
+
+package:
+  name: pipreqsnb
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pipreqsnb/pipreqsnb-${{ version }}.tar.gz
+  sha256: ca4306d526ea3ec3cc4fdcf753cae3eaa359b626a4f88ef267badce4bf2efc10
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pipreqs
+
+tests:
+  - python:
+      imports:
+        - pipreqsnb
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ivanlen/pipreqsnb
+  license: MIT
+  summary: Pipreqs with jupyter notebook support
+  description: |
+    Pipreqs with jupyter notebook support
+
+extra:
+  recipe-maintainers:
+    - sugatoray
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pipreqsnb
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pipreqsnb
+  cfe-purls:
+    - pkg:conda/pipreqsnb@${{ version }}?channel=conda-forge
+    - pkg:pypi/pipreqsnb@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ivanlen/pipreqsnb
+  cfe-import-names: [pipreqsnb]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pipreqsnb-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.2.4
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T11:10:50Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:10:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T08:08:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

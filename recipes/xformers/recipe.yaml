@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "0.0.34"
+  build_number: 3
+  cuda_build_string: cuda_${{ cuda_compiler_version | version_to_buildstring }}
+  string_prefix: ${{ cuda_build_string if cuda_compiler_version != "None" else "cpu_" }}
+  python_check_max: "3.14"
+
+package:
+  name: xformers
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/x/xformers/xformers-${{ version }}.tar.gz
+    sha256: 716bd9ffe61f46c2cc0536abf8b8c43ec594bea47a49394ea5cfa417e9de6a6f
+    patches:
+      - patches/0001-allow-newer-CUDA-arches-for-vendored-flash-attn.patch
+      # override outdated python minimum
+      - patches/0002-use-3.10-as-Py_LIMITED_API.patch
+      # backport https://github.com/facebookresearch/xformers/commit/88dcc2ce379f699557714561c4a619cadc4c8ad5
+      - patches/0003-Re-allow-CUDA-less-builds-fairinternal-xformers-1472.patch
+  - url: https://raw.githubusercontent.com/NVIDIA/cutlass/main/LICENSE.txt
+    sha256: ad1513ca983da737a6843364ad19e8424a56d860736c2da773b8c5be527e1475
+    file_name: third_party/cutlass/LICENSE.txt
+  - url: https://raw.githubusercontent.com/Dao-AILab/flash-attention/main/LICENSE
+    sha256: 8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73
+    file_name: third_party/flash-attention/LICENSE
+
+build:
+  number: ${{ build_number }}
+  skip:
+    - is_abi3 and not is_python_min
+    - win
+  string: ${{ string_prefix }}py${{ python | version_to_buildstring }}h${{ hash }}_${{ build_number }}
+  script:
+    file: build
+  python:
+    version_independent: ${{ is_abi3 }}
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - pytorch
+        - if: cuda_compiler_version != "None"
+          then:
+            - cuda-driver-dev
+            - cuda-cudart-dev
+            - cuda-nvrtc-dev
+            - cuda-nvtx-dev
+            - cuda-nvml-dev
+            - libcublas-dev
+            - libcufft-dev
+            - libcurand-dev
+            - libcusolver-dev
+            - libcusparse-dev
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - git
+    - if: cuda_compiler_version != "None"
+      then:
+        - ${{ compiler('cuda') }}
+        - cuda-version ==${{ cuda_compiler_version }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - ${{ "pytorch * cuda*" if cuda_compiler_version != "None" }}
+    - ${{ "pytorch * cpu*" if cuda_compiler_version == "None" }}
+    - pytorch
+    - if: cuda_compiler_version != "None"
+      then:
+        - cuda-version ==${{ cuda_compiler_version }}
+        - cuda-driver-dev
+        - cuda-cudart-dev
+        - cuda-nvrtc-dev
+        - cuda-nvtx-dev
+        - cuda-nvml-dev
+        - libcublas-dev
+        - libcufft-dev
+        - libcurand-dev
+        - libcusolver-dev
+        - libcusparse-dev
+  run:
+    - python
+    - numpy
+    - pyre-extensions >=0.0.29
+    - ${{ "pytorch * cuda*" if cuda_compiler_version != "None" }}
+    - ${{ "pytorch * cpu*" if cuda_compiler_version == "None" }}
+    - if: cuda_compiler_version != "None"
+      then:
+        - cuda-driver-dev
+  ignore_run_exports:
+    # not identical to list of host deps; we do need cuda-cudart,
+    # cuda-driver-dev & cuda-nvml-dev have no run-exports
+    from_package:
+      - if: cuda_compiler_version != "None"
+        then:
+          - cuda-nvrtc-dev
+          - cuda-nvtx-dev
+          - libcublas-dev
+          - libcufft-dev
+          - libcurand-dev
+          - libcusolver-dev
+          - libcusparse-dev
+
+tests:
+  - python:
+      imports:
+        - xformers
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - script:
+      - python -m xformers.info
+
+about:
+  license: BSD-3-Clause AND Apache-2.0
+  license_file:
+    - LICENSE
+    - third_party/cutlass/LICENSE.txt
+    - third_party/flash-attention/LICENSE
+  summary: "XFormers: A collection of composable Transformer building blocks."
+  homepage: https://facebookresearch.github.io/xformers/
+  repository: https://github.com/facebookresearch/xformers
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xformers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xformers
+  cfe-purls:
+    - pkg:conda/xformers@${{ version }}?channel=conda-forge
+    - pkg:pypi/xformers@${{ version }}
+  cfe-upstream-repo: https://github.com/facebookresearch/xformers
+  cfe-upstream-homepage: https://facebookresearch.github.io/xformers/
+  cfe-import-names: [xformers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.9.2"
+
+package:
+  name: websocket-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/websocket-client/websocket_client-${{ version }}.tar.gz
+  sha256: 0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - websocket
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/websocket-client/websocket-client.git
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: WebSocket client for Python with low level API options
+  description: |
+    WebSocket client for Python with low level API options
+  repository: https://github.com/websocket-client/websocket-client/
+  documentation: https://websocket-client.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - scopatz
+    - BastianZim
+    - wshanks
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: websocket-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: websocket-client
+  cfe-purls:
+    - pkg:conda/websocket-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/websocket-client@${{ version }}
+  cfe-upstream-repo: https://github.com/websocket-client/websocket-client/
+  cfe-upstream-homepage: https://github.com/websocket-client/websocket-client.git
+  cfe-import-names: [websocket]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/websocket-client-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.9.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T08:17:02Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:15:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:17:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.9.0 -> 1.9.2; maintainers added: rxm7706
+####

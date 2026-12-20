@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: langchain-teradata
+  version: "20.0.0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - url: https://files.pythonhosted.org/packages/py3/${{ name[0] }}/${{ name }}/langchain_teradata-${{ version }}-py3-none-any.whl
+    sha256: 1d5b1ff20f44d1585235456a5cab54ab4a50c152889513c5f01dfe4b0c5c9653
+
+build:
+  number: 1
+  noarch: python
+  script:
+    # langchain-teradata only ships wheels (no sdist), and the license is a
+    # pair of PDFs bundled in dist-info rather than a plain-text LICENSE, so
+    # pull them out of the wheel before installing it.
+    - ${{ PYTHON }} -c "import zipfile, glob; whl = zipfile.ZipFile(glob.glob('*.whl')[0]); whl.extractall('.', [n for n in whl.namelist() if n.endswith('.pdf')])"
+    - ${{ PYTHON }} -m pip install langchain_teradata-${{ version }}-py3-none-any.whl -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python ${{ python_min }}.*
+    - langchain-core >=0.3.72
+    - teradatagenai >=20.00.00.06
+
+tests:
+  - python:
+      imports:
+        - langchain_teradata
+      pip_check: true
+
+about:
+  homepage: https://github.com/Teradata/langchain-teradata
+  summary: Teradata package for LangChain
+  description: |
+    langchain-teradata provides LangChain integrations for Teradata, most
+    notably TeradataVectorStore, which creates and queries vector collections
+    backed by Teradata's Vector Store service from LangChain documents, raw
+    text, tabular data, or pre-computed embeddings.
+  license: LicenseRef-Teradata-EULA
+  license_file:
+    - "*.dist-info/LICENSE*.pdf"
+  documentation: https://pypi.org/project/langchain-teradata/
+  repository: https://github.com/Teradata/langchain-teradata
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-teradata
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-teradata
+  cfe-purls:
+    - pkg:conda/langchain-teradata@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-teradata@${{ version }}
+  cfe-upstream-repo: https://github.com/Teradata/langchain-teradata
+  cfe-upstream-homepage: https://github.com/Teradata/langchain-teradata
+  cfe-import-names: [langchain_teradata]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: airportsdata
+  version: 20260315
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/airportsdata-${{ version }}.tar.gz
+  sha256: eb67de3b8167bfe810020095188ebba043ed16e934cc52ba3930e2cbd1c2dcb6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - airportsdata
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Extensive database of location and timezone data for nearly every airport and landing strip in the world.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/mborsetti/airportsdata
+
+extra:
+  recipe-maintainers:
+    - maresb
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: airportsdata
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: airportsdata
+  cfe-purls:
+    - pkg:conda/airportsdata@${{ version }}?channel=conda-forge
+    - pkg:pypi/airportsdata@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mborsetti/airportsdata
+  cfe-import-names: [airportsdata]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

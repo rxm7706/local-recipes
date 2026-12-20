@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 48.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The recipe audits read each recipe once, and the meta suite runs under xdist"
+description = "the audits that need every recipe's parsed document to share one parse per file, and the lane to run under xdist"
+verify = "the lane passes with the same passed and skipped counts and takes under 30 s alone on 16 threads"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist"
+notes = ["needs: steward:117.8", "needs: steward:117.16"]

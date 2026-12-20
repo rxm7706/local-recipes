@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 77.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dispatch seeds each worktree's codegraph index from the shared base and syncs it"
+description = "every dispatch session to open on a synced codegraph index"
+verify = "it copies the base index into the worktree and runs `codegraph sync -q` there, never `codegraph init -y`, within"
+covers = ["MARSHL-CAP-282", "MARSHL-REQ-229"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "77-1-dispatch-seeds-each-worktree-s-codegraph-index-from-the-shared-base-and-syncs-it"

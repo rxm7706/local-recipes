@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.0"
+
+package:
+  name: fqdn
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fqdn/fqdn-${{ version }}.tar.gz
+  sha256: e39bf62e2a9481aa2cb780554fdfd944dd8ee5f230eb831684d539cbafed8de2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - cached_property
+
+tests:
+  - python:
+      imports:
+        - fqdn
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ypcrts/fqdn
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: Validates fully-qualified domain names against RFC 1123, so that they are acceptable to modern bowsers
+  description: |
+    Validates fully-qualified domain names against RFC 1123, so that they are acceptable to modern bowsers
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fqdn
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fqdn
+  cfe-purls:
+    - pkg:conda/fqdn@${{ version }}?channel=conda-forge
+    - pkg:pypi/fqdn@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ypcrts/fqdn
+  cfe-import-names: [fqdn]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fqdn-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.5.1
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-17T08:37:01Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:37:01Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:41:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

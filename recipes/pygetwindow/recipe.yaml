@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pygetwindow
+  version: "0.0.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/PyGetWindow-${{ version }}.tar.gz
+  sha256: 17894355e7d2b305cd832d717708384017c1698a90ce24f6f7fbf0242dd0a688
+
+build:
+  # Source code checks for sys.platform and riase NotImplementedError if it's linux
+  number: 5
+  skip: linux
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - if: osx
+      then: pyobjc-framework-quartz
+    - python
+    - pyrect
+
+tests:
+  - python:
+      imports:
+        - pygetwindow
+      pip_check: true
+
+about:
+  summary: A simple, cross-platform module for obtaining GUI information on application's windows.
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+  homepage: https://github.com/asweigart/pygetwindow
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygetwindow
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygetwindow
+  cfe-purls:
+    - pkg:conda/pygetwindow@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygetwindow@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/asweigart/pygetwindow
+  cfe-import-names: [pygetwindow]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

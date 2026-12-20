@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.0"
+
+package:
+  name: marshmallow-sqlalchemy
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/a1/6d/097b9792559b6eef8c6c130d659be0ed8c9fe65b14ad4c425f6cfbc6e90c/marshmallow_sqlalchemy-1.6.0.tar.gz
+  sha256: adebc7e36a7ec5662de93b00b850b50e36f4e8fe67ccf6e9e8e5ff42a78b1696
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core <4
+  run:
+    - python >=${{ python_min }}
+    - marshmallow >=3.18.0
+    - sqlalchemy >=1.2.0
+
+tests:
+  - python:
+      imports:
+        - marshmallow_sqlalchemy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/marshmallow-sqlalchemy/
+  license: MIT
+  license_file: LICENSE
+  summary: SQLAlchemy integration with the marshmallow (de)serialization library
+  description: |
+    SQLAlchemy integration with the marshmallow (de)serialization library
+  repository: https://github.com/marshmallow-code/marshmallow-sqlalchemy
+
+extra:
+  recipe-maintainers:
+    - frol
+    - mediocretech
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: marshmallow-sqlalchemy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: marshmallow-sqlalchemy
+  cfe-purls:
+    - pkg:conda/marshmallow-sqlalchemy@${{ version }}?channel=conda-forge
+    - pkg:pypi/marshmallow-sqlalchemy@${{ version }}
+  cfe-upstream-repo: https://github.com/marshmallow-code/marshmallow-sqlalchemy
+  cfe-upstream-homepage: https://pypi.org/project/marshmallow-sqlalchemy/
+  cfe-import-names: [marshmallow_sqlalchemy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/marshmallow-sqlalchemy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.5.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:49:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:29:15Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:46:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin sqlalchemy (sqlalchemy <3.0,>=1.4.40 vs sqlalchemy >=1.2.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin sqlalchemy (sqlalchemy <3.0,>=1.4.40 vs sqlalchemy >=1.2.0))
+####

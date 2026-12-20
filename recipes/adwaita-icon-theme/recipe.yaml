@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  build_number: 0
+  version: "51.0"
+  major_version: ${{ (version | split('.'))[0] }}
+
+package:
+  name: adwaita-icon-theme
+  version: ${{ version }}
+
+source:
+  url: https://download.gnome.org/sources/adwaita-icon-theme/${{ major_version }}/adwaita-icon-theme-${{ version }}.tar.xz
+  sha256: ba561cf3c96305a47179fa5605856ad695c9238ea07f7093aebd9ba80c4e323b
+
+build:
+  number: ${{ build_number }}
+  script:
+    file: build.sh
+  string: ${{ "win" if win else "unix" }}_${{ build_number }}
+  noarch: generic
+  merge_build_and_host_envs: false
+
+requirements:
+  build:
+    # gtk needed for building icon cache, build OK because cache file is platform-independent
+    - gtk3
+    - meson
+    - ninja
+    - python ${{ python_min }}.*
+  host:
+  # explicitly empty
+  run:
+    - if: unix
+      then: __unix
+    - if: win
+      then: __win
+    - hicolor-icon-theme
+    # librsvg needed at runtime for libpixbufloader-svg.so so svgs can be rendered
+    - librsvg
+
+tests:
+  - package_contents:
+      files:
+        - if: unix
+          then:
+            - share/icons/Adwaita/icon-theme.cache
+            - share/icons/Adwaita/index.theme
+            - share/icons/Adwaita/16x16/devices/audio-headphones.png
+            - share/icons/Adwaita/cursors/cross
+            - share/icons/Adwaita/cursors/default
+            - share/icons/Adwaita/scalable/devices/computer.svg
+        - if: win
+          then:
+            - Library\share\icons\Adwaita\icon-theme.cache
+            - Library\share\icons\Adwaita\index.theme
+            - Library\share\icons\Adwaita\16x16\devices\audio-headphones.png
+            - Library\share\icons\Adwaita\cursors\crosshair.cur
+            - Library\share\icons\Adwaita\cursors\default.cur
+            - Library\share\icons\Adwaita\scalable\devices\computer.svg
+
+about:
+  license: LGPL-3.0-or-later OR CC-BY-SA-3.0
+  license_file: COPYING
+  summary: The default icon theme used by the GNOME desktop
+  description: |
+    This package contains the default icon theme used by the GNOME desktop.
+    The icons are used in many of the official GNOME applications like eog,
+    Evince, system monitor, and many more.
+  homepage: https://developer.gnome.org
+  repository: https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: adwaita-icon-theme
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/adwaita-icon-theme-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:06:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ryanvolz
+    - stuarteberg
+    - tschoonj

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-tag-manager
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-tag-manager/wagtail-tag-manager-${{ version }}.tar.gz
+  sha256: aa9bd32de537529240af51866d619440a7171bff401a28b0fa7ebdae31e19691
+
+build:
+  number: 2
+  noarch: python
+  script:
+    env:
+      PYTHONUTF8: 1
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*  # upstream cannot run on the 3.11 floor
+    - pip
+    - setuptools
+  run:
+    - python 3.10.*
+    - wagtail >=4.0,<6.0
+    - wagtail-modeladmin <1.1.0,>=1.0.0
+    - selenium >=3.141.0,<3.142.0
+
+tests:
+  - python:
+      imports:
+        - wagtail_tag_manager
+      pip_check: true
+      python_version: 3.10.*
+about:
+  summary: A Wagtail add-on for managing tags.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/jberghoef/wagtail-tag-manager
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-tag-manager
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-tag-manager
+  cfe-purls:
+    - pkg:conda/wagtail-tag-manager@${{ version }}?channel=conda-forge
+    - pkg:pypi/wagtail-tag-manager@${{ version }}
+  cfe-upstream-repo: https://github.com/jberghoef/wagtail-tag-manager
+  cfe-upstream-homepage: https://github.com/jberghoef/wagtail-tag-manager
+  cfe-import-names: [wagtail_tag_manager]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-tag-manager-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:15:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

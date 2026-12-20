@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.10.1"
+
+package:
+  name: pip-audit
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pip-audit/pip_audit-${{ version }}.tar.gz
+  sha256: 1eb4565d19ebe5d48996f4b770b4d2b32887e12cb12cfa637f1a064011b55ffc
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+    - html5lib >=1.1
+    - toml >=0.10
+    - cachecontrol >=0.13.0
+    - cyclonedx-python-lib <12,>=5
+    - packaging >=23.0.0
+    - pip-api >=0.0.28
+    - pip-requirements-parser >=32.0.0
+    - requests >=2.31.0
+    - rich >=12.4
+    - tomli >=2.2.1
+    - tomli-w >=1.2.0
+    - platformdirs >=4.2.0
+
+tests:
+  - python:
+      imports:
+        - pip_audit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pip-audit/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A tool for scanning Python environments for known vulnerabilities
+  description: |
+    A tool for scanning Python environments for known vulnerabilities
+  repository: https://github.com/pypa/pip-audit
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - sugatoray
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pip-audit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pip-audit
+  cfe-purls:
+    - pkg:conda/pip-audit@${{ version }}?channel=conda-forge
+    - pkg:pypi/pip-audit@${{ version }}
+  cfe-upstream-repo: https://github.com/pypa/pip-audit
+  cfe-upstream-homepage: https://pypi.org/project/pip-audit/
+  cfe-import-names: [pip_audit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pip-audit-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.10.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T11:08:39Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:08:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:25:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: run html5lib and toml taken from the feedstock: the identity-snapshot mirror dropped it, and no note records a reason.
+#    # 2026-11-05 Story 25.22: build.number bumped: the recipe changed at the same version (G113).
+####

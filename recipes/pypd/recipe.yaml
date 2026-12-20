@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pypd
+  version: "1.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: e955f7bd2adb059e576308ef11e437bdd8d1ddca14b599a9250f6f78a6c70694
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - python
+    - requests
+    - six
+
+tests:
+  - python:
+      imports:
+        - pypd
+        - pypd.models
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A python client for PagerDuty API
+  homepage: https://github.com/PagerDuty/pagerduty-api-python-client
+
+extra:
+  recipe-maintainers:
+    - pg-hbk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pypd
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pypd
+  cfe-purls:
+    - pkg:conda/pypd@${{ version }}?channel=conda-forge
+    - pkg:pypi/pypd@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/PagerDuty/pagerduty-api-python-client
+  cfe-import-names: [pypd, pypd.models]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:39Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:39Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

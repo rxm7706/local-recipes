@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.52.0"
+
+package:
+  name: google-cloud-bigtable
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-bigtable/google_cloud_bigtable-${{ version }}.tar.gz
+  sha256: 1a5a37dd62546b1e5a95b144f6e0a84cc78d53e01f4bea62bf31e5fd4012dfc9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.24.2
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.26.1
+    - protobuf <8.0.0,>=6.33.5
+    - google-cloud-core <3.0.0,>=2.0.0
+    - grpc-google-iam-v1 <1.0.0,>=0.14.2
+    - google-crc32c <2.0.0dev,>=1.6.0
+
+    - google-cloud-monitoring <3.0.0dev,>=2.0.0
+    - opentelemetry-api <2.0.0dev,>=1.0.0
+    - opentelemetry-sdk <2.0.0dev,>=1.0.0
+tests:
+  - python:
+      imports:
+        - google.cloud.bigtable
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigtable
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Bigtable API client library
+  description: |
+    Google Cloud Bigtable API client library
+
+extra:
+  recipe-maintainers:
+    - BrentDorsey
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-bigtable
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-bigtable
+  cfe-purls:
+    - pkg:conda/google-cloud-bigtable@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-bigtable@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigtable
+  cfe-import-names: [google.cloud.bigtable]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-bigtable-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:13:00Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:14:05Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:53:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-api-core-grpc +google-cloud-monitoring +opentelemetry-api +opentelemetry-sdk -google-api-core; run pin google-crc32c (google-crc32c <2.0.0dev,>=1.6.0 vs google-crc32c >=1.6.0,<2.0.0))
+####

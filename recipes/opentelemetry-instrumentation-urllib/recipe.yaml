@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.67b1"
+
+package:
+  name: opentelemetry-instrumentation-urllib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/opentelemetry-instrumentation-urllib/opentelemetry_instrumentation_urllib-${{ version }}.tar.gz
+  sha256: f13a9e32d5bdbd8ff1812f160873fe4add7ba9f6099c373760fe2489b78dd65e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
+    - opentelemetry-util-http ==0.67b1
+
+tests:
+  - python:
+      imports:
+        - opentelemetry.instrumentation.urllib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-urllib
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenTelemetry urllib instrumentation
+  description: |
+    OpenTelemetry urllib instrumentation
+  repository: https://github.com/open-telemetry/opentelemetry-python-contrib
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-urllib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-urllib
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-urllib@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-urllib@${{ version }}
+  cfe-upstream-repo: https://github.com/open-telemetry/opentelemetry-python-contrib
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-urllib
+  cfe-import-names: [opentelemetry.instrumentation.urllib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-instrumentation-urllib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.65b0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T10:51:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:51:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:01:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

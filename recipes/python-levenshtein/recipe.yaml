@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.27.4"
+
+package:
+  name: python-levenshtein
+  version: ${{ version }}
+
+source:
+  url: https://github.com/rapidfuzz/python-Levenshtein/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: ea886250057218ca5939c71de48f944345a79b46f62c01f9a70f4b8d8c7a767a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - levenshtein ==${{ version }}
+  run:
+    - python >=${{ python_min }}
+    - levenshtein ==${{ version }}
+tests:
+  - python:
+      imports:
+        - Levenshtein
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/rapidfuzz/python-Levenshtein
+  license: GPL-2.0-or-later
+  license_file: LICENSE
+  summary: Python extension for computing string edit distances and similarities.
+  description: |
+    Python extension for computing string edit distances and similarities.
+  repository: https://github.com/rapidfuzz/python-Levenshtein.git
+  documentation: https://rapidfuzz.github.io/Levenshtein/
+
+extra:
+  recipe-maintainers:
+    - maxbachmann
+    - pmlandwehr
+    - peterjc
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-levenshtein
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-levenshtein
+  cfe-purls:
+    - pkg:conda/python-levenshtein@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-levenshtein@${{ version }}
+  cfe-upstream-repo: https://github.com/rapidfuzz/python-Levenshtein.git
+  cfe-upstream-homepage: https://github.com/rapidfuzz/python-Levenshtein
+  cfe-import-names: [python_levenshtein]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-levenshtein-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.27.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:24:20Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:24:20Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:40:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['python-levenshtein']
+####

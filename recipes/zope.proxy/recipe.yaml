@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: zope.proxy
+  version: "7.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/zope_proxy-${{ version }}.tar.gz
+  sha256: b21a47889098a31a019f4489a5fdea6449b936a37014519899db0ad8863c4881
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    # This has a C extension
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+    - zope.interface
+
+tests:
+  - python:
+      imports:
+        - zope.proxy
+      pip_check: false
+
+about:
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: special objects which serve as mostly-transparent wrappers around another object
+  description: |
+    Proxies are special objects which serve as mostly-transparent wrappers
+    around another object, intervening in the apparent behavior of the wrapped
+    bject only when necessary to apply the policy (e.g., access checking,
+    location brokering, etc.) for which the proxy is responsible.
+    zope.proxy is implemented via a C extension module, which lets it do things
+    like lie about its own __class__ that are difficult in pure Python (and
+    were completely impossible before metaclasses). It also proxies all the
+    internal slots (such as __int__/__str__/__add__).
+  homepage: https://github.com/zopefoundation/zope.proxy
+  repository: https://github.com/zopefoundation/zope.proxy
+  documentation: https://zopeproxy.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - ChrisBarker-NOAA
+    - daf
+    - mgorny
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zope.proxy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zope.proxy
+  cfe-purls:
+    - pkg:conda/zope.proxy@${{ version }}?channel=conda-forge
+    - pkg:pypi/zope.proxy@${{ version }}
+  cfe-upstream-repo: https://github.com/zopefoundation/zope.proxy
+  cfe-upstream-homepage: https://github.com/zopefoundation/zope.proxy
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zope.proxy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:12:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:13:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 7.1 -> 7.4; maintainers added: mgorny, rxm7706
+####

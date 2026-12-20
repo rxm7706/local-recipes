@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: spinners
+  version: "0.0.24"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 1eb6aeb4781d72ab42ed8a01dcf20f3002bf50740d7154d12fb8c9769bf9e27f
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - spinners
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Spinners for terminals
+  description: |
+    More than 60 spinners for terminal, python wrapper for amazing node
+    library cli-spinners
+
+
+  homepage: https://github.com/manrajgrover/py-spinners
+
+extra:
+  recipe-maintainers:
+    - duncanmmacleod
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: spinners
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: spinners
+  cfe-purls:
+    - pkg:conda/spinners@${{ version }}?channel=conda-forge
+    - pkg:pypi/spinners@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/manrajgrover/py-spinners
+  cfe-import-names: [spinners]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

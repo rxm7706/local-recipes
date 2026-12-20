@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 146.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every plugin registration name starts with its package's token"
+description = "every registered name to start with the package that registers it, and no name registered twice"
+verify = "the test fails by package when a name does not start with the package token and a hyphen, and by name when a name is registered twice, with a synthetic case proving each fires"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "146-1-every-plugin-registration-name-starts-with-its-package-s-token"

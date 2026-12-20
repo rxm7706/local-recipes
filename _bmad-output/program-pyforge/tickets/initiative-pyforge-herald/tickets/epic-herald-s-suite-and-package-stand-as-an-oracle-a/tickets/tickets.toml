@@ -1,0 +1,26 @@
+# One [[entry]] per `### Story 52.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's live-tree readers carry the live_tree marker"
+description = "every herald test module that reads A's live tree marked `live_tree`"
+verify = "the scanner finds no unmarked reader, the live and package halves together collect exactly what the task collected, and the unmarked modules pass on a tree that holds only `pyforge-herald`, `pyforge-core` and `pyforge-testing-kit`"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "52-1-herald-s-live-tree-readers-carry-the-live-tree-marker"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Herald's landing record names this checkout's forge, and its package names Python 3.14"
+description = "the record to name this checkout's forge, read from the roster through core's slug table, and the package to state one Python floor"
+verify = "a roster whose `roots.this` is `local-recipes` gives A's slug, `foundry` gives core's foundry slug, and a roster without `roots.this` (or none above the working directory) makes `local_ship.main` print a named error and return 1 before any POST"
+covers = ["HERALD-CAP-38"]
+after = []
+notes = ["waited on 50.3 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md:2508); kept as a note by rulings (dr) and (ec)"]
+hitl = false
+risk = "low"
+v6_key = "52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14"

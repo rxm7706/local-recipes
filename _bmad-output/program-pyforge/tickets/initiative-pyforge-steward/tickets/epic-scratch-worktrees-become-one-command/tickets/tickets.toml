@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Workspace verbs over git worktree"
+description = "every verb"
+verify = "every verb"
+covers = ["STEWRD-CAP-104", "STEWRD-CAP-105", "STEWRD-CAP-107", "STEWRD-CAP-108"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-workspace-verbs-over-git-worktree"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Status and the feed-mirror decision"
+description = "it pays the per-worktree git-subprocess"
+verify = "it pays the per-worktree git-subprocess"
+covers = ["STEWRD-CAP-106"]
+after = ["13.1"]
+hitl = false
+risk = "low"
+v6_key = "13-2-status-and-the-feed-mirror-decision"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A repo set opens as one workspace"
+description = "`steward workspace start"
+verify = "`steward workspace start"
+covers = ["STEWRD-CAP-76"]
+after = ["13.1"]
+hitl = false
+risk = "low"
+v6_key = "13-3-a-repo-set-opens-as-one-workspace"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The set reports and tears down safely"
+description = "one command reports dirty/unpushed across the set,"
+verify = "one command reports dirty/unpushed across the set,"
+covers = ["STEWRD-CAP-77"]
+after = ["13.3"]
+hitl = false
+risk = "low"
+v6_key = "13-4-the-set-reports-and-tears-down-safely"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`workspace clean --delete` removes a gone or landed workspace without a prompt or an archive"
+description = "a non-interactive `steward workspace clean --delete` that deletes a workspace git proves landed and drops a record whose worktree is already gone, leaving no tarball, note or tag"
+verify = "(a) loses its record; (b) loses its worktree, its local branch and its record; neither leaves a tarball, a `.landed.txt` note, a `.missing.txt` marker or a tag; (c), (d) and (e) keep their worktree, branch and record and are reported with the reason (`not-merged`, `dirty`, `branch <b> not on <source>`); the proof for (b) is CAP-157's, with the source and branch read by full ref (CAP-158); a gone w"
+covers = ["STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-155", "STEWRD-CAP-157", "STEWRD-CAP-158"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-5-workspace-clean-delete-removes-a-gone-or-landed-workspace-without-a-prompt-or-an-archive"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A workspace started from another branch is landed once its branch is on main"
+description = "`steward workspace status` and `clean` to judge it landed when its branch is on `origin/main`, whatever branch it was started from"
+verify = "it reads merged; `--delete` drops its worktree, branch and record with no artifact; `--merged-only` and the default `clean` leave a `.landed.txt` note"
+covers = ["STEWRD-CAP-106", "STEWRD-CAP-107", "STEWRD-CAP-157", "STEWRD-CAP-158"]
+after = ["13.5"]
+hitl = false
+risk = "low"
+v6_key = "13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A landed workspace that holds Tier-3 files deletes, and keeps the files"
+description = "`steward workspace clean --delete` to drop a workspace `status` reads as merged when only Tier-3 files stand in the way, keeping those files in the main checkout's shared store, and to name the real reason whenever it refuses"
+verify = "the file is moved to the same path in the main checkout (the first worktree `git worktree list` names, when it is a checkout), unchanged, and the worktree, branch and record are deleted with no tarball, note or tag; the deleted row names the main checkout the files went to; when any such file already exists in the main checkout, there is no main checkout, or the worktree is locked, nothing moves, "
+covers = ["STEWRD-CAP-106", "STEWRD-CAP-107", "STEWRD-CAP-108", "STEWRD-CAP-155", "STEWRD-CAP-157", "STEWRD-CAP-158"]
+after = ["13.6"]
+hitl = false
+risk = "low"
+v6_key = "13-7-a-landed-workspace-that-holds-tier-3-files-deletes-and-keeps-the-files"

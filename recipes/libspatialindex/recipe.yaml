@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.1.0"
+
+package:
+  name: libspatialindex
+  version: ${{ version }}
+
+source:
+  url: https://github.com/libspatialindex/libspatialindex/archive/${{ version }}.tar.gz
+  sha256: a04513cea04dd20ab2c9d153c14cc45692805ee496b30619103f7929f6fb81bf
+
+build:
+  number: 1
+  skip: win and vc<14
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - if: not win
+      then: make
+    - if: win
+      then: ninja
+  run_exports:
+    - ${{ pin_subpackage('libspatialindex', upper_bound='x.x.x') }}
+
+tests:
+  - script:
+      - if: not win
+        then: test -f ${PREFIX}/lib/libspatialindex_c${SHLIB_EXT}
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Extensible framework for robust spatial indexing
+  homepage: http://libspatialindex.github.io
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - hobu
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libspatialindex
+  cfe-upstream-registry: github
+  cfe-upstream-name: libspatialindex
+  cfe-purls:
+    - pkg:conda/libspatialindex@${{ version }}?channel=conda-forge
+    - pkg:github/libspatialindex@${{ version }}
+  cfe-upstream-repo: https://github.com/libspatialindex/libspatialindex
+  cfe-upstream-homepage: http://libspatialindex.github.io
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:31Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

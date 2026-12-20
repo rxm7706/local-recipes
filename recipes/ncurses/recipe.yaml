@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.6"
+  ncurses_libraries:
+    - libncurses
+    - libtinfo
+    - libform
+    - libmenu
+    - libpanel
+  ncurses_headers:
+    - curses.h
+    - cursesapp.h
+    - cursesf.h
+    - cursesm.h
+    - cursesp.h
+    - cursesw.h
+    - cursslk.h
+    - eti.h
+    - etip.h
+    - form.h
+    - menu.h
+    - ncurses.h
+    - ncurses_dll.h
+    - panel.h
+    - term.h
+    - term_entry.h
+    - termcap.h
+    - unctrl.h
+  ncurses_pc_files:
+    - form
+    - menu
+    - ncurses++
+    - ncurses
+    - panel
+    - tinfo
+
+package:
+  name: ncurses
+  version: ${{ version }}
+
+source:
+  url: https://invisible-island.net/archives/ncurses/ncurses-${{ version }}.tar.gz
+  sha256: 355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11
+
+build:
+  # A C++ compiler is needed so that the cursesapp.h file is installed,
+  # but the library does not need libstdc++/libc++
+  number: 1
+  skip: win
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - pkg-config
+    - make
+    - libtool
+    - coreutils
+    - if: build_platform != target_platform
+      then: ncurses
+  host:
+    # Need a separate host section so that ncurses doesn't remove -L$PREFIX/lib
+    - if: osx
+      then: libcxx
+    - if: linux
+      then: libgcc
+  run_exports:
+    - ${{ pin_subpackage('ncurses') }}
+  ignore_run_exports:
+    from_package:
+      - ${{ compiler('cxx') }}
+      - libcxx
+      - libgcc
+
+tests:
+  - requirements:
+      run:
+        - pkg-config
+    script:
+      - if: linux
+        then: for lib in libncurses libtinfo libform libmenu libpanel; do test ! -f ${PREFIX}/lib/${lib}.a && test ! -f ${PREFIX}/lib/${lib}w.a && test -f ${PREFIX}/lib/${lib}.so && test -f ${PREFIX}/lib/${lib}w.so || exit 1; done
+      - if: osx
+        then: for lib in libncurses libtinfo libform libmenu libpanel; do test ! -f ${PREFIX}/lib/${lib}.a && test ! -f ${PREFIX}/lib/${lib}w.a && test -f ${PREFIX}/lib/${lib}.dylib && test -f ${PREFIX}/lib/${lib}w.dylib || exit 1; done
+      - test -d ${PREFIX}/include/ncurses
+      - test -d ${PREFIX}/include/ncursesw
+      - for h in curses.h cursesapp.h cursesf.h cursesm.h cursesp.h cursesw.h cursslk.h eti.h etip.h form.h menu.h ncurses.h ncurses_dll.h panel.h term.h term_entry.h termcap.h unctrl.h; do test -L ${PREFIX}/include/ncurses/${h} && test -L ${PREFIX}/include/ncursesw/${h} && test -f ${PREFIX}/include/${h} || exit 1; done
+      - for pc in form menu "ncurses++" ncurses panel tinfo; do test -f ${PREFIX}/lib/pkgconfig/${pc}.pc && cat ${PREFIX}/lib/pkgconfig/${pc}.pc && test -f ${PREFIX}/lib/pkgconfig/${pc}w.pc && cat ${PREFIX}/lib/pkgconfig/${pc}w.pc || exit 1; done
+      - test -f $PREFIX/share/terminfo/78/xterm-256color
+      - pkg-config ncurses --libs
+      - pkg-config ncurses --libs | grep "^-L${PREFIX}/lib .*-lncurses -ltinfo$"
+      - pkg-config tinfo --libs | grep "^-L${PREFIX}/lib .*-ltinfo$"
+      - pkg-config ncursesw --libs | grep "^-L${PREFIX}/lib .*-lncursesw -ltinfow$"
+      - pkg-config tinfow --libs | grep "^-L${PREFIX}/lib .*-ltinfow$"
+
+about:
+  # See https://github.com/mirror/ncurses/blob/3ef920d65fb2d4046096131d868ae8d4bba79d46/package/debian/copyright
+  license: X11 AND BSD-3-Clause
+  license_file: COPYING
+  summary: Library for text-based user interfaces
+  description: |
+    The ncurses (new curses) library is a free software
+    emulation of curses in System V Release 4.0 (SVr4),
+    and more. It uses terminfo format, supports pads and
+    color and multiple highlights and forms characters and
+    function-key mapping, and has all the other SVr4-curses
+    enhancements over BSD curses. SVr4 curses is better
+    known today as X/Open Curses
+  homepage: http://www.gnu.org/software/ncurses/
+  repository: http://invisible-island.net/ncurses/
+  documentation: http://invisible-island.net/ncurses/NCURSES-Programming-HOWTO.html
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - fhoehle
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ncurses
+  cfe-upstream-registry: generic
+  cfe-upstream-name: ncurses
+  cfe-purls:
+    - pkg:conda/ncurses@${{ version }}?channel=conda-forge
+    - pkg:generic/ncurses@${{ version }}
+  cfe-upstream-repo: http://invisible-island.net/ncurses/
+  cfe-upstream-homepage: http://www.gnu.org/software/ncurses/
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ncurses-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:40:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

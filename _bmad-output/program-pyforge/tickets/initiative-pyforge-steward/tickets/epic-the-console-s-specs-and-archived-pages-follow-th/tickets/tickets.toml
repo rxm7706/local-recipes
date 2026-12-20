@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 77.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The console lists Tier-2 Specs and the archived Dreams"
+description = "`/console/specs/` to list the Specs that are live and `/console/archived/` to list only archived Dreams"
+verify = "both pages still return 200, `specs` names no legacy intake spec, and `archived` names no live Dream"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "77-1-the-console-lists-tier-2-specs-and-the-archived-dreams"

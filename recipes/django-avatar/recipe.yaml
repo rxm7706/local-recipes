@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-avatar
+  version: "10.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-avatar/django_avatar-${{ version }}.tar.gz
+  sha256: 6088c41f35767ad5907c5c65e13b1e3d0f132b7b9786c3ab98419b64ed7133c9
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=65.6.3
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=3.2
+    - pillow >=10.0.1
+    - django-appconf >=1.0.5
+    - dnspython >=2.3.0
+    # - Pillow >=10.0.1
+    # - Pillow >=10.0.1
+
+tests:
+  - python:
+      imports:
+        - avatar
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A Django app for handling user avatars
+  license: BSD-3-Clause AND BSD-4-Clause
+  license_file:
+    - LICENSE.txt
+    - avatar/templates/notification/avatar_updated/notice.html
+    - avatar/templates/notification/avatar_friend_updated/notice.html
+  homepage: https://github.com/jazzband/django-avatar
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mxr-conda
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-avatar
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-avatar
+  cfe-upstream-homepage: https://github.com/jazzband/django-avatar
+  cfe-import-names: [avatar]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-avatar-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:11:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

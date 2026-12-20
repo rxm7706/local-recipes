@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 17.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The local mirror is the source of truth"
+description = "`recipes/<feedstock>/` edited first and verified locally before anything is pushed upstream"
+verify = "the local mirror is edited first, verified with a real build, and only"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "17-1-the-local-mirror-is-the-source-of-truth"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every local recipe carries its internal metadata, stripped on push"
+description = "each local recipe to carry `cfe-*` internal metadata that never reaches an upstream PR"
+verify = "every local recipe carries it and SKILL.md step 8b strips it before push"
+covers = []
+after = ["17.1"]
+hitl = false
+risk = "low"
+v6_key = "17-2-every-local-recipe-carries-its-internal-metadata-stripped-on-push"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The recurring campaigns have a home and a record"
+description = "refresh (Track A/B), platform expansion and red-PR remediation to run as named, repeatable campaigns"
+verify = "each campaign has a named workflow spec and lands its evidence in that spec's own Worked"
+covers = []
+after = ["17.1"]
+hitl = false
+risk = "low"
+v6_key = "17-3-the-recurring-campaigns-have-a-home-and-a-record"

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.6.0"
+
+package:
+  name: testpath
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/testpath/testpath-${{ version }}.tar.gz
+  sha256: 2f1b97e6442c02681ebe01bd84f531028a7caea1af3825000f52345c30285e0f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2.0,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - testpath
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/testpath/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Test utilities for code working with files and commands
+  description: |
+    Test utilities for code working with files and commands
+  repository: https://github.com/jupyter/testpath
+  documentation: https://testpath.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - minrk
+    - takluyver
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: testpath
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: testpath
+  cfe-purls:
+    - pkg:conda/testpath@${{ version }}?channel=conda-forge
+    - pkg:pypi/testpath@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter/testpath
+  cfe-upstream-homepage: https://pypi.org/project/testpath/
+  cfe-import-names: [testpath]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/testpath-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.6.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:28:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:28:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:38:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

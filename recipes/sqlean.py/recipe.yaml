@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlean.py
+  version: "3.55.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/e2/b8/8d6533df01cad6060bc5df95763bdbcd79a5bbc5087ad98351178a5a3d21/sqlean_py-3.55.0.tar.gz
+  sha256: f674153c2319eade8b3df7de0382661b5c05c3cc701bfb12153cd148a07a7f33
+  patches:
+    - 0001-remove-sqlean-ipaddr-c-from-win.patch
+    - 0002-fix-constans-in-sqlean-time-c.patch
+
+build:
+  number: 0
+  script:
+    - if: win
+      then:
+        # this file is a glitch not-found HTML file in the source, so I had to
+        # replace it manually -- seems cleaner than a patch
+        - copy %RECIPE_DIR%\test_windirent.h sqlite\test_windirent.h
+    - python -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - sqlean
+      pip_check: true
+
+about:
+  homepage: https://github.com/nalgeon/sqlean.py
+  license: Zlib
+  license_file: LICENSE
+  summary: sqlite3 with extensions
+  repository: https://github.com/nalgeon/sqlean.py
+
+extra:
+  recipe-maintainers:
+    - anticorrelator
+    - axiomofjoy
+    - mikeldking
+    - RogerHYang
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlean.py
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlean.py
+  cfe-purls:
+    - pkg:conda/sqlean.py@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlean.py@${{ version }}
+  cfe-upstream-repo: https://github.com/nalgeon/sqlean.py
+  cfe-upstream-homepage: https://github.com/nalgeon/sqlean.py
+  cfe-import-names: [sqlean]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlean.py-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:17:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

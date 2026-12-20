@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.4.0"
+
+package:
+  name: mkl_fft
+  version: ${{ version }}
+
+source:
+  url: https://github.com/IntelPython/mkl_fft/archive/${{ version }}.tar.gz
+  sha256: 1746a3f928c00bce5c969f00a1749c72b515498d17484287bc74dadb4d46dec5
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - meson-python >=0.13.0
+    - cmake
+    - ninja
+    - python
+    - if: match(python, ">=3.14")
+      then: python-gil
+    - pip
+    - mkl-devel
+    - cython
+    - numpy
+    - wheel  >=0.41.3
+  run:
+    - python
+    - if: match(python, ">=3.14")
+      then: python-gil
+    - ${{ pin_compatible('mkl') }}
+    - numpy
+  ignore_run_exports:
+    by_name:
+      - blas
+
+tests:
+  - python:
+      imports:
+        - mkl_fft
+        - mkl_fft.interfaces
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - pytest
+        - scipy >=1.10
+        - mkl-service
+    script:
+      - pytest -v --pyargs mkl_fft
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  description: Supports in-place and out-of-place, 1D and ND complex FFT on arrays of single and double precision with arbitrary memory layout, so long as array strides are multiples of its itemsize.
+  summary: NumPy-based implementation of Fast Fourier Transform using Intel® oneAPI Math Kernel Library (OneMKL)
+  homepage: http://github.com/IntelPython/mkl_fft
+
+extra:
+  recipe-maintainers:
+    - ekomarova
+    - vtavana
+    - xaleryb
+    - jharlow-intel
+    - ndgrigorian
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkl_fft
+  cfe-upstream-registry: github
+  cfe-upstream-name: mkl_fft
+  cfe-purls:
+    - pkg:conda/mkl_fft@${{ version }}?channel=conda-forge
+    - pkg:github/mkl_fft@${{ version }}
+  cfe-upstream-repo: https://github.com/IntelPython/mkl_fft
+  cfe-upstream-homepage: http://github.com/IntelPython/mkl_fft
+  cfe-import-names: [mkl_fft, mkl_fft.interfaces]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mkl_fft-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:03:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

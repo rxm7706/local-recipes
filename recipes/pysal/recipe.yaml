@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.7"
+  python_min: "3.12"
+
+package:
+  name: pysal
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pysal/pysal-${{ version }}.tar.gz
+  sha256: 6cf0988412c2ac6441f08dc1ce6c2c28a58875eee6fd970b71cb689a9414d843
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }}
+    - lazy-loader >=0.3
+    - beautifulsoup4 >=4.10
+    - geopandas >=0.10.0
+    - numpy >=1.22
+    - packaging >=22
+    - pandas >=1.4
+    - platformdirs >=2.0.2
+    - requests >=2.27
+    - scipy >=1.8
+    - shapely >=2.0.1
+    - scikit-learn >=1.1
+    - libpysal >=4.15.0
+    - access >=1.1.10.post3
+    - esda >=2.10.0
+    - giddy >=2.3.8
+    - inequality >=1.1.2
+    - pointpats >=2.6.0
+    - segregation >=2.5.5
+    - spaghetti >=1.7.6
+    - mgwr >=2.2.1
+    - momepy >=1.0.0
+    - spglm >=1.1.0
+    - spint >=1.1.0
+    - spml >=0.2.2
+    - spreg >=1.9.0
+    - tobler >=0.14.0
+    - mapclassify >=2.10.0
+    - splot >=1.1.7
+    - spopt >=0.7.0
+
+tests:
+  - python:
+      imports:
+        - pysal
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pysal/pysal/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Meta Package for PySAL - A library of spatial analysis functions
+  description: |
+    Meta Package for PySAL - A library of spatial analysis functions
+  repository: https://github.com/pysal/pysal
+
+extra:
+  recipe-maintainers:
+    - knaaptime
+    - martinfleis
+    - jGaboardi
+    - sjsrey
+    - ocefpaf
+    - mariusvniekerk
+    - marcelotrevisani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysal
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pysal
+  cfe-purls:
+    - pkg:conda/pysal@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysal@${{ version }}
+  cfe-upstream-repo: https://github.com/pysal/pysal
+  cfe-upstream-homepage: https://github.com/pysal/pysal/
+  cfe-import-names: [pysal]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pysal-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-26.7
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T04:01:38Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:01:38Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-08-18T04:01:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

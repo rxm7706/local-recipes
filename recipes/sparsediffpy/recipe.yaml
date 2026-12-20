@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.10.0"
+
+package:
+  name: sparsediffpy
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/55/82/11c9f36fbc104c25154d2e2997a8a01d510f944c3479c84ea07127d9ae30/sparsediffpy-0.10.0.tar.gz
+  sha256: e280265afe56d9398ef0fd8eb3d58682d90a34e455150cf1146d588f8bc60b15
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - libcblas
+    - python ${{ python_min }}.*
+    - pip
+    - scikit-build-core >=0.10
+    - numpy >=2.0.0
+  run:
+    - scipy
+    - python >=${{ python_min }}
+    - numpy >=2.0.0
+
+tests:
+  - python:
+      imports:
+        - sparsediffpy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/sparsediffpy/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python bindings for SparseDiffEngine algorithmic differentiation
+  description: |
+    Python bindings for SparseDiffEngine algorithmic differentiation
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sparsediffpy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sparsediffpy
+  cfe-purls:
+    - pkg:conda/sparsediffpy@${{ version }}?channel=conda-forge
+    - pkg:pypi/sparsediffpy@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/sparsediffpy/
+  cfe-upstream-homepage: https://pypi.org/project/sparsediffpy/
+  cfe-import-names: [sparsediffpy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:20:02Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T17:47:33Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:16:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +libcblas; run +scipy; run pin numpy (numpy >=2.0.0 vs numpy >=2))
+####

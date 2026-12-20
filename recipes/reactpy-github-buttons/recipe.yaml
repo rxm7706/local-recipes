@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: reactpy-github-buttons
+  version: 0.0.14
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/reactpy_github_buttons-${{ version }}.tar.gz
+  sha256: 109faa217c5b11844a6c69d042a7ee2105fcbbfc3ad44eba6d2c173b31036cb0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.10,<4.0
+    - poetry-core
+    - pip
+  run:
+    - python >=3.10,<4.0
+    - reactpy >=1.0.2,<2.0.0
+
+tests:
+  - python:
+      imports:
+        - reactpy_github_buttons
+      pip_check: true
+
+about:
+  summary: ReactPy wrapper for react-github-btn
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/stevej2608/reactpy-github-buttons
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: reactpy-github-buttons
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: reactpy-github-buttons
+  cfe-purls:
+    - pkg:conda/reactpy-github-buttons@${{ version }}?channel=conda-forge
+    - pkg:pypi/reactpy-github-buttons@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/stevej2608/reactpy-github-buttons
+  cfe-import-names: [reactpy_github_buttons]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

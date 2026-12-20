@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.21.7"
+
+package:
+  name: blosc
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Blosc/c-blosc/archive/v${{ version }}.tar.gz
+  sha256: 3c81252accfeeabd236fa219a8bf564c4feed9feb7a3291c227b03a00adb976f
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - cmake
+    - if: unix
+      then: make
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - lz4-c
+    - snappy
+    - zlib
+    - zstd
+  run_exports:
+    - ${{ pin_subpackage('blosc') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -e $PREFIX/include/blosc.h
+      - if: unix
+        then: test -e $PREFIX/include/blosc-export.h
+      - if: unix
+        then: test ! -e $PREFIX/lib/libblosc.a
+      - if: unix
+        then: test -e $PREFIX/lib/libblosc${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_INC%\\blosc.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_INC%\\blosc-export.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_BIN%\\blosc.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\blosc.lib exit 1
+      - if: win
+        then: if exist %LIBRARY_LIB%\\libblosc.lib exit 1
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A blocking, shuffling and loss-less compression library that can be faster than `memcpy()`
+  homepage: https://github.com/Blosc/c-blosc
+
+extra:
+  recipe-maintainers:
+    - FrancescElies
+    - jakirkham
+    - hmaarrfk
+    - zklaus
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: blosc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: blosc
+  cfe-purls:
+    - pkg:conda/blosc@${{ version }}?channel=conda-forge
+    - pkg:pypi/blosc@${{ version }}
+  cfe-upstream-repo: https://github.com/Blosc/c-blosc
+  cfe-upstream-homepage: https://github.com/Blosc/c-blosc
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/blosc-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T10:08:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:07:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.21.6 -> 1.21.7; maintainers added: rxm7706
+####

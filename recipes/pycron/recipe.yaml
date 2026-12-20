@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.3.0"
+
+package:
+  name: pycron
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/6a/bf/dc33987a3275ad7c9f7785d14bd5e9e58cd396e62ac15b6822576ffbeeb5/pycron-3.3.0.tar.gz
+  sha256: 877017822a65b949713b4746dcd3a3ff5bbd8b26db55e20e472dc191ea539d69
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - uv-dynamic-versioning
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pycron
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/kipe/pycron
+  license: MIT
+  license_file: LICENSE
+  summary: Simple cron-like parser, which determines if current datetime matches conditions.
+  description: |
+    Simple cron-like parser, which determines if current datetime matches conditions.
+  repository: https://github.com/kipe/pycron
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pycron
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pycron
+  cfe-purls:
+    - pkg:conda/pycron@${{ version }}?channel=conda-forge
+    - pkg:pypi/pycron@${{ version }}
+  cfe-upstream-repo: https://github.com/kipe/pycron
+  cfe-upstream-homepage: https://github.com/kipe/pycron
+  cfe-import-names: [pycron]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pycron-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:10Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:19:04Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:22:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatchling +uv-dynamic-versioning -poetry-core)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatchling +uv-dynamic-versioning -poetry-core)
+####

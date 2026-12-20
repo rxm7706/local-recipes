@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "local-recipes-docs-site",
+  "private": true,
+  "type": "module",
+  "description": "Diátaxis shelf site for local-recipes (Astro + Starlight)",
+  "license": "MIT",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "fix-links": "node scripts/fix-doc-links.js",
+    "preview": "astro preview",
+    "validate-links": "node scripts/validate-doc-links.js",
+    "validate-sidebar": "node scripts/validate-sidebar-order.js"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/starlight": "^0.42.1",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/archivo": "^5.3.0",
+    "@fontsource/big-shoulders-display": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "astro": "^7.2.8",
+    "sharp": "^0.35.4",
+    "unist-util-visit": "^5.1.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": "24.22.3"
+  }
+}

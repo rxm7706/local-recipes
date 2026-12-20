@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-telemetry
+  version: "0.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kedro-telemetry/kedro_telemetry-${{ version }}.tar.gz
+  sha256: 82cd16aae61b33ebc92f1d7202d1b333edb8abcc0985710b0552d1dc4d745f6a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - kedro >=0.18.0
+    - requests >=2.20,<3.0
+    - appdirs >=1.4.4
+    - tomli-w
+
+tests:
+  - python:
+      imports:
+        - kedro_telemetry
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Kedro-Telemetry is a plugin that gathers anonymised and aggregated usage analytics to help the Kedro team understand how Kedro is used and prioritise improvements to the product accordingly.
+  license: Apache-2.0
+  license_file: LICENSE.md
+  homepage: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-telemetry
+  repository: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-telemetry
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - zaigner
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-telemetry
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-telemetry
+  cfe-upstream-homepage: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-telemetry
+  cfe-import-names: [kedro_telemetry]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-telemetry-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:43:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

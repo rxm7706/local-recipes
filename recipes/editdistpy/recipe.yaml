@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.0"
+
+package:
+  name: editdistpy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/editdistpy/editdistpy-${{ version }}.tar.gz
+  sha256: 6cd95c61687a2681b11e28c914a90c2d73a771dea3d38473dc94cc8c64563ed1
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - pip
+    - setuptools >=82.0.0
+    - cython >=3.2.4
+    - packaging >=26.0
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - editdistpy
+        - editdistpy.levenshtein
+        - editdistpy.damerau_osa
+      pip_check: true
+
+about:
+  summary: Fast Levenshtein and Damerau optimal string alignment algorithms.
+  description: |
+    editdistpy is a fast implementation of the Levenshtein and Damerau
+    optimal string alignment (OSA) edit distance algorithms, written as a
+    Cython/C++ extension. It is used by symspellpy for spelling correction.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/mammothb/editdistpy
+  repository: https://github.com/mammothb/editdistpy
+
+extra:
+  recipe-maintainers:
+    - jm-rivera
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: editdistpy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: editdistpy
+  cfe-purls:
+    - pkg:conda/editdistpy@${{ version }}?channel=conda-forge
+    - pkg:pypi/editdistpy@${{ version }}
+  cfe-upstream-repo: https://github.com/mammothb/editdistpy
+  cfe-upstream-homepage: https://github.com/mammothb/editdistpy
+  cfe-import-names: [editdistpy, editdistpy.levenshtein, editdistpy.damerau_osa]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

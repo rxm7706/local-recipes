@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 2026.4
+  headers_version: 1.4.363.0
+
+# The SPIRV-Headers revision pinned by v${{  version  }}'s DEPS.
+
+package:
+  name: spirv-tools-split
+  version: "${{  version  }}"
+
+source:
+  url: https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/v${{  version  }}.zip
+  sha256: c2399673510cfaa515e9197db18c2ae5860925f497ad8735c93f00f931c41cbd
+  patches:
+    - 0001-Get-package-version-and-description-from-conda-build.patch
+    # Export the C++ API with dllexport/dllimport instead of
+    # CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS. Not upstream yet, see
+    # https://github.com/KhronosGroup/SPIRV-Tools/issues/3909
+    - 0002-Export-the-CXX-API-of-the-shared-libraries.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{  compiler('cxx')  }}
+    - ${{  stdlib('c')  }}
+    - cmake
+    - if: unix
+      then: make
+    - if: win
+      then: ninja
+    - python >=3
+  host:
+    - spirv-headers ${{  headers_version  }}
+
+outputs:
+  - name: spirv-tools
+    script:
+      - if: unix
+        then: install.sh
+      - if: win
+        then: install.bat
+    build:
+      run_exports:
+        # They seem to be using calver, so their version numbers are not very informative
+        # But we expect these to be rather stable
+        # so lets try 'x' https://github.com/conda-forge/spirv-tools-feedstock/issues/3
+        - ${{  pin_subpackage('spirv-tools', 'x')  }}
+    requirements:
+      build:
+        - ${{  compiler('cxx')  }}
+        - ${{  stdlib('c')  }}
+        - cmake
+      host:
+        - spirv-headers ${{  headers_version  }}
+      run_constrained:
+        - ${{  pin_compatible('spirv-headers', upper_bound="x.x.x.x")  }}
+    test:
+      requires:
+        - ${{  compiler('cxx')  }}
+        - ${{  stdlib('c')  }}
+        - cmake
+        - ninja
+      files:
+        - test/CMakeLists.txt
+        - test/main.cpp
+        - test/compute.spvasm
+      commands:
+        - spirv-as -h
+        # Run the optimizer through the command line tools
+        - spirv-as test/compute.spvasm -o compute.spv
+        - spirv-val compute.spv
+        - spirv-opt --strip-debug compute.spv -o stripped.spv
+        - spirv-opt -O compute.spv -o optimized.spv
+        - spirv-val optimized.spv
+        - if: unix
+          then: test ! -e ${PREFIX}/include/spirv-tools-private
+        - if: win
+          then: if exist %LIBRARY_INC%\spirv-tools-private exit 1
+        # MSVC single-config generators default to a Debug build, whose debug C++
+        # runtime and STL layouts are not ABI compatible with the Release DLLs.
+        - cmake -G Ninja -S test -B test-build -DCMAKE_BUILD_TYPE=Release
+        - cmake --build test-build
+        - if: unix
+          then: ./test-build/test-spirv-tools
+        - if: win
+          then: test-build\\test-spirv-tools.exe
+
+  - name: spirv-tools-internal
+    script:
+      - if: unix
+        then: install_internal.sh
+      - if: win
+        then: install_internal.bat
+    build:
+      run_exports:
+        - ${{  pin_subpackage('spirv-tools', upper_bound="x.x")  }}
+    requirements:
+      build:
+        - cmake
+      host:
+        - ${{  pin_subpackage('spirv-tools', exact=true)  }}
+        - spirv-headers ${{  headers_version  }}
+      run:
+        - ${{  pin_subpackage('spirv-tools', exact=true)  }}
+        - ${{  pin_compatible('spirv-headers', upper_bound="x.x.x.x")  }}
+    test:
+      requires:
+        - ${{  compiler('cxx')  }}
+        - ${{  stdlib('c')  }}
+        - cmake
+        - ninja
+      files:
+        - test-internal/CMakeLists.txt
+        - test-internal/main.cpp
+      commands:
+        - if: unix
+          then: test -f ${PREFIX}/include/spirv-tools-private/source/opt/build_module.h
+        - if: win
+          then: if not exist %LIBRARY_INC%\spirv-tools-private\source\opt\build_module.h exit 1
+        - cmake -G Ninja -S test-internal -B test-build -DCMAKE_BUILD_TYPE=Release
+        - cmake --build test-build
+        - if: unix
+          then: ./test-build/test-spirv-tools-internal
+        - if: win
+          then: test-build\\test-spirv-tools-internal.exe
+
+about:
+  homepage: https://github.com/KhronosGroup/SPIRV-Tools
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: The SPIR-V Tools project provides an API and commands for processing SPIR-V modules.
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: spirv-tools
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/spirv-tools-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:17:15Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  feedstock-name: spirv-tools
+  recipe-maintainers:
+    - oleksandr-pavlyk
+    - ZzEeKkAa
+    - isuruf
+    - hmaarrfk
+    - JarrettSJohnson
+    # baszalmstra is insterested in helping windows failures
+    - baszalmstra

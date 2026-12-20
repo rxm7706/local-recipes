@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's package and the repo tooling it owns close their open deferrals"
+description = "every open medium and low row on Mason's package and the repo tooling it owns fixed where it sits"
+verify = "`environment lock` exits 1 after a failed solve, `--format json` prints a JSON error envelope, the conda-lock check engine never blames the user's lockfile for a temp-copy failure, the config-file meta-guard catches `yaml.unsafe_load`, and the CFE-rebuild guard opens the brief it certifies and walks no history when no slice has one"
+covers = ["MASON-CAP-4", "MASON-CAP-5", "MASON-CAP-7", "MASON-CAP-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CFE, its failure catalog and the closed rebuild campaign's records close their open deferrals"
+description = "every open medium and low row on conda-forge-expert, its failure catalog and the closed CFE-rebuild campaign's records fixed where it sits"
+verify = "the failure catalog's signatures diagnose, it carries `schema_version: 1`, its check resolves every spelling of a check code and tells drift from a broken generator by exit code, the cheatsheet names `test-ci`, and the campaign's resume header says the campaign is closed"
+covers = ["MASON-CAP-14", "MASON-CAP-17", "MASON-CAP-19", "MASON-CAP-21", "MASON-CAP-22", "MASON-CAP-23", "MASON-CAP-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals"

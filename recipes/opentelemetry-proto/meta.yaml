@@ -1,0 +1,47 @@
+{% set name = "opentelemetry-proto" %}
+{% set version = "1.46.1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: a7548cab4c5211b75ca87f8cc8a49dff19d2f70785fd7074833604401e5b4234
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - hatchling
+  run:
+    - python >={{ python_min }}
+    - protobuf <8.0,>=5.0
+
+test:
+  imports:
+    - opentelemetry
+    - opentelemetry.proto
+  commands:
+    - pip check
+  requires:
+    - python {{ python_min }}
+    - pip
+
+about:
+  home: https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-proto
+  summary: OpenTelemetry Python Proto
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - pb01ka
+    - mparry
+    - rxm7706
+    - mariusvniekerk

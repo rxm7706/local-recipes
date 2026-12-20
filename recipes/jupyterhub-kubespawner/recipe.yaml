@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jupyterhub-kubespawner
+  version: 7.2.1
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 8f4527b28c2f58ad80178fdcd5fb02461c51aee71300ffe0f7f39785c7def3c5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - escapism
+    - jinja2
+    - jupyterhub >=4.0.0
+    - kubernetes_asyncio >=24.2.3
+    - python-slugify
+    - pyyaml
+    - traitlets
+    - urllib3
+
+tests:
+  - python:
+      imports:
+        - kubespawner
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Kubernetes spawner for JupyterHub
+  homepage: https://github.com/jupyterhub/kubespawner
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: jupyterhub-kubespawner
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterhub-kubespawner-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:40:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - consideratio
+    - dhirschfeld
+    - manics

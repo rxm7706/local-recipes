@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lzstring
+  version: "1.0.4"
+  sha256: 1afa61e598193fbcc211e0899f09a9679e33f9102bccc37fbfda0b7fef4d9ea2
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+  patches:
+    - python312.patch
+
+build:
+  number: 1003
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - future
+
+tests:
+  - python:
+      imports:
+        - lzstring
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  summary: lz-string for python
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/gkovacs/lz-string-python
+
+extra:
+  recipe-maintainers:
+    - ewels
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lzstring
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lzstring
+  cfe-purls:
+    - pkg:conda/lzstring@${{ version }}?channel=conda-forge
+    - pkg:pypi/lzstring@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/gkovacs/lz-string-python
+  cfe-import-names: [lzstring]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:31Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

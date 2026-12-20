@@ -1,0 +1,326 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.12.1"
+  build_num: "6"
+  version_major: "3"
+  version_minor: "12"
+  blas_major: "2"
+  blas_minor: "build_num + (version_minor|int - 8) * 100"
+  version_p0: "3.12.0"
+  library: ""
+
+# if build_num is reset to 0 (for new version), update increment for blas_minor below
+# blas_major denotes major infrastructural change to how blas is managed
+# make sure we do not create colliding version strings of output "blas"
+# for builds across lapack-versions within the same blas_major
+# 3.9 -> +100, 3.10 -> +200, 3.11 -> +300, 3.12 -> +400
+
+# {% if unix %}
+# {% else %}
+# {% set library = "Library/" %}
+# {% endif %}
+
+recipe:
+  name: blas-split
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Reference-LAPACK/lapack/archive/v${{ version }}.tar.gz
+  sha256: 2ca6407a001a474d4d4d35f3a61550156050c48016d949f0da0529c0aa052422
+  patches:
+    # Avoid setting current_version and compatibility_version
+    - patches/0001-Avoid-setting-current_version-and-compatibility_vers.patch
+    # make symbol RowMajorStrg visible through DLL boundary
+    - patches/0002-add-DLL-import-export-machinery-for-RowMajorStrg.patch
+    # Use MSVC complex types instead of C99
+    - patches/0003-Implement-MSVC-complex-types.patch
+    - patches/gh1093.patch
+    - patches/gh1094.patch
+    - patches/gh1099.patch
+
+build:
+  number: ${{ build_num }}
+
+# requirements:
+#   build:
+#     - ${{ stdlib("c") }}
+#     - ${{ compiler("c") }}
+#     - ${{ compiler("fortran") }}
+#     - cmake
+#     - make                              # [unix]
+#     - ninja                             # [win]
+#     - m2-sed                            # [win]
+
+outputs:
+  - package:
+      name: libblas
+    build:
+      string: ${{ build_num }}_h${{ hash }}_netlib
+#       track_features:
+        # netlib variants must have at least 1 more feature
+        # than all variants of non-netlib blas implementations
+#         - blas_netlib
+#         - blas_netlib_2
+      files:
+        - ${{ library }}lib/pkgconfig/blas.pc
+        - lib/libblas.so                          # [linux]
+        - lib/libblas.so.${{ version_major }}      # [linux]
+        - lib/libblas.so.${{ version_p0 }}         # [linux]
+        - lib/libblas.dylib                       # [osx]
+        - lib/libblas.${{ version_major }}.dylib   # [osx]
+        - lib/libblas.${{ version_p0 }}.dylib      # [osx]
+        - Library/bin/libblas.dll                 # [win]
+        - Library/lib/blas.lib                    # [win]
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage("libblas", upper_bound="x") }}
+      build:
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+      run_constraints:
+        - blas * netlib
+tests:
+
+  #     build:
+  #       string: ${{ build_num }}_h${{ hash }}_netlib
+  #       track_features:
+  #       run_exports:
+  #     requirements:
+  #       build:
+  #       host:
+  #       run:
+  #       run_constrained:
+  #     files:
+  #     test:
+
+  #     build:
+  #       string: ${{ build_num }}_h${{ hash }}_netlib
+  #       track_features:
+  #       run_exports:
+  #     requirements:
+  #       build:
+  #       host:
+  #       run:
+  #     files:
+  #     test:
+
+  #     build:
+  #       string: ${{ build_num }}_h${{ hash }}_netlib
+  #       track_features:
+  #       run_exports:
+  #     requirements:
+  #       build:
+  #       host:
+  #       run:
+  #     files:
+  #     test:
+
+  #     build:
+  #       string: ${{ build_num }}_h${{ hash }}_netlib
+  #       track_features:
+  #       run_exports:
+  #     requirements:
+  #       build:
+  #       host:
+  #       run:
+  #     files:
+  #     test:
+
+  #     build:
+  #       string: ${{ build_num }}_netlib
+  #       track_features:
+  #     requirements:
+  #       run:
+  #     test:
+
+    # For conda-forge blas selector, see also blas-feedstock
+  #     version: "${{ blas_major }}.${{ blas_minor }}"
+  #     build:
+  #       string: netlib
+  #       track_features:
+  #     requirements:
+  #     test:
+  #       files:
+  #       requires:
+  #         {% for each_lib in ['blas', 'cblas', 'lapack', 'lapacke'] %}
+  #         {% endfor %}
+
+    # For compatiblity (see #33)
+  #     build:
+  #       string: ${{ build_num }}_netlib
+  #     requirements:
+  #       run:
+  #     test:
+
+    - script:
+        - echo "no need to revalidate files specification"
+        # name: libtmglib
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("libtmglib", upper_bound="x") }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - ${{ pin_subpackage("libblas", exact=True) }}
+        - ${{ pin_subpackage("liblapack", exact=True) }}
+        - libblas ${{ version }}
+        - liblapack ${{ version }}
+        - blas * netlib
+        - lib/libtmglib.so                          # [linux]
+        - lib/libtmglib.so.${{ version_major }}      # [linux]
+        - lib/libtmglib.so.${{ version_p0 }}         # [linux]
+        - lib/libtmglib.dylib                       # [osx]
+        - lib/libtmglib.${{ version_major }}.dylib   # [osx]
+        - lib/libtmglib.${{ version_p0 }}.dylib      # [osx]
+        - Library/bin/libtmglib.dll                 # [win]
+        - Library/lib/tmglib.lib                    # [win]
+        - echo "no need to revalidate files specification"
+        # name: libcblas
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("libcblas", upper_bound="x") }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - ${{ pin_subpackage("libblas", exact=True) }}
+        - libblas ${{ version }}
+        - ${{ library }}include/cblas*.h
+        - ${{ library }}lib/pkgconfig/cblas.pc
+        - ${{ library }}lib/cmake/cblas-${{ version_p0 }}/*.cmake
+        - lib/libcblas.so                          # [linux]
+        - lib/libcblas.so.${{ version_major }}      # [linux]
+        - lib/libcblas.so.${{ version_p0 }}         # [linux]
+        - lib/libcblas.dylib                       # [osx]
+        - lib/libcblas.${{ version_major }}.dylib   # [osx]
+        - lib/libcblas.${{ version_p0 }}.dylib      # [osx]
+        - Library/bin/libcblas.dll                 # [win]
+        - Library/lib/cblas.lib                    # [win]
+        - echo "no need to revalidate files specification"
+        # name: liblapack
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("liblapack", upper_bound="x") }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - ${{ pin_subpackage("libblas", exact=True) }}
+        - libblas ${{ version }}
+        - ${{ library }}lib/pkgconfig/lapack.pc
+        - ${{ library }}lib/cmake/lapack-${{ version_p0 }}/*.cmake
+        - lib/liblapack.so                          # [linux]
+        - lib/liblapack.so.${{ version_major }}      # [linux]
+        - lib/liblapack.so.${{ version_p0 }}         # [linux]
+        - lib/liblapack.dylib                       # [osx]
+        - lib/liblapack.${{ version_major }}.dylib   # [osx]
+        - lib/liblapack.${{ version_p0 }}.dylib      # [osx]
+        - Library/bin/liblapack.dll                 # [win]
+        - Library/lib/lapack.lib                    # [win]
+        - echo "no need to revalidate files specification"
+        # name: liblapacke
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("liblapacke", upper_bound="x") }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - ${{ pin_subpackage("liblapack", exact=True) }}
+        - libblas    ${{ version }}
+        - libcblas   ${{ version }}
+        - liblapack  ${{ version }}
+        - ${{ library }}include/lapack*.h
+        - ${{ library }}lib/pkgconfig/lapacke.pc
+        - ${{ library }}lib/cmake/lapacke-${{ version_p0 }}/*.cmake
+        - lib/liblapacke.so                          # [linux]
+        - lib/liblapacke.so.${{ version_major }}      # [linux]
+        - lib/liblapacke.so.${{ version_p0 }}         # [linux]
+        - lib/liblapacke.dylib                       # [osx]
+        - lib/liblapacke.${{ version_major }}.dylib   # [osx]
+        - lib/liblapacke.${{ version_p0 }}.dylib      # [osx]
+        - Library/bin/liblapacke.dll                 # [win]
+        - Library/lib/lapacke.lib                    # [win]
+        - echo "no need to revalidate files specification"
+        # name: blas-devel
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("libblas", exact=True) }}
+        - ${{ pin_subpackage("libcblas", exact=True) }}
+        - ${{ pin_subpackage("liblapack", exact=True) }}
+        - ${{ pin_subpackage("liblapacke", exact=True) }}
+        - echo "pure meta-package"
+        # name: blas
+        - blas_netlib
+        - blas_netlib_2
+        - ${{ pin_subpackage("liblapack", exact=True) }}
+        - ${{ pin_subpackage("liblapacke", exact=True) }}
+        - ${{ pin_subpackage("libcblas", exact=True) }}
+        - ${{ pin_subpackage("libblas", exact=True) }}
+        - ${{ pin_subpackage("blas-devel", exact=True) }}
+        - ${{ pin_subpackage("libtmglib", exact=True) }}
+        - CMakeLists.txt
+        - test_cblas_lapacke.c
+        - test_lapack.f90
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - cmake
+        - ninja
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.so                          # [linux]
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.so.${{ version_major }}      # [linux]
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.so.${{ version_p0 }}         # [linux]
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.dylib                       # [osx]
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.${{ version_major }}.dylib   # [osx]
+#        - test -f $PREFIX/lib/lib${{ each_lib }}.${{ version_p0 }}.dylib      # [osx]
+#        - test -f $PREFIX/lib/pkgconfig/${{ each_lib }}.pc                   # [unix]
+#        - if not exist %LIBRARY_LIB%\pkgconfig\${{ each_lib }}.pc exit 1     # [win]
+#        - if not exist %LIBRARY_LIB%\${{ each_lib }}.lib exit 1              # [win]
+#        - if not exist %LIBRARY_BIN%\lib${{ each_lib }}.dll exit 1           # [win]
+        - cmake -S . -B consumer-build -G Ninja
+        - cmake --build consumer-build --config Release
+        - ctest --test-dir consumer-build --output-on-failure
+        # name: lapack
+        - liblapack ${{ version }}
+        - echo "pure meta-package"
+about:
+  homepage: http://www.netlib.org/lapack
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Linear Algebra PACKage
+
+extra:
+  feedstock-name: lapack
+  recipe-maintainers:
+    - jakirkham
+    - isuruf
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: blas-split
+  cfe-upstream-registry: github
+  cfe-upstream-name: lapack
+  cfe-purls:
+    - pkg:conda/blas-split@${{ version }}?channel=conda-forge
+    - pkg:github/lapack@${{ version }}
+  cfe-upstream-repo: https://github.com/Reference-LAPACK/lapack
+  cfe-upstream-homepage: http://www.netlib.org/lapack
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lapack-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:22:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

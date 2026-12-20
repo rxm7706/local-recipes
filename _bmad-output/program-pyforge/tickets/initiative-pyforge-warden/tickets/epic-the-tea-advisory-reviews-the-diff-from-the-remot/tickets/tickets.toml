@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The TEA advisory diffs from the remote-tracking ref"
+description = "it passes `--base refs/remotes/origin/main`, so TEA's `<base>...HEAD` diff reads the remote past a local branch or tag named `origin/main`"
+verify = "it passes `--base refs/remotes/origin/main`, so TEA's `<base>...HEAD` diff reads the remote past a local branch or tag named `origin/main`"
+covers = ["WARDEN-CAP-23", "WARDEN-REQ-50"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-1-the-tea-advisory-diffs-from-the-remote-tracking-ref"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A TEA skip on a missing ref reaches the report"
+description = "a TEA run that started and then skipped, such as one whose base ref is missing, to say so in the report"
+verify = "the report's `advisory` carries one `tea-test-review` record that names the skip and its `skipped_reason` (`tea-test-review exited 2 -- verdict not trusted`), with no score and no recommendation, and a run with TEA not enabled carries no TEA record"
+covers = ["WARDEN-CAP-23", "WARDEN-REQ-50"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "13-2-a-tea-skip-on-a-missing-ref-reaches-the-report"

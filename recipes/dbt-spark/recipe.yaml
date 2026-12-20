@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dbt-spark
+  version: "1.11.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/dbt-spark/dbt_spark-${{ version }}.tar.gz
+  sha256: ea2bdafc5c528b78026868a509aebe69fa5f154dd3adc652b4795e8dfeb53c25
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - pyhive >=0.7.0,<0.8.0
+    - dbt-adapters >=1.24.1,<2.0
+    - dbt-common >=1.10,<2.0
+    - sqlparams >=3.0.0
+    - thrift >=0.13.0
+    - pyspark >=3.0.0,<4.0.0
+    - sqlparse >=0.4.2  # not directly required, pinned by Snyk to avoid a vulnerability
+    - dbt-core >=1.8.0rc1,<2.0
+
+tests:
+  - python:
+      imports:
+        - dbt
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: The Apache Spark adapter plugin for dbt
+  license: Apache-2.0
+  license_file: License.md
+  homepage: https://github.com/dbt-labs/dbt-spark
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - monaldoj
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dbt-spark
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dbt-spark
+  cfe-upstream-homepage: https://github.com/dbt-labs/dbt-spark
+  cfe-import-names: [dbt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dbt-spark-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:43:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The rebuild guard reads a SHA field whatever type YAML gives it"
+description = "the CFE-rebuild guard to read a SHA the same way whether YAML loaded it as a string or a number"
+verify = "see the plan's criteria"
+covers = ["MASON-CAP-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-1-the-rebuild-guard-reads-a-sha-field-whatever-type-yaml-gives-it"

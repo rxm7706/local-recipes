@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: Flask-Cors
+  pname: flask_cors
+  version: 4.0.0
+
+package:
+  name: ${{ pname|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: f268522fcb2f73e2ecdde1ef45e2fd5c71cc48fe03cffb4b441c6d1b40684eb0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - setuptools
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+    - flask >=0.9
+    - six
+
+tests:
+  - python:
+      imports:
+        - flask_cors
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Cross Origin Resource Sharing ( CORS ) support for Flask
+  description: |
+    A Flask extension for handling Cross Origin Resource Sharing (CORS), making cross-origin AJAX possible.
+  homepage: https://github.com/corydolphin/flask-cors
+  repository: https://github.com/corydolphin/flask-cors
+  documentation: http://flask-cors.corydolphin.com/en/latest/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: flask_cors
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flask_cors-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:27:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - knaaptime

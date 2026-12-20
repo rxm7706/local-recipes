@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.0.2"
+
+package:
+  name: isort
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/isort/isort-${{ version }}.tar.gz
+  sha256: d2298980ce44350f11d9d24c8150eaef1883431ec203dddbb4e9b5c3ceb54c70
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+
+    - importlib-metadata
+    - mypy-extensions
+tests:
+  - python:
+      imports:
+        - isort
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pycqa.github.io/isort/index.html
+  license: MIT
+  license_file: LICENSE
+  summary: A Python utility / library to sort Python imports.
+  description: |
+    A Python utility / library to sort Python imports.
+  repository: https://github.com/PyCQA/isort
+  documentation: https://pycqa.github.io/isort/index.html
+
+extra:
+  recipe-maintainers:
+    - goanpeca
+    - nicoddemus
+    - nehaljwani
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: isort
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: isort
+  cfe-purls:
+    - pkg:conda/isort@${{ version }}?channel=conda-forge
+    - pkg:pypi/isort@${{ version }}
+  cfe-upstream-repo: https://github.com/PyCQA/isort
+  cfe-upstream-homepage: https://pycqa.github.io/isort/index.html
+  cfe-import-names: [isort]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/isort-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-8.0.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:41:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:07:12Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-vcs; run +importlib-metadata +mypy-extensions)
+####

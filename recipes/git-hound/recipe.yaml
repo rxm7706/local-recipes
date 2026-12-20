@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.0.0"
+
+package:
+  name: git-hound
+  version: ${{ version }}
+
+source:
+  url: https://github.com/tillson/git-hound/archive/v${{ version }}.tar.gz
+  sha256: a5d76de9f3d24cf62ab239e4104daf39fc835323c30e750b8d7dde9f849b97dc
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('go-cgo') }}
+    - go-licenses
+    - pkg-config
+    - if: unix
+      then:
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - ${{ compiler('m2w64_c') }}
+        - ${{ stdlib('m2w64_c') }}
+        - m2-base
+  host:
+    - pcre
+
+tests:
+  - script:
+      - git-hound --help
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+    - license-files/
+  summary: Git plugin that prevents sensitive data from being committed.
+  homepage: https://github.com/tillson/git-hound
+  repository: https://github.com/tillson/git-hound
+
+extra:
+  recipe-maintainers:
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-hound
+  cfe-upstream-registry: github
+  cfe-upstream-name: git-hound
+  cfe-purls:
+    - pkg:conda/git-hound@${{ version }}?channel=conda-forge
+    - pkg:github/git-hound@${{ version }}
+  cfe-upstream-repo: https://github.com/tillson/git-hound
+  cfe-upstream-homepage: https://github.com/tillson/git-hound
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

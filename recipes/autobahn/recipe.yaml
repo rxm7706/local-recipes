@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.11.2"
+
+package:
+  name: autobahn
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/autobahn/autobahn-${{ version }}.tar.gz
+  sha256: 01565594de3e1d1aaec7145ef7d6d67ec1c1f51412f6aa426e33f8b787b17bef
+
+build:
+  number: 0
+  script: python -m pip install . -vv --no-build-isolation --no-deps
+  skip:
+    - match(python, "<3.11")
+  python:
+    entry_points:
+      - wamp = autobahn.__main__:_main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - hatchling
+        - cffi >=2.0.0
+        - setuptools
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - hatchling
+    - cffi >=2.0.0
+    - setuptools
+  run:
+    - python
+    - txaio >=25.12.2
+    - cryptography >=3.4.6
+    - hyperlink >=21.0.0
+    - msgpack-python >=1.0.2
+    - ujson >=4.0.2
+    - cbor2 >=5.2.0
+    - py-ubjson >=0.16.1
+
+tests:
+  - python:
+      imports:
+        - autobahn
+        - autobahn.rawsocket
+        - autobahn.wamp
+        - autobahn.websocket
+        - autobahn.util
+        - autobahn.nvx
+      pip_check: true
+  - requirements:
+      run:
+        - zope.interface >=5.2.0
+        - twisted >=24.3.0
+        - attrs >=20.3.0
+    script:
+      - wamp -h
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: WebSocket and WAMP in Python for Twisted and asyncio
+  homepage: https://github.com/crossbario/autobahn-python
+  repository: https://github.com/crossbario/autobahn-python
+  documentation: https://autobahn-python.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: autobahn
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: autobahn
+  cfe-purls:
+    - pkg:conda/autobahn@${{ version }}?channel=conda-forge
+    - pkg:pypi/autobahn@${{ version }}
+  cfe-upstream-repo: https://github.com/crossbario/autobahn-python
+  cfe-upstream-homepage: https://github.com/crossbario/autobahn-python
+  cfe-import-names: [autobahn, autobahn.rawsocket, autobahn.wamp, autobahn.websocket, autobahn.util, autobahn.nvx]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/autobahn-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:03:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.0"
+
+package:
+  name: numpydoc
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/numpydoc/numpydoc-${{ version }}.tar.gz
+  sha256: 26db0adaac8087e98da05c86b11198defd962aef7c21f4dffd2703c8c6eb4187
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - sphinx >=6
+    - tomli >=1.1.0
+
+tests:
+  - python:
+      imports:
+        - numpydoc
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://numpydoc.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Sphinx extension to support docstrings in Numpy format
+  description: |
+    Sphinx extension to support docstrings in Numpy format
+  repository: https://github.com/numpy/numpydoc/
+
+extra:
+  recipe-maintainers:
+    - jschueller
+    - scopatz
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: numpydoc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: numpydoc
+  cfe-purls:
+    - pkg:conda/numpydoc@${{ version }}?channel=conda-forge
+    - pkg:pypi/numpydoc@${{ version }}
+  cfe-upstream-repo: https://github.com/numpy/numpydoc/
+  cfe-upstream-homepage: https://numpydoc.readthedocs.io
+  cfe-import-names: [numpydoc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/numpydoc-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:50:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:07:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:32:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm; run -tomli)
+####

@@ -1,0 +1,121 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The CFE port"
+description = "**one module that owns every conda-forge-expert invocation**"
+verify = "it declares every CFE script Mason uses in one module-level table"
+covers = ["MASON-REQ-1", "MASON-REQ-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-the-cfe-port"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The seam guard"
+description = "**tests that fail the build when recipe knowledge or a stray CFE call appears in Mason**"
+verify = "it fails if any module contains a conda-forge gotcha identifier, policy constant, pin table,"
+covers = ["MASON-REQ-42", "MASON-REQ-43"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-the-seam-guard"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Credential isolation"
+description = "**Mason to never touch my credentials**"
+verify = "no module reads any `JFROG_*` environment variable"
+covers = ["MASON-REQ-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-credential-isolation"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`mason recipe new`"
+description = "**to generate a recipe from PyPI, GitHub, CRAN, or npm**"
+verify = "the corresponding CFE generator is invoked through the adapter"
+covers = ["MASON-REQ-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-mason-recipe-new"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`mason recipe validate`"
+description = "**to validate a recipe against conda-forge policy**"
+verify = "the exit code is non-zero"
+covers = ["MASON-REQ-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-5-mason-recipe-validate"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`mason recipe build`"
+description = "**to build a recipe on my machine**"
+verify = "a native host-platform build is performed by default"
+covers = ["MASON-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-6-mason-recipe-build"
+
+[[entry]]
+id = 7
+type = "story"
+title = "`mason recipe diagnose`"
+description = "**a named cause and a proposed fix**"
+verify = "CFE's failure analyzer is invoked through the adapter and its diagnosis is rendered"
+covers = ["MASON-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-7-mason-recipe-diagnose"
+
+[[entry]]
+id = 8
+type = "story"
+title = "`mason recipe optimize` and `mason recipe scan`"
+description = "**quality findings and a vulnerability scan**"
+verify = "CFE's check codes are preserved verbatim in the output"
+covers = ["MASON-REQ-11", "MASON-REQ-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-8-mason-recipe-optimize-and-mason-recipe-scan"
+
+[[entry]]
+id = 9
+type = "story"
+title = "`mason recipe submit`"
+description = "**to open a staged-recipes pull request safely**"
+verify = "the operation is a dry run and nothing is pushed or opened"
+covers = ["MASON-REQ-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-9-mason-recipe-submit"
+
+[[entry]]
+id = 10
+type = "story"
+title = "`mason recipe update`"
+description = "**to update a recipe to a newer upstream version and see the diff first**"
+verify = "the proposed change is displayed before anything is written"
+covers = ["MASON-REQ-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-10-mason-recipe-update"

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.1"
+
+package:
+  name: sshtunnel
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/27/31/03d5a93a1f8a3bdc40d669d95e3b2b95f1f9df65f1b9cfdb9c44ba5c233f/sshtunnel-0.5.1.tar.gz
+  sha256: b7628901e34a297a1a754d136e5e1262cfdef1c3e0a19f75474457ffb49d6838
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - paramiko
+
+tests:
+  - python:
+      imports:
+        - sshtunnel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pahaz/sshtunnel
+  license: MIT
+  license_file: LICENSE
+  summary: Pure python SSH tunnels
+  description: |
+    Pure python SSH tunnels
+
+extra:
+  recipe-maintainers:
+    - basnijholt
+    - pahaz
+    - fernandezcuesta
+    - BrentDorsey
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sshtunnel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sshtunnel
+  cfe-purls:
+    - pkg:conda/sshtunnel@${{ version }}?channel=conda-forge
+    - pkg:pypi/sshtunnel@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pahaz/sshtunnel
+  cfe-import-names: [sshtunnel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sshtunnel-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.4.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:23:40Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:06:25Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:14:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin paramiko (paramiko vs paramiko >=2.7.2))
+####

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mmhash3
+  version: "3.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/mmhash3/mmhash3-${{ version }}.tar.gz
+  sha256: a00d68f4a1cc434b9501513c8a29e18ed1ddad383677d72b41d71d0d862348af
+
+build:
+  number: 5
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python >3.7
+    - pip
+    - setuptools
+  run:
+    - python >3.7
+
+tests:
+  - python:
+      imports:
+        - mmh3
+      pip_check: true
+
+about:
+  summary: Python wrapper for MurmurHash (MurmurHash3), a set of fast and robust hash functions.
+  license: CC0-1.0
+  license_file: LICENSE
+  homepage: https://github.com/Fokko/mmhash3
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mmhash3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mmhash3
+  cfe-purls:
+    - pkg:conda/mmhash3@${{ version }}?channel=conda-forge
+    - pkg:pypi/mmhash3@${{ version }}
+  cfe-upstream-repo: https://github.com/Fokko/mmhash3
+  cfe-upstream-homepage: https://github.com/Fokko/mmhash3
+  cfe-import-names: [mmh3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: generic
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mmhash3-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:13:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

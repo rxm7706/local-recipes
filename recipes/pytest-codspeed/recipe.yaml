@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pytest-codspeed
+  version: "5.0.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pytest_codspeed-${{ version }}.tar.gz
+  sha256: 91afef90e6a96b013495e4702ef5d6358614a449e71008cdc194ef668778b92f
+
+build:
+  number: 0
+  script:
+    - if: linux
+      then:
+        - export PYTEST_CODSPEED_FORCE_EXTENSION_BUILD=1
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - numpy
+    - if: linux
+      then:
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+  host:
+    - python
+    - setuptools >=61
+    - pip
+    - if: linux
+      then:
+        - valgrind >=3.21
+  run:
+    - python
+    - pytest >=3.8
+    - rich >=13.8.1
+    - importlib-metadata >=8.5.0
+
+tests:
+  - python:
+      pip_check: true
+      imports:
+        - pytest_codspeed
+        - if: linux
+          then:
+            - pytest_codspeed.instruments.hooks.dist_instrument_hooks
+
+about:
+  summary: Pytest plugin to create CodSpeed benchmarks
+  license: MIT
+  license_file: LICENSE
+  homepage: https://codspeed.io/
+  repository: https://github.com/CodSpeedHQ/pytest-codspeed
+  documentation: https://docs.codspeed.io/
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - kenodegard
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-codspeed
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-codspeed
+  cfe-purls:
+    - pkg:conda/pytest-codspeed@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-codspeed@${{ version }}
+  cfe-upstream-repo: https://github.com/CodSpeedHQ/pytest-codspeed
+  cfe-upstream-homepage: https://codspeed.io/
+  cfe-import-names: [pytest_codspeed]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

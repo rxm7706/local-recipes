@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Same URL, different rows"
+description = "analytical boards behind the host to filter rows by my role"
+verify = "returned rows differ as their roles dictate"
+covers = ["STEWRD-REQ-16", "UNIFY-CAP-7"]
+after = ["18.2", "19.2"]
+hitl = false
+risk = "low"
+v6_key = "23-1-same-url-different-rows"

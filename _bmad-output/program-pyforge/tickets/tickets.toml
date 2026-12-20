@@ -1,0 +1,64 @@
+# One [[initiative]] per station of the PyForge program, and the guild's. Written by hand (steward Story 164.3).
+
+[[initiative]]
+id = 1
+slug = "initiative-pyforge-atlas"
+title = "atlas: the conda-forge data factory"
+description = "The atlas reads the conda-forge channel and publishes what it knows."
+covers = ["INIT-01"]
+
+[[initiative]]
+id = 2
+slug = "initiative-pyforge-doctor"
+title = "doctor: pre-flight and fleet-watch diagnostics"
+description = "The doctor checks the estate before a PR and watches the fleet after."
+covers = ["INIT-02"]
+
+[[initiative]]
+id = 3
+slug = "initiative-pyforge-herald"
+title = "herald: derived docs, decks and the docs site"
+description = "The herald derives, checks and publishes the estate's pages and decks."
+covers = ["INIT-03"]
+
+[[initiative]]
+id = 4
+slug = "initiative-pyforge-marshal"
+title = "marshal: the deterministic BMAD loop and dispatch"
+description = "The marshal runs, measures and lands BMAD work."
+covers = ["INIT-04"]
+
+[[initiative]]
+id = 5
+slug = "initiative-pyforge-mason"
+title = "mason: recipe builds, shipping and submission"
+description = "The mason builds recipes and ships them to conda-forge."
+covers = ["INIT-05"]
+
+[[initiative]]
+id = 6
+slug = "initiative-pyforge-scribe"
+title = "scribe: team memory, capture and recall"
+description = "The scribe captures team decisions and recalls them with a citation."
+covers = ["INIT-06"]
+
+[[initiative]]
+id = 7
+slug = "initiative-pyforge-steward"
+title = "steward: the provisioner, the platform host and the estate"
+description = "The steward provisions the estate, hosts the platform and keeps the gates."
+covers = ["INIT-07"]
+
+[[initiative]]
+id = 8
+slug = "initiative-pyforge-warden"
+title = "warden: dependency hygiene and the vulnerability gate"
+description = "The warden scans dependencies and holds the vulnerability gate."
+covers = ["INIT-08"]
+
+[[initiative]]
+id = 9
+slug = "initiative-pyforge-guild"
+title = "guild: the governance every station shares"
+description = "The four governance Specs every station follows, folded by steward Story 164.10."
+covers = ["INIT-09"]

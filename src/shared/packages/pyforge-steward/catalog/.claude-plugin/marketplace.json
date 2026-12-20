@@ -1,0 +1,25 @@
+{
+  "name": "pyforge-estate-catalog",
+  "owner": {
+    "name": "rxm7706"
+  },
+  "metadata": {
+    "description": "Estate-reviewed BMAD modules and Frames the PyForge Guild wields or publishes. Git is the edit store; backends and sources are declared in catalog.yaml."
+  },
+  "plugins": [
+    {
+      "name": "bmad-method-test-architecture-enterprise",
+      "description": "BMad Method TEA agent for quality strategy, test automation, and release gates",
+      "version": "4.10.3",
+      "source": {
+        "source": "github",
+        "repo": "bmad-code-org/bmad-method-test-architecture-enterprise"
+      },
+      "homepage": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise",
+      "tags": [
+        "source:wielded-suite",
+        "trust:bmad-certified"
+      ]
+    }
+  ]
+}

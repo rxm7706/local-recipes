@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The CI live-demo workflow moves to the archive and its readers follow"
+description = "the retired CI demo moved to the archive and every live file that names it repointed at the local proof"
+verify = "`pixi-version-check` exits 0 with no site for it. Doctor's *Live webhook host* row proves the host through 19.2's"
+covers = []
+after = ["19.2"]
+hitl = false
+risk = "low"
+v6_key = "36-1-the-ci-live-demo-workflow-moves-to-the-archive-and-its-readers-follow"

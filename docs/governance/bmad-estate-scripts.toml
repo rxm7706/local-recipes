@@ -1,0 +1,12 @@
+# The estate's own scripts that sit in v7 setup's `_bmad/scripts/` (steward Story 164.2, spec-pyforge-steward
+# CAP-192).
+#
+# v7 setup rebuilds `_bmad/scripts/` from the `bmad` skill whenever it holds anything beyond setup's shared scripts,
+# so it removes every file listed here on each run. Two readers hold this list:
+#   - `pixi run -e pyforge-guild bmad-setup` (scripts/bmad_setup.py) keeps each listed script's bytes before setup
+#     runs and writes them back after it;
+#   - `lint-types` (scripts/lint_types.py) lints exactly these, and refuses a script in `_bmad/scripts/` that is
+#     neither listed here nor setup's.
+# Each row is a `*.py` file directly in `_bmad/scripts/` and names the owner that moves it out.
+#
+# No script is listed: marshal Story 139.16 moved the TEA generator, the one row, to `scripts/bmad_tea_playwright.py`.

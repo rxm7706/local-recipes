@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The five hygiene finding classes get testable definitions"
+description = "each of its five classes — dead test scaffolding, hollow `sprint-status.yaml`, orphan"
+verify = "each of its five classes — dead test scaffolding, hollow `sprint-status.yaml`, orphan"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-the-five-hygiene-finding-classes-get-testable-definitions"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The sweep runs against all eight stations"
+description = "it reproduces warden's own"
+verify = "it reproduces warden's own"
+covers = []
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "9-2-the-sweep-runs-against-all-eight-stations"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Hygiene findings report and never mutate"
+description = "it names the path"
+verify = "it names the path"
+covers = []
+after = ["9.2"]
+hitl = false
+risk = "low"
+v6_key = "9-3-hygiene-findings-report-and-never-mutate"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Loop-home staleness surfaces in the ATTENTION block"
+description = "its ATTENTION block names that branch and its commit distance,"
+verify = "its ATTENTION block names that branch and its commit distance,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-4-loop-home-staleness-surfaces-in-the-attention-block"

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.6.1"
+
+package:
+  name: openfeature-provider-flagd
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openfeature-provider-flagd/openfeature_provider_flagd-${{ version }}.tar.gz
+  sha256: f6a3f9b9873923f0ba8cae10248f3503e1f6929b5b60909f54677cdb8868f4b8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-protobuf
+    - grpcio-tools 1.82.1.*
+    - mypy-protobuf >=3,<4
+    - protobuf >=7.35.1,<8.0.0
+  run:
+    - python >=${{ python_min }}
+    - cachebox >=5.1.0,<6.0.0
+    - grpcio >=1.82.1
+    - openfeature-flagd-core >=2.0.0,<3
+    - openfeature-sdk >=0.8.2
+    - protobuf >=7.35.1,<8.0.0
+    - pyyaml >=6.0.1
+
+tests:
+  - python:
+      imports:
+        - openfeature.contrib.provider.flagd
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-feature/python-sdk-contrib
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenFeature provider for the flagd flag evaluation engine
+  description: |
+    OpenFeature provider for the flagd flag evaluation engine
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - jsmolic
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openfeature-provider-flagd
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openfeature-provider-flagd
+  cfe-purls:
+    - pkg:conda/openfeature-provider-flagd@${{ version }}?channel=conda-forge
+    - pkg:pypi/openfeature-provider-flagd@${{ version }}
+  cfe-upstream-repo: https://github.com/open-feature/python-sdk-contrib
+  cfe-upstream-homepage: https://github.com/open-feature/python-sdk-contrib
+  cfe-import-names: [openfeature.contrib.provider.flagd]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openfeature-provider-flagd-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T03:34:21Z
+  cfe-generated-by-version: 8.84.0
+  cfe-generated-at-datetime: 2026-08-25T08:49:04Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:41:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 refresh_wave B-25-18-b1: refreshed 0.5.0 -> 0.6.1; maintainers added: jsmolic
+#    # 2026-11-01 mason Story 25.18 hand steps: BFP: host/run pins synced to the feedstock (protobuf >=7.35.1, grpcio >=1.82.1, flagd-core >=2) after the test failed on a protobuf gencode/runtime mismatch
+#    # 2026-11-01 mason Story 25.18 review round: conda-forge/openfeature-provider-flagd-feedstock verified live; on-conda-forge status and feedstock set (G78)
+####

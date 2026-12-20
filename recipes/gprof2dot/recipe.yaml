@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: gprof2dot
+  version: "2026.12.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/gprof2dot/gprof2dot-${{ version }}.tar.gz
+  sha256: 905dcf9a69a7efd8ed2ee879db922eb27de20d61df7065983f1ee4111a1f6f1a
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - gprof2dot = gprof2dot:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - gprof2dot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - gprof2dot --help
+
+about:
+  license: LGPL-3.0-or-later
+  license_file: LICENSE.txt
+  summary: Generate a dot graph from the output of several profilers.
+  homepage: https://github.com/jrfonseca/gprof2dot
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pmgrafe
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gprof2dot
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gprof2dot
+  cfe-upstream-homepage: https://github.com/jrfonseca/gprof2dot
+  cfe-import-names: [gprof2dot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gprof2dot-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:47:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

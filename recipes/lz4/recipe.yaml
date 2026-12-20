@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lz4
+  version: 4.4.5
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 5f0b9e53c1e82e88c10d7c180069363980136b9d7a8306c4dca4f760d60c39f0
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - pytest-runner
+    - setuptools
+    - setuptools_scm
+    - pkgconfig
+    - lz4-c
+  run:
+    - python
+    - lz4-c
+
+tests:
+  - python:
+      imports:
+        - lz4
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: LZ4 Bindings for Python
+  homepage: https://github.com/python-lz4/python-lz4
+  repository: https://github.com/python-lz4/python-lz4
+  documentation: http://python-lz4.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lz4
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-lz4
+  cfe-purls:
+    - pkg:conda/lz4@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-lz4@${{ version }}
+  cfe-upstream-repo: https://github.com/python-lz4/python-lz4
+  cfe-upstream-homepage: https://github.com/python-lz4/python-lz4
+  cfe-import-names: [lz4]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lz4-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:00:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

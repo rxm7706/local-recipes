@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 112.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Platform CI `test` job installs only what its runner image lacks, and its budget covers a slow mirror"
+description = "the `test` job to skip an apt download its runner image does not need and to carry a budget sized from what it does"
+verify = "it runs `python -m playwright install chromium`, launches the browser once, and runs `python -m playwright install-deps chromium` only when that launch fails, after a `::warning::` naming the fallback, then launches it again and exits the step after an `::error::` if it still does not launch; `timeout-minutes` is 25 and the comment beside it names 668 s, 365 s and 1,033 s"
+covers = ["STEWRD-REQ-47", "STEWRD-CAP-174"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror"

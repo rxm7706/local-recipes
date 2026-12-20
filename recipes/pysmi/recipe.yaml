@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pysmi
+  version: "1.6.3"
+  sha256: 5d2eeb9e98bc149dee8f9256899d13789206769aab1637e33ac5f0dacaaf51fb
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.9.0
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - ply <4.0,>=3.11
+    - jinja2 <4.0.0,>=3.1.3
+    - requests <3.0.0,>=2.26.0
+
+tests:
+  - python:
+      imports:
+        - pysmi
+        - pysmi.borrower
+        - pysmi.codegen
+        - pysmi.lexer
+        - pysmi.parser
+        - pysmi.reader
+        - pysmi.searcher
+        - pysmi.writer
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE.rst
+  summary: SNMP SMI/MIB Parser
+  description: A pure-Python implementation of SNMP/SMI MIB parsing and conversion library.
+  homepage: http:/pysmi.sf.net
+  repository: https://github.com/etingof/pysmi
+  documentation: http://snmplabs.com/pysmi/#documentation
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysmi
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pysmi
+  cfe-purls:
+    - pkg:conda/pysmi@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysmi@${{ version }}
+  cfe-upstream-repo: https://github.com/etingof/pysmi
+  cfe-upstream-homepage: http:/pysmi.sf.net
+  cfe-import-names: [pysmi, pysmi.borrower, pysmi.codegen, pysmi.lexer, pysmi.parser, pysmi.reader, pysmi.searcher, pysmi.writer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

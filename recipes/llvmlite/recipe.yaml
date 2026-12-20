@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  build_number: 1
+  name: "llvmlite"
+  version: "0.50.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  # don't use github generated tar-ball as the sha256 value may not be stable
+  url: https://files.pythonhosted.org/packages/source/l/llvmlite/llvmlite-0.50.0.tar.gz
+  sha256: f2a2cd6ec9ffcc1b7147dea0d7a49efebf17a2b434e0c2844fe175999d571eb4
+
+build:
+  number: 0
+  script:
+    content:
+      - ${{ 'export CFLAGS="${CFLAGS/-fno-plt/}" CXXFLAGS="${CXXFLAGS/-fno-plt/}"' if ppc64le else "" }}
+      - ${{ 'export CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"' if "osx" in target_platform else "" }}
+      - ${{ PYTHON }} -m pip install -vv --no-deps --no-build-isolation .
+    env:
+      LLVMLITE_ENABLE_ZLIB: "ON"
+      LLVMLITE_SHARED: 0
+      LLVMLITE_USE_CMAKE: 1
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake <4
+    - if: unix
+      then:
+        - make
+  host:
+    - pip
+    - python
+    - setuptools
+    - llvmdev 22.*          # abstract pin for static lib
+    - llvmdev ==22.1.8 *_1  # concrete pin for static lib - bot should update
+    - zlib
+    - zstd
+  run:
+    - python
+
+tests:
+  - package_contents:
+      strict: true
+      files:
+        - ${{ "lib/python*" if unix else "Lib" }}/site-packages/llvmlite-${{ version }}.dist-info/*
+        - ${{ "lib/python*" if unix else "Lib" }}/site-packages/llvmlite/*
+  - python:
+      imports:
+        - llvmlite
+        - llvmlite.binding
+      pip_check: true
+  - script:
+      - python -m llvmlite.tests
+
+about:
+  homepage: http://llvmlite.pydata.org
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: A lightweight LLVM python binding for writing JIT compilers.
+  documentation: http://llvmlite.pydata.org/
+  repository: https://github.com/numba/llvmlite
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - souravsingh
+    - marcelotrevisani
+    - xhochy
+    - mbargull
+    - beckermr
+    - esc
+    - MementoRC
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: llvmlite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: llvmlite
+  cfe-purls:
+    - pkg:conda/llvmlite@${{ version }}?channel=conda-forge
+    - pkg:pypi/llvmlite@${{ version }}
+  cfe-upstream-repo: https://github.com/numba/llvmlite
+  cfe-upstream-homepage: http://llvmlite.pydata.org
+  cfe-import-names: [llvmlite, llvmlite.binding]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/llvmlite-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:57:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

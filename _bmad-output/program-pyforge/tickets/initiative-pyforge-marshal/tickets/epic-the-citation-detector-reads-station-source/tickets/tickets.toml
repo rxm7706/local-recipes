@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 123.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The citation detector holds station source to the tag rule"
+description = "a bare tag to mean that station's own spine, and a tag of any other spine to be written qualified"
+verify = "a bare tag the home project does not define is reported through the existing ratchet, `spine:AD-n` and `canopy AD-n` are not, a kernel package is held to marshal's spine, and tests fail by name on each of those"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "123-1-the-citation-detector-holds-station-source-to-the-tag-rule"

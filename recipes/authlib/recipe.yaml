@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.9.11"
+
+package:
+  name: authlib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/fe/90/66bac4268b50e1c8add4ee9a3173aaf978d211c882db059feaa3cb3d7f3b/authlib-1.9.11.tar.gz
+  sha256: be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - cryptography
+    - joserfc >=1.6.8
+
+tests:
+  - python:
+      imports:
+        - authlib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/Authlib/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The ultimate Python library in building OAuth and OpenID Connect servers and clients.
+  description: |
+    The ultimate Python library in building OAuth and OpenID Connect servers and clients.
+  repository: https://github.com/authlib/authlib
+  documentation: https://docs.authlib.org/
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - markfennema
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: authlib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: authlib
+  cfe-purls:
+    - pkg:conda/authlib@${{ version }}?channel=conda-forge
+    - pkg:pypi/authlib@${{ version }}
+  cfe-upstream-repo: https://github.com/authlib/authlib
+  cfe-upstream-homepage: https://pypi.org/project/Authlib/
+  cfe-import-names: [authlib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/authlib-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:05:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:30:07Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:39:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin joserfc (joserfc >=1.6.0 vs joserfc >=1.6.8))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin joserfc (joserfc >=1.6.0 vs joserfc >=1.6.8))
+####

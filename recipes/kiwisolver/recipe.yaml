@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.5.1"
+
+package:
+  name: kiwisolver
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/kiwisolver/kiwisolver-${{ version }}.tar.gz
+  sha256: f1303ef2eec81262a4b708c3e858afe58d7c75ad91c1c05266eda7673369859a
+
+build:
+  number: 0
+  skip: match(python, "<3.10")
+  script: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - cppy >=1.3.0
+    - setuptools >=61.2
+    - setuptools-scm >=3.4.3
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - kiwisolver
+      pip_check: true
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A fast implementation of the Cassowary constraint solver
+  homepage: https://github.com/nucleic/kiwi
+
+extra:
+  recipe-maintainers:
+    - blink1073
+    - licode
+    - MatthieuDartiailh
+    - sccolbert
+    - tacaswell
+    - ocefpaf
+    - fhoehle
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kiwisolver
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kiwisolver
+  cfe-purls:
+    - pkg:conda/kiwisolver@${{ version }}?channel=conda-forge
+    - pkg:pypi/kiwisolver@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/nucleic/kiwi
+  cfe-import-names: [kiwisolver]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kiwisolver-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:35:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

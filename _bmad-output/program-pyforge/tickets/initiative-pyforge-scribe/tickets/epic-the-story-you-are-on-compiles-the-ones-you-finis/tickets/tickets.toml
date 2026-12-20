@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "In-flight story specs join the compile"
+description = "that file is one `kind=doc` node"
+verify = "that file is one `kind=doc` node"
+covers = []
+after = ["8.4"]
+hitl = false
+risk = "low"
+v6_key = "10-1-in-flight-story-specs-join-the-compile"

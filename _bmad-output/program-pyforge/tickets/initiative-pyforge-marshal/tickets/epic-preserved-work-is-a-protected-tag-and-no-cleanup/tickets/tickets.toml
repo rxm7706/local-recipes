@@ -1,0 +1,289 @@
+# One [[entry]] per `### Story 87.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The sweeper reaches remote branches and never deletes a protected ref"
+description = "`worktree_sweep.py --remote` and an explicit-name `--retire`, with a manifest written before any delete"
+verify = "each branch gets KEEP / DELETE / INSPECT with its reason, and only DELETE branches leave origin, after a manifest names them with their shas and any archive twin"
+covers = []
+after = ["87.3", "87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-1-the-sweeper-reaches-remote-branches-and-never-deletes-a-protected-ref"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The unpushed-work detector fails closed and never prints a tag-minting remedy"
+description = "the unpushed-work detector to fail closed, see tags and custom refs, ignore marshal's synthetic commits and print no minting remedy"
+verify = "it exits 2 (could-not-observe) naming the failing command, never reporting 0 dangling commits"
+covers = ["MARSHL-REQ-234", "MARSHL-REQ-68"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Preserved work has one grammar and one verb"
+description = "one stdlib-only module in `pyforge.core` that names, parses, snapshots and tags preserved work, and a `marshal preserve tag|list` verb over it"
+verify = "it round-trips, no name carries a date, any other name under `refs/tags/preserve/` is rejected, and a meta-test reds a module outside `preserve_refs` that parses a `refs/tags/preserve/` name"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-3-preserved-work-has-one-grammar-and-one-verb"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Spin parks every attempt as a preserve tag before bmad-loop can prune it"
+description = "the supervisor to promote every engine preserve and every intent-gap park into a `preserve/` tag"
+verify = "a `preserve/<slug>/<N.M>/bmad-loop-<sha8>` tag exists, its target resolved by `git rev-parse` of the engine ref, and is pushed through the content gate with a `stage-push` journal entry"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-39"]
+after = ["87.3", "87.13", "87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Dispatch and drain preserve a stopped story's work as a tag on origin"
+description = "every dispatch run that ends failed, stopped or blocked with progress to leave a `preserve/` tag, on every harness"
+verify = "a `preserve/<slug>/<N.M>/dispatch-<sha8>` tag exists and the supervisor pushes it through the content gate; the `dispatch-preserve` payload names it and the patch is still written"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-193", "MARSHL-REQ-234"]
+after = ["87.3", "87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Land, retire and the station branch never fight the protected list"
+description = "landing to leave `loop/*` alone, record retirement from a remote fact, and retire to exclude every tag and protected ref structurally"
+verify = "`gh pr merge` runs without `--delete-branch`, a WARN names AD-47, and `branch_retired` comes only from a post-merge `ls-remote` fact"
+covers = ["MARSHL-REQ-60", "MARSHL-REQ-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-6-land-retire-and-the-station-branch-never-fight-the-protected-list"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Teardown refuses to remove a loop home that holds unpreserved work"
+description = "teardown to refuse while the home holds work no preserve tag holds, and to proceed on a local tag"
+verify = "it refuses with `MRS-TEARDOWN-*` findings naming each item, and `--force --abandon` must name every one"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-8"]
+after = ["87.3", "87.4"]
+hitl = false
+risk = "low"
+v6_key = "87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The sweeper preserves to tags and retires promoted engine scratch"
+description = "PRESERVE-THEN-DELETE to write a `sweep` preserve tag and the sweeper to retire local engine scratch once it is preserved"
+verify = "a `preserve/…/sweep-<sha8>` tag exists before `git worktree remove` (local suffices; the push goes through the content gate or is reported as debt), and nothing is written under `~/.local/state/pyforge-marshal/worktree-preserve`"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.1", "87.3", "87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-8-the-sweeper-preserves-to-tags-and-retires-promoted-engine-scratch"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Every preserve reader sees preserve tags and origin"
+description = "every preserve reader to count a preserve tag or an `origin`-only ref as present, and status to report preserve debt"
+verify = "there is no finding, and a ref that exists nowhere is still a finding"
+covers = ["MARSHL-REQ-234", "MARSHL-REQ-26", "MARSHL-REQ-39", "MARSHL-REQ-68"]
+after = ["87.3"]
+hitl = false
+risk = "low"
+v6_key = "87-9-every-preserve-reader-sees-preserve-tags-and-origin"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Merged-check objects never enter the object store"
+description = "the merged check and the merge-tree preview to leave the object store unchanged"
+verify = "its verdict is unchanged and `git count-objects -v` (loose and packed) is identical before and after"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-10-merged-check-objects-never-enter-the-object-store"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The build skills and recovery recipes preserve before they revert or rebuild"
+description = "the build skills and the recovery recipes to write a preserve tag before any revert or rebuild"
+verify = "the persistent facts say: before any `intent_gap` or `bad_spec` revert, run `marshal preserve tag --producer build`, cite the tag in the triage log, and leave the push to the supervisor or the operator"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.3"]
+hitl = false
+risk = "low"
+v6_key = "87-11-the-build-skills-and-recovery-recipes-preserve-before-they-revert-or-rebuild"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Legacy refs are promoted and attempt-preserve leaves the protected list"
+description = "each promoted to a `preserve/` or `archive/` twin from a reviewed, tracked manifest, and the `attempt-preserve/**` protection retired after"
+verify = "the tracked manifest names each with the twin it would write and the 682 `rescue/dangling-*` tags with their classification, and nothing changes"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.3", "87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-12-legacy-refs-are-promoted-and-attempt-preserve-leaves-the-protected-list"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Nothing in a loop home prunes a preserve or rewrites a station branch"
+description = "marshal to render `preserve_keep = 0` and the fleet poll to fast-forward only"
+verify = "`[scm] preserve_keep = 0` with zero warnings, and a pin test against the installed package fails if `0` stops meaning \"never prune\""
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-13-nothing-in-a-loop-home-prunes-a-preserve-or-rewrites-a-station-branch"
+
+[[entry]]
+id = 14
+type = "story"
+title = "The sweeper reports stale-locked agent worktrees and orphan directories"
+description = "the sweeper to report a stale lock and an unregistered directory, and remove only an empty one"
+verify = "the verdict is `STALE-LOCK` with the usual merged / unmerged evidence, and a live lock stays KEEP"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-14-the-sweeper-reports-stale-locked-agent-worktrees-and-orphan-directories"
+
+[[entry]]
+id = 15
+type = "story"
+title = "A preserve reaches origin only through the content gate"
+description = "every preserve and archive push to pass a purge list, a secret scan and a size cap, one refspec per tag, under caps"
+verify = "the tag stays local with a finding naming the reason, and a clean tag is pushed by one explicit refspec, verified by `ls-remote`"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.3"]
+hitl = false
+risk = "low"
+v6_key = "87-15-a-preserve-reaches-origin-only-through-the-content-gate"
+
+[[entry]]
+id = 16
+type = "story"
+title = "The orphaned tips are re-preserved as local archive tags"
+description = "a tracked manifest of every orphaned tip and a local annotated archive tag for each, pushed only after review"
+verify = "the tracked manifest lists every tip reachable from no ref, with the `refs/tags/archive/heads/<branch>` tag it would write, and nothing changes"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-16-the-orphaned-tips-are-re-preserved-as-local-archive-tags"
+
+[[entry]]
+id = 17
+type = "story"
+title = "The legacy promoter reads every commit's bytes"
+description = "`scripts/legacy_preserve_promote.py` to finish its dry run whatever bytes a commit carries"
+verify = "the dry run writes `legacy-preserve-promote-2026-10-22.json` with a promotion row for each of the 17 dirty refs"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.12"]
+hitl = false
+risk = "low"
+v6_key = "87-17-the-legacy-promoter-reads-every-commit-s-bytes"
+
+[[entry]]
+id = 18
+type = "story"
+title = "The legacy promoter lists every legacy ref"
+description = "every legacy ref Story 87.12 names to appear in it, nested names and `origin`'s kept branches included"
+verify = "the dry run lists the 8 refs with their twins: `backup/bmad-suite-updates-2026-09-26`, `archive/crewai-toolkit-wip-2026`, the tags `bmad-loop-preserve/5-9-intent-gap-2026-08-12`, `archive/recover-scribe-1-3` and `archive/scribe-1-3-dangling-91d3571f`, and the three kept `origin` branches"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.17"]
+hitl = false
+risk = "low"
+v6_key = "87-18-the-legacy-promoter-lists-every-legacy-ref"
+
+[[entry]]
+id = 19
+type = "story"
+title = "The content gate judges only what a push sends"
+description = "the content gate to judge the objects a push sends, not the whole snapshot"
+verify = "a preserve that adds only clean content on top of public files passes and is pushed; a secret in an intermediate unpushed commit, in a blob reachable on the remote only from `refs/pull/*`, or in the tag or commit message is refused; a new blob over the cap, a new planted credential, a purge-listed ancestor and a purge-listed path are still refused; an unreadable or timed-out remote is a refusal wi"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.15"]
+hitl = false
+risk = "low"
+v6_key = "87-19-the-content-gate-judges-only-what-a-push-sends"
+
+[[entry]]
+id = 20
+type = "story"
+title = "The sweeper keeps a branch whose archive twin is refused, and never retires main"
+description = "a twin that cannot reach origin to keep its branch with a finding, run after run, and `--retire main` to be refused"
+verify = "each such row is skipped with an `archive-twin-refused` finding. The dated-name message names the manual route of the team rule PR #2480 captured, including sending the tag to `origin`. The branch stays on `origin` or locally on this run and every later one, the rows after it still run, and the manifest records the refusal. `--retire main` never calls the delete."
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main"
+
+[[entry]]
+id = 21
+type = "story"
+title = "The sweeper names a way out of each refusal, and the tag that holds a deleted tip"
+description = "each refusal to name the step that clears it, and each deleted branch's row to name the tag that holds its tip"
+verify = "every refusal's finding says how to clear it, and every deleted row names its holding tag. A dated branch archived by hand under a date-free name and sent to `origin` is deleted by the next `--remote --execute`, with that tag in its row."
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.20"]
+hitl = false
+risk = "low"
+v6_key = "87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip"
+
+[[entry]]
+id = 22
+type = "story"
+title = "Every sweep refusal names its next step, and the local path says why it kept a branch"
+description = "every refusal, on every path, to end with the step that clears it"
+verify = "every `archive-twin-refused` and `github-delete-refused` finding says what to do next, and the local path says why it kept each branch; no hold rule changes"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.21"]
+hitl = false
+risk = "low"
+v6_key = "87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch"
+
+[[entry]]
+id = 23
+type = "story"
+title = "The sweep's delete is tested against a real origin"
+description = "`delete_remote_branch` tested against a real `origin` that refuses a delete and one the clone cannot reach"
+verify = "the refusing `origin` yields `DELETE_REFUSED` and keeps listing the branch, and the unreachable one yields `DELETE_FAILED`; against the refusing `origin`, `--remote` and `--retire` each keep the branch with a `REFUSE` row and a `github-delete-refused` finding that says `origin` still lists it and names that path's next step"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.22"]
+hitl = false
+risk = "low"
+v6_key = "87-23-the-sweep-s-delete-is-tested-against-a-real-origin"
+
+[[entry]]
+id = 24
+type = "story"
+title = "The delete-refusing test hook ignores the machine's own git config"
+description = "the delete-refusing hook to run whatever my global `core.hooksPath` or `init.templateDir` says"
+verify = "the hook refuses the delete under either hostile global config, and `delete_remote_branch` reports `DELETE_REFUSED`"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = ["87.23"]
+hitl = false
+risk = "low"
+v6_key = "87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config"

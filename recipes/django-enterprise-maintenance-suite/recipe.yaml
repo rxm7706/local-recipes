@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-enterprise-maintenance-suite
+  version: "1.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django_enterprise_maintenance_suite-${{ version }}.tar.gz
+  sha256: 44e82832f221fb7967718b227927c9a970de4151c80ba8853b877dae92b491ea
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=65
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=4.2
+
+tests:
+  - python:
+      imports:
+        - django_enterprise_maintenance_suite
+      pip_check: true
+      python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  summary: Enterprise Grade Maintenance Mode Management for Django Applications
+  homepage: https://github.com/tamaraiselvan/Django-Enterprise-Maintenance-Suite
+  license: MIT
+  license_file: LICENSE
+  repository: https://github.com/tamaraiselvan/Django-Enterprise-Maintenance-Suite
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-enterprise-maintenance-suite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-enterprise-maintenance-suite
+  cfe-purls:
+    - pkg:conda/django-enterprise-maintenance-suite@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-enterprise-maintenance-suite@${{ version }}
+  cfe-upstream-repo: https://github.com/tamaraiselvan/Django-Enterprise-Maintenance-Suite
+  cfe-upstream-homepage: https://github.com/tamaraiselvan/Django-Enterprise-Maintenance-Suite
+  cfe-import-names: [django_enterprise_maintenance_suite]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-enterprise-maintenance-suite-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:23:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

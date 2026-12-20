@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: window-ops
+  version: "0.0.15"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/window_ops-${{ version }}.tar.gz
+  sha256: 3c762d35a38d562f34cda33a272ced2c8d5dd88bd050c13bc82a592cf668a535
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - numba
+    - numpy
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - window_ops
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  summary: Implementations of window operations such as rolling and expanding.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/jose-moralez/window_ops
+  repository: https://github.com/jose-moralez/window_ops
+  documentation: https://jose-moralez.github.io/window_ops/
+
+extra:
+  recipe-maintainers:
+    - jmoralez
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: window_ops
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: window_ops
+  cfe-purls:
+    - pkg:conda/window_ops@${{ version }}?channel=conda-forge
+    - pkg:pypi/window-ops@${{ version }}
+  cfe-upstream-repo: https://github.com/jose-moralez/window_ops
+  cfe-upstream-homepage: https://github.com/jose-moralez/window_ops
+  cfe-import-names: [window_ops]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:49Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:49Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

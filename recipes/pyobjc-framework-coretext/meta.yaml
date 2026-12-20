@@ -1,0 +1,57 @@
+{% set name = "pyobjc-framework-CoreText" %}
+{% set version = "12.2.2" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name.replace('-', '_').lower() }}/{{ name.replace('-', '_').lower() }}-{{ version }}.tar.gz
+  sha256: 64ddc02303217028e32e22c7cc00b5112d84e9d9a67c37d00c2e54f9172284ab
+
+build:
+  number: 0
+  script:
+    # force pyobjc to use conda-forge's chosen SDK
+    - export CFLAGS="${CFLAGS} -isysroot ${SDKROOT:-$CONDA_BUILD_SYSROOT}"
+    - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [(not osx) or py2k or python_impl == 'pypy']
+
+requirements:
+  build:
+    - python                                 # [build_platform != target_platform]
+    - cross-python_{{ target_platform }}     # [build_platform != target_platform]
+    - {{ compiler('c') }}
+    - {{ stdlib("c") }}
+  host:
+    - python
+    - setuptools
+    - wheel
+    - pip
+    #- libffi
+  run:
+    - python
+    - pyobjc-core >={{ version }}
+    - pyobjc-framework-cocoa >={{ version }}
+    - pyobjc-framework-quartz >={{ version }}
+
+test:
+  imports:
+    - PyObjCTools
+    - CoreText
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/ronaldoussoren/pyobjc
+  summary: Wrappers for the framework CoreText on macOS
+  doc_url: https://pythonhosted.org/pyobjc-framework-CoreText/
+  license: MIT
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - Tobias-Fischer
+    - rxm7706

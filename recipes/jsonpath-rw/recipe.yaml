@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jsonpath-rw
+  version: 1.4.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/jsonpath-rw-${{ version }}.tar.gz
+  sha256: 05c471281c45ae113f6103d1268ec7a4831a2e96aa80de45edc89b11fac4fbec
+
+build:
+  number: 3
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - jsonpath = jsonpath_rw.bin.jsonpath:entry_point
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - ply
+    - decorator
+    - six
+
+tests:
+  - python:
+      imports:
+        - jsonpath_rw
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - jsonpath --help
+
+about:
+  summary: A robust and significantly extended implementation of JSONPath for Python, with a clear AST for metaprogramming.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/kennknowles/python-jsonpath-rw
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jsonpath-rw
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jsonpath-rw
+  cfe-purls:
+    - pkg:conda/jsonpath-rw@${{ version }}?channel=conda-forge
+    - pkg:pypi/jsonpath-rw@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/kennknowles/python-jsonpath-rw
+  cfe-import-names: [jsonpath_rw]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

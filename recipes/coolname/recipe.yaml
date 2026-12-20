@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "5.0.0"
+
+package:
+  name: coolname
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/coolname/coolname-${{ version }}.tar.gz
+  sha256: 594bc6c98ebc75ddd51c0ce10efbb5d2556c14eac60b5b36900dfdd5db20eecf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - coolname = coolname.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools ==80.10.1
+    - setuptools-scm ==9.2.2
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - coolname
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - coolname --help
+
+about:
+  summary: Random name and slug generator
+  license: BSD-2-Clause
+  license_file: LICENSE
+  homepage: https://github.com/alexanderlukanin13/coolname
+  documentation: https://coolname.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - vinisalazar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: coolname
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: coolname
+  cfe-purls:
+    - pkg:conda/coolname@${{ version }}?channel=conda-forge
+    - pkg:pypi/coolname@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/alexanderlukanin13/coolname
+  cfe-import-names: [coolname]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/coolname-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:00:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

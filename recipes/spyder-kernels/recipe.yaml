@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.1.7"
+
+package:
+  name: spyder-kernels
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c3/04/b5bf73122fea4963706961d0eeae28e84f96efe1bf0fae2d81e9a2707591/spyder_kernels-3.1.7.tar.gz
+  sha256: 828ed7857163c59f36f2b30e2cf564e36c1e1094d4aca5de8fe05894f9f9b9ab
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - jupyter_client
+    - pyxdg
+    - wurlitzer
+    - __unix
+    - __win
+    - python >=${{ python_min }}
+    - cloudpickle
+    - ipykernel <7,>=6.29.3
+    - ipython !=8.17.1,!=9.1.0,!=9.2.0,!=9.3.0,!=9.4.0,<10,>=8.15.0
+    - jupyter-client <9,>=7.4.9
+    - packaging
+    - pyzmq >=24.0.0
+    - traitlets >=5.14.3
+
+tests:
+  - python:
+      imports:
+        - spyder_kernels
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/spyder-ide/spyder-kernels
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Jupyter kernels for Spyder's console
+  description: |
+    Jupyter kernels for Spyder's console
+
+extra:
+  recipe-maintainers:
+    - ccordoba12
+    - dalthviz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: spyder-kernels
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: spyder-kernels
+  cfe-purls:
+    - pkg:conda/spyder-kernels@${{ version }}?channel=conda-forge
+    - pkg:pypi/spyder-kernels@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/spyder-ide/spyder-kernels
+  cfe-import-names: [spyder_kernels]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/spyder-kernels-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T05:56:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:56:16Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:26:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

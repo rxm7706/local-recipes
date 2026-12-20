@@ -1,0 +1,60 @@
+# MCP-host sidecar (spec-mcp-era-isolation slice 1 / CAP-4). restricted-v2.
+# Empty repository fails the render — the cluster cannot omit mcp-host.
+{{- $_ := required "mcpHost.image.repository is required — cluster overlay cannot omit mcp-host (spec-mcp-era-isolation CAP-4)" .Values.mcpHost.image.repository }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "platform.mcpHost.fullname" . }}
+  labels:
+    {{- include "platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mcp-host
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: mcp-host
+  template:
+    metadata:
+      labels:
+        {{- include "platform.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: mcp-host
+    spec:
+      serviceAccountName: {{ include "platform.fullname" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- include "platform.restrictedPodSecurityContext" . | nindent 8 }}
+      containers:
+        - name: mcp-host
+          image: {{ include "platform.imageRef" (dict "image" .Values.mcpHost.image "path" "mcpHost.image") }}
+          imagePullPolicy: {{ include "platform.imagePullPolicy" .Values.mcpHost.image }}
+          securityContext:
+            {{- include "platform.restrictedContainerSecurityContext" . | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 8090
+              protocol: TCP
+          env:
+            {{- include "platform.mcpHostEnv" . | nindent 12 }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          resources:
+            {{- $_ := required "mcpHost.resources.limits.memory is required" .Values.mcpHost.resources.limits.memory }}
+            {{- toYaml .Values.mcpHost.resources | nindent 12 }}

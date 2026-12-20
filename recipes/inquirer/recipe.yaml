@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: inquirer
+  version: "3.4.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/inquirer-${{ version }}.tar.gz
+  sha256: 60d169fddffe297e2f8ad54ab33698249ccfc3fc377dafb1e5cf01a0efb9cbe5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - poetry
+    - setuptools
+  run:
+    - blessed >=1.19.0
+    - python >=${{ python_min }}
+    - readchar >=4.2.0
+    - editor >=1.6.0
+
+tests:
+  - python:
+      imports:
+        - inquirer
+        - inquirer.render
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Collection of common interactive command line user interfaces, based on Inquirer.js
+  homepage: https://github.com/magmax/python-inquirer
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - nicornk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: inquirer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: inquirer
+  cfe-purls:
+    - pkg:conda/inquirer@${{ version }}?channel=conda-forge
+    - pkg:pypi/inquirer@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/magmax/python-inquirer
+  cfe-import-names: [inquirer, inquirer.render]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

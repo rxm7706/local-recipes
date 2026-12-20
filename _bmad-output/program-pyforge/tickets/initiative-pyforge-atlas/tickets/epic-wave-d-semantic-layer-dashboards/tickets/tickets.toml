@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Define the Boring Semantic Layer (BSL) models"
+description = "the 28 read CLIs' metric logic declared once as BSL dimensions + measures over the catalog (Ibis → DuckDB)"
+verify = "BSL declares the core metrics (staleness, adoption stage, feedstock health, …)"
+covers = ["ATLAS-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-define-the-boring-semantic-layer-bsl-models"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Build the Vizro dashboard + port the 28 CLIs to pages"
+description = "a BSL-driven Vizro app reproducing the 28 read CLIs as pages, including a factory-status page"
+verify = "a Vizro dashboard serves the core KPIs currently locked in CLIs"
+covers = ["ATLAS-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-build-the-vizro-dashboard-port-the-28-clis-to-pages"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Integrate Vizro-AI + expose the NL interface as an MCP tool"
+description = "a Vizro-AI natural-language query field and a `query_vizro_ai` MCP tool over the BSL knowledge graph"
+verify = "a natural-language query (e.g. the § 4.3 example) returns a generated chart/insight"
+covers = ["ATLAS-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-3-integrate-vizro-ai-expose-the-nl-interface-as-an-mcp-tool"

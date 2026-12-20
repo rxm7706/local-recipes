@@ -1,0 +1,60 @@
+{% set name = "azure-monitor-opentelemetry-exporter" %}
+{% set version = "1.0.0b60" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/azure_monitor_opentelemetry_exporter-{{ version }}.tar.gz
+  sha256: 68c9ba06e17551975b1ad592cf20f985043ccad5df408b54d43cf2e1c504878c
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - typing_extensions
+    - azure-storage-blob
+    - django
+    - fastapi
+    - flask
+    - isodate
+    - psycopg2
+    - requests
+    - uvicorn
+    - python >={{ python_min }}
+    - azure-core <2.0.0,>=1.38.0
+    - azure-identity ~=1.17
+    - fixedint ==0.1.6
+    - msrest >=0.6.10
+    - opentelemetry-api ~=1.45.2
+    - opentelemetry-sdk ~=1.45.2
+    - psutil <8,>=5.9
+
+test:
+  imports:
+    - azure.monitor.opentelemetry.exporter
+    - azure.monitor.opentelemetry.exporter._generated
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/monitor/azure-monitor-opentelemetry-exporter
+  summary: Microsoft Azure Monitor Opentelemetry Exporter Client Library for Python
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - conda-forge/opentelemetry-api

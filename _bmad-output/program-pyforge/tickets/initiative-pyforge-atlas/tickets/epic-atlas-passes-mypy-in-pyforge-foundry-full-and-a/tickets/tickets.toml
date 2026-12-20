@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Atlas passes mypy in `pyforge-foundry-full`, and a lane keeps it so"
+description = "Atlas to type-check against its real libraries, and that check to run in CI and before every push"
+verify = "it exits 0. The 17 errors that are neither Vizro's `call-arg` nor the OpenLineage defect, and the one the Bokeh import fix exposes, are fixed by typed call sites, annotations or narrowing, with no `# type: ignore`, `cast` or `ignore_errors`. The only new override is `call-arg` on `pyforge.atlas.dashboard.app`, and with it removed only Vizro's \"Missing named argument\" errors return. `observability."
+covers = ["ATLAS-CAP-20", "STEWRD-CAP-153", "STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-atlas-passes-mypy-in-pyforge-foundry-full-and-a-lane-keeps-it-so"

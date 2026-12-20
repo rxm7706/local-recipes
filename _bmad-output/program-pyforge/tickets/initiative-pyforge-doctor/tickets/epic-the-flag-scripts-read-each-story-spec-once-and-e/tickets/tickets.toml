@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 70.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The flag scripts read each story spec once and each path without walking its parents"
+description = "the flag inventory and the flag gate to stop re-parsing the same frontmatter and re-walking the same paths"
+verify = "the inventory runs in 7.8 s and the gate in 2.9 s (from 4.75 s), and their eight reports, outputs, judgments and frontmatter reads are identical to `origin/main`'s"
+covers = ["STEWRD-CAP-175"]
+after = ["34.4"]
+hitl = false
+risk = "low"
+v6_key = "70-1-the-flag-scripts-read-each-story-spec-once-and-each-path-without-walking-its-parents"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.1.1"
+
+package:
+  name: flask-limiter
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/Flask-Limiter/flask_limiter-${{ version }}.tar.gz
+  sha256: ca11608fc7eec43dcea606964ca07c3bd4ec1ae89043a0f67f717899a4f48106
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.14.0
+    - hatch-vcs >=0.4.0
+  run:
+    - python >=${{ python_min }}
+    - flask >=2
+    - limits >=3.13
+    - ordered-set <5,>4
+    - typing_extensions >=4.3
+
+tests:
+  - python:
+      imports:
+        - flask_limiter
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://flask-limiter.readthedocs.org
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Rate limiting for flask applications
+  description: |
+    Rate limiting for flask applications
+  repository: https://github.com/alisaifee/flask-limiter
+  documentation: https://flask-limiter.readthedocs.org
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flask-limiter
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flask-limiter
+  cfe-purls:
+    - pkg:conda/flask-limiter@${{ version }}?channel=conda-forge
+    - pkg:pypi/flask-limiter@${{ version }}
+  cfe-upstream-repo: https://github.com/alisaifee/flask-limiter
+  cfe-upstream-homepage: https://flask-limiter.readthedocs.org
+  cfe-import-names: [flask_limiter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flask-limiter-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.1.1
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-17T08:23:31Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:23:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:59:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

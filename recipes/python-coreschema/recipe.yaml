@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.0.4"
+
+package:
+  name: python-coreschema
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/coreschema/coreschema-${{ version }}.tar.gz
+  sha256: 9503506007d482ab0867ba14724b93c18a33b22b6d19fb419ef2d239dd4a1607
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - jinja2
+
+tests:
+  - python:
+      imports:
+        - coreschema
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Core Schema.
+  license: BSD-3-Clause
+  homepage: https://github.com/core-api/python-coreschema
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-coreschema
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-coreschema-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:31:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - scopatz
+    - mgorny

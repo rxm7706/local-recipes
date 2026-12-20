@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 71.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The live writer-lock proof runs on a dispatched branch run"
+description = "`doctor-live-test` to find the merge base of `origin/main` and the branch on that run"
+verify = "a simulated dispatched checkout of a branch at `main`'s tip and of a branch forked 11 commits behind it resolve the right merge base, a dispatch on `main` keeps its own ref, and `writer_lock.gather` reads OK where it read the CI failure's message"
+covers = ["DOCTOR-CAP-100"]
+after = ["57.3"]
+hitl = false
+risk = "low"
+v6_key = "71-1-the-live-writer-lock-proof-runs-on-a-dispatched-branch-run"

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.11.11"
+
+package:
+  name: pdfplumber
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pdfplumber/pdfplumber-${{ version }}.tar.gz
+  sha256: e38eb7d3a4c822f93067cf6694dcec655f032619f4bd41ebd34f882fc22fbb87
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools-scm
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pdfminer.six >=20260107
+    - pillow >=12.2.0
+    - pypdfium2 >=5.15.2
+
+tests:
+  - python:
+      imports:
+        - pdfplumber
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jsvine/pdfplumber
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Plumb a PDF for detailed information about each char, rectangle, and line.
+  description: |
+    Plumb a PDF for detailed information about each char, rectangle, and line.
+
+extra:
+  recipe-maintainers:
+    - kellend-git
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pdfplumber
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pdfplumber
+  cfe-purls:
+    - pkg:conda/pdfplumber@${{ version }}?channel=conda-forge
+    - pkg:pypi/pdfplumber@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jsvine/pdfplumber
+  cfe-import-names: [pdfplumber]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pdfplumber-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T02:54:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:54:43Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: host setuptools-scm taken from the feedstock: the identity-snapshot mirror dropped it, and no note records a reason.
+#    # 2026-11-05 Story 25.22: build.number bumped: the recipe changed at the same version (G113).
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

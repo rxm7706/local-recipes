@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's station skill is SKF-compiled, exported and consulted by the persona"
+description = "a `pyforge-mason` station skill compiled from Mason's own package, like the other seven stations' skills"
+verify = "`.claude/skills/pyforge-mason/active/pyforge-mason/SKILL.md` documents `pyforge mason recipe|package|environment|doctor`"
+covers = ["MASON-CAP-29", "MASON-REQ-51"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-mason-s-station-skill-is-skf-compiled-exported-and-consulted-by-the-persona"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The package craft skill teaches mason package build and ship"
+description = "a Mason skill that walks `mason package build` and `mason package ship` end to end"
+verify = "it walks `pyforge mason package build` and `pyforge mason package ship --to …` over the four targets (`pypi-test`,"
+covers = ["MASON-CAP-29", "MASON-REQ-51"]
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "19-2-the-package-craft-skill-teaches-mason-package-build-and-ship"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The environment craft skill teaches mason environment lock and check"
+description = "a Mason skill that walks `mason environment lock` and `mason environment check`"
+verify = "it walks `pyforge mason environment lock` (discovered manifests listed before solving, explicit paths override"
+covers = ["MASON-CAP-29", "MASON-REQ-51"]
+after = ["19.2"]
+hitl = false
+risk = "low"
+v6_key = "19-3-the-environment-craft-skill-teaches-mason-environment-lock-and-check"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The two feedstock campaigns become Mason skills"
+description = "platform expansion and red-PR remediation to run from Mason skills"
+verify = "each campaign runs from its Mason skill — parameters, waves, open questions, acceptance and the Worked Examples new"
+covers = ["MASON-CAP-29", "MASON-REQ-51", "MASON-CAP-20"]
+after = ["19.3"]
+hitl = false
+risk = "low"
+v6_key = "19-4-the-two-feedstock-campaigns-become-mason-skills"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The closing Rule-2 retro teaches conda-forge-expert it is one of Mason's skills"
+description = "CFE to know it is one of Mason's skills and where Mason's other skills live"
+verify = "CFE's `SKILL.md` and the guide link Mason's skills, and no gotcha or procedure moves out of CFE; the CHANGELOG"
+covers = ["MASON-CAP-29", "MASON-REQ-51", "MASON-CAP-26"]
+after = ["19.4"]
+hitl = false
+risk = "low"
+v6_key = "19-5-the-closing-rule-2-retro-teaches-conda-forge-expert-it-is-one-of-mason-s-skills"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Mason's skill meta-tests scan every skill file, G-id and CLI verb"
+description = "the mason meta-tests to read every file of every Mason skill, every G-id it cites and every verb the CLI has"
+verify = "a `### G<n>.` heading in any of them fails the test, and so does a cited G-id with no `### G<n>.` heading in"
+covers = ["MASON-CAP-29", "MASON-REQ-51"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb"

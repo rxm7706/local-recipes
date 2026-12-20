@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  name: html-void-elements
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/html-void-elements/html-void-elements-${{ version }}.tar.gz
+  sha256: 931b88f84cd606fee0b582c28fcd00e41d7149421fb673e1e1abd2f0c4f231f0
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core >=1.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - HtmlVoidElements
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: List of HTML void tag names.
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  homepage: https://github.com/Riverside-Healthcare/html-void-elements
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: html-void-elements
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: html-void-elements
+  cfe-purls:
+    - pkg:conda/html-void-elements@${{ version }}?channel=conda-forge
+    - pkg:pypi/html-void-elements@${{ version }}
+  cfe-upstream-repo: https://github.com/Riverside-Healthcare/html-void-elements
+  cfe-upstream-homepage: https://github.com/Riverside-Healthcare/html-void-elements
+  cfe-import-names: [HtmlVoidElements]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/html-void-elements-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:26:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

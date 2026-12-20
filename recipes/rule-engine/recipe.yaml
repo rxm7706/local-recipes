@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.2.3"
+
+package:
+  name: rule-engine
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/47/fa/58ee07586b9b982018d2b76809950603c4ebac68f3e9e0244460370977aa/rule_engine-5.2.3.tar.gz
+  sha256: 14822e0df94d69682841f26f213d8bcb073b2be44fefa7e099614d0e328f383f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python-dateutil
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - ply
+    - python >=${{ python_min }}
+    - lib
+    - python-dateutil ~=2.7
+
+tests:
+  - python:
+      imports:
+        - lib.rule_engine
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/zeroSteiner/rule-engine
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A lightweight, optionally typed expression language with a custom grammar for matching arbitrary Python objects.
+  description: |
+    A lightweight, optionally typed expression language with a custom grammar for matching arbitrary Python objects.
+
+extra:
+  recipe-maintainers:
+    - drbixx
+    - teake
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rule-engine
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rule-engine
+  cfe-purls:
+    - pkg:conda/rule-engine@${{ version }}?channel=conda-forge
+    - pkg:pypi/rule-engine@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/zeroSteiner/rule-engine
+  cfe-import-names: [lib.rule_engine]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/rule-engine-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.0.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:00:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:08:55Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['lib']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +python-dateutil; run +ply -lib; run pin python-dateutil (python-dateutil ~=2.7 vs python-dateutil >=2.7,<3))
+####

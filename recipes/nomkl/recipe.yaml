@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 1.0
+
+package:
+  name: nomkl
+  version: ${{ version }}
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  run_constraints:
+    - mkl <0.a0
+
+tests:
+  - python:
+      imports:
+        - numpy
+    requirements:
+      run:
+        - numpy
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: prevents mkl installation
+  homepage: https://github.com/conda-forge/nomkl-feedstock
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: nomkl
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nomkl-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ocefpaf

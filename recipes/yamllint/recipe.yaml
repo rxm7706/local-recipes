@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.38.0"
+
+package:
+  name: yamllint
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/y/yamllint/yamllint-${{ version }}.tar.gz
+  sha256: 09e5f29531daab93366bb061e76019d5e91691ef0a40328f04c927387d1d364d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+    - pathspec >=1.0.0
+    - pyyaml
+
+tests:
+  - python:
+      imports:
+        - yamllint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/adrienverge/yamllint
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  summary: A linter for YAML files.
+  description: |
+    A linter for YAML files.
+  documentation: https://yamllint.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - proinsias
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: yamllint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: yamllint
+  cfe-purls:
+    - pkg:conda/yamllint@${{ version }}?channel=conda-forge
+    - pkg:pypi/yamllint@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/adrienverge/yamllint
+  cfe-import-names: [yamllint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/yamllint-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T12:40:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:40:58Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:26:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

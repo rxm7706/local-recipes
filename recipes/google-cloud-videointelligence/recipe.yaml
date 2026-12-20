@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.21.0"
+
+package:
+  name: google-cloud-videointelligence
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-videointelligence/google_cloud_videointelligence-${{ version }}.tar.gz
+  sha256: e2016c3d11959e1b52e4d64091f71ecbfe4a9e10f395e5103c949b199b0eecbf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+tests:
+  - python:
+      imports:
+        - google.cloud.videointelligence
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-videointelligence
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Videointelligence API client library
+  description: |
+    Google Cloud Videointelligence API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - parthea
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-videointelligence
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-videointelligence
+  cfe-purls:
+    - pkg:conda/google-cloud-videointelligence@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-videointelligence@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-videointelligence
+  cfe-import-names: [google.cloud.videointelligence]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-videointelligence-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:41:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:41:58Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:58:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Copier engine wrapper — the single seam"
+description = "exactly one module that knows Copier exists"
+verify = "the module exposes a Genesis-internal `MaterializeRequest` → result API; callers never"
+covers = []
+after = ["7.6", "7.3"]
+hitl = false
+risk = "low"
+v6_key = "10-1-copier-engine-wrapper-the-single-seam"
+
+[[entry]]
+id = 2
+type = "story"
+title = "State schema and the atomic store"
+description = "a schema-validated, tool-owned state file written last and atomically"
+verify = "it contains `model_version`, `seed_model_version`, `adopted_at`, `last_update`, `mode`,"
+covers = []
+after = ["7.3"]
+hitl = false
+risk = "low"
+v6_key = "10-2-state-schema-and-the-atomic-store"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The apply runner — transactional, guarded"
+description = "apply to either complete or leave nothing behind"
+verify = "it consumes only the plan and never re-derives state (P-04)"
+covers = []
+after = ["10.1", "10.2", "8.3", "9.6"]
+hitl = false
+risk = "low"
+v6_key = "10-3-the-apply-runner-transactional-guarded"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Preconditions, refusals, and skips"
+description = "Genesis to refuse loudly in the situations where it could do harm"
+verify = "running outside a git repository is refused (exit 3)"
+covers = ["MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109"]
+after = ["10.3", "9.3"]
+hitl = false
+risk = "low"
+v6_key = "10-4-preconditions-refusals-and-skips"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`marshal seed check`"
+description = "a read-only conformance verb with a non-zero exit"
+verify = "it performs detect + plan and never writes — including not writing state, not"
+covers = ["MARSHL-REQ-110", "MARSHL-REQ-111", "MARSHL-REQ-112", "MARSHL-REQ-113", "MARSHL-REQ-114", "MARSHL-REQ-115"]
+after = ["9.6", "9.1", "10.2"]
+hitl = false
+risk = "low"
+v6_key = "10-5-marshal-seed-check"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`marshal seed adopt`"
+description = "the model layered on without disturbing what already runs"
+verify = "it is dry-run: a plan is written and printed, and no repo file changes (FR-79)"
+covers = ["MARSHL-REQ-101", "MARSHL-REQ-102", "MARSHL-REQ-103", "MARSHL-REQ-104", "MARSHL-REQ-105", "MARSHL-REQ-106", "MARSHL-REQ-109"]
+after = ["10.3", "10.4", "10.5", "8.4"]
+hitl = false
+risk = "low"
+v6_key = "10-6-marshal-seed-adopt"
+
+[[entry]]
+id = 7
+type = "story"
+title = "`marshal seed init`"
+description = "a complete Dream-first repository in one command"
+verify = "every manifest artifact whose `applies_to` includes `init` is materialized"
+covers = ["MARSHL-REQ-100", "MARSHL-REQ-94", "MARSHL-REQ-95", "MARSHL-REQ-96", "MARSHL-REQ-97", "MARSHL-REQ-98", "MARSHL-REQ-99"]
+after = ["10.6"]
+hitl = false
+risk = "low"
+v6_key = "10-7-marshal-seed-init"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Manifest-declared writable artifacts are exempt from their own never-write collision"
+description = "a manifest entry the extraction manifest itself marks writable to actually be writable"
+verify = "that artifact's resolved path is excluded from the set — never in the set to begin"
+covers = []
+after = ["10.6"]
+hitl = false
+risk = "low"
+v6_key = "10-8-manifest-declared-writable-artifacts-are-exempt-from-their-own-never-write-collision"

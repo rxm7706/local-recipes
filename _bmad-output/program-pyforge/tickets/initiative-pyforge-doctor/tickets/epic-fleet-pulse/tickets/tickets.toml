@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Atlas gather filter — staleness axis, MCP-first with CLI fallback (FR-5, AD-6)"
+description = "`doctor monitor --fleet --watch staleness` to query cf_atlas's `staleness_report` signal via whichever access path is available"
+verify = "`doctor.sources.atlas` calls the `staleness_report` MCP tool and normalizes its output into `Finding(source=Source.STALENESS_REPORT, ...)` objects."
+covers = ["DOCTOR-REQ-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback-fr-5-ad-6"
+
+[[entry]]
+id = 2
+type = "story"
+title = "cve and abandonment watch axes (FR-4)"
+description = "`--watch cve` and `--watch abandonment` to work the same way `--watch staleness` does"
+verify = "it follows Story 2.1's MCP-first/CLI-fallback pattern against `cve_watcher`/`cve-watcher`, tagging Findings `Source.CVE_WATCHER`."
+covers = ["DOCTOR-REQ-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-cve-and-abandonment-watch-axes-fr-4"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`doctor monitor --fleet` CLI wiring, default axis set, `--json` (FR-9)"
+description = "`doctor monitor --fleet` (no `--watch` flag) to run a sensible default axis set, and `--json` to work the same way it does for `check`"
+verify = "it runs the documented default axis set (`staleness`, `cve` — the two highest-signal defaults per Story 2.1/2.2's Sources) rather than every axis unconditionally."
+covers = ["DOCTOR-CAP-4", "DOCTOR-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-doctor-monitor-fleet-cli-wiring-default-axis-set-json-fr-9"

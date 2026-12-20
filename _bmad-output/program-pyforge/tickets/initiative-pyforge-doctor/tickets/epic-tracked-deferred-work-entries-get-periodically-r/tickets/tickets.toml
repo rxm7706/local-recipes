@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Due-for-verification entries are selected, per project"
+description = "it"
+verify = "it"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-1-due-for-verification-entries-are-selected-per-project"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Churn-based cost filtering skips entries whose code has not moved"
+description = "it is skipped (`skip-reason: no-churn`)"
+verify = "it is skipped (`skip-reason: no-churn`)"
+covers = []
+after = ["11.1"]
+hitl = false
+risk = "low"
+v6_key = "11-2-churn-based-cost-filtering-skips-entries-whose-code-has-not-moved"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Mechanically-checkable claims are verified without an agent"
+description = "the mechanical check alone produces a verdict, reusing `spec_surface_check.py`'s own two-tier"
+verify = "the mechanical check alone produces a verdict, reusing `spec_surface_check.py`'s own two-tier"
+covers = []
+after = ["11.2"]
+hitl = false
+risk = "low"
+v6_key = "11-3-mechanically-checkable-claims-are-verified-without-an-agent"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Judgment-requiring entries get an evidence-grounded verdict"
+description = "it writes a `verified: <date> — <verdict>` line citing a `file:line` or a"
+verify = "it writes a `verified: <date> — <verdict>` line citing a `file:line` or a"
+covers = []
+after = ["11.3"]
+hitl = false
+risk = "low"
+v6_key = "11-4-judgment-requiring-entries-get-an-evidence-grounded-verdict"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Verification reaches across project boundaries"
+description = "it can"
+verify = "it can"
+covers = []
+after = ["11.4"]
+hitl = false
+risk = "low"
+v6_key = "11-5-verification-reaches-across-project-boundaries"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Near-duplicate entries surface as one defect class"
+description = "they are grouped as a"
+verify = "they are grouped as a"
+covers = []
+after = ["11.4"]
+hitl = false
+risk = "low"
+v6_key = "11-6-near-duplicate-entries-surface-as-one-defect-class"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Verification staleness surfaces in the ambient fleet report"
+description = "its ATTENTION block"
+verify = "its ATTENTION block"
+covers = []
+after = ["11.1"]
+hitl = false
+risk = "low"
+v6_key = "11-7-verification-staleness-surfaces-in-the-ambient-fleet-report"

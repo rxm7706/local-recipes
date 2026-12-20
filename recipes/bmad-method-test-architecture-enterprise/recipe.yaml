@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bmad-method-test-architecture-enterprise
+  version: "4.10.3"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 5669aea72114b004cbf035897ce3135e7d2b300837dc95ffa46225b5045eade0
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  build:
+    - nodejs >=22.20.0
+  run:
+    - python >=3.10
+    - nodejs >=22.20.0
+
+tests:
+  - script:
+      - if: not win
+        then:
+          - bmad-tea-install --help
+          - tea-atdd-red-check --help
+          - tea-atdd-runner --help
+          - tea-automate --help
+          - tea-ci-runner --help
+          - tea-evaluate --help
+          - tea-fragment-selection-runner --help
+          - tea-framework --help
+          - tea-migrate-customizations --help
+          - tea-nfr --help
+          - tea-nfr-runner --help
+          - tea-routing-runner --help
+          - tea-skill-runner --help
+          - tea-teach --help
+          - tea-test-design --help
+          - tea-test-design-runner --help
+          - tea-test-review --help
+          - tea-trace --help
+          - tea-trace-runner --help
+          - tea-transcript-runner --help
+          - tea-unit-check --help
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md"
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmod-tea/SKILL.md"
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/skills/bmad-tea-test-review/SKILL.md"
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/cli/test-review.js"
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/package.json"
+          - test -f "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/.claude-plugin/marketplace.json"
+          - test ! -e "${CONDA_PREFIX}/share/bmad-method-test-architecture-enterprise/node_modules/.bin"
+          - bmad-tea-install "${PWD}/tea-skills" && test -f "${PWD}/tea-skills/bmad-tea/SKILL.md"
+        else:
+          - bmad-tea-install.bat --help
+          - tea-atdd-red-check.bat --help
+          - tea-atdd-runner.bat --help
+          - tea-automate.bat --help
+          - tea-ci-runner.bat --help
+          - tea-evaluate.bat --help
+          - tea-fragment-selection-runner.bat --help
+          - tea-framework.bat --help
+          - tea-migrate-customizations.bat --help
+          - tea-nfr.bat --help
+          - tea-nfr-runner.bat --help
+          - tea-routing-runner.bat --help
+          - tea-skill-runner.bat --help
+          - tea-teach.bat --help
+          - tea-test-design.bat --help
+          - tea-test-design-runner.bat --help
+          - tea-test-review.bat --help
+          - tea-trace.bat --help
+          - tea-trace-runner.bat --help
+          - tea-transcript-runner.bat --help
+          - tea-unit-check.bat --help
+          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\skills\bmad-tea\SKILL.md" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\cli\test-review.js" exit 1
+          - if not exist "%CONDA_PREFIX%\share\bmad-method-test-architecture-enterprise\.claude-plugin\marketplace.json" exit 1
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+  documentation: https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
+  repository: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+  license: MIT AND ISC AND BlueOak-1.0.0 AND BSD-3-Clause AND BSD-2-Clause AND Python-2.0
+  license_file:
+    - LICENSE
+    - ThirdPartyLicenses.txt
+  summary: BMad Method TEA agent for quality strategy, test automation, and release gates
+  description: |
+    The BMad Method Test Architecture Enterprise (TEA) module provides risk-based
+    test strategy, test automation guidance, and release gate decisions through the
+    TEA (Murat) expert agent persona. Its skills cover teaching, framework and CI
+    setup, test design, red-phase and expand-mode test generation with run-and-heal,
+    traceability, non-functional requirements, evaluation and test review; the
+    tea-* command-line tools run them headless.
+
+    After installation, run ``bmad-tea-install`` in your project directory to copy the
+    skills into ``.claude/skills/`` so Claude Code can discover them.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-method-test-architecture-enterprise
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-method-test-architecture-enterprise
+  cfe-purls:
+    - pkg:conda/bmad-method-test-architecture-enterprise@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-method-test-architecture-enterprise@v${{ version }}
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-approval-on-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33292
+  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-generated-by-version: 8.76.0
+  cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2026-12-12T03:52:06Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # The open staged-recipes PR #33292 is EXTERNAL (author killua156,
+#    # branch killua156:tea) — consume-not-submit; do not open a
+#    # competing PR (G58/db-gpt precedent).
+#    # Version bumped 1.15.1 -> 1.19.0 (latest upstream tag) in the
+#    # 2026-07-12 BMAD-recipe sweep.
+#    # Version bumped 1.19.1 -> 1.23.2 in the 2026-08-21 BMAD 6.11.0 sweep.
+#    # Target is 1.23.2 (npm dist-tag `latest`), NOT the v1.23.3 tag —
+#    # that tag corresponds to the 1.23.3-next.0 prerelease only.
+#    # 2026-09-09: bumped 1.24.0 -> 1.25.0. This was NOT a version+sha edit —
+#    # the G110 bin re-read caught three upstream changes in one release:
+#    #   * bin grew 1 -> 3 (added tea-fragment-selection-runner + tea-trace-runner
+#    #     alongside tea-test-review). Both new targets verified present in the
+#    #     tag archive before wiring; both now get a wrapper AND a --help smoke
+#    #     test, per G110's "smoke-test every bin you ship".
+#    #   * engines.node floor moved >=20.0.0 -> >=22.20.0, so the conda floor
+#    #     moved with it (G103: mirror the FLOOR, never the ceiling).
+#    #   * csv-parse dropped from dependencies — no recipe change needed, the
+#    #     build vendors whatever `npm install --omit=dev` resolves.
+#    # 2026-09-25: bumped 1.26.0 -> 1.27.2 (bmad-suite advance, hand path via
+#    # CFE — the steward `suite advance` chain cannot complete live yet). The
+#    # G110 bin re-read caught bin growing 3 -> 10: tea-atdd-red-check,
+#    # tea-atdd-runner, tea-ci-runner, tea-nfr-runner, tea-routing-runner,
+#    # tea-test-design-runner, tea-transcript-runner (all cli/<name>.js). All
+#    # ten targets verified present in the tag archive and every one answers
+#    # --help with exit 0 (probed on the extracted archive before wiring), so
+#    # each gets a wrapper + .bat shim + --help smoke test. engines.node floor
+#    # (>=22.20.0) and the 12 prod dependencies are unchanged; upstream added a
+#    # package.json `files` array (src, cli, .claude-plugin, README.md, LICENSE)
+#    # that the build already mirrors. Version moved, so build.number resets to
+#    # 0 (G113).
+#    # 2026-12-11: bumped 1.27.2 -> 4.10.3 (steward Story 164.6, the move to
+#    # BMAD v7; upstream's latest tag and npm dist-tag `latest`, re-derived on
+#    # the day per G109). Not a version+sha edit: 4.x reshaped the package.
+#    #   * src/agents + src/workflows are gone: one skills/ folder holds the
+#    #     bmad-tea agent, nine bmad-tea-* workflow skills and the bmod-tea
+#    #     module record (v7 reads it). bmad_tea_install.py now copies skills/.
+#    #   * package.json "files" is skills, cli, .claude-plugin, README.md,
+#    #     LICENSE (minus skills/*/.memlog.md and .analysis/); the build mirrors
+#    #     it plus package.json, which cli/lib reads at ../../package.json.
+#    #   * G110 bin re-read: bin grew 10 -> 20 (tea-automate, tea-evaluate,
+#    #     tea-framework, tea-migrate-customizations, tea-nfr, tea-skill-runner,
+#    #     tea-teach, tea-test-design, tea-trace, tea-unit-check added). All 20
+#    #     targets answered --help with exit 0 on the extracted archive after
+#    #     `npm ci --omit=dev` before wiring; the build now reads the list from
+#    #     package.json "bin" so it cannot drift, and the tests smoke-test each.
+#    #   * engines.node still >=22.20.0 (G103 floor unchanged). Production deps
+#    #     grew 12 -> 17 direct, 83 installed; their licenses are MIT, ISC,
+#    #     BlueOak-1.0.0, BSD-3-Clause, BSD-2-Clause, Python-2.0 (argparse) and
+#    #     MIT OR CC0-1.0, so the build now collects ThirdPartyLicenses.txt
+#    #     (the bmad-method feedstock's collect_licenses.mjs) and the license
+#    #     expression names what ships. It read MIT alone before.
+#    #   * New optional peer dependency eval-quality >=10.3.0 (tea-evaluate's
+#    #     engine; conda name bmad-eval-quality) is NOT declared: npm never
+#    #     installs an optional peer, and tea-evaluate reports it missing.
+#    #   Version moved, so build.number resets to 0 (G113).
+# build:
+#    # Since 1.20.0 upstream ships a WORKING `tea-test-review` bin entry
+#    # (package.json bin -> cli/test-review.js; it was EMPTY {} in 1.19.1) —
+#    # the original G110 case study. The build vendors cli/ + prod node_modules
+#    # (npm install --omit=dev at build time — build-time network is allowed,
+#    # G73) into share/, strips node_modules/.bin symlinks (G6 — noarch symlink
+#    # check), and writes one dirname-relative sh wrapper (unix) / prefix-baked
+#    # .bat shim (win) PER BIN. Since 4.10.3 both scripts read the list from
+#    # package.json "bin" at build time, so a new bin needs no script edit; the
+#    # tests still name each bin, so re-read "bin" on every bump (G110).
+#    # Since 4.10.3 the vendoring step is `npm ci --omit=dev --no-bin-links`
+#    # from upstream's lockfile (G112's clean production install).
+# requirements:
+#    # nodejs >=22.20.0 mirrors upstream engines.node floor only — no ceiling
+#    # (G103: never copy npm engines caps into conda run deps). build:
+#    # nodejs provides npm for the vendoring step; run: nodejs runs the
+#    # twenty tea-* CLIs; python runs bmad-tea-install.
+####

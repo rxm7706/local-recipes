@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 88.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal commits a tracked file under an ignored directory"
+description = "every commit marshal makes to stage a tracked file wherever it lives"
+verify = "a path the index tracks is staged with `git add -u -- <path>` and an untracked path with `git add -- <path>`, through one helper and one index read. A modified, staged or deleted tracked file under an ignored directory commits; finalize and the idle checkpoint commit the doctor 37.1 shape; the heal commits a conflicted file under an ignored directory"
+covers = ["MARSHL-CAP-4", "MARSHL-REQ-54"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "88-1-marshal-commits-a-tracked-file-under-an-ignored-directory"

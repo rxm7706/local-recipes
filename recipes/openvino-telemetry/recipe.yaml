@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.5.1"
+
+package:
+  name: openvino-telemetry
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openvino-telemetry/openvino_telemetry-${{ version }}.tar.gz
+  sha256: 52524b9c3b483c2fa78c9d542f4a181f26edeef6a07a21d0690a91e4eb7da1aa
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - utils
+
+tests:
+  - python:
+      imports:
+        - utils
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/openvinotoolkit/telemetry
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenVINO™ Telemetry package for sending statistics with user's consent, used in combination with other OpenVINO™ packages.
+  description: |
+    OpenVINO™ Telemetry package for sending statistics with user's consent, used in combination with other OpenVINO™ packages.
+
+extra:
+  recipe-maintainers:
+    - popovaan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openvino-telemetry
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openvino-telemetry
+  cfe-purls:
+    - pkg:conda/openvino-telemetry@${{ version }}?channel=conda-forge
+    - pkg:pypi/openvino-telemetry@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/openvinotoolkit/telemetry
+  cfe-import-names: [utils]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openvino-telemetry-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2025.2.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:05:55Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:24:55Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['utils']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -utils)
+####

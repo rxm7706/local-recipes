@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.112.0"
+
+package:
+  name: datamodel-code-generator
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/datamodel-code-generator/datamodel_code_generator-${{ version }}.tar.gz
+  sha256: f4811328f5d4de970bbbe40729252c6094648e76692faa86ed21ebc162c0ce42
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - argcomplete <4,>=2.10.1
+    - genson <2,>=1.2.1
+    - inflect <8,>=4.1
+    - jinja2 <4,>=2.10.1
+    - pydantic <3,>=2
+    - pyyaml >=6.0.1
+    - tomli <3,>=2.2.1
+
+    - typing-extensions <5,>=4.16
+tests:
+  - python:
+      imports:
+        - datamodel_code_generator
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/koxudaxi/datamodel-code-generator
+  license: MIT
+  license_file: LICENSE
+  summary: Datamodel Code Generator
+  description: |
+    Datamodel Code Generator
+  repository: https://github.com/koxudaxi/datamodel-code-generator
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: datamodel-code-generator
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: datamodel-code-generator
+  cfe-purls:
+    - pkg:conda/datamodel-code-generator@${{ version }}?channel=conda-forge
+    - pkg:pypi/datamodel-code-generator@${{ version }}
+  cfe-upstream-repo: https://github.com/koxudaxi/datamodel-code-generator
+  cfe-upstream-homepage: https://github.com/koxudaxi/datamodel-code-generator
+  cfe-import-names: [datamodel_code_generator]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/datamodel-code-generator-feedstock
+  cfe-forge-recipe-updates-needed:
+    - version-update-to-0.74.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:54:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:44:22Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:14:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-vcs +hatchling -setuptools; run +black +isort +typing-extensions -tomli)
+####

@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.4.4"
+
+package:
+  name: ragas
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ec/26/493ce45d18df20077604e34ed1f347ca738e55ba38daa5095c625deb9c26/ragas-0.4.4.tar.gz
+  sha256: 0f74ce029dcabd39139a95d362bfc8265b3cf59347af6ba3914ba6ac195be256
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+    - setuptools-scm >=8
+  run:
+    - git
+    - gitpython
+    - llama-index
+    - nltk
+    - pysbd
+    - requests
+    - tenacity
+    - python >=${{ python_min }}
+    - numpy <3.0.0,>=1.21.0
+    - datasets >=4.0.0
+    - tiktoken
+    - pydantic >=2.0.0
+    - nest-asyncio
+    - appdirs
+    - diskcache >=5.6.3
+    - typer
+    - rich
+    - openai >=1.0.0
+    - tqdm
+    - instructor
+    - pillow >=10.4.0
+    - networkx
+    - scikit-network
+    - langchain
+    - langchain-core
+    - langchain-community
+    - langchain-openai
+
+tests:
+  - python:
+      imports:
+        - ragas
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/vibrantlabsai/ragas
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Evaluation framework for RAG and LLM applications
+  description: |
+    Evaluation framework for RAG and LLM applications
+  repository: https://github.com/vibrantlabsai/ragas
+  documentation: https://docs.ragas.io
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ragas
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ragas
+  cfe-purls:
+    - pkg:conda/ragas@${{ version }}?channel=conda-forge
+    - pkg:pypi/ragas@${{ version }}
+  cfe-upstream-repo: https://github.com/vibrantlabsai/ragas
+  cfe-upstream-homepage: https://github.com/vibrantlabsai/ragas
+  cfe-import-names: [ragas]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ragas-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.4.3
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:37:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:27:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:50:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # added run deps from import test: ['langchain-community']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +git +gitpython +llama-index +nltk +pysbd +requests +tenacity)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +git +gitpython +llama-index +nltk +pysbd +requests +tenacity)
+####

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lorem
+  version: "0.1.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/lorem-${{ version }}.tar.gz
+  sha256: 785f4109a241fc2891e59705e85d065f6e6d3ed6ad91750a8cb54d4f3e59d934
+
+build:
+  number: 1007
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - lorem
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Generator for random text that looks like Latin
+  description: |
+    lorem is a generator for random text that looks like Latin for Python 3.3+.
+    It is pure Python code with no dependencies.
+  homepage: https://github.com/sfischer13/python-lorem
+  repository: https://github.com/sfischer13/python-lorem
+
+extra:
+  recipe-maintainers:
+    - sfischer13
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lorem
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-lorem
+  cfe-purls:
+    - pkg:conda/lorem@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-lorem@${{ version }}
+  cfe-upstream-repo: https://github.com/sfischer13/python-lorem
+  cfe-upstream-homepage: https://github.com/sfischer13/python-lorem
+  cfe-import-names: [lorem]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

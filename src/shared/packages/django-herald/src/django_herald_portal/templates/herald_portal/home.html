@@ -1,0 +1,12 @@
+{% extends "django_pyforge/base.html" %}
+{% block title %}
+  herald
+{% endblock title %}
+{% block content %}
+  <p id="herald-body">herald portal</p>
+  <section data-console-home="pitch">
+    {% if deck_viewer_enabled %}
+      <p><a id="herald-pitch-deck-list" href="{% url 'herald-deck-list' %}">Published decks</a></p>
+    {% endif %}
+  </section>
+{% endblock content %}

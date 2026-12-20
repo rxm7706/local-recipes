@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CLI Runbooks & Troubleshooting"
+description = "CLI Runbooks & Troubleshooting"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-1-cli-runbooks-troubleshooting"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Web Surface UX Guide"
+description = "Web Surface UX Guide"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-2-web-surface-ux-guide"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Operator Runbook"
+description = "Operator Runbook"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-3-operator-runbook"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Automation Troubleshooting Guide"
+description = "Automation Troubleshooting Guide"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-automation-troubleshooting-guide"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.19.3"
+
+package:
+  name: patchelf
+  version: ${{ version }}
+
+source:
+  url: https://github.com/NixOS/patchelf/releases/download/${{ version }}/patchelf-${{ version }}.tar.bz2
+  sha256: 20dbe23e9dbc4ad769078a867ad002c04297a069ff93c95fb72242dd55d4dd6f
+
+build:
+  number: 0
+  skip: win
+  script:
+    file: build.sh
+  dynamic_linking:
+    binary_relocation: false
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - make
+    - automake 1.16.*
+    - gnuconfig
+
+tests:
+  - script:
+      - bash -c '[[ "$(patchelf --version)" =~ "patchelf ${{ version }}".* ]]'
+
+about:
+  license: GPL-3.0-or-later
+  license_file: COPYING
+  summary: A small utility to modify the dynamic linker and RPATH of ELF executables.
+  description: |
+    PatchELF is a small utility to modify the dynamic linker and RPATH of ELF
+    executables.
+  homepage: http://nixos.org/patchelf.html
+  repository: https://github.com/NixOS/patchelf
+  documentation: http://nixos.org/patchelf.html
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - leofang
+    - mjuric
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: patchelf
+  cfe-upstream-registry: github
+  cfe-upstream-name: patchelf
+  cfe-purls:
+    - pkg:conda/patchelf@${{ version }}?channel=conda-forge
+    - pkg:github/patchelf@${{ version }}
+  cfe-upstream-repo: https://github.com/NixOS/patchelf
+  cfe-upstream-homepage: http://nixos.org/patchelf.html
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/patchelf-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:11:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

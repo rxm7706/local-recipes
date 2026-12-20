@@ -1,0 +1,181 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Story-spec promotion with a durability predicate"
+description = "every merged story's spec promoted into tracked artifacts automatically and durably"
+verify = "the spec is copied to the tracked `planning-artifacts/specs/` archive path and committed by Marshal itself, in a dedicated commit containing only promotion paths — it never commits a pre-existing index (AD-29)"
+covers = ["MARSHL-REQ-54"]
+after = ["3.2"]
+hitl = false
+risk = "low"
+v6_key = "4-1-story-spec-promotion-with-a-durability-predicate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Teardown reachability and spec-recovery assistance"
+description = "teardown to compute durability at teardown time and to help me when a spec is missing"
+verify = "the refusal predicate is reachability computed at teardown time, never a journal flag (AD-29)"
+covers = ["MARSHL-REQ-55", "MARSHL-REQ-6"]
+after = ["1.8", "4.1"]
+hitl = false
+risk = "low"
+v6_key = "4-2-teardown-reachability-and-spec-recovery-assistance"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Merge-subject conformance and review-cap landing"
+description = "to land a sound-but-unconverged story under the same gates, without hand-typing a magic string"
+verify = "it re-runs the full gate — verify commands plus scope check — and lands only on a green result (FR-27)"
+covers = ["MARSHL-REQ-50", "MARSHL-REQ-56"]
+after = ["1.2", "2.3"]
+hitl = false
+risk = "low"
+v6_key = "4-3-merge-subject-conformance-and-review-cap-landing"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Batch pull request with hygiene preflight"
+description = "one PR for a wave, with mechanical repository gates checked first"
+verify = "title and body derive from the merged set and the journal, and the body lists stories with their gate verdicts"
+covers = ["MARSHL-REQ-52", "MARSHL-REQ-53", "MARSHL-REQ-59"]
+after = ["3.2"]
+hitl = false
+risk = "low"
+v6_key = "4-4-batch-pull-request-with-hygiene-preflight"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Feed refresh with truth partitioned by domain"
+description = "derived status surfaces refreshed from the right authority"
+verify = "git is the sole authority for repository facts (merged/not, tree revision, branch existence, commit subject) and the journal is the sole authority for process facts (transitions, verdicts, escalations, consumption) (AD-33)"
+covers = ["MARSHL-REQ-57"]
+after = ["3.2", "4.1"]
+hitl = false
+risk = "low"
+v6_key = "4-5-feed-refresh-with-truth-partitioned-by-domain"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Deploy idempotence and reconciliation of open intents"
+description = "to re-run deploy after a partial failure and have it finish the job"
+verify = "each step reports `done | skipped | failed` and already-promoted specs are neither re-promoted nor duplicated"
+covers = ["MARSHL-REQ-58"]
+after = ["4.1", "4.4"]
+hitl = false
+risk = "low"
+v6_key = "4-6-deploy-idempotence-and-reconciliation-of-open-intents"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Landing rules as declared policy *(added 2026-08-01 — FR-59 / CAP-9)*"
+description = "the rules a repository demands for landing declared as policy keys with provenance"
+verify = "the landing surface appears as governed keys with per-key provenance — including repo-specific triggers such as this repository's `maintenance` label and its ungated `environment.yaml` sync check"
+covers = ["MARSHL-REQ-60"]
+after = ["1.3"]
+hitl = false
+risk = "low"
+v6_key = "4-7-landing-rules-as-declared-policy"
+
+[[entry]]
+id = 8
+type = "story"
+title = "`marshal land` — the last mile lands itself *(added 2026-08-01 — FR-60 / CAP-9)*"
+description = "a story or wave that passed its gates to land on the integration branch without me driving the sequence"
+verify = "it opens or updates the PR (never duplicates), applies required labels, waits on required checks, merges by the declared strategy, retires the branch, and resyncs"
+covers = ["MARSHL-REQ-61", "MARSHL-CAP-211"]
+after = ["4.4", "4.7"]
+hitl = false
+risk = "low"
+v6_key = "4-8-marshal-land-the-last-mile-lands-itself"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Derived surfaces regenerate on main; the shared store takes a lock *(added 2026-08-01 — AD-42 / the Q-10 decomposition)*"
+description = "regenerated artifacts re-derived after landing instead of merged from homes, and shared-store appends serialized"
+verify = "they are re-derived on the integration branch after the merge — a regenerated file is never merged from a loop home"
+covers = ["MARSHL-REQ-57"]
+after = ["4.5", "4.8"]
+hitl = false
+risk = "low"
+v6_key = "4-9-derived-surfaces-regenerate-on-main-the-shared-store-takes-a-lock"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Fleet-wide branch retirement *(added 2026-08-01 — FR-63 / AD-47)*"
+description = "Marshal to propose which station and story branches may be released across the whole fleet, proving its case for each"
+verify = "a branch is proposed only when three facts are independently provable — content reachable in the integration branch by patch-id, its run concluded, its story `done` with a recorded merge sha"
+covers = ["MARSHL-REQ-62", "MARSHL-CAP-92"]
+after = ["3.8", "4.8"]
+hitl = false
+risk = "low"
+v6_key = "4-10-fleet-wide-branch-retirement"
+
+[[entry]]
+id = 11
+type = "story"
+title = "`marshal land` refuses while a run is in flight *(added 2026-08-09 — FR-172)*"
+description = "landing to know whether a run is still using the branch it is about to retire"
+verify = "it refuses by name, identifying the run and the branch it would have retired"
+covers = ["MARSHL-REQ-22", "MARSHL-CAP-9"]
+after = ["4.8"]
+hitl = false
+risk = "low"
+v6_key = "4-11-marshal-land-refuses-while-a-run-is-in-flight"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A landing leaves the loop home current with `main` *(added 2026-08-09 — FR-173)*"
+description = "landing to return the station branch to `main`"
+verify = "the station branch is brought current with `main` (fast-forward where possible)"
+covers = ["MARSHL-REQ-23", "MARSHL-CAP-209"]
+after = ["4.8"]
+hitl = false
+risk = "low"
+v6_key = "4-12-a-landing-leaves-the-loop-home-current-with-main"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The loop's deferred work reaches the tracked ledger *(added 2026-08-09 — FR-175)*"
+description = "a follow-up the loop defers to land in the tracked ledger with a non-colliding id"
+verify = "the deferral is promoted into `planning-artifacts/deferred-work-ledger.md` under the"
+covers = ["MARSHL-REQ-25"]
+after = ["4.8"]
+hitl = false
+risk = "low"
+v6_key = "4-13-the-loops-deferred-work-reaches-the-tracked-ledger"
+
+[[entry]]
+id = 14
+type = "story"
+title = "The failed-story safety net is reported *(added 2026-08-09 — FR-176)*"
+description = "a killed story's preserved patch surfaced"
+verify = "each is reported with its story key, size, and whether that story has since landed"
+covers = ["MARSHL-REQ-26", "MARSHL-CAP-91"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-14-the-failed-story-safety-net-is-reported"
+
+[[entry]]
+id = 15
+type = "story"
+title = "One pusher, not two *(added 2026-08-09 — FR-177)*"
+description = "`loop_push_watch.py`'s role reconciled with the supervisor that now subsumes it"
+verify = "it is either retired, or re-scoped to the one case the supervisor structurally"
+covers = ["MARSHL-REQ-27"]
+after = ["3.8"]
+hitl = false
+risk = "low"
+v6_key = "4-15-one-pusher-not-two"

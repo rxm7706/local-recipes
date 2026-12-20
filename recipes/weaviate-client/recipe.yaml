@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.25.1"
+
+package:
+  name: weaviate-client
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/44/b9/28e9b64201235eb986bfa6cc7ac03da2c794b976b849b6e68c82363cb323/weaviate_client-4.25.1.tar.gz
+  sha256: cd279dca5b29d94103d4dd3454402e3364b4bcd2fe15ebcea20d9e6906e48cab
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - wheel
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=65
+  run:
+    - certifi
+    - python >=${{ python_min }}
+    - httpx <0.29.0,>=0.26.0
+    - validators <1.0.0,>=0.34.0
+    - authlib <2.0.0,>=1.6.7
+    - pydantic <3.0.0,>=2.12.0
+    - grpcio <1.80.0,>=1.59.5
+    - protobuf <7.0.0,>=4.21.6
+    - packaging >=21.0
+
+tests:
+  - python:
+      imports:
+        - weaviate
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/weaviate/weaviate-python-client
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A python native Weaviate client
+  description: |
+    A python native Weaviate client
+  repository: https://github.com/weaviate/weaviate-python-client
+  documentation: https://weaviate-python-client.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: weaviate-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: weaviate-client
+  cfe-purls:
+    - pkg:conda/weaviate-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/weaviate-client@${{ version }}
+  cfe-upstream-repo: https://github.com/weaviate/weaviate-python-client
+  cfe-upstream-homepage: https://github.com/weaviate/weaviate-python-client
+  cfe-import-names: [weaviate]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/weaviate-client-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:45:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:37:06Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:38:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm +wheel; run +certifi)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm +wheel; run +certifi)
+####

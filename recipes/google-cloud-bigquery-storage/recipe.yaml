@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.44.0"
+
+package:
+  name: google-cloud-bigquery-storage
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/e8/1d/d7fbd33aead342333947de0242910720a838b79375cad3f43ccc5dc24148/google_cloud_bigquery_storage-2.44.0.tar.gz
+  sha256: 2ef3b22e4fecd367ad6d0dc5c2167a676e6913b78c932fb5259a211e0a35a42b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - google-api-core <3.0.0,>=2.25.0
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.26.1
+    - protobuf <8.0.0,>=6.33.5
+
+tests:
+  - python:
+      imports:
+        - google.cloud.bigquery_storage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-storage
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Bigquery Storage API client library
+  description: |
+    Google Cloud Bigquery Storage API client library
+
+extra:
+  recipe-maintainers:
+    - chalmerlowe
+    - pshiko
+    - tswast
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-bigquery-storage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-bigquery-storage
+  cfe-purls:
+    - pkg:conda/google-cloud-bigquery-storage@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-bigquery-storage@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-storage
+  cfe-import-names: [google.cloud.bigquery_storage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-bigquery-storage-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.40.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:53:37Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:13:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:40:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -google-api-core -google-auth -grpcio -proto-plus -protobuf -python)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run -google-api-core -google-auth -grpcio -proto-plus -protobuf -python)
+####

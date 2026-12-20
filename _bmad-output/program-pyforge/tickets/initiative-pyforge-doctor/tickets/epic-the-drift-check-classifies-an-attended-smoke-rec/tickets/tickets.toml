@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 82.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the drift check classifies an attended-smoke record"
+description = "the drift check to know that shape"
+verify = "`check_coverage` reports no `uncovered` finding for the file, `test_bmad_artifacts_integrity` exits 0 on a checkout that holds it, and a look-alike without a date still reports `uncovered`"
+covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "82-1-the-drift-check-classifies-an-attended-smoke-record"

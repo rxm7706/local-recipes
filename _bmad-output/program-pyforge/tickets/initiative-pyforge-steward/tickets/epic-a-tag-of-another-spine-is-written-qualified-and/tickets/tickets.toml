@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 143.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's source cites other spines' decisions qualified"
+description = "a decision of another spine cited with that spine's prefix"
+verify = "`ad-citation-check` reports no bare tag in steward's source that steward's spine does not define"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "143-1-steward-s-source-cites-other-spines-decisions-qualified"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Where a station's MCP code lives is one rule, and where each station keeps state is one page"
+description = "one rule for where MCP code lives and one page for where each station keeps state"
+verify = "the test fails when a station has no portal face or two, when a base package outside the declared two ships an `mcp/` package, or when a portal face other than atlas's imports its station; and the page names each station's stores as a record or derived, with what rebuilds or backs each up"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "143-2-where-a-station-s-mcp-code-lives-is-one-rule-and-where-each-station-keeps-state-is-one-page"

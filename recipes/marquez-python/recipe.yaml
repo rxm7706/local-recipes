@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: marquez-python
+  version: "0.50.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/marquez-python/marquez-python-${{ version }}.tar.gz
+  sha256: c450a56d0513f94e1769d0d3801ee96b064c0a17f0510ab0c77d034bcbc81c85
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - six
+    - pyrfc3339
+    - deprecation
+
+tests:
+  - python:
+      imports:
+        - examples
+        - marquez_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Marquez Python Client
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/MarquezProject/marquez
+  repository: https://github.com/MarquezProject/marquez/tree/main/clients/python
+  documentation: https://marquezproject.github.io/marquez/openapi.html
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: marquez-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: marquez-python
+  cfe-purls:
+    - pkg:conda/marquez-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/marquez-python@${{ version }}
+  cfe-upstream-repo: https://github.com/MarquezProject/marquez/tree/main/clients/python
+  cfe-upstream-homepage: https://github.com/MarquezProject/marquez
+  cfe-import-names: [examples, marquez_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/marquez-python-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:07:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

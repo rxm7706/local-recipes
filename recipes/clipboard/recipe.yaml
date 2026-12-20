@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: clipboard
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/clipboard-${{ version }}.tar.gz
+  sha256: 5c3c8528d67a4c52b3bf63fb1ff66a929184895154db3c550326726af6f8ff8d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - setuptools
+    - python >=2.7
+    - pip
+  run:
+    - python >=2.7
+    - pyperclip >=1.3
+
+tests:
+  - python:
+      imports:
+        - clipboard
+      pip_check: true
+
+about:
+  summary: A cross platform clipboard operation library of Python. Works for Windows, Mac and Linux.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/terryyin/clipboard
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: clipboard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: clipboard
+  cfe-purls:
+    - pkg:conda/clipboard@${{ version }}?channel=conda-forge
+    - pkg:pypi/clipboard@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/terryyin/clipboard
+  cfe-import-names: [clipboard]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/clipboard-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:35:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

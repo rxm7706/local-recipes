@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.7.0"
+
+package:
+  name: konoha
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/konoha/konoha-${{ version }}.tar.gz
+  sha256: 2408ae0b6951ba4f03181c85fc72d270a11e1d22e4b1fabb2dcd7e08c64acd23
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - requests <3.0.0
+
+tests:
+  - python:
+      imports:
+        - konoha
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/konoha/
+  license: MIT
+  license_file: LICENSE
+  summary: Add your description here
+  description: |
+    Add your description here
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+    - himkt
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: konoha
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: konoha
+  cfe-purls:
+    - pkg:conda/konoha@${{ version }}?channel=conda-forge
+    - pkg:pypi/konoha@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/konoha/
+  cfe-import-names: [konoha]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/konoha-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.7.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T00:59:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:59:26Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-08-18T00:59:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

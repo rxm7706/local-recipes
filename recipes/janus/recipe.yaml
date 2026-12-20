@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: janus
+  version: "2.1.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: da6197870a8c634fed91698b5fd9725c33b83cb693baabf264320d7773e53659
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  host:
+    - uv
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=51
+    - wheel >=0.36
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - janus
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Mixed sync-async queue to interoperate between asyncio tasks and classic threads
+  homepage: https://github.com/aio-libs/janus/
+
+extra:
+  recipe-maintainers:
+    - epruesse
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: janus
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: janus
+  cfe-purls:
+    - pkg:conda/janus@${{ version }}?channel=conda-forge
+    - pkg:pypi/janus@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/aio-libs/janus/
+  cfe-import-names: [janus]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/janus-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:42:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

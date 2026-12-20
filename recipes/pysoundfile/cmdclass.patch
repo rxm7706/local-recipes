@@ -1,0 +1,11 @@
+diff --git a/setup.py b/setup.py
+index 1e94f44..73d58b7 100644
+--- a/setup.py
++++ b/setup.py
+@@ -116,5 +116,5 @@ setup(
+     ],
+     long_description=open('README.rst').read(),
+     long_description_content_type="text/x-rst",
+-    cmdclass=cmdclass,
++    # cmdclass=cmdclass,
+ )

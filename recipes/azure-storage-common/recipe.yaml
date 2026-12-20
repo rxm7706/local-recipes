@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-storage-common
+  version: "2.1.0"
+  sha256: ccedef5c67227bc4d6670ffd37cec18fb529a1b7c3a5e53e4096eb0cf23dc73f
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 9
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python
+    - setuptools
+    - pip
+  run:
+    - python
+    - azure-common >=1.1.5
+    - cryptography
+    - python-dateutil
+    - requests
+    - if: match(python, ">=2,<3")
+      then: azure-storage-nspkg
+
+tests:
+  - python:
+      imports:
+        - azure
+        - azure.storage
+        - azure.storage.common
+      pip_check: false
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Microsoft Azure Storage Common Client Library for Python
+  homepage: https://github.com/Azure/azure-storage-python
+
+extra:
+  recipe-maintainers:
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-storage-common
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-storage-common
+  cfe-purls:
+    - pkg:conda/azure-storage-common@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-storage-common@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Azure/azure-storage-python
+  cfe-import-names: [azure, azure.storage, azure.storage.common]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:20Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:20Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

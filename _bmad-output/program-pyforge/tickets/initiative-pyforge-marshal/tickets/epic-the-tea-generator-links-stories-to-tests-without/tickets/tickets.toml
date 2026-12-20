@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 127.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The TEA generator links a story to a test file by whole name parts"
+description = "the TEA generator to link stories to test files without compiling a pattern for each pair"
+verify = "every station's document is byte-identical and the eight render in under a second"
+covers = ["TEST-CAP-2"]
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-parts"

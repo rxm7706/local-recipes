@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 3.0
+  build: 1
+
+package:
+  name: miniforge_console_shortcut
+  version: ${{ version }}
+
+build:
+  number: ${{ build }}
+  noarch: generic
+
+requirements:
+  run:
+    - menuinst >=2.3.1
+    - __win
+
+tests:
+  - script:
+      - if: win
+        then: if not exist %PREFIX%\\Menu\\miniforge_console_shortcut_menu.json exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Menu\\miniforge_console_shortcut.ico exit 1
+      - if: win
+        then: dir %PREFIX%\\Menu
+
+about:
+  summary: Command prompt shortcut for Windows with base environment activated
+  license: BSD-3-Clause
+  homepage: https://github.com/conda-forge/miniforge_console_shortcut-feedstock
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: miniforge_console_shortcut
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/miniforge_console_shortcut-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:44:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - ericpre

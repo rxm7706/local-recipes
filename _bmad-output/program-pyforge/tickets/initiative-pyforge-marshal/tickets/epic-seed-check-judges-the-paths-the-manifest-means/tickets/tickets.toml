@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 70.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Seed check judges the paths the manifest means, never its placeholders"
+description = "the check to judge the manifest's templated paths at the project the command already resolves, and to say so when it cannot"
+verify = "no finding's path contains `{{` and none of the five templated entries is `artifact-missing`; removing"
+covers = ["MARSHL-CAP-279", "MARSHL-REQ-225"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "70-1-seed-check-judges-the-paths-the-manifest-means-never-its-placeholders"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Seed check honours recorded skips, and every verb records directory entries"
+description = "`seed check` to honour a recorded skip, and `adopt`, `init` and `update` to create and record a directory entry"
+verify = "check reports no `artifact-missing` for the skipped entry (INFO instead, through the one matcher `adopt` uses), and each verb creates the directory through `seed/fs.py`'s guarded primitive and records it without reading it as a file"
+covers = ["MARSHL-CAP-279", "MARSHL-REQ-225"]
+after = ["70.1"]
+hitl = false
+risk = "low"
+v6_key = "70-2-seed-check-honours-recorded-skips-and-every-verb-records-directory-entries"

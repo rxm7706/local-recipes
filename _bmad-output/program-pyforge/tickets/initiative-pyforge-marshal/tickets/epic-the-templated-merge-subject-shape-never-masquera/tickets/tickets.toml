@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A templated-form merge subject is corroborated against the querying project's own tracked ledger, not trusted from text alone"
+description = "a templated-shape match is trusted only when its key is a member — corroboration the ledger provides that git text cannot; an unrelated project's colliding key number is excluded"
+verify = "a templated-shape match is trusted only when its key is a member — corroboration the ledger provides that git text cannot; an unrelated project's colliding key number is excluded"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-a-templated-form-merge-subject-is-corroborated-against-the-querying-projects-own-tracked-ledger-not-trusted-from-text-alone"

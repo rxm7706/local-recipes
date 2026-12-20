@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "6.0.5"
+
+package:
+  name: flask-cors
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/flask-cors/flask_cors-${{ version }}.tar.gz
+  sha256: 30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=64
+    - setuptools-scm >=8
+  run:
+    - python >=${{ python_min }}
+    - flask >=0.9
+    - werkzeug >=0.7
+    - typing_extensions >=4.6.0
+
+tests:
+  - python:
+      imports:
+        - flask_cors
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://corydolphin.github.io/flask-cors/
+  license: MIT
+  license_file: LICENSE
+  summary: A Flask extension simplifying CORS support
+  description: |
+    A Flask extension simplifying CORS support
+  repository: https://github.com/corydolphin/flask-cors
+  documentation: https://corydolphin.github.io/flask-cors/
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - jan-janssen
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flask-cors
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flask-cors
+  cfe-purls:
+    - pkg:conda/flask-cors@${{ version }}?channel=conda-forge
+    - pkg:pypi/flask-cors@${{ version }}
+  cfe-upstream-repo: https://github.com/corydolphin/flask-cors
+  cfe-upstream-homepage: https://corydolphin.github.io/flask-cors/
+  cfe-import-names: [flask_cors]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flask-cors-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T05:12:06Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:12:06Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:58:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,301 @@
+# One [[entry]] per `### Story 83.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dispatch liveness proves a pid is the session it launched"
+description = "a past dispatch run judged live only while its recorded pid is still the session it launched"
+verify = "the run is not live, and the campaign plans its next wave"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-1-dispatch-liveness-proves-a-pid-is-the-session-it-launched"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every station's dispatch verification runs the checks that read the whole tree"
+description = "its verification to run pyforge-core's suite and the deferred-work check beside the station's own tests"
+verify = "verification fails and the landing is refused before it merges"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-2-every-station-s-dispatch-verification-runs-the-checks-that-read-the-whole-tree"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The landing heal unions appended deferred-work rows the way it unions memlog entries"
+description = "the landing heal to resolve a conflict in which both sides only appended rows to the station's own deferred-work ledger"
+verify = "the resolved ledger holds the base, then `main`'s rows, then the branch's rows, each row whole, and the"
+covers = ["MARSHL-REQ-230"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-3-the-landing-heal-unions-appended-deferred-work-rows-the-way-it-unions-memlog-entries"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A serial campaign holds the next overlapping story while a refused story is unlanded"
+description = "the campaign to hold a story whose surfaces overlap a station story that finished but was refused at landing"
+verify = "every story whose surfaces overlap the refused story's is held, with a finding that names the refused story,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-4-a-serial-campaign-holds-the-next-overlapping-story-while-a-refused-story-is-unlanded"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A campaign supervisor keeps ticking through fleet-lock contention"
+description = "a cycle refused for fleet-lock contention read as an ordinary not-complete cycle"
+verify = "each reads as not complete (`data.complete` false), not unreadable, and the supervisor ticks again until the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-5-a-campaign-supervisor-keeps-ticking-through-fleet-lock-contention"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Dispatch resyncs a stale codegraph index before it launches a session"
+description = "dispatch to refresh a stale codegraph index itself instead of only warning"
+verify = "it runs the kit's incremental codegraph resync, bounded by the kit's own ceiling, re-checks, and launches with"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-6-dispatch-resyncs-a-stale-codegraph-index-before-it-launches-a-session"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A re-dispatch after a refused landing lands the existing branch without a new session"
+description = "a single-story dispatch to land that branch without starting a new session"
+verify = "it takes the land-only path (re-verify, wait for the PR's checks, merge, finalize) and launches no session"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-7-a-re-dispatch-after-a-refused-landing-lands-the-existing-branch-without-a-new-session"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Dispatch hands a session a story status bmad-build-auto recognizes"
+description = "dispatch to hand the session a status bmad-build-auto routes on"
+verify = "the worktree copy reads `ready-for-dev` and the launch journal records the rewrite"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-8-dispatch-hands-a-session-a-story-status-bmad-build-auto-recognizes"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Dispatch applies ruff format to a story's files before it verifies"
+description = "dispatch to apply `ruff format` to the story's own files before verification"
+verify = "it first reformats only the files the story changed (each package's own ruff configuration), commits them to the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-9-dispatch-applies-ruff-format-to-a-story-s-files-before-it-verifies"
+
+[[entry]]
+id = 10
+type = "story"
+title = "A verification refusal never relaunches a fresh session or raises the model"
+description = "a story refused at dispatch verification to be parked (or landed once its branch is fixed), not relaunched"
+verify = "it launches no session: the story parks with a finding naming the failed command, or, once its branch head has"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-10-a-verification-refusal-never-relaunches-a-fresh-session-or-raises-the-model"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The landing heal unions appended team-memory index lines"
+description = "the landing heal to merge appended `.claude/memory/MEMORY.md` lines the way it merges memlog entries"
+verify = "the merged file holds the base and both new lines, each in its section, and the landing proceeds"
+covers = ["MARSHL-CAP-283"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-11-the-landing-heal-unions-appended-team-memory-index-lines"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Dispatch verification runs the coverage gate of every station the story touches"
+description = "dispatch verification to run each touched station's named-module coverage gate"
+verify = "it runs `pixi run --frozen -e pyforge-<station> pyforge-<station>-coverage-gate` once per touched station, and a"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-12-dispatch-verification-runs-the-coverage-gate-of-every-station-the-story-touches"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The landing heal keeps the team-memory index's blank lines"
+description = "the union to insert appended lines without reflowing the file"
+verify = "the result is the base with both lines inserted, byte for byte elsewhere"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-13-the-landing-heal-keeps-the-team-memory-index-s-blank-lines"
+
+[[entry]]
+id = 14
+type = "story"
+title = "A manual merge mid-dispatch never strands the session's fixes"
+description = "the supervisor to keep supervising and land the session's later commits"
+verify = "it keeps supervising, verifies the later commits, and opens a new PR for them"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-14-a-manual-merge-mid-dispatch-never-strands-the-session-s-fixes"
+
+[[entry]]
+id = 15
+type = "story"
+title = "Dispatch applies ruff's safe fixes before it verifies"
+description = "dispatch to run `ruff check --fix` (safe fixes) before it verifies"
+verify = "`ruff check --fix` removes both before `lint-types`, committed and journaled"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-15-dispatch-applies-ruff-s-safe-fixes-before-it-verifies"
+
+[[entry]]
+id = 16
+type = "story"
+title = "Dispatch finalize commits paths with spaces"
+description = "`changed_files` to return literal paths"
+verify = "it commits them and the run continues"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-16-dispatch-finalize-commits-paths-with-spaces"
+
+[[entry]]
+id = 17
+type = "story"
+title = "Dispatch refuses a commit that carries an attribution trailer"
+description = "dispatch verification to run the commit-msg rule over the branch's commits"
+verify = "verification refuses naming the commit"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-17-dispatch-refuses-a-commit-that-carries-an-attribution-trailer"
+
+[[entry]]
+id = 18
+type = "story"
+title = "A re-dispatched send-back waits for its landing review"
+description = "a held landing (spec key `landing_review: required` or `--hold-landing`)"
+verify = "the PR stays a draft, nothing merges, and the journal records `held-for-review`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-18-a-re-dispatched-send-back-waits-for-its-landing-review"
+
+[[entry]]
+id = 19
+type = "story"
+title = "Dispatch never commits the CFE surface outside a sanctioned retro"
+description = "dispatch's own commits to leave the CFE surface out, and its CFE changes to land in one `retro(cfe):` commit"
+verify = "no `wip:` or supervisor commit holds a CFE path, and the CFE paths land in one `retro(cfe):` commit"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-19-dispatch-never-commits-the-cfe-surface-outside-a-sanctioned-retro"
+
+[[entry]]
+id = 20
+type = "story"
+title = "Landing finalize never promotes a Tier-3 spec the ledger does not list"
+description = "promotion to skip a Tier-3 spec whose key has no ledger row or whose story already has a tracked spec under another key"
+verify = "it is not promoted and a WARN finding names the file and the reason"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-20-landing-finalize-never-promotes-a-tier-3-spec-the-ledger-does-not-list"
+
+[[entry]]
+id = 21
+type = "story"
+title = "Landing finalize writes the epic roll-ups the sync writes"
+description = "the landing finalize to write each epic row through the sync's roll-up"
+verify = "every epic row equals `apply_epic_rollups` of the published statuses"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-21-landing-finalize-writes-the-epic-roll-ups-the-sync-writes"
+
+[[entry]]
+id = 22
+type = "story"
+title = "The landing's ledger guard judges the twin it overwrites"
+description = "the guard to judge the ledger text the landing publishes over, read with the sync's own parser"
+verify = "the guard judges `origin/main`'s text and refuses, and a real-git test pins that the guard reads the text it publishes over"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-22-the-landing-s-ledger-guard-judges-the-twin-it-overwrites"
+
+[[entry]]
+id = 23
+type = "story"
+title = "Dispatch verification runs the cross-station meta-tests that read the story's station"
+description = "a story that touches any station's `src/` to run every meta-test outside pyforge-core that reads every station's `src/`"
+verify = "steward's `tests/meta/test_no_station_assumes_local_recipes.py` runs in `pyforge-steward` and verification refuses; doctor's `test_coverage_gate_stays_outside_every_station.py` and `test_flag_gate_stays_outside_every_station.py` run in `pyforge-doctor` the same way"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-23-dispatch-verification-runs-the-cross-station-meta-tests-that-read-the-story-s-station"
+
+[[entry]]
+id = 24
+type = "story"
+title = "A rename out of the CFE surface is caught, and the station guards read the one CFE owner"
+description = "a rename out of the CFE surface kept out of dispatch's own commits, the station guards reading the kit's CFE list, and the retro subject naming its own story"
+verify = "neither side of the rename lands outside the retro commit, every guard reads the kit's list, and the retro subject names the dispatched story and the CFE version"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-24-a-rename-out-of-the-cfe-surface-and-the-station-guards-read-the-one-cfe-owner"
+
+[[entry]]
+id = 25
+type = "story"
+title = "A Cursor dispatch session never attributes its commits to the agent"
+description = "every Cursor launch marshal makes to run with commit and PR attribution off"
+verify = "the session reads a run-scoped config (`CURSOR_CONFIG_DIR`) that equals the operator's except both attribution values are `false`, and the operator's file is untouched"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-25-a-cursor-dispatch-session-never-attributes-its-commits-to-the-agent"

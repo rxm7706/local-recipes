@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.37.0"
+
+package:
+  name: azure-storage
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/azure-storage/azure-storage-0.37.0.zip
+  sha256: 8c7b0e3867385172013aa396bc8d661145c029ede6515a467f299e020584bcea
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+  run:
+    - python
+    - azure-common >=1.1.5
+    - python-dateutil
+    - requests
+    - if: match(python, ">=2,<3")
+      then: futures
+
+tests:
+  - python:
+      imports:
+        - azure
+        - azure.storage
+        - azure.storage._http
+        - azure.storage.blob
+        - azure.storage.file
+        - azure.storage.queue
+        - azure.storage.table
+      pip_check: false
+  - requirements:
+      run:
+        - vcrpy
+    script:
+      - python -m unittest discover -p "test_*.py"
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Microsoft Azure Storage Client Library for Python
+  homepage: https://github.com/Azure/azure-storage-python
+
+extra:
+  recipe-maintainers:
+    - Maxyme
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-storage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-storage
+  cfe-purls:
+    - pkg:conda/azure-storage@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-storage@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Azure/azure-storage-python
+  cfe-import-names: [azure, azure.storage, azure.storage._http, azure.storage.blob, azure.storage.file, azure.storage.queue, azure.storage.table]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-storage-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

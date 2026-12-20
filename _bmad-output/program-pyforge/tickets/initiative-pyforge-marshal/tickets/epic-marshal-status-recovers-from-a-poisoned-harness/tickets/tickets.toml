@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A null harness run id recovers by filesystem discovery"
+description = "`marshal status` to recover the real run id from `.bmad-loop/runs/` when the journal field is null"
+verify = "a timestamp-correlated `.bmad-loop/runs/` scan recovers the real"
+covers = ["MARSHL-CAP-171"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-1-a-null-harness-run-id-recovers-by-filesystem-discovery"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A genuinely unrecoverable run still degrades honestly"
+description = "`MRS-STATUS-002` to keep firing when no run dir is discoverable or readable"
+verify = "a run"
+covers = ["MARSHL-CAP-172"]
+after = ["39.1"]
+hitl = false
+risk = "low"
+v6_key = "39-2-a-genuinely-unrecoverable-run-still-degrades-honestly"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.0"
+
+package:
+  name: simple-websocket
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/simple-websocket/simple_websocket-${{ version }}.tar.gz
+  sha256: 7939234e7aa067c534abdab3a9ed933ec9ce4691b0713c78acb195560aa52ae4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - wsproto
+
+tests:
+  - python:
+      imports:
+        - simple_websocket
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/miguelgrinberg/simple-websocket
+  license: MIT
+  license_file: LICENSE
+  summary: Simple WebSocket server and client for Python
+  description: |
+    Simple WebSocket server and client for Python
+
+extra:
+  recipe-maintainers:
+    - woutdenolf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: simple-websocket
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: simple-websocket
+  cfe-purls:
+    - pkg:conda/simple-websocket@${{ version }}?channel=conda-forge
+    - pkg:pypi/simple-websocket@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/miguelgrinberg/simple-websocket
+  cfe-import-names: [simple_websocket]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/simple-websocket-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T12:14:31Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:14:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:12:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

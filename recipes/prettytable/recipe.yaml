@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "3.19.0"
+
+package:
+  name: prettytable
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/prettytable/prettytable-${{ version }}.tar.gz
+  sha256: 0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs
+    - hatchling >=1.27
+  run:
+    - python >=${{ python_min }}
+    - wcwidth >=0.3.5
+
+tests:
+  - python:
+      imports:
+        - prettytable
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/prettytable/prettytable
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A simple Python library for easily displaying tabular data in a visually appealing ASCII table format
+  description: |
+    A simple Python library for easily displaying tabular data in a visually appealing ASCII table format
+  repository: https://github.com/prettytable/prettytable
+
+extra:
+  recipe-maintainers:
+    - anguslees
+    - licode
+    - ericpre
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: prettytable
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: prettytable
+  cfe-purls:
+    - pkg:conda/prettytable@${{ version }}?channel=conda-forge
+    - pkg:pypi/prettytable@${{ version }}
+  cfe-upstream-repo: https://github.com/prettytable/prettytable
+  cfe-upstream-homepage: https://github.com/prettytable/prettytable
+  cfe-import-names: [prettytable]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/prettytable-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.18.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:30:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:13:12Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:30:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 3.18.0 -> 3.19.0; maintainers added: rxm7706
+####

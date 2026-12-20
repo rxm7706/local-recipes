@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "5.1.0"
+
+package:
+  name: kernprof
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/line_profiler/line_profiler-${{ version }}.tar.gz
+  sha256: 5717a2dccf0ced65fd19ba5e479581c47412831fe768bc211c6d0f5ba1ad9b47
+
+build:
+  script:
+    content: |
+      python -m pip install . -vv
+    env:
+      LINE_PROFILER_BUILD_METHOD: cython
+  python:
+    entry_points:
+      - kernprof = kernprof:main
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - cmake
+    - ninja
+    - setuptools >=68.2.2
+    - cython
+  run:
+    - python
+    - tomli
+    - typing-extensions
+
+tests:
+  - python:
+      imports:
+        - line_profiler
+      pip_check: true
+  - script:
+      - kernprof --help
+
+about:
+  homepage: https://github.com/pyutils/line_profiler
+  summary: line_profiler is a module for doing line-by-line profiling of functions. kernprof is a convenient script for running either line_profiler or the Python standard library’s cProfile or profile modules, depending on what is available.
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  documentation: https://kernprof.readthedocs.io/en/latest/
+  repository: https://github.com/pyutils/line_profiler
+
+extra:
+  recipe-maintainers:
+    - kratsg
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kernprof
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: line_profiler
+  cfe-purls:
+    - pkg:conda/kernprof@${{ version }}?channel=conda-forge
+    - pkg:pypi/line-profiler@${{ version }}
+  cfe-upstream-repo: https://github.com/pyutils/line_profiler
+  cfe-upstream-homepage: https://github.com/pyutils/line_profiler
+  cfe-import-names: [line_profiler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kernprof-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:34:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

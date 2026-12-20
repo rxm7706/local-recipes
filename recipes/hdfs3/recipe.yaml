@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.1"
+
+package:
+  name: hdfs3
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/h/hdfs3/hdfs3-${{ version }}.tar.gz
+  sha256: 3be9ca9d812e760969419e7288fef4d6700e7aa01d303aad4e56cd4ecb4f11ed
+  file_name: hdfs3-${{ version }}.tar.gz
+
+build:
+  # This packages uses libhdfs3, which is primarily used with HDFS on Linux.
+  number: 2
+  skip: win
+  script: python setup.py install --single-version-externally-managed --record=record.txt
+
+requirements:
+  build:
+    - python
+    - setuptools
+  run:
+    - python
+    - libhdfs3 >=2.3
+
+tests:
+  - python:
+      imports:
+        - hdfs3
+      pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Python wrapper for libhdfs3
+  homepage: https://github.com/dask/hdfs3
+
+extra:
+  recipe-maintainers:
+    - mrocklin
+    - martindurant
+    - jcrist
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hdfs3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hdfs3
+  cfe-purls:
+    - pkg:conda/hdfs3@${{ version }}?channel=conda-forge
+    - pkg:pypi/hdfs3@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/dask/hdfs3
+  cfe-import-names: [hdfs3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

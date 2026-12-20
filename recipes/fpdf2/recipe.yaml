@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.9.0"
+
+package:
+  name: fpdf2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fpdf2/fpdf2-${{ version }}.tar.gz
+  sha256: af2e7e06a5a2f9e32e24b146b56f58166142dfff45f55370ab03bfac9c8e3e21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - wheel
+    - fonttools
+  run:
+    - python >=${{ python_min }}
+    - defusedxml
+    - pillow !=9.2.*,>=8.3.2
+    - fonttools >=4.34.0
+
+tests:
+  - python:
+      imports:
+        - fpdf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://py-pdf.github.io/fpdf2/
+  license: LGPL-3.0-only
+  license_file: LICENSE
+  summary: Simple & fast PDF generation for Python
+  description: |
+    Simple & fast PDF generation for Python
+  repository: https://github.com/py-pdf/fpdf2
+  documentation: https://py-pdf.github.io/fpdf2/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/rpaframework-core
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fpdf2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fpdf2
+  cfe-purls:
+    - pkg:conda/fpdf2@${{ version }}?channel=conda-forge
+    - pkg:pypi/fpdf2@${{ version }}
+  cfe-upstream-repo: https://github.com/py-pdf/fpdf2
+  cfe-upstream-homepage: https://py-pdf.github.io/fpdf2/
+  cfe-import-names: [fpdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fpdf2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:36:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:36:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:41:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

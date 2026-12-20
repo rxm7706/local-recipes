@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The range test server records each response before the client can read it"
+description = "every branch (206, 200, 416) records the response before writing any of it, so the log is complete when the client can read the response; a new regression test delays each body write and asserts the request is in the log as soon as the query returns"
+verify = "every branch (206, 200, 416) records the response before writing any of it, so the log is complete when the client can read the response; a new regression test delays each body write and asserts the request is in the log as soon as the query returns"
+covers = ["ATLAS-CAP-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-the-range-test-server-records-each-response-before-the-client-can-read-it"

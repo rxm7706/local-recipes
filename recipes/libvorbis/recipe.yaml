@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: vorbis
+  version: 1.3.7
+  sha256: 270c76933d0934e42c5ee0a54a36280e2d87af1de3cc3e584806357e237afd13
+
+package:
+  name: lib${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/xiph/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  patches:
+    - export_legacy_so_symlinks.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - cmake <4
+    - ninja
+  host:
+    - libogg
+  run:
+    - libogg
+  run_exports:
+    - ${{ pin_subpackage('libvorbis', upper_bound='x.x') }}
+
+tests:
+  - package_contents:
+      include: 
+        - vorbis/codec.h
+        - vorbis/vorbisenc.h
+        - vorbis/vorbisfile.h
+      lib:
+        - vorbis
+        - vorbisenc
+        - vorbisfile
+      files:
+        - if: win
+          then: 
+            - Library\lib\pkgconfig\vorbis.pc
+            - Library\lib\pkgconfig\vorbisenc.pc
+            - Library\lib\pkgconfig\vorbisfile.pc
+          else:
+            - lib/pkgconfig/vorbis.pc
+            - lib/pkgconfig/vorbisenc.pc
+            - lib/pkgconfig/vorbisfile.pc
+  
+about:
+  license: BSD-3-Clause
+  license_file: COPYING
+  summary: Vorbis audio format
+  description: Lossy audio codec with a fixed point decoder.
+  homepage: https://www.xiph.org/
+  documentation: https://wiki.xiph.org/
+
+extra:
+  recipe-maintainers:
+    - dschreij
+    - carlodri
+    - martinRenou
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libvorbis
+  cfe-upstream-registry: github
+  cfe-upstream-name: libvorbis
+  cfe-purls:
+    - pkg:conda/libvorbis@${{ version }}?channel=conda-forge
+    - pkg:github/libvorbis@${{ version }}
+  cfe-upstream-repo: https://www.xiph.org/
+  cfe-upstream-homepage: https://www.xiph.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

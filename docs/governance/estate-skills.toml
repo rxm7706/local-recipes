@@ -1,0 +1,105 @@
+# What the estate writes or lays itself in its skill folders (`.agents/skills/`, `.claude/skills/`,
+# `.devin/skills/`): every entry there that `skills-lock.json` does not hold.
+#
+# STEWRD-CAP-191 (steward Story 164.1). `scripts/skill_lock_check.py` refuses an entry of the three
+# folders that is neither locked nor named here, and refuses a name here that the module set or the lock names, since
+# the Skills CLI replaces a folder by its name alone. An entry git ignores (a tool's machine-local output, such as
+# `.agents/skills/caveman/`) is not judged. The groups are for the reader; the check reads every name in every group.
+#
+# Every entry named here is real under `.agents/skills/`, the one real tree, with a relative link to it in
+# `.claude/skills/` and, for a skill, in `.devin/skills/` (steward Story 164.9; operator ruling 2026-12-07 (bd)).
+
+schema = 1
+
+[groups]
+
+# The eight station skills Skill Forge compiles, each a versioned folder (`<version>/`, with `active` and a top
+# `SKILL.md` linking the current version).
+stations = [
+  "pyforge-atlas",
+  "pyforge-doctor",
+  "pyforge-herald",
+  "pyforge-marshal",
+  "pyforge-mason",
+  "pyforge-scribe",
+  "pyforge-steward",
+  "pyforge-warden",
+]
+
+# The eight station personas.
+personas = [
+  "bmad-agent-atlas",
+  "bmad-agent-doctor",
+  "bmad-agent-herald",
+  "bmad-agent-marshal",
+  "bmad-agent-mason",
+  "bmad-agent-scribe",
+  "bmad-agent-steward",
+  "bmad-agent-warden",
+]
+
+# The stations' own operating procedures and skills with a BMAD-style name that no upstream ships:
+# `bmad-os-docs-audit` (doctor Story 30.1) and `bmad-sprint-ledger-query` (steward's estate ledger query).
+station_procedures = [
+  "bmad-os-docs-audit",
+  "bmad-sprint-ledger-query",
+  "marshal-run-watch",
+  "mason-environment",
+  "mason-feedstock-failure-remediation",
+  "mason-feedstock-platform-expansion",
+  "mason-package",
+]
+
+# Recipe work: the conda-forge-expert skill and the legacy atlas skill Skill Forge compiled.
+conda_forge = ["conda-forge-expert", "cf-atlas-legacy"]
+
+# Skill Forge's folders, laid from its conda package and kept outside the lock: operator ruling 2026-12-07 (y),
+# 'Outside, from conda package (Recommended)'; CAP-193 holds them (Story 164.7).
+skill_forge = [
+  "knowledge",
+  "shared",
+  "skf-analyze-source",
+  "skf-audit-skill",
+  "skf-brief-skill",
+  "skf-campaign",
+  "skf-create-skill",
+  "skf-create-stack-skill",
+  "skf-drop-skill",
+  "skf-export-skill",
+  "skf-forger",
+  "skf-quick-skill",
+  "skf-refine-architecture",
+  "skf-rename-skill",
+  "skf-setup",
+  "skf-test-skill",
+  "skf-update-skill",
+  "skf-verify-stack",
+]
+
+# The engineering skills committed as one set (Addy Osmani's agent skills, commit 2e08d8ec0e).
+agent_skills = [
+  "api-and-interface-design",
+  "browser-testing-with-devtools",
+  "ci-cd-and-automation",
+  "code-review-and-quality",
+  "code-simplification",
+  "context-engineering",
+  "debugging-and-error-recovery",
+  "deprecation-and-migration",
+  "documentation-and-adrs",
+  "frontend-ui-engineering",
+  "git-workflow-and-versioning",
+  "idea-refine",
+  "incremental-implementation",
+  "performance-optimization",
+  "planning-and-task-breakdown",
+  "security-and-hardening",
+  "shipping-and-launch",
+  "source-driven-development",
+  "spec-driven-development",
+  "test-driven-development",
+  "using-agent-skills",
+]
+
+# Files, not skills: Skill Forge's export manifest.
+files = [".export-manifest.json"]

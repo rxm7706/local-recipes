@@ -1,0 +1,253 @@
+# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch verb launches one governed, isolated story session"
+description = "a"
+verify = "a"
+covers = ["MARSHL-REQ-193"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-1-the-dispatch-verb-launches-one-governed-isolated-story-session"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Completion is judged from git and process facts, and a zombie is never redispatched"
+description = "its completion or failure is judged from git facts"
+verify = "its completion or failure is judged from git facts"
+covers = ["MARSHL-REQ-193"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-2-completion-is-judged-from-git-and-process-facts-and-a-zombie-is-never-redispatched"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Verification is the product — no landing on a self-report"
+description = "before any landing the driver"
+verify = "before any landing the driver"
+covers = ["MARSHL-REQ-193"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-3-verification-is-the-product-no-landing-on-a-self-report"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A verified story lands through the existing machinery, classified marshal-native"
+description = "it lands via the existing Epic 4 semantics"
+verify = "it lands via the existing Epic 4 semantics"
+covers = ["MARSHL-REQ-193"]
+after = ["22.2", "22.3"]
+hitl = false
+risk = "low"
+v6_key = "22-4-a-verified-story-lands-through-the-existing-machinery-classified-marshal-native"
+
+[[entry]]
+id = 5
+type = "story"
+title = "One story in flight per station; stations in parallel; overlap is loud"
+description = "a second dispatch onto a station whose in-flight story"
+verify = "a second dispatch onto a station whose in-flight story"
+covers = ["MARSHL-REQ-193"]
+after = ["22.1", "22.2"]
+hitl = false
+risk = "low"
+v6_key = "22-5-one-story-in-flight-per-station-stations-in-parallel-overlap-is-loud"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The dispatched run survives its operator, and its journal carries the timing signal"
+description = "killing the terminal that issued it leaves the session"
+verify = "killing the terminal that issued it leaves the session"
+covers = ["MARSHL-CAP-164", "MARSHL-REQ-193"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-6-the-dispatched-run-survives-its-operator-and-its-journal-carries-the-timing-signal"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Fleet-wide drain is a marshal-orchestrated mode"
+description = "marshal applies the campaign mode (`drain_to_zero`, `leave_one`,"
+verify = "marshal applies the campaign mode (`drain_to_zero`, `leave_one`,"
+covers = ["MARSHL-REQ-193"]
+after = ["22.1", "22.2", "22.4", "22.5"]
+hitl = false
+risk = "low"
+v6_key = "22-7-fleet-wide-drain-is-a-marshal-orchestrated-mode"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The session harness is profile-driven across agent CLIs"
+description = "the session launches under the first profile whose binary"
+verify = "the session launches under the first profile whose binary"
+covers = ["MARSHL-REQ-193"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-8-the-session-harness-is-profile-driven-across-agent-clis"
+
+[[entry]]
+id = 9
+type = "story"
+title = "A dispatch branch names its station"
+description = "it carries the station (`dispatch/<slug>/<key>`), no two stations can"
+verify = "it carries the station (`dispatch/<slug>/<key>`), no two stations can"
+covers = ["MARSHL-REQ-193"]
+after = ["22.7"]
+hitl = false
+risk = "low"
+v6_key = "22-9-a-dispatch-branch-names-its-station"
+
+[[entry]]
+id = 10
+type = "story"
+title = "`branch_merged` requires real divergence, not just ancestry"
+description = "`branch_merged` reads"
+verify = "`branch_merged` reads"
+covers = ["MARSHL-REQ-193"]
+after = ["22.2"]
+hitl = false
+risk = "low"
+v6_key = "22-10-branch-merged-requires-real-divergence-not-just-ancestry"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Station-scoped drain and an explicit story sequence"
+description = "the"
+verify = "the"
+covers = ["MARSHL-CAP-168", "MARSHL-REQ-193"]
+after = ["22.7"]
+hitl = false
+risk = "low"
+v6_key = "22-11-station-scoped-drain-and-an-explicit-story-sequence"
+
+[[entry]]
+id = 12
+type = "story"
+title = "A shared-surface diff also clears its own full suite, not just the station's bound gate"
+description = "it lands exactly as"
+verify = "it lands exactly as"
+covers = ["MARSHL-REQ-193"]
+after = ["22.3"]
+hitl = false
+risk = "low"
+v6_key = "22-12-a-shared-surface-diff-also-clears-its-own-full-suite-not-just-the-stations-bound-gate"
+
+[[entry]]
+id = 13
+type = "story"
+title = "A landing sets the story's epics status to match the ledger"
+description = "`dispatch_land_finalize` to set the story's `**Status:**` line in its station's `epics.md` when it marks the story done"
+verify = "the same publish sets that line to `Status: done`, and doctor's `test_live_tree_every_doctor_epics_status_matches_the_ledger` stays green after a doctor landing"
+covers = ["MARSHL-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-13-a-landing-sets-the-story-s-epics-status-to-match-the-ledger"
+
+[[entry]]
+id = 14
+type = "story"
+title = "The cross-surface gate runs each touched surface's own check"
+description = "the cross-surface gate to map each shared surface to its own check, not only `src/platform/` to `platform-ci-local`"
+verify = "`pixi run -e pyforge-guild bmad-estate-check` runs for a `.claude/skills/` change and `pixi run -e pyforge-guild flag-gate-check` for a flag-tree or story-spec change, each refusing under `MRS-GATE-015` with its own output when it fails; `src/platform/` still runs `platform-ci-local` exactly as today"
+covers = ["MARSHL-CAP-170"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-14-the-cross-surface-gate-runs-each-touched-surface-s-own-check"
+
+[[entry]]
+id = 15
+type = "story"
+title = "A landing matches the epics status even when the spec is already done"
+description = "`dispatch_land_finalize` to match the landed story's `**Status:**` line to `done` whether or not its tracked spec still needs promoting"
+verify = "it publishes one `commit_paths_onto_remote_tip` commit onto `origin/main` whose only path is `epics.md`, setting that line to `Status: done`, and the spec is not rewritten"
+covers = ["MARSHL-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-15-a-landing-matches-the-epics-status-even-when-the-spec-is-already-done"
+
+[[entry]]
+id = 16
+type = "story"
+title = "A launch without the env on PATH never wastes a finished session"
+description = "a dispatch whose verification could not run its own guard to be refused before its session starts, or the guard to run under the supervisor's own interpreter"
+verify = "either (A) `dispatch_once` refuses before it provisions a worktree or launches a session, with one ERROR finding naming the missing executable `'python'` and the `pixi run -e pyforge-guild marshal …` form, or (B) every supervisor-side run of the guard (dispatch verification, the land-only merge-tree re-verify, fix-turn re-verification) executes `[sys.executable, \"scripts/spec_surface_reconcile.py\""
+covers = ["MARSHL-CAP-161"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-16-a-launch-without-the-env-on-path-never-wastes-a-finished-session"
+
+[[entry]]
+id = 17
+type = "story"
+title = "A land-only refusal names the gate that refused it"
+description = "a harness-done land-only verification that does not pass to put every verification finding in the dispatch output and journal its outcome in the story's run dir"
+verify = "the dispatch envelope carries every verification finding (code and message; for a caught `ProcessError`, `VcsCommandError`, `OSError`, `TypeError` or `AttributeError`, one ERROR finding naming its type and text) beside `MRS-DISP-014` and `MRS-DISP-040`, and the story's latest run dir journals a `dispatch-verification` INTENT/OUTCOME pair with the supervisor's payload shape, which `gather_dispatch_"
+covers = ["MARSHL-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-17-a-land-only-refusal-names-the-gate-that-refused-it"
+
+[[entry]]
+id = 18
+type = "story"
+title = "A landing heals a spec-surface baseline conflict by re-stamping on main's baseline"
+description = "the CAP-4 heal to resolve a baseline conflict by taking `main`'s baseline and re-running the landing's own scoped reconcile on the merged tree"
+verify = "it takes `origin/main`'s baseline as the merge result for that path, re-runs the landing's own scoped reconcile on the merged tree (`--write-baseline` with `--spec` for each Spec whose baseline entry the branch changed since the merge base and each further Spec the verdict names for the branch's own paths, and `--accept` for the branch's own paths only), commits it, pushes once, waits for the heal"
+covers = ["MARSHL-CAP-137"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-18-a-landing-heals-a-spec-surface-baseline-conflict-by-re-stamping-on-main-s-baseline"
+
+[[entry]]
+id = 19
+type = "story"
+title = "A landing unions the flag registry when two flag stories land in turn"
+description = "the CAP-4 heal to union the four flag-registry files the way that hand merge did, and to re-run the flag gate and both flag test modules on the healed tree before it pushes"
+verify = "each JSON file resolves to a three-way key-wise union of the parsed documents (`main`'s keys in `main`'s order, then each key only the branch added), written as `json.dumps(doc, indent=2) + \"\\n\"`; each Python registry resolves only when every conflict hunk is a pure addition of complete dict entries on both sides inside one of the four named dict literals, keeping `main`'s added lines then the bra"
+covers = ["MARSHL-CAP-137"]
+after = ["22.18"]
+hitl = false
+risk = "low"
+v6_key = "22-19-a-landing-unions-the-flag-registry-when-two-flag-stories-land-in-turn"
+
+[[entry]]
+id = 20
+type = "story"
+title = "A formatting-only change never reaches verification unnamed"
+description = "a fix turn's pre-verify ruff pass to run before the turn's spec-surface reconcile, so that one reconcile names the fix and the formatting together"
+verify = "it runs the Story 83.9/83.15 ruff pass (journaled `dispatch-ruff-format`) before Story 85.5's reconcile, so the reconcile's paths (changed since the turn's recorded HEAD) include every file the formatter changed and its one pass names them and stamps; the re-verification's own ruff pass commits nothing, its surface guard exits 0, and the story verifies"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-20-a-formatting-only-change-never-reaches-verification-unnamed"
+
+[[entry]]
+id = 21
+type = "story"
+title = "A story that recommends a follow-up review lands with its row"
+description = "a landing whose story spec reads `done` with `followup_review_recommended: true` to write that story's `DW-FRR-<story>` row on the branch before CI sees it"
+verify = "before its push it appends exactly one `### DW-FRR-<story>:` row (`render_followup_review_entry`: `origin: dispatch-followup-review`, `source_spec` naming the spec, `status: open`) to the branch's ledger and commits it, so the head whose checks the landing waits on (Story 80.1) carries the row and the meta-test is green on that tree; after the merge, finalize's carry finds the row on `origin/main`"
+covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-21-a-story-that-recommends-a-follow-up-review-lands-with-its-row"

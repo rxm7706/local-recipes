@@ -1,0 +1,1654 @@
+{
+  "flags": {
+    "pyforge.cutover_root": {
+      "state": "ENABLED",
+      "variants": {
+        "local-recipes": "local-recipes",
+        "foundry": "foundry"
+      },
+      "defaultVariant": "local-recipes",
+      "metadata": {
+        "owner": "steward",
+        "story": "44-12-cutover-flag-and-replay-harness",
+        "created": "2026-09-13",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ghe_fleet_credentials": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "75-1-steward-keys-resolves-the-github-enterprise-host-with-a-read-identity-and-a-pr-draft-identity",
+        "created": "2026-09-29",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.object_store_consumer": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "74-1-a-station-streams-bytes-to-object-storage-by-sha256-key-herald-s-deck-exports-wait-on-it",
+        "created": "2026-09-29",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.sync_github_only_marker": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "84-4-sync-skips-a-board-item-marked-github-only",
+        "created": "2026-10-03",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.workspace_preserve_tag": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree",
+        "created": "2026-10-04",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.herald_webhook_sidecar": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "87-3-the-host-forwards-herald-s-webhooks-to-the-mcp-host-sidecar",
+        "created": "2026-10-10",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.stations_index": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "91-1-the-stations-index-lists-each-station-portal-as-mounted-or-absent-and-why",
+        "created": "2026-10-11",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.verify_fix_loop": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "85-1-a-verification-refusal-goes-back-to-the-session-that-wrote-the-change-for-one-fix-turn",
+        "created": "2026-10-03",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.preserve_refs": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "87-3-preserved-work-has-one-grammar-and-one-verb; 87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work; 87-15-a-preserve-reaches-origin-only-through-the-content-gate",
+        "created": "2026-10-04",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.landing_ci_pauses": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "100-1-a-landing-records-which-ci-surfaces-were-paused-when-it-merged",
+        "created": "2026-10-14",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_challenge": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-1-marshal-factory-challenge-runs-a-fresh-context-review-of-one-chain-artifact",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_policy_block": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-2-the-challenge-policy-block-configures-the-challenger-and-absent-means-off",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_dispatch_readiness": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-3-dispatch-runs-the-readiness-stage-before-the-dev-session-starts",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_retro_drift": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-4-the-drift-stage-reads-an-epic-s-code-against-its-spec-at-retro-time",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_audit": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-5-one-audit-sweep-reports-where-the-fleet-stands",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.egm_resolve_bridge": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "113-6-an-accepted-finding-travels-the-chain-s-only-write-path",
+        "created": "2026-11-01",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.dependency_history_sensor": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "25-2-a-poll-cursor-sensor-refreshes-the-history-over-warden-s-fleet-inventory",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.dependency_history": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.viz_export_artifact": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "30-1-the-dag-export-reaches-pages-as-a-workflow-artifact",
+        "created": "2026-10-14",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.vizro_static_boards": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "30-2-vizro-boards-publish-as-static-exports-under-dashboard-vizro",
+        "created": "2026-10-15",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.live_public_sources": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "34-4-the-download-tables-fill-from-anaconda-s-monthly-parquet",
+        "created": "2026-10-18",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.basilisk_population": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "36-1-the-basilisk-population-runs",
+        "created": "2026-10-18",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.identity_live_sources": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "36-2-the-ot-board-and-the-staged-recipes-prs-fill-on-opt-in",
+        "created": "2026-10-18",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.live_vcs_universe": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "35-1-one-opt-in-switch-and-github-authenticates",
+        "created": "2026-10-18",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.atlas.board_projections": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "atlas",
+        "story": "37-4-behind-upstream-whodepends-live-catalog-coverage-and-the-universe-sbom-boards-fill",
+        "created": "2026-10-22",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fix_target_resolution": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "14-1-the-actuator-resolves-the-lowest-osv-fixed-release-the-estate-s-solver-accepts",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fix_manifest_edit": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "14-2-the-actuator-edits-the-manifest-and-re-solves-the-lock-in-a-throwaway-copy",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.deck_publish": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "29-1-herald-deck-publish-puts-each-current-export-in-the-object-store",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.deck_viewer": {
+      "state": "ENABLED",
+      "variants": {
+        "off": false,
+        "on": true
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "30-1-a-deck-s-html-twins-are-self-contained-and-published",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.ci_surfaces_tile": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "39-1-the-dossier-tile-shows-every-ci-surface-that-is-not-live",
+        "created": "2026-10-14",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.site_shell": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "53-1-every-page-carries-the-one-header-and-dark-is-the-default",
+        "created": "2026-11-22",
+        "on_everywhere": "2026-11-22",
+        "cleanup_by": "2027-02-20"
+      }
+    },
+    "pyforge.herald.status_pages": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "42-1-the-fleet-board-and-guild-status-pages-render-at-build",
+        "created": "2026-10-15",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.deck_export_native": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "herald",
+        "story": "32-1-a-deck-exports-as-a-native-editable-pptx-through-pptxgenjs-plus",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fix_draft_pr_estate": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "14-3-the-actuator-opens-the-fix-as-a-draft-pr-on-an-estate-repo",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fleet_scan": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "16-2-a-fleet-run-scans-each-inventoried-repo-one-verdict-per-repo",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fleet_inventory": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "16-1-warden-inventories-a-ghe-organisation-s-repos",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fleet_project_items": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "16-5-warden-inventories-the-items-of-the-operator-designated-github-projects",
+        "created": "2026-10-11",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.fleet_fix_proposals": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "16-3-each-fleet-fix-waits-in-a-proposal-queue-for-operator-approval",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.non_python_ecosystems": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "16-4-non-python-lockfiles-scan-through-osv-scanner-s-own-parsers",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.warden.pypi_manifests": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "warden",
+        "story": "36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles",
+        "created": "2026-11-29",
+        "on_everywhere": "2026-11-29",
+        "cleanup_by": "2027-02-27"
+      }
+    },
+    "pyforge.herald.deck_history": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs",
+        "created": "2026-11-29",
+        "on_everywhere": "2026-11-29",
+        "cleanup_by": "2027-02-27"
+      }
+    },
+    "pyforge.warden.sast_opengrep": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict",
+        "created": "2026-09-28",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ledger_query_postgres_sync": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill",
+        "created": "2026-09-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ledger_query_dossier_export": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill",
+        "created": "2026-09-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ledger_query_vizro_dataset": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill",
+        "created": "2026-09-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ledger_query_herald_facts": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill",
+        "created": "2026-09-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ledger_query_jira_github_matrix": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill",
+        "created": "2026-09-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.glass_export": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "61-3-as-of-glass-and-mailed-query",
+        "created": "2026-09-17",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.estate_refresh": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "100-2-one-command-moves-the-library-pins-on-the-policy-and-restores-what-the-upgrade-loses",
+        "created": "2026-10-13",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.ci_pause_control": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "99-3-the-operator-sees-the-pause-state-of-every-ci-surface-in-one-command",
+        "created": "2026-10-13",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.pages_duty": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "102-2-one-pages-workflow-in-upstream-shape-builds-on-every-change-and-deploys-only-what-changed",
+        "created": "2026-10-14",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.preflight_ci_arbitrates": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "103-6-a-touched-scope-preflight-leaves-the-other-lanes-to-ci-and-verify-deferred-catches-up",
+        "created": "2026-10-15",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.marketplace_pages": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "109-3-a-marketplace-tree-renders-a-pages-index-from-listings",
+        "created": "2026-10-21",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.marshal.front_door_environment": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-1-the-front-door-names-the-environment-a-roster-station-runs-in-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.loop_homes": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-2-loop-homes-and-isolation-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.supervised_runs": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-3-supervised-unattended-runs-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.gate_evaluate": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-4-gates-you-can-run-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.fleet_status": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-5-fleet-visibility-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.policy_composition": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-6-policy-composition-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.seed_explain": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-7-operating-model-as-data-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.managed_regions": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-8-managed-region-upgrades-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.seed_adopt": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-9-adopt-onto-a-living-repo-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.seed_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-10-seed-check-in-ci-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.adapter_fanout": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-11-adapters-from-one-contract-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.genesis_state_file": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-12-genesis-owned-state-file-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.supervisor_shell_finalize": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-13-supervisor-finalizes-when-the-harness-cannot-run-shell-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.watch": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-14-marshal-watch-reports-what-changed-and-a-recommended-delay-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.completion_from_facts": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-15-completion-is-judged-from-git-and-process-facts-never-self-reports-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.verify_before_landing": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-16-a-session-s-self-report-is-input-to-verification-never-the-verdict-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.dispatch_lands_via_land": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-17-dispatch-lands-through-existing-landing-machinery-never-a-second-path-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.one_in_flight_per_station": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-18-one-story-in-flight-per-station-cross-station-dispatches-run-concurrently-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.branch_merged_divergence": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-19-branch-merged-is-never-true-on-ancestry-alone-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.single_followup_review": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-20-after-harness-exit-at-most-one-follow-up-review-then-land-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.context_pipeline": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-21-declared-context-pipeline-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.promotion_on_landing": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-22-promotion-runs-on-landing-not-on-memory-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.dispatch_only_fleet_rows": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-23-a-dispatch-only-checkout-still-has-fleet-rows-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.guild_env_shellouts": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-24-marshal-s-shell-outs-name-the-guild-env-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.refresh_proven_push": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-25-a-loop-home-refresh-sends-its-proven-fast-forward-past-the-pre-push-preflight-journaled-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.followup_review_to_ledger": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-26-a-follow-up-review-a-landed-story-recommends-is-carried-into-the-deferred-work-ledger-never-dropped-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.ledger_promotion_to_origin": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-27-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.switch_script_placement": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-28-the-switch-script-runs-where-it-is-documented-to-run-or-says-in-one-line-why-it-cannot-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.seed_check_rendered_paths": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-29-marshal-seed-check-judges-the-paths-the-manifest-means-never-its-unrendered-placeholders-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.drain_followup_review": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-30-a-drain-runs-the-follow-up-review-a-landed-story-recommended-gated-by-its-deferred-work-row-never-by-the-ledger-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.dispatch_codegraph_index": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-31-every-dispatch-session-opens-on-the-shared-codegraph-index-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.landing_memlog_union": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-32-a-landing-unions-append-only-memlogs-instead-of-refusing-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.model_list_refresh": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-33-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.recall_dev_pass": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-34-a-dev-pass-receives-relevant-team-memory-feedback-before-it-starts-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.recall_review_pass": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-35-a-review-pass-sees-the-same-feedback-the-dev-pass-saw-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.recall_context_layer": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-36-the-recall-injection-is-its-own-context-layer-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.marshal.recall_miss_injects_nothing": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "110-37-a-recall-miss-or-failure-injects-nothing-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.budget": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-1-steward-budget-a-declared-ceiling-and-an-honest-spend-signal-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.frame_upstream_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-2-frame-draft-re-grounding-the-estate-claims-conformance-the-way-the-draft-now-asks-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.workspace_clean": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-3-workspace-clean-removes-merged-worktrees-archived-rather-than-deleted-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.workspace_own_worktrees_only": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-4-only-the-worktrees-it-created-marshal-s-loop-homes-stay-invisible-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.deploy_perimeter": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-5-the-deployment-perimeter-ships-with-the-pattern-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.setup_hooks": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-6-the-pre-commit-set-attribution-lines-and-un-preflighted-pushes-are-refused-by-hooks-not-prose-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.workspace_full_refs": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-7-steward-reads-origin-main-and-its-own-branches-by-their-full-refs-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.station_client_identity": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "114-8-one-client-carrying-identity-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.atlas.agent_pipeline_tools": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "atlas",
+        "story": "42-1-agents-trigger-and-read-the-pipeline-natively-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.atlas.manifest_inventory": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "atlas",
+        "story": "42-2-any-manifest-becomes-one-comparable-inventory-behind-one-exit-code-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.scribe.bmad_estate_catalog": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "scribe",
+        "story": "29-1-every-session-reads-one-derived-picture-of-the-bmad-estate-sits-behind-a-kill-switch",
+        "created": "2026-10-26",
+        "on_everywhere": "2026-10-26",
+        "cleanup_by": "2027-01-24"
+      }
+    },
+    "pyforge.steward.preflight_critical_path": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "117-3-the-preflight-admits-lanes-longest-first-by-the-cores-they-will-use",
+        "created": "2026-10-27",
+        "on_everywhere": "2026-10-27",
+        "cleanup_by": "2027-01-25"
+      }
+    },
+    "pyforge.steward.nkp_deploy": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "118-1-steward-deploy-nic-brings-up-and-tears-down-an-nkp-cluster-on-local-kind",
+        "created": "2026-10-31",
+        "on_everywhere": "2026-10-31",
+        "cleanup_by": "2027-01-29"
+      }
+    },
+    "pyforge.steward.nkp_packs": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "118-2-nebi-pack-and-the-data-science-pack-reach-healthy-on-kind-and-a-notebook-spawns",
+        "created": "2026-10-31",
+        "on_everywhere": "2026-10-31",
+        "cleanup_by": "2027-01-29"
+      }
+    },
+    "pyforge.steward.nkp_gitops_branch": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "118-9-the-gitops-branch-is-guarded-before-any-cloud-run",
+        "created": "2026-11-27",
+        "on_everywhere": "2026-11-27",
+        "cleanup_by": "2027-02-25"
+      }
+    },
+    "pyforge.steward.start_tool_cli": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "119-1-a-worker-runs-a-station-verb-from-one-closed-table",
+        "created": "2026-11-06",
+        "on_everywhere": "2026-11-06",
+        "cleanup_by": "2027-02-04"
+      }
+    },
+    "pyforge.steward.start_loop_dispatch": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on",
+        "created": "2026-11-06",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.steward.cutover_ledger_write": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "121-2-steward-cutover-plans-the-ledger-and-no-longer-copies-trees",
+        "created": "2026-11-10",
+        "on_everywhere": "2026-11-10",
+        "cleanup_by": "2027-02-08"
+      }
+    },
+    "pyforge.steward.machine_baseline": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "168-2-a-machine-s-harness-settings-are-checked-against-the-repo",
+        "created": "2026-12-19",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
+    "pyforge.herald.deck_refresh": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge",
+        "created": "2026-11-28",
+        "on_everywhere": "2026-11-28",
+        "cleanup_by": "2027-02-26"
+      }
+    }
+  }
+}

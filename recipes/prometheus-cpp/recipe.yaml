@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "prometheus-cpp"
+  version: 1.3.0
+
+# code: language: jinja-yaml
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  - url: https://github.com/jupp0r/prometheus-cpp/releases/download/v${{  version  }}/prometheus-cpp-with-submodules.tar.gz
+    sha256: 62bc2cc9772db2314dbaae506ae2a75c8ee897dab053d8729e86a637b018fdb6
+
+build:
+  number: 2
+  always_include_files:
+    - if: unix
+      then: lib/cmake/prometheus-cpp/
+    - if: win
+      then: Library/lib/cmake/prometheus-cpp/
+requirements:
+  run_exports:
+    - ${{  pin_subpackage('prometheus-cpp', upper_bound="x.x")  }}
+
+  build:
+    - ${{  stdlib('c')  }}
+    - ${{  compiler('cxx')  }}
+    - cmake >=3.1
+    - ninja
+
+    # For cross-compiling
+    - if: build_platform != target_platform
+      then: libcurl
+    - if: build_platform != target_platform
+      then: curl
+    - if: build_platform != target_platform
+      then: zlib
+  host:
+    - libcurl
+    - zlib
+  run:
+    - zlib
+    - libcurl
+
+tests:
+  - script:
+      - if: unix
+        then: test -d $PREFIX/include/prometheus/
+      - if: unix
+        then: test -d $PREFIX/lib/cmake/prometheus-cpp/
+      - if: unix
+        then: test -f $PREFIX/lib/cmake/prometheus-cpp/prometheus-cpp-config.cmake
+      - if: unix
+        then: test -f "${PREFIX}/lib/libprometheus-cpp-core${SHLIB_EXT}"
+      - if: unix
+        then: test -f "${PREFIX}/lib/libprometheus-cpp-pull${SHLIB_EXT}"
+      - if: unix
+        then: test -f "${PREFIX}/lib/libprometheus-cpp-push${SHLIB_EXT}"
+      - if: win
+        then: if not exist %LIBRARY_INC%\prometheus exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\cmake\prometheus-cpp exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\cmake\prometheus-cpp\prometheus-cpp-config.cmake exit 1
+      - if: win
+        then: dir %LIBRARY_LIB%\prometheus-*.lib
+      - if: win
+        then: if not exist %LIBRARY_LIB%\prometheus-cpp-core.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\prometheus-cpp-pull.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\prometheus-cpp-push.lib exit 1
+
+about:
+  homepage: https://github.com/jupp0r/prometheus-cpp
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Prometheus Client Library for Modern C++
+  description: |
+    This library aims to enable Metrics-Driven Development for C++ services. It implements the
+    Prometheus Data Model, a powerful abstraction on which to collect and expose metrics. We
+    offer the possibility for metrics to be collected by Prometheus, but other push/pull collections
+    can be added as plugins.
+  repository: https://github.com/jupp0r/prometheus-cpp
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: prometheus-cpp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/prometheus-cpp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - lidavidm
+    - mariusvniekerk

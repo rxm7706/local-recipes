@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5"
+
+package:
+  name: pytest-ruff
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-ruff/pytest_ruff-${{ version }}.tar.gz
+  sha256: f611c780fc2b9b8d7041fa0e7589f0a9f352b288d0cfc330881101b35d382063
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1.0.0
+    - poetry-dynamic-versioning
+  run:
+    - python >=${{ python_min }}
+    - pytest >=5
+    - python-ruff
+    - ruff >=0.0.242
+
+tests:
+  - python:
+      imports:
+        - pytest_ruff
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/businho/pytest-ruff
+  license: MIT
+  license_file: LICENSE
+  summary: pytest plugin to check ruff requirements.
+  description: |
+    pytest plugin to check ruff requirements.
+
+extra:
+  recipe-maintainers:
+    - kynan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest_ruff
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-ruff
+  cfe-purls:
+    - pkg:conda/pytest_ruff@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-ruff@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/businho/pytest-ruff
+  cfe-import-names: [pytest_ruff]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest_ruff-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.5
+
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T11:48:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:48:16Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

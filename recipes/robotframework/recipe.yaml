@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.5.1"
+
+package:
+  name: robotframework
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/99/82/c7e3f8acb173c63e17cbdffdadf95a55520c0139cc548ce9ac963424361b/robotframework-7.5.1.tar.gz
+  sha256: 00f63dc7b0477a137f8a9c1f2e14db8084a4d187a76f3fec6c2567875c32b932
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - robot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://robotframework.org
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Generic automation framework for acceptance testing and robotic process automation (RPA)
+  description: |
+    Generic automation framework for acceptance testing and robotic process automation (RPA)
+  repository: https://github.com/robotframework/robotframework
+  documentation: https://robotframework.org/robotframework
+
+extra:
+  recipe-maintainers:
+    - abloemert
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotframework
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotframework
+  cfe-purls:
+    - pkg:conda/robotframework@${{ version }}?channel=conda-forge
+    - pkg:pypi/robotframework@${{ version }}
+  cfe-upstream-repo: https://github.com/robotframework/robotframework
+  cfe-upstream-homepage: https://robotframework.org
+  cfe-import-names: [robot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robotframework-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T06:53:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:07:12Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:56:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -python)
+####

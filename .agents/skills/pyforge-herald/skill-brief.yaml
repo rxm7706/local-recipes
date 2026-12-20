@@ -1,0 +1,139 @@
+name: pyforge-herald
+version: 0.1.11
+source_type: source
+source_repo: src/shared/packages/pyforge-herald
+source_authority: internal
+language: python
+description: >
+  Herald station CLI: derives, checks, publishes and exports the decks tracked
+  under presentations/. Agents use the herald CLI (deck sync-all / qa /
+  publish) rather than importing pyforge.herald internals.
+doc_urls:
+  - url: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md
+    label: herald public contract (verbs, MCP tools, flags, error classes, exit codes)
+forge_tier: Forge
+created: '2026-08-25'
+created_by: skf-create-skill
+# Station source is not a bundled skill script or asset: agents use the CLI (operator session 2026-11-18,
+# steward Story 126.5). Without these the detector copies cli/, schemas/ and templates/ into the skill.
+scripts_intent: none
+assets_intent: none
+scope:
+  type: specific-modules
+  include:
+    - src/pyforge/herald/cli.py
+    - src/pyforge/herald/__init__.py
+    - src/pyforge/herald/errors.py
+    - src/pyforge/herald/deck_pipeline.py
+    - src/pyforge/herald/sync_all.py
+    - src/pyforge/herald/currency.py
+    - src/pyforge/herald/refresh.py
+    - src/pyforge/herald/published.py
+    - src/pyforge/herald/history.py
+    - README.md
+  exclude:
+    - tests/**
+    - web/**
+    - '**/__pycache__/**'
+  notes: >
+    spec-pyforge-unifying-strategy:CAP-15 compile for the herald station. Public contract is the herald CLI
+    (AD-7). Portal django-herald and Lane 1 CMS are out of scope.
+    Recompiled in place at 0.1.0 on 2026-11-12 (steward Story 29.5, EGM audit
+    2026-11-05): errors.py (the exit-code map), deck_pipeline.py (seed, pull
+    and the DeckStatus value meanings) and transport/mcp_transport.py (how the
+    CLI reaches Claude Design and the session it needs) join the scope, and the
+    station contract (contract.md) and bridge-protocol.md are doc sources.
+    Carry: the capability ids from the folded Spec, as the cli.py help strings
+    herald Story 50.3 corrected say (HER-R-F1); seed's and pull's preconditions
+    and side effects on Claude Design and the repo, what Claude Design is, the
+    claude-design MCP transport, the /design-login session, and that pull
+    leaves files uncommitted unless --commit (HER-R-F17, HER-R-F27, HER-R-F28);
+    the exit codes (HER-R-F16); the sync and stale_mirror meanings (HER-R-F29);
+    the twelve deck verbs; what the station MCP runner runs (notice get only)
+    and does not run.
+    Regenerated 2026-11-25 (steward Story 136.10, DW-steward-136-4-1). Carry:
+    generated text cites canopy:FR-13, canopy:FR-11,
+    spec-pyforge-unifying-strategy:CAP-15 and
+    spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Updated 2026-11-28 as 0.1.4 (herald Story 66.1, EGM sample S59): every
+    provenance entry names its export at its source_line and every [AST:...]
+    anchor lands on a def or class. Carry: a verb that takes --json also takes
+    --format {text,json}, and --format json is --json (pyforge-core's
+    align_json_options, Story 144.1); deck exports accepts either spelling for
+    the JSON it requires.
+    Updated 2026-11-28 as 0.1.5 (herald Story 67.3): the Claude Design bridge
+    retired (spec-pyforge-herald CAP-4), with bridge.py, watch.py, state.py,
+    locking.py and the transport/ package, the deck seed, pull, status, watch
+    and push verbs, sync-all's pull, push, prove and publish legs, the transport
+    and conflict error classes, and exit codes 3 and 4. transport/mcp_transport.py
+    leaves the scope and sync_all.py joins it; bridge-protocol.md leaves the doc
+    sources, now only the record of the retired loop. Carry: the seven deck verbs
+    (publish, exports, sync-all, qa, pptx-spec, pptx-fill, pptx-native) with
+    their arguments; sync-all runs refresh then derive per deck, reports one
+    deck's failure on its own line and exits 0 for the fleet, and only an unknown
+    --slug exits 1; the closed exit set 0/1/2, with 130 on an interrupt; every
+    deck's sources are tracked under presentations/<slug>/ and the repository is
+    the only source of every deck; what the station MCP runner runs (notice get
+    only) and does not run.
+    Updated 2026-11-28 as 0.1.6 (after herald Stories 67.4, 67.5 and 67.7): rebuilt
+    from the source at 7f7282a814; 13 exports moved, select_exporter takes force,
+    and skipped_targets joins the extract. Carry: the ten deck verbs (publish,
+    exports, sync-all, qa, hand-merge, record-publish, currency, pptx-spec,
+    pptx-fill, pptx-native); hand-merge and record-publish sit behind
+    pyforge.herald.deck_refresh, read and write presentations/<slug>/published.json
+    and never call claude.ai; currency wraps scripts/deck_currency.py and exits
+    with its code; sync-all derives only where an input hash moved when that flag
+    is on.
+    Updated 2026-11-28 as 0.1.7 (operator ruling: widen the scope): currency.py,
+    refresh.py and published.py join scope.include. Carry: everything the 0.1.6
+    note carries, plus what each of the three modules exports and the contract
+    each states (the input-hash stamp, the pinned headless shell and bundled
+    fonts of the refresh run; published.json's record shape; the currency
+    wrapper's exit codes).
+    Updated 2026-11-28 as 0.1.8 (the final build of herald Epic 67, after the review
+    rounds; update-skill never overwrites a version, and 0.1.7 was never merged):
+    carry everything the 0.1.7 note carries, plus record-publish takes only a plain
+    https://claude.ai/<path> url (no query, fragment, credentials or port, and no
+    whitespace or control character anywhere in it; exit 2 otherwise); a slug and an
+    artifact name match [a-z0-9][a-z0-9-]* and a version id
+    [A-Za-z0-9][A-Za-z0-9._:-]{0,127}, and the slug names one real directory directly
+    under presentations/ (a symlinked deck directory, or one that resolves outside
+    presentations/, is refused; exit 2 otherwise); stamps never write uncommitted (an
+    older stamp that carries it still reads, and its next write drops it); the trio,
+    html and pptx stamps hash the bundled fonts (each fonts.json and the faces it
+    lists) and record each herald module that rewrites the target's bytes by content
+    hash (pyforge.herald.refresh, and twins for the html), not the package version;
+    the trio stamp also hashes the deck folder's support.js and deck-stage.js when the
+    deck ships them; and the currency wrapper exits with the script's own 0 (current
+    or drifted) or 2 (cannot run), and 1 when the script exits anything else.
+    Updated 2026-11-29 as 0.1.9 (herald Story 69.1, spec-pyforge-herald CAP-67):
+    history.py joins scope.include. Carry: everything the 0.1.8 note carries, plus
+    the eleven deck verbs (publish, exports, sync-all, qa, hand-merge,
+    record-publish, currency, history, pptx-spec, pptx-fill, pptx-native); herald
+    deck history <slug> [--kind poster|deck|summary|infographic-deck|marp|pptx|all]
+    [--json|--format json] [--repo-root DIR] lists every commit that changed each
+    tracked output, newest first, and --at COMMIT --out DIR writes the outputs as
+    they were at that commit, bytes unchanged; it exits 2 when the flag
+    pyforge.herald.deck_history is off, the slug or the commit is unknown, --out
+    lies inside presentations/, the kind has no output at that commit, or --at is
+    given without --out, and 1 when git fails; it reaches git only through the
+    pyforge.core.process seam; deck_history_enabled is what pages_env exports to
+    the site build as PYFORGE_DECK_HISTORY, its fourth build flag.
+    Updated 2026-12-17 as 0.1.10 (herald Story 74.5, which moved the station contract to the v7
+    program store): no export was added, moved or removed, the contract is cited at its v7
+    ticket-tree path, and the package README names the herald initiative.
+    Updated 2026-12-17 as 0.1.11 (herald Story 74.7, so that skill-check passes the compiled body): no
+    export was added, moved or removed. Carry: everything the 0.1.10 note carries, plus the layout of the
+    body: Quick Start holds the entry points, the grammar and one line per deck verb with its gotcha, the
+    exit codes stay in Usage, and the verb-by-verb contracts (arguments, output, side effects, flags and
+    exit codes of each verb, the published.json shape, the refresh run's derive plan) are a Tier-2 section,
+    `## Full Verb Contracts`, beside `## Full API Reference` and `## Full Type Definitions`;
+    skf-shard-body.py moves the three to references/, each linked from the body, so the body fits 500
+    lines and 5000 tokens (whitespace-split words, as skill-check counts them).
+  rationale:
+    recommended: specific-modules
+    chosen: specific-modules
+    accepted_recommendation: true
+    heuristic: station-package-cli
+    reason: Package __init__ exports only __version__; CLI is the authoring surface.
+    recorded: '2026-08-25'

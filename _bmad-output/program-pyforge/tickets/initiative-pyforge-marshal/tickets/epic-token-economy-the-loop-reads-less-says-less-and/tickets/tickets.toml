@@ -1,0 +1,398 @@
+# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The context policy block, rendered once for both engines"
+description = "the context pipeline declared in `EffectivePolicy` and rendered into every launch surface"
+verify = "every layer is off and behavior is byte-identical to today"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-1-the-context-policy-block-rendered-once-for-both-engines"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Wire compression at the harness seam"
+description = "sessions launched through the wire-compression layer when policy enables it"
+verify = "the harness-profile wrapper demonstrably wraps the CLI and the CCR store is loop-home-scoped"
+covers = ["MARSHL-CAP-175"]
+after = ["28.1"]
+hitl = false
+risk = "low"
+v6_key = "28-2-wire-compression-at-the-harness-seam"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Genesis seeds the token-economy kit"
+description = "`marshal seed` to install and `marshal seed check` to verify the per-loop-home kit"
+verify = "it verifies caveman-skill deployment, CCR store dir, and a present+fresh codegraph index"
+covers = ["MARSHL-CAP-176", "MARSHL-CAP-177"]
+after = ["28.1"]
+hitl = false
+risk = "low"
+v6_key = "28-3-genesis-seeds-the-token-economy-kit"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Savings telemetry in journals and status"
+description = "per-layer savings recorded next to per-story spend and rendered mid-run"
+verify = "journal entries carry per-layer savings fields alongside the weighted spend tally"
+covers = ["MARSHL-CAP-180"]
+after = ["28.2"]
+hitl = false
+risk = "low"
+v6_key = "28-4-savings-telemetry-in-journals-and-status"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The pinned wrapped-vs-unwrapped benchmark"
+description = "a re-runnable same-story benchmark with layers off vs on"
+verify = "it emits a per-layer before/after weighted-token comparison artifact"
+covers = ["MARSHL-CAP-182"]
+after = ["28.2", "28.3"]
+hitl = false
+risk = "low"
+v6_key = "28-5-the-pinned-wrapped-vs-unwrapped-benchmark"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The graduated compression ladder"
+description = "compression aggressiveness to escalate before the kill ladder fires"
+verify = "compression escalation strictly precedes stop-retry-defer"
+covers = ["MARSHL-CAP-181"]
+after = ["28.4"]
+hitl = false
+risk = "low"
+v6_key = "28-6-the-graduated-compression-ladder"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Index freshness is an advisory finding"
+description = "`marshal check` to report codegraph/cocoindex staleness"
+verify = "a named advisory finding reports it"
+covers = ["MARSHL-CAP-183"]
+after = ["28.3"]
+hitl = false
+risk = "low"
+v6_key = "28-7-index-freshness-is-an-advisory-finding"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Derived context recomputes only on source change"
+description = "epic-context and continuity distills maintained as incrementally-derived artifacts"
+verify = "zero recompute occurs"
+covers = []
+after = ["28.1"]
+hitl = false
+risk = "low"
+v6_key = "28-8-derived-context-recomputes-only-on-source-change"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Planning-graph retrieval behind the Scribe seam"
+description = "story routing to retrieve scoped planning context from the graph when the seam exists"
+verify = "the iteration completes within the epic-context token target with zero full-document loads"
+covers = ["MARSHL-CAP-186"]
+after = ["28.8"]
+hitl = false
+risk = "low"
+v6_key = "28-9-planning-graph-retrieval-behind-the-scribe-seam"
+notes = ["needs: scribe:6.3"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "The model-cost catalog makes spend legible in dollars"
+description = "a declared price table rendered from policy and consumed by telemetry and the benchmark"
+verify = "per-story spend and savings carry dollar estimates derived from declared prices"
+covers = ["MARSHL-CAP-184"]
+after = ["28.1", "28.4"]
+hitl = false
+risk = "low"
+v6_key = "28-10-the-model-cost-catalog-makes-spend-legible-in-dollars"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Difficulty tiers route across providers and pools"
+description = "tier entries to name (harness, model) pairs across providers with subscription pools preferred"
+verify = "the launched (harness, model) pair matches the map — proven by rendered-launch diff"
+covers = ["MARSHL-CAP-185"]
+after = ["28.10"]
+hitl = false
+risk = "low"
+v6_key = "28-11-difficulty-tiers-route-across-providers-and-pools"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Dependency-derived dispatch ordering"
+description = "`factory drain` to compute dispatch order from each story's declared `Deps:` instead of raw ledger order"
+verify = "the computed dispatch order never violates a declared `Deps:` edge"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-12-dependency-derived-dispatch-ordering"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Sanctioned retry after an operator-initiated stop"
+description = "an externally-stopped dispatch distinguished from a genuinely failed one, and a documented retry path for the former"
+verify = "it is not recorded as `failed` the way a genuine verdict/review/crash failure is"
+covers = ["MARSHL-CAP-188"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-13-sanctioned-retry-after-an-operator-initiated-stop"
+
+[[entry]]
+id = 14
+type = "story"
+title = "Auto-derived effective surface, no manual per-story widening"
+description = "`policy_surface` resolution to auto-derive a safe per-station default at spin/dispatch time"
+verify = "`MRS-GATE-007` passes"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-14-auto-derived-effective-surface-no-manual-per-story-widening"
+
+[[entry]]
+id = 15
+type = "story"
+title = "Scope-violation enforcement mode, policy-declared, default warn"
+description = "a per-station `hard`/`warn`/`off` policy flag for `MRS-GATE-007`/`008`, defaulting to `warn`"
+verify = "it lands as a named, journaled advisory finding and does not refuse landing (the new `warn` default)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-15-scope-violation-enforcement-mode-policy-declared-default-warn"
+
+[[entry]]
+id = 17
+type = "story"
+title = "Verify-fail terminalization and transient auto-redispatch"
+description = "a verify-refused dispatch with a dead session to terminalize as failed with preserve"
+verify = "it journals completion verdict `failed`, captures `failed/<story>/changes.patch`, and exits (no further LIVE heartbeats)"
+covers = ["MARSHL-CAP-198", "MARSHL-CAP-199", "MARSHL-CAP-200"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-17-verify-fail-terminalization-and-transient-auto-redispatch"
+
+[[entry]]
+id = 16
+type = "story"
+title = "Parallel dispatch fan-out when deps and surfaces are disjoint"
+description = "factory drain to launch more than one story per wave on a single station when dependencies are satisfied and effective surfaces are provably disjoint"
+verify = "within-station behavior is byte-identical to today's serial drain"
+covers = ["MARSHL-CAP-148", "MARSHL-CAP-149", "MARSHL-CAP-150", "MARSHL-CAP-151"]
+after = ["28.12"]
+hitl = false
+risk = "low"
+v6_key = "28-16-parallel-dispatch-fan-out-when-deps-and-surfaces-are-disjoint"
+
+[[entry]]
+id = 18
+type = "story"
+title = "Re-preflight when the refuse predicate can change"
+description = "a live `drain_to_zero` campaign to re-evaluate a previously-refused backlog head when the refuse depends on disk or API state"
+verify = "the next eligible tick dispatches that story without `MRS-DRAIN-005` permanent block"
+covers = ["MARSHL-CAP-135"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-18-re-preflight-when-the-refuse-predicate-can-change"
+
+[[entry]]
+id = 19
+type = "story"
+title = "Missing-spec escalates, never idle-with-backlog"
+description = "`MRS-DISP-005` to surface as `awaiting-operator` (or fleet-picture ATTENTION) with the expected spec path"
+verify = "the station is `awaiting-operator` (or ATTENTION-named), not idle"
+covers = ["MARSHL-CAP-136"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-19-missing-spec-escalates-never-idle-with-backlog"
+
+[[entry]]
+id = 20
+type = "story"
+title = "CAP-4 land heals mechanical and DIRTY PRs"
+description = "land to union ledger-only conflicts and to advance `main` when git is clean but GitHub is `DIRTY`"
+verify = "keys union with `done` beating `backlog`, the branch is pushed, merge is retried"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-20-cap-4-land-heals-mechanical-and-dirty-prs"
+
+[[entry]]
+id = 21
+type = "story"
+title = "Push the dispatch branch before verify can strand it"
+description = "`origin/dispatch/<slug>/<story>` to exist as soon as the session has a commitable result"
+verify = "`git ls-remote` still shows `dispatch/<slug>/<story>`"
+covers = ["MARSHL-CAP-138"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-21-push-the-dispatch-branch-before-verify-can-strand-it"
+
+[[entry]]
+id = 22
+type = "story"
+title = "Verify blast radius is pre-existing-gate, not story-refuse"
+description = "a `verify_commands` failure outside the story diff and effective surface classified as `pre-existing-gate`"
+verify = "the finding is WARN `pre-existing-gate`, not `MRS-GATE-001` refuse"
+covers = ["MARSHL-CAP-139"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-22-verify-blast-radius-is-pre-existing-gate-not-story-refuse"
+
+[[entry]]
+id = 23
+type = "story"
+title = "Stranded-work signal after terminal verify-fail"
+description = "dead+`failed` to look idle, and an unpushed dispatch branch or open unmerged PR to be named in ATTENTION"
+verify = "the home is not `verifying` / STUCK"
+covers = ["MARSHL-CAP-140"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-23-stranded-work-signal-after-terminal-verify-fail"
+
+[[entry]]
+id = 24
+type = "story"
+title = "Supervisor finalizes when the harness cannot run shell"
+description = "the dispatch supervisor to commit, push, and verify when the Cursor session cannot run shell"
+verify = "marshal commits the leftover, pushes `origin/dispatch/<slug>/<story>`, and runs `verify_commands`"
+covers = []
+after = ["28.21"]
+hitl = false
+risk = "low"
+v6_key = "28-24-supervisor-finalizes-when-the-harness-cannot-run-shell"
+
+[[entry]]
+id = 25
+type = "story"
+title = "Finalize escalations self-clear past a later success"
+description = "a station's finalize-escalation report to reflect its newest dispatch run, not any past failure buried in history"
+verify = "it reports no escalation for the station once a newer run supersedes the failed one, instead of walking arbitrarily far back past successful runs to the oldest matching failure"
+covers = []
+after = ["28.24"]
+hitl = false
+risk = "low"
+v6_key = "28-25-finalize-escalations-self-clear-past-a-later-success"
+
+[[entry]]
+id = 26
+type = "story"
+title = "CAP-4's own feed-sync guards missing keys too, not just regressions"
+description = "`_promote_sprint_ledger`'s (`cli/land.py`) feed-sync step to refuse a promotion that would drop any twin-only key, not just one moving out of a protected state"
+verify = "the promotion is refused (WARN-named, matching the existing regression-refusal shape) rather than silently written with that key dropped"
+covers = ["MARSHL-CAP-138"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-26-cap-4s-own-feed-sync-guards-missing-keys-too-not-just-regressions"
+
+[[entry]]
+id = 27
+type = "story"
+title = "Planning-graph is proven live for dispatch — extend the win fleet-wide"
+description = "the `planning-graph` context layer enabled for every station, not just marshal"
+verify = "`marshal context retrieve --project <slug> --epic <N> --format json` returns `grounded: true` with a positive `tokens_saved` for at least one real epic per station"
+covers = ["MARSHL-CAP-186"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-27-planning-graph-is-proven-live-for-dispatch-extend-the-win-fleet-wide"
+
+[[entry]]
+id = 28
+type = "story"
+title = "Scribe exposes caller-declared derived-context refresh, closing the CAP-5/CAP-6 gap"
+description = "`scribe index refresh` to accept a caller-declared artifact manifest, not just its own two hardcoded registrations"
+verify = "it fingerprints each declared artifact's sources via the existing `refresh_incremental()` engine (scoped to a caller-namespaced index file, never colliding with scribe's own graph/move-list index), and prints the same `refreshed: ...; skipped (unchanged): ...` report line `core/derived_context.py::parse_refresh_report` already parses"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-28-scribe-exposes-caller-declared-derived-context-refresh-closing-the-cap-5-cap-6-gap"
+
+[[entry]]
+id = 29
+type = "story"
+title = "Wire is dead for cursor specifically — copilot is a real but uncertain alternative, documented either way"
+description = "the `wire` layer's dispatch-time reason to name the real, permanent cause for cursor, and a recorded, evidence-based verdict on whether switching to copilot is worth it"
+verify = "`wire.reason` names the structural cause explicitly for cursor (\"cursor-agent has no headless wire-compression path; headroom's cursor support is Cursor-IDE-only\") rather than the current generic \"declares no [wrapper]\" message, which reads as an oversight"
+covers = ["MARSHL-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-29-wire-is-dead-for-cursor-specifically-copilot-is-a-real-but-uncertain-alternative-documented-either-way"
+
+[[entry]]
+id = 30
+type = "story"
+title = "Output (caveman) compresses dispatch sessions too, not just spin"
+description = "the caveman skill genesis-seeded into every dispatch worktree and `bmad-build-auto`'s own skill files to reference it"
+verify = "`<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-build-auto`'s own skill files reference it the way `step-01-clarify-and-route.md` already references `derived-context`/`planning-graph` (a new instruction block, same file)"
+covers = ["MARSHL-CAP-176"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-30-output-caveman-compresses-dispatch-sessions-too-not-just-spin"
+
+[[entry]]
+id = 31
+type = "story"
+title = "Structure-graph (codegraph) for dispatch — provisioning cost weighed against a single-story session"
+description = "a documented decision on whether a per-dispatch-worktree codegraph index is worth building, before any code assumes the answer is yes"
+verify = "the comparison is recorded as a real artifact (matching Story 28.5's own benchmark-artifact precedent), not an assumption"
+covers = ["MARSHL-CAP-176"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-31-structure-graph-codegraph-for-dispatch-provisioning-cost-weighed-against-a-single-story-session"
+
+[[entry]]
+id = 32
+type = "story"
+title = "Derived-context and output roll out fleet-wide"
+description = "`[context.\"derived-context\"]` and `[context.output]` enabled for the other 7 stations, not just `pyforge-marshal`"
+verify = "`marshal context refresh --project <slug> --epic <N> --format json` returns `mode: incremental` with zero findings for at least one real epic per station, and `marshal preflight <slug>` provisions the caveman skill cleanly (idempotent on a second run — `already-present`, not `applied`)"
+covers = ["MARSHL-CAP-176"]
+after = ["28.28", "28.30"]
+hitl = false
+risk = "low"
+v6_key = "28-32-derived-context-and-output-roll-out-fleet-wide"
+
+[[entry]]
+id = 33
+type = "story"
+title = "The structure-graph reference is wired for spin, unblocking the already-built loop-home index"
+description = "`bmad-build-auto`'s `step-01-clarify-and-route.md` to reference the loop-home `.codegraph/codegraph.db` index the same way it already references `planning-graph`/`derived-context`/`output`"
+verify = "the agent is told to query the index (`codegraph context <task>` / `codegraph explore <query>`) instead of unbounded file reads for that same context-gathering step"
+covers = ["MARSHL-CAP-176"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-33-the-structure-graph-reference-is-wired-for-spin-unblocking-the-already-built-loop-home-index"

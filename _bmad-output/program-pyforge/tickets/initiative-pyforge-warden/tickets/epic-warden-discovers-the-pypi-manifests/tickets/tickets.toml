@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden discovers requirements.txt and the PyPI lockfiles"
+description = "`warden scan` to find those files and hand each to osv-scanner's own parser"
+verify = "each format's planted fixture yields its two components and the fixture advisory, and the `requirements.txt`-only folder no longer exits 2"
+covers = ["WARDEN-CAP-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles"

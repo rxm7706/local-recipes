@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: get_pypi_latest_version
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/SWHL/GetPyPiLatestVersion/archive/v${{ version }}.tar.gz
+  sha256: 0d5e6e24da56b627adaf7aa4051ba2dca77f5c5cd082b119b73002857b4e4bf2
+
+build:
+  number: 0
+  noarch: python
+  #script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install setup.py -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - get_pypi_latest_version=get_pypi_latest_version.main:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    #- get_pypi_latest_version
+    - pip >=22.2.4
+    - setuptools
+    - requests
+    - packaging
+    - wheel
+  run:
+    - python >=${{ python_min }},<4.0
+    - requests >=2.28.1
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - get_pypi_latest_version
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - get_pypi_latest_version --help
+
+about:
+  summary: Get the latest version of the specified python package name in the pypi.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/SWHL/GetPyPiLatestVersion
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: get_pypi_latest_version
+  cfe-upstream-registry: github
+  cfe-upstream-name: GetPyPiLatestVersion
+  cfe-purls:
+    - pkg:conda/get_pypi_latest_version@${{ version }}?channel=conda-forge
+    - pkg:github/GetPyPiLatestVersion@${{ version }}
+  cfe-upstream-repo: https://github.com/SWHL/GetPyPiLatestVersion
+  cfe-upstream-homepage: https://github.com/SWHL/GetPyPiLatestVersion
+  cfe-import-names: [get_pypi_latest_version]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

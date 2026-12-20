@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.3.2"
+
+package:
+  name: billiard
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/b/billiard/billiard-${{ version }}.tar.gz
+  sha256: 9eb83c99b1cf7acb1fed86c1dfd477157000a1a2c0108005c1e5837b55d2acba
+
+build:
+  number: 1
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - billiard
+        - billiard.dummy
+      pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Python multiprocessing fork with improvements and bugfixes
+  homepage: https://github.com/celery/billiard
+  repository: https://github.com/celery/billiard
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - kwilcox
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: billiard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: billiard
+  cfe-purls:
+    - pkg:conda/billiard@${{ version }}?channel=conda-forge
+    - pkg:pypi/billiard@${{ version }}
+  cfe-upstream-repo: https://github.com/celery/billiard
+  cfe-upstream-homepage: https://github.com/celery/billiard
+  cfe-import-names: [billiard]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: false
+  cfe-pip-check: false
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/billiard-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T09:22:00Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:00:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-5: refreshed 4.2.4 -> 4.3.1
+####

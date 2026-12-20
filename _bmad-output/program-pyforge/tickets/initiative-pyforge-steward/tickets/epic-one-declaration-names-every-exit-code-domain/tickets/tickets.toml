@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 137.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One declaration names every exit-code domain"
+description = "the exit codes of doctor's sources, warden's scan, marshal's verbs, marshal's `seed` verb and the detectors aggregator declared once, by name and number, in `docs/governance/guild-roster.json`, with `pyforge.core.exit_domains` carrying the same table for in-process code"
+verify = "the five domains are declared by member name and number, a live-tree test fails when the Python table and the JSON key differ, `scripts/detectors.py` takes its 0, 1 and 2 from the `detectors` domain, and `test_exit_code_domains_are_declared.py` fails when a module's exit constants or the glossary page's domains differ from the declaration"
+covers = ["STEWRD-CAP-137", "STEWRD-CAP-184", "CORE-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "137-1-one-declaration-names-every-exit-code-domain"

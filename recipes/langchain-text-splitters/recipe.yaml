@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: langchain-text-splitters
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/90/52/bf954839dd1ed651caaca7bd3f8e855d9cf86adf9e9a3b3d5805c6e1298d/langchain_text_splitters-1.2.0.tar.gz
+  sha256: b1910bc42bc4b708411f0df009b7f1b6fdcc96e52f0847f6a5a5c70deec4b91f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - langchain-core >=1.4.7,<2.0.0
+
+tests:
+  - python:
+      imports:
+        - langchain_text_splitters
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.langchain.com/
+  license: MIT
+  license_file: LICENSE
+  summary: LangChain text splitting utilities
+  description: |
+    LangChain text splitting utilities
+  repository: https://github.com/langchain-ai/langchain
+  documentation: https://docs.langchain.com/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - pavelzw
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-text-splitters
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-text-splitters
+  cfe-purls:
+    - pkg:conda/langchain-text-splitters@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-text-splitters@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain
+  cfe-upstream-homepage: https://docs.langchain.com/
+  cfe-import-names: [langchain_text_splitters]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-text-splitters-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:43:36Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:04:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:21:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin langchain-core (langchain-core <2.0.0,>=1.2.31 vs langchain-core >=1.4.7,<2.0.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin langchain-core (langchain-core <2.0.0,>=1.2.31 vs langchain-core >=1.4.7,<2.0.0))
+####

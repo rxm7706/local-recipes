@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 59.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Spec ladder is declared and the Charter states the rule"
+description = "all eight are defined, the three ended-acts are not collapsed, and"
+verify = "all eight are defined, the three ended-acts are not collapsed, and"
+covers = ["STEWRD-CAP-132"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Detectors read one declaration; in-progress is grandfathered"
+description = "they import the CAP-1 declaration"
+verify = "they import the CAP-1 declaration"
+covers = ["STEWRD-CAP-132"]
+after = ["59.1"]
+hitl = false
+risk = "low"
+v6_key = "59-2-detectors-read-one-declaration-in-progress-is-grandfathered"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Charter carries the BMAD cross-walk and pitched stays optional"
+description = "the Charter maps Epic / Story / Sprint / PRD / Retrospective (never"
+verify = "the Charter maps Epic / Story / Sprint / PRD / Retrospective (never"
+covers = ["STEWRD-CAP-133"]
+after = ["59.1"]
+hitl = false
+risk = "low"
+v6_key = "59-3-the-charter-carries-the-bmad-cross-walk-and-pitched-stays-optional"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Design teaching is named; the pull cannot silently rot"
+description = "the deck names itself teaching-only (except method-vs-machinery and"
+verify = "the deck names itself teaching-only (except method-vs-machinery and"
+covers = ["STEWRD-CAP-135"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-4-design-teaching-is-named-the-pull-cannot-silently-rot"
+
+[[entry]]
+id = 5
+type = "story"
+title = "One mint-time slugify and two DW families"
+description = "a new story's heading, ledger key, and `spec-<ledger-key>.md` derive"
+verify = "a new story's heading, ledger key, and `spec-<ledger-key>.md` derive"
+covers = ["STEWRD-CAP-136"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-5-one-mint-time-slugify-and-two-dw-families"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Shape hygiene — roster, S-N.N, commits, status comments"
+description = "one roster of eight exists (LONG paths/packages/envs, SHORT"
+verify = "one roster of eight exists (LONG paths/packages/envs, SHORT"
+covers = ["STEWRD-CAP-137"]
+after = ["59.1"]
+hitl = false
+risk = "low"
+v6_key = "59-6-shape-hygiene-roster-s-n-n-commits-status-comments"
+
+[[entry]]
+id = 7
+type = "story"
+title = "atlas check= is a finding code only"
+description = "those sites put the data in `evidence` and `check=` stays a kebab code"
+verify = "those sites put the data in `evidence` and `check=` stays a kebab code"
+covers = ["STEWRD-CAP-138"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-7-atlas-check-is-a-finding-code-only"

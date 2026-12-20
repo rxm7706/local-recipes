@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 0.10.2
+
+package:
+  name: aioice
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/aioice/aioice-${{ version }}.tar.gz
+  sha256: bf236c6829ee33c8e540535d31cd5a066b531cb56de2be94c46be76d68b1a806
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python =${{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - dnspython >=2.0.0
+    - ifaddr >=0.2.0
+
+tests:
+  - python:
+      imports:
+        - aioice
+  - requirements:
+      run:
+        - pip
+        - python =${{ python_min }}
+    script:
+      - pip check
+
+about:
+  summary: An implementation of Interactive Connectivity Establishment (RFC 5245)
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/aiortc/aioice
+
+extra:
+  recipe-maintainers:
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aioice
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aioice
+  cfe-purls:
+    - pkg:conda/aioice@${{ version }}?channel=conda-forge
+    - pkg:pypi/aioice@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/aiortc/aioice
+  cfe-import-names: [aioice]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

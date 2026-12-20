@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 49.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A detector's task is the one that runs its script"
+description = "the registry to give a detector the first task whose `cmd` runs the detector's own path, never one that only names its test file"
+verify = "the detector maps to the first task whose `cmd` holds its repo-relative path, optionally `./`-prefixed, as one shell word (before it the start of the `cmd`, whitespace, a quote, a backtick or `(`; after it the end, whitespace, a quote, a backtick or `;` `&` `|` `)` `<` `>`), skipping a `--json` task as today; a test file, a same-named file in another directory and a longer name never match; a dete"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "49-1-a-detector-s-task-is-the-one-that-runs-its-script"

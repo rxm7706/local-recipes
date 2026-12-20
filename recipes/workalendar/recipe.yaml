@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: workalendar
+  version: "17.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: b82d6024aed452505b01baf06dbe8d6309a3135ff1d39dee07c31b21ece853b4
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - python-dateutil
+    - lunardate
+    - backports.zoneinfo
+    - tzdata
+    - convertdate
+    - pyluach
+    - importlib-metadata
+
+tests:
+  - python:
+      imports:
+        - workalendar
+        - workalendar.africa
+        - workalendar.america
+        - workalendar.asia
+        - workalendar.europe
+        - workalendar.europe.scotland
+        - workalendar.europe.scotland.mixins
+        - workalendar.oceania
+        - workalendar.usa
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Worldwide holidays and working days helper and toolkit.
+  homepage: https://github.com/peopledoc/workalendar
+
+extra:
+  recipe-maintainers:
+    - Matt-BF
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: workalendar
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: workalendar
+  cfe-purls:
+    - pkg:conda/workalendar@${{ version }}?channel=conda-forge
+    - pkg:pypi/workalendar@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/peopledoc/workalendar
+  cfe-import-names: [workalendar, workalendar.africa, workalendar.america, workalendar.asia, workalendar.europe, workalendar.europe.scotland, workalendar.europe.scotland.mixins, workalendar.oceania, workalendar.usa]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

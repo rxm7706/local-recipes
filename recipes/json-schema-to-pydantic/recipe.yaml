@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.0"
+
+package:
+  name: json-schema-to-pydantic
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/json-schema-to-pydantic/json_schema_to_pydantic-${{ version }}.tar.gz
+  sha256: fb115538fe32d28e5689632d0b61da8a4135bbe994313869372a57a3d0aa2cc9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+    - uv-dynamic-versioning
+  run:
+    - python >=${{ python_min }}
+    - pydantic >=2.10.4
+
+tests:
+  - python:
+      imports:
+        - json_schema_to_pydantic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/richard-gyiko/json-schema-to-pydantic
+  license: MIT
+  license_file: LICENSE
+  summary: A Python library for automatically generating Pydantic v2 models from JSON Schema definitions
+  description: |
+    A Python library for automatically generating Pydantic v2 models from JSON Schema definitions
+  documentation: https://github.com/richard-gyiko/json-schema-to-pydantic#readme
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: json-schema-to-pydantic
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: json-schema-to-pydantic
+  cfe-purls:
+    - pkg:conda/json-schema-to-pydantic@${{ version }}?channel=conda-forge
+    - pkg:pypi/json-schema-to-pydantic@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/richard-gyiko/json-schema-to-pydantic
+  cfe-import-names: [json_schema_to_pydantic]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/json-schema-to-pydantic-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:50:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:51:08Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:24:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +uv-dynamic-versioning -hatch-vcs)
+####

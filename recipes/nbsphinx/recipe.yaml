@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nbsphinx
+  version: "0.9.8"
+  sha256: d0765908399a8ee2b57be7ae881cf2ea58d66db3af7bbf33e6eb48f83bea5495
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - setuptools
+    - pip
+  run:
+    - python >=3.6
+    - docutils
+    - jinja2
+    - nbconvert
+    - nbformat
+    - sphinx
+    - traitlets
+
+tests:
+  - python:
+      imports:
+        - nbsphinx
+      pip_check: false
+
+about:
+  license: MIT
+  summary: Jupyter Notebook Tools for Sphinx
+  license_file: LICENSE
+  homepage: http://nbsphinx.rtfd.org/
+
+extra:
+  recipe-maintainers:
+    - ericmjl
+    - kmuehlbauer
+    - SylvainCorlay
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nbsphinx
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nbsphinx
+  cfe-purls:
+    - pkg:conda/nbsphinx@${{ version }}?channel=conda-forge
+    - pkg:pypi/nbsphinx@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://nbsphinx.rtfd.org/
+  cfe-import-names: [nbsphinx]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

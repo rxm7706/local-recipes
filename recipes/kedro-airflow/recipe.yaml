@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-airflow
+  version: "0.11.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kedro-airflow/kedro_airflow-${{ version }}.tar.gz
+  sha256: d69c5b6273f2b54e199b0ba120ff50246218cf397395ceca6d36b191bf5f1a63
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - python >=${{ python_min }}
+    - kedro >=0.19.0
+    - python-slugify >=4.0
+    - semver >=2.10.0
+
+tests:
+  - python:
+      imports:
+        - kedro_airflow
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Kedro-Airflow makes it easy to deploy Kedro projects to Airflow
+  license: Apache-2.0
+  license_file: LICENSE.md
+  homepage: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-airflow
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - rxm7706
+    - millsks
+    - elanqo
+    - zaigner
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-airflow
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-airflow
+  cfe-upstream-homepage: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-airflow
+  cfe-import-names: [kedro_airflow]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-airflow-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:37:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ujson
+  version: "6.1.0"
+  sha256: d62e3d7625384c08082abad81a077af587fdef2761bb14c3822f4234b8d07d75
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: aef7ea4cd9e2e9f8a35c4538a9780d58c80d76c5da66a8dad269b4cc6d930c29
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-build-isolation --no-deps
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools >=77
+    - setuptools_scm >=3.4
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - ujson
+      pip_check: true
+
+about:
+  summary: Ultra fast JSON decoder and encoder written in C with Python bindings
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  homepage: https://github.com/ultrajson/ultrajson
+  repository: https://github.com/ultrajson/ultrajson
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - kszucs
+    - synapticarbors
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ujson
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ujson
+  cfe-purls:
+    - pkg:conda/ujson@${{ version }}?channel=conda-forge
+    - pkg:pypi/ujson@${{ version }}
+  cfe-upstream-repo: https://github.com/ultrajson/ultrajson
+  cfe-upstream-homepage: https://github.com/ultrajson/ultrajson
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ujson-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:00:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:01:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 5.13.0 -> 6.1.0; maintainers added: rxm7706
+####

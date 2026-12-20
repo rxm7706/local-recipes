@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "16.1.0"
+  python_min: "3.12"
+
+package:
+  name: pyee
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ab/bc/8d7e802a90112ce62c6cbcdeb519c79b966c528956054fa43b6c2e5e5993/pyee-16.1.0.tar.gz
+  sha256: fe092d3a2a66f0f6a277fb227b078d3d849318da9a9d5d2f6576143236e84e48
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions
+
+    - typing-extensions
+tests:
+  - python:
+      imports:
+        - pyee
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pyee/
+  license: MIT
+  license_file: LICENSE
+  summary: A rough port of Node.js's EventEmitter to Python with a few tricks of its own
+  description: |
+    A rough port of Node.js's EventEmitter to Python with a few tricks of its own
+  repository: https://github.com/jfhbrook/pyee
+  documentation: https://pyee.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - mxschmitt
+    - kiwi0fruit
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyee
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyee
+  cfe-purls:
+    - pkg:conda/pyee@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyee@${{ version }}
+  cfe-upstream-repo: https://github.com/jfhbrook/pyee
+  cfe-upstream-homepage: https://pypi.org/project/pyee/
+  cfe-import-names: [pyee]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyee-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-14.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:36Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:38:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:24:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatchling -setuptools -setuptools-scm -wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatchling -setuptools -setuptools-scm -wheel)
+####

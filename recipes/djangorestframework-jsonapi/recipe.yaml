@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "9.0.0"
+
+package:
+  name: djangorestframework-jsonapi
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/djangorestframework-jsonapi/djangorestframework_jsonapi-${{ version }}.tar.gz
+  sha256: b0e0d2b31ad07cefae6475a267be82de48a563d26678c5c9da0b97221641c8ba
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - django-filter
+    - python >=${{ python_min }}
+    - inflection >=0.5.0
+    - djangorestframework >=3.17
+    - django >=5.2
+
+tests:
+  - python:
+      imports:
+        - rest_framework_json_api
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/django-json-api/django-rest-framework-json-api
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: "A Django REST framework API adapter for the JSON:API spec."
+  description: |
+    A Django REST framework API adapter for the JSON:API spec.
+  repository: https://github.com/django-json-api/django-rest-framework-json-api
+  documentation: https://django-rest-framework-json-api.readthedocs.org/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: djangorestframework-jsonapi
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: djangorestframework-jsonapi
+  cfe-purls:
+    - pkg:conda/djangorestframework-jsonapi@${{ version }}?channel=conda-forge
+    - pkg:pypi/djangorestframework-jsonapi@${{ version }}
+  cfe-upstream-repo: https://github.com/django-json-api/django-rest-framework-json-api
+  cfe-upstream-homepage: https://github.com/django-json-api/django-rest-framework-json-api
+  cfe-import-names: [rest_framework_json_api]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/djangorestframework-jsonapi-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-8.1.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:40:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:02:03Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:29:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 8.1.0 -> 9.0.0
+#    # 2026-11-01 mason Story 25.18 hand steps: run synced (+django-filter, djangorestframework >=3.17, django >=5.2); license BSD-3-Clause -> BSD-2-Clause (sdist LICENSE text, feedstock)
+####

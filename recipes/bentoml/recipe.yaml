@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bentoml
+  version: "1.4.40"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/b/bentoml/bentoml-${{ version }}.tar.gz
+  sha256: e46c06da1577b669d178541873b5938ac772e3882339b942e138a0c8fb245abc
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - if: linux
+      then: sed -i '/"uv/d' ./pyproject.toml && ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    - if: win or osx
+      then: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - bentoml = bentoml_cli.cli:cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-vcs >=0.3.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - jinja2 >=3.0.1
+    - pyyaml >=5.0
+    - aiohttp
+    - attrs >=22.2.0
+    - cattrs >=22.1.0,<23.2.0
+    - kantoku >=0.18.3
+    - click >=7.0
+    - click-option-group
+    - cloudpickle >=2.0.0
+    - httpx
+    - numpy
+    - nvidia-ml-py
+    - opentelemetry-api >=1.20,<2.0
+    - opentelemetry-sdk >=1.20,<2.0
+    - opentelemetry-instrumentation >=0.41b0,<1.0
+    - opentelemetry-instrumentation-aiohttp-client >=0.41b0,<1.0
+    - opentelemetry-instrumentation-asgi >=0.41b0,<1.0
+    - opentelemetry-semantic-conventions >=0.41b0,<1.0
+    - opentelemetry-util-http >=0.41b0,<1.0
+    - packaging >=22.0
+    - pathspec
+    - pip-requirements-parser >=31.2.0
+    # prometheus_client is conda-forge package name for prometheus-client pip package
+    - prometheus_client >=0.10.0
+    - psutil
+    - pydantic <3
+    - python-dateutil
+    - python-multipart
+    - python-json-logger
+    - rich >=11.2.0
+    - schema
+    - simple-di >=0.1.4
+    - starlette >=0.24.0
+    - uvicorn >=0.22.0
+    - watchfiles >=0.15.0
+    - tomli >=1.1.0
+    - tomli-w
+    - httpx-ws >=0.6.0
+    - aiosqlite >=0.20.0
+    - a2wsgi >=1.10.7
+    - fsspec >=2025.7.0
+    - rich-toolkit >=0.15.1
+    - aiohttp-asgi-connector >=1.1.2
+
+tests:
+  - python:
+      imports:
+        - bentoml
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - if: linux
+        then: pip check
+      - bentoml --help
+
+about:
+  summary: "Bentoml: The Unified Model Serving Framework"
+  license: Apache-2.0
+  license_file: LICENSE
+  description: |
+    BentoML simplifies ML model deployment and serves your models at production scale.
+
+    PyPI: [https://pypi.org/project/bentoml/](https://pypi.org/project/bentoml/)
+
+  homepage: https://github.com/bentoml/BentoML
+  repository: https://github.com/bentoml/BentoML
+  documentation: https://docs.bentoml.org/en/latest/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - sugatoray
+    # co-maintainers from upstream
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bentoml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bentoml
+  cfe-purls:
+    - pkg:conda/bentoml@${{ version }}?channel=conda-forge
+    - pkg:pypi/bentoml@${{ version }}
+  cfe-upstream-repo: https://github.com/bentoml/BentoML
+  cfe-upstream-homepage: https://github.com/bentoml/BentoML
+  cfe-import-names: [bentoml]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false:python-test-off-script-runs-pip-check-on-linux-only"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bentoml-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:36:12Z
+  cfe-generated-by-version: 8.102.2
+  cfe-generated-at-datetime: 2026-11-02T03:34:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:03:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 mason Story 25.18: canonical CFE block added by hand before refresh-wave (no-cfe-block)
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 1.4.39 -> 1.4.40
+#    # 2026-11-01 mason Story 25.18 hand steps: CFE block added; literal source.url; host/test python pin .*
+####

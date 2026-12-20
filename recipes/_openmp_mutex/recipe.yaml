@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "_openmp_mutex"
+  version: "4.5"
+  build: 8
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  path: .
+
+build:
+  number: ${{  build  }}
+  string:
+    - if: openmp_impl == "llvm"
+      then: ${{ build }}_kmp_llvm
+    - if: openmp_impl == "intel" and win
+      then: ${{ build }}_vcomp_kmp_intel
+    - if: openmp_impl == "msvc"
+      then: ${{ build }}_vcomp_msvc
+  always_include_files:
+    # this major version has to match the libgomp version from gcc
+    - if: linux
+      then: lib/libgomp.so.1
+  # Remove track_features because directly depending on mutex=*=*llvm
+  # would make the downstream package have low priority
+  # For eg: newer blas packages are not used by the solver
+  # track_features:
+  #  - llvm_openmp
+  ignore_run_exports:
+    - _openmp_mutex
+  run_exports:
+    - ${{  pin_subpackage('_openmp_mutex', max_pin=None)  }}
+
+requirements:
+  host:
+  run:
+    - if: openmp_impl == "llvm"
+      then: llvm-openmp >=9.0.1
+    - if: openmp_impl == "intel"
+      then: intel-openmp >=2020
+    - if: openmp_impl == "msvc"
+      then: vcomp14
+
+tests:
+  requires:
+    - ${{  compiler('c')  }}
+    - ${{  compiler('cxx')  }}
+  commands:
+    - if: linux
+      then: test -f $PREFIX/lib/libgomp.so.1
+    - if: linux
+      then: if [ ! "$PREFIX/lib/libgomp.so.1" -ef "$PREFIX/lib/libomp.so" ]; then exit 1; fi
+    - if: linux
+      then: rm -f omp_hello && ${CC} -v -fopenmp omp_hello.c -o omp_hello && ./omp_hello
+    - if: linux and build_platform == target_platform
+      then: ldd omp_hello
+    - if: linux
+      then: rm -f omp_hello && ${CXX} -v -fopenmp omp_hello.c -o omp_hello && ./omp_hello
+    - if: linux and build_platform == target_platform
+      then: ldd omp_hello
+    - if: win and openmp_impl in ("llvm", "intel")
+      then: cl.exe -fopenmp:llvm omp_hello.c -o omp_hello %LIBRARY_LIB%\\libiomp5md.lib
+    - if: win and openmp_impl in ("llvm", "intel")
+      then: omp_hello
+  files:
+    - omp_hello.c
+
+about:
+  summary: OpenMP Implementation Mutex
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/conda-forge/openmp-feedstock
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: _openmp_mutex
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/_openmp_mutex-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:56:45Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - isuruf
+    - beckermr

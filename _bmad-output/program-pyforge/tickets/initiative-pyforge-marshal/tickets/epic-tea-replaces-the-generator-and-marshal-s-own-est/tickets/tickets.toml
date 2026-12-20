@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "TEA's workflows produce every station's test architecture"
+description = "eight documents regenerate, and the equivalence report shows every story id and every live test path the generator emitted present in the TEA output, with the `TBD`-free invariant held"
+verify = "eight documents regenerate, and the equivalence report shows every story id and every live test path the generator emitted present in the TEA output, with the `TBD`-free invariant held"
+covers = ["MARSHL-CAP-45"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-teas-workflows-produce-every-stations-test-architecture"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The generator, its meta-tests and its pixi tasks retire behind the equivalence check"
+description = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-testarch-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
+verify = "`pyforge-marshal-test` is green, `detectors-ci` is green, `architecture-bmad-infra.md` glosses FR-129/FR-132 as \"retired 2026-xx-xx behind TEA (Story 31.2)\", and the CAP-5 story-id drift the `--check` task guarded is re-expressed as a TEA `bmad-testarch-trace` run or an explicit accepted loss recorded in the era-alignment memlog"
+covers = []
+after = ["31.1"]
+hitl = false
+risk = "low"
+v6_key = "31-2-the-generator-its-meta-tests-and-its-pixi-tasks-retire-behind-the-equivalence-check"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`tea-test-review` is a marshal review lens"
+description = "its findings are appended to the review output as `warn`-severity observations, the run's `done`/`review` routing is unchanged by the score, `bmad-loop validate` is 8/8 after re-render, and the knob defaults to 80 with the calibration plan (first ten PRs) recorded in the era-alignment memlog"
+verify = "its findings are appended to the review output as `warn`-severity observations, the run's `done`/`review` routing is unchanged by the score, `bmad-loop validate` is 8/8 after re-render, and the knob defaults to 80 with the calibration plan (first ten PRs) recorded in the era-alignment memlog"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-3-tea-test-review-is-a-marshal-review-lens"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every in-place-edited installer-owned file is governed by a marshal spec surface"
+description = "`spec-surface-check` reports zero `uncovered` for them, a planted edit to any of the eleven without a memlog line reds `drift`, and steward's pre-flight (47.1) lists them as governed local customizations"
+verify = "`spec-surface-check` reports zero `uncovered` for them, a planted edit to any of the eleven without a memlog line reds `drift`, and steward's pre-flight (47.1) lists them as governed local customizations"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-4-every-in-place-edited-installer-owned-file-is-governed-by-a-marshal-spec-surface"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Loop-home readiness is defined for the cutover flip"
+description = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-build-auto`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
+verify = "it names what a re-provisioned home must contain after the flip (remote, `pyforge.toml` name, rendered policy naming `bmad-build-auto`, relays refreshed, no in-flight run), the check that proves it (`marshal homes --json` fields or `bmad-loop validate`), and who runs it (attended, steward 44.12's flip); `DW-CC-2026-09-04-1`'s \"residue to retire\" wording is reconciled with it"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-5-loop-home-readiness-is-defined-for-the-cutover-flip"
+
+[[entry]]
+id = 6
+type = "story"
+title = "`bmad-os-gh-triage` and `multi-repo-git-ops` are marshal-wielded"
+description = "each skill has exactly one wielding station in the register, the register rows name both and the AD-2 meta-test passes, CLAUDE.md is untouched, and `DW-HYGIENE-2026-09-05-1`'s `marshal sweep` wish notes whether `multi-repo-git-ops` covers it"
+verify = "each skill has exactly one wielding station in the register, the register rows name both and the AD-2 meta-test passes, CLAUDE.md is untouched, and `DW-HYGIENE-2026-09-05-1`'s `marshal sweep` wish notes whether `multi-repo-git-ops` covers it"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-6-bmad-os-gh-triage-and-multi-repo-git-ops-are-marshal-wielded"

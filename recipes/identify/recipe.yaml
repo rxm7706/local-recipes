@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: identify
+  version: "2.6.20"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/pre-commit/identify/archive/v${{ version }}.tar.gz
+  sha256: ca8d147e36205ba2eb10c9d91e4447669d279b5437ee02b21569c1cc1f11191c
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . --no-deps --ignore-installed
+  python:
+    entry_points:
+      - identify-cli = identify.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - ukkonen
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - identify
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - LICENSE
+        - tests
+        - setup.py
+    requirements:
+      run:
+        - pytest
+        - python ${{ python_min }}.*
+    script:
+      - identify-cli --help
+      - pytest tests
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: File identification library for Python
+  homepage: https://github.com/pre-commit/identify
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+    - tdegeus
+    - deadsnakes-issues-bot
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: identify
+  cfe-upstream-registry: github
+  cfe-upstream-name: identify
+  cfe-purls:
+    - pkg:conda/identify@${{ version }}?channel=conda-forge
+    - pkg:github/identify@${{ version }}
+  cfe-upstream-repo: https://github.com/pre-commit/identify
+  cfe-upstream-homepage: https://github.com/pre-commit/identify
+  cfe-import-names: [identify]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/identify-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:42:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

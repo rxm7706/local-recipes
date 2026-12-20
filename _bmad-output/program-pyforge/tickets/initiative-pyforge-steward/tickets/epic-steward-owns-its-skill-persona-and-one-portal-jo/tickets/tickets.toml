@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for steward"
+description = "a steward SKF skill compiled from `pyforge-steward/` and a `bmad-agent-steward` persona"
+verify = "`.claude/skills/pyforge-steward/` exists (SKF from `src/shared/packages/pyforge-steward/`) with provenance"
+covers = ["UNIFY-CAP-15", "UNIFY-CAP-16"]
+after = ["32.1", "29.3"]
+hitl = false
+risk = "low"
+v6_key = "33-1-skf-domain-skill-and-bmad-persona-for-steward"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — provision inventory"
+description = "`GET /stations/steward/` to show the named pixi environments (`provision --list`)"
+verify = "HTMX renders the environment inventory from the station via `django-pyforge`'s PortalClient only"
+covers = ["STEWRD-REQ-10"]
+after = ["33.1", "19.2"]
+hitl = false
+risk = "low"
+v6_key = "33-2-first-portal-slice-provision-inventory"

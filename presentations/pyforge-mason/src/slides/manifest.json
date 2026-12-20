@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01-cover",
+    "label": "Cover",
+    "notes": "One line: Mason is the practical builder of the PyForge factory — once Atlas has mapped the landscape and Warden has cleared the perimeter, Mason binds raw software ingredients into concrete, production-ready structures. Behind the persona stands an installable CLI, pyforge mason, over the conda-forge-expert craft.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "02-act-i-the-artisan",
+    "label": "Act I — The Artisan",
+    "notes": "Act I: who Mason is. The practical builder — after the map and the perimeter comes the binding: raw ingredients into unyielding structures.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "03-dual-ecosystem-mastery",
+    "label": "Dual-ecosystem mastery",
+    "notes": "Mindset one: PyPI and Conda are complementary building blocks, not rivals. PyPI for fast pure-Python agility; Conda for heavy analytics, compiled C-extensions, and hardware-accelerated platforms.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "04-structural-integrity",
+    "label": "Structural integrity",
+    "notes": "Mindset two: Mason rejects brittle runtime environments. Everything is deterministic, binary-compatible, and reproducible — developer needs converted into unyielding cross-platform structures.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "05-act-ii-the-craft",
+    "label": "Act II — The craft",
+    "notes": "Act II: the craft itself — recipes, releases, and environment binding.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "06-the-three-crafts",
+    "label": "The three crafts",
+    "notes": "The three crafts and their CLI: recipe crafting through the wrapped conda-forge-expert craft (mason recipe), library distribution to PyPI and conda-forge in one motion (mason package), environment binding into one conda-lock lockfile (mason environment). Every verb has a dry run or writes only what it names.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "07-act-iii-the-forge-today",
+    "label": "Act III — The forge today",
+    "notes": "Act III: the forge today — an installable CLI over the AI-assisted conda-forge packaging factory behind this repo.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "08-a-working-forge",
+    "label": "A working forge",
+    "notes": "Mason's real grounding: pyforge mason installs anywhere pixi does; its recipe verbs carry the whole staged-recipes lifecycle from generation to PR submission through the craft; its engines are the modern conda and Python toolchain, found on PATH and never downloaded.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "09-ship-to-both-worlds",
+    "label": "Ship to both worlds",
+    "notes": "The payoff: one release, two registries — the wheel lands on PyPI after a TestPyPI rehearsal and the recipe goes to conda-forge as a pull request, reported pending, never done, until the reviewers act. One lockfile serves every platform.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "10-we-ship-the-structure",
+    "label": "We ship the structure",
+    "notes": "Close on the motto: we forge the blocks, we bind the environment, we ship the structure. The hand that builds is never the gate that judges — Warden decides whether shipping was allowed, and Herald proclaims what shipped.",
+    "bg": "#ec3013"
+  }
+]

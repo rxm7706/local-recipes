@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF skill ownership and BMAD persona for scribe"
+description = "scribe's domain skill and a `bmad-agent-scribe` persona owned in this station"
+verify = "the skill exists under `.claude/skills/` with scribe provenance (skip recompile if identical)"
+covers = []
+after = ["4.1"]
+hitl = false
+risk = "low"
+v6_key = "5-1-skf-skill-ownership-and-bmad-persona-for-scribe"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — one recall query"
+description = "`/stations/scribe/` to submit one recall query and show cited results"
+verify = "results render via PortalClient only"
+covers = []
+after = ["5.1"]
+hitl = false
+risk = "low"
+v6_key = "5-2-first-portal-slice-one-recall-query"

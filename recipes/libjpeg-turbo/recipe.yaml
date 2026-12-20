@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 3.2.1
+
+package:
+  name: libjpeg-turbo
+  version: ${{ version }}
+
+source:
+  url: https://github.com/libjpeg-turbo/libjpeg-turbo/archive/${{ version }}.tar.gz
+  sha256: 6f5819c51649bce2571a23b1b0cd41eae2f57fc3f8908c7ec9e7047efb65ca13
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cmake
+    - make
+    - yasm
+  run_exports:
+    - ${{ pin_subpackage('libjpeg-turbo', upper_bound='x') }}
+  run_constraints:
+    - jpeg <0.0.0a
+
+tests:
+  - files:
+      recipe:
+        - testorig.jpg
+    script:
+      - djpeg -dct int -ppm -outfile testout.ppm testorig.jpg
+
+about:
+  license: IJG AND BSD-3-Clause AND Zlib
+  license_file: LICENSE.md
+  summary: IJG JPEG compliant runtime library with SIMD and other optimizations
+  homepage: http://www.libjpeg-turbo.org/
+  repository: https://github.com/libjpeg-turbo/libjpeg-turbo
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libjpeg-turbo
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libjpeg-turbo-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:25:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - valgur
+    - sdvillal
+    - carlodri
+    - hmaarrfk

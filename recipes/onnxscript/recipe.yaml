@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.7.2"
+
+package:
+  name: onnxscript
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/onnxscript/onnxscript-${{ version }}.tar.gz
+  sha256: 2c664f6383d10f332a4d47b2876dcab16dba84909fe703656b19abc281fda165
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=70.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - ml_dtypes
+    - numpy
+    - onnx-ir >=0.1.16,<2
+    - onnx >=1.17
+    - packaging
+    - typing_extensions >=4.10
+
+tests:
+  - python:
+      imports:
+        - onnxscript
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Naturally author ONNX functions and models using a subset of Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/microsoft/onnxscript
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - apmorton
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: onnxscript
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: onnxscript
+  cfe-purls:
+    - pkg:conda/onnxscript@${{ version }}?channel=conda-forge
+    - pkg:pypi/onnxscript@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/microsoft/onnxscript
+  cfe-import-names: [onnxscript]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/onnxscript-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:41:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

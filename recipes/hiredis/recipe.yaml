@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.5.0"
+
+package:
+  name: hiredis
+  version: ${{ version }}
+
+source:
+  url: https://pypi.python.org/packages/source/h/hiredis/hiredis-${{ version }}.tar.gz
+  sha256: c227592cc56b7df247abe4755c26723965be68972be2149fa441ac33d82131ba
+
+build:
+  number: 0
+  script: python -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - hiredis
+      pip_check: true
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python wrapper for hiredis
+  homepage: https://github.com/redis/hiredis-py
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - mariusvniekerk
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hiredis
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hiredis
+  cfe-purls:
+    - pkg:conda/hiredis@${{ version }}?channel=conda-forge
+    - pkg:pypi/hiredis@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/redis/hiredis-py
+  cfe-import-names: [hiredis]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/hiredis-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:15:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

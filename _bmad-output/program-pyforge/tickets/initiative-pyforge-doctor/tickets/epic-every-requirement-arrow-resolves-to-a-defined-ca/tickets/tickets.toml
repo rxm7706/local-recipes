@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "fr-without-cap resolves every arrow against a defined capability and names a counted run"
+description = "`fr-without-cap` to read every requirement definition (dotted and lettered ids included), resolve each cite against a capability definition line in the named Spec, fail a non-CAP arrow, an unhyphenated or duplicate id and a counted run, and report new findings only against a baseline that only shrinks"
+verify = "the detector emits the named finding (`fr-cites-non-capability`, `fr-cap-unresolved`, `fr-id-unhyphenated`, `fr-duplicate-id`, `fr-counted-run`) as FAIL when it is new against `docs/governance/fr-baseline.json`, as baselined evidence when it is not, and as `fr-baseline-stale` WARN when a baseline entry no longer fires (amended 2026-11-01 in place: the detector also emits `fr-id-malformed` for a de"
+covers = ["DOCTOR-CAP-92", "DOCTOR-CAP-93"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-1-fr-without-cap-resolves-every-arrow-against-a-defined-capability-and-names-a-counted-run"
+
+[[entry]]
+id = 2
+type = "story"
+title = "fr-baseline.json grows only through its script"
+description = "`fr-without-cap` to fail a `projects` id or `findings` key added to `docs/governance/fr-baseline.json` since the merge-base with `main` unless `scripts/fr_baseline.py` recorded it under a reviewed `--force`, and `--project` to refuse growth as `--snapshot-findings` already does"
+verify = "each `projects` id or `findings` key present at `HEAD` and absent at the base is one `fr-baseline-grown` FAIL naming the key, unless `scripts/fr_baseline.py` recorded it in the file under `--force` (a reviewed `--snapshot-findings`, or a `--project` fold re-snapshot), and never because an `owners` row names a story (`owners` is edited by hand); no resolvable base is one `fr-baseline-base-unread` W"
+covers = ["DOCTOR-CAP-92"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-2-fr-baseline-json-grows-only-through-its-script"

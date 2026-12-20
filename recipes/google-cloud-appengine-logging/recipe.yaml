@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.0"
+
+package:
+  name: google-cloud-appengine-logging
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-appengine-logging/google_cloud_appengine_logging-${{ version }}.tar.gz
+  sha256: ce053792df98fde4790c5f070176088c9ebf0e55a37c754c8f8e11b28ddb4d73
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+    - google-api-core-grpc
+tests:
+  - python:
+      imports:
+        - google.cloud.appengine_logging
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-appengine-logging
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Appengine Logging API client library
+  description: |
+    Google Cloud Appengine Logging API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-appengine-logging
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-appengine-logging
+  cfe-purls:
+    - pkg:conda/google-cloud-appengine-logging@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-appengine-logging@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-appengine-logging
+  cfe-import-names: [google.cloud.appengine_logging]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-appengine-logging-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:12:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:55:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:53:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-api-core-grpc -google-api-core; run pin protobuf (protobuf <8.0.0,>=4.25.8 vs protobuf >=6.33.5,<8.0.0))
+####

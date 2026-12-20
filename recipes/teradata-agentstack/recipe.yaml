@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "20.0.0.4"
+
+package:
+  name: teradata-agentstack
+  version: ${{ version }}
+
+source:
+  # PyPI publishes only this one universal wheel (py3-none-any) per release;
+  # there is no sdist, so the wheel is the only buildable source.
+  - url: https://files.pythonhosted.org/packages/df/3a/185455ee1dea7fd34eb46d589a8a182c57d48792cc2c4dbe4b15d40058ba/teradata_agentstack-20.0.0.4-py3-none-any.whl
+    sha256: e8590ecdd9fd53a6c254fbd735cd704025fb893fd5c9b6739d76392bc3a38850
+
+build:
+  number: 0
+  noarch: python
+  script:
+    # Unlike sibling Teradata packages, this release ships no LICENSE file at
+    # all (plain-text or PDF);
+    # the proprietary terms are only stated in the final "License" section
+    # of the bundled README
+    - ${{ PYTHON }} -c "import zipfile, glob; whl = zipfile.ZipFile(glob.glob('*.whl')[0]); whl.extractall('.', [n for n in whl.namelist() if n.endswith('README.md')])"
+    - ${{ PYTHON }} -m pip install teradata_agentstack-${{ version }}-py3-none-any.whl -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - teradataml >=20.00.00.10
+    - requests >=2.33.0
+    - oauthlib >=3.2.2
+    - requests-oauthlib >=2.0.0
+    - pydantic >=2.10.6
+    - pyyaml >=6.0.2
+    - pandas >=0.22
+
+tests:
+  - python:
+      imports:
+        - teradata_agentstack
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Teradata/teradata-agentstack
+  summary: Teradata SDK for OpenAPI-based dynamic client generation
+  description: |
+    teradata-agentstack is a suite of Python SDKs for Teradata AgentStack,
+    covering AgentOps, Access Manager, Inference Engine, MCP Management, MCP
+    Endpoint Management, RayOps, and Agent Observability (agento11y)
+    services. Each module dynamically builds its client and resource classes
+    from a bundled OpenAPI spec, and a `blueprint()` helper lists the classes
+    and operations it generated.
+  license: LicenseRef-Teradata-EULA
+  license_file:
+    - teradata_agentstack/README.md
+  documentation: https://pypi.org/project/teradata-agentstack/
+  repository: https://github.com/Teradata/teradata-agentstack
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: teradata-agentstack
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: teradata-agentstack
+  cfe-purls:
+    - pkg:conda/teradata-agentstack@${{ version }}?channel=conda-forge
+    - pkg:pypi/teradata-agentstack@${{ version }}
+  cfe-upstream-repo: https://github.com/Teradata/teradata-agentstack
+  cfe-upstream-homepage: https://github.com/Teradata/teradata-agentstack
+  cfe-import-names: [teradata_agentstack]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:31:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

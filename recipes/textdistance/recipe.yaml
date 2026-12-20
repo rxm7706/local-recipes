@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.6.3"
+
+package:
+  name: textdistance
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/textdistance/textdistance-${{ version }}.tar.gz
+  sha256: d6dabc50b4ea832cdcf0e1e6021bd0c7fcd9ade155888d79bb6a3c31fce2dc6f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - textdistance
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/orsinium/textdistance
+  license: MIT
+  license_file: LICENSE
+  summary: Compute distance between the two texts.
+  description: |
+    Compute distance between the two texts.
+
+extra:
+  recipe-maintainers:
+    - cu8blank
+    - andfoy
+    - ccordoba12
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: textdistance
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: textdistance
+  cfe-purls:
+    - pkg:conda/textdistance@${{ version }}?channel=conda-forge
+    - pkg:pypi/textdistance@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/orsinium/textdistance
+  cfe-import-names: [textdistance]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/textdistance-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.6.3
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:29:20Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:29:20Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:39:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,54 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the requirement lines of scribe's initiative pass spec lint"
+description = "every requirement line there to pass v7's lint"
+verify = "`spec_lint.py` reports no finding on scribe's initiative, run as doctor Story 83.11 runs it, and the count the Story started from is in its evidence beside zero; every capability number present before the Story is present after it, none is new, none is split and none is renumbered (the rule of `spec-pyforge-steward:CAP-200`, whose success holds the ids `tickets.py trace` declares the same before a"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+v6_key = "45-1-the-requirement-lines-of-scribe-s-initiative-pass-spec-lint"
+notes = ["needs: steward:165.9", "needs: steward:164.4", "needs: doctor:83.11"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "scribe's converted plans and entries pass the ticket trace"
+description = "every converted plan and entry of scribe's initiative to pass v7's trace"
+verify = "`tickets.py trace` reports no finding on scribe's initiative, run as doctor Story 83.11 runs it, with the starting count in the evidence beside zero; no requirement of scribe's that was covered before the Story is uncovered after it; no plan that read `done` reads otherwise; the evidence lists every plan that lacks a `baseline_revision`, and no plan holds one it did not hold before the Story; and "
+covers = ["STEWRD-CAP-200"]
+after = ["45.1"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "45-2-scribe-s-converted-plans-and-entries-pass-the-ticket-trace"
+notes = ["needs: steward:165.9", "needs: steward:164.3", "needs: steward:164.4", "needs: doctor:83.11"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "scribe's open deferral rows from the move's Epic are triaged"
+description = "each row of scribe's deferred-work ledger from the move's Epic 44 that is open to be fixed, closed as obsolete or retired on file:line evidence, or kept open with a written reason (operator rulings 2026-12-18 (dh) and (di))"
+verify = "no row of scribe's deferred-work ledger from Epic 44 reads `status: open` without a written reason; each fixed row's fix commit carries its `fixed:` line and `prove-row --per-hunk` passes on it; each row closed as obsolete or retired cites file:line evidence read in the Story; a code fix carries a test shown red without the fix; the station's two suites exit 0"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+notes = ["ruling (dh): one triage Story per station, under its rewrite Epic", "ruling (di): every row, low ones included"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "scribe recall reads each initiative's capabilities companion"
+description = "the compile to read each active initiative's capabilities companion, one doc node for each capability section, so that a recall finds a capability's Success text after the operator's ruling (dm) of 2026-12-18 moved it out of the initiative ticket"
+verify = "a compile over a fixture initiative with a capabilities companion yields a doc node for each section whose text holds that section's Success clause, one of them a section past the first 20,000 characters of the file; an initiative with no companion, and a closed initiative with one, compile as before; a recall in the real tree finds a Success phrase that lives only in a station's companion; the station's two suites exit 0"
+covers = ["STEWRD-CAP-200"]
+hitl = false
+risk = "low"
+refine = true
+notes = ["ruling (dm): the companion keeps a capability's former text"]

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.2.1"
+
+package:
+  name: python-slugify
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/1a/79/e372831f1d0f467731876d01ce3ed7caa4377cc63ade39104ad655e2c116/python_slugify-9.2.1.tar.gz
+  sha256: 6fc4952279d6f757f4d1a3f4818a2a712d17aeaa38e5123a44bda56df81fe37c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+  run:
+    - text-unidecode
+
+tests:
+  - python:
+      imports:
+        - slugify
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/un33k/python-slugify
+  license: MIT
+  license_file: LICENSE
+  summary: A Python slugify application that also handles Unicode
+  description: |
+    A Python slugify application that also handles Unicode
+
+extra:
+  recipe-maintainers:
+    - proinsias
+    - sodre
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-slugify
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-slugify
+  cfe-purls:
+    - pkg:conda/python-slugify@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-slugify@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/un33k/python-slugify
+  cfe-import-names: [slugify]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-slugify-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-8.0.4
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:35:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:30:54Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -python -text-unidecode)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -pip -python -setuptools; run -python -text-unidecode)
+####

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: xcb-util
+  version: "0.4.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://xcb.freedesktop.org/dist/xcb-util-${{ version }}.tar.xz
+  sha256: 5abe3bbbd8e54f0fa3ec945291b7e8fa8cfd3cccc43718f8758430f94126e512
+
+build:
+  number: 2
+  skip: not linux
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - make
+    - pkg-config
+  host:
+    - libxcb
+    - xorg-xproto
+  run_exports:
+    - ${{ pin_subpackage('xcb-util', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - test -f ${PREFIX}/lib/libxcb-util.so
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Standard X key constants and conversion to/from keycodes
+  homepage: https://xcb.freedesktop.org/
+
+extra:
+  recipe-maintainers:
+    - scopatz
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xcb-util
+  cfe-upstream-registry: generic
+  cfe-upstream-name: xcb-util
+  cfe-purls:
+    - pkg:conda/xcb-util@${{ version }}?channel=conda-forge
+    - pkg:generic/xcb-util@${{ version }}
+  cfe-upstream-repo: https://xcb.freedesktop.org/
+  cfe-upstream-homepage: https://xcb.freedesktop.org/
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

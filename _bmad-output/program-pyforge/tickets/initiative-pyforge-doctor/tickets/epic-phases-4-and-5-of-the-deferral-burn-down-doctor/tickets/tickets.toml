@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The chain sources measure what they claim: spec-surface, dream-chain, the deferred-work checks and the verification sweep"
+description = "`spec-surface`, `dream-chain`, the deferred-work checks and the due-for-verification sweep, and the scripts that write their baselines and verdicts, to measure what they claim and to say when they cannot"
+verify = "every surface spelling YAML allows parses, a `dir/` entry governs its subtree in both matchers, quoted paths and colons in paths no longer mis-split, a future date and a subdirectory target are named WARNs, the writer refuses uncited, duplicate and colliding entries, the baseline scripts refuse a corrupt or empty write with a diagnostic, and the dreams-hygiene classes report warn-only in `detector"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-the-chain-sources-measure-what-they-claim"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The ledger, story-status and capability-effect sources degrade honestly, the source dispatch passes its scope through, and doctor's own tracking reads true"
+description = "those sources to read every ledger and feed shape they meet, to say when they could not read, and to accept the scoping flags their library gathers already take, and doctor's own Spec, epics and allowlist to say what is true"
+verify = "every feed shape the parser accepts is audited once, an unreadable or empty measurement is a named WARN, the scoping flags reach their gathers, the capability join reads Spec citations and multi-line Surface fields, `Source.BEHIND_UPSTREAM` is emitted by a real axis, and doctor's epics, SPEC and allowlist match the ledger and the tree"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-2-the-ledger-and-story-status-sources-degrade-honestly-and-doctor-s-tracking-reads-true"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The board, factory, hygiene and status-body sources read frontmatter one way, and the docs pages say what is true"
+description = "every doctor reader to bound frontmatter at the same fence, the board and factory checks to match whole tokens and survive odd inputs, and the docs pages they police to be true"
+verify = "one fence-bounded reader serves every doctor reader, the Dream openers parse, INV-A matches whole tokens within decomposition sections only, each target loads its own imports, the factory and hygiene checks degrade per check with named WARNs, and the docs pages cite generated facts in one admonition syntax"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The check CLI, the env and engines checks, the score and the bmad-method source report every degradation they meet"
+description = "every Finding a named check produces, every degradation it meets, and every version constraint shape the repo uses to reach the report, and the score to grade what could not be evaluated as `incomplete`"
+verify = "every Finding and degradation message reaches the report, a bad path or impossible filter is a WARN or a usage error, the listed guard and header shapes are recognised, the budget test is load-stable, every constraint shape yields its floor with its table named, the suite checks fire on a fresh clone, and every cannot-evaluate WARN grades `incomplete`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-4-the-check-cli-the-score-and-the-bmad-method-source-report-every-degradation"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A new story reopens its done epic without reading as a ledger regression"
+description = "`ledger-regression` to accept the epic reopening that the sync's roll-up writes"
+verify = "neither reports a regression"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-5-a-new-story-reopens-its-done-epic-without-reading-as-a-ledger-regression"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Chain-completeness counts the one-chain fold's citation window again"
+description = "INV-A to read a station's `## Fold provenance` section as decomposition, as it did before Story 41.3"
+verify = "those CAPs count as decomposed, and the live tree reports no `spec-not-decomposed` for `spec-pyforge-warden` while its CAP-23..CAP-26 stay `ready`, nor for the atlas, doctor, marshal, scribe and steward Specs the same allowlist reds today"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-6-chain-completeness-counts-the-fold-provenance-window-again"

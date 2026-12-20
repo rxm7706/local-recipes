@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.26.0"
+
+package:
+  name: celery-types
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/py3/c/celery-types/celery_types-0.26.0-py3-none-any.whl
+  sha256: eb9da76f461786091970df466ec647d9a27956399852542cb6cab9309970f950
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions <5,>=4.15.0
+
+tests:
+  - python:
+      imports:
+        - celery_types
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/celery-types/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Type stubs for Celery and its related packages
+  description: |
+    Type stubs for Celery and its related packages
+  repository: https://github.com/sbdchd/celery-types
+
+extra:
+  recipe-maintainers:
+    - StevenSchaererQC
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: celery-types
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: celery-types
+  cfe-purls:
+    - pkg:conda/celery-types@${{ version }}?channel=conda-forge
+    - pkg:pypi/celery-types@${{ version }}
+  cfe-upstream-repo: https://github.com/sbdchd/celery-types
+  cfe-upstream-homepage: https://pypi.org/project/celery-types/
+  cfe-import-names: [celery_types]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/celery-types-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:24:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:24:56Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:09:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

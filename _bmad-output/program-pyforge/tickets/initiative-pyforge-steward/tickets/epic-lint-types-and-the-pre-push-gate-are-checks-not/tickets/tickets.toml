@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Lint and types gate the ten packages, locally and on the runners alike"
+description = "`ruff`, `ruff format --check` and `mypy` to run over all ten packages from one pixi task, in CI and in `pr-preflight`"
+verify = "`pixi run -e pyforge-guild ruff` / `ruff-format` / `mypy` exit 0 on `main`, the CI lane and the `pr-preflight` leg invoke exactly those tasks, a planted violation in any package reds both, and `src/platform`'s lane is unchanged"
+covers = ["STEWRD-CAP-153"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "66-1-lint-and-types-gate-the-ten-packages-locally-and-on-the-runners-alike"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The pre-commit set — attribution lines and un-preflighted pushes are refused by hooks"
+description = "a `.pre-commit-config.yaml` whose `commit-msg` hook refuses attribution trailers and whose `pre-push` hook runs `pr-preflight`, installed by `steward setup` / `initrepo`"
+verify = "a commit carrying `Co-Authored-By:` is refused locally with the rule named; a push whose `pr-preflight` is red is refused unless the documented opt-out is set; `steward setup` on a fresh clone installs both hooks; CI reds a missing file or hook; the two managed-block `TODO:` lines are gone"
+covers = ["STEWRD-CAP-154"]
+after = ["66.1"]
+hitl = false
+risk = "low"
+v6_key = "66-2-the-pre-commit-set-attribution-lines-and-un-preflighted-pushes-are-refused-by-hooks"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A pipeline into grep -q never decides a check under pipefail"
+description = "the gate's skip checks, and every other check of a `pipefail` script, to read all of their input before they judge it"
+verify = "tests whose input is longer than twice a pipe's 64 KiB buffer (5,000 pushed branches on stdin; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new, and the word check alone is true only when there is a word and every word, on every line, matches"
+covers = ["STEWRD-CAP-154"]
+after = ["66.2", "68.2"]
+hitl = false
+risk = "low"
+v6_key = "66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail"

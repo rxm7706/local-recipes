@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pygubu
+  version: "0.41.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pygubu-${{ version }}.tar.gz
+  sha256: d0a9a609eb78f586d4e87ff5e818da855ce4e1ab2dd3b987e365f2d19bdba74b
+
+build:
+  number: 0
+  skip: match(python, "<3.8")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python
+    - setuptools
+    - pip
+  run:
+    - python
+    - if: match(python, "<3.9")
+      then: importlib-resources
+    - if: linux
+      then: xorg-libx11
+
+tests:
+  - python:
+      imports:
+        - pygubu
+      pip_check: true
+
+about:
+  summary: A simple GUI builder for the python tkinter module
+  license: MIT
+  license_file: LICENSE
+  homepage: https://pypi.org/project/pygubu/
+  repository: https://github.com/alejandroautalan/pygubu
+
+extra:
+  recipe-maintainers:
+    - alejandroautalan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygubu
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygubu
+  cfe-purls:
+    - pkg:conda/pygubu@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygubu@${{ version }}
+  cfe-upstream-repo: https://github.com/alejandroautalan/pygubu
+  cfe-upstream-homepage: https://pypi.org/project/pygubu/
+  cfe-import-names: [pygubu]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

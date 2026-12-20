@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Opengrep is an optional SAST scanner that informs, never publishes, the verdict"
+description = "the report's `advisory` carries a note naming the tool, rule id, path, line and severity, and the status and exit code equal the same run with the scanner disabled"
+verify = "the report's `advisory` carries a note naming the tool, rule id, path, line and severity, and the status and exit code equal the same run with the scanner disabled"
+covers = ["WARDEN-CAP-25", "WARDEN-REQ-42"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-opengrep-is-an-optional-sast-scanner-that-informs-never-publishes-the-verdict"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Opengrep runs estate-authored rules, and its offline flags are pinned by test"
+description = "warden to ship estate-authored SAST rules, and a test that pins opengrep's telemetry-off argv and environment"
+verify = "the bundled rules are estate-authored rules drawn from the Spec's constraints (`subprocess` with `shell=True`, unsafe `yaml.load`, `eval`/`exec`), each with a fixture that trips it, and the planted marker sits under the tests' fixtures, every test that used it passing `rules_dir`"
+covers = ["WARDEN-CAP-25", "WARDEN-REQ-42"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-2-opengrep-runs-estate-authored-rules-and-its-offline-flags-are-pinned-by-test"

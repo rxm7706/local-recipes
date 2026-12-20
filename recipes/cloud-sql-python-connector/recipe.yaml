@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cloud-sql-python-connector
+  version: 1.24.3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: dc9e2d72962dcbb5d8832a2da7d111bd68e942704c20b804ff86d939b14b3b6c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - google-cloud-sql
+    - python >=${{ python_min }}
+    - aiohttp
+    - cryptography >=42.0.0
+    - dnspython >=2.0.0
+    - requests
+    - google-auth >=2.28.0
+    - grpcio
+    - protobuf
+    - googleapis-common-protos
+tests:
+  - python:
+      imports:
+        - google
+        - google.cloud
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  summary: The Cloud SQL Python Connector is a library that can be used alongside a database driver to allow users with sufficient permissions to connect to a Cloud SQL database without having to manually allowlist IPs or manage SSL certificates.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/GoogleCloudPlatform/cloud-sql-python-connector
+
+extra:
+  recipe-maintainers:
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cloud-sql-python-connector
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cloud-sql-python-connector
+  cfe-purls:
+    - pkg:conda/cloud-sql-python-connector@${{ version }}?channel=conda-forge
+    - pkg:pypi/cloud-sql-python-connector@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/GoogleCloudPlatform/cloud-sql-python-connector
+  cfe-import-names: [google, google.cloud]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cloud-sql-python-connector-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:11:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

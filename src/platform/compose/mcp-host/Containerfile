@@ -1,0 +1,41 @@
+# spec-mcp-era-isolation slice 1: mcp-host sidecar (mcp 2.x, no Langflow, no FastMCP 3).
+# BUILD CONTEXT IS THE REPO ROOT.
+#   podman build -f src/platform/compose/mcp-host/Containerfile -t localhost/platform-mcp-host:local .
+FROM --platform=linux/amd64 ghcr.io/prefix-dev/pixi:0.85.0 AS builder
+
+WORKDIR /app
+COPY . /app
+# .pixi/config.toml is tracked and load-bearing but deliberately NOT reached
+# via the COPY above -- see the root Containerfile's identical comment for
+# the full reasoning (retro action item 9, 2026-09-05).
+RUN mkdir -p .pixi && printf 'run-post-link-scripts = "insecure"\n' > .pixi/config.toml
+RUN pixi install --frozen -e mcp-host
+RUN pixi shell-hook -e mcp-host -s bash > /app/shell-hook.sh
+
+FROM --platform=linux/amd64 registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS runtime
+
+WORKDIR /app
+COPY --from=builder /app/.pixi/envs/mcp-host /app/.pixi/envs/mcp-host
+COPY --from=builder /app/shell-hook.sh /app/shell-hook.sh
+COPY src/platform/mcp_host /app/mcp_host
+COPY src/shared/packages/django-pyforge/src/django_pyforge /app/django_pyforge
+# spec-mcp-host-real-station-tools CAP-1: marshal's held-loop tools need
+# django_pyforge's ORM (RunState/McpHandle), reachable only through a real
+# station portal AppConfig -- django_marshal_portal is the first (and, for
+# now, only) one this sidecar mounts. Add a station here only alongside its
+# own settings.py INSTALLED_APPS entry.
+COPY src/shared/packages/django-marshal/src/django_marshal_portal /app/django_marshal_portal
+
+RUN printf '#!/bin/bash\nset -e\nsource /app/shell-hook.sh\nexport PYTHONPATH=/app\nexec -- "$@"\n' \
+    > /app/entrypoint.sh \
+    && chmod +x /app/entrypoint.sh
+
+RUN mkdir -p /app/.home
+ENV HOME=/app/.home
+ENV PYTHONPATH=/app
+RUN chgrp -R 0 /app/.home && chmod -R g+rwX /app/.home
+
+USER 1001:0
+EXPOSE 8090
+ENTRYPOINT ["/app/entrypoint.sh"]
+CMD ["uvicorn", "mcp_host.app:app", "--host", "0.0.0.0", "--port", "8090"]

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.7.0"
+
+package:
+  name: ptyprocess
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/ptyprocess/ptyprocess-${{ version }}.tar.gz
+  sha256: 5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=2,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - ptyprocess
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pexpect/ptyprocess
+  license: ISC
+  license_file: LICENSE
+  summary: Run a subprocess in a pseudo terminal
+  description: |
+    Run a subprocess in a pseudo terminal
+
+extra:
+  recipe-maintainers:
+    - pelson
+    - takluyver
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ptyprocess
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ptyprocess
+  cfe-purls:
+    - pkg:conda/ptyprocess@${{ version }}?channel=conda-forge
+    - pkg:pypi/ptyprocess@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pexpect/ptyprocess
+  cfe-import-names: [ptyprocess]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ptyprocess-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.7.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:21:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:21:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:37:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

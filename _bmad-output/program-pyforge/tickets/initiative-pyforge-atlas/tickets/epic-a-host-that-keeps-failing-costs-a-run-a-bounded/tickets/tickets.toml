@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A host that keeps failing costs a run a bounded time"
+description = "a host that fails every request to cost the run minutes, with a line saying why"
+verify = "the host is not asked again in that run; what the run got is persisted, the rows it never reached keep their last-good values, the store is marked stale with the reason, and the log names the host, how many were asked and why it stopped; a refusal uses none of the budget, a host that recovers is asked to the end, and each run starts with a fresh budget"
+covers = ["ATLAS-CAP-64", "ATLAS-CAP-65"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-1-a-host-that-keeps-failing-costs-a-run-a-bounded-time"

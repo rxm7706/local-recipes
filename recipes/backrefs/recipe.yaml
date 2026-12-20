@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: backrefs
+  version: "8.3.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/backrefs-${{ version }}.tar.gz
+  sha256: 11eee061c0c5886aed8396d8f6cf6ace80bc41e31903012af39c0415751042af
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - hatchling >=0.21.1
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - backrefs
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A wrapper around re and regex that adds additional back references.
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/facelessuser/backrefs
+
+extra:
+  recipe-maintainers:
+    - asford
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: backrefs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backrefs
+  cfe-purls:
+    - pkg:conda/backrefs@${{ version }}?channel=conda-forge
+    - pkg:pypi/backrefs@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/facelessuser/backrefs
+  cfe-import-names: [backrefs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/backrefs-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:06:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

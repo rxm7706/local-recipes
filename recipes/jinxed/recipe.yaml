@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.1.1"
+
+package:
+  name: jinxed
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jinxed/jinxed-${{ version }}.tar.gz
+  sha256: af7f67b8e5fe6055ae5ce4f24c9537f92cfa8ee5a29a683284cf558fb1d1eee8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+    - --unix
+    - --win
+    - ansicon
+tests:
+  - python:
+      imports:
+        - jinxed
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Rockhopper-Technologies/jinxed
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: Jinxed Terminal Library
+  description: |
+    Jinxed Terminal Library
+
+extra:
+  recipe-maintainers:
+    - mattip
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jinxed
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jinxed
+  cfe-purls:
+    - pkg:conda/jinxed@${{ version }}?channel=conda-forge
+    - pkg:pypi/jinxed@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Rockhopper-Technologies/jinxed
+  cfe-import-names: [jinxed]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jinxed-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:47:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:49:02Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +--unix +--win +ansicon)
+####

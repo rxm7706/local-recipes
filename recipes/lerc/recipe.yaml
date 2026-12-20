@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.3.1"
+
+package:
+  name: lerc
+  version: ${{ version }}
+
+source:
+  # CMakeLists.txt taken from master, and adapted for better compatibility
+  # PR made: https://github.com/Esri/lerc/pull/128
+  url: https://github.com/Esri/lerc/archive/v${{ version }}.tar.gz
+  sha256: 38daedd29f8ad4648fe7176a5a0a846b6b9472d26ada08c626dde899cece0806
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - if: unix
+      then: make
+    - if: win
+      then: ninja
+  #host:
+  # TODO: add support for
+  # gdal
+  # geotiff
+  run_exports:
+    # No real information, keep conda-forge defaults
+    - ${{ pin_subpackage('lerc', upper_bound='x') }}
+
+tests:
+  - script:
+      - if: win
+        then: if not exist %LIBRARY_INC%\Lerc_types.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_BIN%\Lerc.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\Lerc.lib exit 1
+      - if: unix
+        then: test -f ${PREFIX}/lib/libLerc${SHLIB_EXT}
+      - if: unix
+        then: test -f ${PREFIX}/include/Lerc_types.h
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: LERC - Limited Error Raster Compression
+  description: |
+    LERC is an open-source image or raster format which
+    supports rapid encoding and decoding for any pixel type
+    (not just RGB or Byte). Users set the maximum compression
+    error per pixel while encoding, so the precision of the
+    original input image is preserved (within user defined
+    error bounds).
+
+
+  homepage: https://github.com/Esri/lerc
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lerc
+  cfe-upstream-registry: github
+  cfe-upstream-name: Esri/lerc
+  cfe-purls:
+    - pkg:conda/lerc@${{ version }}?channel=conda-forge
+    - pkg:github/esri/lerc@v${{ version }}
+  cfe-upstream-repo: https://github.com/Esri/lerc
+  cfe-upstream-homepage: https://github.com/Esri/lerc
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lerc-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:15:04Z
+  cfe-generated-by-version: 8.98.0
+  cfe-generated-at-datetime: 2026-10-09T09:52:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:15:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # mason Story 22.1 (2026-10-09): crm's 2026-08-16 v0->v1 conversion turned a commented-out `#host:`
+#    # block into a SentinelType key (G121). The key is gone; the upstream comments stay in place.
+#    # The feedstock is still v0; meta.yaml stays beside this file.
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 4.2.0 -> 4.3.0; maintainers added: rxm7706
+# build:
+#    # build.sh and bld.bat copied verbatim from the feedstock's recipe/ (G94): the local mirror had
+#    # neither, so a local build would package nothing. bld.bat is saved as build.bat, the name
+#    # rattler-build runs for a v1 recipe on Windows; the feedstock keeps bld.bat for its meta.yaml.
+#    # LOCAL BUILD 2026-10-09 (linux-64): build and all tests passed.
+####

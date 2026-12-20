@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.55.0.0"
+  sqlite_version: "3.53.4"
+
+package:
+  name: apsw
+  version: ${{ version|replace("-", ".") }}
+
+source:
+  url: https://github.com/rogerbinns/apsw/releases/download/${{ version }}/apsw-${{ version }}.zip
+  sha256: cb67655ba496cbd6b0ddc3c49cab1f9317e38ba34048d63cee65aff07eb1aaf1
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - pip
+    - python
+    - setuptools
+    - libsqlite ==${{ sqlite_version }}
+  run:
+    - python
+    - libsqlite ==${{ sqlite_version }}
+
+tests:
+  - python:
+      imports:
+        - apsw
+      pip_check: true
+
+about:
+  license: any-OSI
+  license_file: LICENSE
+  summary: APSW stands for Another Python SQLite Wrapper.
+  description: |
+    APSW is a Python wrapper for the SQLite embedded relational database
+    engine. It focuses translating between the complete SQLite C API and
+    Python's C API. It is recommended to use the builtin sqlite3 module, unless
+    you want SQLite specific functionality. The documentation has a section on
+    the differences between APSW and sqlite3. APSW supports CPython 3.6
+    onwards:
+  homepage: https://github.com/rogerbinns/apsw/
+  repository: https://github.com/rogerbinns/apsw
+  documentation: https://rogerbinns.github.io/apsw/pysqlite.html
+
+extra:
+  recipe-maintainers:
+    - stuertz
+    - mikemhenry
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apsw
+  cfe-upstream-registry: github
+  cfe-upstream-name: apsw
+  cfe-purls:
+    - pkg:conda/apsw@${{ version }}?channel=conda-forge
+    - pkg:github/apsw@${{ version }}
+  cfe-upstream-repo: https://github.com/rogerbinns/apsw
+  cfe-upstream-homepage: https://github.com/rogerbinns/apsw/
+  cfe-import-names: [apsw]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/apsw-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:58:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

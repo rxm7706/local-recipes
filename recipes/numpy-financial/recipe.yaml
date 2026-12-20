@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.0"
+
+package:
+  name: numpy-financial
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/n/numpy-financial/numpy_financial-1.1.0.tar.gz
+  sha256: 45d45578473ff1bc5cebd586c42f7d0821ac5d7d7cd87f7289a58d0a6c9ad71c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - meson-python
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+
+tests:
+  - python:
+      imports:
+        - numpy_financial
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://numpy.org/numpy-financial/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Simple financial functions
+  description: |
+    Simple financial functions
+  repository: https://github.com/numpy/numpy-financial
+  documentation: https://numpy.org/numpy-financial/
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: numpy-financial
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: numpy-financial
+  cfe-purls:
+    - pkg:conda/numpy-financial@${{ version }}?channel=conda-forge
+    - pkg:pypi/numpy-financial@${{ version }}
+  cfe-upstream-repo: https://github.com/numpy/numpy-financial
+  cfe-upstream-homepage: https://numpy.org/numpy-financial/
+  cfe-import-names: [numpy_financial]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/numpy-financial-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.0.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T02:06:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:06:42Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.1.2"
+
+package:
+  name: execnet
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/execnet/execnet-${{ version }}.tar.gz
+  sha256: 63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.26
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - execnet
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://execnet.readthedocs.io/en/latest/
+  license: MIT
+  license_file: LICENSE
+  summary: "execnet: rapid multi-Python deployment"
+  description: |
+    execnet: rapid multi-Python deployment
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: execnet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: execnet
+  cfe-purls:
+    - pkg:conda/execnet@${{ version }}?channel=conda-forge
+    - pkg:pypi/execnet@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://execnet.readthedocs.io/en/latest/
+  cfe-import-names: [execnet]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/execnet-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.1.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:09:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:09:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:45:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

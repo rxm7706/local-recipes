@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: universal-document-mcp
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/universal_document_mcp-${{ version }}.tar.gz
+  sha256: 9cb6f7a665f22b66011ca763c0440b93ac52be4310599138a16e705a88b1f824
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - universal-document-mcp=universal_document_mcp.server:main
+      - udmcp=universal_document_mcp.server:main
+      - universal-doc-mcp=universal_document_mcp.server:main
+      - mcp-document-converter=universal_document_mcp.server:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - mcp >=1.0.0
+    - playwright-python >=1.40.0
+    - markdown >=3.5.0
+    - requests >=2.31.0
+    - aiomqtt >=0.13.0 #aiomqtt replaces asyncio-mqtt
+    - pydantic >=2.0.0
+    - typing_extensions >=4.0.0
+
+tests:
+  - python:
+      imports:
+        - universal_document_mcp
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - universal-document-mcp --help
+      - udmcp --help
+      - universal-doc-mcp --help
+      - mcp-document-converter --help
+
+about:
+  summary: Universal Document Converter MCP Server - AI-powered markdown to PDF conversion with Mermaid support
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/augment-ai/universal-document-mcp
+  repository: https://github.com/augment-ai/universal-document-mcp
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: universal-document-mcp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: universal-document-mcp
+  cfe-purls:
+    - pkg:conda/universal-document-mcp@${{ version }}?channel=conda-forge
+    - pkg:pypi/universal-document-mcp@${{ version }}
+  cfe-upstream-repo: https://github.com/augment-ai/universal-document-mcp
+  cfe-upstream-homepage: https://github.com/augment-ai/universal-document-mcp
+  cfe-import-names: [universal_document_mcp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - "upstream repo github.com/augment-ai/universal-document-mcp (every PyPI project URL) returns 404"
+    - "metadata generation fails: setuptools flat-layout auto-discovery finds four top-level packages (static, config, templates, universal_document_mcp); needs a source patch naming the package"
+  cfe-last-checked: 2026-10-13T04:46:00Z
+  cfe-generated-by-version: 8.100.0
+  cfe-generated-at-datetime: 2026-10-13T04:46:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-10-13T04:43:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# build:
+#  script:
+#    # pip install now names the source dir (`.`); without it pip had no requirement to install.
+# requirements:
+#  run:
+#    # playwright-python (the bindings), not conda playwright (the Node CLI): upstream requires PyPI playwright (G107).
+####

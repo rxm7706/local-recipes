@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.6"
+
+package:
+  name: wcwidth
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz
+  sha256: 17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python-abi3
+    - setuptools
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python-abi3
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - wcwidth
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jquast/wcwidth
+  license: MIT
+  license_file: LICENSE
+  summary: Measures the displayed width of unicode strings in a terminal
+  description: |
+    Measures the displayed width of unicode strings in a terminal
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wcwidth
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wcwidth
+  cfe-purls:
+    - pkg:conda/wcwidth@${{ version }}?channel=conda-forge
+    - pkg:pypi/wcwidth@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jquast/wcwidth
+  cfe-import-names: [wcwidth]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wcwidth-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.8.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:45:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:11:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +python-abi3 +setuptools -hatchling; run +python-abi3)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +python-abi3 +setuptools -hatchling; run +python-abi3)
+####

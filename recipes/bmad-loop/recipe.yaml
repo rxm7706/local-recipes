@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.13.2"
+
+package:
+  name: bmad-loop
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-loop/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: c6251744314d898be1bf5e94043d14dfbe19fcc4c6995bcab99f252648464ee4
+
+build:
+  noarch: python
+  number: 0
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - bmad-loop = bmad_loop.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.30
+  run:
+    - if: unix
+      then:
+        - __unix
+        - tmux >=3.2  # or herdr or psmux
+      else:
+        - __win
+        - uv
+    - python >=${{ python_min }}
+    - pyyaml >=6.0
+    - regex >=2024.11.6
+    - psutil >=7.2.2  # non-linux
+    - textual >=8.0,<9  # tui
+    - tomlkit >=0.13  # tui
+    - pyte >=0.8.2  # tui
+    - rich >=14.2  # tui
+    - httpx >=0.28  # opencode
+  run_constraints:
+    - herdr
+
+tests:
+  - python:
+      imports:
+        - bmad_loop
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - bmad-loop --version
+      - bmad-loop --help
+
+about:
+  summary: Deterministic ralph-loop orchestrator for the BMAD implementation phase
+  description: |
+    bmad-loop drives the BMAD Method implementation phase as a
+    deterministic outer loop: for each story in the sprint plan it
+    dispatches DEV -> VERIFY -> REVIEW -> VERIFY -> COMMIT stages in
+    fresh agent sessions (tmux-multiplexed), gating progression on
+    configurable policy (.bmad-loop/policy.toml). Includes a Textual
+    TUI dashboard (`bmad-loop tui`) for live run monitoring.
+  homepage: https://github.com/bmad-code-org/bmad-loop
+  repository: https://github.com/bmad-code-org/bmad-loop
+  documentation: https://github.com/bmad-code-org/bmad-loop#readme
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-loop
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-loop
+  cfe-purls:
+    - pkg:conda/bmad-loop@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-loop@v${{ version }}
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-loop
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-loop
+  cfe-import-names: [bmad_loop]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-loop-feedstock
+  cfe-forge-recipe-updates-needed:
+    - restore-flattened-tui-and-opencode-extras-dropped-at-0.13.2
+  cfe-forge-blocker-list: []
+  cfe-last-checked: "2026-12-06T20:32:48Z"
+  cfe-generated-by-version: 8.76.0
+  cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:05:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-09-26: this local recipe now MIRRORS conda-forge/bmad-loop-feedstock
+#    # (recipe body verbatim) plus the win-64 change proposed to it. It replaces
+#    # the earlier SelfExplainML "estate" shape (ungated, no tmux/rich/httpx),
+#    # which existed only because the feedstock gated __unix and so shadowed the
+#    # estate build on win-64 under strict channel priority. Once the feedstock
+#    # publishes the __win variant, pixi.toml's `channel = "SelfExplainML"` pin on
+#    # bmad-loop (3 sites) can be removed and the estate build retired.
+#    # conda-forge.yml alongside mirrors the feedstock root file (noarch_platforms
+#    # gains win_64; the five existing unix legs from feedstock PR #2 are kept).
+#    # variants.yaml is local-only (python_min for pipelines without global
+#    # pinning) and is NOT part of the feedstock. conda-smithy >=2026.9 lints it
+#    # ("Found two recipe configuration files") when this dir is linted in place;
+#    # the feedstock-shaped copy (recipe.yaml + conda-forge.yml) lints clean.
+#    # Feedstock change: branch rxm7706/bmad-loop-feedstock:win-noarch-variant
+#    # (recipe commit + "MNT: Re-rendered with conda-smithy 2026.9.23"); the
+#    # local linux-64 __unix build passed all tests, the __win leg is verified
+#    # only by render + a win-64 solve of its run deps until feedstock CI runs.
+#    # 2026-12-06: 0.12.0 -> 0.13.2 through github_updater.py (sha256 equal to
+#    # the feedstock's). The feedstock moved to 0.13.2 by the autotick bot's PR #5,
+#    # which also dropped textual, tomlkit, pyte, rich and httpx from run; upstream's
+#    # pyproject at v0.13.2 still declares the tui and opencode extras with the same
+#    # floors, so this mirror keeps them flattened (skill rule G25) and the feedstock
+#    # needs them restored. The __win variant asked for on 2026-09-26 is published
+#    # (feedstock PR #4).
+# build:
+#    # number 0: a new upstream version starts at build 0, as the feedstock does.
+# run:
+#    # noarch:python with OS-specific run deps = the conda-forge "noarch packages
+#    # with OS-specific dependencies" pattern: one __unix variant (tmux) and one
+#    # __win variant, selected at install time by the virtual package. __unix
+#    # covers linux-64, linux-aarch64, osx-64 and osx-arm64 alike.
+#    # uv (win only): 0.12.0's WindowsProcessHost.hook_interpreter() is hard-coded
+#    # to `uv run --no-project python` (bmad_loop/process_host.py); drop it once a
+#    # release carries upstream's relay-command fix (bmad-loop issue #773).
+#    # No multiplexer on win: psmux (the Windows backend, >=3.3.8, needs pwsh 7)
+#    # is not packaged on conda-forge; `bmad-loop validate` reports its absence
+#    # at runtime, which is upstream's design.
+#    # psutil is a win32 marker dep upstream; flattened unconditionally (noarch).
+#    # textual/tomlkit/pyte/rich are the [tui] extra, httpx the [opencode] extra,
+#    # flattened into run as the feedstock already did.
+# tests:
+#    # `bmad-loop --version/--help` run on the Windows CI leg for the __win
+#    # variant; upstream CI (ci.yml test-windows job) exercises the CLI on
+#    # windows-latest, so no Windows-specific test changes are needed.
+####

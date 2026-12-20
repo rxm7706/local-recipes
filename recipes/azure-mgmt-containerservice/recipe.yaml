@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-mgmt-containerservice
+  version: "41.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: d25e432b8c40b138edd3744e182419b0bdfeaccfe9476c4aba7373f1a22f8292
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - msrest >=0.7.1
+    - typing_extensions >=4.6.0
+    - typing-extensions >=4.6.0
+    - python >=${{ python_min }}
+    - azure-common >=1.1
+    - azure-mgmt-core >=1.6.0
+    - isodate >=0.6.1
+
+tests:
+  - python:
+      imports:
+        - azure
+        - azure.mgmt
+        - azure.mgmt.containerservice
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  summary: Microsoft Azure Container Service Management Client Library for Python.
+  homepage: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - tim-werner
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-mgmt-containerservice
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-mgmt-containerservice
+  cfe-purls:
+    - pkg:conda/azure-mgmt-containerservice@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-mgmt-containerservice@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Azure/azure-sdk-for-python
+  cfe-import-names: [azure, azure.mgmt, azure.mgmt.containerservice]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-mgmt-containerservice-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:05:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

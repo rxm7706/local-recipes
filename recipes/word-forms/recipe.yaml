@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: word-forms
+  version: "2.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/word_forms-${{ version }}.tar.gz
+  sha256: 24df11f8db1a1305fa386689a080cfcd2e14458c4f31dde262c7938a45b87f74
+
+build:
+  number: 3
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - inflect >=4.1.0
+    - nltk >=3.3
+
+tests:
+  - python:
+      imports:
+        - word_forms
+      pip_check: false
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Generate all possible forms of an English word.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/gutfeeling/word_forms
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: word-forms
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: word-forms
+  cfe-purls:
+    - pkg:conda/word-forms@${{ version }}?channel=conda-forge
+    - pkg:pypi/word-forms@${{ version }}
+  cfe-upstream-repo: https://github.com/gutfeeling/word_forms
+  cfe-upstream-homepage: https://github.com/gutfeeling/word_forms
+  cfe-import-names: [word_forms]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false:recipe-sets-pip-check-false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/word-forms-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:25:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

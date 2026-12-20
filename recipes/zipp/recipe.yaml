@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.1.2"
+
+package:
+  name: zipp
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/18/05/ba1458dee0ac485b2a01071c1b88f5199fe878a485df482e10e1ef2205cc/zipp-4.1.2.tar.gz
+  sha256: cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - toml
+    - wheel
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - zipp
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/zipp/
+  license: MIT
+  license_file: LICENSE
+  summary: Backport of pathlib-compatible object wrapper for zip files
+  description: |
+    Backport of pathlib-compatible object wrapper for zip files
+  repository: https://github.com/jaraco/zipp
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zipp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zipp
+  cfe-purls:
+    - pkg:conda/zipp@${{ version }}?channel=conda-forge
+    - pkg:pypi/zipp@${{ version }}
+  cfe-upstream-repo: https://github.com/jaraco/zipp
+  cfe-upstream-homepage: https://pypi.org/project/zipp/
+  cfe-import-names: [zipp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zipp-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:47:37Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:30:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:48:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm +toml +wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm +toml +wheel)
+####

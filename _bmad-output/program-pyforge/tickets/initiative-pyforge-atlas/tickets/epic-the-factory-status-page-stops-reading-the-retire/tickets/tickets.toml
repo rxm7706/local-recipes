@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The factory-status frame drops its docs/specs rows"
+description = "the frame carries the build-stamp, `sprint-status.yaml` and `epics.md` rows only, and the page text no longer names"
+verify = "the frame carries the build-stamp, `sprint-status.yaml` and `epics.md` rows only, and the page text no longer names"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-1-the-factory-status-frame-drops-its-docs-specs-rows"

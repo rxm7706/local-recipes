@@ -1,0 +1,39 @@
+# One [[entry]] per `### Story 78.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a resolution line a branch writes cites only what exists"
+description = "every path, line, test and commit its resolution line cites to exist"
+verify = "each of the audit's probes on `39eade43aa` FAILs, as `hunk-survival-citation` naming the path, the test node or the SHA, and as `hunk-survival-unbacked-fix` for the `fixed:` line committed alone; a URL and an all-digit run id are not judged"
+covers = ["DOCTOR-CAP-29", "DOCTOR-CAP-102"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "78-1-a-resolution-line-a-branch-writes-cites-only-what-exists"
+
+[[entry]]
+id = 2
+type = "story"
+title = "hunk survival counts a repeated line and fails closed in CI"
+description = "a revert of one site of a repeated fix line, and a branch whose range cannot be read, to fail the blocking step"
+verify = "the audit's two probes FAIL (only the `OsvEngine` site of `03a5cff7a6`, only the `cli.py:1857` line of `6469e67443`), a refactor that folds two copies into one helper passes, and a lost base or a gather that raises FAILs that step as `hunk-survival-unevaluable`"
+covers = ["DOCTOR-CAP-102"]
+after = ["78.1"]
+hitl = false
+risk = "low"
+v6_key = "78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci"
+notes = ["needs: steward:157.1", "v6 Deps names 157.2, which is no story of this station"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "a burn-down story cannot read done with an empty audit"
+description = "a burn-down story to fail when it reads `done` before its independent audit is written into it"
+verify = "the fixture cases each reach their verdict, the step's own command exits 2 on a fixture tree holding such a spec, and today's tree passes (warden Story 38.1, the one burn-down story, has 13 complete rows)"
+covers = ["DOCTOR-CAP-103", "DOCTOR-REQ-36"]
+after = ["78.2"]
+hitl = false
+risk = "low"
+v6_key = "78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit"
+notes = ["needs: steward:157.1", "v6 Deps names 157.2, which is no story of this station"]

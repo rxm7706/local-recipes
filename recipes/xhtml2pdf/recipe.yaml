@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.2.29"
+
+package:
+  name: xhtml2pdf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/x/xhtml2pdf/xhtml2pdf-${{ version }}.tar.gz
+  sha256: f8e280eb74c6f1625e200623db126fcf5fb9c6a40027b4d05e38f73e5175c48d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - arabic_reshaper >=3.0.0
+    - html5lib >=1.1
+    - pillow >=8.1.1
+    - pyhanko >=0.12.1
+    - pyhanko-certvalidator >=0.19.5
+    - pypdf >=3.1.0
+    - python-bidi >=0.5.0
+    - reportlab <5,>=4.0.4
+    - svglib >=1.2.1
+
+tests:
+  - python:
+      imports:
+        - xhtml2pdf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/xhtml2pdf/
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: PDF generator using HTML and CSS
+  description: |
+    PDF generator using HTML and CSS
+  repository: https://github.com/xhtml2pdf/xhtml2pdf
+  documentation: https://xhtml2pdf.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - mrakitin
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xhtml2pdf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xhtml2pdf
+  cfe-purls:
+    - pkg:conda/xhtml2pdf@${{ version }}?channel=conda-forge
+    - pkg:pypi/xhtml2pdf@${{ version }}
+  cfe-upstream-repo: https://github.com/xhtml2pdf/xhtml2pdf
+  cfe-upstream-homepage: https://pypi.org/project/xhtml2pdf/
+  cfe-import-names: [xhtml2pdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xhtml2pdf-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.2.17
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T08:23:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:25:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:23:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.2.17 -> 0.2.29; maintainers added: rxm7706
+####

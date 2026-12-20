@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-instrumentation-aiopg
+  version: "0.67b1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-aiopg/opentelemetry_instrumentation_aiopg-${{ version }}.tar.gz
+  sha256: 4c685d456545e8e8603027831e89333583062cf62958aa28cea7e7d1af51e729
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation-dbapi ==0.67b1
+    - opentelemetry-instrumentation ==0.67b1
+    - wrapt <3.0.0,>=1.0.0
+    # - opentelemetry-test-utils ==0.37b0
+    # - opentelemetry-semantic-conventions ==0.37b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.38b0
+    # - opentelemetry-semantic-conventions ==0.38b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.39b0
+    # - opentelemetry-semantic-conventions ==0.39b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.40b0
+    # - opentelemetry-semantic-conventions ==0.40b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.41b0
+    # - opentelemetry-semantic-conventions ==0.41b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.42b0
+    # - opentelemetry-semantic-conventions ==0.42b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.43b0
+    # - opentelemetry-semantic-conventions ==0.43b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - opentelemetry-test-utils ==0.44b0
+    # - opentelemetry-semantic-conventions ==0.44b0
+    # - opentelemetry-instrumentation-aiopg
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+    # - aiopg <2.0.0,>=0.13.0
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.instrumentation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: OpenTelemetry aiopg instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-aiopg
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-aiopg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-aiopg
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-aiopg@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-aiopg@${{ version }}
+  cfe-upstream-repo: https://github.com/open-telemetry/opentelemetry-python-contrib
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-aiopg
+  cfe-import-names: [opentelemetry.instrumentation.aiopg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-instrumentation-aiopg-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.65b0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:33:54Z
+  cfe-generated-by-version: 8.99.14
+  cfe-generated-at-datetime: 2026-10-10T12:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:05:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-11: refreshed 0.65b0 -> 0.66b1
+#    # 2026-11-05 refresh_wave B-W19-failed: refreshed 0.66b1 -> 0.66b2
+####

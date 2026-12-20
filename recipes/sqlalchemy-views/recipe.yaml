@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlalchemy-views
+  version: "0.3.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: c396416939bc4459c71f15c0279b72c9eb1f92fe022afe7fa74ed3adeef76e3b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.7
+    - pip
+  run:
+    - python >=3.7
+    - sqlalchemy >=1.0.0
+
+tests:
+  - python:
+      imports:
+        - sqlalchemy_views
+      pip_check: true
+
+about:
+  summary: Adds CreateView and DropView constructs to SQLAlchemy.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jklukas/sqlalchemy-views
+
+extra:
+  recipe-maintainers:
+    - cpcloud
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlalchemy-views
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlalchemy-views
+  cfe-purls:
+    - pkg:conda/sqlalchemy-views@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlalchemy-views@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jklukas/sqlalchemy-views
+  cfe-import-names: [sqlalchemy_views]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

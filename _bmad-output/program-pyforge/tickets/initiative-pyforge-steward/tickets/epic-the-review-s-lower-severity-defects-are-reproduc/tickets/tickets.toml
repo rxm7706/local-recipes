@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 133.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Suite advance refuses before it edits, and steward's exit codes stay in its domain"
+description = "`suite advance` to refuse before it rewrites a recipe when it has no way to publish, and every steward exit code to mean what the contract says"
+verify = "a refused advance leaves the recipe byte-identical and says what is missing, `guards lacking --spec` on a missing file exits 1 naming the path, and a `SystemExit` raised inside a duty never returns a code outside the documented domain"
+covers = ["STEWRD-CAP-1", "STEWRD-CAP-22", "STEWRD-CAP-55"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "133-1-suite-advance-refuses-before-it-edits-and-steward-s-exit-codes-stay-in-its-domain"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The workflows and scripts steward runs do what they name"
+description = "each one to run the step, task or git command it names"
+verify = "the default dispatch of the mapping sync reaches its publish step, the pre-push hook prints the budget report, the fleet sync pushes with a flag git has and ticks once an hour, every pixi task names a file that exists, every `setup-pixi` step pins the workspace's pixi version and `pixi-version-check` knows the site, a failed export leaves `environment.yaml` as it was, and the changes page dates ev"
+covers = ["STEWRD-CAP-167", "STEWRD-CAP-168", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "133-2-the-workflows-and-scripts-steward-runs-do-what-they-name"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The platform suite's test stage runs without a container engine, on a UTF-8 database"
+description = "`platform-ci-local -- --test` to ask only for what the test stage uses and to build its database in UTF-8"
+verify = "`--test` with no engine on `PATH` and `LC_ALL=C` passes its prerequisite check and builds a UTF-8 cluster, a stage that uses the engine still exits 2 naming it, and the Redis test passes or its cause is fixed where it lies in this surface"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "133-3-the-platform-suite-s-test-stage-runs-without-a-container-engine-on-a-utf-8-database"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The front door streams its child, the diff guards read the merge base, and the portals read the caller's identity"
+description = "the front door to behave as the station's own CLI does, the branch guards to judge only my branch's changes, and each portal and the sidecar to act for the caller production identifies"
+verify = "a front-door child's output arrives as it is written and its stdin is the caller's, a bad `PYFORGE_ENVIRONMENT` is one line and the usage code, a branch behind its base is judged on its own changes and a path with a space is read whole, two callers of the marshal portal carry two subjects, a revoked role is refused on the deck-export routes at the next request, and a sidecar call outside the calle"
+covers = ["CORE-CAP-11", "MARSHL-CAP-272", "TEST-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "133-4-the-front-door-streams-its-child-the-diff-guards-read-the-merge-base-and-the-portals-read-the-caller-s-identity"

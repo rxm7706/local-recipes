@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "bd8fc1d762739019d5a19aa0986abdab5ce924b2f11a412965b52e09cc3f4008",
+      "source": "presentations/pyforge-scribe/project/PyForge Scribe Infographic standalone.html",
+      "url": "https://claude.ai/artifact/6kxsiYtKKuEbPuaV41dhR6",
+      "version": "1795945146-ace6"
+    }
+  ]
+}

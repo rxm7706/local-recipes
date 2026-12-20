@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Liquibase on the channel (operator gate)"
+description = "Liquibase 5.0.4+ inside the platform image"
+verify = "S-27.2 may start"
+covers = ["STEWRD-REQ-21", "UNIFY-CAP-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-liquibase-on-the-channel-operator-gate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Pre-upgrade Job and DML-only app role"
+description = "schema change applied by a migration role before pods start"
+verify = "Job weight −1 runs `liquibase update` on the platform image, then the shipped Job runs `migrate --fake`"
+covers = ["STEWRD-REQ-22", "STEWRD-REQ-24", "UNIFY-CAP-9"]
+after = ["27.1", "19.1"]
+hitl = false
+risk = "low"
+v6_key = "27-2-pre-upgrade-job-and-dml-only-app-role"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Stale extraction fails CI"
+description = "a model change without a changeset to break the build"
+verify = "the check fails and names the missing changeset"
+covers = ["STEWRD-REQ-23", "UNIFY-CAP-9"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "27-3-stale-extraction-fails-ci"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Test databases still migrate"
+description = "`manage.py test` unchanged"
+verify = "it still runs Django `migrate`"
+covers = ["STEWRD-REQ-25", "UNIFY-CAP-9"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "27-4-test-databases-still-migrate"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The JDBC driver ships under its own name"
+description = "the PostgreSQL JDBC driver from `pgjdbc` and `liquibase-postgresql` from conda-forge"
+verify = "it selects `pgjdbc` >=42.7.13 (`postgresql.jar` in `share/liquibase/lib`) and conda-forge's `liquibase-postgresql` dialect extension (`>=5.0.4,<42`), and the 27.1 policy test asserts both"
+covers = ["STEWRD-REQ-21", "UNIFY-CAP-9"]
+after = ["27.1"]
+hitl = false
+risk = "low"
+v6_key = "27-5-the-jdbc-driver-ships-under-its-own-name"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The Liquibase Job runs on an empty database and reports nothing home"
+description = "the pre-upgrade Liquibase Job to succeed on a fresh install without contacting Liquibase"
+verify = "every changeset applies: no include references a table that a later include creates (the `sites` includes run before `third-party-0001`), and a policy test fails on any such foreign key"
+covers = ["STEWRD-REQ-24", "UNIFY-CAP-9"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "27-6-the-liquibase-job-runs-on-an-empty-database-and-reports-nothing-home"

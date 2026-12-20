@@ -1,0 +1,87 @@
+# One [[entry]] per `### Story 43.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Astro renders the dossier from dossier.yml"
+description = "the same dossier, rendered by the docs site's generator from the same YAML"
+verify = "`/herald/dossier/` is an Astro page whose sections and blocks come from the `dossier` collection; for every block type a golden test renders one fixture block through the Jinja macro and through the Astro component and finds the same text content and the same block order; the inline vocabulary (`` `code` ``, bold, em, link, `<<arrow>>`, backslash escapes) renders alike, an escape inside a code spa"
+covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
+after = ["41.1"]
+hitl = false
+risk = "low"
+v6_key = "43-1-astro-renders-the-dossier-from-dossier-yml"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The overview, gallery and deck family pages are Astro pages"
+description = "the overview, the infographic gallery and each deck family page rendered by the one generator with the same content, downloads and stamps"
+verify = "the three page kinds are Astro pages: the gallery lists the ten infographics in `site.yml`'s order with their titles and lazy previews; each family page shows the poster, the Infographic Deck and the Executive Summary in view and offers the PPTX and Marp sources as downloads, each stamped as today; a parity test compares the set of links and download names per family between the two paths"
+covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
+after = ["43.1"]
+hitl = false
+risk = "low"
+v6_key = "43-2-the-overview-gallery-and-deck-family-pages-are-astro-pages"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Astro assembles the artifact: mounts, redirects and search"
+description = "the mounts, the redirects, the origin rule and the search index to be Astro configuration and one small check"
+verify = "every redirect path in `redirects.json` resolves to its `/herald/` or `/dashboard/` target in the built artifact, a collision between a redirect and a page fails the build naming the path, the twins and exports are served from `publicDir`, the Pagefind index contains a dossier page and a deck family page, and the origin check (under 40 lines) finds no absolute URL off the configured origin, the ve"
+covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
+after = ["43.2", "42.2"]
+hitl = false
+risk = "low"
+v6_key = "43-3-astro-assembles-the-artifact-mounts-redirects-and-search"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Fonts and theme come from one design system"
+description = "one typography, one colour system and one dark mode across every prefix"
+verify = "every herald page loads its faces from `@fontsource` imports bundled by Astro, the computed `font-family` of the dossier's headings and body match the Jinja path's, dark mode follows Starlight's theme toggle on herald pages, and the origin check finds no font loaded from another origin"
+covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
+after = ["43.1"]
+hitl = false
+risk = "low"
+v6_key = "43-4-fonts-and-theme-come-from-one-design-system"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Every number is measured, and every page says what built it"
+description = "each dossier stat to be measured at build, each section to say when its prose was last measured, and each page to name the commit and run that built it"
+verify = "every stat with a `check:` key shows the measurer's value, a stat without `check:` shows its typed value, each dossier section shows \"measured on <date>\" from its `measured:` field, and every page's footer names the first seven characters of `GITHUB_SHA`, the build time and the run id (or `local build` when unset)"
+covers = ["HERALD-CAP-61", "HERALD-REQ-48"]
+after = ["43.1"]
+hitl = false
+risk = "low"
+v6_key = "43-5-every-number-is-measured-and-every-page-says-what-built-it"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Agents and the changes feed read the site"
+description = "`/llms.txt`, `/llms-full.txt` and `/facts.json` at the root, a `/changes/` page with an RSS feed, and `/status/runs/`"
+verify = "`/llms.txt` lists every shelf and herald page with its URL and `/llms-full.txt` holds their text; `/facts.json` is valid JSON holding one object per deck family; `/changes/` lists the input's merges newest first with date, station and subject and `/changes/rss.xml` validates as RSS 2.0 with the same items; `/status/runs/` shows one row per loop home from `marshal-status.json` and the latest progre"
+covers = ["HERALD-CAP-61", "HERALD-REQ-48"]
+after = ["43.1", "42.1"]
+hitl = false
+risk = "low"
+v6_key = "43-6-agents-and-the-changes-feed-read-the-site"
+notes = ["needs: steward:102.2"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "docsite/ retires and one generator remains"
+description = "the Jinja renderer, the assembler, the templates, the second build path and the `docsite/` directory gone, the dossier content living beside the generator that renders it, and the nav read from doctor's registry"
+verify = "`docsite/` does not exist; the dossier and site content live under `docs-site/src/content/`; the nav of every prefix comes from `docs/map.yaml`; no `site`, `site-check`, `site-verify` or `site-serve` task remains and `pages-check` is the one build check; the flag and its reader are gone; `wc -l` over `docs-site//*.py` is under 300; the five vendored files keep their hashes"
+covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
+after = ["43.2", "43.3", "43.4", "43.5", "43.6"]
+hitl = false
+risk = "low"
+v6_key = "43-7-docsite-retires-and-one-generator-remains"
+notes = ["needs: doctor:48.1"]

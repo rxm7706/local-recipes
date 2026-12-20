@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.2"
+
+package:
+  name: python-lsp-jsonrpc
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-lsp-jsonrpc/python-lsp-jsonrpc-${{ version }}.tar.gz
+  sha256: 4688e453eef55cd952bff762c705cedefa12055c0aec17a06f595bcc002cc912
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2.0
+  run:
+    - python >=${{ python_min }}
+    - ujson >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - pylsp_jsonrpc
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python-lsp/python-lsp-jsonrpc
+  license: MIT
+  license_file: LICENSE
+  summary: JSON RPC 2.0 server library
+  description: |
+    JSON RPC 2.0 server library
+
+extra:
+  recipe-maintainers:
+    - ccordoba12
+    - dalthviz
+    - andfoy
+    - steff456
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-lsp-jsonrpc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-lsp-jsonrpc
+  cfe-purls:
+    - pkg:conda/python-lsp-jsonrpc@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-lsp-jsonrpc@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/python-lsp/python-lsp-jsonrpc
+  cfe-import-names: [pylsp_jsonrpc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-lsp-jsonrpc-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:27:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:27:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:24:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

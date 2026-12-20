@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The warden Spec's capabilities, constraints and companions say what the code does"
+description = "every capability, Constraint and companion of `spec-pyforge-warden` to state what the shipped code does"
+verify = "the *Runtime shape* Constraint reads Python ≥ 3.14; *Bundled data carries its own age* claims an age only for the LTS registry (the conda-to-pypi map carries no snapshot, operator ruling 2026-11-10); *Determinism discipline* says `--deterministic` is reserved and the SBOM's `serialNumber` and timestamp are volatile; the schema Constraint names the open `advisory` and `actuation` slots at 1.1.0; *N"
+covers = ["WARDEN-CAP-27", "WARDEN-REQ-44", "WARDEN-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-the-warden-spec-s-capabilities-constraints-and-companions-say-what-the-code-does"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The warden PRD, spine, brief and epics follow the Spec, and the chain closes"
+description = "the PRD, spine, brief and epics to follow the corrected Spec, and the chain to close current"
+verify = "NFR-C1, the spine's two floor lines and the epics *Portability* line read Python 3.14; NFR-S9 and the epics S9 item claim an age only for the LTS registry; the bypass journey's climax names `bypassed`; the Epic 9 history line cites `spec-pyforge-unifying-strategy:CAP-18`; the spine names every shipped module; the Dream's *What is real* states no story count and names `archive/docs/specs/pyforge-wa"
+covers = ["WARDEN-CAP-28"]
+after = ["25.1", "25.3", "25.4", "26.1", "26.2", "26.3", "27.1"]
+hitl = false
+risk = "low"
+v6_key = "25-2-the-warden-prd-spine-brief-and-epics-follow-the-spec-and-the-chain-closes"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The warden package points at the live Spec"
+description = "the README, the package docstring and the project config to point at the live Spec folder and `contract.md`"
+verify = "none of the four surface files (the README, the docstring, the project config and its `PROJECTS.md` row) names `docs/specs/pyforge-warden.md`, the README drops the per-epic status sentence and keeps its hook-book section, every relative link in it resolves, and the docstring no longer says skeleton while `__version__` is untouched"
+covers = []
+after = ["26.1"]
+hitl = false
+risk = "low"
+v6_key = "25-3-the-warden-package-points-at-the-live-spec"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every open warden deferral is re-verified and carries a severity and an owner"
+description = "every open row re-read against the code, closed with its evidence when the defect is gone, and given a severity and an owner"
+verify = "each gets one `verified: 2026-11-<day> - <still-open|done> - <command or path:line>` line, a closed row gets `status: done <date>` with that evidence, and every open row carries a severity and an owner; no row's id, `summary:` or `location:` changes"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-4-every-open-warden-deferral-is-re-verified-and-carries-a-severity-and-an-owner"

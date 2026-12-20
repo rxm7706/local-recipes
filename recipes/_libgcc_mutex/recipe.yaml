@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1"
+
+package:
+  name: _libgcc_mutex
+  version: ${{ version }}
+
+build:
+  number: 0
+  string: ${{ libgcc_mutex_build_string }}
+  skip: not (linux64 or ppc64le)
+#   track_features:
+#     - free_channel_libgcc
+
+tests:
+  - script:
+      - echo "Hello World!"
+
+about:
+  license: Noweb
+  summary: Mutex for libgcc and libgcc-ng
+  homepage: https://github.com/AnacondaRecipes/_libgcc_mutex-feedstock
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - beckermr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: _libgcc_mutex
+  cfe-upstream-registry: generic
+  cfe-upstream-name: _libgcc_mutex
+  cfe-purls:
+    - pkg:conda/_libgcc_mutex@${{ version }}?channel=conda-forge
+    - pkg:generic/_libgcc_mutex@${{ version }}
+  cfe-upstream-repo: https://github.com/AnacondaRecipes/_libgcc_mutex-feedstock
+  cfe-upstream-homepage: https://github.com/AnacondaRecipes/_libgcc_mutex-feedstock
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

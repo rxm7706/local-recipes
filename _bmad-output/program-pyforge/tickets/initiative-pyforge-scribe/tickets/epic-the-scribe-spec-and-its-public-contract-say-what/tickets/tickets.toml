@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Scribe's public contract is written down, and a meta-test holds it"
+description = "every verb, flag, MCP tool, flag key, environment variable and exit code scribe serves written in one companion and held by a test"
+verify = "`contract.md` has one table per family: the CLI verbs and flags (a row per verb path, starting `` | `scribe <path>` | ``; `index move-list` marked retired with CAP-34), the MCP tools, the flag key `pyforge.scribe.bmad_estate_catalog`, the environment variables (the package's, the surface scripts', and those inherited through `pyforge.core`) and the exit codes; `test_public_contract.py` derives the"
+covers = ["SCRIBE-CAP-4", "SCRIBE-REQ-21"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The scribe Spec says what the code does"
+description = "every capability, marker and citation of `spec-pyforge-scribe` to state what the code does today"
+verify = "CAP-1 states the nested schema and `--source`; CAP-2 the compile surfaces, Story 8.1's trigger and supersession's one writer, `capture(supersedes=)`, with no CLI flag (operator ruling 2026-11-10); CAP-3 recency ties and the store's identity rule; CAP-6, CAP-9, CAP-21..23, CAP-31 and CAP-32 their named corrections; CAP-17 and CAP-18 are re-authored in full; every capability heading carries one date"
+covers = ["SCRIBE-CAP-1"]
+after = ["31.1", "32.1", "32.2", "32.3", "33.1", "33.2"]
+hitl = false
+risk = "low"
+v6_key = "31-2-the-scribe-spec-says-what-the-code-does"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The scribe planning chain follows the Spec"
+description = "the brief, PRD, spine and epics re-stamped in order after the Spec's re-derive, with the retro and the deferred rows this change leaves"
+verify = "the four read on or after 2026-11-10, in that order, none older than the package manifest's last commit; FR-14 names five command groups; the spine's Stack row reads `python >=3.14`; both of Epic 4's requirement cites read `canopy:FR-45`; `inputDocuments` names `archive/docs/specs/claude-team-memory.md`; a retro covers Epics 31 to 33; the deferred-work ledger gains the seven rows the rulings leave"
+covers = ["SCRIBE-CAP-4", "SCRIBE-CAP-27", "SCRIBE-CAP-33", "SCRIBE-CAP-34", "SCRIBE-REQ-18", "SCRIBE-REQ-19", "SCRIBE-REQ-21"]
+after = ["31.2"]
+hitl = false
+risk = "low"
+v6_key = "31-3-the-scribe-planning-chain-follows-the-spec"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Scribe's part of the cutover-readiness change closes at the integration head"
+description = "the catalogs scribe owns, the team-memory close, the known-rows file and the Spec surface made true once every unit has built"
+verify = "`scribe catalog bmad-estate --check` and `llms-full-check` exit 0; the known-rows file is re-measured with full history and no row is scribe's; one `Surface reconcile` event names every scribe-governed path the change moved; one `scribe capture --type project` records the close, after Story 32.2's `MEMORY.md` edit; `AGENTS.md` names the chain-write denial and no stale rule count"
+covers = ["SCRIBE-CAP-32"]
+after = ["31.1", "31.2", "31.3", "32.1", "32.2", "32.3", "33.1", "33.2"]
+hitl = false
+risk = "low"
+v6_key = "31-4-scribe-s-part-of-the-cutover-readiness-change-closes-at-the-integration-head"

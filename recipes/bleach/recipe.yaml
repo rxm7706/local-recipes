@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "6.4.0"
+
+package:
+  name: bleach
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bleach/bleach-${{ version }}.tar.gz
+  sha256: 4202482733d85cedd04e59fcb2f89f4e4c7c385a78d3c3c23c30446843a37452
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - webencodings
+
+tests:
+  - python:
+      imports:
+        - bleach
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/mozilla/bleach
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: An easy safelist-based HTML-sanitizing tool.
+  description: |
+    An easy safelist-based HTML-sanitizing tool.
+
+extra:
+  recipe-maintainers:
+    - minrk
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bleach
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bleach
+  cfe-purls:
+    - pkg:conda/bleach@${{ version }}?channel=conda-forge
+    - pkg:pypi/bleach@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mozilla/bleach
+  cfe-import-names: [bleach]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bleach-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:41:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:41:16Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:01:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

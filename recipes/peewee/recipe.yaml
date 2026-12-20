@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: peewee
+  version: "4.5.3"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 434576afaf806428a01f84af74c42fde59372c4f6a6eba26d9b5372113344a8a
+
+build:
+  number: 0
+  script:
+    env:
+      NO_SQLITE: ${{ "1" if win else "0" }}
+    content:
+      - python -m pip install . -vv --no-build-isolation --no-deps
+
+  python:
+    entry_points:
+      - pwiz = pwiz:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - cython >=0.22.1
+    - if: win
+      then:
+        - msinttypes
+    - sqlite
+    - setuptools
+    - wheel
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - playhouse
+        - peewee
+      pip_check: true
+  - script:
+      - pwiz --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A little ORM
+  homepage: https://github.com/coleifer/peewee/
+  repository: https://github.com/coleifer/peewee/
+  documentation: http://docs.peewee-orm.com/en/latest/
+
+extra:
+  recipe-maintainers:
+    - dharhas
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: peewee
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: peewee
+  cfe-purls:
+    - pkg:conda/peewee@${{ version }}?channel=conda-forge
+    - pkg:pypi/peewee@${{ version }}
+  cfe-upstream-repo: https://github.com/coleifer/peewee/
+  cfe-upstream-homepage: https://github.com/coleifer/peewee/
+  cfe-import-names: [playhouse, peewee]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/peewee-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:13:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

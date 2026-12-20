@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: proxy-tools
+  version: "0.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/proxy_tools-${{ version }}.tar.gz
+    sha256: ccb3751f529c047e2d8a58440d86b205303cf0fe8146f784d1cbcd94f0a28010
+  # The license is not shipped with the PyPI source archive
+  - url: https://raw.githubusercontent.com/jtushman/proxy_tools/db43f1e35d4f90a65c5a4d56d9e9af88212ec6e6/LICENSE.txt
+    sha256: a428fb8a2e762af3eb0a6edbbb88e9b42ccfee80fd9b423958bcacf9b9abbfe4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install --no-deps . -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+
+tests:
+  - python:
+      imports:
+        - proxy_tools
+      pip_check: true
+
+about:
+  summary: Proxy Implementation
+  license: BSD-2-Clause
+  license_file: LICENSE.txt
+  homepage: http://github.com/jtushman/proxy_tools
+
+extra:
+  recipe-maintainers:
+    - traversaro
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: proxy-tools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: proxy-tools
+  cfe-purls:
+    - pkg:conda/proxy-tools@${{ version }}?channel=conda-forge
+    - pkg:pypi/proxy-tools@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/jtushman/proxy_tools
+  cfe-import-names: [proxy_tools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

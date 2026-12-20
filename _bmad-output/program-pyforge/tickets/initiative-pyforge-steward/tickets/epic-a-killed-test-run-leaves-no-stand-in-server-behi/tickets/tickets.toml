@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 129.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A killed test run leaves no stand-in server behind"
+description = "each stand-in sleeps a bounded lifetime (`PLATFORM_CI_STUB_LIFETIME_S`, 600 s by default) instead"
+verify = "a stand-in nobody stops exits by itself after its lifetime, a test proves it for both stand-ins, and every existing start/stop and no-survivor test still passes"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "129-1-a-killed-test-run-leaves-no-stand-in-server-behind"

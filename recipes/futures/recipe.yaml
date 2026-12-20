@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: futures
+  version: "3.4.0"
+  sha256: 3ec8ceecd1b85547aa7539c1db8d6b2a6245405de427e4780809b6f56a18fdd2
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 1
+  skip: match(python, ">=3.2")
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - concurrent
+        - concurrent.futures
+      pip_check: false
+
+about:
+  license: PSF-2.0
+  license_file: LICENSE
+  summary: Backport of the concurrent.futures package from Python 3.2
+  description: |
+    concurrent.futures module provides a high-level interface for
+    asynchronously executing callables.
+  homepage: https://github.com/agronholm/pythonfutures
+  repository: https://github.com/agronholm/pythonfutures
+  documentation: http://pythonhosted.org/futures/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: futures
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pythonfutures
+  cfe-purls:
+    - pkg:conda/futures@${{ version }}?channel=conda-forge
+    - pkg:pypi/pythonfutures@${{ version }}
+  cfe-upstream-repo: https://github.com/agronholm/pythonfutures
+  cfe-upstream-homepage: https://github.com/agronholm/pythonfutures
+  cfe-import-names: [concurrent, concurrent.futures]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

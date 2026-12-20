@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.21.1"
+
+package:
+  name: sqlalchemy-spanner
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/20/55/3ba260caeaa64a4e0dbc2099d37c32b7f657255090d678da4d0353298318/sqlalchemy_spanner-1.21.1.tar.gz
+  sha256: b80dbfc57307eed1607b86f058a039a71a72d89bfa0abb47aa3654444bcbc1dc
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - sqlalchemy >=1.1.13
+    - google-cloud-spanner >=3.55.0
+    - alembic
+
+tests:
+  - python:
+      imports:
+        - google.cloud.sqlalchemy_spanner
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cloudspannerecosystem/python-spanner-sqlalchemy
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: SQLAlchemy dialect integrated into Cloud Spanner database
+  description: |
+    SQLAlchemy dialect integrated into Cloud Spanner database
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlalchemy-spanner
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlalchemy-spanner
+  cfe-purls:
+    - pkg:conda/sqlalchemy-spanner@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlalchemy-spanner@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/cloudspannerecosystem/python-spanner-sqlalchemy
+  cfe-import-names: [google.cloud.sqlalchemy_spanner]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlalchemy-spanner-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:01:10Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:01:10Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:13:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

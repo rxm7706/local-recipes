@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.17"
+
+package:
+  name: pypandoc
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pypandoc/pypandoc-${{ version }}.tar.gz
+  sha256: 51179abfd6e582a25ed03477541b48836b5bba5a4c3b282a547630793934d799
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - tomli
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pypandoc
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pypandoc/
+  license: MIT
+  license_file: LICENSE
+  summary: Thin wrapper for pandoc.
+  description: |
+    Thin wrapper for pandoc.
+  repository: https://github.com/JessicaTegner/pypandoc
+
+extra:
+  recipe-maintainers:
+    - jankatins
+    - ocefpaf
+    - jessicategner
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pypandoc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pypandoc
+  cfe-purls:
+    - pkg:conda/pypandoc@${{ version }}?channel=conda-forge
+    - pkg:pypi/pypandoc@${{ version }}
+  cfe-upstream-repo: https://github.com/JessicaTegner/pypandoc
+  cfe-upstream-homepage: https://pypi.org/project/pypandoc/
+  cfe-import-names: [pypandoc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pypandoc-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.17
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:56:24Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:56:24Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:59:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

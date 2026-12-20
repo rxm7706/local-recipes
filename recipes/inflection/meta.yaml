@@ -1,0 +1,42 @@
+{% set version = "0.6.1" %}
+
+package:
+  name: inflection
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/i/inflection/inflection-{{ version }}.tar.gz
+  sha256: 8ae5f93bb0fc7c52afad1988f3730b3d8c56cde9dbc16effcd9b874310e3fdd3
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+
+test:
+  requires:
+    - python {{ python_min }}
+  imports:
+    - inflection
+
+about:
+  home: https://github.com/jpvanhal/inflection
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: A port of Ruby on Rails inflector to Python
+  dev_url: https://github.com/jpvanhal/inflection
+  doc_url: https://inflection.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - abloemert

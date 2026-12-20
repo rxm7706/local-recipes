@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0"
+  python_min: "3.12"
+
+package:
+  name: httpx2-jsfetch
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/httpx2-jsfetch/httpx2_jsfetch-${{ version }}.tar.gz
+  sha256: 70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - uv-dynamic-versioning >=0.14.0
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - httpx2_jsfetch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/httpx2-jsfetch/
+  license: BSD-3-Clause
+  license_file: LICENSE.md
+  summary: httpx2 transports for Emscripten/Pyodide, backed by the JavaScript fetch API.
+  description: |
+    httpx2 transports for Emscripten/Pyodide, backed by the JavaScript fetch API.
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpx2-jsfetch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpx2-jsfetch
+  cfe-purls:
+    - pkg:conda/httpx2-jsfetch@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpx2-jsfetch@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/httpx2-jsfetch/
+  cfe-upstream-homepage: https://pypi.org/project/httpx2-jsfetch/
+  cfe-import-names: [httpx2_jsfetch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:27Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:24:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

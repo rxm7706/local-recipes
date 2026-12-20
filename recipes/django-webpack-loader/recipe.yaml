@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-webpack-loader
+  version: "3.2.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-webpack-loader/django_webpack_loader-${{ version }}.tar.gz
+  sha256: 0a253113ea6b150403cd2de802e732872c1d5e3185f0ad4a7fac673c00ae5af2
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - jinja2
+    - python >=${{ python_min }}
+    - django >=3.2
+
+tests:
+  - python:
+      imports:
+        - webpack_loader
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Transparently use webpack with django
+  homepage: https://github.com/owais/django-webpack-loader
+  repository: https://github.com/owais/django-webpack-loader
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mxr-conda
+    - rluria14
+    - oblute
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-webpack-loader
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-webpack-loader
+  cfe-upstream-homepage: https://github.com/owais/django-webpack-loader
+  cfe-import-names: [webpack_loader]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-webpack-loader-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:08:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

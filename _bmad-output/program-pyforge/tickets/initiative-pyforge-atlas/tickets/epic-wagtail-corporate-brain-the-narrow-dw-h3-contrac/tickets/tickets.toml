@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Instance deploy definition (CAP-1)"
+description = "it specifies Bearer-token auth plus the four routes the client calls —"
+verify = "it specifies Bearer-token auth plus the four routes the client calls —"
+covers = ["ATLAS-CAP-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-instance-deploy-definition-cap-1"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Httpx opener and rehearsal (CAP-2, CAP-3)"
+description = "`WikiSyncer.sync_all()` rehearses the mock-proven four-step sequence (first push"
+verify = "`WikiSyncer.sync_all()` rehearses the mock-proven four-step sequence (first push"
+covers = ["ATLAS-CAP-60"]
+after = ["16.1"]
+hitl = false
+risk = "low"
+v6_key = "15-2-httpx-opener-and-rehearsal-cap-2-cap-3"

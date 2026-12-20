@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 74.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A station streams bytes to object storage by sha256 key — herald's deck exports wait on it"
+description = "one streaming, sha256-addressed put/get contract over the platform's object-storage seam"
+verify = "the bytes are spooled to a bounded temporary file while hashed, uploaded under `<prefix>/sha256/<hex>` unless that"
+covers = ["STEWRD-CAP-163"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "74-1-a-station-streams-bytes-to-object-storage-by-sha256-key-herald-s-deck-exports-wait-on-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The chart names the bucket and prefix per environment and reaches only the consumed store"
+description = "the Helm chart to carry that environment's bucket and prefix and to open egress only to the consumed endpoint"
+verify = "web and worker pods carry `OBJECT_STORAGE_BUCKET` and `OBJECT_STORAGE_PREFIX` as plain values and the credentials"
+covers = ["STEWRD-CAP-163"]
+after = ["74.1"]
+hitl = false
+risk = "low"
+v6_key = "74-2-the-chart-names-the-bucket-and-prefix-per-environment-and-reaches-only-the-consumed-store"

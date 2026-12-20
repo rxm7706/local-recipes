@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.6.1"
+
+package:
+  name: filelock
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz
+  sha256: b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-fancy-pypi-readme
+    - python-sbom
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.5
+    - hatchling >=1.29
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - filelock
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/tox-dev/py-filelock
+  license: MIT
+  license_file: LICENSE
+  summary: A platform independent file lock.
+  description: |
+    A platform independent file lock.
+  repository: https://github.com/tox-dev/py-filelock
+  documentation: https://py-filelock.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - mariusvniekerk
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: filelock
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: filelock
+  cfe-purls:
+    - pkg:conda/filelock@${{ version }}?channel=conda-forge
+    - pkg:pypi/filelock@${{ version }}
+  cfe-upstream-repo: https://github.com/tox-dev/py-filelock
+  cfe-upstream-homepage: https://github.com/tox-dev/py-filelock
+  cfe-import-names: [filelock]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/filelock-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.32.3
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:37:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:14:08Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:17:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=0: Fetching info for filelock...
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom)
+# Generated: /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.cursor/cdao-p15-noarch-build/gen/filelock/recipe.yaml
+
+####

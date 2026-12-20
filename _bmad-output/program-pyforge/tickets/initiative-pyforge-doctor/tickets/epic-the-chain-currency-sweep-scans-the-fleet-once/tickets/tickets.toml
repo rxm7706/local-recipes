@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 69.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The chain-currency sweep scans the fleet once"
+description = "the chain-currency sweep to load `fleet_scan.py` and scan the fleet once for all eight stations"
+verify = "every station's findings equal the one-project audit's, and the sweep runs in under a quarter of the time"
+covers = ["STEWRD-CAP-175"]
+after = ["55.2"]
+hitl = false
+risk = "low"
+v6_key = "69-1-the-chain-currency-sweep-scans-the-fleet-once"

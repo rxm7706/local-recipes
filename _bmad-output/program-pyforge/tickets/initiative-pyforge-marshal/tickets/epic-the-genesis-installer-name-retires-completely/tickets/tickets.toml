@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One canonical epics.md, with landed story identity preserved"
+description = "`epics-genesis-installer.md` merged into one `epics.md` and archived rather than deleted, with every already-landed story key unchanged"
+verify = "one `epics.md` remains and the old file is archived, not deleted"
+covers = ["MARSHL-CAP-115", "MARSHL-CAP-122"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-one-canonical-epics-md-with-landed-story-identity-preserved"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One contiguous FR space, and every installer-only namespace decided"
+description = "the separate `FR1..FR62` numbering island resolved by chain rewrite rather than by hand, and each installer-only namespace given an explicit fate"
+verify = "every FR is dashed and sequential"
+covers = ["MARSHL-CAP-116", "MARSHL-CAP-117"]
+after = ["40.1"]
+hitl = false
+risk = "low"
+v6_key = "40-2-one-contiguous-fr-space-and-every-installer-only-namespace-decided"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Both CLI contradictions are decided, not flagged"
+description = "the argparse-vs-typer framework question and the `init`/`check` verb collision actually resolved in the architecture and PRD"
+verify = "AD-51 states the framework and why —"
+covers = ["MARSHL-CAP-118", "MARSHL-CAP-119"]
+after = ["40.2"]
+hitl = false
+risk = "low"
+v6_key = "40-3-both-cli-contradictions-are-decided-not-flagged"
+
+[[entry]]
+id = 4
+type = "story"
+title = "No document still frames it as a separate thing"
+description = "every `Satellite: Genesis Installer` header and separate-thing prose removed from the planning tree"
+verify = "`grep -i \"genesis.installer\"` across `{prds,architecture,specs,briefs}`"
+covers = ["MARSHL-CAP-120"]
+after = ["40.2"]
+hitl = false
+risk = "low"
+v6_key = "40-4-no-document-still-frames-it-as-a-separate-thing"
+
+[[entry]]
+id = 5
+type = "story"
+title = "One dashboard row, and no code reference to the retired name"
+description = "the fleet dashboard to carry a single `pyforge-marshal` row with the retired name gone from the code"
+verify = "`IMPL_CAMPAIGN` holds one marshal entry (86 stories), `IMPL_CAMPAIGN_LEDGER`"
+covers = ["MARSHL-CAP-121"]
+after = ["40.1"]
+hitl = false
+risk = "low"
+v6_key = "40-5-one-dashboard-row-and-no-code-reference-to-the-retired-name"

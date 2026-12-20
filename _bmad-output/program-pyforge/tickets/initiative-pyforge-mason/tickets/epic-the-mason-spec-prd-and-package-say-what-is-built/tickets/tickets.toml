@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The mason Spec defines each capability once and marks it as it stands"
+description = "every mason capability defined once, in the one bullet form the detectors read, with a dated marker that says shipped, ready or retired"
+verify = "CAP-1..CAP-37 are each defined once as a `- CAP-n — <title>` bullet inside `## Capabilities`, with one dated marker each: the Presenton set, CAP-14..CAP-17, CAP-31 and CAP-35 retired, CAP-32 ready, every other shipped"
+covers = ["MASON-CAP-8", "MASON-CAP-37", "MASON-REQ-59", "MASON-CAP-9", "MASON-CAP-10", "MASON-CAP-11", "MASON-CAP-12", "MASON-CAP-13"]
+after = ["38.1", "38.2", "38.3", "39.1"]
+hitl = false
+risk = "low"
+v6_key = "37-1-the-mason-spec-defines-each-capability-once-and-marks-it-as-it-stands"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The mason brief, PRD and spine are reviewed against the Spec they derive from"
+description = "the brief, the PRD and the spine reviewed against the Spec as Story 37.1 leaves it, in feed order"
+verify = "FR-58 to FR-64 each trace their capability, NFR-11 and the spine's stack row read 3.14, FR-48 names the six global knobs and the two factory-island variables, and the spine records the factory-island resolution and the contract companion"
+covers = ["MASON-CAP-27", "MASON-REQ-63", "MASON-REQ-64"]
+after = ["37.1", "37.3"]
+hitl = false
+risk = "low"
+v6_key = "37-2-the-mason-brief-prd-and-spine-are-reviewed-against-the-spec-they-derive-from"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Mason's package states what it does: update's help, the Python floor and the README"
+description = "the help, the package manifest and the README to say what Mason does today"
+verify = "a new unit test asserts the help names the default write and `--dry-run` as the plan-only path, both manifest tables read `>=3.14`, and no source comment calls 3.12 the floor"
+covers = ["MASON-CAP-2", "MASON-CAP-5", "MASON-CAP-6"]
+after = ["38.1"]
+hitl = false
+risk = "low"
+v6_key = "37-3-mason-s-package-states-what-it-does-update-s-help-the-python-floor-and-the-readme"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Mason's change closes: retro, surface reconcile, deferrals and ledger"
+description = "one closing story that writes the retro, the surface reconcile, the deferral rows and the ledger moves"
+verify = "a mason retro dated within two days of the package `pyproject.toml` change exists, the chain-currency sweep exits 0 for mason, and the story specs' `deferred:` rows carry DW-mason ids"
+covers = []
+after = ["37.1", "37.2", "37.3", "38.1", "38.2", "38.3", "39.1"]
+hitl = false
+risk = "low"
+v6_key = "37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger"

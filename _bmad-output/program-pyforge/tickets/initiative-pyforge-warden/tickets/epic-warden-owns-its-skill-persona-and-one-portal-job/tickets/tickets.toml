@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for warden"
+description = "a warden SKF skill from `pyforge-warden/` and a `bmad-agent-warden` persona"
+verify = "SKF compiles from `src/shared/packages/pyforge-warden/` if missing"
+covers = []
+after = ["9.3"]
+hitl = false
+risk = "low"
+v6_key = "10-1-skf-domain-skill-and-bmad-persona-for-warden"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — start/get one audit"
+description = "`/stations/warden/` to start one audit and retrieve it after disconnect"
+verify = "`start`/`get` go through PortalClient only"
+covers = []
+after = ["10.1"]
+hitl = false
+risk = "low"
+v6_key = "10-2-first-portal-slice-start-get-one-audit"

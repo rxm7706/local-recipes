@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 20191125
+
+package:
+  name: pdfminer
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/p/pdfminer/pdfminer-${{ version }}.tar.gz
+  sha256: 9e700bc731300ed5c8936343c1dd4529638184198e54e91dd2b59b64a755dc01
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+    - pycryptodome
+
+tests:
+  - python:
+      imports:
+        - pdfminer
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: PDF parser and analyzer
+  homepage: http://euske.github.io/pdfminer/index.html
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pdfminer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pdfminer
+  cfe-purls:
+    - pkg:conda/pdfminer@${{ version }}?channel=conda-forge
+    - pkg:pypi/pdfminer@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://euske.github.io/pdfminer/index.html
+  cfe-import-names: [pdfminer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

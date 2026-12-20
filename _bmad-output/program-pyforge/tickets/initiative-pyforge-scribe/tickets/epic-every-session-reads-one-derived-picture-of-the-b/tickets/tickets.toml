@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 24.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The BMAD estate catalog is generated, not written"
+description = "one file that tells me which BMAD core, modules, skills and suite members are installed here and who wields each"
+verify = "`docs/reference/bmad-estate-llms-full.md` is rendered with a header (generation date, the regeneration command, the detector name), then: installed core/modules/`installShims`; the skill catalog by family (`bmad-*` core and BMM, `bmad-agent-*`, `bmad-os-*`, `bmad-cis-*`, `bmad-testarch-*`, `skf-*`, `bmad-loop-*`, labs consent, `pyforge-*`) with counts and one-line descriptions; the 13-member roste"
+covers = ["SCRIBE-CAP-32"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-1-the-bmad-estate-catalog-is-generated-not-written"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The catalog cannot drift silently"
+description = "a repo-scope detector to red the merge when the rendered catalog no longer matches its sources"
+verify = "`pixi run -e pyforge-guild bmad-estate-check` exits 1 naming the drifted section and its source path; on `main` with a fresh render it exits 0; an unreadable source exits 2, never a false green; `detectors-ci` picks the detector up with no registry edit; OQ-CAP-32-1 is decided in this story's spec (structured diff of derived facts with prose exempt is the recommended default — the library catalog'"
+covers = ["SCRIBE-CAP-32"]
+after = ["24.1"]
+hitl = false
+risk = "low"
+v6_key = "24-2-the-catalog-cannot-drift-silently"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every harness is pointed at the catalog once"
+description = "one trigger row and one where-things-are line that name the estate catalog"
+verify = "`AGENTS.md` § *Read on trigger* gains one row (\"Before invoking a BMAD skill, provisioning or upgrading a suite member, or driving bmad-loop → `docs/reference/bmad-estate-llms-full.md`\"), § *Where things are* gains one line naming the catalog as the derived estate picture, § *Running and verifying* names the three detectors; no version, count or verdict is typed into `AGENTS.md`; the `bmad:context"
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-32"]
+after = ["24.2"]
+hitl = false
+risk = "low"
+v6_key = "24-3-every-harness-is-pointed-at-the-catalog-once"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every harness is pointed at the BMAD v7 research once"
+description = "one index row, one pitfall and one team-memory record that name the tracked v7 research"
+verify = "an agent that opens the on-trigger index on a v7 name, the `skills-tooling` hub on a BMAD upgrade or a v7 name, or the BMAD documentation note reads that v7 is not installed here and where the research is; scribe's parity meta-test fails when the pitfall has no index row; and the team-memory index meta-test passes with the record linked from exactly one hub"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "24-4-every-harness-is-pointed-at-the-bmad-v7-research-once"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The BMAD v7 snapshot takes its first dated addendum"
+description = "the snapshot to carry what a rehearsal and a second read of upstream found, apart from its dated body"
+verify = "a session that opens the snapshot reads, before the body, that a dated addendum corrects it; the addendum names each body section it corrects, the rehearsal's commands and results, each module's v7 state on that day, which statements a subagent reported and the session did not re-check, and which are the session's reading that the operator has not confirmed; and the record states the order to move"
+covers = ["SCRIBE-CAP-27"]
+after = ["24.4"]
+hitl = false
+risk = "low"
+v6_key = "24-5-the-bmad-v7-snapshot-takes-its-first-dated-addendum"

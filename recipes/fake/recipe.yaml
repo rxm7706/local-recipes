@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "6.1.4"
+
+package:
+  name: fake
+  version: ${{ version }}
+
+source:
+  url: https://github.com/fsprojects/fake/archive/${{ version }}.tar.gz
+  sha256: d1312e0ba4c7861e9e3edfc6585e22408a09e5ee1eb91218d993da7900fd72b6
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  host:
+    - dotnet
+    - nuget-license
+  run:
+    - dotnet
+
+tests:
+  - script:
+      - fake-cli --help
+
+about:
+  license: Apache-2.0
+  license_file:
+    - License.txt
+    - license-files/
+  summary: FAKE - F# Make
+  homepage: https://fake.build
+  repository: https://github.com/fsprojects/fake
+
+extra:
+  recipe-maintainers:
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fake
+  cfe-upstream-registry: github
+  cfe-upstream-name: fake
+  cfe-purls:
+    - pkg:conda/fake@${{ version }}?channel=conda-forge
+    - pkg:github/fake@${{ version }}
+  cfe-upstream-repo: https://github.com/fsprojects/fake
+  cfe-upstream-homepage: https://fake.build
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:26Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:26Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

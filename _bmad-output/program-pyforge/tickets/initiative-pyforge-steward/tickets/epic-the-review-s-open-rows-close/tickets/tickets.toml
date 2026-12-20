@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 134.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The promotion records the registry digest after a push, and the image ID when nothing is pushed"
+description = "the promotion artifact to record the registry manifest digest once the images are pushed, and the local image ID under its own key when they are not"
+verify = "an artifact recorded after a push carries a `sha256:` manifest digest the registry serves under `digest` and the image ID under `image_id`, an artifact recorded with nothing pushed carries an empty `digest` and the image ID under `image_id`, and no code path writes an image ID under `digest`"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "134-1-the-promotion-records-the-registry-digest-after-a-push-and-the-image-id-when-nothing-is-pushed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The session hook reads every form of a command its rules name"
+description = "each rule to read the command an agent runs whatever is written in front of it or however its flags are spelled"
+verify = "every reported form is denied with the reason its rule already gives, every command the hook's tests allowed before is still allowed, and the hook's matchers still equal the twenty ids of `session_denials`, which does not change"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "134-2-the-session-hook-reads-every-form-of-a-command-its-rules-name"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The doctor, herald and scribe station skills describe the code as it is"
+description = "doctor's, herald's and scribe's compiled skills to say what their code does since the stories of 2026-11-25"
+verify = "each passage its row names says what the code does, every `[MANUAL]` block is byte-identical to its earlier text, each skill's `active` link serves the rebuilt version, and no other skill directory changes"
+covers = ["DOCTOR-CAP-96", "HERALD-CAP-1", "SCRIBE-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "134-3-the-doctor-herald-and-scribe-station-skills-describe-the-code-as-it-is"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The atlas package's agent instructions name kedro-test as the whole suite"
+description = "its `AGENTS.md` to name the task that runs the whole suite"
+verify = "the block names `kedro-test` as the whole suite, `pyforge-atlas-test` as its package half and `pyforge-atlas-live-test` as its live-tree half, every line outside the block is byte-identical, and the scribe instruction-surface parity test and `governance-currency` pass"
+covers = ["STEWRD-CAP-175", "SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "134-4-the-atlas-package-s-agent-instructions-name-kedro-test-as-the-whole-suite"

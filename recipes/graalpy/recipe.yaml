@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# the graalpy version implies the below versions, so update these together
+# Keep increasing the build_num until we get a new graalpy version. Do not reset
+schema_version: 1
+
+context:
+  version: 23.0.0
+  gp_python_version: 3.10.8
+  mx_version: 6.23.8
+  java_version: "17.0.7+4"
+  jvmci_version: 23.0-b10
+  graalpy_distribution: standalone
+  build_num: 0
+  python_maj_min: "3.10"
+  graalpy_maj_min: "23.0"
+  graalpy_abi: native
+
+recipe:
+  name: graalpy
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/graalvm/labs-openjdk-17/releases/download/jvmci-${{ jvmci_version }}/labsjdk-ce-${{ java_version }}-jvmci-${{ jvmci_version }}-linux-aarch64.tar.gz
+    sha256: 401e3dd488c4f4b14823fa4a34e7b2d9d5e61d7a6d13c19b6cea6bd48ce090f8  # [build_platform == "linux-aarch64"]
+  - url: https://github.com/graalvm/labs-openjdk-17/releases/download/jvmci-${{ jvmci_version }}/labsjdk-ce-${{ java_version }}-jvmci-${{ jvmci_version }}-linux-amd64.tar.gz
+    sha256: 535b9302daa8a054d5419c4c38b2a056205cacb341ff768b19929bcb6e0edeef  # [build_platform == "linux-64"]
+  - url: https://github.com/graalvm/labs-openjdk-17/releases/download/jvmci-${{ jvmci_version }}/labsjdk-ce-${{ java_version }}-jvmci-${{ jvmci_version }}-darwin-amd64.tar.gz
+    sha256: 0daed0d320ba9173e5ee76da13c554539a65f71ca19ab60c30ec2508799befec  # [osx and x86_64]
+  - url: https://github.com/graalvm/labs-openjdk-17/releases/download/jvmci-${{ jvmci_version }}/labsjdk-ce-${{ java_version }}-jvmci-${{ jvmci_version }}-darwin-aarch64.tar.gz
+    sha256: cb5b5e600e6ef3642c3d1df99d693537690372017f31cd0943a5b97f86727e42  # [osx and arm64]
+  - url: https://github.com/graalvm/labs-openjdk-17/releases/download/jvmci-${{ jvmci_version }}/labsjdk-ce-${{ java_version }}-jvmci-${{ jvmci_version }}-windows-amd64.tar.gz
+    sha256: fb349ddc10bc1cebe5e95460859bfcb878da3be43481e914ab3894c689f552e3  # [win64]
+    target_directory: labsjdk
+  - url: https://github.com/graalvm/mx/archive/refs/tags/${{ mx_version }}.zip
+    sha256: 4fb692a1ec34dfc957832a948a41b4d0238377990a0098daf83240e837638cfe
+    target_directory: mx
+  - url: https://github.com/oracle/graal/archive/refs/tags/vm-ce-${{ version }}.zip
+    sha256: 48b0d713006b4dee39743e625f8e5fd9a3add1019f9ced4e952028cbf1412ea3
+    target_directory: graal
+    patches:
+      - patches/sulong-without-tck.patch
+      - patches/graal-omit-libjli-loading.patch
+  - url: https://github.com/oracle/graalpython/archive/refs/tags/vm-ce-${{ version }}.zip
+    sha256: 2d1de59940f41184bb50ed3bff35fd01f0089e6d4c4e4f2a0b80d9d78d48917b
+    target_directory: graalpython
+
+build:
+  number: ${{ build_num }}
+  skip: win or osx
+
+outputs:
+  - package:
+      name: graalpy
+      version: ${{ version }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_${{ graalpy_distribution }}_${{ graalpy_abi }}
+      script: build_graalpy.sh
+        # skip_compile_pyc:
+      #   - "*.py"
+#       track_features:  # [graalpy_distribution == "graalvm"]
+#         - if: "graalpy_distribution == \"graalvm\""
+#           then: openjdk
+    requirements:
+      build:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - pypy3.9 >=7.3.9
+        - make
+        - patch
+        - zlib
+        - git
+        - curl
+        - cmake
+        - if: linux
+          then: patchelf
+      host:
+        - zlib
+      run:
+        - libzlib
+        - patch
+        - curl
+        - if: osx
+          then: __osx >=${{ MACOS_DEPLOYMENT_TARGET|default("10.12") }}
+        - python_abi ${{ python_maj_min }}.* *_graalpy230_310_${{ graalpy_abi }}
+      run_exports:
+        weak:
+          - graalpy >=${{ version }}
+        # noarch pin of the python output cycles with that output's pin of graalpy
+        # noarch:
+        #   - ${{ pin_subpackage("python", upper_bound="x.x", lower_bound="x.x") }}
+      run_constraints:
+        - python ==${{ gp_python_version }} ${{ build_num }}_${{ graalpy_abi }}${{ graalpy_maj_min | replace('.', '') }}_graalpy
+    tests:
+      - script:
+          - python3 --help
+          - "python3 -c \"import platform; print(platform._sys_version())\""
+          - graalpy -m venv --help
+          - graalpy -m venv testvenv
+          - "testvenv/bin/graalpy -c \"import _struct; print(_struct.pack('I', 15663050))\""
+  - package:
+      name: python
+      version: ${{ gp_python_version }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_${{ graalpy_abi }}${{ graalpy_maj_min | replace('.', '') }}_graalpy
+#       track_features:
+#         - graalpy
+    requirements:
+      host:
+        - ${{ pin_subpackage("graalpy", upper_bound="x.x.x", lower_bound="x.x.x") }}
+      run:
+        - ${{ pin_subpackage("graalpy", upper_bound="x.x.x", lower_bound="x.x.x") }}
+        - python_abi ${{ python_maj_min }}.* *_graalpy230_310_${{ graalpy_abi }}
+      run_exports:
+        weak:
+          - ${{ pin_subpackage("graalpy", upper_bound="x.x", lower_bound="x.x") }}
+          - python_abi ${{ python_maj_min }}.* *_graalpy230_310_${{ graalpy_abi }}
+        noarch:
+          - ${{ pin_subpackage("python", upper_bound="x.x", lower_bound="x.x") }}
+    tests:
+      - python:
+          imports:
+            - setuptools
+      - requirements:
+          run:
+            - setuptools
+            - pip
+        script:
+          - python --version
+          - pip -h
+          - if: unix
+            then: test $(python -c "import sys; print('.'.join(str(i) for i in sys.version_info[:3]))") == "${{ gp_python_version }}"
+          - if: unix
+            then: "test $(python -c \"import sys; print(sys.implementation.name)\") == \"graalpy\""
+  - package:
+      name: graalpy-graalvm
+      version: ${{ version }}
+    build:
+      number: ${{ build_num }}
+      skip: "graalpy_distribution == \"standalone\""
+    requirements:
+      host:
+        - ${{ pin_subpackage('graalpy', exact=True) }}
+      run:
+        - ${{ pin_subpackage('graalpy', exact=True) }}
+    tests:
+      - script:
+          - java --version
+  - package:
+      name: openjdk
+      version: ${{ java_version | replace("+", ".") }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_graalvm230b10
+      skip: "graalpy_distribution == \"standalone\""
+#       track_features:
+#         - graalpy-graalvm
+    requirements:
+      host:
+        - ${{ pin_subpackage("graalpy-graalvm", exact=True) }}
+      run:
+        - ${{ pin_subpackage("graalpy-graalvm", exact=True) }}
+      run_exports:
+        weak:
+          - graalpy-graalvm >=${{ graalpy_maj_min }}
+    tests:
+      - script:
+          - java --version
+          - javac --version
+
+about:
+  license: UPL-1.0
+  license_file: LICENSE_GRAALPY.txt
+  summary: >
+    GraalPy is a high-performance Python implementation on GraalVM. See https://conda-forge.org/blog/posts/2020-03-10-pypy for more information about using it in conda, replacing PyPy/pypy/pp with GraalPy/graalpy/gp in commands.
+
+
+  homepage: http://graalvm.org/python
+
+extra:
+  recipe-maintainers:
+    - timfel
+    - msimacek
+    - isuruf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: graalpy
+  cfe-upstream-registry: github
+  cfe-upstream-name: labs-openjdk-17
+  cfe-purls:
+    - pkg:conda/graalpy@${{ version }}?channel=conda-forge
+    - pkg:github/labs-openjdk-17@${{ version }}
+  cfe-upstream-repo: https://github.com/graalvm/labs-openjdk-17
+  cfe-upstream-homepage: http://graalvm.org/python
+  cfe-import-names: [setuptools]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/graalpy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:29:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

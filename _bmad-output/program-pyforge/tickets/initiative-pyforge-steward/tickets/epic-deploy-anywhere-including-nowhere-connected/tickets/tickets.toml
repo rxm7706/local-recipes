@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The vanilla chart with an OCP overlay"
+description = "the platform deploys onto a namespace carrying only"
+verify = "the platform deploys onto a namespace carrying only"
+covers = ["PLTFRM-CAP-1", "PLTFRM-CAP-6"]
+after = ["10.3"]
+hitl = false
+risk = "low"
+v6_key = "12-1-the-vanilla-chart-with-an-ocp-overlay"
+
+[[entry]]
+id = 2
+type = "story"
+title = "GKE as a portability profile"
+description = "a CI smoke profile deploys it against a GKE-shaped target"
+verify = "a CI smoke profile deploys it against a GKE-shaped target"
+covers = ["PLTFRM-CAP-6"]
+after = ["12.1"]
+hitl = false
+risk = "low"
+v6_key = "12-2-gke-as-a-portability-profile"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Air-gap parity is a failing check"
+description = "it succeeds"
+verify = "it succeeds"
+covers = ["PLTFRM-CAP-6"]
+after = ["10.3", "12.1"]
+hitl = false
+risk = "low"
+v6_key = "12-3-air-gap-parity-is-a-failing-check"

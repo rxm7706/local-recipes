@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "browser-use-sdk"
+  version: "3.4.3"
+
+package:
+  name: ${{ name | lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/browser_use_sdk-${{ version }}.tar.gz
+  sha256: bae269c2a28f72e5ced1b97f1ebc7e94bfc018ceb2ce63b5a99838440ca4e2d1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - httpx >=0.24
+    - pydantic >=2.0
+
+tests:
+  - python:
+      imports:
+        - browser_use_sdk
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Python SDK for the Browser Use cloud API
+  license: MIT
+  license_file: LICENSE
+  homepage: https://pypi.org/project/browser-use-sdk/
+  repository: https://github.com/browser-use/sdk
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: browser-use-sdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sdk
+  cfe-purls:
+    - pkg:conda/browser-use-sdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/sdk@${{ version }}
+  cfe-upstream-repo: https://github.com/browser-use/sdk
+  cfe-upstream-homepage: https://pypi.org/project/browser-use-sdk/
+  cfe-import-names: [browser_use_sdk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:local-recipes:pyforge-marshal:status.v2",
+  "title": "MarshalStatusPlanReconciliation",
+  "description": "The `data` payload of `marshal status --reconcile-ledger --project <slug>` (Story 5.4, FR-39/FR-40; moved onto the ticket tree by marshal Story 139.18) -- envelope.v1.json's own `data_version: 3` payload shape. v1 of this schema (`data_version: 2`) compared the v6 sprint-status-ledger.yaml twin; v2 compares the story keys of the station's plans that read done, through the status table (core/ticket_status.py), with git's own durably-merged story keys and writes nothing. additionalProperties is false, mirroring policy.json's own discipline -- an unrecognized/typo'd key is a schema violation. `discrepancies` names every story key on which the two disagree, in either direction (core.status.reconcile_plans_vs_git) -- an empty array means the two sources fully agree. `$defs.ticket_board` is the shape of each station's board in the fleet summary's `data.tickets` (data_version 1), the status table's one board view (core.status.ticket_board_view).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "discrepancies"
+  ],
+  "properties": {
+    "project": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The --project SLUG this reconciliation ran against -- null only for the pre-I/O --reconcile-ledger-without---project refusal (MRS-STATUS-006), which never reaches a real comparison."
+    },
+    "discrepancies": {
+      "type": "array",
+      "description": "One entry per story key present in exactly one of {the keys of the plans that read done, git's own durably-merged keys} -- core.status.reconcile_plans_vs_git's pure output, sorted by kind then story key. Empty when the two sources fully agree, or when a read failure (MRS-STATUS-005/007) meant the comparison could not be attempted at all.",
+      "items": {
+        "$ref": "#/$defs/discrepancy"
+      }
+    }
+  },
+  "$defs": {
+    "discrepancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "story_key",
+        "kind",
+        "confidence"
+      ],
+      "properties": {
+        "story_key": {
+          "type": "string",
+          "description": "Marshal's own canonical <epic>.<seq> story key form (core.identity.StoryKey, rendered via str())."
+        },
+        "kind": {
+          "enum": [
+            "done-plan-not-merged",
+            "merged-not-done-plan"
+          ],
+          "description": "The named discrepancy direction (core.status.DONE_PLAN_NOT_MERGED / MERGED_NOT_DONE_PLAN): 'done-plan-not-merged' is a plan that reads done with no confirming git merge; 'merged-not-done-plan' is the converse -- a story git confirms as durably merged whose plan reads anything other than done, or that has no plan or ticket at all."
+        },
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "unconfirmed"
+          ],
+          "description": "Code review (2026-08-07): the two 'kind' directions are NOT equally reliable. 'merged-not-done-plan' is always 'confirmed' -- a positive git match (core.promotion.merged_story_keys found a conforming commit subject) is proof the story really is durably merged. 'done-plan-not-merged' is always 'unconfirmed' -- merged_story_keys has a real, documented blind spot for GitHub squash-merge commits (free-form prose subjects it cannot parse a story key out of), so an absence of a match does NOT prove the story was never merged. Confirmed live against this repo's own real history: 5 'done-plan-not-merged' rows for genuinely-merged squash-merged stories, zero true positives."
+        }
+      }
+    },
+    "ticket_board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rows",
+        "totals",
+        "done_with_merge",
+        "done_without_merge",
+        "landed_listed"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ticket_row"
+          },
+          "description": "One row per ticket in build order; the fleet summary (landed_listed false) leaves out a done ticket whose merge is seen."
+        },
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "not-started",
+            "in-flight",
+            "built",
+            "done",
+            "blocked",
+            "dropped",
+            "unknown"
+          ],
+          "properties": {
+            "not-started": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "in-flight": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "built": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "done": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dropped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "One count per ticket_status.Count and the statuses the table lacks: built is a count of its own, in no done figure."
+        },
+        "done_with_merge": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The done tickets whose merge is seen on main. When landed_listed is false they are counted here and left out of rows."
+        },
+        "done_without_merge": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The done tickets with no merge seen on main; each is a row (shows_as 'done, no merge seen on main') and the text forms count them on one line."
+        },
+        "landed_listed": {
+          "type": "boolean",
+          "description": "True when rows holds every ticket (a station's own view); false in the fleet summary, whose rows leave out the done tickets whose merge is seen (done_with_merge counts them)."
+        }
+      }
+    },
+    "ticket_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "title",
+        "status",
+        "shows_as",
+        "count",
+        "blocked_reason",
+        "merged"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status as read (the plan's, else the story file's, else backlog or planned)."
+        },
+        "shows_as": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The status table's label ('awaiting landing' for built); a done ticket with no merge seen shows 'done, no merge seen on main'; null for a status the table lacks."
+        },
+        "count": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "not-started",
+            "in-flight",
+            "built",
+            "done",
+            "blocked",
+            "dropped",
+            null
+          ]
+        },
+        "blocked_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A blocked ticket's plan's blocked_reason; null otherwise."
+        },
+        "merged": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether a merge of the ticket is seen on main; null when the view read no merge evidence."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: debugpy
+  version: "1.8.22"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - debugpy
+        - debugpy.adapter
+        - debugpy.common
+        - debugpy.launcher
+        - debugpy.server
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+  summary: An implementation of the Debug Adapter Protocol for Python
+  homepage: https://github.com/Microsoft/debugpy
+  repository: https://github.com/microsoft/debugpy
+
+extra:
+  recipe-maintainers:
+    - jtilly
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: debugpy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: debugpy
+  cfe-purls:
+    - pkg:conda/debugpy@${{ version }}?channel=conda-forge
+    - pkg:pypi/debugpy@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/debugpy
+  cfe-upstream-homepage: https://github.com/Microsoft/debugpy
+  cfe-import-names: [debugpy, debugpy.adapter, debugpy.common, debugpy.launcher, debugpy.server]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/debugpy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:11:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

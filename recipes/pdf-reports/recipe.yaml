@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pdf-reports
+  version: "0.3.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Edinburgh-Genome-Foundry/pdf_reports/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 37fa3f70418b9953f49ecd7df9dec0b0ce65a31a5da275c67de5f260689e7b66
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pypugjs
+    - jinja2 <3.1.0
+    - weasyprint
+    - beautifulsoup4
+    - pandas
+    - markdown
+    - backports.functools_lru_cache
+  run_exports:
+    - ${{ pin_subpackage('pdf-reports', upper_bound="x.x") }}
+
+tests:
+  - python:
+      imports:
+        - pdf_reports
+      pip_check: false
+      python_version: ${{ python_min }}
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+        - libsass
+        - matplotlib-base
+        - pypdf
+        - pytest
+        - pytest-cov
+        - pytest-mock
+    script:
+      - pytest tests/
+
+about:
+  summary: pdf_reports developed by EGF to create nice-looking PDF reports from HTML or Pug templates.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/Edinburgh-Genome-Foundry/pdf_reports
+
+extra:
+  recipe-maintainers:
+    - breakthewall
+    - ramez17khaled
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pdf-reports
+  cfe-upstream-registry: github
+  cfe-upstream-name: pdf_reports
+  cfe-purls:
+    - pkg:conda/pdf-reports@${{ version }}?channel=conda-forge
+    - pkg:github/pdf_reports@${{ version }}
+  cfe-upstream-repo: https://github.com/Edinburgh-Genome-Foundry/pdf_reports
+  cfe-upstream-homepage: https://github.com/Edinburgh-Genome-Foundry/pdf_reports
+  cfe-import-names: [pdf_reports]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

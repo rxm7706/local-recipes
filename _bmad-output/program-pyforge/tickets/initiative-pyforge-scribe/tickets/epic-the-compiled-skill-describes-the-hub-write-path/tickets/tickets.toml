@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The scribe station skill is rebuilt with skf-update-skill"
+description = "it to describe capture's hub write path, `--hub` and `--description`, the dispatcher alias and the catalog's real scope"
+verify = "it describes the hub write path, both flags, the dispatcher alias and the catalog's git-listed, not-ignored scope, against the live `--help` and the source"
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-32"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill"

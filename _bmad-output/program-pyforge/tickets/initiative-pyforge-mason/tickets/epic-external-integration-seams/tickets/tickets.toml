@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The repo's CI is consumable via workflow_call"
+description = "a thin `on: workflow_call`"
+verify = "a thin `on: workflow_call`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-the-repos-ci-is-consumable-via-workflow-call"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The air-gap distribution contract has a socket"
+description = "the contract doc (mirrored"
+verify = "the contract doc (mirrored"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-2-the-air-gap-distribution-contract-has-a-socket"

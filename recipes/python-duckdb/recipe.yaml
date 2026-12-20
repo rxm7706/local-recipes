@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: duckdb
+  version: "2.0.1"
+
+recipe:
+  name: python-${{ name|lower }}-split
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 5b3f493140e35b75298ee0fc606d98e3065e8601e64fe81b09326de7a6fd68e0
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: python-${{ name|lower }}
+    build:
+      script:
+        file: ${{ 'build-duckdb.bat' if win else 'build-duckdb.sh' if unix else '' }}
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then: python
+        - if: build_platform != target_platform
+          then: cross-python_${{ target_platform }}
+        - if: build_platform != target_platform
+          then: pybind11 >=2.6
+        - cmake >=3.29
+        - ninja
+        - ${{ stdlib('c') }}
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+      host:
+        - pybind11 >=2.6
+        - scikit-build-core >=0.11.4
+        - python
+        - pip
+        - setuptools
+        - setuptools_scm >=8
+      run:
+        - python
+    tests:
+      - python:
+          imports:
+            - duckdb
+          pip_check: true
+  - package:
+      name: ${{ name|lower }}
+    build:
+      skip: not linux64
+      noarch: generic
+    requirements:
+      run:
+        - ${{ pin_subpackage('python-duckdb', upper_bound="x.x.x") }}
+    tests:
+      - python:
+          imports:
+            - duckdb
+          pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: An Embeddable Analytical Database
+  description: |
+    DuckDB is an embedded database designed to execute analytical SQL queries
+    fast while embedded in another process. It is designed to be easy to
+    install and easy to use.
+  homepage: https://www.duckdb.org/
+  repository: https://github.com/duckdb/duckdb
+  documentation: https://duckdb.org/docs/index.html
+
+extra:
+  recipe-maintainers:
+    - jonashaag
+    - sugatoray
+    - dhirschfeld
+    - xhochy
+    - mariusvniekerk
+    - gforsyth
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-duckdb
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-duckdb
+  cfe-purls:
+    - pkg:conda/python-duckdb@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-duckdb@${{ version }}
+  cfe-upstream-repo: https://www.duckdb.org/
+  cfe-upstream-homepage: https://www.duckdb.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-duckdb-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:07:06Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.5.5 -> 2.0.1; maintainers added: rxm7706
+####

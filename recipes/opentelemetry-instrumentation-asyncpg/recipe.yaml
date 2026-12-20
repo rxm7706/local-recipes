@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-instrumentation-asyncpg
+  version: "0.67b1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/opentelemetry_instrumentation_asyncpg-${{ version }}.tar.gz
+  sha256: 21b58802b5b6388061de5509053c8af71658ee6026b2a2060af514e87bd96c1e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
+    # - opentelemetry-test-utils ==0.37b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.38b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.39b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.40b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.41b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.43b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - opentelemetry-test-utils ==0.44b0
+    # - opentelemetry-instrumentation-asyncpg
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+    # - asyncpg >=0.12.0
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.instrumentation
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: OpenTelemetry instrumentation for AsyncPG
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-asyncpg
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-asyncpg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-asyncpg
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-asyncpg@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-asyncpg@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-asyncpg
+  cfe-import-names: [opentelemetry, opentelemetry.instrumentation]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:35Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:35Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

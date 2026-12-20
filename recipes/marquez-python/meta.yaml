@@ -1,0 +1,51 @@
+{% set name = "marquez-python" %}
+{% set version = "0.50.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/marquez-python-{{ version }}.tar.gz
+  sha256: c450a56d0513f94e1769d0d3801ee96b064c0a17f0510ab0c77d034bcbc81c85
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 1
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - requests
+    - six
+    - pyrfc3339
+    - deprecation
+
+test:
+  imports:
+    - examples
+    - marquez_client
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/MarquezProject/marquez
+  dev_url: https://github.com/MarquezProject/marquez/tree/main/clients/python
+  doc_url: https://marquezproject.github.io/marquez/openapi.html
+  doc_source_url: https://github.com/MarquezProject/marquez/blob/main/docs/openapi.html
+  summary: Marquez Python Client
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706

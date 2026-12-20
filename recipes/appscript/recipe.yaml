@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: appscript
+  version: "1.5.0"
+  sha256: b2c6fc770bf822ea45529c7084bc0ee340e67ab260016b01d28e0449ec8723be
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: cfe7a48215f131c5a55c5e675ca7b70e0c92e65e71725dc11a699720d93c57dc
+  file_name: ${{ name }}-${{ version }}.tar.gz
+  patches:
+    - 0001-Drop-bad-valued-MAC_OS_X_VERSION_MIN_REQUIRED.patch
+
+build:
+  number: 0
+  skip: not osx
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+  run:
+    - python
+    - lxml >=4.7.1
+
+tests:
+  - python:
+      imports:
+        - aem
+        - appscript
+        - mactypes
+        - osax
+        - aem.ae
+      pip_check: false
+
+about:
+  license: SAX-PD
+  summary: Control AppleScriptable applications from Python.
+  description: |
+    Appscript is a user-friendly Apple event bridge that allows users to
+    control scriptable Mac OS X applications from Python, Ruby and Objective-C.
+    Appscript makes these languages serious alternatives to Apple's own
+    AppleScript language for automating your Mac.
+  homepage: http://appscript.sourceforge.net
+  repository: http://svn.code.sf.net/p/appscript/code/py-appscript/
+  documentation: https://pypi.python.org/pypi/appscript
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: appscript
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: appscript
+  cfe-purls:
+    - pkg:conda/appscript@${{ version }}?channel=conda-forge
+    - pkg:pypi/appscript@${{ version }}
+  cfe-upstream-repo: http://svn.code.sf.net/p/appscript/code/py-appscript/
+  cfe-upstream-homepage: http://appscript.sourceforge.net
+  cfe-import-names: [aem, appscript, mactypes, osax, aem.ae]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/appscript-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

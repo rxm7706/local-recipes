@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.9.2"
+
+package:
+  name: dnspython
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/dnspython/dnspython-${{ version }}.tar.gz
+  sha256: 8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.21.0
+    - uv-build
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - dns
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://www.dnspython.org
+  license: ISC
+  license_file: LICENSE
+  summary: DNS toolkit
+  description: |
+    DNS toolkit
+  documentation: https://dnspython.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+    - jan-janssen
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dnspython
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dnspython
+  cfe-purls:
+    - pkg:conda/dnspython@${{ version }}?channel=conda-forge
+    - pkg:pypi/dnspython@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://www.dnspython.org
+  cfe-import-names: [dns]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dnspython-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:31:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:51:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:31:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +uv-build -hatchling)
+####

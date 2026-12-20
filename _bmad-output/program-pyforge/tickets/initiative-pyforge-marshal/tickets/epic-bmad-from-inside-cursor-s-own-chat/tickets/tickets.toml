@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 45.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A pixi task generates `.mdc` from `SKILL.md`"
+description = "`.cursor/rules` files for the BMAD pilot pair generated from each skill's `SKILL.md`"
+verify = "the generated `.mdc` carries that skill's description and the same"
+covers = ["MARSHL-CAP-47"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "45-1-a-pixi-task-generates-mdc-from-skill-md"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A drift detector fails a stale generated `.mdc`"
+description = "CI to fail when a generated Cursor rule no longer matches its `SKILL.md`"
+verify = "it fails (findings), never a silent green"
+covers = ["MARSHL-CAP-47"]
+after = ["45.1"]
+hitl = false
+risk = "low"
+v6_key = "45-2-a-drift-detector-fails-a-stale-generated-mdc"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The pilot pair uses Task when available and HALTs when it is not"
+description = "reviewer subagents to run through the Task tool when that tool is present, and the workflow to HALT `blocked`/`no subagents` when it is not"
+verify = "the step launches a context-free Task subagent and consumes the in-turn result"
+covers = ["MARSHL-CAP-47", "MARSHL-CAP-48"]
+after = ["45.1"]
+hitl = false
+risk = "low"
+v6_key = "45-3-the-pilot-pair-uses-task-when-available-and-halts-when-it-is-not"

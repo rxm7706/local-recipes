@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-fsm-log
+  version: "6.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-fsm-log/django_fsm_log-${{ version }}.tar.gz
+  sha256: eb6511da626c1d2c8aab26ed2fab987386e2975fe30cf61104d0ff6172ed78db
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - django-fsm-2
+    - python >=${{ python_min }}
+    - django >=4.2
+    - django-appconf
+
+tests:
+  - python:
+      imports:
+        - django_fsm_log
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Logging for django-fsm
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/gizmag/django-fsm-log
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-fsm-log
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-fsm-log
+  cfe-purls:
+    - pkg:conda/django-fsm-log@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-fsm-log@${{ version }}
+  cfe-upstream-repo: https://github.com/jazzband/django-fsm-log
+  cfe-upstream-homepage: https://github.com/jazzband/django-fsm-log
+  cfe-import-names: [django_fsm_log]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-fsm-log-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-5.0.2]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-07-04T22:21:00Z
+  cfe-generated-by-version: 8.65.0
+  cfe-generated-at-datetime: 2026-07-03T04:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:30:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-07-03 punch-list full-gate pass (tracker issue -> local verification).
+####

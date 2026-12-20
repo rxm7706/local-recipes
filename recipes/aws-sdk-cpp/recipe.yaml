@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.950"
+
+package:
+  name: aws-sdk-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/aws/aws-sdk-cpp/archive/${{ version }}.tar.gz
+  sha256: bc6fbc954202f466ad757f600b6b721070f52cfb4745d33b42f227394cfe7e2f
+
+build:
+  number: 0
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - cmake >=3.5
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - ninja
+    - if: unix
+      then: make
+  host:
+    - aws-c-common >=1.0.7,<1.1.0a0
+    - aws-c-event-stream >=1.0.0,<1.1.0a0
+    - aws-crt-cpp >=0.44.7,<0.45.0a0
+    - if: not win
+      then: libcurl
+    - zlib
+  run_exports:
+    - ${{ pin_subpackage("aws-sdk-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - test.cpp
+        - CMakeLists.txt
+        - run_test${{ ".bat" if win else ".sh" }}
+    script: ./run_test${{ ".bat" if win else ".sh" }}
+    requirements:
+      run:
+        - cmake >=3.5
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ninja
+        - if: unix
+          then: make
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: C++ library that makes it easy to integrate C++ applications with AWS services
+  description: |
+    The AWS SDK for C++ provides a modern C++ (version C++ 11 or later) interface for Amazon Web Services (AWS).
+    It is meant to be performant and fully functioning with low- and high-level SDKs,
+    while minimizing dependencies and providing platform portability (Windows, OSX, Linux, and mobile).
+  homepage: https://github.com/aws/aws-sdk-cpp
+  repository: https://github.com/aws/aws-sdk-cpp
+  documentation: https://aws.amazon.com/documentation/sdk-for-cpp/
+
+extra:
+  recipe-maintainers:
+    - tkelman
+    - pitrou
+    - ihnorton
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-sdk-cpp
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-sdk-cpp
+  cfe-purls:
+    - pkg:conda/aws-sdk-cpp@${{ version }}?channel=conda-forge
+    - pkg:github/aws-sdk-cpp@${{ version }}
+  cfe-upstream-repo: https://github.com/aws/aws-sdk-cpp
+  cfe-upstream-homepage: https://github.com/aws/aws-sdk-cpp
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-sdk-cpp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:05:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

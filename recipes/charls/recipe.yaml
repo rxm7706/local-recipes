@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.4.5"
+
+package:
+  name: charls
+  version: ${{ version }}
+
+source:
+  url: https://github.com/team-charls/charls/archive/${{ version }}.tar.gz
+  sha256: b55c742ef96b5e9d63f813a75d0ba29944302abb5a6ab59756ad61fa017b1dd3
+
+build:
+  number: 0
+  script: build.sh
+  skip: win and vc<14
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - if: not win
+      then: make
+    - if: win
+      then: ninja
+  run_exports:
+    - ${{ pin_subpackage('charls', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/lib/libcharls${SHLIB_EXT}
+      - if: unix
+        then: test -f $PREFIX/include/charls/charls.h
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\charls-2-x64.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_BIN%\\charls-2-x64.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_INC%\\charls\\charls.h exit 1
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.md
+  summary: CharLS is a C++ implementation of the JPEG-LS standard for lossless and near-lossless image compression and decompression. JPEG-LS is a low-complexity image compression standard that matches JPEG 2000 compression ratios.
+  homepage: https://github.com/team-charls/charls
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: charls
+  cfe-upstream-registry: github
+  cfe-upstream-name: charls
+  cfe-purls:
+    - pkg:conda/charls@${{ version }}?channel=conda-forge
+    - pkg:github/charls@${{ version }}
+  cfe-upstream-repo: https://github.com/team-charls/charls
+  cfe-upstream-homepage: https://github.com/team-charls/charls
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/charls-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:13:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

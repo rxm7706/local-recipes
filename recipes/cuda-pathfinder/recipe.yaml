@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.10.0"
+
+package:
+  name: cuda-pathfinder
+  version: ${{ version }}
+
+source:
+  url: https://github.com/NVIDIA/cuda-python/releases/download/cuda-pathfinder-v${{ version }}/cuda-python-cuda-pathfinder-v${{ version }}.tar.gz
+  sha256: 18ed183240e0ffbf3a159448536f68c07c4ce8ad1ca8fd84ad9d5fe666a0aa37
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - cd cuda_pathfinder
+    - SETUPTOOLS_SCM_PRETEND_VERSION_FOR_CUDA_PATHFINDER=${{ version }} python -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - setuptools-scm >=8
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cuda.pathfinder
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/cuda-pathfinder/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Pathfinder for CUDA components
+  description: |
+    Pathfinder for CUDA components
+  repository: https://github.com/NVIDIA/cuda-python
+  documentation: https://nvidia.github.io/cuda-python/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/cuda-python
+    - rwgk
+    - leofang
+    - kkraus14
+    - oleksandr-pavlyk
+    - bdice
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cuda-pathfinder
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cuda-pathfinder
+  cfe-purls:
+    - pkg:conda/cuda-pathfinder@${{ version }}?channel=conda-forge
+    - pkg:pypi/cuda-pathfinder@${{ version }}
+  cfe-upstream-repo: https://github.com/NVIDIA/cuda-python
+  cfe-upstream-homepage: https://pypi.org/project/cuda-pathfinder/
+  cfe-import-names: [cuda_pathfinder]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cuda-pathfinder-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T07:22:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:22:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:12:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,700 @@
+# One [[entry]] per `### Story 117.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The steward suite runs under pytest-xdist and its serial remainder alone"
+description = "the steward suite runs under pytest-xdist and its serial remainder alone"
+verify = "the suite is green under xdist with the same collected count, the lane journals ≤ 240 s on 16 cores in a touched-scope preflight (measured 2026-10-27: ~120 s for 3056 tests under `--dist loadgroup`, 698 s before; the ≤ 70 s mark is Story 117.9's, the test-level fixes) and the `steward-test` CI job finishes ≤ 300 s on `ubuntu-latest`"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-1-the-steward-suite-runs-under-pytest-xdist-and-its-serial-remainder-alone"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A station's coverage floor is judged from its own suite's run, and coverage-gates.yml retires"
+description = "a station's coverage floor is judged from its own suite's run, and coverage-gates.yml retires"
+verify = "every touched station's suite runs once per PR and once per preflight, the floor verdict for each station is byte-identical to the two-run verdict at the story's baseline, and `coverage-gates.yml` no longer runs"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-2-a-station-s-coverage-floor-is-judged-from-its-own-suite-s-run-and-coverage-gates-yml-retires"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The preflight admits lanes longest-first by the cores they will use"
+description = "the preflight admits lanes longest-first by the cores they will use"
+verify = "on the recorded 38-lane full run every lane starts within 60 s of the slot it needs becoming free and the run's wall is within 10 % of its longest lane, with `--jobs` still the upper bound on lanes in flight and the `DOCS_SITE_TASKS` turn-taking unchanged"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-3-the-preflight-admits-lanes-longest-first-by-the-cores-they-will-use"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Each station suite runs as its package-local and live-tree halves"
+description = "each station suite runs as its package-local and live-tree halves"
+verify = "a steward-only `src/` edit runs `core-test`, `steward-test` and `steward-live-test` (plus the live jobs whose reads it touched) and no other unit suite; a planning-only edit runs live jobs only; `test_station_tests_trigger_map.py` passes with `PRESERVED` intact and its mutation tests reversed for the new shape"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-4-each-station-suite-runs-as-its-package-local-and-live-tree-halves"
+
+[[entry]]
+id = 5
+type = "story"
+title = "preflight-budget names every lane over its journal-derived budget"
+description = "preflight-budget names every lane over its journal-derived budget"
+verify = "a lane that grows past its budget is named in the next pre-push output with its median and budget, the exit code of `preflight-budget` and of the hook is unchanged by the report, and the budgets file is the one declared source"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Image builds leave the pull-request path for main and the nightly canary"
+description = "image builds leave the pull-request path for main and the nightly canary"
+verify = "a PR that touches no image input runs no image build, a `main` push still builds every image, the nightly canary builds them all, and `steward ci status` lists each surface with its trigger"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The CI workflows run what the diff touches, with pinned tools and parallel detectors"
+description = "the CI workflows run what the diff touches, with pinned tools and parallel detectors"
+verify = "the detectors job finishes ≤ 150 s, the seed oracle is `skipped` on a planning-only PR, lint-types ≤ 120 s on a warm cache, and the atlas job's Chromium step ≤ 30 s on the runner image; not taken at build (2026-10-27): a `needs: changes` gate on `scripts-suite` — its tests run the detectors over the live tree (planning, docs, skills, `src/`), so the honest gate is the whole repo, and this very PR'"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The CFE regression net leaves the pull-request path, and the PR keeps its meta suite"
+description = "the CFE regression net leaves the pull-request path, and the PR keeps its meta suite"
+verify = "a CFE PR's slowest workflow is ≤ 5 min, every `main` commit still runs the full net, and the meta suite's verdict is on the PR"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The steward suite's slowest tests shed their subprocesses, repos and sleeps"
+description = "the steward suite's slowest tests to stop paying for real `git init` repos, `pixi run` subprocesses and polling sleeps where an in-process call proves the same contract"
+verify = "the suite is green with the same collected count and `pyforge-steward-test` journals ≤ 70 s in a touched-scope preflight on 16 cores"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.1"]
+hitl = false
+risk = "low"
+v6_key = "117-9-the-steward-suite-s-slowest-tests-shed-their-subprocesses-repos-and-sleeps"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Each station suite runs as N sharded jobs whose coverage the gate merges"
+description = "each station half to run as N matrix shards sized so no shard works longer than about 45 s on four cores, with the coverage gate judging the shards' reports merged as one"
+verify = "no station job works longer than 45 s after its set-up on a four-core runner, the halves' collected counts over all shards equal the unsharded counts, the coverage verdict for a touched module is unchanged against the unsharded report, and a shared-surface PR's shard total stays under 30 jobs"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = ["117.4", "117.6", "117.8"]
+hitl = false
+risk = "low"
+v6_key = "117-10-each-station-suite-runs-as-sharded-jobs-whose-coverage-the-gate-merges"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The changes gate and the gate diffs run on shallow fetches of the PR base"
+description = "the `changes` step and every coverage-gate diff to read a shallow fetch of the PR's base sha instead of full history"
+verify = "the `changes` job finishes in ≤ 10 s, every station job's checkout is ≤ 11 s, the set of outputs `changes` emits is byte-identical to the deep-clone run on the same PR (checked on three recorded heads), and the coverage verdicts are unchanged"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = ["117.2"]
+hitl = false
+risk = "low"
+v6_key = "117-11-the-changes-gate-and-the-gate-diffs-run-on-shallow-fetches-of-the-pr-base"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The platform suite runs under xdist, its checks in a parallel job"
+description = "the platform `test` job to run its pytest-django suite under xdist with ruff, mypy and the policy suite in a parallel job"
+verify = "`test` finishes in ≤ 150 s and `checks` in ≤ 90 s on a four-core runner with the same collected count and the same verdicts; `platform-ci-local -- --test` mirrors both jobs"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-166", "STEWRD-CAP-174", "STEWRD-CAP-175", "CORE-CAP-8", "STEWRD-REQ-48"]
+after = ["117.6"]
+hitl = false
+risk = "low"
+v6_key = "117-12-the-platform-suite-runs-under-xdist-with-its-checks-in-a-parallel-job"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The herald job builds on the checkout's filesystem"
+description = "the herald job's built-site tests to keep their temp files on the checkout's filesystem"
+verify = "the built-site step sets `TMPDIR` to `runner.temp`, which sits beside the checkout"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-13-the-herald-job-builds-on-the-checkout-s-filesystem"
+
+[[entry]]
+id = 14
+type = "story"
+title = "The trigger map is derived once and the lockfile is read by the C loader"
+description = "the trigger-map derivation computed once in a run and `pixi.lock` parsed by PyYAML's C loader, once per file state"
+verify = "the module computes its derivation once in a run, `test_estate_realize.py` takes under 10 s summed, and the half runs the same tests it ran before, by count"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.4"]
+hitl = false
+risk = "low"
+v6_key = "117-14-the-trigger-map-is-derived-once-and-the-lockfile-is-read-by-the-c-loader"
+
+[[entry]]
+id = 15
+type = "story"
+title = "A fresh worktree admits lanes longest-first and an xdist lane's workers follow its expected work"
+description = "the preflight to rank lanes from the tracked budgets when its journal has no green run, and to size an xdist lane's workers by the work it is expected to do"
+verify = "on a fresh worktree the three longest lanes start in the first admission round, no xdist lane starts on fewer than `MIN_XDIST_WORKERS`, the workers of the lanes in flight never sum above the logical cores, and a full run journals each lane's workers"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.3", "117.5"]
+hitl = false
+risk = "low"
+v6_key = "117-15-a-fresh-worktree-admits-lanes-longest-first-and-an-xdist-lane-s-workers-follow-its-expected-work"
+
+[[entry]]
+id = 16
+type = "story"
+title = "The scripts-lib lane runs under xdist and builds its flag reports once"
+description = "`scripts-lib-test` to run under xdist and the flag-inventory tests to build the live reports once"
+verify = "the lane passes with the same passed and skipped counts as before, and takes under 40 s alone on 16 threads"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["103.3"]
+hitl = false
+risk = "low"
+v6_key = "117-16-the-scripts-lib-lane-runs-under-xdist-and-builds-its-flag-reports-once"
+
+[[entry]]
+id = 17
+type = "story"
+title = "A push reuses the green verdict its tree already has"
+description = "the pre-push preflight to pass at once when its journal holds a green run of the same tree at the same or a wider scope"
+verify = "it prints the run it reuses, journals a `reuse` record naming that run, and exits 0 without starting a lane"
+covers = ["STEWRD-CAP-154", "STEWRD-REQ-48"]
+after = ["66.2", "71.3"]
+hitl = false
+risk = "low"
+v6_key = "117-17-a-push-reuses-the-green-verdict-its-tree-already-has"
+
+[[entry]]
+id = 18
+type = "story"
+title = "The PR workflows write caches from main only, and the changes job fetches no file contents"
+description = "the PR workflows to stop writing caches no later run can read, and the `changes` job to stop fetching file contents it never reads"
+verify = "a PR head writes no `pixi-` or `mypy-` cache entry, and `changes` computes the same outputs as before for the same diff"
+covers = ["STEWRD-CAP-166", "STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "117.11"]
+hitl = false
+risk = "low"
+v6_key = "117-18-the-pr-workflows-write-caches-from-main-only-and-the-changes-job-fetches-no-file-contents"
+
+[[entry]]
+id = 19
+type = "story"
+title = "Every preflight lane writes bytecode, whatever its caller says"
+description = "every lane to write bytecode even when the session that starts it says not to"
+verify = "a lane writes bytecode beside its sources, into gitignored `__pycache__/` directories, as it does from the operator's terminal, and its next run reads it"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.15"]
+hitl = false
+risk = "low"
+v6_key = "117-19-every-preflight-lane-writes-bytecode-whatever-its-caller-says"
+
+[[entry]]
+id = 20
+type = "story"
+title = "The platform-ci-local concurrency tests start the second run when the first holds the lock"
+description = "the overlap tests of `platform-ci-local` to start their second run on the first run's state, not on a clock"
+verify = "each test asserts what it asserted, and the three take under 40 s together alone"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["63.7", "101.1"]
+hitl = false
+risk = "low"
+v6_key = "117-20-the-platform-ci-local-concurrency-tests-start-the-second-run-when-the-first-holds-the-lock"
+
+[[entry]]
+id = 21
+type = "story"
+title = "The longest PR jobs run as parallel shards and jobs"
+description = "the jobs that bound a PR's CI to run as parallel shards and jobs"
+verify = "a PR that runs every workflow finishes in under 150 s and no job of a warm PR runs longer than 120 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "117.18", "117.20"]
+hitl = false
+risk = "low"
+v6_key = "117-21-the-longest-pr-jobs-run-as-parallel-shards-and-jobs"
+notes = ["needs: herald:59.1"]
+
+[[entry]]
+id = 22
+type = "story"
+title = "The docs-site slot holds the cores its widest lane will take, and that lane goes first"
+description = "the docs-site slot to hold the cores its widest lane will take, and that lane to run first after the install"
+verify = "herald's live half starts on that share when the install ends and no longer ends the run"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.15"]
+hitl = false
+risk = "low"
+v6_key = "117-22-the-docs-site-slot-holds-the-cores-its-widest-lane-will-take-and-that-lane-goes-first"
+notes = ["needs: herald:59.1"]
+
+[[entry]]
+id = 23
+type = "story"
+title = "Platform CI's test job runs as three shards"
+description = "Platform CI's test job to run as three shards, as the station suites do"
+verify = "every test still runs in exactly one shard and the longest shard ends before 120 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "117.12", "117.21"]
+hitl = false
+risk = "low"
+v6_key = "117-23-platform-ci-s-test-job-runs-as-three-shards"
+
+[[entry]]
+id = 24
+type = "story"
+title = "A new workspace starts with the mypy caches of the last one"
+description = "the first preflight of a new worktree to find mypy's caches warm"
+verify = "clean first copies the worktree's mypy caches into the checkout it runs from, and start copies that checkout's caches into the new worktree"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["13.1", "117.3"]
+hitl = false
+risk = "low"
+v6_key = "117-24-a-new-workspace-starts-with-the-mypy-caches-of-the-last-one"
+
+[[entry]]
+id = 25
+type = "story"
+title = "The live halves' shard durations hold the ids CI looks up"
+description = "each live half's CI shards to take about the same time"
+verify = "every test of a lane finds its own duration on CI, and the shards of each lane take about the same time"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "117.14", "117.21"]
+hitl = false
+risk = "low"
+v6_key = "117-25-the-live-halves-shard-durations-hold-the-ids-ci-looks-up"
+
+[[entry]]
+id = 26
+type = "story"
+title = "The workers of one run share the trigger-map derivation"
+description = "the trigger-map module's derivation of every job's reads shared by the run's xdist workers"
+verify = "the module needs no xdist group, its tests spread over the workers, and every worker reads the same derivation"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.14", "124.2"]
+hitl = false
+risk = "low"
+v6_key = "117-26-the-workers-of-one-run-share-the-trigger-map-derivation"
+
+[[entry]]
+id = 27
+type = "story"
+title = "Each station's coverage gate runs on the runner's Python"
+description = "each gate job to run the gate script on Python 3.14 set up by `actions/setup-python`, not inside the station's pixi environment"
+verify = "each gate reads the same reports, judges the same floors and exits as before, with no `setup-pixi` step"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "124.2"]
+hitl = false
+risk = "low"
+v6_key = "117-27-each-station-s-coverage-gate-runs-on-the-runner-s-python"
+
+[[entry]]
+id = 28
+type = "story"
+title = "Atlas's live half runs as two shards"
+description = "it to run as two pytest-split shards like steward's"
+verify = "every live test runs in exactly one shard, no shard's run is left empty, and `atlas-gate` merges both shards' reports with the package half's"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.10", "117.25"]
+hitl = false
+risk = "low"
+v6_key = "117-28-atlas-s-live-half-runs-as-two-shards"
+
+[[entry]]
+id = 29
+type = "story"
+title = "Lint and types restores mypy caches from an older lock"
+description = "Lint and types to start mypy from main's cache even when the lock changed"
+verify = "such a PR's mypy starts warm, and mypy re-checks every module against its source's hash"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.24"]
+hitl = false
+risk = "low"
+v6_key = "117-29-lint-and-types-restores-mypy-caches-from-an-older-lock"
+
+[[entry]]
+id = 30
+type = "story"
+title = "The preflight runs doctor's CPU speed-budget test with no other lane"
+description = "that test to run once every other lane has finished"
+verify = "the lane runs its command's segments before the last `&&` beside the other lanes, and its last segment only once no other lane is in flight or ready to start, and no lane starts while that segment runs; a lane whose earlier segment fails never runs its last, as `&&` would not"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.3"]
+hitl = false
+risk = "low"
+v6_key = "117-30-the-preflight-runs-doctor-s-cpu-speed-budget-test-with-no-other-lane"
+
+[[entry]]
+id = 31
+type = "story"
+title = "Platform CI's services read healthy within seconds of starting"
+description = "PostgreSQL and Redis probed every second while they start"
+verify = "Docker probes each service every second while it starts, and the runner reads it healthy within seconds; a container that becomes ready 3 s after start reads healthy after 3.3 s, against 10.5 s before"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.23"]
+hitl = false
+risk = "low"
+v6_key = "117-31-platform-ci-s-services-read-healthy-within-seconds-of-starting"
+
+[[entry]]
+id = 32
+type = "story"
+title = "CI environments carry the headless Chromium they launch, not the full one"
+description = "the CI environments to carry only the browser their tests launch"
+verify = "the four environments shrink (2,198 to 1,753 MB, 2,530 to 2,046 MB, 1,537 to 1,124 MB and 1,087 to 407 MB), Chromium launches from the headless shell in the first three, and the lock change only removes records"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["131.1"]
+hitl = false
+risk = "low"
+v6_key = "117-32-ci-environments-carry-the-headless-chromium-they-launch-not-the-full-one"
+
+[[entry]]
+id = 33
+type = "story"
+title = "Herald's live half runs as four shards"
+description = "herald's live half split four ways on CI"
+verify = "by the runner's own test times each shard holds at most about 150 s of tests and no xdist group more than 40 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.21"]
+hitl = false
+risk = "low"
+v6_key = "117-33-herald-s-live-half-runs-as-four-shards"
+notes = ["needs: herald:63.1"]
+
+[[entry]]
+id = 34
+type = "story"
+title = "Marshal's suite splits by the durations its tests take now"
+description = "marshal's durations file to hold the time each test takes now"
+verify = "its split gives each shard about 59.5 s of work, and the four groups hold the 13,791 collected tests, each once"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["136.7"]
+hitl = false
+risk = "low"
+v6_key = "117-34-marshal-s-suite-splits-by-the-durations-its-tests-take-now"
+
+[[entry]]
+id = 35
+type = "story"
+title = "The sharded suites split by the runner's own times"
+description = "the durations files written from the times the CI runner takes"
+verify = "split in collection order as `duration_based_chunks` does, and scored by the runner's times, each suite's heaviest shard is lighter: marshal 75 to 54 s, steward's live half 121 to 106 s, its package half 58 to 52 s, atlas 49 to 43 s, atlas's live half 41 to 33 s, marshal's live half 34 to 21 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.34"]
+hitl = false
+risk = "low"
+v6_key = "117-35-the-sharded-suites-split-by-the-runner-s-own-times"
+
+[[entry]]
+id = 36
+type = "story"
+title = "The CI-surface check parses each workflow once, and the flag inventory's tests share one live run"
+description = "the CI-surface check to stop re-parsing the same workflow files, and the flag inventory's live tests to build the reports once"
+verify = "the check runs in 0.17 s and its var uses, offline findings, check output and dry-run render are byte-identical to before; `test_ci_surface_gates.py` runs in 2.3 s and `test_flag_inventory.py` in 10.3 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.35"]
+hitl = false
+risk = "low"
+v6_key = "117-36-the-ci-surface-check-parses-each-workflow-once-and-the-flag-inventory-s-tests-share-one-live-run"
+
+[[entry]]
+id = 37
+type = "story"
+title = "The session hook's tests run it in-process"
+description = "the session hook's tests to run the hook without starting an interpreter for each call"
+verify = "the file runs in 24.1 s serially, where it ran in 62.2 s, and every existing test keeps its result"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.36"]
+hitl = false
+risk = "low"
+v6_key = "117-37-the-session-hook-s-tests-run-it-in-process"
+
+[[entry]]
+id = 38
+type = "story"
+title = "Warden's package half runs as two shards"
+description = "`warden-test` split in two as the other station suites are"
+verify = "scored by the runner's times each shard holds about 54 s of the suite's 108 summed seconds, and the gate merges both reports with the live half's"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.35"]
+hitl = false
+risk = "low"
+v6_key = "117-38-warden-s-package-half-runs-as-two-shards"
+
+[[entry]]
+id = 39
+type = "story"
+title = "The image builds delete the runner's toolchains only when the disk is short"
+description = "the guild and platform image builds to skip deleting the runner's toolchains when the disk already has room"
+verify = "a runner with room skips the deletion, and a short one deletes as before and never has less space than the step gave"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-39-the-image-builds-delete-the-runner-s-toolchains-only-when-the-disk-is-short"
+
+[[entry]]
+id = 40
+type = "story"
+title = "Platform CI's opt-in jobs run on a dispatch only when its inputs ask"
+description = "the opt-in portability and air-gap jobs, and the image build they share, to honour their dispatch inputs"
+verify = "a dispatch runs each job only when its input asks, and a push or pull request evaluates each condition exactly as before"
+covers = ["STEWRD-CAP-166", "STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.39"]
+hitl = false
+risk = "low"
+v6_key = "117-40-platform-ci-s-opt-in-jobs-run-on-a-dispatch-only-when-its-inputs-ask"
+
+[[entry]]
+id = 41
+type = "story"
+title = "A crowded station-tests run gives eight suites one shard fewer"
+description = "the station tests to start no more jobs than fit beside the other workflows' under the account's 40-job limit"
+verify = "a run that would start more than 29 test jobs starts 29: `doctor-live-test`, `herald-test`, `marshal-live-test`, `steward-test` and `warden-test` run as one job each, and `herald-live-test`, `marshal-test` and `steward-live-test` as three, each estimated at 103 s or less from the runner's step times"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.35"]
+hitl = false
+risk = "low"
+v6_key = "117-41-a-crowded-station-tests-run-gives-eight-suites-one-shard-fewer"
+
+[[entry]]
+id = 42
+type = "story"
+title = "The kedro catalog check runs once, on atlas's shorter live shard"
+description = "`kedro-catalog-check` to run once rather than in each of its three shards"
+verify = "the check runs once per run, on a shard with room for it, and `atlas-test`'s shards end 7 s sooner"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.41"]
+hitl = false
+risk = "low"
+v6_key = "117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-shard"
+
+[[entry]]
+id = 43
+type = "story"
+title = "Platform CI's test job restores the warden environment from the pixi cache"
+description = "the warden environment the golden-path tests run to be installed with the test environment, from the pixi cache"
+verify = "the fixture's `pixi install` finds the environment installed and returns at once"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-43-platform-ci-s-test-job-restores-the-warden-environment-from-the-pixi-cache"
+
+[[entry]]
+id = 44
+type = "story"
+title = "The docker builds whose images are never pushed keep their layers uncompressed"
+description = "the docker image builds whose images are only run on the runner to store their layers uncompressed"
+verify = "each image is tagged and run exactly as before, and its export takes a fraction of the time"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.39"]
+hitl = false
+risk = "low"
+v6_key = "117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-layers-uncompressed"
+
+[[entry]]
+id = 45
+type = "story"
+title = "Scribe's live half runs on every team-memory edit"
+description = "scribe's live half to run whenever any file under `.claude/memory/` changes"
+verify = "a change to any record, hub or `MEMORY.md` fires scribe's live half"
+covers = ["STEWRD-CAP-175", "SCRIBE-CAP-36", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-45-scribe-s-live-half-runs-on-every-team-memory-edit"
+
+[[entry]]
+id = 46
+type = "story"
+title = "The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass"
+description = "the golden-path promotion to build and scan while the `container` smokes run, not after them"
+verify = "the deploy's artifact still exists only on a run whose smokes passed, and the promotion's builds overlap the smokes"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.44"]
+hitl = false
+risk = "low"
+v6_key = "117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass"
+
+[[entry]]
+id = 47
+type = "story"
+title = "The golden-path promotion builds its three images at once"
+description = "the promotion's three docker builds to run side by side"
+verify = "the images, their names and their IDs are built exactly as before, and the step ends when the longest build ends"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.46"]
+hitl = false
+risk = "low"
+v6_key = "117-47-the-golden-path-promotion-builds-its-three-images-at-once"
+
+[[entry]]
+id = 48
+type = "story"
+title = "A green full preflight answers for every job that runs only on main"
+description = "each CI job that runs only on the push to main to have a local twin the preflight runs, or a written reason it cannot"
+verify = "a diff the push to main would run the full net for (a CFE script, `pixi.toml`, `pixi.lock`) runs `test-ci` locally, a diff it would not leaves it out, and a meta-test reds a main-only job with neither a twin some lane runs nor a waiver, an unmarked main-only job, and a mark the workflow does not bear out"
+covers = ["STEWRD-CAP-159", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main"
+
+[[entry]]
+id = 49
+type = "story"
+title = "A full preflight reuses a lane's green verdict from the run its commit descends from"
+description = "a full preflight to reuse each lane's green verdict from the newest full run its commit descends from, when that run was green and CI's own rules would not run that lane for the change since"
+verify = "each lane this run selects that the diff since does not select, and that ran green in that run, is reused and not run; the journal records it as `reused` with its source run, which a whole-tree reuse (117.17) counts as passed; and the receipt reads `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 136 characters with three-digit counts"
+covers = ["STEWRD-CAP-159", "STEWRD-REQ-48"]
+after = ["117.17", "157.3"]
+hitl = false
+risk = "low"
+v6_key = "117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from"
+
+[[entry]]
+id = 50
+type = "story"
+title = "Every pytest preflight lane is measured for test-level reuse"
+description = "each test of every pytest preflight lane to record what it reads in one run, and twenty past pairs of commits replayed against those records"
+verify = "the story spec reports, per lane, per pair and in total, the follow-up lane work and what test-level reuse would leave (each measured lane leaving its weight times its rerun and outside-test time over its total time, each unmeasured lane its whole weight), the recording overhead, and the counts the recorder cannot see"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse"
+
+[[entry]]
+id = 51
+type = "story"
+title = "The heaviest preflight lanes rerun only the tests a change can reach"
+description = "the lanes a follow-up commit runs to rerun only the tests whose recorded reads the change since meets"
+verify = "the follow-up run's lane work falls by at least the share 117.50 projected, less a tolerance its story spec states, measured on the same pairs"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.49", "117.50"]
+hitl = false
+risk = "low"
+v6_key = "117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach"
+
+[[entry]]
+id = 52
+type = "story"
+title = "Steward's two slowest test modules make what they share once per run"
+description = "the trigger-map derivation computed once per run, and each prove-row scenario's git history built once per run"
+verify = "the trigger-map module computes the derivation once in a run on eight workers, the prove-row module's summed test time falls by at least a quarter (or its spec records why not and the story stops at the measurement), and each half's median of three runs takes less CPU than the profile and a wall within 10% of it"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["98.1", "157.1", "157.2"]
+hitl = false
+risk = "low"
+v6_key = "117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run"
+
+[[entry]]
+id = 53
+type = "story"
+title = "The FILE flag provider is ready when it is set, with no polling wait"
+description = "`configure_file_provider` to register its provider synchronously instead of polling until it is ready"
+verify = "it returns with the provider READY without sleeping; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median longer by more than 10% and 2 s"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait"
+
+[[entry]]
+id = 54
+type = "story"
+title = "The preflight budget rows match the lanes a full run runs"
+description = "every row of `docs/governance/preflight-budgets.toml` to name a lane a full run runs, and every such lane to have a row"
+verify = "a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run is missing from either table; it fails on main's file, naming the five keys"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.15", "117.48", "153.2", "157.2"]
+hitl = false
+risk = "low"
+v6_key = "117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs"
+
+[[entry]]
+id = 55
+type = "story"
+title = "The subprocesses the heaviest preflight lanes' tests start are profiled"
+description = "every subprocess the six heaviest lanes' tests start recorded with its command, its CPU and the test that started it"
+verify = "the story spec reports, per lane and per spawner category (`pixi`, `python` by module or script, `git`, `node`, `docker`, shell, other), the subprocesses' CPU, counts and shares, nested test runs and unknown-CPU children on their own lines, the fifteen tests and commands that use the most, and how each lane's recorded CPU splits into test processes, subprocesses and the unattributed rest"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.50"]
+hitl = false
+risk = "low"
+v6_key = "117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled"
+
+[[entry]]
+id = 56
+type = "story"
+title = "The hook's receipt, push and tool tests run the hook in-process"
+description = "the hook tests that run `pre-shell.py` once per payload in a fresh interpreter to run it in-process, as the rest of the file does"
+verify = "each payload's verdict, reason, exit code and crash check is the one a real interpreter gives, held by the parity test for every roster rule and payload shape those tests judge, and `_hook_child` starts no `pre-shell.py` process"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.37", "117.55", "157.3"]
+hitl = false
+risk = "low"
+v6_key = "117-56-the-hook-s-receipt-push-and-tool-tests-run-the-hook-in-process"
+
+[[entry]]
+id = 57
+type = "story"
+title = "The preflight's tests fix the core count they run on"
+description = "every preflight test whose verdict depends on how many lanes run at once to pass a fixed core count"
+verify = "`taskset -c 0` and `taskset -c 0,1` runs of `pytest src/shared/packages/pyforge-steward/tests/unit -k preflight` in `-e pyforge-steward` report no failure, where they reported fifteen and four, and at one core the two others run their stop and interrupt paths in under a second"
+covers = ["STEWRD-CAP-175", "STEWRD-REQ-48"]
+after = ["117.3"]
+hitl = false
+risk = "low"
+v6_key = "117-57-the-preflight-s-tests-fix-the-core-count-they-run-on"
+
+[[entry]]
+id = 58
+type = "story"
+title = "The pre-push hook reuses a green verdict whenever the tree and environments match, and the journal names the digest's inputs"
+description = "the pre-push preflight to reuse the green verdict a matching tree already has, and the preflight journal to record which inputs make the environment digest, so a reuse miss can be explained\n\nAs the operator who paid a full rerun on 2026-12-17 because the environment digest differed and the journal keeps only the digest,\nI want the journal to name the digest's inputs and the reuse to hold when they match,\nSo that a push after a green run never pays a second full run for nothing.\n\n**Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** STEWRD-CAP-154 (a push reuses the green verdict its tree already has); no AD moves\n**Flag:** none (type chore)\n**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (the reuse rule, about 484-530, and the journal record), `scripts/pre_push_preflight.sh` if the hook passes anything, and their tests\n**Given** measured in the churn options report and its Fable pass (2026-12-17, the lead's wave-2 notes, outside the repository): reuse needs an identical clean tree, HEAD, base, environment digest and day within 30 minutes; it fired 2 of 3 times on 2026-12-17, and the miss (14:32Z, 486 s) had a different environment digest that the journal cannot explain because it keeps the digest only\n**When** the journal records the names (and values or hashes) of the digest's inputs, and the digest leaves out any input that does not change what a lane runs\n**Then** a test plants two runs whose only difference is an input outside the digest and shows the second push reuses the first's verdict (red on today's code if the input is in the digest), and a planted real difference still forces a run; a miss names the differing input in the journal\n**And** the reuse window and the receipt are unchanged\n**Status:** backlog (minted on 2026-12-17 by the lead session from the operator's churn rulings (cn) 'Full 50% set', (co) 'Yes, base-qualified receipt (Recommended)' and (cp) 'Yes, drop the map stamp (Recommended)'; not released: only the operator releases a Story of the move)"
+verify = "a test plants two runs whose only difference is an input outside the digest and shows the second push reuses the first's verdict (red on today's code if the input is in the digest), and a planted real difference still forces a run; a miss names the differing input in the journal"
+covers = ["STEWRD-CAP-154"]
+after = []
+hitl = false
+risk = "low"
+notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]

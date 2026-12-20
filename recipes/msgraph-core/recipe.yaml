@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.5.2"
+
+package:
+  name: msgraph-core
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/msgraph-core/msgraph_core-${{ version }}.tar.gz
+  sha256: 8ce6a4ffa76d0b4801c2b20df872dd85d4d925b8eceb9809e08d21daba3762cf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=65.5.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - microsoft-kiota-abstractions <2.0.0,>=1.11.6
+    - microsoft-kiota-authentication-azure <2.0.0,>=1.11.6
+    - microsoft-kiota-http <2.0.0,>=1.11.6
+    - httpx >=0.23.0
+
+    - h2
+tests:
+  - python:
+      imports:
+        - msgraph_core
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/microsoftgraph/msgraph-sdk-python-core#readme
+  license: MIT
+  license_file: LICENSE
+  summary: Core component of the Microsoft Graph Python SDK
+  description: |
+    Core component of the Microsoft Graph Python SDK
+  documentation: https://github.com/microsoftgraph/msgraph-sdk-python-core/docs
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: msgraph-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: msgraph-core
+  cfe-purls:
+    - pkg:conda/msgraph-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/msgraph-core@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/microsoftgraph/msgraph-sdk-python-core#readme
+  cfe-import-names: [msgraph_core]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/msgraph-core-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:35:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:15:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:53:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +h2)
+####

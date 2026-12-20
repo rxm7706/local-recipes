@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "9.9.1"
+
+package:
+  name: proj
+  version: ${{ version }}
+
+source:
+  url: https://download.osgeo.org/proj/proj-${{ version }}.tar.gz
+  sha256: 26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6
+  patches:
+    - 0001-define_OLD_BUGGY_REMQUO.patch
+    - 0002-sqlite-3.53.0-regression.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - cmake
+    - if: not win
+      then: make
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - if: build_platform != target_platform
+      then: sqlite
+    - pytest
+    - pyyaml
+  host:
+    - sqlite
+    - libtiff
+    - libcurl
+  run:
+    - sqlite
+    - libtiff
+    - libcurl
+  run_exports:
+    - ${{ pin_subpackage('proj', upper_bound='x.x') }}
+  run_constraints:
+    - proj4 ==999999999999
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f ${PREFIX}/lib/libproj${SHLIB_EXT}
+          - test ! -f ${PREFIX}/lib/libproj.a
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\proj.lib exit 1
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Cartographic Projections and Coordinate Transformations Library
+  homepage: https://proj.org/
+
+extra:
+  recipe-maintainers:
+    - hobu
+    - msarahan
+    - mwtoews
+    - ocefpaf
+    - pelson
+    - snowman2
+    - xylar
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: proj.4
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: proj.4
+  cfe-purls:
+    - pkg:conda/proj.4@${{ version }}?channel=conda-forge
+    - pkg:pypi/proj.4@${{ version }}
+  cfe-upstream-repo: https://proj.org/
+  cfe-upstream-homepage: https://proj.org/
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/proj.4-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:40:14Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:03:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 9.8.1 -> 9.9.1; maintainers added: rxm7706
+####

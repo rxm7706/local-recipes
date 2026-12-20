@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.4.0"
+
+package:
+  name: termcolor
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/termcolor/termcolor-${{ version }}.tar.gz
+  sha256: 06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs
+    - hatchling >=1.27
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - termcolor
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/termcolor/termcolor
+  license: MIT
+  summary: ANSI color formatting for output in terminal
+  description: |
+    ANSI color formatting for output in terminal
+  repository: https://github.com/termcolor/termcolor
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - ocefpaf
+    - k-dominik
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: termcolor
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: termcolor
+  cfe-purls:
+    - pkg:conda/termcolor@${{ version }}?channel=conda-forge
+    - pkg:pypi/termcolor@${{ version }}
+  cfe-upstream-repo: https://github.com/termcolor/termcolor
+  cfe-upstream-homepage: https://github.com/termcolor/termcolor
+  cfe-import-names: [termcolor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/termcolor-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.3.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T07:36:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:26:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:33:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 3.3.0 -> 3.4.0; maintainers added: rxm7706
+####

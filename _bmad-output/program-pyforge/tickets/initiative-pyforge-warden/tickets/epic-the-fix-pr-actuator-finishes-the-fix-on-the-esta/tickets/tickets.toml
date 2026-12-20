@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The actuator resolves the lowest OSV-fixed release the estate's solver accepts"
+description = "the candidates are every `ECOSYSTEM`/`SEMVER` `fixed` event of the matching `affected[]` entry at or above the current version, ascending, and the target is the first the solver seam accepts (a fixture solver that refuses 1.2.3 yields 1.3.0)"
+verify = "the candidates are every `ECOSYSTEM`/`SEMVER` `fixed` event of the matching `affected[]` entry at or above the current version, ascending, and the target is the first the solver seam accepts (a fixture solver that refuses 1.2.3 yields 1.3.0)"
+covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-the-actuator-resolves-the-lowest-osv-fixed-release-the-estate-s-solver-accepts"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The actuator edits the manifest and re-solves the lock in a throwaway copy"
+description = "it copies the repo into a `mkdtemp` (`0700`) directory, edits only the declaring requirement to the target floor, and re-solves the lock there when the repo has one"
+verify = "it copies the repo into a `mkdtemp` (`0700`) directory, edits only the declaring requirement to the target floor, and re-solves the lock there when the repo has one"
+covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "14-2-the-actuator-edits-the-manifest-and-re-solves-the-lock-in-a-throwaway-copy"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The actuator opens the fix as a draft PR on an estate repo"
+description = "the diff arrives as one commit on a `warden/fix/` branch behind a draft PR, through the Git Data endpoints only"
+verify = "the diff arrives as one commit on a `warden/fix/` branch behind a draft PR, through the Git Data endpoints only"
+covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
+after = ["14.2"]
+hitl = false
+risk = "low"
+v6_key = "14-3-the-actuator-opens-the-fix-as-a-draft-pr-on-an-estate-repo"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The default solver shares the manifest edit path and is bounded"
+description = "the default pixi-lock solver to probe each candidate through the same manifest edit the fix makes, under a candidate cap and a total budget, and under the workspace's own pixi"
+verify = "it edits its copy through `manifest_edit.edit_requirement_to_floor` (the path `prepare_manifest_fix` uses), so every form is probed rather than rejected; the edit keeps the quotes before a trailing comment and keeps the file's final newline, or its absence, and the result parses as TOML"
+covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-4-the-default-solver-shares-the-manifest-edit-path-and-is-bounded"

@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "5.0.0"
+
+package:
+  name: arize-phoenix-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/arize-phoenix-client/arize_phoenix_client-${{ version }}.tar.gz
+  sha256: 0ea3b4781e6344ad613bbefa9e173a1df4a6eaaff9457fbaf1ce0fbd248ada6d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - httpx
+    - openinference-instrumentation >=0.1.20
+    - openinference-semantic-conventions
+    - opentelemetry-exporter-otlp
+    - opentelemetry-sdk
+    - tqdm
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - phoenix.client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/arize-phoenix-client/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: LLM Observability
+  description: |
+    LLM Observability
+  repository: https://github.com/Arize-ai/phoenix
+  documentation: https://arize.com/docs/phoenix/
+
+extra:
+  recipe-maintainers:
+    - RogerHYang
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: arize-phoenix-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: arize-phoenix-client
+  cfe-purls:
+    - pkg:conda/arize-phoenix-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/arize-phoenix-client@${{ version }}
+  cfe-upstream-repo: https://github.com/Arize-ai/phoenix
+  cfe-upstream-homepage: https://pypi.org/project/arize-phoenix-client/
+  cfe-import-names: [phoenix.client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/arize-phoenix-client-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.2.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:35:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:57:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T00:35:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 3.2.0 -> 5.0.0; maintainers added: rxm7706
+####

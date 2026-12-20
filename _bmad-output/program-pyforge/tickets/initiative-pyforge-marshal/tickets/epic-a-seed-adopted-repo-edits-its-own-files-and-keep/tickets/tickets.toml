@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 97.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Seed accept records an intended edit, and repo-owned files leave the guard"
+description = "a journaled `marshal seed accept <id>` that re-records a claimed file I meant to change, the repo's own files out of the hash guard, and remedies that name the verb that really accepts an edit"
+verify = "`marshal seed accept <artifact-id>[#<region>]` (dry run by default, `--apply`, a required `--reason`) re-hashes what is on disk with `seed.detect.hashes.hash_content`. It writes only `.marshal/seed-state.yml`, only through `seed.state.store.write_state`, and records the acceptance in the same write: an optional `acceptances` list with id, region, path, previous and accepted hash, UTC time, git com"
+covers = ["MARSHL-CAP-12", "MARSHL-REQ-108", "MARSHL-REQ-123", "MARSHL-REQ-124", "MARSHL-REQ-126"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "97-1-seed-accept-records-an-intended-edit-and-repo-owned-files-leave-the-guard"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A seed update dry run on an adopted repo plans only real changes"
+description = "`seed update` to scope the manifest the way `adopt` does and to plan an action only where the result would differ from what is on disk"
+verify = "it scopes the manifest through the same function `adopt` uses, and `seed update --project` resolves the slug and loop-home placement the way `adopt` does. The wholesale pass plans an action only when the regenerated content differs from what is on disk. An artifact with no packaged payload gets no action and is named in `plan.skipped` with that reason. A dry run on this repo and on a fresh clone o"
+covers = ["MARSHL-CAP-15", "MARSHL-REQ-116", "MARSHL-REQ-120", "MARSHL-REQ-121", "MARSHL-REQ-123"]
+after = ["97.1"]
+hitl = false
+risk = "low"
+v6_key = "97-2-a-seed-update-dry-run-on-an-adopted-repo-plans-only-real-changes"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.56.0"
+
+package:
+  name: openlineage-python
+  version: ${{ version }}
+
+source:
+  url: https://github.com/OpenLineage/OpenLineage/archive/refs/tags/${{ version }}.tar.gz
+  sha256: ea096eee2e99e51410dcc034032b0c380a54392cb69aa84589d9d76516c84807
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - cd client/python
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - ol-generate-code = openlineage.client.generator.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.9.4,<0.13.0
+  run:
+    - python >=${{ python_min }},<4.0
+    - attrs >=20.0
+    - python-dateutil >=2.8.2
+    - pyyaml >=5.4
+    - requests >=2.32.4
+    - httpx2 >=2.12.0
+    - packaging >=21.0
+
+tests:
+  - python:
+      imports:
+        - openlineage.client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/openlineage-python/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: OpenLineage Python Client
+  description: |
+    OpenLineage Python Client
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - millsks
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openlineage-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openlineage-python
+  cfe-purls:
+    - pkg:conda/openlineage-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/openlineage-python@${{ version }}
+  cfe-upstream-repo: https://github.com/OpenLineage/OpenLineage
+  cfe-upstream-homepage: https://pypi.org/project/openlineage-python/
+  cfe-import-names: [openlineage.client]
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openlineage-python-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T21:31:08Z
+  cfe-generated-by-version: 8.99.9
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T05:49:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: mirror feedstock github source (G54); was pypi wheel
+#    # 2026-10-10 Story 25.8: templated wheel source.url on ${{ version }} (AC 2)
+#    # 2026-11-05 refresh_wave B-W19-na: refreshed 1.53.0 -> 1.55.0
+####

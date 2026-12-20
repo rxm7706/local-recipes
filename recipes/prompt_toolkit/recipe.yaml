@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "3.0.53"
+
+package:
+  name: prompt_toolkit
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/prompt_toolkit/prompt_toolkit-${{ version }}.tar.gz
+  sha256: 9ec8a0ad96d5c56148b3f914aa79c1564c3fde5d2e6b876e7bc327e353cf8fa6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=68
+  run:
+    - python >=${{ python_min }}
+    - wcwidth >=0.1.4
+
+tests:
+  - python:
+      imports:
+        - prompt_toolkit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/prompt-toolkit/python-prompt-toolkit
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Library for building powerful interactive command lines in Python
+  description: |
+    Library for building powerful interactive command lines in Python
+  documentation: https://python-prompt-toolkit.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - ocefpaf
+    - scopatz
+    - asmeurer
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: prompt_toolkit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: prompt-toolkit
+  cfe-purls:
+    - pkg:conda/prompt_toolkit@${{ version }}?channel=conda-forge
+    - pkg:pypi/prompt-toolkit@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/prompt-toolkit/python-prompt-toolkit
+  cfe-import-names: [prompt_toolkit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/prompt_toolkit-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:17:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:17:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:35:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

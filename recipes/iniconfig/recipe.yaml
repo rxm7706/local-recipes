@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.1"
+
+package:
+  name: iniconfig
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/iniconfig/iniconfig-${{ version }}.tar.gz
+  sha256: 67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=8
+    - hatch-vcs
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - iniconfig
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/iniconfig
+  license: MIT
+  license_file: LICENSE
+  summary: brain-dead simple config-ini parsing
+  description: |
+    brain-dead simple config-ini parsing
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: iniconfig
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: iniconfig
+  cfe-purls:
+    - pkg:conda/iniconfig@${{ version }}?channel=conda-forge
+    - pkg:pypi/iniconfig@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/iniconfig
+  cfe-import-names: [iniconfig]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/iniconfig-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.3.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:37:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:55:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:20:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-vcs +hatchling -setuptools -setuptools-scm)
+####

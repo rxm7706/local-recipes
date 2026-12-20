@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Three docs skills are scribe-wielded"
+description = "one `audit-file-refs` pass runs against `docs/reference/` and its findings land as a scribe capture, the register names scribe as sole wielder for all three, and CLAUDE.md is untouched"
+verify = "one `audit-file-refs` pass runs against `docs/reference/` and its findings land as a scribe capture, the register names scribe as sole wielder for all three, and CLAUDE.md is untouched"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-three-docs-skills-are-scribe-wielded"

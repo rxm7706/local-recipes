@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version_hex: "0x03090000"
+  version: 3.9
+
+recipe:
+  name: python-abi3-split
+  version: ${{ version }}
+
+build:
+  number: 3
+
+outputs:
+  - package:
+      name: python-abi3
+    build:
+      noarch: generic
+      script:
+        env:
+          PY_LIMITED_API: ${{ version_hex }}
+    requirements:
+      build:
+        - if: unix
+          then: sed
+        - if: win
+          then: m2-sed
+      host:
+      run:
+        - python 3.9.*
+        - _python_abi3_support
+        - if: unix
+          then: __unix
+        - if: win
+          then: __win
+      run_exports:
+        - _python_abi3_support 1.*
+        - cpython >=${{ version }}
+    tests:
+      - script:
+          - "echo \"hello world!\""
+  - package:
+      name: _python_abi3_support
+      version: 1.0
+    build:
+      noarch: generic
+    requirements:
+      run:
+        - cpython
+        - python-gil
+    tests:
+      - script:
+          - "echo \"hello world!\""
+
+about:
+  summary: Support Python ABI3 packages on conda
+  description: |
+    python-abi3 package can be used for supporting ABI3 packages on
+    conda-forge. ABI3 supports building a C extension for one specific
+    CPython version and make it work on any later version.
+    (freethreading is not supported)
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/conda-forge/python-abi3-feedstock
+
+extra:
+  feedstock-name: python-abi3
+  recipe-maintainers:
+    - isuruf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-abi3-split
+  cfe-upstream-registry: generic
+  cfe-upstream-name: python-abi3-split
+  cfe-purls:
+    - pkg:conda/python-abi3-split@${{ version }}?channel=conda-forge
+    - pkg:generic/python-abi3-split@${{ version }}
+  cfe-upstream-repo: https://github.com/conda-forge/python-abi3-feedstock
+  cfe-upstream-homepage: https://github.com/conda-forge/python-abi3-feedstock
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-abi3-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:08:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

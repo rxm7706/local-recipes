@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: zstandard
+  version: 0.26.0
+  zstd_version: 1.5.7
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cffi
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - cffi >=1.11
+    - zstd 1.5.7.*
+    - packaging
+  run:
+    - python
+    - cffi >=1.11
+    # The Python bindings use private APIs and are tightly coupled to zstd
+    # https://github.com/indygreg/python-zstandard/blob/0063333790a853360c816101511635865405834f/c-ext/backend_c.c#L149
+    - ${{ pin_compatible("zstd", upper_bound="x.x.x") }}
+
+tests:
+  - python:
+      imports:
+        - zstandard
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE
+    - zstd/LICENSE
+  summary: Zstandard bindings for Python
+  description: |
+    This project provides Python bindings for interfacing with the
+    Zstandard compression library. A C extension and CFFI interface are
+    provided.
+  homepage: https://github.com/indygreg/python-zstandard
+  repository: https://github.com/indygreg/python-zstandard
+  documentation: https://github.com/indygreg/python-zstandard/blob/master/README.rst#python-zstandard
+
+extra:
+  recipe-maintainers:
+    - rmax
+    - xhochy
+    - pavelzw
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zstandard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zstandard
+  cfe-purls:
+    - pkg:conda/zstandard@${{ version }}?channel=conda-forge
+    - pkg:pypi/zstandard@${{ version }}
+  cfe-upstream-repo: https://github.com/indygreg/python-zstandard
+  cfe-upstream-homepage: https://github.com/indygreg/python-zstandard
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zstandard-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:13:03Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:26:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 0.25.0 -> 0.26.0; maintainers added: rxm7706
+####

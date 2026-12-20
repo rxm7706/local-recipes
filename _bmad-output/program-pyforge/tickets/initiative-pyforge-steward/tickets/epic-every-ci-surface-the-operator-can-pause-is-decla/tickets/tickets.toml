@@ -1,0 +1,109 @@
+# One [[entry]] per `### Story 99.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The CI surfaces are declared once and the workflows are judged against them"
+description = "one tracked registry naming every CI surface and its switch, and a check that holds the workflows to it"
+verify = "`scripts/ci_surface_gates.py --check` exits 0 on the tree and exits 1 naming the workflow, job and switch on each planted fixture: a `vars.X` no row names, a row whose declared switch its job's `if:` does not read, a name outside the convention and its grandfather list (ruling Q7), a comparison other than the literal `'true'`"
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "99-1-the-ci-surfaces-are-declared-once-and-the-workflows-are-judged-against-them"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every CI job carries its pause switch"
+description = "every push, pull-request and scheduled job to read the master, workflow and (for an expensive job) job switch in front of its own condition"
+verify = "every push, pull-request and scheduled job in every active workflow carries its fragment with its existing condition unchanged inside it; `--check` gains the completeness rule (an active job with no row, or a row with no fragment, is a finding) and exits 0; `actionlint` and the workflow meta-tests (`test_workflow_path_filters_match.py`, `test_conformance_lane_wired.py`, `test_testing_kit_lane_wire"
+covers = ["STEWRD-CAP-166"]
+after = ["99.1"]
+hitl = false
+risk = "low"
+v6_key = "99-2-every-ci-job-carries-its-pause-switch"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The operator sees the pause state of every CI surface in one command"
+description = "one command that shows, per CI surface, whether it is live, paused, drifted, stuck or overdue, and why"
+verify = "it prints one row per surface (switch, declared state, live value, `paused_since`, `review_by` with days left or overdue, owner, last green run) with one verdict from `live`, `paused`, `opt-in-off`, `paused-manually`, `retired`, `drift`, `stuck`, `overdue`: a replay of the 2026-10-06 waiting deploy reads `stuck`, five consecutive cancelled runs read `stuck`, a live value the registry declares othe"
+covers = ["STEWRD-CAP-166"]
+after = ["99.1"]
+hitl = false
+risk = "low"
+v6_key = "99-3-the-operator-sees-the-pause-state-of-every-ci-surface-in-one-command"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The operator pauses and resumes a CI surface through one journaled path"
+description = "to pause and resume a surface through one command that records why and until when"
+verify = "it prints the `gh variable set` argv, the registry diff and the team-memory capture text, and makes no `gh` call and no write (a fake-subprocess test asserts both)"
+covers = ["STEWRD-CAP-166"]
+after = ["99.3"]
+hitl = false
+risk = "low"
+v6_key = "99-4-the-operator-pauses-and-resumes-a-ci-surface-through-one-journaled-path"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The preflight honors what CI will skip, and says so"
+description = "`pr-preflight` to skip what CI will skip, say so before it runs, and let me override it"
+verify = "a snapshot no older than 24 h wins over the declared state, a stale or absent one falls back to it, and the banner names the source used; each lane skipped for a pause is journaled `skipped: paused in CI (<SWITCH> since <date>, review_by <date>)`; a banner before the run lists every paused lane; `--ignore-ci-pauses` runs them and journals that it did (ruling Q3)"
+covers = ["STEWRD-CAP-166"]
+after = ["99.2", "99.3"]
+hitl = false
+risk = "low"
+v6_key = "99-5-the-preflight-honors-what-ci-will-skip-and-says-so"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A paused expensive build still runs once a week"
+description = "each paused expensive build to run once a week on its own schedule"
+verify = "it builds each such surface once through the pixi task its paused job runs (docker engine only) and writes each result to the job summary; it is a CI workflow, not a deploy, so AD-4 does not bind it"
+covers = ["STEWRD-CAP-166"]
+after = ["99.2", "99.3"]
+hitl = false
+risk = "low"
+v6_key = "99-6-a-paused-expensive-build-still-runs-once-a-week"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The hand-disabled workflows are retired or parked, and the convention is documented"
+description = "the dead ones deleted, the parked ones recorded, and the pause convention written down once"
+verify = "the four staged-recipes-linter workflows and the `.github/workflows/scripts/` files only they use are deleted, each with a `retired` row (ruling Q4); `test-all` and `kedro-viz-publish` carry `paused-manually` rows with the operator's recorded reason and `review_by` 2026-11-01; `--check --live` exits 0"
+covers = ["STEWRD-CAP-166"]
+after = ["99.1", "99.4"]
+hitl = false
+risk = "low"
+v6_key = "99-7-the-hand-disabled-workflows-are-retired-or-parked-and-the-convention-is-documented"
+
+[[entry]]
+id = 8
+type = "story"
+title = "A red main run on a CI surface reaches the next preflight"
+description = "`steward ci status` to report each surface's latest `main` run and `pr-preflight` to say which ones are red"
+verify = "that row's `latest_main_run` names the conclusion, time and run id, the envelope is saved to `.steward/ci-status.json`, and `pr-preflight` prints one advisory line per red run, naming every surface that shares it"
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "99-8-a-red-main-run-on-a-ci-surface-reaches-the-next-preflight"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The CI pause dry-run test carries its own clock"
+description = "the `ci pause` dry-run test to read a fixed clock, as its sibling tests do"
+verify = "the test passes, because its `CiDeps` injects `now` at 2026-10-13 like every sibling test in the file"
+covers = ["STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "99-9-the-ci-pause-dry-run-test-carries-its-own-clock"

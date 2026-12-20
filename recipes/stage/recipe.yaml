@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.2.2"
+
+package:
+  name: stage
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/stage/stage-0.2.2.tar.bz2
+  sha256: d1261a6585fe318f6baa0e242c0999ac81f22e47967581484be254036b9a140a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - stage
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://bitbucket.org/lcrees/stage
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Configuration over convention.
+  description: |
+    Configuration over convention.
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: stage
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: stage
+  cfe-purls:
+    - pkg:conda/stage@${{ version }}?channel=conda-forge
+    - pkg:pypi/stage@${{ version }}
+  cfe-upstream-repo: https://bitbucket.org/lcrees/stage
+  cfe-upstream-homepage: https://bitbucket.org/lcrees/stage
+  cfe-import-names: [stage]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:31Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:28:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+# Q (build-backend): Which PEP 517 build backend should the recipe list in host requirements?
+#   options: setuptools, hatchling, flit-core, poetry-core, pdm-backend, scikit-build-core, maturin
+#   default taken: setuptools
+# Q (import-name): Which top-level Python import name should pip check import?
+#   options: stage
+#   default taken: stage
+# Q (noarch): Should this recipe be noarch: python without an sdist to inspect?
+#   options: python, compiled
+#   default taken: python
+####

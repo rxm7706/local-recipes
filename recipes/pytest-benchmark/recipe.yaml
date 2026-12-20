@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.3.1"
+
+package:
+  name: pytest-benchmark
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/13/d1/1bc61155de46f25473a06476ad1b3a94f96d40d49cfa98f82c1184117808/pytest_benchmark-5.3.1.tar.gz
+  sha256: c1ee70a58f9bfb1ac955cc634247a340b0df7bcb949071cfca396f16c6fc3516
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=80
+  run:
+    - py-cpuinfo2
+    - python >=${{ python_min }}
+    - pytest >=8.1
+
+tests:
+  - python:
+      imports:
+        - pytest_benchmark
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pytest-benchmark/
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: A ``pytest`` fixture for benchmarking code. It will group the tests into rounds that are calibrated to the chosen timer.
+  description: |
+    A ``pytest`` fixture for benchmarking code. It will group the tests into rounds that are calibrated to the chosen timer.
+  documentation: https://pytest-benchmark.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - astrojuanlu
+    - esloch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-benchmark
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-benchmark
+  cfe-purls:
+    - pkg:conda/pytest-benchmark@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-benchmark@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/pytest-benchmark/
+  cfe-import-names: [pytest_benchmark]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-benchmark-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.2.3
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:30:48Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:36:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +py-cpuinfo2 -py-cpuinfo)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +py-cpuinfo2 -py-cpuinfo)
+####

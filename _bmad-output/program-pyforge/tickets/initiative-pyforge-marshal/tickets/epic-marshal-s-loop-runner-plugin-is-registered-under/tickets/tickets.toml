@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 125.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal's loop-runner plugin is registered under marshal's name"
+description = "marshal's plugins registered under marshal's name"
+verify = "the conformance test's name check passes for marshal, and `contract.md` names the new registration (the hook spec row says the default plugin's `plugin_id` is `bmad-loop`)"
+covers = ["UNIFY-CAP-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "125-1-marshal-s-loop-runner-plugin-is-registered-under-marshal-s-name"

@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+
+schema_version: 1
+
+context:
+  version: "1.37.4"
+
+recipe:
+  name: kubernetes
+  version: ${{ version }}
+
+source:
+  - if: not win
+    then:
+      url: https://github.com/kubernetes/kubernetes/archive/v${{ version }}.tar.gz
+      sha256: d60674e847e545c45746bbb87cff08136254af81485319ba14093c94e73abeea
+    else:
+      url: https://dl.k8s.io/v${{ version }}/kubernetes-node-windows-amd64.tar.gz
+      sha256: 9b13103381104447e9c340c2b08659158588236747fabc975433102455b7072e
+
+build:
+  number: 0
+  skip:
+    - osx and not arm64
+    - ppc64le
+
+outputs:
+  - package:
+      name: kubernetes-client
+    build:
+      dynamic_linking:
+        binary_relocation: false
+      script:
+        - if: win
+          then: client/bld.bat
+          else: client/build.sh
+    requirements:
+      build:
+        - if: unix
+          then:
+            - ${{ stdlib("c") }}
+            - ${{ compiler('cgo') }} >=1.26
+            - ${{ compiler('c') }}
+            - bash >=4.2
+            - make
+            - rsync
+            - jq
+    tests:
+      - script:
+          - kubectl --help
+    about:
+      license: Apache-2.0
+      license_file:
+        - if: win
+          then: LICENSES/
+          else: LICENSE
+      summary: Kubernetes client binaries
+
+  - package:
+      name: kubernetes-node
+    build:
+      dynamic_linking:
+        binary_relocation: false
+      script:
+        - if: win
+          then: node/bld.bat
+          else: node/build.sh
+    requirements:
+      build:
+        - if: unix
+          then:
+            - ${{ stdlib("c") }}
+            - ${{ compiler('cgo') }} >=1.26
+            - ${{ compiler('c') }}
+            - bash >=4.2
+            - make
+            - rsync
+            - jq
+    tests:
+      - script:
+          - kubeadm --help
+          - kubelet --help
+          - kube-proxy --help
+    about:
+      license: Apache-2.0
+      license_file:
+        - if: win
+          then: LICENSES/
+          else: LICENSE
+      summary: Kubernetes node binaries
+
+  - package:
+      name: kubernetes-server
+    build:
+      skip: not unix
+      dynamic_linking:
+        binary_relocation: false
+      script: server/build.sh
+    requirements:
+      build:
+        - ${{ stdlib("c") }}
+        - ${{ compiler('cgo') }} >=1.26
+        - ${{ compiler('c') }}
+        - bash >=4.2
+        - make
+        - rsync
+        - jq
+      run:
+        - ${{ pin_subpackage('kubernetes-node', exact=true) }}
+    tests:
+      - script:
+          - kube-apiserver --help
+          - kube-controller-manager --help
+          - kube-scheduler --help
+          - test -x "${PREFIX}/bin/mounter"
+    about:
+      license: Apache-2.0
+      license_file: LICENSE
+      summary: Kubernetes server binaries
+
+  - package:
+      name: kubernetes
+    requirements:
+      run:
+        - ${{ pin_subpackage('kubernetes-client', exact=true) }}
+        - ${{ pin_subpackage('kubernetes-node', exact=true) }}
+        - if: unix
+          then: ${{ pin_subpackage('kubernetes-server', exact=true) }}
+    tests:
+      - script:
+          - kubectl
+          - kubelet --help
+          - kube-proxy --help
+          - kubeadm --help
+          - if: unix
+            then:
+              - kube-apiserver --help
+              - kube-controller-manager --help
+              - kube-scheduler --help
+about:
+  homepage: https://www.kubernetes.io
+  license: Apache-2.0
+  license_file:
+    - if: win
+      then: LICENSES/
+      else: LICENSE
+  summary: Production-Grade Container Orchestration
+  documentation: https://docs.kubernetes.io
+  repository: https://github.com/kubernetes/kubernetes
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - sodre
+    - dhirschfeld
+    - janjagusch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kubernetes
+  cfe-upstream-registry: github
+  cfe-upstream-name: kubernetes
+  cfe-purls:
+    - pkg:conda/kubernetes@${{ version }}?channel=conda-forge
+    - pkg:github/kubernetes@${{ version }}
+  cfe-upstream-repo: https://github.com/kubernetes/kubernetes
+  cfe-upstream-homepage: https://www.kubernetes.io
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kubernetes-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T02:49:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

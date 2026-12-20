@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: papermill
+  version: "2.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  # FIXME: Revert GitHub archive change when sdist is correctly packaged
+  # url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://github.com/nteract/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
+  sha256: ec3d6ae68e56c1824497bb0155f97297842bd26e27e33df2eb62ddb1f67a021d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+  python:
+    entry_points:
+      - papermill = papermill.cli:papermill
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - aiohttp >=3.9
+    - click
+    - entrypoints
+    - nbclient >=0.2.0
+    - nbformat >=5.2.0
+    - python >=${{ python_min }}
+    - pyyaml
+    - requests
+    - tenacity >=5.0.2
+    - tqdm >=4.32.2
+
+tests:
+  - python:
+      imports:
+        - papermill
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - papermill --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Papermill parameterizes, executes, and analyzes Jupyter Notebooks.
+  homepage: http://github.com/nteract/papermill
+  repository: https://github.com/nteract/papermill
+  documentation: http://papermill.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - MSeal
+    - willingc
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: papermill
+  cfe-upstream-registry: github
+  cfe-upstream-name: papermill
+  cfe-purls:
+    - pkg:conda/papermill@${{ version }}?channel=conda-forge
+    - pkg:github/papermill@${{ version }}
+  cfe-upstream-repo: https://github.com/nteract/papermill
+  cfe-upstream-homepage: http://github.com/nteract/papermill
+  cfe-import-names: [papermill]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

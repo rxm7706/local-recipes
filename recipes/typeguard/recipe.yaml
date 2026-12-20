@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.7.0"
+
+package:
+  name: typeguard
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ae/ca/e9b1db4efec88d2d1ee8f0f6ba6319cec0ae1194762b6909c9cd7abcfafa/typeguard-4.7.0.tar.gz
+  sha256: 060e0465dd9e0429301f5f9fa6b39d53de271e9415de85461037b4631a7e6f2c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >=4.14.0
+
+    - typing-extensions >=4.14.0
+tests:
+  - python:
+      imports:
+        - typeguard
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/typeguard/
+  license: MIT
+  license_file: LICENSE
+  summary: Run-time type checker for Python
+  description: |
+    Run-time type checker for Python
+  documentation: https://typeguard.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - itamarst
+    - agronholm
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: typeguard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: typeguard
+  cfe-purls:
+    - pkg:conda/typeguard@${{ version }}?channel=conda-forge
+    - pkg:pypi/typeguard@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/typeguard/
+  cfe-import-names: [typeguard]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/typeguard-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:43:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:56:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:34:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+####

@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 30.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A deck's HTML twins are self-contained and published"
+description = "every deck's HTML twin to load nothing from another origin, and `herald deck publish` to put the twins in the store"
+verify = "the zero-origin scan passes on every current standalone, every deck's source `index.html` and a built bundle; publish refuses a planted twin that names another origin, naming the file and the origin, and exits non-zero"
+covers = ["HERALD-CAP-55", "HERALD-REQ-40"]
+after = ["28.2", "29.1"]
+hitl = false
+risk = "low"
+v6_key = "30-1-a-deck-s-html-twins-are-self-contained-and-published"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The herald portal shows a deck in the browser from its HTML twin"
+description = "to open a deck from the herald portal and read it in my browser"
+verify = "`/stations/herald/decks/` lists every published deck, and `/stations/herald/decks/<slug>/view/` renders its twin with every asset request answered by the portal's own origin, which the Playwright run proves by recording zero requests to another origin; a `.pptx` is offered only as a download"
+covers = ["HERALD-CAP-55", "HERALD-REQ-41"]
+after = ["29.2", "30.1"]
+hitl = false
+risk = "low"
+v6_key = "30-2-the-herald-portal-shows-a-deck-in-the-browser-from-its-html-twin"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every React deck's fonts resolve from npm and its lock installs"
+description = "every React deck to install from its lock and build from the registry alone, with Archivo Expanded served from a package npm publishes"
+verify = "`npm ci --no-audit --no-fund` and `npm run build` exit 0 in all 14 decks; a built bundle carries `archivo-latin-wdth-normal-*.woff2` and a `@font-face` for `Archivo Expanded` with `font-stretch:125%`, and `pyforge.herald.twins.scan_tree` finds no other origin in it; no `package.json` line other than the one dependency moves, and no deck's content, weights or `index.html` change"
+covers = ["HERALD-CAP-55", "HERALD-REQ-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "30-3-every-react-deck-s-fonts-resolve-from-npm-and-its-lock-installs"

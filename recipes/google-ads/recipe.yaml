@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "35.2.0"
+
+package:
+  name: google-ads
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-ads/google_ads-${{ version }}.tar.gz
+  sha256: 60af31624b826989c1d30b67c412551728f106c4aa784e3fb53902ef58787c43
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-auth-oauthlib <2.0.0,>=1.0.0
+    - google-api-core <=3.0.0,>=2.13.0
+    - googleapis-common-protos <2.0.0,>=1.56.3
+    - grpcio <2.0.0,>=1.59.0
+    - grpcio-status <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - pyyaml <7.0,>=5.1
+    - protobuf <7.0.0,>=4.25.0
+
+tests:
+  - python:
+      imports:
+        - google.ads.googleads
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/google-ads/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Client library for the Google Ads API
+  description: |
+    Client library for the Google Ads API
+  repository: https://github.com/googleads/google-ads-python
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-ads
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-ads
+  cfe-purls:
+    - pkg:conda/google-ads@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-ads@${{ version }}
+  cfe-upstream-repo: https://github.com/googleads/google-ads-python
+  cfe-upstream-homepage: https://pypi.org/project/google-ads/
+  cfe-import-names: [google.ads.googleads]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-ads-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:11:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:47:46Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:51:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin protobuf (protobuf <7.0.0,>=4.25.0 vs protobuf >=6.33.5,<8.0.0))
+####

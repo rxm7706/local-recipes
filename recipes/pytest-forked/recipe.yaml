@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.7.5"
+
+package:
+  name: pytest-forked
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-forked/pytest_forked-${{ version }}.tar.gz
+  sha256: 00f2bee51612f29b8e6b81eed2c3b2975e824c2693394f5bdaf7a1369078ba5f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=41.4
+    - setuptools-scm >=3.3
+  run:
+    - python >=${{ python_min }}
+    - pytest >=7
+
+tests:
+  - python:
+      imports:
+        - pytest_forked
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-forked
+  license: MIT
+  license_file: LICENSE
+  summary: run tests in isolated forked subprocesses
+  description: |
+    run tests in isolated forked subprocesses
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-forked
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-forked
+  cfe-purls:
+    - pkg:conda/pytest-forked@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-forked@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-forked
+  cfe-import-names: [pytest_forked]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-forked-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.7.5
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T11:34:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:34:13Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:09:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

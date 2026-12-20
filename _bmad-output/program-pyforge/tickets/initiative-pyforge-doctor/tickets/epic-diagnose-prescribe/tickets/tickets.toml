@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Partition findings by actionability (FR-6, AD-4)"
+description = "every Finding gathered for that target sorted into `actionable`/`blocked`/`accepted-risk`"
+verify = "every Finding appears in exactly one of `actionable`/`blocked`/`accepted-risk`, and the total count across all three partitions equals the count of Findings gathered."
+covers = ["DOCTOR-REQ-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-partition-findings-by-actionability-fr-6-ad-4"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Rank the actionable partition (FR-7, AD-4)"
+description = "the `actionable` partition ordered by severity × exploitability × blast-radius, with the ranking factors shown"
+verify = "the KEV-flagged one ranks first."
+covers = ["DOCTOR-REQ-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-rank-the-actionable-partition-fr-7-ad-4"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Root-cause naming (FR-8)"
+description = "every Prescription to name a root cause, not just repeat the symptom"
+verify = "its `root_cause` field names the staleness lag (\"upstream released a fix N versions ago you haven't picked up\"), not only the CVE ID."
+covers = ["DOCTOR-REQ-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-root-cause-naming-fr-8"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`doctor diagnose --target … --prescribe` CLI wiring, `--json` (FR-9)"
+description = "`doctor diagnose --target <target> --prescribe` to run as one command with both human-readable and `--json` output"
+verify = "it gathers Findings for that target (composing Epic 1's `check` filter when the target implies an environment check, and Epic 2's `atlas` filter for the target's fleet signal) and reports them without partitioning/ranking — `--prescribe` is what triggers Story 3.1/3.2/3.3's pipeline."
+covers = ["DOCTOR-CAP-4", "DOCTOR-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-doctor-diagnose-target-prescribe-cli-wiring-json-fr-9"

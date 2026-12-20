@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Implement Herald CLI Dispatcher"
+description = "Implement Herald CLI Dispatcher"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-implement-herald-cli-dispatcher"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Implement Shared Argument Conventions"
+description = "Implement Shared Argument Conventions"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-2-implement-shared-argument-conventions"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Implement CLI Authentication & Authorization"
+description = "Implement CLI Authentication & Authorization"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-3-implement-cli-authentication-authorization"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Implement Evidence Link Validation Protocol (Shared Infrastructure)"
+description = "Implement Evidence Link Validation Protocol (Shared Infrastructure)"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-4-implement-evidence-link-validation-protocol-shared-infrastructure"
+
+[[entry]]
+id = 5
+type = "story"
+title = "CLI Help & First-Day Usability (Inline)"
+description = "CLI Help & First-Day Usability (Inline)"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-5-cli-help-first-day-usability-inline"

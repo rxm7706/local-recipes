@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.13.1"
+
+package:
+  name: lazy-object-proxy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/lazy-object-proxy/lazy_object_proxy-${{ version }}.tar.gz
+  sha256: e92e2ab8b239fba9aea66daed97ac2c0c6eeba237329032f1320c0cc2ad12714
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools >=80
+    - setuptools_scm >=8
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - lazy_object_proxy
+        - lazy_object_proxy.cext
+      pip_check: true
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: A fast and thorough lazy object proxy
+  homepage: https://github.com/ionelmc/python-lazy-object-proxy
+  repository: https://github.com/ionelmc/python-lazy-object-proxy
+  documentation: https://python-lazy-object-proxy.readthedocs.org
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - nehaljwani
+    - ocefpaf
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lazy-object-proxy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lazy-object-proxy
+  cfe-purls:
+    - pkg:conda/lazy-object-proxy@${{ version }}?channel=conda-forge
+    - pkg:pypi/lazy-object-proxy@${{ version }}
+  cfe-upstream-repo: https://github.com/ionelmc/python-lazy-object-proxy
+  cfe-upstream-homepage: https://github.com/ionelmc/python-lazy-object-proxy
+  cfe-import-names: [lazy_object_proxy, lazy_object_proxy.cext]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lazy-object-proxy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:43:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

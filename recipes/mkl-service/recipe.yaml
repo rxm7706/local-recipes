@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.9.0"
+
+package:
+  name: mkl-service
+  version: ${{ version }}
+
+source:
+  url: https://github.com/IntelPython/mkl-service/archive/${{ version }}.tar.gz
+  sha256: 61cc4bfadb390c9d1adb8293df1b5d901f34a9cce947253775d8de9175ed1453
+
+build:
+  number: 0
+  skip: osx and arm64
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - meson-python >=0.13.0
+    - cmake
+    - ninja
+    - if: osx
+      then: mkl-devel <2024
+    - if: not osx
+      then: mkl-devel
+    - cython
+  run:
+    - python
+    - mkl
+  ignore_run_exports:
+    by_name:
+      - blas
+      - mkl-service
+
+tests:
+  - python:
+      imports:
+        - mkl
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - if: python_impl == "pypy"
+          then: pytest <8
+        - if: not (python_impl == "pypy")
+          then: pytest
+    script:
+      - pytest -vv --pyargs mkl -k "not test_get_version"
+      - pytest -vv --pyargs mkl -k "test_get_version"
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  description: Intel(R) Math Kernel Library (Intel(R) MKL) support functions are subdivided into the following groups according to their purpose, such as Version Information Threading Control Timing Memory Management Conditional Numerical Reproducibility Control Miscellaneous
+  summary: Python hooks for Intel(R) Math Kernel Library runtime control settings.
+  homepage: http://github.com/IntelPython/mkl-service
+
+extra:
+  recipe-maintainers:
+    - ekomarova
+    - napetrov
+    - vtavana
+    - xaleryb
+    - jharlow-intel
+    - antonwolfy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkl-service
+  cfe-upstream-registry: github
+  cfe-upstream-name: mkl-service
+  cfe-purls:
+    - pkg:conda/mkl-service@${{ version }}?channel=conda-forge
+    - pkg:github/mkl-service@${{ version }}
+  cfe-upstream-repo: https://github.com/IntelPython/mkl-service
+  cfe-upstream-homepage: http://github.com/IntelPython/mkl-service
+  cfe-import-names: [mkl]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mkl-service-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:02:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

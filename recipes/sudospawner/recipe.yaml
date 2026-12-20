@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0"
+
+package:
+  name: sudospawner
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sudospawner/sudospawner-${{ version }}.tar.gz
+  sha256: 0f80ee90f4fb8927ee5b09ffbda354e730bef75759ff47e62010168a3b6a20b8
+  file_name: sudospawner-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: pip install --no-deps .
+  python:
+    entry_points:
+      - sudospawner = sudospawner.mediator:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - jupyterhub-base >=4
+
+tests:
+  - python:
+      imports:
+        - sudospawner
+      pip_check: false
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - test -f $PREFIX/bin/sudospawner
+      - sudospawner --help
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Enables JupyterHub to spawn single-user notebook servers without being root
+  homepage: https://github.com/jupyterhub/sudospawner
+
+extra:
+  recipe-maintainers:
+    - minrk
+    - parente
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sudospawner
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sudospawner
+  cfe-purls:
+    - pkg:conda/sudospawner@${{ version }}?channel=conda-forge
+    - pkg:pypi/sudospawner@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jupyterhub/sudospawner
+  cfe-import-names: [sudospawner]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:46Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:46Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

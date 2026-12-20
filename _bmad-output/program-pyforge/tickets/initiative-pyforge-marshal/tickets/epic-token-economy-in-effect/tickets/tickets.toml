@@ -1,0 +1,193 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Measurement first — the benchmark artifact, with real savings getters"
+description = "a committed artifact names the story, the off-leg verdict, the on-leg verdict and per-layer rows with non-null numbers, and `marshal benchmark compare` either reports a measured saving or voids the comparison because the on-leg did not match the off-leg's verdict, gate results and reviewer engagement"
+verify = "a committed artifact names the story, the off-leg verdict, the on-leg verdict and per-layer rows with non-null numbers, and `marshal benchmark compare` either reports a measured saving or voids the comparison because the on-leg did not match the off-leg's verdict, gate results and reviewer engagement"
+covers = ["MARSHL-CAP-180", "MARSHL-CAP-182"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-measurement-first-the-benchmark-artifact-with-real-savings-getters"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The layers are enabled on `factory dispatch`"
+description = "all five layers act on the `factory dispatch` path — output, structure-graph, wire, derived-context and planning-graph — the journal's savings block carries 33.1's real numbers, and the story's verdict, gate results and reviewer engagement are unchanged from the off-leg"
+verify = "all five layers act on the `factory dispatch` path — output, structure-graph, wire, derived-context and planning-graph — the journal's savings block carries 33.1's real numbers, and the story's verdict, gate results and reviewer engagement are unchanged from the off-leg"
+covers = ["MARSHL-CAP-175"]
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-2-the-layers-are-enabled-on-factory-dispatch"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The layers are enabled on `factory spin`, or spin is declared a two-layer engine"
+description = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
+verify = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
+covers = []
+after = ["33.2"]
+hitl = false
+risk = "low"
+v6_key = "33-3-the-layers-are-enabled-on-factory-spin-or-spin-is-declared-a-two-layer-engine"
+
+[[entry]]
+id = 4
+type = "story"
+title = "CAP-18 — one publisher: run state and savings telemetry reach the supervisor"
+description = "`grep -r django_pyforge src/shared/packages/pyforge-marshal/src/` returns nothing, and a meta-test proves exactly one module imports `pyforge.core.client` for publishing; the front door shows live run state; per-story timing survives the workstation; marshal and doctor read the published plane instead of `~/.bmad-loops`; and steward Story 49.8's criterion is met by this same act, not by a second implementation"
+verify = "`grep -r django_pyforge src/shared/packages/pyforge-marshal/src/` returns nothing, and a meta-test proves exactly one module imports `pyforge.core.client` for publishing; the front door shows live run state; per-story timing survives the workstation; marshal and doctor read the published plane instead of `~/.bmad-loops`; and steward Story 49.8's criterion is met by this same act, not by a second i"
+covers = ["MARSHL-CAP-176"]
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-4-cap-18-one-publisher-run-state-and-savings-telemetry-reach-the-supervisor"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Risk-tiered review depth gets a producer and a caller"
+description = "a declared-low-risk story provably runs fewer review cycles than a cross-module one on the same repo, the difference is visible in the gate evidence record, and the review never runs zero cycles — lighter, never absent"
+verify = "a declared-low-risk story provably runs fewer review cycles than a cross-module one on the same repo, the difference is visible in the gate evidence record, and the review never runs zero cycles — lighter, never absent"
+covers = ["MARSHL-CAP-220", "MARSHL-CAP-221", "MARSHL-CAP-222", "MARSHL-CAP-223", "MARSHL-REQ-35"]
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-5-risk-tiered-review-depth-gets-a-producer-and-a-caller"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Adaptive tiering is fed on all eight stations, and the floor-raise reaches dispatch"
+description = "a dispatched story on any of the eight resolves a non-null model from its declared difficulty, and a struggling retry on `factory dispatch` demonstrably runs under a stronger model than its first attempt — proven from a live dispatch journal, not a fixture"
+verify = "a dispatched story on any of the eight resolves a non-null model from its declared difficulty, and a struggling retry on `factory dispatch` demonstrably runs under a stronger model than its first attempt — proven from a live dispatch journal, not a fixture"
+covers = ["MARSHL-CAP-19", "MARSHL-REQ-80"]
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-6-adaptive-tiering-is-fed-on-all-eight-stations-and-the-floor-raise-reaches-dispatch"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The two Epic-20 watchdogs observe the plane the estate actually runs"
+description = "a run on either plane is examined, and a detector with nothing to observe exits 2 (`could-not-observe`, scope=runtime) with the reason named — never 0"
+verify = "a run on either plane is examined, and a detector with nothing to observe exits 2 (`could-not-observe`, scope=runtime) with the reason named — never 0"
+covers = ["MARSHL-CAP-50", "MARSHL-CAP-51", "MARSHL-CAP-52", "MARSHL-CAP-61", "MARSHL-CAP-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-7-the-two-epic-20-watchdogs-observe-the-plane-the-estate-actually-runs"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The first live fan-out wave, on a real `dispatch.max_parallel` key"
+description = "those two stories land in one live wave, the wave journal records it, and the Dream's own § *Live proof required* gate is met by a real run rather than a fixture"
+verify = "those two stories land in one live wave, the wave journal records it, and the Dream's own § *Live proof required* gate is met by a real run rather than a fixture"
+covers = []
+after = ["33.2"]
+hitl = false
+risk = "low"
+v6_key = "33-8-the-first-live-fan-out-wave-on-a-real-dispatch-max-parallel-key"
+
+[[entry]]
+id = 9
+type = "story"
+title = "`verify_scope` guards `marshal factory dispatch`"
+description = "a dispatch whose resolved project disagrees with the marker, the symlinks or the passed `BMAD_ACTIVE_PROJECT` refuses loudly with all three values named, and a dispatch in agreement is unaffected"
+verify = "a dispatch whose resolved project disagrees with the marker, the symlinks or the passed `BMAD_ACTIVE_PROJECT` refuses loudly with all three values named, and a dispatch in agreement is unaffected"
+covers = ["MARSHL-CAP-75", "MARSHL-CAP-76"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-9-verify-scope-guards-marshal-factory-dispatch"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The CFE pin is derived, never stamped"
+description = "`bmad-drift` reports zero `pin-behind` on marshal artifacts without anyone typing a version number, and a genuine staleness — a living doc whose *content* predates a real CFE behaviour change — is still reported, because the finding is not suppressed, it is re-based"
+verify = "`bmad-drift` reports zero `pin-behind` on marshal artifacts without anyone typing a version number, and a genuine staleness — a living doc whose *content* predates a real CFE behaviour change — is still reported, because the finding is not suppressed, it is re-based"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-10-the-cfe-pin-is-derived-never-stamped"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Attribution becomes unforgeable before the Track serves a second principal"
+description = "operator-attributed journal entries carry a signature the call surface verifies (a keyed primitive whose key never lives in the worktree), an unsigned or mis-signed operator entry is refused with a printed reason, the Track published by 33.4 carries the verified attribution in its human-approvals field, and process isolation is still deferred but named as the remaining gap"
+verify = "operator-attributed journal entries carry a signature the call surface verifies (a keyed primitive whose key never lives in the worktree), an unsigned or mis-signed operator entry is refused with a printed reason, the Track published by 33.4 carries the verified attribution in its human-approvals field, and process isolation is still deferred but named as the remaining gap"
+covers = []
+after = ["33.4"]
+hitl = false
+risk = "low"
+v6_key = "33-11-attribution-becomes-unforgeable-before-the-track-serves-a-second-principal"
+
+[[entry]]
+id = 12
+type = "story"
+title = "CAP-1/2/4/5 in effect — held runs, publisher identity, and the loop-home reads retire"
+description = "a bmad-loop run appears at `/runs/` sourced from the published plane with no operator-home access, a completed run's timing survives the workstation, `revoke --sub <subject>` cancels a run and its next heartbeat gets a terminal answer, and CAP-17's criterion is fully met — steward Story 49.8 can then close on this act"
+verify = "a bmad-loop run appears at `/runs/` sourced from the published plane with no operator-home access, a completed run's timing survives the workstation, `revoke --sub <subject>` cancels a run and its next heartbeat gets a terminal answer, and CAP-17's criterion is fully met — steward Story 49.8 can then close on this act"
+covers = ["MARSHL-CAP-224", "MARSHL-CAP-225", "MARSHL-CAP-227", "MARSHL-CAP-228"]
+after = ["33.4"]
+hitl = false
+risk = "low"
+v6_key = "33-12-cap-1-2-4-5-in-effect-held-runs-publisher-identity-and-the-loop-home-reads-retire"
+
+[[entry]]
+id = 13
+type = "story"
+title = "CAP-3's mechanism tier — the automated proof `platform-ci-local` gates on"
+description = "`pixi run -e local-recipes platform-ci-local -- --test` gates all three mechanism-tier proofs alongside the existing suite, and CAP-3's own `verified:` line can name this tier as exercised (`spec-run-state-one-publisher/.memlog.md`, not this story's own diff, records that update)"
+verify = "`pixi run -e local-recipes platform-ci-local -- --test` gates all three mechanism-tier proofs alongside the existing suite, and CAP-3's own `verified:` line can name this tier as exercised (`spec-run-state-one-publisher/.memlog.md`, not this story's own diff, records that update)"
+covers = ["MARSHL-CAP-226"]
+after = ["33.4", "33.12"]
+hitl = false
+risk = "low"
+v6_key = "33-13-cap-3s-mechanism-tier-the-automated-proof-platform-ci-local-gates-on"
+
+[[entry]]
+id = 14
+type = "story"
+title = "CAP-5's deployed profile — a real device-code/PKCE `pyforge login`"
+description = "the bearer is written to `PYFORGE_IDP_BEARER_FILE` at 0600 with nothing else printed but the file path, no token value appears in stdout/stderr/any journal line, and a mint for station `marshal` using that bearer returns 200 against the repo's own docker-composed Keycloak stack (`src/platform/compose/keycloak/`, per operator direction 2026-09-12 — verification target is the local compose stack, not a customer-owned IdP)"
+verify = "the bearer is written to `PYFORGE_IDP_BEARER_FILE` at 0600 with nothing else printed but the file path, no token value appears in stdout/stderr/any journal line, and a mint for station `marshal` using that bearer returns 200 against the repo's own docker-composed Keycloak stack (`src/platform/compose/keycloak/`, per operator direction 2026-09-12 — verification target is the local compose stack, no"
+covers = ["MARSHL-CAP-228"]
+after = ["33.12"]
+hitl = false
+risk = "low"
+v6_key = "33-14-cap-5s-deployed-profile-a-real-device-code-pkce-pyforge-login"
+
+[[entry]]
+id = 15
+type = "story"
+title = "The tier map names Cursor models before any unattended drain"
+description = "every easy/medium/heavy stage is an inline table `{ harness = \"cursor\", model = \"…\" }` with model in `{composer-2.5, composer-2.5-fast, grok-4.6}`; stations that already carry a Cursor cost catalog also declare `grok-4.6` from the 2026-08-30 snapshot"
+verify = "every easy/medium/heavy stage is an inline table `{ harness = \"cursor\", model = \"…\" }` with model in `{composer-2.5, composer-2.5-fast, grok-4.6}`; stations that already carry a Cursor cost catalog also declare `grok-4.6` from the 2026-08-30 snapshot"
+covers = ["MARSHL-CAP-78"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-15-the-tier-map-names-cursor-models-before-any-unattended-drain"
+
+[[entry]]
+id = 16
+type = "story"
+title = "A tier stage bmad-loop cannot launch keeps the baseline"
+description = "a `marshal factory spin` launch to run only models its adapter can start"
+verify = "a launch bmad-loop runs resolves through `resolve_bmadloop_tier_launch`, where a harness with no bmad-loop adapter is unavailable, so a `dev` stage falls through to its next launchable candidate, a stage left with none keeps the `[adapter]` baseline, and spin's journaled `resolved_models` names no model on such a harness"
+covers = ["MARSHL-CAP-79", "MARSHL-CAP-87"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-16-a-tier-stage-bmad-loop-cannot-launch-keeps-the-baseline"

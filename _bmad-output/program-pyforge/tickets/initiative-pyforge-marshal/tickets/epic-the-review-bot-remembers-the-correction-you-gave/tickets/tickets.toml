@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A bmad-loop dev pass automatically receives relevant scribe feedback before it starts"
+description = "the dev pass to automatically query `scribe recall` scoped to the story's touched station/surface before it starts working, and fold any relevant feedback entries into its starting context"
+verify = "it first runs `scribe recall <query> --mode memory` with no `--scope` and, if the answer"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "47-1-a-bmad-loop-dev-pass-automatically-receives-relevant-scribe-feedback-before-it-starts"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A bmad-loop review pass sees the same scoped feedback the dev pass saw"
+description = "the review pass to receive the same scoped scribe-feedback context Story 47.1's dev pass got"
+verify = "it receives the identical formatted context block the dev pass received — same query,"
+covers = []
+after = ["47.1"]
+hitl = false
+risk = "low"
+v6_key = "47-2-a-bmad-loop-review-pass-sees-the-same-scoped-feedback-the-dev-pass-saw"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The recall-injection layer composes with the existing [context] pipeline"
+description = "Story 47.1/47.2's recall injection to be its own named `[context]` layer in `marshal-policy.toml`, alongside the existing `wire`/`output`/`structure-graph`/`derived-context`/ `planning-graph` layers"
+verify = "Story 47.1/47.2's recall query runs; `enabled = false` skips it entirely, with zero"
+covers = []
+after = ["47.1"]
+hitl = false
+risk = "low"
+v6_key = "47-3-the-recall-injection-layer-composes-with-the-existing-context-pipeline"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A genuine recall miss injects nothing, never a fabricated confidence claim"
+description = "a scoped recall query with no relevant hits to inject nothing into the session's context"
+verify = "the injected context block is empty/absent entirely — no block, no placeholder sentence,"
+covers = []
+after = ["47.1"]
+hitl = false
+risk = "low"
+v6_key = "47-4-a-genuine-recall-miss-injects-nothing-never-a-fabricated-confidence-claim"

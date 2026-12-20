@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's skill citations are checked at their lines"
+description = "its test to check each citation at its line, and the skill rebuilt where it drifted"
+verify = "the stricter test passes on the live skill"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "66-1-herald-s-skill-citations-are-checked-at-their-lines"

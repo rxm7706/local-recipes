@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 52.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Module-template is authoring-only and mybmad is an isolated sidecar never the console"
+description = "row 11 is `wield (authoring tool only)` with wielder"
+verify = "row 11 is `wield (authoring tool only)` with wielder"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console"

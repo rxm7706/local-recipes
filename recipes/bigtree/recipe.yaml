@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bigtree
+  version: "1.5.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/kayjan/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 6da40ee8f71cc3776d748a042e124352db130199efe5fa1dab3d18400ba4df20
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - bigtree
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - pytest
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Tree Implementation and Methods for Python, integrated with list, dictionary, pandas and polars DataFrame.
+  homepage: https://github.com/kayjan/bigtree
+  documentation: https://bigtree.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - kayjan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bigtree
+  cfe-upstream-registry: github
+  cfe-upstream-name: bigtree
+  cfe-purls:
+    - pkg:conda/bigtree@${{ version }}?channel=conda-forge
+    - pkg:github/bigtree@${{ version }}
+  cfe-upstream-repo: https://github.com/kayjan/bigtree
+  cfe-upstream-homepage: https://github.com/kayjan/bigtree
+  cfe-import-names: [bigtree]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "70.0"
+
+package:
+  name: weasyprint
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/weasyprint/weasyprint-${{ version }}.tar.gz
+  sha256: c263abf0e86c747b12af678b67f85f4abbfb97d18a20503031e7ba94e4b8cf8c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+    - pango >=1.44.0
+    - glib
+    - pydyf >=0.11.0
+    - cffi >=0.6
+    - tinyhtml5 >=2.0.0b1
+    - tinycss2 >=1.5.0
+    - cssselect2 >=0.8.0
+    - pyphen >=0.9.1
+    - pillow >=9.1.0
+    - fonttools >=4.59.2
+
+tests:
+  - python:
+      imports:
+        - weasyprint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://weasyprint.org/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The Awesome Document Factory
+  description: |
+    The Awesome Document Factory
+  repository: https://github.com/Kozea/WeasyPrint
+  documentation: https://doc.courtbouillon.org/weasyprint/
+
+extra:
+  recipe-maintainers:
+    - liZe
+    - mrandrewandrade
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: weasyprint
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: weasyprint
+  cfe-purls:
+    - pkg:conda/weasyprint@${{ version }}?channel=conda-forge
+    - pkg:pypi/weasyprint@${{ version }}
+  cfe-upstream-repo: https://github.com/Kozea/WeasyPrint
+  cfe-upstream-homepage: https://weasyprint.org/
+  cfe-import-names: [weasyprint]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/weasyprint-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T07:13:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:13:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T08:15:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: run pango and glib taken from the feedstock: the identity-snapshot mirror dropped it, and no note records a reason.
+#    # 2026-11-05 Story 25.22: build.number bumped: the recipe changed at the same version (G113).
+####

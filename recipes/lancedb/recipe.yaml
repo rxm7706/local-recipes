@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.42.1"
+
+package:
+  name: lancedb
+  version: ${{ version }}
+
+source:
+  url: https://github.com/lancedb/lancedb/archive/v${{ version }}.tar.gz
+  sha256: 44fd290d433ac8c1adc33816e1d4b7e057ff09c229d051052d4101b57d14c639
+
+build:
+  number: 0
+  skip: match(python, "<3.10")
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+    - cargo-bundle-licenses
+    - pkg-config
+    - libprotobuf
+    - if: build_platform != host_platform
+      then:
+        - python
+        - cross-python_${{ host_platform }}
+        - maturin >=1.4
+  host:
+    - python
+    - maturin >=1.4
+    - pip
+    - openssl
+  run:
+    - python
+    - deprecation >=2.1.0
+    - lance-namespace >=0.3.2
+    - tqdm >=4.27.0
+    - pydantic >=1.10
+    - packaging >=23.0
+    - pyarrow >=16
+    - if: match(python, "<3.12")
+      then: overrides >=0.7
+    - numpy >=1.24.0
+
+tests:
+  - python:
+      imports:
+        - lancedb
+      pip_check: true
+
+about:
+  summary: Developer-friendly, serverless vector database for AI applications
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/lancedb/lancedb
+
+extra:
+  recipe-maintainers:
+    - moritzwilksch
+    - mediocretech
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lancedb
+  cfe-upstream-registry: github
+  cfe-upstream-name: lancedb
+  cfe-purls:
+    - pkg:conda/lancedb@${{ version }}?channel=conda-forge
+    - pkg:github/lancedb@${{ version }}
+  cfe-upstream-repo: https://github.com/lancedb/lancedb
+  cfe-upstream-homepage: https://github.com/lancedb/lancedb
+  cfe-import-names: [lancedb]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lancedb-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T04:22:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-17T04:22:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T04:22:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 161.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the estate verify runs its children with TMPDIR on disk, one run at a time, and a red row shows its cause"
+description = "each red row to be a real red, with its cause in the journal"
+verify = "a second verify started while one runs exits 3 and touches no worktree; every child of a verify sees a `TMPDIR` on disk; a red row's tail ends with the command's own output"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause"

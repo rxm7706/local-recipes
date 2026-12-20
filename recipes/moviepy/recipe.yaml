@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.2.1"
+
+package:
+  name: moviepy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/moviepy/moviepy-${{ version }}.tar.gz
+  sha256: c80cb56815ece94e5e3e2d361aa40070eeb30a09d23a24c4e684d03e16deacb1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - decorator <6.0,>=4.0.2
+    - imageio <3.0,>=2.5
+    - imageio-ffmpeg >=0.2.0
+    - numpy >=1.25.0
+    - proglog <=1.0.0
+    - python-dotenv >=0.10
+    - pillow <12.0,>=9.2.0
+
+tests:
+  - python:
+      imports:
+        - moviepy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/moviepy/
+  license: MIT
+  summary: Video editing with Python
+  description: |
+    Video editing with Python
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: moviepy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: moviepy
+  cfe-purls:
+    - pkg:conda/moviepy@${{ version }}?channel=conda-forge
+    - pkg:pypi/moviepy@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/moviepy/
+  cfe-import-names: [moviepy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/moviepy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.2.1
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T01:45:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:45:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:45:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

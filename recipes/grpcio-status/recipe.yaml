@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.85.4"
+
+package:
+  name: grpcio-status
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/grpcio-status/grpcio_status-${{ version }}.tar.gz
+  sha256: 146374bfd7ec75b34927cb0ca1e6253fa6cf0f7a0de276870f27c44651c7bdfd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.1
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - protobuf <8.0.0,>=6.33.5
+    - grpcio >=1.83.0
+    - googleapis-common-protos >=1.5.5
+
+tests:
+  - python:
+      imports:
+        - grpc_status
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://grpc.io
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Status proto mapping for gRPC
+  description: |
+    Status proto mapping for gRPC
+  documentation: https://grpc.github.io/grpc/python/grpc_status.html
+
+extra:
+  recipe-maintainers:
+    - sugatoray
+    - xylar
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: grpcio-status
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: grpcio-status
+  cfe-purls:
+    - pkg:conda/grpcio-status@${{ version }}?channel=conda-forge
+    - pkg:pypi/grpcio-status@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://grpc.io
+  cfe-import-names: [grpc_status]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/grpcio-status-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:19:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:52:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:20:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.83.0 -> 1.85.4; maintainers added: rxm7706
+####

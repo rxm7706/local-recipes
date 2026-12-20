@@ -1,0 +1,52 @@
+{% set name = "sentry-sdk" %}
+{% set version = "3.0.2" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - urllib3 >=1.25.7
+    - certifi
+
+test:
+  requires:
+    - pip
+    - python {{ python_min }}
+  imports:
+    - sentry_sdk
+  commands:
+    - pip check
+
+about:
+  home: https://github.com/getsentry/sentry-python
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: The official Python SDK for Sentry.io
+  description: |
+    The official Python SDK for Sentry.io 
+  doc_url: https://docs.sentry.io/platforms/python/
+  dev_url: https://github.com/getsentry/sentry-python
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - alippai
+    - dgasmith
+    - djsutherland

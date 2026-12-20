@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jupyterlab-launchpad
+  version: "1.2.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyterlab-launchpad/jupyterlab_launchpad-${{ version }}.tar.gz
+  sha256: 40bced50f298ad99e45984c137aef469c6aef710ea16c4475298083918d98578
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=1.5.0
+    - jupyterlab >=4.0.0,<5
+    - hatch-nodejs-version >=0.3.2
+    - hatch-jupyter-builder
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - jupyter_server >=2.0.1,<3
+
+tests:
+  - python:
+      imports:
+        - jupyterlab_launchpad
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: A redesigned JupyterLab launcher
+  homepage: https://github.com/nebari-dev/jupyterlab-launchpad
+  license: Apache-2.0 AND BSD-3-Clause
+  license_file:
+    - LICENSE
+    - style/icons/md/LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterlab-launchpad
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterlab-launchpad
+  cfe-purls:
+    - pkg:conda/jupyterlab-launchpad@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterlab-launchpad@${{ version }}
+  cfe-upstream-repo: https://github.com/nebari-dev/jupyterlab-launchpad
+  cfe-upstream-homepage: https://github.com/nebari-dev/jupyterlab-launchpad
+  cfe-import-names: [jupyterlab_launchpad]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterlab-launchpad-feedstock
+  cfe-forge-recipe-updates-needed: recipe-regenerate
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T21:34:09Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T12:40:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:34:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    jupyterlab-launchpad is a JupyterLab prebuilt extension; the PyPI sdist
+#    ships the built labextension under jupyterlab_launchpad/labextension/,
+#    so the pypi-sdist source is self-contained (no wheel-only fallback
+#    needed). host: keeps the hatchling + jupyterlab + hatch-nodejs-version
+#    + hatch-jupyter-builder build-system deps that build/relocate the
+#    labextension; grayskull drops them on regen — do not inherit that drop.
+#    # 2026-11-05 refresh_wave A-W19-1: refreshed 1.2.0 -> 1.2.1
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 1.2.1 -> 1.2.2
+####

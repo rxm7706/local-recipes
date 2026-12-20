@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.1"
+
+package:
+  name: langchain-mongodb
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/langchain-mongodb/langchain_mongodb-${{ version }}.tar.gz
+  sha256: dd157ba1d1ca993dc8d34e8433869ae67bdc02249417ead0ce193be00baaca2a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >1.24
+  run:
+    - python >=${{ python_min }}
+    - langchain-classic >=1.0
+    - langchain-core >=1.2.5
+    - langchain-text-splitters >=1.0
+    - langchain >=1.0
+    - lark <2.0.0,>=1.1.9
+    - numpy >=1.26
+    - pymongo-search-utils >=0.2.1
+    - pymongo >=4.6.1
+
+tests:
+  - python:
+      imports:
+        - langchain_mongodb
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/langchain-mongodb/
+  license: MIT
+  license_file: LICENSE
+  summary: An integration package connecting MongoDB and LangChain
+  description: |
+    An integration package connecting MongoDB and LangChain
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain-mongodb
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain-mongodb
+  cfe-purls:
+    - pkg:conda/langchain-mongodb@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain-mongodb@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/langchain-mongodb/
+  cfe-import-names: [langchain_mongodb]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-mongodb-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - license-unresolved:REPLACE_LICENSE
+
+  cfe-last-checked: 2026-08-18T10:02:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:02:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:43:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license:REPLACE_LICENSE
+#    # blocker: license-unresolved:REPLACE_LICENSE
+####

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.2"
+
+package:
+  name: gmpy2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gmpy2/gmpy2-${{ version }}.tar.gz
+  sha256: f20b7e2f8fd16f8d6846bb5b73359c3cc5aa41ec5cf266321d362f547c8fd097
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vvv --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - gmp
+    - mpfr
+    - mpc
+    - python
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=6.0
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - gmpy2
+      pip_check: false
+  - script:
+      - python -c "import gmpy2; print('gmpy2.version():', gmpy2.version()); assert gmpy2.version() == '${{ version }}', f'Expected ${{ version }}, got {gmpy2.version()}'"
+      - python -c "import importlib.metadata; v = importlib.metadata.version('gmpy2'); print('metadata version:', v); assert v == '${{ version }}', f'Expected ${{ version }}, got {v}'"
+
+about:
+  license: LGPL-3.0-or-later
+  license_file:
+    - COPYING
+    - COPYING.LESSER
+  summary: GMP/MPIR, MPFR, and MPC interface to Python
+  homepage: https://pypi.python.org/pypi/gmpy2
+  repository: https://github.com/gmpy2/gmpy2
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - saraedum
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gmpy2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gmpy2
+  cfe-purls:
+    - pkg:conda/gmpy2@${{ version }}?channel=conda-forge
+    - pkg:pypi/gmpy2@${{ version }}
+  cfe-upstream-repo: https://github.com/gmpy2/gmpy2
+  cfe-upstream-homepage: https://pypi.python.org/pypi/gmpy2
+  cfe-import-names: [gmpy2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gmpy2-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:29:18Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

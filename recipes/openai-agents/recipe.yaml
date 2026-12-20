@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "0.20.0"
+
+package:
+  name: openai-agents
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/o/openai-agents/openai_agents-${{ version }}.tar.gz
+    sha256: a6b37954877868ac233876a27dab1e2a461c53ecbd5fcf6e19e2d276d3e848cd
+
+build:
+  script: ${{ PYTHON }} -m pip install .
+  noarch: python
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - openai >=2.26.0,<3
+    - pydantic >=2.12.2,<3
+    - griffelib >=2,<3
+    - typing-extensions >=4.12.2,<5
+    - requests >=2.0,<3
+    - types-requests >=2.0,<3
+    - websockets >=15.0,<16
+    - mcp >=1.19.0,<2
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - agents
+      pip_check: true
+
+about:
+  summary: A lightweight, powerful framework for multi-agent workflows
+  homepage: https://github.com/openai/openai-agents-python
+  license: MIT
+  license_file: LICENSE
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - moritzwilksch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openai-agents
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openai-agents
+  cfe-purls:
+    - pkg:conda/openai-agents@${{ version }}?channel=conda-forge
+    - pkg:pypi/openai-agents@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/openai/openai-agents-python
+  cfe-import-names: [agents]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

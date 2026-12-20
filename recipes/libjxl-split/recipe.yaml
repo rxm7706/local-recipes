@@ -1,0 +1,171 @@
+context:
+  version: "0.13.0"
+  skcms_version: "96d9171c94b937a1b5f0293de7309ac16311b722"
+  jpeg_turbo_version: "8ecba3647edb6dd940463fedf38ca33a8e2a73d1"
+
+recipe:
+  name: libjxl
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/libjxl/libjxl/archive/v${{ version }}.tar.gz
+    sha256: 24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2
+    patches:
+      # We are using Clang, which ignores `-lm`,
+      # but downstream packages might be using MSVC, which rejects `-lm`.
+      # Upstream excludes it only when using MSVC.
+      - patches/0002-BACKPORT_FIX_LM_PKGCONFIG_LIBJXL_CMAKE.patch
+      - if: win
+        then: patches/0005-FIX_MSVC_NO_DEFAULT_CAPTURE.patch
+  # No tags, versions, or stable ABIs are exposed in the skcms repo
+  # so I don't think it fits well in conda's versioning system.
+  - url: https://github.com/google/skcms/archive/${{ skcms_version }}.tar.gz
+    sha256: 9bb4b5bba0b7c04f6c2bce9ff713d61e23c9a20c4945161ae16290498ad74627
+    target_directory: third_party/skcms
+  # They pull in 3 headers from here and copy them into jpegli
+  - url: https://github.com/libjpeg-turbo/libjpeg-turbo/archive/${{ jpeg_turbo_version }}.tar.gz
+    sha256: ed729127097af5000bfeddc6b3e679c4363bb1618ebfc07efb6b47f576471b4b
+    target_directory: third_party/libjpeg-turbo
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: libjxl
+    build:
+      script:
+        file: install
+        env:
+          JPEGXL_ENABLE_TOOLS: "OFF"
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage('libjxl', upper_bound='x.x') }}
+      ignore_run_exports:
+        by_name:
+          - libbrotlicommon
+      build:
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler('cxx') }}
+        - pkgconf
+        - cmake >=3.16
+        - if: not win
+          then: make
+      host:
+        - brotli
+        - libhwy
+    tests:
+      - script:
+          - if: win
+            then:
+              - if not exist %LIBRARY_INC%\\jxl\\encode.h exit 1
+              - if not exist %LIBRARY_BIN%\\jxl.dll exit 1
+              - if exist %LIBRARY_BIN%\\cjxl.exe exit 1
+              # CFEP-18: Static libs shouldn't be part of the main package
+              - if exist %LIBRARY_LIB%\\jxl-static.lib exit 1
+            else:
+              - test -f "$PREFIX"/include/jxl/encode.h
+              - test -f "$PREFIX"/lib/libjxl"$SHLIB_EXT"
+              - test ! -f "$PREFIX"/bin/cjxl
+              # CFEP-18: Static libs shouldn't be part of the main package
+              - test ! -f "$PREFIX"/lib/libjxl.a
+  - package:
+      name: libjxl-tools
+    build:
+      script:
+        file: install
+        env:
+          JPEGXL_ENABLE_TOOLS: "ON"
+    requirements:
+      ignore_run_exports:
+        by_name:
+          - libbrotlicommon
+          - libbrotlienc
+          - libbrotlidec
+          - libzlib
+      build:
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+        - ${{ compiler('cxx') }}
+        - pkgconf
+        - cmake
+        - if: not win
+          then: make
+      host:
+        - brotli
+        - libhwy
+        - giflib
+        - libjpeg-turbo
+        - openexr
+        - libpng
+        - zlib  # by libpng
+        - ${{ pin_subpackage('libjxl', exact=True) }}
+      run:
+        - ${{ pin_subpackage('libjxl', exact=True) }}
+    tests:
+      - script:
+          - cjxl --version
+          - djxl --version
+          - jxltran --help
+          - jxlinfo --help
+
+        # Encode & decode tests
+          - if: win
+            then: echo | set /p dummy="P6 1 1 63 000" > test.ppm
+            else: printf "P6 1 1 63 000" > test.ppm
+          - cjxl test.ppm test.jxl
+          - djxl test.jxl test.ppm
+          - jxlinfo test.jxl
+          - jxltran test.jxl test_output.jxl
+      - script:
+          # tests libjxl correct linking via pkg-config
+          - pkg-config --print-errors --exact-version "${{ version }}" libjxl
+        requirements:
+          run:
+            - pkgconf
+      - script:
+          # does a minimal compile/link/test of a program using libjxl and libjxl_threads
+          # automatic file extension does not seem to work here
+          file: test_pkgconfig_link.${{ "bat" if win else "sh" }}
+        requirements:
+          run:
+            - pkgconf
+            - ${{ compiler('c') }}
+            - if: win
+              then: clang
+
+about:
+  homepage: https://jpeg.org/jpegxl/
+  summary: JPEG XL image format reference implementation
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE
+    - third_party/skcms/LICENSE
+  repository: https://github.com/libjxl/libjxl
+  documentation: https://libjxl.readthedocs.io/
+  description: |
+    This repository contains a reference implementation of JPEG XL (encoder and decoder),
+    called libjxl. This software library is used by many applications that support JPEG XL.
+
+    `libjxl` provides the core library.
+    For `cjxl`, `djxl`, `libjxl_extras_codec`, and other tools, use `libjxl-tools`.
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libjxl-split
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libjxl-split-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - sshockwave
+  feedstock-name: libjxl

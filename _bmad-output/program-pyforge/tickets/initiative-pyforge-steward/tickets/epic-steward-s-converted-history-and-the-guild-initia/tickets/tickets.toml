@@ -1,0 +1,70 @@
+# One [[entry]] per `### Story 166.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "steward's requirement lines pass v7's spec lint"
+description = "every requirement line of steward's initiative to pass `spec_lint.py`, each change made through `bmad-agent-po`"
+verify = "`spec_lint.py` on steward's initiative reports zero findings and exits 0; the count of requirement lines and the set of ids equal those before the Story, and no row of the id map changes; every changed line has a decision line in the ticket's `.memlog.md` that names its id and was written before the change; `tickets.py trace` on the initiative declares the same ids as before the Story; doctor's `s"
+covers = ["STEWRD-CAP-195", "STEWRD-CAP-200", "STEWRD-REQ-73"]
+after = ["165.9"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "166-1-steward-s-requirement-lines-pass-v7-s-spec-lint"
+notes = ["needs: doctor:83.11"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "steward's plans and entries pass v7's ticket trace"
+description = "every epic, entry and plan of steward's initiative to pass `tickets.py trace`, with no finding baselined"
+verify = "`tickets.py trace` on steward's initiative reports no uncovered id, no dangling cover, no cover that differs between an epic's two places and no plan without an id, and exits 0; `tickets.py status` on the program exits 0, and each ticket's status equals its status before the Story; no plan's `baseline_revision` differs from its value before the Story, a test fails on a plan that gained, lost or ch"
+covers = ["STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-200", "STEWRD-REQ-73"]
+after = ["166.1"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "166-2-steward-s-plans-and-entries-pass-v7-s-ticket-trace"
+notes = ["needs: doctor:83.11"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "the guild initiative's requirement lines pass v7's spec lint"
+description = "the 30 requirement lines of `initiative-pyforge-guild` to pass `spec_lint.py`, each change made through `bmad-agent-po` and none changing a rule"
+verify = "`spec_lint.py` on the guild initiative reports zero findings and exits 0; the initiative declares the same 30 ids as before the Story, and no row of the id map changes; every changed line has a decision line before it in the ticket's `.memlog.md`, and each decision line names the guild Dream that owns the rule; for each changed line the record sets the text before beside the text after and names where each sentence that left the line now stands, and none is dropped; doctor's `spec-lint` source reports zero findings for the guild initiative; doctor's sources that enforce a governance rule report what they reported before the Story"
+covers = ["STEWRD-CAP-200"]
+after = ["165.9"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "166-3-the-guild-initiative-s-requirement-lines-pass-v7-s-spec-lint"
+notes = ["needs: doctor:83.11"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "the guild initiative passes v7's ticket trace"
+description = "`tickets.py trace` to report no finding on `initiative-pyforge-guild`"
+verify = "`tickets.py trace` on the guild initiative reports no uncovered id, no dangling cover and no cover that differs between an epic's two places, and exits 0; each of the 30 ids is covered by a ticket whose text names the work that enforces it, and a test fails on a cover whose ticket names none; `tickets.py status` on the program exits 0; no station ticket's status or cover changes; doctor's `ticket-trace` source reports zero findings for the guild initiative"
+covers = ["STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-200"]
+after = ["166.3"]
+hitl = false
+risk = "low"
+refine = true
+v6_key = "166-4-the-guild-initiative-passes-v7-s-ticket-trace"
+notes = ["needs: doctor:83.11"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "steward's open deferral rows from the move's Epics are triaged"
+description = "each row of steward's deferred-work ledger from the move's Epics 164 and 165 that is open to be fixed, closed as obsolete or retired on file:line evidence, or kept open with a written reason (operator rulings 2026-12-18 (dh) and (di))"
+verify = "no row of steward's deferred-work ledger from Epics 164 and 165 reads `status: open` without a written reason; each fixed row's fix commit carries its `fixed:` line and `prove-row --per-hunk` passes on it; each row closed as obsolete or retired cites file:line evidence read in the Story; a code fix carries a test shown red without the fix; the station's two suites exit 0"
+covers = ["STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+notes = ["ruling (dh): one triage Story per station, under its rewrite Epic", "ruling (di): every row, low ones included"]

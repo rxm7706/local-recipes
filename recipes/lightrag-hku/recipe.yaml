@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lightrag-hku
+  version: "1.5.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/lightrag_hku-${{ version }}.tar.gz
+  sha256: 1c5afb96db5cd9f0b13b7d8d93ce1daf5a51bf7e2f74fe5ce4fe3eb9be03e77f
+  patches:
+    - requirements.patch
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - accelerate
+    - aioboto3
+    - configparser
+    - google-api-core
+    - google-genai
+    - graspologic
+    - hnswlib
+    - json-repair
+    - nano-vectordb
+    - neo4j-python-driver
+    - networkx
+    - ollama
+    - ollama-python
+    - openai
+    - oracledb
+    - pipmaster
+    - pypinyin
+    - python-dotenv
+    - python-xxhash
+    - pytorch
+    - pyvis
+    - tenacity
+    - tiktoken
+    - transformers
+    - xlsxwriter
+
+tests:
+  - python:
+      imports:
+        - lightrag
+      pip_check: true
+
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: "LightRAG: Simple and Fast Retrieval-Augmented Generation"
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/HKUDS/LightRAG
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lightrag-hku
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lightrag-hku
+  cfe-purls:
+    - pkg:conda/lightrag-hku@${{ version }}?channel=conda-forge
+    - pkg:pypi/lightrag-hku@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/HKUDS/LightRAG
+  cfe-import-names: [lightrag]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lightrag-hku-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - version-update-to-1.5.6
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:24:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:24:53Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-08-17T04:24:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+####

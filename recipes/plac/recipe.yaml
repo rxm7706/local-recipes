@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.4.7"
+
+package:
+  name: plac
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/plac/plac-${{ version }}.tar.gz
+  sha256: 957ffbab8ea8ab8c0b9f2694daa2a95f3560151cd162bcbc91e97ff94d45c4f9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - plac
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ialbert/plac
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: The smartest command line arguments parser in the world
+  description: |
+    The smartest command line arguments parser in the world
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: plac
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: plac
+  cfe-purls:
+    - pkg:conda/plac@${{ version }}?channel=conda-forge
+    - pkg:pypi/plac@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/ialbert/plac
+  cfe-import-names: [plac]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/plac-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.4.6
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T05:26:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:01:38Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:26:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.4.6 -> 1.4.7; maintainers added: rxm7706
+####

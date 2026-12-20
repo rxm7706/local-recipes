@@ -1,0 +1,48 @@
+{% set name = "django-tenant-users" %}
+{% set version = "3.0.1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/django_tenant_users-{{ version }}.tar.gz
+  sha256: 7496b5cde53beee22d383d1c3f33c8ebae3f0eddb5c4f1616f1dfcc89bb412a7
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - poetry-core >=1.2.0
+    - pip
+  run:
+    - python >={{ python_min }},<4.0.0
+    - django >=5.2
+    - django-tenants <5.0,>=4.0
+    # - Django >=4.2
+    # - Django >=4.2
+    # - Django >=4.2
+    # - Django >=4.2
+
+test:
+  imports:
+    - tenant_users
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://www.github.com/Corvia/django-tenant-users
+  summary: A Django app to extend django-tenants to incorporate global multi-tenant users
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706

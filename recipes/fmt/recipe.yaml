@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 12.2.1
+
+package:
+  name: fmt
+  version: ${{  version  }}
+
+source:
+  url: https://github.com/fmtlib/fmt/archive/${{  version  }}.tar.gz
+  sha256: 449374d74f31b67796dece454d59b93e6f1538efcce0e9ac78000c98142c139e
+
+build:
+  number: 0
+requirements:
+  run_exports:
+    - ${{  pin_subpackage('fmt', upper_bound="x.x")  }}
+
+  build:
+    - ${{  compiler('cxx')  }}
+    - ${{  stdlib("c")  }}
+    - cmake
+    - if: unix
+      then: make
+
+tests:
+  - script:
+      - if: unix
+        then: test -d ${PREFIX}/include/fmt
+      - if: unix
+        then: test -f ${PREFIX}/include/fmt/core.h
+      - if: unix
+        then: test -f ${PREFIX}/include/fmt/format.h
+      - if: unix
+        then: test -f ${PREFIX}/lib/cmake/fmt/fmt-config.cmake
+      - if: linux
+        then: test -f ${PREFIX}/lib/libfmt.so
+      - if: osx
+        then: test -f ${PREFIX}/lib/libfmt.dylib
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\include\fmt\core.h (exit 1)
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\include\fmt\format.h (exit 1)
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\lib\cmake\fmt\fmt-config.cmake (exit 1)
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\bin\fmt.dll (exit 1)
+  - downstream: libmambapy
+about:
+  homepage: https://fmt.dev/latest/
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: '{fmt} is an open-source formatting library for C++'
+  description: |
+    {fmt} is an open-source formatting library for C++.
+    It can be used as a safe and fast alternative to (s)printf and iostreams.
+  documentation: https://fmt.dev/latest/
+  repository: https://github.com/fmtlib/fmt
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: fmt
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fmt-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:17:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - tdegeus
+    - vitaut
+    - saraedum
+    - bdice
+    - h-vetinari

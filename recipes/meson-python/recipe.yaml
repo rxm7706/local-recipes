@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.22.1"
+
+package:
+  name: meson-python
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/meson-python/meson_python-${{ version }}.tar.gz
+  sha256: 52c88628b0e5671592dc2306613fb5f6f3615fd24def059b9894f143b7f9a139
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - meson
+    - ninja
+    - packaging
+    - pyproject-metadata
+    - tomli
+  run:
+    - python >=${{ python_min }}
+    - meson >=0.64.0
+    - pyproject-metadata >=0.9.0
+    - tomli >=1.0.0
+
+    - ninja
+    - packaging
+tests:
+  - python:
+      imports:
+        - mesonpy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/mesonbuild/meson-python
+  license: MIT
+  license_file: LICENSE
+  summary: Meson Python build backend (PEP 517)
+  description: |
+    Meson Python build backend (PEP 517)
+  documentation: https://mesonbuild.com/meson-python/
+
+extra:
+  recipe-maintainers:
+    - awvwgk
+    - rgommers
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: meson-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: meson-python
+  cfe-purls:
+    - pkg:conda/meson-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/meson-python@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mesonbuild/meson-python
+  cfe-import-names: [mesonpy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/meson-python-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:27:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:10:11Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:50:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +meson +ninja +packaging +pyproject-metadata +tomli -setuptools; run +ninja +packaging)
+####

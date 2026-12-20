@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.41.0"
+
+package:
+  name: fakeredis
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fakeredis/fakeredis-${{ version }}.tar.gz
+  sha256: a10d97197e6c6e9e98affc10abba9fb0efa9bc5671bbc425dca7f47063c2c577
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - redis-py <7.2
+    - sortedcontainers >=2
+    - typing_extensions >=4.7
+
+tests:
+  - python:
+      imports:
+        - fakeredis
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cunla/fakeredis-py
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python implementation of redis API, can be used for testing purposes.
+  description: |
+    Python implementation of redis API, can be used for testing purposes.
+  repository: https://github.com/cunla/fakeredis-py
+  documentation: https://fakeredis.moransoftware.ca/
+
+extra:
+  recipe-maintainers:
+    - cunla
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: fakeredis
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: fakeredis
+  cfe-purls:
+    - pkg:conda/fakeredis@${{ version }}?channel=conda-forge
+    - pkg:pypi/fakeredis@${{ version }}
+  cfe-upstream-repo: https://github.com/cunla/fakeredis-py
+  cfe-upstream-homepage: https://github.com/cunla/fakeredis-py
+  cfe-import-names: [fakeredis]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/fakeredis-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T02:46:10Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:11:25Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:36:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin typing-extensions (typing_extensions >=4.7 vs typing-extensions >=4.7,<5))
+####

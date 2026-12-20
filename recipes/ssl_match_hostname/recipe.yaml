@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.7.0.1"
+
+package:
+  name: ssl_match_hostname
+  version: ${{ version }}
+
+source:
+  url: https://pypi.python.org/packages/source/b/backports.ssl_match_hostname/backports.ssl_match_hostname-${{ version }}.tar.gz
+  sha256: bb82e60f9fbf4c080eabd957c39f0641f0fc247d9a16e31e26d594d8f42b9fd2
+  file_name: backports.ssl_match_hostname-${{ version }}.tar.gz
+
+build:
+  number: 1001
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - backports
+  run:
+    - python >=${{ python_min }}
+    - backports
+
+tests:
+  - python:
+      imports:
+        - backports
+        - backports.ssl_match_hostname
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: PSF-2.0
+  license_file: LICENSE.txt
+  summary: The ssl.match_hostname() function from Python 3.5
+  homepage: http://bitbucket.org/brandon/backports.ssl_match_hostname
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - mwcraig
+    - pelson
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ssl_match_hostname
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backports.ssl_match_hostname
+  cfe-purls:
+    - pkg:conda/ssl_match_hostname@${{ version }}?channel=conda-forge
+    - pkg:pypi/backports.ssl-match-hostname@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://bitbucket.org/brandon/backports.ssl_match_hostname
+  cfe-import-names: [backports, backports.ssl_match_hostname]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

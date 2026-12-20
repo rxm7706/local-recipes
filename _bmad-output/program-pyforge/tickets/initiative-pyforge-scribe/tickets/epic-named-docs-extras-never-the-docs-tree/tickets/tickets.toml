@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Named docs join the compile"
+description = "it is one ordinary `kind=doc` node"
+verify = "it is one ordinary `kind=doc` node"
+covers = ["SCRIBE-CAP-19"]
+after = ["8.4"]
+hitl = false
+risk = "low"
+v6_key = "14-1-named-docs-join-the-compile"

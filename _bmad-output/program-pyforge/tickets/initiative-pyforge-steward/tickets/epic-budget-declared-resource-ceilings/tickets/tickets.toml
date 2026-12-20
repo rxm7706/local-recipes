@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A ceiling can be declared, machine-readably"
+description = "`steward budget set --cap <amount><currency>/<period>` to record a machine-readable ceiling to a tracked config file"
+verify = "the file records the amount, currency, and period in a stable, documented schema"
+covers = ["STEWRD-REQ-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-a-ceiling-can-be-declared-machine-readably"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The declared ceiling is one command away"
+description = "`steward budget show` to print the currently declared ceiling(s) in human and `--json` form"
+verify = "it prints the ceiling in a human-readable form"
+covers = ["STEWRD-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-the-declared-ceiling-is-one-command-away"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Asking \"am I under budget?\" never lies"
+description = "`steward budget check` to report \"no metered spend source configured\" via a distinct exit code when there's nothing to check against, rather than fabricating a pass/fail"
+verify = "it prints \"no metered spend source configured\" and exits with a dedicated, documented exit code distinct from a hypothetical future \"under budget\" (0) or \"over budget\" (non-zero-and-different) code"
+covers = ["STEWRD-REQ-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-asking-am-i-under-budget-never-lies"

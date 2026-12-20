@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.27"
+
+package:
+  name: libdeflate
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ebiggers/libdeflate/archive/v${{ version }}.tar.gz
+  sha256: ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - if: unix
+      then: make
+    - cmake
+    - if: win
+      then: ninja
+  run_exports:
+    - ${{ pin_subpackage('libdeflate', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test ! -f ${PREFIX}/lib/libdeflate.a
+      - if: unix
+        then: test -f ${PREFIX}/lib/libdeflate${SHLIB_EXT}
+      - if: unix
+        then: test -f ${PREFIX}/include/libdeflate.h
+      - libdeflate-gzip -h
+      - libdeflate-gunzip -h
+      - if: win
+        then: if not exist %LIBRARY_BIN%\\deflate.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\deflate.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_INC%\\libdeflate.h exit 1
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: libdeflate is a library for fast, whole-buffer DEFLATE-based compression and decompression.
+  homepage: https://github.com/ebiggers/libdeflate
+
+extra:
+  recipe-maintainers:
+    - dpryan79
+    - rhpvorderman
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libdeflate
+  cfe-upstream-registry: github
+  cfe-upstream-name: libdeflate
+  cfe-purls:
+    - pkg:conda/libdeflate@${{ version }}?channel=conda-forge
+    - pkg:github/libdeflate@${{ version }}
+  cfe-upstream-repo: https://github.com/ebiggers/libdeflate
+  cfe-upstream-homepage: https://github.com/ebiggers/libdeflate
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libdeflate-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T18:46:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

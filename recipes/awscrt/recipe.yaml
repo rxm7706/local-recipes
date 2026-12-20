@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.38.3"
+
+package:
+  name: awscrt
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/awscrt/awscrt-${{ version }}.tar.gz
+  sha256: 0c9ba8bcd504aec7a7fd1dadd7055e832ef5d9306896954c14ed36814a4a4e91
+  patches:
+    - 0001-Don-t-force-static-linkage.patch
+
+build:
+  number: 1
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - if: win
+      then: nasm
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: unix
+      then: s2n
+    - aws-checksums
+    - aws-c-common
+    - aws-c-cal
+    - aws-c-io
+    - aws-c-event-stream
+    - aws-c-http
+    - aws-c-auth
+    - aws-c-mqtt
+    - aws-c-s3
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - awscrt
+        - awscrt.eventstream
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  summary: A common runtime for AWS Python projects
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/awslabs/aws-crt-python
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: awscrt
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/awscrt-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - tkelman
+    - ocefpaf
+    - xhochy

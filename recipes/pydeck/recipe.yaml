@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.9.4"
+
+package:
+  name: pydeck
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pydeck/pydeck-${{ version }}.tar.gz
+  sha256: 7ad76a43b1377c0a4b75564af054d087d4dfadfafdbbb0d82da7312d04b1b271
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - jinja2 >=2.10.1
+    - jupyter >=1.0.0
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - jinja2 >=2.10.1
+    - numpy >=1.16.4
+  run_constraints:
+    - ipykernel >=5.1.2
+    - ipywidgets >=7,<8
+    - traitlets >=4.3.2
+
+tests:
+  - python:
+      imports:
+        - pydeck
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/visgl/deck.gl/tree/master/bindings/pydeck
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Widget for deck.gl maps
+  description: |
+    Widget for deck.gl maps
+
+extra:
+  recipe-maintainers:
+    - ajduberstein
+    - Jesus89
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydeck
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pydeck
+  cfe-purls:
+    - pkg:conda/pydeck@${{ version }}?channel=conda-forge
+    - pkg:pypi/pydeck@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/visgl/deck.gl/tree/master/bindings/pydeck
+  cfe-import-names: [pydeck]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pydeck-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9.3
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-14T06:31:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:34:20Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:45:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.22: host jinja2 and jupyter and the run_constraints taken from the feedstock: the identity-snapshot mirror dropped it, and no note records a reason.
+#    # 2026-11-05 Story 25.22: build.number bumped: the recipe changed at the same version (G113).
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-14 refresh_wave A-currency-2026-12-13: refreshed 0.9.3 -> 0.9.4
+####

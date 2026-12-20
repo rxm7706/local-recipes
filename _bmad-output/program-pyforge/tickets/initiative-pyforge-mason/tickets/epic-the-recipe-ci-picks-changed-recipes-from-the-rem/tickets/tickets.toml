@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The recipe CI picks changed recipes from the remote-tracking ref"
+description = "the four recipe workflows to choose recipes from a diff against `refs/remotes/origin/${{ github.base_ref }}`"
+verify = "it diffs `refs/remotes/origin/${{ github.base_ref }}...HEAD`, never the short `origin/<base>`"
+covers = ["MASON-CAP-28"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-the-recipe-ci-picks-changed-recipes-from-the-remote-tracking-ref"

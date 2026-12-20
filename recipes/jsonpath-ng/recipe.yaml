@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.18.0"
+
+package:
+  name: jsonpath-ng
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jsonpath-ng/jsonpath_ng-${{ version }}.tar.gz
+  sha256: ea3d8ccfa32f16061d78faaae4a159078817a11be64ddd46481f4ff36d2b5be4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - jsonpath_ng
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/h2non/jsonpath-ng
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A final implementation of JSONPath for Python that aims to be standard compliant, including arithmetic and binary comparison operators and providing clear AST for metaprogramming.
+  description: |
+    A final implementation of JSONPath for Python that aims to be standard compliant, including arithmetic and binary comparison operators and providing clear AST for metaprogramming.
+
+extra:
+  recipe-maintainers:
+    - shcheklein
+    - thewchan
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jsonpath-ng
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jsonpath-ng
+  cfe-purls:
+    - pkg:conda/jsonpath-ng@${{ version }}?channel=conda-forge
+    - pkg:pypi/jsonpath-ng@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/h2non/jsonpath-ng
+  cfe-import-names: [jsonpath_ng]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jsonpath-ng-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:51:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:52:20Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:51:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.8.0 -> 1.17.0; maintainers added: rxm7706
+####

@@ -1,0 +1,42 @@
+# while https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads
+# lists various micro versions for each release, we always set this to 0, because
+# we want to match the version that's being used in the include paths within the ISO.
+{% set version = "10.0.28000.0" %}
+
+package:
+  name: ucrt
+  version: {{ version }}
+
+source:
+  # from https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+  url: https://go.microsoft.com/fwlink/?linkid=2366210
+  fn: release_WindowsSDK.iso
+  sha256: 40333438696c6ec04aac31d1f268f06e760e92f848cfef8c3ee9ff397436465f
+
+build:
+  number: 0
+  skip: true  # [not win]
+
+requirements:
+  build:
+  host:
+  run:
+  run_constrained:
+    - vc14_runtime >=14.29.30037
+    - vs2015_runtime >=14.29.30037
+
+test:
+  commands:
+    - if not exist %PREFIX%\\ucrtbase.dll exit 1
+    - if not exist %LIBRARY_PREFIX%\\bin\\ucrtbase.dll exit 1
+
+about:
+  home: https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/
+  license: LicenseRef-MicrosoftWindowsSDK10
+  license_file: LICENSE.txt
+  summary: 'Redistributable files for Windows SDK. This is only needed Windows <10'
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - xhochy

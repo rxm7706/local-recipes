@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.3.1"
+
+package:
+  name: alphashape
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/alphashape/alphashape-${{ version }}.tar.gz
+  sha256: 7a27340afc5f8ed301577acec46bb0cf2bada5410045f7289142e735ef6977ec
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - click
+    - click-log
+    - shapely
+    - numpy
+    - trimesh
+    - networkx
+    - rtree
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - alphashape
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/bellockk/alphashape
+  license: MIT
+  license_file: LICENSE
+  summary: Toolbox for generating alpha shapes.
+  description: |
+    Toolbox for generating alpha shapes.
+
+extra:
+  recipe-maintainers:
+    - ngodber
+    - bellockk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: alphashape
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: alphashape
+  cfe-purls:
+    - pkg:conda/alphashape@${{ version }}?channel=conda-forge
+    - pkg:pypi/alphashape@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/bellockk/alphashape
+  cfe-import-names: [alphashape]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/alphashape-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.3.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T05:49:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:49:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T00:28:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

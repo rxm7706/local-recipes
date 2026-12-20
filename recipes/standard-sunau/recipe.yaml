@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: standard-sunau
+  version: "3.13.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/standard_sunau-${{ version }}.tar.gz
+  sha256: b319a1ac95a09a2378a8442f403c66f4fd4b36616d6df6ae82b8e536ee790908
+
+build:
+  number: 3
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: setuptools >=75.0
+  host:
+    - python
+    - setuptools >=75.0
+    - pip
+  run:
+    - python
+    - if: match(python, ">=3.13")
+      then: audioop-lts
+
+tests:
+  - python:
+      imports:
+        - sunau
+      pip_check: true
+
+about:
+  summary: Standard library sunau redistribution. "dead battery".
+  license: BSD-4-Clause
+  license_file: LICENSE
+  homepage: https://github.com/youknowone/python-deadlib
+
+extra:
+  recipe-maintainers:
+    - bmcfee
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: standard-sunau
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: standard-sunau
+  cfe-purls:
+    - pkg:conda/standard-sunau@${{ version }}?channel=conda-forge
+    - pkg:pypi/standard-sunau@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/youknowone/python-deadlib
+  cfe-import-names: [sunau]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

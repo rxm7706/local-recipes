@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Push regenerated exports with etag guard"
+description = "Push regenerated exports with etag guard"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-push-regenerated-exports-with-etag-guard"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Conflict refusal on export push"
+description = "Conflict refusal on export push"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-conflict-refusal-on-export-push"

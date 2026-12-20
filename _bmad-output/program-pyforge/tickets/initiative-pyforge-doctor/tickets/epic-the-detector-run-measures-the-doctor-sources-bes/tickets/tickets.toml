@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 66.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The detector run measures the doctor sources beside the script detectors"
+description = "the doctor sources gathered in worker processes while the script detectors run"
+verify = "the run prints the same rows in the same order with the same statuses and exits with the same code as `--jobs 1`, and takes under 55 s alone on 16 threads"
+covers = ["STEWRD-CAP-175"]
+after = ["55.3"]
+hitl = false
+risk = "low"
+v6_key = "66-1-the-detector-run-measures-the-doctor-sources-beside-the-script-detectors"

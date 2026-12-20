@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The pypi-test rehearsal asks the index it uploads to, and a wrapped tool's failure exits as the contract says"
+description = "the version check before each upload to ask the index that upload goes to, and each recipe verb's exit on a failed wrapped tool held to what `contract.md` states"
+verify = "a `pypi-test` target whose version TestPyPI already has reads `terminal` with a `test.pypi.org` reference and no upload, the `pypi` target after it is attempted, a `pypi` target still asks pypi.org, and a repository with no known JSON index reads `pending` with no upload"
+covers = ["MASON-CAP-3", "MASON-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wrapped-tool-s-failure-exits-as-the-contract-says"

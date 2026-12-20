@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: infinity
+  version: "2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ddc9d74b6a577bf6c61c689c714f4c4023af98bff98529decb5dca79be9366aa
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - infinity
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license_file: LICENSE
+  license: BSD-3-Clause
+  summary: All-in-one infinity value for Python. Can be compared to any object.
+  homepage: https://github.com/kvesteri/infinity
+  repository: https://github.com/kvesteri/infinity
+  documentation: https://github.com/kvesteri/infinity
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: infinity
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/infinity-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:20:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - pmlandwehr
+    - jan-janssen
+    - rxm7706
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: refreshed 1.5 -> 2.0; maintainers added: rxm7706
+####

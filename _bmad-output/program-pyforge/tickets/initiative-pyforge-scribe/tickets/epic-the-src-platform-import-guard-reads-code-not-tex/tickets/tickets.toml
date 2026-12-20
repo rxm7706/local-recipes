@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The src/platform import guard reads code, not text"
+description = "the text search is removed and the AST walk over every changed `.py` file is the guard, as in steward's twin"
+verify = "a real `import pyforge…` or `from pyforge…` statement added under `src/platform/` still fails the guard, a string that mentions the phrase does not, and a test proves both"
+covers = ["SCRIBE-CAP-31", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-the-src-platform-import-guard-reads-code-not-text"

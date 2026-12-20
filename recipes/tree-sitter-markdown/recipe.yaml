@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.4"
+
+package:
+  name: tree-sitter-markdown
+  version: ${{ version }}
+
+source:
+  # Build from the GitHub tag tarball. Since v0.5.4 upstream's setup.py handles the
+  # dual grammar layout, so the old setup.py patch is no longer needed.
+  url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac
+
+build:
+  number: 0
+  # abi3 packages build once at python_min and ship one artifact per platform.
+  skip: is_abi3 and not is_python_min
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    version_independent: ${{ is_abi3 }}
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - if: is_abi3
+      then: python-abi3
+    - python
+    - pip
+    - setuptools >=42
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - tree_sitter_markdown
+      # Verify the abi3 wheel works on the build-time Python AND the latest.
+      python_version:
+        - if: is_abi3
+          then: ${{ python_min }}.*
+        - "*"
+  - if: is_abi3
+    then:
+      requirements:
+        run:
+          - abi3audit
+      script:
+        - if: unix
+          then: abi3audit $SP_DIR/tree_sitter_markdown/_binding.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit %SP_DIR%/tree_sitter_markdown/_binding.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
+
+about:
+  homepage: https://github.com/tree-sitter-grammars/tree-sitter-markdown
+  summary: Markdown grammar for tree-sitter
+  license: MIT
+  license_file: LICENSE
+  repository: https://github.com/tree-sitter-grammars/tree-sitter-markdown
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tree-sitter-markdown
+  cfe-upstream-registry: github
+  cfe-upstream-name: tree-sitter-markdown
+  cfe-purls:
+    - pkg:conda/tree-sitter-markdown@${{ version }}?channel=conda-forge
+    - pkg:github/tree-sitter-markdown@${{ version }}
+  cfe-upstream-repo: https://github.com/tree-sitter-grammars/tree-sitter-markdown
+  cfe-upstream-homepage: https://github.com/tree-sitter-grammars/tree-sitter-markdown
+  cfe-import-names: [tree_sitter_markdown]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tree-sitter-markdown-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:55:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

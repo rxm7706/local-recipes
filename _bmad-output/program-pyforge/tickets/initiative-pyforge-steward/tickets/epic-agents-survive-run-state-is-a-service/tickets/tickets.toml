@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Supervisor tables in public"
+description = "handles and run rows in PostgreSQL owned by `django-pyforge`"
+verify = "`run_state` and `mcp_handles` exist as tables in `public`, not new schemas"
+covers = ["STEWRD-REQ-12", "STEWRD-REQ-40", "UNIFY-CAP-17", "UNIFY-CAP-4"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "21-1-supervisor-tables-in-public"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Atlas MCP on the host, dual-era"
+description = "atlas's service face on `POST /stations/atlas/mcp` using the official `mcp` SDK"
+verify = "the face speaks MCP revisions `2025-03-26` through `2026-07-28`"
+covers = ["STEWRD-REQ-11", "UNIFY-CAP-4"]
+after = ["18.1", "18.3"]
+hitl = false
+risk = "low"
+v6_key = "21-2-atlas-mcp-on-the-host-dual-era"
+
+[[entry]]
+id = 3
+type = "story"
+title = "start/get survives disconnect"
+description = "a multi-minute operation to return a handle immediately and be fetchable after a drop"
+verify = "it receives the same result without recomputation"
+covers = ["STEWRD-REQ-12", "UNIFY-CAP-4"]
+after = ["21.1", "21.2"]
+hitl = false
+risk = "low"
+v6_key = "21-3-start-get-survives-disconnect"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The other seven MCP faces"
+description = "every station on the same POST pattern"
+verify = "`POST /stations/<name>/mcp` conforms to the same dual-era checks"
+covers = ["STEWRD-REQ-11", "UNIFY-CAP-4"]
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "21-4-the-other-seven-mcp-faces"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Front door queries the supervisor"
+description = "live runs and completed timing from the supervisor"
+verify = "it uses the supervisor API only — no filesystem fallback"
+covers = ["STEWRD-REQ-40", "STEWRD-REQ-41", "STEWRD-REQ-42", "UNIFY-CAP-10", "UNIFY-CAP-17"]
+after = ["21.1"]
+hitl = false
+risk = "low"
+v6_key = "21-5-front-door-queries-the-supervisor"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A start tool with no work behind it says so"
+description = "a `start_*` tool with no work behind it to end in a failed run that says nothing ran"
+verify = "the run ends `FAILED`, and `get_*` and warden's portal show an error that names the station and the start tool and says nothing ran"
+covers = ["STEWRD-REQ-11", "STEWRD-REQ-12", "UNIFY-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "21-6-a-start-tool-with-no-work-behind-it-says-so"

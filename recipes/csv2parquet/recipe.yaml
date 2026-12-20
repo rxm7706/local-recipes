@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: csv2parquet
+  version: "0.0.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/csv2parquet-${{ version }}.tar.gz
+  sha256: eb80cf4aff460636e8f1e62bbc105e047bfde98c504f24f2f4e6c47aa0654472
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - csv2parquet = csv2parquet.csv2parquet:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - pyarrow
+
+tests:
+  - python:
+      imports:
+        - csv2parquet
+      python_version: ${{ python_min }}.*
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - csv2parquet --help
+
+about:
+  summary: A tool to convert CSVs to Parquet files
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/cldellow/csv2parquet
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: csv2parquet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: csv2parquet
+  cfe-purls:
+    - pkg:conda/csv2parquet@${{ version }}?channel=conda-forge
+    - pkg:pypi/csv2parquet@${{ version }}
+  cfe-upstream-repo: https://github.com/cldellow/csv2parquet
+  cfe-upstream-homepage: https://github.com/cldellow/csv2parquet
+  cfe-import-names: [csv2parquet]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/csv2parquet-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:21:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

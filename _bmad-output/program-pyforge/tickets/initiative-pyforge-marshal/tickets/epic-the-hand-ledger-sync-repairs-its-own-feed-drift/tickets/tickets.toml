@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 54.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The hand ledger sync repairs unrelated feed drift instead of refusing"
+description = "the sync to pull the tracked twin's values forward into a stale Tier-3 feed itself and tell me which keys it repaired"
+verify = "it exits 0, the twin gains the promoted key `done`, the feed gains the 13 twin values, and stdout names each of"
+covers = ["MARSHL-CAP-265", "MARSHL-REQ-211"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "54-1-the-landing-repairs-its-own-feed-drift-before-it-gives-up"

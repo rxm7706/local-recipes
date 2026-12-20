@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.8.0"
+
+package:
+  name: joserfc
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/joserfc/joserfc-${{ version }}.tar.gz
+  sha256: cbf03cb2c6db8cc5289f1ef8718842e53dba244b4c0de5fefa0c0eaee4bde8db
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - cryptography >=45.0.1
+
+tests:
+  - python:
+      imports:
+        - joserfc
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/joserfc/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT
+  description: |
+    The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT
+  repository: https://github.com/authlib/joserfc
+  documentation: https://jose.authlib.org/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: joserfc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: joserfc
+  cfe-purls:
+    - pkg:conda/joserfc@${{ version }}?channel=conda-forge
+    - pkg:pypi/joserfc@${{ version }}
+  cfe-upstream-repo: https://github.com/authlib/joserfc
+  cfe-upstream-homepage: https://pypi.org/project/joserfc/
+  cfe-import-names: [joserfc]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/joserfc-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.7.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:48:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:19:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:49:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.7.4 -> 1.8.0; maintainers added: rxm7706
+####

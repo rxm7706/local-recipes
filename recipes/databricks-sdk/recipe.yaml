@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: databricks-sdk
+  version: "0.176.0"
+  sha256: 1ea962d1fd10a0e8eb3b405d6f9023cdb7ef1942b34eaeb02ecf14c84131d4e8
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 056179761d251b1c746267520b7847fe79d15b1ffaea489d6dbaea830cedd479
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - protobuf
+  run:
+    - python >=${{ python_min }}
+    - requests >=2.28.1,<3
+    - google-auth >=2.0,<3
+    - protobuf >=4.25.8,!=5.26.*,!=5.27.*,!=5.28.*,!=5.29.0,!=5.29.1,!=5.29.2,!=5.29.3,!=5.29.4,!=6.30.0,!=6.30.1,!=6.31.0,<7.0
+
+tests:
+  - python:
+      imports:
+        - databricks
+        - databricks.sdk
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Databricks SDK for Python (Experimental)
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+  homepage: https://github.com/databricks/databricks-sdk-py
+
+extra:
+  recipe-maintainers:
+    - jasongrout-db
+    - nfx
+    - monaldoj
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: databricks-sdk
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: databricks-sdk
+  cfe-purls:
+    - pkg:conda/databricks-sdk@${{ version }}?channel=conda-forge
+    - pkg:pypi/databricks-sdk@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/databricks/databricks-sdk-py
+  cfe-import-names: [databricks, databricks.sdk]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/databricks-sdk-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:08:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

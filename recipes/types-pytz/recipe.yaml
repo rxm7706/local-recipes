@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.6.0.20261216"
+
+package:
+  name: types-pytz
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/types-pytz/types_pytz-${{ version }}.tar.gz
+  sha256: 9e5866a8f5b4e0a4dca034368a5098c99c1aaaa68bc3e910929d9a06463b73ca
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - types_pytz
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python/typeshed
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Typing stubs for pytz
+  description: |
+    Typing stubs for pytz
+  repository: https://github.com/python/typeshed
+
+extra:
+  recipe-maintainers:
+    - fhoehle
+    - conda-forge/mypy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: types-pytz
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: types-pytz
+  cfe-purls:
+    - pkg:conda/types-pytz@${{ version }}?channel=conda-forge
+    - pkg:pypi/types-pytz@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typeshed
+  cfe-upstream-homepage: https://github.com/python/typeshed
+  cfe-import-names: [types_pytz]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/types-pytz-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:00:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:57:14Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:23:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-ot-conda-lob-ready-3-2026-12-15: refreshed 2026.3.1.20260727 -> 2026.6.0.20261206; maintainers added: rxm7706
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 2026.6.0.20261206 -> 2026.6.0.20261216
+####

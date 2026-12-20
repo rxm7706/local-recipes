@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 5.8
+
+package:
+  name: dsdp
+  version: ${{ version }}
+
+source:
+  url: http://www.mcs.anl.gov/hs/software/DSDP/DSDP${{ version }}.tar.gz
+  sha256: 26aa624525a636de272c0b329e2dfd01a0d5b7827f1c1c76f393d71e37dead70
+  file_name: DSDP${{ version }}.tar.gz
+  patches:
+    - dsdp_patch.diff
+
+build:
+  number: 1203
+  skip: win and vc<14
+
+requirements:
+  build:
+    - cmake
+    - ${{ compiler("c") }}
+    - make
+  host:
+    - libblas
+    - libcblas
+    - liblapack
+
+tests:
+  - files:
+      source:
+        - bin/control1.dat-s
+        - bin/mcp100.dat-s
+        - bin/truss1.dat-s
+    script:
+      - if: not win
+        then: dsdp5 bin/control1.dat-s
+      - if: not win
+        then: dsdp5 bin/mcp100.dat-s
+      - if: not win
+        then: dsdp5 bin/truss1.dat-s
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\lib\\dsdp.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\bin\\dsdp.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\include\\dsdp5.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\include\\dsdpbasictypes.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\include\\dsdplapack.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\include\\dsdpmem.h exit 1
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\\include\\dsdpsys.h exit 1
+
+about:
+  license: DSDP
+  license_file: dsdp-license
+  summary: Software for semidefinite programming
+  homepage: http://www.mcs.anl.gov/hs/software/DSDP/index.html
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: dsdp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/dsdp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:16:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - martinandersen

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Graphify target list joins the compile"
+description = "it walks `src/shared/packages`, `src/platform`, and `scripts` when they exist"
+verify = "it walks `src/shared/packages`, `src/platform`, and `scripts` when they exist"
+covers = []
+after = ["8.2"]
+hitl = false
+risk = "low"
+v6_key = "15-1-graphify-target-list-joins-the-compile"

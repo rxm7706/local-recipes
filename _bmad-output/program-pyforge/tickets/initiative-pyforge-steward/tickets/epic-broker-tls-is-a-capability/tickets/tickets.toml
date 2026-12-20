@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 141.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Broker TLS is a capability, and the Story and code that build it cite it"
+description = "broker TLS stated as a capability with its own id"
+verify = "CAP-21 states that a `rediss://` broker is verified against the configured trust and a deployed component that is not is refused at startup, its `verified:` line names `src/platform/tests/test_broker_tls_verified.py`, and no comment in `src/platform` cites CAP-12 for broker TLS"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "141-1-broker-tls-is-a-capability-and-the-story-and-code-that-build-it-cite-it"

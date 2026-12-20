@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-flags
+  version: 5.2.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: a3aee5e0d11e24e35f5ae4a423d52cad721f639181c1b1251e0148d8530a3f81
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=63
+    - setuptools-scm >=8
+    - pip
+    #- wheel
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=4.2
+    - jinja2
+    - django-debug-toolbar
+tests:
+  - python:
+      imports:
+        - flags
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: Feature flags for Django projects
+  license: CC0-1.0
+  license_file: LICENSE
+  homepage: https://github.com/cfpb/django-flags
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-flags
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-flags
+  cfe-purls:
+    - pkg:conda/django-flags@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-flags@${{ version }}
+  cfe-upstream-repo: https://github.com/cfpb/django-flags
+  cfe-upstream-homepage: https://cfpb.github.io/django-flags/
+  cfe-import-names: [flags]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-flags-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T19:27:48Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T10:41:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-11-05T18:44:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: needs-review, dependency-fix (run -django-debug-toolbar -jinja2)
+####

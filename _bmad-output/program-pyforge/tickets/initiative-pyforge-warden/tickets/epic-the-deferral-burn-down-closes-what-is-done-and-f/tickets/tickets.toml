@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the ledger closes the rows the burn-down found done"
+description = "the rows the burn-down found already fixed, obsolete or duplicate to say so"
+verify = "`warden`'s deferred-work ledger gains no closure from this story, `deferred-work-check` exits 0, and a row later shown to belong on the list is named in the story spec's Spec Change Log rather than closed unseen"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-1-the-ledger-closes-the-rows-the-burn-down-found-done"
+
+[[entry]]
+id = 2
+type = "story"
+title = "the burn-down's quick fixes"
+description = "each quick fix made and proved by a test"
+verify = "the row is `resolved` with a resolution line dated 2026-11-29, and `warden`'s package suite, live-tree suite and `lint-types` exit 0"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-2-the-burn-down-s-quick-fixes"

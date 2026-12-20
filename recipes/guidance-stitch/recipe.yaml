@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: guidance-stitch
+  version: "0.1.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/guidance_stitch-${{ version }}.tar.gz
+  sha256: 2a0d0ede865db387857d494a7bcb1a903621c13f571869cde1109c2c5569cd95
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=1.21.1
+    - jupyterlab >=4.0.0,<5
+    - hatch-nodejs-version >=0.3.2
+    - hatch-jupyter-builder >=0.8.3
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - ipywidgets >=8.0.0
+
+tests:
+  - python:
+      imports:
+        - stitch
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: Bidirectional comms for Jupyter and JavaScript.
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  homepage: https://github.com/guidance-ai/guidance
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: guidance-stitch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: guidance-stitch
+  cfe-purls:
+    - pkg:conda/guidance-stitch@${{ version }}?channel=conda-forge
+    - pkg:pypi/guidance-stitch@${{ version }}
+  cfe-upstream-repo: https://github.com/guidance-ai/guidance
+  cfe-upstream-homepage: https://github.com/guidance-ai/guidance
+  cfe-import-names: [stitch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/guidance-stitch-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:00:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

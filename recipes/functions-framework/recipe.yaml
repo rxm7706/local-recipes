@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.10.2"
+
+package:
+  name: functions-framework
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/functions-framework/functions_framework-${{ version }}.tar.gz
+  sha256: a92f72fc35ead71753090787181ab96a869e609baab0ac3f1ef3a0fddfd20d48
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0.0
+  run:
+    - python >=${{ python_min }}
+    - flask <4.0,>=2.0
+    - click <9.0,>=7.0
+    - watchdog >=1.0.0
+    - cloudevents <=1.12.0,>=1.11.0
+    - werkzeug <4.0.0,>=0.14
+    - starlette >=1.0.1,<2.0.0
+    - uvicorn <1.0.0,>=0.18.0
+    - uvicorn-worker <1.0.0,>=0.2.0
+
+tests:
+  - python:
+      imports:
+        - google
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googlecloudplatform/functions-framework-python
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: An open source FaaS (Function as a service) framework for writing portable Python functions -- brought to you by the Google Cloud Functions team.
+  description: |
+    An open source FaaS (Function as a service) framework for writing portable Python functions -- brought to you by the Google Cloud Functions team.
+
+extra:
+  recipe-maintainers:
+    - sarthakpati
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: functions-framework
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: functions-framework
+  cfe-purls:
+    - pkg:conda/functions-framework@${{ version }}?channel=conda-forge
+    - pkg:pypi/functions-framework@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googlecloudplatform/functions-framework-python
+  cfe-import-names: [google]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/functions-framework-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.10.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:29:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:29:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:29:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

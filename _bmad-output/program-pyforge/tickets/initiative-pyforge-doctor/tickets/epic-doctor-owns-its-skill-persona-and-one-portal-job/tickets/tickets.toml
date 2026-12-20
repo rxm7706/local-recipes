@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for doctor"
+description = "a doctor SKF skill from `pyforge-doctor/` and a `bmad-agent-doctor` persona"
+verify = "SKF compiles from `src/shared/packages/pyforge-doctor/` if missing"
+covers = []
+after = ["17.1"]
+hitl = false
+risk = "low"
+v6_key = "18-1-skf-domain-skill-and-bmad-persona-for-doctor"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — last fleet pulse"
+description = "`/stations/doctor/` to show the last `doctor monitor --fleet` summary"
+verify = "the pulse summary renders via PortalClient only"
+covers = []
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "18-2-first-portal-slice-last-fleet-pulse"

@@ -1,0 +1,169 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Profile `doctor check` and bring it inside its budget"
+description = "`doctor check` measured and inside SM-C1 before anything is added to it"
+verify = "the cost of each gather is attributed and recorded, not estimated"
+covers = ["DOCTOR-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-profile-doctor-check-and-bring-it-inside-its-budget"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A source registry Doctor owns"
+description = "discovery no longer depends on AST-scanning a directory, and every source is"
+verify = "discovery no longer depends on AST-scanning a directory, and every source is"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.1"]
+hitl = false
+risk = "low"
+v6_key = "6-2-a-source-registry-doctor-owns"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The repo/runtime split survives the move"
+description = "those sources report `WARN`/unknown — never `OK`, never an exception"
+verify = "those sources report `WARN`/unknown — never `OK`, never an exception"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.2"]
+hitl = false
+risk = "low"
+v6_key = "6-3-the-repo-runtime-split-survives-the-move"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The ledger verdicts come home"
+description = "each reports through Doctor's Finding contract and exit-code lattice"
+verify = "each reports through Doctor's Finding contract and exit-code lattice"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.2", "6.3"]
+hitl = false
+risk = "low"
+v6_key = "6-4-the-ledger-verdicts-come-home"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The board verdicts come home"
+description = "all three resolve as Doctor sources, `dashboard_drift` declared `runtime` scope"
+verify = "all three resolve as Doctor sources, `dashboard_drift` declared `runtime` scope"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.2", "6.3"]
+hitl = false
+risk = "low"
+v6_key = "6-5-the-board-verdicts-come-home"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The chain verdicts come home"
+description = "all three resolve as Doctor sources"
+verify = "all three resolve as Doctor sources"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.2", "6.3"]
+hitl = false
+risk = "low"
+v6_key = "6-6-the-chain-verdicts-come-home"
+
+[[entry]]
+id = 7
+type = "story"
+title = "`forward_dependency` comes home, and the harness coupling is decided"
+description = "the decision is recorded as an AD with its rejected alternative"
+verify = "the decision is recorded as an AD with its rejected alternative"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.6"]
+hitl = false
+risk = "low"
+v6_key = "6-7-forward_dependency-comes-home-and-the-harness-coupling-is-decided"
+
+[[entry]]
+id = 8
+type = "story"
+title = "`bmad_drift` comes home without breaking the board"
+description = "the shared constants have exactly one home and both consumers derive from it"
+verify = "the shared constants have exactly one home and both consumers derive from it"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.6"]
+hitl = false
+risk = "low"
+v6_key = "6-8-bmad_drift-comes-home-without-breaking-the-board"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The `scripts/` shims retire"
+description = "the `scripts/` detector files are removed, their pixi tasks re-point at Doctor"
+verify = "the `scripts/` detector files are removed, their pixi tasks re-point at Doctor"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.4", "6.5", "6.7", "6.8"]
+hitl = false
+risk = "low"
+v6_key = "6-9-the-scripts-shims-retire"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Independence is structural, for every source"
+description = "no source imports the package of the station it judges — including lazy imports"
+verify = "no source imports the package of the station it judges — including lazy imports"
+covers = ["DOCTOR-REQ-15"]
+after = ["6.9"]
+hitl = false
+risk = "low"
+v6_key = "6-10-independence-is-structural-for-every-source"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The classifier recognizes a spike report *(added 2026-08-11 — FR-16)*"
+description = "`pyforge.doctor.sources.factory::classify()` to recognize a design-spike's PASS/FAIL report written to a project's `planning-artifacts/` root"
+verify = "it returns a named classification instead of `UNKNOWN`, with a dated comment"
+covers = ["DOCTOR-REQ-16"]
+after = ["6.8"]
+hitl = false
+risk = "low"
+v6_key = "6-11-the-classifier-recognizes-a-spike-report"
+
+[[entry]]
+id = 12
+type = "story"
+title = "bmad-drift counts every pixi environment, table-form ones too"
+description = "the pixi-environment count to include environments declared as their own `[environments.<name>]` table"
+verify = "both count it; the live count reads 36"
+covers = ["DOCTOR-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-12-bmad-drift-counts-every-pixi-environment-table-form-ones-too"
+
+[[entry]]
+id = 13
+type = "story"
+title = "The spec-to-PRD currency edge ignores a landing's memlog bookkeeping"
+description = "the `spec → prd` feeds edge to date the Spec by its contract, not by the surface-reconcile and landing entries every landing appends to its memlog"
+verify = "it reads the Spec's contract date: the newer of `SPEC.md`'s date and the memlog's newest contract entry (any entry that is not bookkeeping), the memlog's frontmatter `updated:` when its last entry is a contract entry, and otherwise the commit date `git blame` gives the newest contract entry line at the judged tree (an uncommitted line dates to the run date); so the fixture reads current, while a `"
+covers = ["DOCTOR-REQ-15", "DOCTOR-CAP-20", "DOCTOR-CAP-21"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-13-the-spec-to-prd-currency-edge-ignores-a-landing-s-memlog-bookkeeping"
+
+[[entry]]
+id = 14
+type = "story"
+title = "`doctor check` fits its five-second CPU budget again on the folded tree"
+description = "`doctor check` to spend a median under 5.0 s of CPU against the monorepo root again, now that the move to BMAD v7 has folded the planning store into one program tree\n\nAs the operator whose full `pr-preflight` must exit 0 before a merge,\nI want `doctor check` back inside the five-second budget PRD SM-C1 documents,\nSo that `test_check_speed_budget.py` judges a real regression rather than a coin flip on a loaded host.\n\n**Type:** chore • **Effort:** M • **Deps:** none • **FR/AD:** DOCTOR-REQ-15 and PRD SM-C1 (the budget Story 6.1 brought `doctor check` inside); a fix-forward of Story 6.1, which joins its done epic by the team rule; no AD moves\n**Flag:** none (type chore)\n**Surface:** the modules of `src/shared/packages/pyforge-doctor/src/pyforge/doctor/` a profile names (the check's gather path over `sources/store.py` and the ticket tree), `src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py` (the test of `plan_grep_argv` the fix holds), and `src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py` only if a new case is added; the budget itself (`_BUDGET_SECONDS = 5.0`, `test_check_speed_budget.py:74`) does not move\n**Given** measured on 2026-12-17 on an idle host with the `pyforge-doctor` environment's `bin` on `PATH` (by the lead's Fable pass, the build and its review), `main([\"check\", <root>])` spends a median 3.7-4.2 s of CPU before the fix, five runs after one warm-up (the lead's earlier 4.88-4.97 s was taken without the environment's `bin` on `PATH`), and a loaded host inflates CPU-seconds 1.35-1.5x; under the full `pr-preflight` the same test failed four times, three on one commit (`5fb6b7fbf5`, medians 5.10 s and 5.57 s with `--jobs 4` and 5.02 s with `--jobs 2`) and once on `084df4056c` (5.10 s); the test's own note measured about 1.8 s a run on 2026-10-04, before the move\n**When** a profile of `doctor check` against the monorepo root names where the CPU goes and the hot path is cut (for example a ticket-tree read done more than once, or a store walk that a cache can serve), with no check dropped and no finding changed\n**Then** `test_check_speed_budget.py` passes with 16 busy loops running on the host beside it (a load check), and on an idle host the median CPU of `doctor check` against the monorepo root, measured as that test measures it, falls by at least a quarter from its figure before the fix (amended 2026-12-17 under operator ruling (cq), 'Close on a load check (Recommended)', from an idle figure at or below 4.0 s, which the code met before the fix, and three full `pr-preflight` runs in a row); `doctor check`'s findings on the monorepo root are the same set before and after (compared by check id and status)\n**And** the profile, its top entries before and after, and the measured medians are written in the Story's plan; nothing raises the budget\n**Status:** backlog (minted on 2026-12-17 by the lead session under ruling (cd), 'Pre-approve, keep final gate (Recommended)'; not released: only the operator releases a Story of the move)"
+verify = "`test_check_speed_budget.py` passes with 16 busy loops running on the host beside it (a load check), and on an idle host the median CPU of `doctor check` against the monorepo root, measured as that test measures it, falls by at least a quarter from its figure before the fix; `doctor check`'s findings on the monorepo root are the same set before and after (compared by check id and status)"
+covers = ["DOCTOR-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+notes = ["fix-forward of 6.1 (doctor check inside SM-C1)"]

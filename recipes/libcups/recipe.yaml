@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: libcups
+  version: "2.3.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/apple/cups/releases/download/v${{ version }}/cups-${{ version }}-source.tar.gz
+  sha256: 261fd948bce8647b6d5cb2a1784f0c24cc52b5c4e827b71d726020bcc502f3ee
+
+build:
+  number: 6
+  skip: not linux
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - make
+  host:
+    - krb5
+    - zlib
+  run_exports:
+    - ${{ pin_subpackage('libcups', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libcups${SHLIB_EXT}
+      - if: unix
+        then: test -f ${PREFIX}/include/cups/cups.h
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: CUPS is the standards-based, open source printing system
+  description: |
+    CUPS is the standards-based, open source printing system developed by
+    Apple Inc. for macOS® and other UNIX®-like operating systems. CUPS uses the Internet
+    Printing Protocol (IPP) to support printing to local and network printers.
+  homepage: https://www.cups.org/
+  repository: https://github.com/apple/cups
+  documentation: https://www.cups.org/documentation.html
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libcups
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libcups
+  cfe-purls:
+    - pkg:conda/libcups@${{ version }}?channel=conda-forge
+    - pkg:pypi/libcups@${{ version }}
+  cfe-upstream-repo: https://www.cups.org/
+  cfe-upstream-homepage: https://www.cups.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libcups-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T04:22:17Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (host +openssl)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (host +openssl)
+####

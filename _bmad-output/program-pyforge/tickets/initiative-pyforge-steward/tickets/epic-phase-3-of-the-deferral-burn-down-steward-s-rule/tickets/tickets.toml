@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 84.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An audit purge records itself, and the audit table is append-only by privilege"
+description = "An audit purge records itself, and the audit table is append-only by privilege"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-1-an-audit-purge-records-itself-and-the-audit-table-is-append-only-by-privilege"
+
+[[entry]]
+id = 2
+type = "story"
+title = "An audit read records its scope, and the perimeter refuses an over-long identity"
+description = "An audit read records its scope, and the perimeter refuses an over-long identity"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-2-an-audit-read-records-its-scope-and-the-perimeter-refuses-an-over-long-identity"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Trusted ingress addresses are IP networks"
+description = "Trusted ingress addresses are IP networks"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-3-trusted-ingress-addresses-are-ip-networks"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Sync skips a board item marked GitHub-only"
+description = "Sync skips a board item marked GitHub-only"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-4-sync-skips-a-board-item-marked-github-only"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The GitHub-only marker tests can fail, and config refuses half declarations"
+description = "84.4's tests able to fail and its config to refuse half declarations"
+verify = "each fails with its mutant, and config refuses a label with a lone field half"
+covers = ["STEWRD-CAP-60"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-5-the-github-only-marker-tests-can-fail-and-config-refuses-half-declarations"

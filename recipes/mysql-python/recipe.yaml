@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: MySQL-python
+  version: "1.2.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.zip
+  sha256: 811040b647e5d5686f84db415efd697e6250008b112b6909ba77ac059e140c74
+
+build:
+  number: 0
+  skip: win
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+  host:
+    - pip
+    - python 2.7.* *_cpython
+    - mysql-connector-c
+  run:
+    - python 2.7.* *_cpython
+
+tests:
+  - python:
+      imports:
+        - MySQLdb
+      pip_check: true
+
+about:
+  summary: Python interface to MySQL
+  license: GPL-2.0-or-later
+  license_file: GPL-2.0
+  homepage: https://github.com/farcepest/MySQLdb1
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mysql-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mysql-python
+  cfe-purls:
+    - pkg:conda/mysql-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/mysql-python@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/farcepest/MySQLdb1
+  cfe-import-names: [MySQLdb]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

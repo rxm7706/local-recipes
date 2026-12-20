@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.13.5"
+
+package:
+  name: bottle
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bottle/bottle-${{ version }}.tar.gz
+  sha256: 1c19bde4f7a8ec51d797cc01686c2f410d7d9cba694b000a1e99d1facf9d548f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - bottle
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://bottlepy.org/
+  license: MIT
+  license_file: LICENSE
+  summary: Fast and simple WSGI-framework for small web-applications.
+  description: |
+    Fast and simple WSGI-framework for small web-applications.
+  repository: https://github.com/bottlepy/bottle
+
+extra:
+  recipe-maintainers:
+    - hajapy
+    - jmeppley
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bottle
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bottle
+  cfe-purls:
+    - pkg:conda/bottle@${{ version }}?channel=conda-forge
+    - pkg:pypi/bottle@${{ version }}
+  cfe-upstream-repo: https://github.com/bottlepy/bottle
+  cfe-upstream-homepage: http://bottlepy.org/
+  cfe-import-names: [bottle]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bottle-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T06:45:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:45:59Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-08-17T06:45:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

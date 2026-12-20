@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Scaffold the Karpathy Wiki folder structure and Agent Personas"
+description = "the `wiki/raw/ → compiled/ → outputs/` tree and the 5 BMAD personas (Ingester, Compiler, Linker, Linter, Oracle) defined"
+verify = "the three-stage wiki tree exists with a scaffold-layout test"
+covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-scaffold-the-karpathy-wiki-folder-structure-and-agent-personas"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Implement Agno Compilation, Linting, and Q&A Crews"
+description = "`agno` crews that compile raw docs, lint the wiki, and answer questions"
+verify = "compile transforms raw → compiled, lint reports violations, and Q&A answers grounded in compiled content"
+covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-2-implement-agno-compilation-linting-and-q-a-crews"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Integrate La Suite Docs REST API Sync"
+description = "`LaSuiteClient` + `WikiSyncer` pushing compiled wiki files to the Layer-1 CMS via the Wagtail/Django REST API"
+verify = "a round-trip fixture test passes against the mock (push, update, idempotent re-push)."
+covers = ["ATLAS-REQ-22", "ATLAS-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-3-integrate-la-suite-docs-rest-api-sync"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Orchestrate Crews via Dagster"
+description = "Dagster assets, sensors (new raw files), and schedules (weekly linting) triggering the Agno crews autonomously"
+verify = "an asset dry-run enumerates the crew assets"
+covers = ["ATLAS-REQ-6", "ATLAS-REQ-22", "ATLAS-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-4-orchestrate-crews-via-dagster"

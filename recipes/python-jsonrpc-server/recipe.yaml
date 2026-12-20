@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-jsonrpc-server
+  version: "0.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 62c543e541f101ec5b57dc654efc212d2c2e3ea47ff6f54b2e7dcb36ecf20595
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+    - future
+    - ujson >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - pyls_jsonrpc
+        - pyls_jsonrpc.dispatchers
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A Python 2.7 and 3.4+ server implementation of the JSON RPC 2.0 protocol.
+  homepage: https://github.com/palantir/python-jsonrpc-server
+  repository: https://github.com/palantir/python-jsonrpc-server
+
+extra:
+  recipe-maintainers:
+    - ccordoba12
+    - andfoy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-jsonrpc-server
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-jsonrpc-server
+  cfe-purls:
+    - pkg:conda/python-jsonrpc-server@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-jsonrpc-server@${{ version }}
+  cfe-upstream-repo: https://github.com/palantir/python-jsonrpc-server
+  cfe-upstream-homepage: https://github.com/palantir/python-jsonrpc-server
+  cfe-import-names: [pyls_jsonrpc, pyls_jsonrpc.dispatchers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

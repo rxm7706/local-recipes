@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "84.2.0.20261204"
+
+package:
+  name: types-setuptools
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/types-setuptools/types_setuptools-${{ version }}.tar.gz
+  sha256: 3965c19fe0184d73df7f3b1852e284491233b9b091ee036f0c26b80544c51762
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - types_setuptools
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/python/typeshed
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Typing stubs for setuptools
+  description: |
+    Typing stubs for setuptools
+  repository: https://github.com/python/typeshed
+
+extra:
+  recipe-maintainers:
+    - fhoehle
+    - conda-forge/mypy
+    - wolfv
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: types-setuptools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: types-setuptools
+  cfe-purls:
+    - pkg:conda/types-setuptools@${{ version }}?channel=conda-forge
+    - pkg:pypi/types-setuptools@${{ version }}
+  cfe-upstream-repo: https://github.com/python/typeshed
+  cfe-upstream-homepage: https://github.com/python/typeshed
+  cfe-import-names: [types_setuptools]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/types-setuptools-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T05:35:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:57:24Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:00:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-ot-conda-lob-ready-3-2026-12-15: refreshed 84.0.0.20260812 -> 84.2.0.20261204; maintainers added: rxm7706
+####

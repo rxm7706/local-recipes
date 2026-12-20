@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.86.1"
+
+package:
+  name: grpcio-health-checking
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/grpcio-health-checking/grpcio_health_checking-${{ version }}.tar.gz
+  sha256: f7eec6c3ad97cf43c6bd08b610e0e33e12c7d9c500a0372a841aceb6f1f5c7b9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.1
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - protobuf <8.0.0,>=7.35.1
+    - grpcio >=1.86.1
+
+tests:
+  - python:
+      imports:
+        - grpc_health
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://grpc.io
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Standard Health Checking Service for gRPC
+  description: |
+    Standard Health Checking Service for gRPC
+  documentation: https://grpc.github.io/grpc/python/grpc_health_checking.html
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: grpcio-health-checking
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: grpcio-health-checking
+  cfe-purls:
+    - pkg:conda/grpcio-health-checking@${{ version }}?channel=conda-forge
+    - pkg:pypi/grpcio-health-checking@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://grpc.io
+  cfe-import-names: [grpc_health]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/grpcio-health-checking-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:19:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:37:21Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel)
+####

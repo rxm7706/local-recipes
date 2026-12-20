@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.31"
+
+package:
+  name: concurrent-log-handler
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/concurrent-log-handler/concurrent_log_handler-${{ version }}.tar.gz
+  sha256: 2f973d574f083e5692dfef471931f416daf274bbde8b430ed5d9796c532b97cd
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - portalocker >=2.6.0
+
+tests:
+  - python:
+      imports:
+        - concurrent_log_handler
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Preston-Landers/concurrent-log-handler
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: RotatingFileHandler replacement with concurrency, gzip and Windows support. Size and time based rotation.
+  description: |
+    RotatingFileHandler replacement with concurrency, gzip and Windows support. Size and time based rotation.
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: concurrent-log-handler
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: concurrent-log-handler
+  cfe-purls:
+    - pkg:conda/concurrent-log-handler@${{ version }}?channel=conda-forge
+    - pkg:pypi/concurrent-log-handler@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/Preston-Landers/concurrent-log-handler
+  cfe-import-names: [concurrent_log_handler]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/concurrent-log-handler-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9.29
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:21:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:31:37Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:21:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: refreshed 0.9.29 -> 0.9.31; maintainers added: rxm7706
+####

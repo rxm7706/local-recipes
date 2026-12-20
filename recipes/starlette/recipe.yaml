@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.10.0"
+
+package:
+  name: starlette
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz
+  sha256: b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - anyio <5,>=3.6.2
+    - typing_extensions >=4.10.0
+
+    - typing-extensions >=4.10.0
+tests:
+  - python:
+      imports:
+        - starlette
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Kludex/starlette
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The little ASGI library that shines.
+  description: |
+    The little ASGI library that shines.
+  repository: https://github.com/Kludex/starlette
+  documentation: https://starlette.dev/
+
+extra:
+  recipe-maintainers:
+    - carlodri
+    - dgasmith
+    - thewchan
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: starlette
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: starlette
+  cfe-purls:
+    - pkg:conda/starlette@${{ version }}?channel=conda-forge
+    - pkg:pypi/starlette@${{ version }}
+  cfe-upstream-repo: https://github.com/Kludex/starlette
+  cfe-upstream-homepage: https://github.com/Kludex/starlette
+  cfe-import-names: [starlette]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/starlette-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T07:24:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:07:58Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:18:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -hatchling -pip -python; run -anyio -python -typing-extensions)
+####

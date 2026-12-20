@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ansible-vault
+  version: 4.1.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 7e985a9329e4728961d7a00f62412fa8ec246a4d832ad6e6d158165e0026529b
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . --no-deps --ignore-installed --no-build-isolation -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - ansible-core >=2.16
+    - pyyaml >=5.1
+
+tests:
+  - python:
+      imports:
+        - ansible_vault
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  license: GPL-3.0-only
+  license_file: LICENSE.txt
+  summary: R/W an ansible-vault yaml file
+  homepage: https://github.com/tomoh1r/ansible-vault
+  repository: https://github.com/tomoh1r/ansible-vault
+
+extra:
+  recipe-maintainers:
+    - zoltanctoth
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ansible-vault
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ansible-vault
+  cfe-purls:
+    - pkg:conda/ansible-vault@${{ version }}?channel=conda-forge
+    - pkg:pypi/ansible-vault@${{ version }}
+  cfe-upstream-repo: https://github.com/tomoh1r/ansible-vault
+  cfe-upstream-homepage: https://github.com/tomoh1r/ansible-vault
+  cfe-import-names: [ansible_vault]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

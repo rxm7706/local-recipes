@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: backports.ssl
+  version: "0.0.9"
+  hash_val: 079549f44a5d52e6b6c97455cc322725e0590772237d6dc362cda57635128e1d
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ hash_val }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 1001
+  script: python setup.py install --single-version-externally-managed --record=record.txt
+
+requirements:
+  build:
+    - python
+    - setuptools
+    - backports
+  run:
+    - python
+    - backports
+    - pyopenssl >=0.14
+    - pyasn1 >=0.1.7
+
+tests:
+  - python:
+      imports:
+        - backports
+        - backports.ssl
+        - backports.ssl.monkey
+      pip_check: false
+
+about:
+  license: MIT
+  # license_file: NO MANIFEST in package - see this PR: https://github.com/alekstorm/backports.ssl/pull/20
+  summary: The Python 3.4 standard `ssl` module API implemented on top of pyOpenSSL
+  homepage: https://github.com/alekstorm/backports.ssl
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: backports.ssl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: backports.ssl
+  cfe-purls:
+    - pkg:conda/backports.ssl@${{ version }}?channel=conda-forge
+    - pkg:pypi/backports.ssl@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/alekstorm/backports.ssl
+  cfe-import-names: [backports, backports.ssl, backports.ssl.monkey]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

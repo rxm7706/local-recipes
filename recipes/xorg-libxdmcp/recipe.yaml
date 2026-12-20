@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  xorg_name: "libXdmcp"
+  xorg_category: "lib"
+  name: "xorg-libXdmcp"
+  version: 1.1.5
+  sha256: "d8a5222828c3adab70adf69a5583f1d32eb5ece04304f7f8392b6a353aa2228c"
+  am_version: 1.16
+  lib_idents: ["Xdmcp"]
+
+ # keep synchronized with build.sh
+
+package:
+  name: ${{  name|lower  }}
+  version: ${{  version  }}
+
+source:
+  url: https://www.x.org/releases/individual/${{  xorg_category  }}/${{  xorg_name  }}-${{  version  }}.tar.xz
+  sha256: ${{  sha256  }}
+  patches:
+    - if: win
+      then: windows.patch
+
+build:
+  number: 2
+requirements:
+  run_exports:
+    - ${{  pin_subpackage(name|lower)  }}
+
+  build:
+    - if: win
+      then: m2-autoconf
+    - if: win
+      then: m2-automake${{  am_version  }}
+    - if: win
+      then: m2-libtool
+    - if: unix
+      then: pkg-config
+    - if: win
+      then: m2-pkg-config
+    - if: unix
+      then: gnuconfig
+    - if: win
+      then: m2-base
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+    - if: unix
+      then: gnuconfig
+    - if: unix
+      then: ${{  compiler("c")  }}
+    - if: unix
+      then: ${{  stdlib("c")  }}
+    - if: win
+      then: ${{  compiler("m2w64_c")  }}
+    - if: win
+      then: ${{  stdlib("m2w64_c")  }}
+    - if: unix
+      then: autoconf
+    - if: unix
+      then: automake
+    - if: unix
+      then: gettext
+    - if: unix
+      then: libtool
+  host:
+    - xorg-util-macros
+    - xorg-xorgproto
+
+tests:
+  - script:
+      - if: osx
+        then: test -f $PREFIX/lib/libXdmcp.dylib
+      - if: linux
+        then: test -f $PREFIX/lib/libXdmcp.so
+      - if: win
+        then: if not exist %PREFIX%/Library/lib/libXdmcp.dll.a exit /b 1
+      - if: win
+        then: if not exist %PREFIX%/Library/bin/msys-Xdmcp-*.dll exit /b 1
+
+about:
+  homepage: https://www.x.org/
+  repository: https://gitlab.freedesktop.org/xorg/lib/libxdmcp
+  license: MIT
+  license_family: MIT
+  license_file: COPYING
+  summary: 'The X-windows display manager client protocol library.'
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: xorg-libxdmcp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xorg-libxdmcp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - pkgw

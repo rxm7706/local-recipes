@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-box
+  version: "8.1.0"
+  sha256: e412e36c25fca8223560516d53ef6c7993591c3b0ec8bb4ec582bf7defdd79f0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: d3db71d7db7a7c4ad5362d56883e9913a8fa5c90cee12cd71c3e74f8ffa9c4fb
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - cython
+    - pip
+    - pytest-runner
+    - poetry
+  run:
+    - python
+    - pip
+    - ruamel.yaml
+    - toml
+
+tests:
+  - python:
+      imports:
+        - box
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python dictionaries with recursive dot notation access
+  description: |
+    Box is designed to be an easy drop in transparently replacements for dictionaries,
+    thanks to Python’s duck typing capabilities, which adds dot notation access. Any sub
+    dictionaries or ones set after initiation will be automatically converted to a Box
+    object. You can always run .to_dict() on it to return the object and all sub objects
+    back into a regular dictionary.
+  homepage: https://github.com/cdgriffith/Box
+  repository: https://github.com/cdgriffith/Box
+  documentation: https://github.com/cdgriffith/Box
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - cdgriffith
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-box
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-box
+  cfe-purls:
+    - pkg:conda/python-box@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-box@${{ version }}
+  cfe-upstream-repo: https://github.com/cdgriffith/Box
+  cfe-upstream-homepage: https://github.com/cdgriffith/Box
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-box-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:04:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 7.4.1 -> 8.1.0; maintainers added: rxm7706
+####

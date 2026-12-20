@@ -1,0 +1,109 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Frozen contract, verdict lattice & projection-safety (C0a)"
+description = "the `ResolvedInventory`/`Component` model, the `ComplianceReport` JSON schema, and the full 7-rung verdict lattice with its exit projection frozen and unit-proven — pure data + ordering, zero I/O"
+verify = "it carries the full frozen field set — `ecosystem` enum `{pypi,conda}` closed *(corrected 2026-07-12: pixi is a manifest format, not an ecosystem — the pixi fact lives in `provenance`)*, `provenance` a list of `(manifest,section)`, and `version|None`, `pypi_identity|None`, `identity_source`, `mapping_confidence`, `cve_match_level`, `extraction_mode`, `hygiene_covered`, `vuln_matchable`, `indetermi"
+covers = ["WARDEN-REQ-18", "WARDEN-REQ-28", "WARDEN-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-frozen-contract-verdict-lattice-projection-safety"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Interfaces, null engine, regression harness & socket-deny (C0c)"
+description = "the plugin/strategy interfaces wired to a null engine, the minimum regression harness, and a deny-by-default socket harness — proven end-to-end"
+verify = "it emits a schema-valid minimal `ComplianceReport` (from 1.1) to stdout and exits per the projection. And `extract`/`routing`/`engine`/`vuln-strategy`/`Policy` exist as interfaces with the null engine as the only registered impl (interface-first). And a trivial single-manifest discovery stub ships here (enough for `scan <dir>` to locate one manifest) — completed/replaced by Story 1.9's full FR1 di"
+covers = ["WARDEN-REQ-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-interfaces-null-engine-regression-harness-socket-deny"
+
+[[entry]]
+id = 3
+type = "story"
+title = "deptry as the first engine (hygiene findings)"
+description = "deptry wired in as the first real engine so my project's hygiene findings surface"
+verify = "deptry runs via `_engine_env()` (temp-file output, `NO_COLOR=1`, `stdin=DEVNULL`, argv-only) and its DEP001–005 findings land in the `ResolvedInventory` (FR8, and FR4 native-parser delegation). And deptry's exit code is never the gate — the verdict reads report content."
+covers = ["WARDEN-REQ-4", "WARDEN-REQ-8", "WARDEN-REQ-9", "WARDEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-deptry-as-the-first-engine"
+
+[[entry]]
+id = 4
+type = "story"
+title = "OSV-DB offline provisioning spike (decision + fixture DB)"
+description = "the osv offline-DB provisioning mechanism decided and a hermetic fixture DB produced"
+verify = "a decision record documents the chosen mechanism (bundled-conda-DB vs `--offline` + a provisioned local DB), how \"stale\" is defined (feeds FR12), and the trust-anchor/authenticity check (NFR-S8). And a hermetic fixture DB the conformance harness can consume offline is produced. And the decision record documents the DB size + cache-key contract so runs #2..N are warm and air-gapped mode is pre-prov"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-4-osv-db-offline-provisioning-spike"
+
+[[entry]]
+id = 5
+type = "story"
+title = "osv-scanner as the second engine (vulnerability findings)"
+description = "osv-scanner wired in so known CVEs in my locked dependencies surface alongside hygiene"
+verify = "osv runs offline through `_engine_env()`, its advisory + CVSS severity lands in the inventory (FR10), merged into the same `ResolvedInventory` as deptry's findings. And the synthesized osv input is a pure data projection (NFR-S6): any line starting with `-`, or carrying a URL / VCS ref / path / env-marker we did not author, is rejected or neutralized; manifest-derived values never become CLI flags"
+covers = ["WARDEN-REQ-10", "WARDEN-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-osv-scanner-as-the-second-engine"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Severity gate + verdict composition end-to-end"
+description = "the gate to fail my build on real problems and pass when clean, via one composed exit code"
+verify = "the vuln axis emits `policy-violation` and the verdict projects exit 1 (FR18/FR20). And a missing dependency (DEP001) blocks by default on a high-confidence mapping; DEP002–005 → `warn`. *(Confirmed by owner 2026-07-15 against the spec's transient \"all hygiene warns\" wording — DEP001-blocks stands as the POST-2.1 default; the spec was aligned. Shipped status, precisely: story 1.3's `DEFAULT_HYGIEN"
+covers = ["WARDEN-REQ-18", "WARDEN-REQ-20", "WARDEN-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-severity-gate-verdict-composition-end-to-end"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Typed errors & the no-scan guard (the fail-closed net)"
+description = "failures typed + routed and a run that scanned nothing to fail-closed"
+verify = "a typed `error_kind` routed to its owner (engine-unavailable/crash/output-unrecognized) is emitted and exit is 2 — never a silent pass (FR21). And an engine that exceeds its bounded timeout yields a typed `timeout` error, not a hang (NFR-R5)."
+covers = ["WARDEN-REQ-21", "WARDEN-REQ-22"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-7-typed-errors-the-no-scan-guard"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Human & machine report renderers"
+description = "both a human summary and a machine report from one run"
+verify = "a human summary (findings + verdict) or a single valid JSON `ComplianceReport` is emitted respectively (FR17/FR14). And `--version`/`--help` are a stable contract (FR31); FR29 one-command→one-exit-code holds."
+covers = ["WARDEN-REQ-14", "WARDEN-REQ-17", "WARDEN-REQ-29", "WARDEN-REQ-31", "WARDEN-CAP-1", "WARDEN-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-8-human-machine-report-renderers"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Manifest discovery, deterministic selection & the resolved scan set (FR1)"
+description = "the tool to discover, classify, and deterministically select what it scans — and tell me what it chose"
+verify = "discovery + classification + precedence is total and deterministic — the same tree yields the same resolved scan set every time (FR1) — and each dependency source-section routes to the correct extractor (FR2)."
+covers = ["WARDEN-REQ-1", "WARDEN-REQ-2", "WARDEN-REQ-22"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-9-manifest-discovery-deterministic-selection-the-resolved-scan-set"

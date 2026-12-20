@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ta
+  version: "0.11.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bukosabino/${{ name }}/archive/${{ version }}.tar.gz
+  sha256: 18acbacf7efdb8ed21c63bb8df1b13c4f23f23f94f985f8805603745abc465c9
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - numpy
+    - pandas
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - ta
+      pip_check: true
+      python_version: ${{ python_min }}
+  - files:
+      source:
+        - test
+
+about:
+  summary: Technical Analysis Library in Python
+  description: |
+    It is a Technical Analysis library useful to do feature engineering from
+    financial time series datasets (Open, Close, High, Low, Volume). It is built on Pandas and Numpy.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/bukosabino/ta
+  repository: https://github.com/bukosabino/ta
+  documentation: https://technical-analysis-library-in-python.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ta
+  cfe-upstream-registry: github
+  cfe-upstream-name: ta
+  cfe-purls:
+    - pkg:conda/ta@${{ version }}?channel=conda-forge
+    - pkg:github/ta@${{ version }}
+  cfe-upstream-repo: https://github.com/bukosabino/ta
+  cfe-upstream-homepage: https://github.com/bukosabino/ta
+  cfe-import-names: [ta]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

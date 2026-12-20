@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: aws-checksums
+  version: "1.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: b24d4896e8406ddff8080037936c86d539929369918265694bedcb887cbe602b
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - cmake !=3.19.0,!=3.19.1
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ninja
+  host:
+    - aws-c-common
+  run_exports:
+    - ${{ pin_subpackage("aws-checksums", upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libaws-checksums${SHLIB_EXT}
+          - test -f $PREFIX/include/aws/checksums/exports.h
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Cross-Platform HW accelerated CRC32c and CRC32 with fallback to efficient SW implementations. C interface with language bindings for each of our SDKs.
+  homepage: https://github.com/awslabs/aws-checksums
+  repository: https://github.com/awslabs/aws-checksums
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-checksums
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-checksums
+  cfe-purls:
+    - pkg:conda/aws-checksums@${{ version }}?channel=conda-forge
+    - pkg:github/aws-checksums@${{ version }}
+  cfe-upstream-repo: https://github.com/awslabs/aws-checksums
+  cfe-upstream-homepage: https://github.com/awslabs/aws-checksums
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-checksums-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

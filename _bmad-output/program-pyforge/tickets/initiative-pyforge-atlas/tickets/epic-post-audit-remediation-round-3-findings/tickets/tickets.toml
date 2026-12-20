@@ -1,0 +1,74 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Restore atlas dependency-completeness so the suite can collect"
+description = "the pyforge-atlas package to declare every module it imports"
+verify = "collection completes with zero import errors."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-restore-atlas-dependency-completeness-so-the-suite-can-collect"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Truth-up the Spec kernel and its companions"
+description = "its Constraints and Success signal to state what actually shipped"
+verify = "each is true, retracted, or scoped with a stated exception."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-2-truth-up-the-spec-kernel-and-its-companions"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Uniform story-spec frontmatter, without laundering provenance"
+description = "the story specs to carry consistent frontmatter"
+verify = "the 20 authored specs are uniform"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-3-uniform-story-spec-frontmatter-without-laundering-provenance"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Preserve NULL identity under pandas 3.0"
+description = "a NULL group key to come back as `None`, not `NaN`"
+verify = "the null group is keyed `None`, not `NaN`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-4-preserve-null-identity-under-pandas-3-0"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Stamp advisory data with its build provenance (AD-17)"
+description = "every advisory response to carry the build stamp of the data behind it"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-5-stamp-advisory-data-with-its-build-provenance-ad-17"
+notes = ["supersedes: spec-10-5-stamp-advisory-data-with-its-build-provenance-ad-17.md names spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md its successor (kept in archive-v6/specs/)"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Make run admission real, or stop claiming it"
+description = "concurrent triggers on one dataset set to be genuinely serialized"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-6-make-run-admission-real-or-stop-claiming-it"

@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.19.1"
+
+package:
+  name: ruamel_yaml
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz
+  sha256: 53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993
+
+build:
+  number: 0
+  always_copy_files:
+    - if: win
+      then: '.*\\.(pyd|dll)'
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: win
+      then: posix
+  host:
+    - python
+    - pip
+    - cython
+    - yaml
+  run:
+    - python
+    - yaml
+
+tests:
+  - python:
+      imports:
+        - ruamel_yaml
+        - ruamel_yaml.ext._ruamel_yaml
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+    script:
+      - if: unix
+        then: if pip show ruamel.yaml; then exit 1; fi
+      - if: unix
+        then: $PYTHON -m pip install ruamel.yaml
+      - if: unix
+        then: $PYTHON -c "import ruamel.yaml"
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: A patched copy of ruamel.yaml.
+  homepage: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - mbargull
+    - isuruf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ruamel_yaml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ruamel_yaml
+  cfe-purls:
+    - pkg:conda/ruamel_yaml@${{ version }}?channel=conda-forge
+    - pkg:pypi/ruamel-yaml@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree
+  cfe-import-names: [ruamel_yaml, ruamel_yaml.ext._ruamel_yaml]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ruamel_yaml-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:14:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,145 @@
+# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A bare clone bootstraps the substrate"
+description = "nightly-built substrate artifacts (codegraph, cocoindex distills, planning-graph export) published as CI/release assets and a `pyforge context bootstrap` fetch-or-rebuild command"
+verify = "it fetches the latest published artifacts and verifies their digests,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-1-a-bare-clone-bootstraps-the-substrate"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The canonical context bundle is digest-pinned"
+description = "a canonical, digest-pinned context bundle extending Story 28.8's declaration half"
+verify = "the bundles compare byte-identical by digest"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-2-the-canonical-context-bundle-is-digest-pinned"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`scribe capture` is the blessed session-close ritual"
+description = "`scribe capture` named in the front-door docs as the harness-neutral session-close ritual"
+verify = "the close ritual is `scribe capture` with decision-grade facts, and the"
+covers = []
+after = ["46.7"]
+hitl = false
+risk = "low"
+v6_key = "46-3-scribe-capture-is-the-blessed-session-close-ritual"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Wire auto resolves against the declared wrapper"
+description = "`_bmad-output/policy-defaults.toml` to carry the repo-default `[context]` block with wire declared `enabled = \"auto\"` — a tri-state resolving against the running harness profile's declared `[wrapper]`"
+verify = "the harness-agnostic layers journal as on (repo default) and wire is on"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-4-wire-auto-resolves-against-the-declared-wrapper"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The journal splits silent saves from configured layers, and the rollup speaks per-harness currency"
+description = "the journal taxonomy to distinguish silent saves (repo default) from configured layers, and the rollup keyed per harness × binding currency"
+verify = "each harness's savings appear in their own currency with no blended"
+covers = []
+after = ["46.4"]
+hitl = false
+risk = "low"
+v6_key = "46-5-the-journal-splits-silent-saves-from-configured-layers-and-the-rollup-speaks-per-harness-currency"
+
+[[entry]]
+id = 6
+type = "story"
+title = "An interactive session whose layers lapse gets a persistence advisory"
+description = "a persistence advisory when a session's declared layers would lapse"
+verify = "the journal carries a persistence advisory naming what lapsed"
+covers = []
+after = ["46.4"]
+hitl = false
+risk = "low"
+v6_key = "46-6-an-interactive-session-whose-layers-lapse-gets-a-persistence-advisory"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The docs name marshal dispatch and spin the execution front door"
+description = "AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory dispatch` / `spin` as the default execution path and bare `bmad-build-auto` as the sanctioned-but-unmeasured path"
+verify = "the docs point at marshal dispatch/spin as default and explain what the"
+covers = ["MARSHL-CAP-194"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-7-the-docs-name-marshal-dispatch-and-spin-the-execution-front-door"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The interactive Claude session path is one documented invocation"
+description = "the wrap + caveman skill + retrieve/recall discipline written once where a session actually starts"
+verify = "the session is demonstrably wrapped or seeded per the declared"
+covers = ["MARSHL-CAP-195"]
+after = ["46.7"]
+hitl = false
+risk = "low"
+v6_key = "46-8-the-interactive-claude-session-path-is-one-documented-invocation"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Benchmark legs run per layer with cache-hit rates"
+description = "`marshal benchmark compare` to run one leg per layer — each leg reporting prompt-cache hit rate alongside weighted tokens, with the 28.5 equivalence gate applied per leg"
+verify = "each artifact reports weighted tokens, dollars if the catalog is"
+covers = ["MARSHL-CAP-196"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-9-benchmark-legs-run-per-layer-with-cache-hit-rates"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The matrix tells the truth, copilot wrapper, gemini probe, per-currency cells"
+description = "the output layer recorded as multi-harness (caveman's 21 targets), a verified `[wrapper]` in `copilot.toml` (headroom ships `wrap copilot`), and the Gemini wire seam probed"
+verify = "`headroom wrap copilot` is on the argv and the run journals the wire"
+covers = ["MARSHL-CAP-197"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-10-the-matrix-tells-the-truth-copilot-wrapper-gemini-probe-per-currency-cells"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The dispatched Claude session is launched with the instruction-file mode pinned"
+description = "the launch to pass `--settings` pinning the `agents-md` mod to `claude-md-and-agents-md`"
+verify = "`render_dispatch_argv` yields `--settings` followed by JSON whose `pluginConfigs.agents-md@builtin.options.instructionFiles` is `claude-md-and-agents-md`; `{prompt}` appears exactly once; the wire-wrapped launch keeps the same tokens"
+covers = ["MARSHL-CAP-262", "SCRIBE-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-11-the-dispatched-claude-session-is-launched-with-the-instruction-file-mode-pinned"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Marshal's shell-outs name the Guild env"
+description = "the watch's bmad-loop probes, the gate's verify line and the scribe-CLI fallback to reach their commands through `-e pyforge-guild`"
+verify = "the watch's fake-port tests assert the Guild argv; `grep -rn 'local-recipes' pyforge-marshal/src` finds only prose; steward 63.6's guard lists no marshal offender"
+covers = ["MARSHL-CAP-263"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-12-marshal-s-shell-outs-name-the-guild-env"

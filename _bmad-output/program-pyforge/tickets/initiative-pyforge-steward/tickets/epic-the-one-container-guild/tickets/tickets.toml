@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One build, whole Guild"
+description = "all eight station CLIs are"
+verify = "all eight station CLIs are"
+covers = ["STEWRD-CAP-127"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-one-build-whole-guild"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The repo at a fixed short path"
+description = "the checkout sits at a path short enough to avoid the"
+verify = "the checkout sits at a path short enough to avoid the"
+covers = ["STEWRD-CAP-128"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-2-the-repo-at-a-fixed-short-path"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Credentials never enter image layers"
+description = "a build-time scan finds no secret in any layer, and the"
+verify = "a build-time scan finds no secret in any layer, and the"
+covers = ["STEWRD-CAP-129"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-3-credentials-never-enter-image-layers"
+
+[[entry]]
+id = 4
+type = "story"
+title = "State outlives the container"
+description = "each resolves to a"
+verify = "each resolves to a"
+covers = ["STEWRD-CAP-130"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-4-state-outlives-the-container"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The image proves itself at build time"
+description = "a smoke gate fails the BUILD — not a later run — when any"
+verify = "a smoke gate fails the BUILD — not a later run — when any"
+covers = ["STEWRD-CAP-131"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-5-the-image-proves-itself-at-build-time"

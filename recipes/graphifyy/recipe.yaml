@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.129"
+
+package:
+  name: graphifyy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/graphifyy/graphifyy-${{ version }}.tar.gz
+  sha256: 4fb3789197f0d003f0b9d5c3f4c6921d300de11a78ee80c0a8087ab94de90d84
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - graphify = graphify.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=68
+  run:
+    - python >=${{ python_min }}
+    - networkx >=3.4
+    - numpy >=1.21
+    - rapidfuzz >=3.0
+    - tree_sitter >=0.23.0,<0.26
+    - tree-sitter-python >=0.23,<0.26
+    - tree-sitter-javascript >=0.23,<0.26
+    - tree-sitter-typescript >=0.23,<0.25
+    - tree-sitter-go >=0.23,<0.26
+    - tree-sitter-rust >=0.23,<0.25
+    - tree-sitter-java >=0.23,<0.25
+    - tree-sitter-groovy >=0.1,<0.3
+    - tree-sitter-c >=0.23,<0.25
+    - tree-sitter-cpp >=0.23,<0.25
+    - tree-sitter-ruby >=0.23,<0.25
+    - tree-sitter-c-sharp >=0.23,<0.25
+    - tree-sitter-kotlin >=1.0,<2.0
+    - tree-sitter-scala >=0.23,<0.27
+    - tree-sitter-php >=0.23,<0.25
+    - tree-sitter-swift >=0.7,<0.9
+    - tree-sitter-lua >=0.2,<0.6
+    - tree-sitter-zig >=1.0,<2.0
+    - tree-sitter-powershell >=0.26,<0.28
+    - tree-sitter-elixir >=0.3,<0.5
+    - tree-sitter-objc >=3.0,<4.0
+    - tree-sitter-julia >=0.23,<0.25
+    - tree-sitter-verilog >=1.0,<2.0
+    - tree-sitter-fortran >=0.6,<0.8
+    - tree-sitter-bash >=0.23,<0.27
+    - tree-sitter-json >=0.23,<0.26
+  run_constraints:
+    - anthropic
+    - boto3
+    - graspologic
+    - jieba
+    - markdownify
+    - matplotlib
+    - mcp
+    - neo4j-python-driver
+    - openai
+    - openpyxl
+    - psycopg
+    - pypdf
+    - python-docx
+    - tiktoken
+    - tree-sitter-sql >=0.3
+    - watchdog
+    - yt-dlp
+    #- falkordb # TODO: add falkordb to conda-forge
+    #- faster-whisper # TODO: add faster-whisper to conda-forge, requires add CTranslate2 to conda-forge
+
+tests:
+  - python:
+      imports:
+        - graphify
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+    script:
+      - graphify --help
+
+about:
+  summary: |
+    AI coding assistant skill that turns any folder of code, docs, papers,
+    images, or videos into a queryable knowledge graph.
+  homepage: https://github.com/safishamsi/graphify
+  repository: https://github.com/safishamsi/graphify
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: graphifyy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: graphifyy
+  cfe-purls:
+    - pkg:conda/graphifyy@${{ version }}?channel=conda-forge
+    - pkg:pypi/graphifyy@${{ version }}
+  cfe-upstream-repo: https://github.com/safishamsi/graphify
+  cfe-upstream-homepage: https://github.com/safishamsi/graphify
+  cfe-import-names: [graphify]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/graphifyy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T11:38:11Z
+  cfe-generated-by-version: 8.99.6
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-13T20:49:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-6: refreshed 0.9.44 -> 0.9.84
+####

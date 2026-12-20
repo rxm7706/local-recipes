@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.9.0"
+
+package:
+  name: pooch
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pooch/pooch-${{ version }}.tar.gz
+  sha256: de46729579b9857ffd3e741987a2f6d5e0e03219892c167c6578c0091fb511ed
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=45
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - platformdirs >=2.5.0
+    - packaging >=20.0
+    - requests >=2.19.0
+
+tests:
+  - python:
+      imports:
+        - pooch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pooch/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A friend to fetch your data files
+  description: |
+    A friend to fetch your data files
+  repository: https://github.com/fatiando/pooch
+  documentation: https://www.fatiando.org/pooch
+
+extra:
+  recipe-maintainers:
+    - leouieda
+    - dopplershift
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pooch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pooch
+  cfe-purls:
+    - pkg:conda/pooch@${{ version }}?channel=conda-forge
+    - pkg:pypi/pooch@${{ version }}
+  cfe-upstream-repo: https://github.com/fatiando/pooch
+  cfe-upstream-homepage: https://pypi.org/project/pooch/
+  cfe-import-names: [pooch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pooch-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.9.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T03:10:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:10:29Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:27:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

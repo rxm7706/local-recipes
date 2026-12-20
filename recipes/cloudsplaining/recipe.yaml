@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: cloudsplaining
+  version: "0.8.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/cloudsplaining-${{ version }}.tar.gz
+  sha256: 733085a7648e45714a24e629d05d3dfd592d2925b21fe001c19f55a6d6c1581a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - cloudsplaining=cloudsplaining.bin.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - boto3
+    - botocore
+    - cached-property
+    - click
+    - click-option-group
+    - jinja2
+    - markdown
+    - policy_sentry >=0.14.0,<0.15
+    - pyyaml
+    - schema
+
+tests:
+  - python:
+      imports:
+        - cloudsplaining
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - cloudsplaining --help
+
+about:
+  summary: AWS IAM Security Assessment tool that identifies violations of least privilege and generates a risk-prioritized HTML report.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/salesforce/cloudsplaining
+
+extra:
+  recipe-maintainers:
+    - borchero
+    - nick-harmening
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cloudsplaining
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cloudsplaining
+  cfe-purls:
+    - pkg:conda/cloudsplaining@${{ version }}?channel=conda-forge
+    - pkg:pypi/cloudsplaining@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/salesforce/cloudsplaining
+  cfe-import-names: [cloudsplaining]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:22Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:22Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 63.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Doctor's verdict takes its exit codes from the declaration"
+description = "`pyforge.doctor.verdict` to take `0`, `2` and `130` from the `doctor` domain of `pyforge.core.exit_domains`"
+verify = "`exit_code_for` returns the same code for every finding list it returned before, and a meta-test fails when doctor's lattice domain differs from its declared domain"
+covers = ["STEWRD-CAP-184"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "63-1-doctor-s-verdict-takes-its-exit-codes-from-the-declaration"

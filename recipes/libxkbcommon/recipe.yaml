@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: libxkbcommon
+  version: "1.13.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/xkbcommon/${{ name }}/archive/xkbcommon-${{ version }}.tar.gz
+  sha256: b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2
+
+build:
+  number: 0
+  skip: win or osx
+  dynamic_linking:
+    missing_dso_allowlist:
+      - /lib/libc.so.6
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - meson
+    - ninja
+    - m4
+    - bison
+    - cmake
+    - pkg-config
+  host:
+    - xorg-libxau
+    - libxcb
+    - xorg-xproto
+    - xcb-proto
+    - pthread-stubs
+    - libxml2-devel
+    - xkeyboard-config
+  run:
+    - xkeyboard-config
+  run_exports:
+    - ${{ pin_subpackage('libxkbcommon') }}
+
+tests:
+  - script:
+      - test -f "${PREFIX}/lib/libxkbcommon${SHLIB_EXT}"
+      - xkbcli --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: keymap handling library for toolkits and window systems
+  description: |
+    libxkbcommon is a keyboard keymap compiler and support library which
+    processes a reduced subset of keymaps as defined by the XKB (X Keyboard
+    Extension) specification.
+  homepage: https://github.com/xkbcommon/libxkbcommon
+  repository: https://github.com/xkbcommon/libxkbcommon
+  documentation: https://xkbcommon.org/
+
+extra:
+  recipe-maintainers:
+    - scopatz
+    - hmaarrfk
+    - ytausch
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libxkbcommon
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libxkbcommon
+  cfe-purls:
+    - pkg:conda/libxkbcommon@${{ version }}?channel=conda-forge
+    - pkg:pypi/libxkbcommon@${{ version }}
+  cfe-upstream-repo: https://github.com/xkbcommon/libxkbcommon
+  cfe-upstream-homepage: https://github.com/xkbcommon/libxkbcommon
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libxkbcommon-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T18:51:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:24:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.13.2 -> 1.13.3; maintainers added: ytausch, rxm7706
+####

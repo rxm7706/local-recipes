@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.15.0"
+
+package:
+  name: python-librt
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/l/librt/librt-${{ version }}.tar.gz
+    sha256: 4e66cbe84437497d951b799d3e1551291b6fb3d643820a7014b3655d57a59162
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - python
+  host:
+    - pip
+    - python
+    - setuptools >=77.0.3
+  run:
+    - python
+
+tests:
+  - python:
+      imports: librt
+      pip_check: true
+  - files:
+      source:
+        - smoke_tests.py
+    requirements:
+      run:
+        - mypy_extensions
+        - pytest
+    script:
+      - pytest -vv --tb=long --color=yes smoke_tests.py
+
+about:
+  homepage: https://pypi.org/project/librt
+  repository: https://github.com/mypyc/librt
+  summary: Mypyc runtime library
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+    - conda-forge/mypy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-librt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-librt
+  cfe-purls:
+    - pkg:conda/python-librt@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-librt@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/librt
+  cfe-upstream-homepage: https://pypi.org/project/librt
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-librt-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T05:09:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: needs-review, dependency-fix (run +mypy-extensions)
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: needs-review, dependency-fix (run +mypy-extensions)
+####

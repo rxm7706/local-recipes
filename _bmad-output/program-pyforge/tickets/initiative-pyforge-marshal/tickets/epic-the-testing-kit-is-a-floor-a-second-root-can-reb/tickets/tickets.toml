@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 118.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The testing kit's suite runs without the host, and its public surface is written down"
+description = "the kit's suite to run without the host and the kit's public surface written in one companion"
+verify = "the package half passes with no host on the path and from a copy of the package alone with no skip naming an outside path, the live half passes with django-pyforge on the path, the halves add up to the whole suite, and only `live_tree` modules name `django`"
+covers = ["STEWRD-CAP-175", "MARSHL-REQ-253", "MARSHL-REQ-254", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7"]
+after = ["118.2"]
+hitl = false
+risk = "low"
+v6_key = "118-1-the-testing-kit-s-suite-runs-without-the-host-and-its-public-surface-is-written-down"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The testing charter says what was built, and carries Epic 118's capabilities"
+description = "the testing charter to say what was built, with this epic's capabilities and amendments rendered into it"
+verify = "the Spec holds seven capabilities, each with a dated marker, spec-pyforge-testing-charter:CAP-3, spec-pyforge-testing-charter:CAP-6 and spec-pyforge-testing-charter:CAP-7 at `(ready 2026-11-10)`; `companions` names `contract.md`, `updated: 2026-11-10`, no open question; `generate.py` and `not yet created` are gone; `station-tea-status.md` keeps its table under `## Snapshot at Spec authoring (2026-"
+covers = ["MARSHL-REQ-253", "MARSHL-REQ-254", "TEST-CAP-1", "TEST-CAP-3", "TEST-CAP-4", "TEST-CAP-6", "TEST-CAP-7", "MARSHL-REQ-150"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-s-capabilities"

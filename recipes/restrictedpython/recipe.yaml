@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "9.0"
+
+package:
+  name: restrictedpython
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/r/RestrictedPython/restrictedpython-${{ version }}.tar.gz
+  sha256: 9e809cc073b9398f41084f1b801cf9a8c2a126feb0003b6af52fedeb2a3408e1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=78.1.1,<82
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - RestrictedPython
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/RestrictedPython/
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: RestrictedPython is a defined subset of the Python language which allows to provide a program input into a trusted environment.
+  description: |
+    RestrictedPython is a defined subset of the Python language which allows to provide a program input into a trusted environment.
+  repository: https://github.com/zopefoundation/RestrictedPython
+  documentation: https://restrictedpython.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - BubblyOrca
+    - mxr-conda
+    - mgorny
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: restrictedpython
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: restrictedpython
+  cfe-purls:
+    - pkg:conda/restrictedpython@${{ version }}?channel=conda-forge
+    - pkg:pypi/restrictedpython@${{ version }}
+  cfe-upstream-repo: https://github.com/zopefoundation/RestrictedPython
+  cfe-upstream-homepage: https://pypi.org/project/RestrictedPython/
+  cfe-import-names: [RestrictedPython]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/restrictedpython-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T06:49:17Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:57:07Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:49:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 8.4 -> 9.0; maintainers added: rxm7706
+####

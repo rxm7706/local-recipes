@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pytest-instafail
+  version: "0.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pytest-instafail/pytest-instafail-${{ version }}.tar.gz
+  sha256: 33a606f7e0c8e646dc3bfee0d5e3a4b7b78ef7c36168cfa1f3d93af7ca706c9e
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pytest >=5.0
+
+tests:
+  - python:
+      imports:
+        - pytest_instafail
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: py.test plugin to show failures instantly
+  description: |
+    pytest-instafail is a plugin for py.test that shows failures and errors
+    instantly instead of waiting until the end of test session.
+  homepage: https://github.com/pytest-dev/pytest-instafail
+  repository: https://github.com/pytest-dev/pytest-instafail
+  documentation: https://github.com/pytest-dev/pytest-instafail
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - asford
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-instafail
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-instafail
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-instafail
+  cfe-import-names: [pytest_instafail]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-instafail-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:27:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

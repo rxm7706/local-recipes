@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The deck transport, sync-all, deck tooling and docs site close their open deferrals"
+description = "herald's open medium and low deferred-work rows fixed where they live"
+verify = "`list_files` parses the live server's answer, `deck sync-all` publishes the standalone poster, `deck-trio --deck` derives all ten PyForge posters, `docsite/build.py` has unit tests, and an ambiguous layout name is refused"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The docs-site checks and the sync-proof row close on real evidence"
+description = "Story 35.1's unfinished items done and its records corrected"
+verify = "DW-FU-24-2-1 closes on tests that fail without their check, and DW-FU-23-6-1 is reopened until a live proof exists"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-2-the-docs-site-checks-and-the-sync-proof-row-close-on-real-evidence"

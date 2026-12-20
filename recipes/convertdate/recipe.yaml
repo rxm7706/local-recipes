@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.5.1"
+
+package:
+  name: convertdate
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/convertdate/convertdate-${{ version }}.tar.gz
+  sha256: 8ade438cced7eae579e622f3f54354e52609840f597f7b09a16d7789a15d4e0a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.1.1
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - pymeeus <=1,>=0.3.13
+
+    - pytz
+tests:
+  - python:
+      imports:
+        - convertdate
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fitnr/convertdate
+  license: MIT
+  license_file: LICENSE
+  summary: Converts between Gregorian dates and other calendar systems
+  description: |
+    Converts between Gregorian dates and other calendar systems
+
+extra:
+  recipe-maintainers:
+    - tacaswell
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: convertdate
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: convertdate
+  cfe-purls:
+    - pkg:conda/convertdate@${{ version }}?channel=conda-forge
+    - pkg:pypi/convertdate@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/fitnr/convertdate
+  cfe-import-names: [convertdate]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/convertdate-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.4.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:37:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:16:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:22:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel; run +pytz; run pin pymeeus (pymeeus <=1,>=0.3.13 vs pymeeus <=1,>=0.3.6))
+####

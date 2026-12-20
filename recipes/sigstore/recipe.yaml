@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.6.0"
+
+package:
+  name: sigstore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sigstore/sigstore-${{ version }}.tar.gz
+  sha256: dc9a7bd0e35ee381a6f70281f520f858d12b34a997c023f7dec835c0095a5067
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - sigstore = sigstore._cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.12.0,<0.13.0
+  run:
+    - python >=${{ python_min }}
+    - cryptography >=47
+    - id >=1.1.0
+    - pydantic >=2,<3
+    - pyjwt >=2.1
+    - requests
+    - rich >=13,<16
+    - rfc8785 >=0.1.2,<0.2.dev0
+    - rfc3161-client >=1.0.3,<1.1.0
+    - sigstore-models ==0.0.6
+    - sigstore-rekor-types ==0.0.18
+    - tuf >=6,<8
+    - platformdirs >=4.2,<5.dev0
+
+tests:
+  - python:
+      imports:
+        - sigstore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    script:
+      - sigstore --help
+
+about:
+  summary: A tool for signing Python package distributions
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://pypi.org/project/sigstore/
+  repository: https://github.com/sigstore/sigstore-python
+  documentation: https://sigstore.github.io/sigstore-python/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: sigstore
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sigstore-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:42:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - travishathaway
+    - jezdez

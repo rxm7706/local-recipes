@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "3.0.2"
+
+package:
+  name: justext
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/j/justext/justext-${{ version }}.tar.gz
+    sha256: 13496a450c44c4cd5b5a75a5efcd9996066d2a189794ea99a49949685a0beb05
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install .
+
+requirements:
+  host:
+    - pip
+    - setuptools
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - lxml-html-clean
+
+tests:
+  - python:
+      imports:
+        - justext
+      pip_check: true
+
+about:
+  homepage: https://github.com/miso-belica/jusText
+  summary: Heuristic based boilerplate removal tool
+  license: BSD-2-Clause
+  license_file: LICENSE.rst
+
+extra:
+  recipe-maintainers:
+    - moritzwilksch
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: justext
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: justext
+  cfe-purls:
+    - pkg:conda/justext@${{ version }}?channel=conda-forge
+    - pkg:pypi/justext@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/miso-belica/jusText
+  cfe-import-names: [justext]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

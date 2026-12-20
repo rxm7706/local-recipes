@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.0"
+
+package:
+  name: rfc3987-syntax
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/r/rfc3987-syntax/rfc3987_syntax-${{ version }}.tar.gz
+  sha256: 717a62cbf33cffdd16dfa3a497d81ce48a660ea691b1ddd7be710c22f00b4a0d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - lark >=1.2.2
+
+tests:
+  - python:
+      imports:
+        - rfc3987_syntax
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/willynilly/rfc3987-syntax
+  license: MIT
+  license_file: LICENSE
+  summary: Helper functions to syntactically validate strings according to RFC 3987.
+  description: |
+    Helper functions to syntactically validate strings according to RFC 3987.
+  repository: https://github.com/willynilly/rfc3987-syntax
+  documentation: https://github.com/willynilly/rfc3987-syntax#readme
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: rfc3987-syntax
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: rfc3987-syntax
+  cfe-purls:
+    - pkg:conda/rfc3987-syntax@${{ version }}?channel=conda-forge
+    - pkg:pypi/rfc3987-syntax@${{ version }}
+  cfe-upstream-repo: https://github.com/willynilly/rfc3987-syntax
+  cfe-upstream-homepage: https://github.com/willynilly/rfc3987-syntax
+  cfe-import-names: [rfc3987_syntax]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/rfc3987-syntax-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:59:27Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:59:27Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:51:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

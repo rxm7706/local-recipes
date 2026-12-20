@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Design & Implement Web Layout (Header, Tabs, Sidebar, Responsive)"
+description = "Design & Implement Web Layout (Header, Tabs, Sidebar, Responsive)"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-4", "HERALD-REQ-5", "HERALD-REQ-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-design-implement-web-layout-header-tabs-sidebar-responsive"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Implement Web Tooltips & Inline Help"
+description = "Implement Web Tooltips & Inline Help"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-2-implement-web-tooltips-inline-help"

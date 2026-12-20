@@ -1,0 +1,105 @@
+# Steward `sync` duty configuration (Epic 8, Story 8.1) — the non-secret,
+# operator-declared mapping that makes the GitHub Projects V2 <-> Jira Cloud
+# reconcile engine board-agnostic (AD-2: no sidecar store; every ID below
+# names a field that must already exist on the external board/project --
+# `steward sync` never provisions any of them).
+#
+# Copy this file to `.steward/sync-config.yaml` (gitignored) and fill in the
+# real IDs for your board/project. NEVER put a credential in this file
+# (AD-8): GitHub auth reads GITHUB_TOKEN/GH_TOKEN from the environment; Jira
+# auth reads ~/.netrc (Basic auth: your Atlassian email as the login, an API
+# token as the password) -- both through the same `keys` credential surface
+# every other Steward duty uses, never a new auth path.
+
+github:
+  # The GitHub Projects V2 project's own node ID (e.g. from
+  # `gh api graphql -f query='{ organization(login:"...") { projectV2(number:N) { id } } }'`).
+  project_id: "PVT_xxxxxxxxxxxxxxxxxxxx"
+  # The custom field that holds the propagated status value. Must be a
+  # plain TEXT field, NOT GitHub's native single-select "Status" field --
+  # this story propagates the configured field's raw string value 1:1 and
+  # never resolves a single-select option ID.
+  status_field_id: "PVTF_xxxxxxxxxxxxxxxxxxxx"
+  # The custom TEXT field that holds the linked Jira issue key (e.g. "PROJ-123").
+  link_field_id: "PVTF_xxxxxxxxxxxxxxxxxxxx"
+  # The custom TEXT field that holds this item's own baseline -- a
+  # JSON-serialized per-field map of last-synced values (e.g.
+  # `{"status": "In Progress"}`), never a timestamp. The AD-5/AD-10 loop
+  # guard compares the tracked field's CURRENT value against this map's own
+  # recorded value for that field.
+  baseline_field_id: "PVTF_xxxxxxxxxxxxxxxxxxxx"
+
+jira:
+  # Jira Cloud site base URL, no trailing slash.
+  base_url: "https://your-org.atlassian.net"
+  # The Jira project key items must belong to (e.g. "PROJ").
+  project_key: "PROJ"
+  # The custom field that holds the linked GitHub Projects V2 item's node ID.
+  link_field_id: "customfield_10001"
+  # The custom field that holds this issue's own baseline -- a
+  # JSON-serialized per-field map of last-synced values (e.g.
+  # `{"status": "To Do"}`), never a timestamp.
+  baseline_field_id: "customfield_10002"
+
+# Per-field conflict-authority overrides (AD-4). On a real conflict (both
+# sides changed since their own last recorded baseline), GitHub's value wins
+# by default. List a field here with the value "jira" to reverse that for just
+# that field. Omit a field entirely to keep the default (GitHub wins); no
+# other value is accepted (a typo must fail loud, never silently revert to
+# the default).
+field_overrides: {}
+# field_overrides:
+#   status: jira
+
+# Jira status name -> GitHub status field value (AD-6/CAP-5: every status
+# value crossing into GitHub passes through this mapping; a non-null value
+# with no entry here is a hard, named `SyncUnmappedStatusError` -- never a
+# silent passthrough of the raw Jira status string). Only consulted on the
+# push_to_github write direction; push_to_jira already hard-fails via Jira's
+# own transition-name lookup. Both sides are operator-declared free text with
+# no fixed enum to validate keys/values against -- list every Jira status
+# name your workflow uses, mapped to the GitHub status value it should write.
+status_mapping: {}
+# status_mapping:
+#   "To Do": "To Do"
+#   "In Progress": "In Progress"
+#   "Closed": "Done"
+
+# GitHub login -> Jira accountId (Story 8.7). Translates assignee values
+# crossing between the two systems: push_to_jira uses this mapping
+# directly, push_to_github uses its computed inverse. A non-null assignee
+# value with no entry in the needed direction is a hard, named
+# `SyncUnmappedUserError` -- never a silent passthrough. An explicit `None`
+# (unassigned) always bypasses translation on either side.
+#
+# There is no "assignee propagation off" switch: leaving this empty is NOT
+# that. Items with no assignee on either side never trigger a lookup and so
+# never fail, but the first item whose assignee actually diverges is then a
+# hard failure (and under `--schedule`, one failed entry in the batch).
+# List every person who can be assigned on either board.
+#
+# Two GitHub logins must not map to the same Jira accountId -- the inverse
+# is what translates Jira -> GitHub, so a duplicate value is ambiguous and
+# is rejected at load time. Keys and values must be non-empty strings.
+#
+# Writing GitHub's assignee uses the REST issues API, so the token needs
+# write access to the ISSUE's own repository -- a Projects-only token can
+# read the board fine and still be rejected on the assignee write.
+user_mapping: {}
+# user_mapping:
+#   octocat: "5b10a2844c20165700ede21g"
+
+# Optional (Story 84.4, flag `pyforge.steward.sync_github_only_marker`): mark
+# board items that are intentionally GitHub-only so `sync reconcile --schedule`
+# skips them at info level instead of failing every tick. Only UNLINKED items
+# carrying the marker are skipped; a linked item still reconciles normally.
+# Declare exactly one of a label on the underlying Issue/PR, or a Projects V2
+# custom field value (TEXT or single-select). When the flag is off or this
+# block is omitted, every unlinked item still fails loudly (CAP-60). OFF in
+# production requires `PYFORGE_ENVIRONMENT=production` — when unset, the file
+# provider reads `dev` and the marker flag is ON in dev/staging overlays.
+# github_only_marker:
+#   label: github-only
+# github_only_marker:
+#   field_id: PVTF_xxxxxxxxxxxxxxxxxxxx
+#   field_value: GitHub only

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+# ⚠️ LOCAL-ONLY RECIPE — NOT FOR conda-forge/staged-recipes SUBMISSION
+# Reason: scoped npm library (@gouvfr-lasuite/integration) intended for bundler
+# use; zero runtime deps, ships precompiled artifacts only.
+
+context:
+  version: "1.0.3"
+
+package:
+  name: lasuite-integration
+  version: ${{ version }}
+
+source:
+  # npm tarball ships no LICENSE; fall back to org-level MIT from
+  # suitenumerique/.github (the integration GitHub repo declares no license).
+  - url: https://registry.npmjs.org/@gouvfr-lasuite/integration/-/integration-${{ version }}.tgz
+    sha256: 8ece117a563c0974802d5ee4e6249a54c3e435f422dced4bf728abbd9e6df01b
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - if: unix
+      then:
+        - export npm_config_prefix="${PREFIX}"
+        - export NPM_CONFIG_USERCONFIG=/tmp/nonexistentrc
+        - npm pack --ignore-scripts
+        - npm install -ddd --global --no-bin-links gouvfr-lasuite-integration-${{ version }}.tgz
+
+requirements:
+  build:
+    - nodejs >=20
+  run:
+    - nodejs >=20
+
+tests:
+  - package_contents:
+      files:
+        - lib/node_modules/@gouvfr-lasuite/integration/package.json
+
+about:
+  homepage: https://github.com/suitenumerique/integration
+  repository: https://github.com/suitenumerique/integration
+  summary: API and templates for La Suite numérique common UI integration
+  description: |
+    @gouvfr-lasuite/integration provides shared API stubs and templates used
+    across La Suite frontends to integrate with the common header, search,
+    and account-menu surface defined by the Suite design system.
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lasuite-integration
+  cfe-upstream-registry: npm
+  cfe-upstream-name: integration
+  cfe-purls:
+    - pkg:conda/lasuite-integration@${{ version }}?channel=conda-forge
+    - pkg:npm/integration@${{ version }}
+  cfe-upstream-repo: https://github.com/suitenumerique/integration
+  cfe-upstream-homepage: https://github.com/suitenumerique/integration
+  cfe-import-names: []
+  cfe-source-kind: npm-registry-tarball
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

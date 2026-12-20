@@ -1,0 +1,61 @@
+{% set name = "bqscales" %}
+{% set version = "0.3.7" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 061488c68efba046ba166bbb9f87c8908c93b0bbe1a4636c36ca680553a121c1
+
+build:
+  noarch: python
+  number: 1
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - jupyter-packaging
+    - hatchling
+    - hatch-nodejs-version
+    - hatch-build-scripts
+    - hatch-jupyter-builder
+    - jupyterlab >=4,<5
+    - yarn =3
+  run:
+    - python >={{ python_min }}
+    - ipywidgets >=8.0.1,<9
+    - numpy
+
+test:
+  requires:
+    - python {{ python_min }}
+  imports:
+    - bqscales
+  commands:
+    - test -f ${PREFIX}/share/jupyter/nbextensions/bqscales/extension.js                             # [unix]
+    - test -f ${PREFIX}/share/jupyter/nbextensions/bqscales/index.js                                 # [unix]
+    - test -f ${PREFIX}/share/jupyter/labextensions/bqscales/package.json                            # [unix]
+    - if not exist %PREFIX%\\share\\jupyter\\nbextensions\\bqscales\\extension.js (exit 1)           # [win]
+    - if not exist %PREFIX%\\share\\jupyter\\nbextensions\\bqscales\\index.js (exit 1)               # [win]
+    - if not exist %PREFIX%\\share\\jupyter\\labextensions\\bqscales\\package.json (exit 1)          # [win]
+
+about:
+  home: https://github.com/bqplot/bqscales
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+  summary: Grammar of Graphics Scales for bqplot and other Jupyter Widgets libraries
+  dev_url: https://github.com/bqplot/bqscales
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+    - jasongrout
+    - ibdafna
+    - kaiayoung
+    - ChakriCherukuri
+    - martinRenou

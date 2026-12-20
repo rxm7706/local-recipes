@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.64.1"
+
+package:
+  name: opentelemetry-instrumentation-openai
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/opentelemetry-instrumentation-openai/opentelemetry_instrumentation_openai-${{ version }}.tar.gz
+  sha256: 58f39dc4ce0ec34137023f05782ced2a2920f24f481227a025901c7aaa4987e8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - openai
+    - python >=${{ python_min }}
+    - opentelemetry-api <2,>=1.38.0
+    - opentelemetry-instrumentation >=0.59b0
+    - opentelemetry-semantic-conventions-ai <0.6.0,>=0.5.1
+    - opentelemetry-semantic-conventions >=0.63b1
+
+    - tiktoken
+    - typing-extensions
+tests:
+  - python:
+      imports:
+        - opentelemetry.instrumentation.openai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/opentelemetry-instrumentation-openai/
+  license: Apache-2.0
+  summary: OpenTelemetry OpenAI instrumentation
+  description: |
+    OpenTelemetry OpenAI instrumentation
+  repository: https://github.com/traceloop/openllmetry/tree/main/packages/opentelemetry-instrumentation-openai
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-openai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-openai
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-openai@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-openai@${{ version }}
+  cfe-upstream-repo: https://github.com/traceloop/openllmetry/tree/main/packages/opentelemetry-instrumentation-openai
+  cfe-upstream-homepage: https://pypi.org/project/opentelemetry-instrumentation-openai/
+  cfe-import-names: [opentelemetry.instrumentation.openai]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/opentelemetry-instrumentation-openai-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.62.3
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:57:02Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T10:42:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T22:44:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +tiktoken +typing-extensions -openai; run pin opentelemetry-semantic-conventions (opentelemetry-semantic-conventions >=0.63b1 vs opentelemetry-semantic-conventions >=0.59b0))
+####

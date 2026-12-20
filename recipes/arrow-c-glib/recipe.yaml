@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 26.0.0
+  version_major: "26"
+  version_minor: "0"
+
+package:
+  name: arrow-c-glib
+  version: ${{ version }}
+
+source:
+  url: https://www.apache.org/dyn/closer.lua/arrow/arrow-${{ version }}/apache-arrow-${{ version }}.tar.gz?action=download
+  sha256: b153ef472dd89ef4cb84867ca238f2a3a9347d8f4a78913d16ca2201606f0425
+  file_name: apache-arrow-${{ version }}.tar.gz
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - gobject-introspection
+    - meson
+    - ninja
+    - if: osx
+      then: pkg-config
+  host:
+    - libarrow-all ${{ version_major }}.${{ version_minor }}.*
+    - glib
+    - gobject-introspection
+  run:
+    - glib
+  run_exports:
+    - ${{ pin_subpackage('arrow-c-glib', upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/include/arrow-glib/arrow-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/arrow-dataset-glib/arrow-dataset-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/arrow-flight-glib/arrow-flight-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/arrow-flight-sql-glib/arrow-flight-sql-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/gandiva-glib/gandiva-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/parquet-glib/parquet-glib.h
+      - if: unix
+        then: test -f $PREFIX/include/glib-2.0/glib-object.h
+      - if: unix
+        then: test -f $PREFIX/lib/glib-2.0/include/glibconfig.h
+      - if: linux
+        then: test -f $PREFIX/lib/libarrow-glib.so
+      - if: linux
+        then: test -f $PREFIX/lib/libarrow-dataset-glib.so
+      - if: linux
+        then: test -f $PREFIX/lib/libarrow-flight-glib.so
+      - if: linux
+        then: test -f $PREFIX/lib/libarrow-flight-sql-glib.so
+      - if: linux
+        then: test -f $PREFIX/lib/libgandiva-glib.so
+      - if: linux
+        then: test -f $PREFIX/lib/libparquet-glib.so
+      - if: osx
+        then: test -f $PREFIX/lib/libarrow-glib.dylib
+      - if: osx
+        then: test -f $PREFIX/lib/libarrow-dataset-glib.dylib
+      - if: osx
+        then: test -f $PREFIX/lib/libarrow-flight-glib.dylib
+      - if: osx
+        then: test -f $PREFIX/lib/libarrow-flight-sql-glib.dylib
+      - if: osx
+        then: test -f $PREFIX/lib/libgandiva-glib.dylib
+      - if: osx
+        then: test -f $PREFIX/lib/libparquet-glib.dylib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/Arrow-*.typelib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/ArrowDataset-*.typelib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/ArrowFlight-*.typelib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/ArrowFlightSQL-*.typelib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/Gandiva-*.typelib
+      - if: unix
+        then: test -f $PREFIX/lib/girepository-1.0/Parquet-*.typelib
+
+about:
+  summary: Arrow GLib is a wrapper library for Arrow C++. Arrow GLib provides C API.
+  description: |
+    Apache Arrow is a development platform for in-memory analytics.
+    It contains a set of technologies that enable big data systems
+    to process and move data fast. Arrow GLib is a wrapper library for Arrow C++.
+    Arrow GLib provides C API.
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  homepage: https://arrow.apache.org
+  repository: https://github.com/apache/arrow/tree/master
+  documentation: https://arrow.apache.org/docs/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: arrow-c-glib
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/arrow-c-glib-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:59:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - raulcd
+    - xmnlab
+    - xhochy
+    - conda-forge/arrow-cpp

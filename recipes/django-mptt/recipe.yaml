@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-mptt
+  version: "0.22.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-mptt/django_mptt-${{ version }}.tar.gz
+  sha256: 9db42a5d1af9ae732cddf3235d6af0dabf9b8ec9ff89f21147af059d61189a02
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=3.2
+    - django-js-asset
+
+tests:
+  - python:
+      imports:
+        - mptt
+        - mptt.templatetags
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Utilities for implementing Modified Preorder Tree Traversal with your Django Models and working with trees of Model instances.
+  license: MIT
+  license_file: LICENSE
+  description: Utilities for implementing Modified Preorder Tree Traversal with your Django Models and working with trees of Model instances.
+  homepage: https://github.com/django-mptt/django-mptt
+  repository: https://github.com/django-mptt/django-mptt
+  documentation: https://django-mptt.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - sannykr
+    - rxm7706
+    - MichelML
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-mptt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-mptt
+  cfe-purls:
+    - pkg:conda/django-mptt@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-mptt@${{ version }}
+  cfe-upstream-repo: https://github.com/django-mptt/django-mptt
+  cfe-upstream-homepage: https://github.com/django-mptt/django-mptt
+  cfe-import-names: [mptt, mptt.templatetags]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-mptt-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:38:01Z
+  cfe-generated-by-version: 8.102.2
+  cfe-generated-at-datetime: 2026-11-02T03:34:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:43:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 mason Story 25.18: canonical CFE block added by hand before refresh-wave (no-cfe-block)
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 0.18.0 -> 0.21.0
+#    # 2026-11-01 mason Story 25.18 hand steps: CFE block added; literal source.url; host python pin .*
+####

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jupyter_server_fileid
+  version: "0.9.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ffb11460ca5f8567644f6120b25613fca8e3f3048b38d14c6e3fe1902f314a9b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - jupyter-fileid = jupyter_server_fileid.cli:main
+
+requirements:
+  host:
+    - hatchling >=1.0
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - jupyter_server >=1.15,<3
+    - jupyter_events >=0.5.0
+
+tests:
+  - python:
+      imports:
+        - jupyter_server_fileid
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: A Jupyter Server extension providing an implementation of the File ID service.
+  description: |
+    A Jupyter Server extension providing an implementation of the File ID service.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/jupyter-server/jupyter_server_fileid
+
+extra:
+  recipe-maintainers:
+    - davidbrochart
+    - dlqqq
+    - fcollonval
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyter_server_fileid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyter_server_fileid
+  cfe-purls:
+    - pkg:conda/jupyter_server_fileid@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyter-server-fileid@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jupyter-server/jupyter_server_fileid
+  cfe-import-names: [jupyter_server_fileid]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

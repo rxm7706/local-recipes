@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.9.1"
+
+package:
+  name: xyzservices
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c4/bd/b75d5c2312caec607ec995200fa1eb8453225fd869947ec743919c279544/xyzservices-2026.9.1.tar.gz
+  sha256: 8d1a39bf6b192940cc5db5264eeefc1b20dd184f8b83b1303b078743744f5943
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - xyzservices
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/geopandas/xyzservices
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Source of XYZ tiles providers
+  description: |
+    Source of XYZ tiles providers
+  repository: https://github.com/geopandas/xyzservices
+
+extra:
+  recipe-maintainers:
+    - martinfleis
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xyzservices
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xyzservices
+  cfe-purls:
+    - pkg:conda/xyzservices@${{ version }}?channel=conda-forge
+    - pkg:pypi/xyzservices@${{ version }}
+  cfe-upstream-repo: https://github.com/geopandas/xyzservices
+  cfe-upstream-homepage: https://github.com/geopandas/xyzservices
+  cfe-import-names: [xyzservices]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xyzservices-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2026.3.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:47:18Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:26:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:41:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+####

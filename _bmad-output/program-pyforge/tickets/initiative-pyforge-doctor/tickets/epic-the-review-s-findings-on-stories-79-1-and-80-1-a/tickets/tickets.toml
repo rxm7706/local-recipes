@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 81.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the skills catalog says when git cannot list its skills, and two texts are corrected"
+description = "the skills catalog to name a failed git listing, and its task description and the grep deferral to say what is true"
+verify = "a test whose `git ls-files` fails gets exit 2 and the could-not-run line, not a traceback, and the same test fails against the generator as it stood"
+covers = ["DOCTOR-CAP-17", "DOCTOR-CAP-84"]
+after = ["79.1", "80.1"]
+hitl = false
+risk = "low"
+v6_key = "81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected"

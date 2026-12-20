@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlite-migrate
+  version: "0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/sqlite-migrate/sqlite_migrate-${{ version }}.tar.gz
+  sha256: c6b78b5bb486b541a5c484c93a22079ad7fab8c142a26793830748586457b3c8
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.9.18,<0.12.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - sqlite-utils >=4
+
+tests:
+  - python:
+      imports:
+        - sqlite_migrate
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A simple database migration system for SQLite, based on sqlite-utils
+  license: Apache-2.0
+  homepage: https://github.com/simonw/sqlite-migrate
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlite-migrate
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlite-migrate
+  cfe-purls:
+    - pkg:conda/sqlite-migrate@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlite-migrate@${{ version }}
+  cfe-upstream-repo: https://github.com/simonw/sqlite-migrate
+  cfe-upstream-homepage: https://github.com/simonw/sqlite-migrate
+  cfe-import-names: [sqlite_migrate]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlite-migrate-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T13:04:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:local-recipes:pyforge-marshal:seed-state.v1",
+  "title": "MarshalSeedState",
+  "description": "The shape of `.marshal/seed-state.yml` (Story 10.2, FR-102/FR-104): the tool-owned record of what Genesis established in a target repo. Eleven required top-level keys, additionalProperties false -- FR-102's ten plus `opted_out`, which the epics AC adds -- and ONE optional twelfth, `acceptances` (Story 97.1), which only `marshal seed accept` ever introduces: absent reads as an empty list and is never written empty, so a repo that has accepted nothing keeps a byte-identical file. Unlike every other schema this package ships (schemas/*.json, validated in tests only), this one is validated at RUNTIME on every `state.store.read_state` call: state is the artifact whose corruption must degrade to a StateInvalid finding rather than a traceback (FR-104), so its wire contract is checked before any field is consumed. The document is written as YAML and read as YAML, but its value space is strict JSON (strings, integers, nulls, arrays, objects) -- no YAML tags, no dates, no anchors are ever emitted by `write_state`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_version",
+    "seed_model_version",
+    "adopted_at",
+    "last_update",
+    "mode",
+    "agents",
+    "managed",
+    "skips",
+    "legacy",
+    "migrations_applied",
+    "opted_out"
+  ],
+  "properties": {
+    "model_version": {
+      "$ref": "#/$defs/modelVersion",
+      "description": "A-05's first clock: the operating-model version this repo is established at -- the same value a manifest entry's since/until bounds are keyed against. Round-trips through seed.model.version.ModelVersion.parse/__str__, so the pattern is SemVer 2.0.0's own grammar verbatim."
+    },
+    "seed_model_version": {
+      "$ref": "#/$defs/packageVersion",
+      "description": "A-05's second clock: the pyforge-marshal release that wrote this file, as reported by its own installed distribution metadata (store.seed_model_version()). Deliberately laxer than model_version above -- an installed distribution version is PEP 440, not SemVer, so a development or editable install can legitimately report a local/dev segment SemVer's grammar rejects; this field is a provenance record, never an ordering key."
+    },
+    "adopted_at": {
+      "$ref": "#/$defs/timestamp",
+      "description": "When Genesis first established this repo (the `init`/`adopt` run that created this file). Never rewritten by a later update."
+    },
+    "last_update": {
+      "$ref": "#/$defs/timestamp",
+      "description": "When this file was last written. Equal to adopted_at on the establishing run."
+    },
+    "mode": {
+      "enum": ["init", "adopt"],
+      "description": "Which verb established this repo. Only `init` and `adopt` materialize a repo at all -- `check` is read-only and `update` moves model_version without re-establishing origin -- so those two are the whole vocabulary."
+    },
+    "agents": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "The agent/adapter ids this repo was established for (FR-115). Constrained by SHAPE (lowercase kebab, unique), not by an enumeration: the canonical adapter spellings are Story 10.6's surface, and no adapter-id constant exists under seed/ yet to mirror.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+      }
+    },
+    "managed": {
+      "type": "array",
+      "description": "Every artifact the tool currently claims, with enough recorded detail for a future `eject` to withdraw the claim without touching content (AD-58).",
+      "items": { "$ref": "#/$defs/managedArtifact" }
+    },
+    "skips": {
+      "type": "array",
+      "description": "Glob patterns the operator asked this repo's runs to skip.",
+      "items": { "$ref": "#/$defs/nonBlankString" }
+    },
+    "legacy": {
+      "type": "array",
+      "description": "Every entry classified present-legacy, mirroring detect.inventory.LegacyRecord's own three fields (entry_id/path/legacy_of) on the wire as id/path/legacy_of.",
+      "items": { "$ref": "#/$defs/legacyArtifact" }
+    },
+    "migrations_applied": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "The model versions whose migrations have already run against this repo (AD-62). Applying one twice is exactly what this list exists to prevent, so entries are unique.",
+      "items": { "$ref": "#/$defs/modelVersion" }
+    },
+    "opted_out": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "`<artifact-id>#<region>` pairs the operator opted out of (Story 8.5's own shape). The two halves use DIFFERENT grammars on purpose. The region half matches regions.markers.REGION_NAME_PATTERN exactly, so an opted-out region name can always be rendered into a marker. The artifact half is `$defs/artifactId` -- one token carrying no `#` (the separator) and no whitespace -- and is the SAME grammar `managed[].id` and model/manifest.py's ManifestEntry.id are held to (Story 82.13): an id the manifest accepts is therefore always a representable opt-out, which is the one thing this field must never fail to be. (Until 82.13 the description claimed the artifact half was 'deliberately as permissive as managed[].id'; it was stricter, so an id with a space could be claimed but never opted out of.)",
+      "items": {
+        "type": "string",
+        "pattern": "^[^\\s#]+#[a-z0-9][a-z0-9-]*(?![\\s\\S])"
+      }
+    },
+    "acceptances": {
+      "type": "array",
+      "description": "OPTIONAL (Story 97.1): the append-only journal of `marshal seed accept` re-records -- one entry per re-recorded file or region, written in the SAME atomic replace as the new hash so the record and its journal cannot disagree. Absent reads as an empty list; the writer emits the key only when the list is non-empty, so a state that never accepted is byte-identical to one written before this key existed. An older pyforge-marshal reading a state that holds this key refuses it as state-invalid (additionalProperties false) -- only a repo that has accepted something is affected.",
+      "items": { "$ref": "#/$defs/acceptance" }
+    }
+  },
+  "$defs": {
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?(?![\\s\\S])",
+      "description": "SemVer 2.0.0, transcribed from seed/model/version.py's own grammar so a value this schema accepts can never fail ModelVersion.parse. Terminated with `(?![\\s\\S])` rather than `$` -- see the note on `timestamp`."
+    },
+    "packageVersion": {
+      "type": "string",
+      "pattern": "^[0-9][0-9A-Za-z.+-]*(?![\\s\\S])",
+      "description": "An installed distribution's version string (PEP 440): starts with a digit, then dotted alphanumerics plus the local/pre-release punctuation PEP 440 allows."
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z(?![\\s\\S])",
+      "description": "Second-precision UTC RFC-3339, 'T'/'Z' only -- ONE canonical spelling, produced by store.utc_timestamp() and by nothing else. Pinned by pattern, not by `format`: jsonschema does not enforce `format` unless a format checker is installed, so `format` alone would validate any string at all. Coarser than journal.json's millisecond shape deliberately: these two fields are provenance, never a total-order sort key. EVERY anchored pattern in this schema ends with `(?![\\s\\S])`, never a bare `$`: jsonschema compiles `pattern` with Python's `re`, whose `$` also matches immediately BEFORE a final newline -- so `^...$` admitted a trailing-newline value ('0123abcd\\n' passed `^[0-9a-f]{8}$`, confirmed), falsifying every guarantee stated below about a value 'always' round-tripping. `(?![\\s\\S])` means 'no character of any kind follows' and is portable across ECMA-262 and Python, unlike `\\Z`, which ECMA-262 does not have."
+    },
+    "nonBlankString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "A string carrying actual content. The \\S pattern rejects a whitespace-only value that minLength alone admits, matching journal.json's own convention and model/manifest.py::_require_text's .strip() check."
+    },
+    "artifactId": {
+      "type": "string",
+      "pattern": "^[^\\s#]+(?![\\s\\S])",
+      "description": "A manifest entry id (AD-55's stable address): one token with no whitespace and no `#`. This is the artifact half of the `opted_out` item pattern (the `#` is that key's separator), spelled once here and once as model/manifest.py::ARTIFACT_ID_PATTERN; tests/unit/test_seed_state_store.py pins the three spellings to one probe set. Used by managed[].id only -- legacy[].id keeps `nonBlankString`, its own grammar."
+    },
+    "bodySha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(?![\\s\\S])",
+      "description": "detect/hashes.py::hash_content's shipped output shape: sha256 over line-ending-normalized UTF-8, truncated to 8 lowercase hex, no prefix. Enforced HERE so a shape-invalid recorded hash is a StateInvalid at read time and can never reach check_managed_file/check_managed_region at all (closes DW-FU-9-3 by construction)."
+    },
+    "regionName": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*(?![\\s\\S])",
+      "description": "regions.markers.REGION_NAME_PATTERN verbatim -- a name this schema accepts always round-trips through a rendered marker. markers.py itself matches with .fullmatch() and carries no anchors for exactly the reason the `(?![\\s\\S])` terminator here exists (see `timestamp`): the `$`-anchored spelling this pattern used to carry admitted 'tiers\\n', which REGION_NAME_PATTERN.fullmatch rejects -- so the two disagreed on the one value the description claims can never happen."
+    },
+    "byteOffset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "regionSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "start", "end", "body_sha"],
+      "description": "One installed region of a hybrid-managed-region claim (Story 82.13): the region name, the UTF-8 BYTE offsets of its body (markers excluded -- mirroring regions/parse.py::RegionSpan.name + .body_span, which is exactly what AD-58's eject needs to strip the claim without touching surrounding content), and the hash of that body. The hash is per region because rung 6 compares each region to its own recorded value; one artifact-level hash left every sibling region with nothing to compare against.",
+      "properties": {
+        "name": { "$ref": "#/$defs/regionName" },
+        "start": {
+          "$ref": "#/$defs/byteOffset",
+          "description": "First body byte, counted in UTF-8 bytes from the start of the file."
+        },
+        "end": {
+          "$ref": "#/$defs/byteOffset",
+          "description": "One past the last body byte. Equal to start for an empty region body."
+        },
+        "body_sha": {
+          "$ref": "#/$defs/bodySha",
+          "description": "hash_content of this region's body, as read back from the file after the write."
+        }
+      }
+    },
+    "managedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "class", "body_sha"],
+      "description": "One claimed artifact (AD-58). The region claim is `inserted_region_spans` (Story 82.13): an array of one `regionSpan` per installed region, non-empty exactly when the class is hybrid-managed-region and `[]` for every other class -- an empty array, never an omitted key, says 'this claim covers the whole file'. The array's own `class` coupling is the if/then/else below. A hybrid's `body_sha` is its FIRST span's, enforced in store.py (a schema cannot compare two fields). Exactly one of `inserted_region_spans` and `inserted_region_span` is present: the latter is the one-span shape every state file written before Story 82.13 carries -- an object for a hybrid claim, null otherwise -- kept readable so no old file is rejected, never written (`write_state` always emits `inserted_region_spans`). Uncoupled, a hybrid entry with no span (an eject could not withdraw it -- no offsets) and a `referenced` entry carrying one (an eject would splice a file it was meant to remove outright) both validated, contradicting this very description. store.py's ManagedArtifact.__post_init__ states the same rule for a code-constructed value.",
+      "oneOf": [
+        { "required": ["inserted_region_spans"] },
+        { "required": ["inserted_region_span"] }
+      ],
+      "if": {
+        "required": ["class"],
+        "properties": { "class": { "const": "hybrid-managed-region" } }
+      },
+      "then": {
+        "properties": {
+          "inserted_region_spans": { "minItems": 1 },
+          "inserted_region_span": { "type": "object" }
+        }
+      },
+      "else": {
+        "properties": {
+          "inserted_region_spans": { "maxItems": 0 },
+          "inserted_region_span": { "type": "null" }
+        }
+      },
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/artifactId",
+          "description": "The manifest entry id this claim belongs to (AD-55's stable addressing)."
+        },
+        "path": {
+          "$ref": "#/$defs/nonBlankString",
+          "description": "The artifact's repo-relative, POSIX-separated path."
+        },
+        "class": {
+          "enum": [
+            "referenced",
+            "copied-managed",
+            "copied-seeded",
+            "generated-derived",
+            "hybrid-managed-region",
+            "unclassified-deferred"
+          ],
+          "description": "The artifact's class, as a WIRE value. Hardcoded rather than generated from model.manifest.ArtifactClass: a schema is a wire contract, not a mirror of a Python enum. tests/unit/test_seed_state_store.py asserts the two agree, so the duplication cannot drift."
+        },
+        "body_sha": {
+          "$ref": "#/$defs/bodySha",
+          "description": "The artifact's recorded hash: the whole file's for a non-hybrid claim, the first region's body for a hybrid one (see inserted_region_spans)."
+        },
+        "inserted_region_spans": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/regionSpan" },
+          "description": "For a hybrid-managed-region claim: one regionSpan per installed region, in the manifest's declared order; region names are unique within the artifact (checked in store.py). `[]` for every other class."
+        },
+        "inserted_region_span": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["name", "start", "end"],
+          "description": "READ-ONLY, the shape written before Story 82.13: at most one region span per artifact, with no hash of its own (the artifact's body_sha was that region's). store.py reads it as a one-element inserted_region_spans whose body_sha is the artifact's, and the next write_state emits the new shape. Never emitted.",
+          "properties": {
+            "name": { "$ref": "#/$defs/regionName" },
+            "start": { "$ref": "#/$defs/byteOffset" },
+            "end": { "$ref": "#/$defs/byteOffset" }
+          }
+        }
+      }
+    },
+    "gitObjectId": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])",
+      "description": "A full git object id (SHA-1 or SHA-256), as `git rev-parse HEAD` prints it."
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "region", "path", "previous_sha", "accepted_sha", "accepted_at", "accepted_by", "head", "reason"],
+      "description": "One `marshal seed accept` re-record (Story 97.1): the artifact (and region, null for a whole file) whose recorded hash moved from `previous_sha` to `accepted_sha`, when, by whom (the git committer identity without its timestamp), at which commit, and why.",
+      "properties": {
+        "id": { "$ref": "#/$defs/artifactId" },
+        "region": {
+          "oneOf": [{ "$ref": "#/$defs/regionName" }, { "type": "null" }],
+          "description": "The region name for a hybrid-managed-region re-record, null for a whole file."
+        },
+        "path": { "$ref": "#/$defs/nonBlankString" },
+        "previous_sha": { "$ref": "#/$defs/bodySha" },
+        "accepted_sha": { "$ref": "#/$defs/bodySha" },
+        "accepted_at": { "$ref": "#/$defs/timestamp" },
+        "accepted_by": { "$ref": "#/$defs/nonBlankString" },
+        "head": { "$ref": "#/$defs/gitObjectId" },
+        "reason": { "$ref": "#/$defs/nonBlankString" }
+      }
+    },
+    "legacyArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "legacy_of"],
+      "description": "One present-legacy entry, the serialized form of detect.inventory.LegacyRecord.",
+      "properties": {
+        "id": { "$ref": "#/$defs/nonBlankString" },
+        "path": { "$ref": "#/$defs/nonBlankString" },
+        "legacy_of": {
+          "$ref": "#/$defs/nonBlankString",
+          "description": "The successor entry's id, from the manifest's own legacy_of field."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 62.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The kill switch writes the flag tree whole and reports its reason"
+description = "the flag tree replaced in one step and the reason I gave printed with the result"
+verify = "a failure during the write leaves `flags.json` byte-identical and no temporary file beside it, a symlinked tree is still a symlink and its target reads DISABLED, a tree whose directory the process cannot write is a named refusal at exit 2 with the file byte-identical, the one result line of a successful run carries the flag, the path, the state change and the reason, and the read-only guard still "
+covers = ["DOCTOR-CAP-96"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-reason"

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kthread
+  version: "0.2.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kthread/kthread-${{ version }}.tar.gz
+  sha256: 90e194e6a7ff903040c4133d3ea9037c908c4296bf5f582c7fdcf6325a04f9b4
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.8
+    - nose
+    - setuptools
+    - pip
+  run:
+    - python >=3.8
+
+tests:
+  - python:
+      imports:
+        - kthread
+      pip_check: true
+
+about:
+  summary: Killable threads in Python!
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/munshigroup/kthread
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kthread
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kthread
+  cfe-purls:
+    - pkg:conda/kthread@${{ version }}?channel=conda-forge
+    - pkg:pypi/kthread@${{ version }}
+  cfe-upstream-repo: https://github.com/munshigroup/kthread
+  cfe-upstream-homepage: https://github.com/munshigroup/kthread
+  cfe-import-names: [kthread]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kthread-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:44:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: host setuptools added: upstream ships no pyproject and pip needs the setuptools backend on the current python.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

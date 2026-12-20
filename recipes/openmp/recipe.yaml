@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "23.1.7"
+  openmp_ver: "4.5"
+  clang_major: 23
+  clang_test_version: "22"
+
+# check https://clang.llvm.org/docs/OpenMPSupport.html
+# occasionally to see last fully supported openmp ver.
+
+
+recipe:
+  name: openmp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-${{ version.replace(".rc", "-rc") }}.zip
+  sha256: 02ef9d647179d775aed62e973a8b969e9cd8e5addb2fafd69209ae1f595bea8b
+  patches:
+    - patches/0001-don-t-build-z_Linux_asm.S-with-MSVC-ensure-__kmp_inv.patch
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: llvm-openmp
+    build:
+      script:
+        - if: "unix"
+          then: "install_pkg.sh"
+        - if: "win"
+          then: "install_pkg.bat"
+    requirements:
+      run_exports:
+        strong:
+          - ${{ pin_subpackage("llvm-openmp", max_pin=None) }}
+          - _openmp_mutex >=${{ openmp_ver }}  # [linux]
+          - _openmp_mutex * *_llvm            # [linux]
+      ignore_run_exports:
+        from_package:
+          - ${{ compiler("cxx") }}
+          - python *
+      build:
+        - cmake
+        # for run-exports
+        - ${{ stdlib("c") }}
+        - ${{ compiler("cxx") }}
+        - python >=3
+        - create-forwarder-dll >=0.11    # [win]
+      host:
+      run_constraints:
+        - openmp ${{ version }}|${{ version }}.*
+        - intel-openmp <0.0a0
+tests:
+#       requires:
+#         - clang-${{ clang_test_version }}
+#         - ${{ compiler('cxx') }}
+#         - ld64                      # [osx]
+#       files:
+#         - omp_hello.c
+        # headers
+        # clang-specific one (symlink on unix; copies on win, see install_pkg.bat)
+#         {% for ver in range(18, 21) %}
+#         {% endfor %}
+
+        # absence of fortran bits
+
+        # shared library
+
+        # compilation test
+
+  - script:
+      - "@echo on"                                      # [win]
+      - test -f $PREFIX/include/omp.h                   # [unix]
+      - if not exist %LIBRARY_INC%\omp.h exit 1         # [win]
+      - test -f $PREFIX/lib/clang/${{ clang_test_version }}/include/omp.h  # [unix]
+      - if not exist %LIBRARY_LIB%\clang\${{ ver }}\include\omp.h exit 1   # [win and x86_64]
+      - test ! -f $PREFIX/include/omp_lib.mod             # [linux]
+      - test ! -f $PREFIX/include/omp_lib_kinds.mod       # [linux]
+      - if exist %LIBRARY_INC%\omp_lib.mod exit 1         # [win]
+      - if exist %LIBRARY_INC%\omp_lib_kinds.mod exit 1   # [win]
+      - test -f $PREFIX/lib/libomp.so                   # [linux]
+      - test -f $PREFIX/lib/libomp.dylib                # [osx]
+      - if not exist %LIBRARY_BIN%\libomp.dll exit 1    # [win]
+      - if not exist %LIBRARY_BIN%\libiomp5md.dll exit 1  # [win]
+      - if not exist %LIBRARY_LIB%\libomp.lib exit 1    # [win]
+      - export LNK="-L$PREFIX/lib -Wl,-rpath,$PREFIX/lib"     # [unix]
+      - export LNK="${LNK} -Wl,--allow-shlib-undefined"       # [linux]
+      - $PREFIX/bin/clang-${{ clang_test_version }} -v -fopenmp -I$PREFIX/include $LNK omp_hello.c -o omp_hello                    # [unix]
+      - '%LIBRARY_BIN%\clang-${{ clang_test_version }} -v -fopenmp -I%LIBRARY_INC% -L%LIBRARY_LIB% omp_hello.c -o omp_hello.exe'   # [win]
+      - ./omp_hello            # [unix]
+      - '%cd%\omp_hello.exe'   # [win]
+about:
+  homepage: http://openmp.llvm.org/
+  license: Apache-2.0 WITH LLVM-exception
+  license_file: openmp/LICENSE.TXT
+  summary: The OpenMP API supports multi-platform shared-memory parallel programming in C/C++ and Fortran.
+  repository: https://github.com/llvm/llvm-project/
+
+extra:
+  recipe-maintainers:
+    - inducer
+    - jakirkham
+    - yesimon
+    - isuruf
+    - beckermr
+    - katietz
+    - h-vetinari
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openmp
+  cfe-upstream-registry: github
+  cfe-upstream-name: llvm-project
+  cfe-purls:
+    - pkg:conda/openmp@${{ version }}?channel=conda-forge
+    - pkg:github/llvm-project@${{ version }}
+  cfe-upstream-repo: https://github.com/llvm/llvm-project/
+  cfe-upstream-homepage: http://openmp.llvm.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openmp-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:35Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:35Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:02:28Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

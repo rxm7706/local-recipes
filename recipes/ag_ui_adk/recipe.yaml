@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ag_ui_adk
+  version: "0.15.1"
+
+package:
+  name: ${{ name | lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 093328a94e3c239061584a50607d4f289cd60246833ffdf0a74c8fb90681e704
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - ag-ui-protocol
+    - aiohttp
+    - fastapi
+    - google-adk
+    - pydantic
+    - uvicorn
+
+tests:
+  - python:
+      imports:
+        - ag_ui_adk
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/adk-middleware/python
+  license: MIT
+  license_file: LICENSE
+  summary: ADK Middleware for AG-UI Protocol
+  repository: https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/adk-middleware/python
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: ag_ui_adk
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ag_ui_adk-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:57:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Added so the recipe can be refreshed and stamped.
+  ####
+  recipe-maintainers:
+    - rxm7706

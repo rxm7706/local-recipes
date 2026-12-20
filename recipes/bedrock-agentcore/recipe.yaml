@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.21.0"
+
+package:
+  name: bedrock-agentcore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bedrock-agentcore/bedrock_agentcore-${{ version }}.tar.gz
+  sha256: 429174e42e2ebd2b82c691862caf0a6f2ad9c3182f1f6c48912570691491b7ce
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - boto3 >=1.43.35
+    - botocore >=1.43.35
+    - pydantic >=2.0.0,<2.41.3
+    - urllib3 >=1.26.0
+    - starlette >=0.46.2
+    - typing_extensions >=4.13.2,<5.0.0
+    - uvicorn >=0.34.2
+    - websockets >=13.0
+
+tests:
+  - python:
+      imports:
+        - bedrock_agentcore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: An SDK for using Bedrock AgentCore
+  license: Apache-2.0
+  license_file:
+    - NOTICE.txt
+    - LICENSE.txt
+  homepage: https://github.com/aws/bedrock-agentcore-sdk-python
+  documentation: https://github.com/aws/bedrock-agentcore-sdk-python
+
+extra:
+  recipe-maintainers:
+    - michaelnchin
+    - sundargthb
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bedrock-agentcore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bedrock-agentcore
+  cfe-purls:
+    - pkg:conda/bedrock-agentcore@${{ version }}?channel=conda-forge
+    - pkg:pypi/bedrock-agentcore@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/aws/bedrock-agentcore-sdk-python
+  cfe-import-names: [bedrock_agentcore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

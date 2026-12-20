@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SKF domain skill and BMAD persona for atlas"
+description = "an atlas SKF skill from `pyforge-atlas/` and a `bmad-agent-atlas` persona"
+verify = "SKF compiles from `src/shared/packages/pyforge-atlas/` if missing"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-skf-domain-skill-and-bmad-persona-for-atlas"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — one inventory/run row"
+description = "HTMX on `/stations/atlas/` to show one factory inventory or run-state row"
+verify = "one row renders via PortalClient only"
+covers = []
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "18-2-first-portal-slice-one-inventory-run-row"

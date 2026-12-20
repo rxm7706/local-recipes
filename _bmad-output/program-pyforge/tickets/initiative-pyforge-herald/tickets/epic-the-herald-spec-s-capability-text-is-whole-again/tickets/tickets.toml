@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 47.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The herald Spec's fold-cut capability text is restored"
+description = "every capability block in `initiative-pyforge-herald.md` to carry a real title and the full intent and success the 2026-09-17 fold cut or replaced with a placeholder"
+verify = "no capability line reads `from spec-`, no bullet reads 'See absorbed', every intent and success is the source's full text or the recorded authored text, and the independent review reads every authored title and bullet"
+covers = ["HERALD-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "47-1-the-herald-spec-s-fold-cut-capability-text-is-restored"

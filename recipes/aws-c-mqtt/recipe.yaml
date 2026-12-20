@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.5"
+
+package:
+  name: aws-c-mqtt
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/aws-c-mqtt/archive/v${{ version }}.tar.gz
+  sha256: b96c6bfb7a6b128f1863165d741b3540bc3fbabbfebd22cf228d93a6ca3c351b
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - cmake
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ninja
+  host:
+    - aws-c-common
+    - aws-c-io
+    - aws-c-http
+  run_exports:
+    - ${{ pin_subpackage("aws-c-mqtt", upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libaws-c-mqtt${SHLIB_EXT}
+          - test -f $PREFIX/include/aws/mqtt/mqtt.h
+      - if: win
+        then:
+          - if not exist %LIBRARY_INC%\\aws\\mqtt\\mqtt.h exit 1
+          - if not exist %PREFIX%\\Library\\bin\\aws-c-mqtt.dll exit 1
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: C99 implementation of the MQTT 3.1.1 specification.
+  homepage: https://github.com/awslabs/aws-c-mqtt
+  repository: https://github.com/awslabs/aws-c-mqtt
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-c-mqtt
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-c-mqtt
+  cfe-purls:
+    - pkg:conda/aws-c-mqtt@${{ version }}?channel=conda-forge
+    - pkg:github/aws-c-mqtt@${{ version }}
+  cfe-upstream-repo: https://github.com/awslabs/aws-c-mqtt
+  cfe-upstream-homepage: https://github.com/awslabs/aws-c-mqtt
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-c-mqtt-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Portal and Marshal inherit default recall"
+description = "they do not pass `--kind`"
+verify = "they do not pass `--kind`"
+covers = ["SCRIBE-CAP-21"]
+after = ["8.5"]
+hitl = false
+risk = "low"
+v6_key = "12-1-portal-and-marshal-inherit-default-recall"

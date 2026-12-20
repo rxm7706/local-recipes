@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.1.0"
+
+package:
+  name: paramiko
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/paramiko/paramiko-${{ version }}.tar.gz
+  sha256: 239b5f9b2a53006cd54f83cf8495ee742083708ead947882c8dd2786de79f39b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - bcrypt >=3.2
+    - cryptography >=3.3
+    - invoke >=2.0
+    - pynacl >=1.5
+
+tests:
+  - python:
+      imports:
+        - paramiko
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/paramiko/
+  license: LGPL-2.1-only
+  license_file: LICENSE
+  summary: SSH2 protocol library
+  description: |
+    SSH2 protocol library
+  repository: https://github.com/paramiko/paramiko
+  documentation: https://docs.paramiko.org
+
+extra:
+  recipe-maintainers:
+    - vamega
+    - jakirkham
+    - tschoonj
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: paramiko
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: paramiko
+  cfe-purls:
+    - pkg:conda/paramiko@${{ version }}?channel=conda-forge
+    - pkg:pypi/paramiko@${{ version }}
+  cfe-upstream-repo: https://github.com/paramiko/paramiko
+  cfe-upstream-homepage: https://pypi.org/project/paramiko/
+  cfe-import-names: [paramiko]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/paramiko-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T02:44:47Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:44:47Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:12:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

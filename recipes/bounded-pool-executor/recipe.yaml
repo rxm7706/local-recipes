@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bounded-pool-executor
+  version: "0.0.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/bounded_pool_executor-${{ version }}.tar.gz
+  sha256: e092221bc38ade555e1064831f9ed800580fa34a4b6d8e9dd3cd961549627f6e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+
+tests:
+  - python:
+      imports:
+        - bounded_pool_executor
+      pip_check: true
+
+about:
+  summary: Bounded Process&Thread Pool Executor
+  license: MIT
+  license_file: LICENSE
+  homepage: http://github.com/mowshon/bounded_pool_executor
+
+extra:
+  recipe-maintainers:
+    - rsignell-usgs
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bounded-pool-executor
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bounded-pool-executor
+  cfe-purls:
+    - pkg:conda/bounded-pool-executor@${{ version }}?channel=conda-forge
+    - pkg:pypi/bounded-pool-executor@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/mowshon/bounded_pool_executor
+  cfe-import-names: [bounded_pool_executor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

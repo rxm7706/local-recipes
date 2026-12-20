@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# Keep increasing this until we get a new version, python_version and cffi_version. Do not reset
+schema_version: 1
+
+context:
+  version: "7.3.15"
+  python_version: "3.9.18"
+  cffi_version: "1.16.0"
+  python_maj_min: "3.9"
+  build_num: 1
+  pypy_abi: "73"
+
+recipe:
+  name: pypy-meta
+  version: ${{ version }}
+
+build:
+  number: ${{ build_num }}
+
+outputs:
+  - package:
+      name: python
+      version: ${{ python_version }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_${{ pypy_abi }}_pypy
+#       track_features:
+#         - pypy
+    requirements:
+      host:
+        - pypy${{ python_maj_min }} ==${{ version }}
+      run:
+        - pypy${{ python_maj_min }} ==${{ version }}
+        - python_abi ${{ python_maj_min }}.* *_pypy${{ python_maj_min | replace(".", "") }}_pp${{ pypy_abi }}
+      run_exports:
+        weak:
+          - pypy${{ python_maj_min }} >=${{ version }}
+          - python_abi ${{ python_maj_min }}.* *_pypy${{ python_maj_min | replace(".", "") }}_pp${{ pypy_abi }}
+        noarch:
+          - ${{ pin_subpackage("python", upper_bound="x.x", lower_bound="x.x") }}
+    tests:
+      - script:
+          - python --version
+          - if: unix
+            then: test $(python -c "import sys;print('.'.join(str(i) for i in sys.version_info[:3]))") == "${{ python_version }}"
+  - package:
+      name: pypy
+      version: ${{ version }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_pypy${{ python_maj_min | replace(".", "") }}
+      noarch: generic
+    requirements:
+      run:
+        - python ==${{ python_version }} ${{ build_num }}_${{ pypy_abi }}_pypy
+    tests:
+      - script:
+          - pypy --version
+  - package:
+      name: cffi
+      version: ${{ cffi_version }}
+    build:
+      number: ${{ build_num }}
+      string: ${{ build_num }}_pypy${{ python_maj_min | replace(".", "") }}
+      noarch: generic
+    requirements:
+      run:
+        - pypy${{ python_maj_min }} ==${{ version }}
+        - python ==${{ python_version }} ${{ build_num }}_${{ pypy_abi }}_pypy
+        - python_abi ${{ python_maj_min }}.* *_pypy${{ python_maj_min | replace(".", "") }}_pp${{ pypy_abi }}
+    tests:
+      - script:
+          - if: unix
+            then: test $(python -c "import cffi;print(cffi.__version__)") == "${{ cffi_version }}"
+
+about:
+  summary: Metapackage to select pypy as python implementation
+  license: BSD-3-Clause
+  homepage: https://github.com/conda-forge/pypy-meta-feedstock
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - mattip
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pypy-meta
+  cfe-upstream-registry: generic
+  cfe-upstream-name: pypy-meta
+  cfe-purls:
+    - pkg:conda/pypy-meta@${{ version }}?channel=conda-forge
+    - pkg:generic/pypy-meta@${{ version }}
+  cfe-upstream-repo: https://github.com/conda-forge/pypy-meta-feedstock
+  cfe-upstream-homepage: https://github.com/conda-forge/pypy-meta-feedstock
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pypy-meta-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:19Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T05:07:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

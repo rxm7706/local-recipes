@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A `verified:` line written from now on cites what it read"
+description = "a new `verified:` line that cites no `file:line` and no measured fact refused by the deferred-work check"
+verify = "a `verified:` line dated on or after the landing date that contains neither a `path:line` reference nor a quoted"
+covers = ["DOCTOR-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-a-verified-line-written-from-now-on-cites-what-it-read"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`spec-surface` names a Spec surface glob that matches nothing"
+description = "a `surface:` glob that matches no tracked file reported, as a stale allowlist entry already is"
+verify = "each one is a `stale-surface` WARN naming the Spec and the glob; the check's exit code does not change for it;"
+covers = ["DOCTOR-CAP-88", "DOCTOR-REQ-21"]
+after = ["38.1"]
+hitl = false
+risk = "low"
+v6_key = "38-2-spec-surface-names-a-spec-surface-glob-that-matches-nothing"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The fleet hygiene sweep runs with the other detectors, warn-only"
+description = "`sources/hygiene.py` dispatched and listed with the other detectors"
+verify = "`python -m pyforge.doctor.sources bmad-output-hygiene` runs `hygiene.gather`, a pixi task runs it, and the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-3-the-fleet-hygiene-sweep-runs-with-the-other-detectors-warn-only"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`doctor check .` completes on the primary checkout"
+description = "the env-hygiene walk to skip directories git does not track"
+verify = "in a git work tree the walk prunes directories git ignores or does not track (one `git` call per run, never one"
+covers = ["DOCTOR-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-4-doctor-check-completes-on-the-primary-checkout"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The detector-aggregate tests run where Doctor's run-deps are installed"
+description = "Story 38.3's aggregate tests to skip in the stdlib-only scripts lane and run where Doctor's run-deps exist"
+verify = "each of the three skips with a reason naming the missing module when the dispatch table cannot import, and the"
+covers = ["DOCTOR-CAP-42"]
+after = ["38.3"]
+hitl = false
+risk = "low"
+v6_key = "38-5-the-detector-aggregate-tests-run-where-doctor-s-run-deps-are-installed"

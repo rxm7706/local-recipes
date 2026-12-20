@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 128.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The landing heal unions appended team-memory hub lines"
+description = "the landing heal to union two landings' appended lines in the same hub file"
+verify = "the hub resolves to the base lines, then main's appended lines, then the branch's, as `MEMORY.md` does"
+covers = ["MARSHL-CAP-283"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "128-1-the-landing-heal-unions-appended-team-memory-hub-lines"

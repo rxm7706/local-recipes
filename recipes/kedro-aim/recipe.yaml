@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-aim
+  version: "0.1.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kedro-aim/kedro_aim-${{ version }}.tar.gz
+  sha256: 306d5ab2e7196e808acdc4697f9a42fce84f622b2dc996854a53883b295298b1
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*  # upstream cannot run on the 3.11 floor
+    - poetry-core >=1.0.0
+    - pip
+  run:
+    - python 3.10.*
+    - kedro >=0.18.0
+    - aim >=3.14.1,<4.0.0
+    - pydantic >=1.10.2,<2.0.0
+
+tests:
+  - python:
+      imports:
+        - kedro_aim
+      pip_check: true
+      python_version: 3.10.*
+about:
+  summary: A plugin to integrate the mlops plattform aim into your kedro project
+  license: MIT
+  license_file: LICENSE
+  homepage: https://kedro-aim.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-aim
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-aim
+  cfe-purls:
+    - pkg:conda/kedro-aim@${{ version }}?channel=conda-forge
+    - pkg:pypi/kedro-aim@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://kedro-aim.readthedocs.io
+  cfe-import-names: [kedro_aim]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-aim-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:37:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: not-attempted is floor-blocked: upstream requires python below 3.11, pip refuses to install it on the 3.11 floor, and rules 4 and 5 of the python version policy forbid a lower python_min (G127).
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

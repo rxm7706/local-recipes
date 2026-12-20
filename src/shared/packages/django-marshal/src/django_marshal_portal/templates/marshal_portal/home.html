@@ -1,0 +1,33 @@
+{% extends "django_pyforge/base.html" %}
+{% block title %}
+  marshal
+{% endblock title %}
+{% block content %}
+  <p id="marshal-body">marshal portal</p>
+  <section data-console-home="campaigns">
+    <h2>Loop homes</h2>
+    <ul id="marshal-loop-homes">
+      {% for home in loop_homes %}
+        <li data-loop-home-slug="{{ home.slug }}">{{ home.slug }}</li>
+      {% empty %}
+        <li id="marshal-loop-homes-empty">No loop homes provisioned.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section data-console-home="watch">
+    <h2>Watch a run</h2>
+    <form id="marshal-watch-form" method="get" action="{% url 'marshal-watch' %}">
+      <label>Project <input name="project" type="text"></label>
+      <label>Run <input name="run" type="text"></label>
+      <label><input name="fleet" type="checkbox" value="1"> Fleet</label>
+      <button type="submit">Watch</button>
+    </form>
+    {% for home in loop_homes %}
+      <p>
+        <a data-watch-slug="{{ home.slug }}" href="{% url 'marshal-watch' %}?project={{ home.slug }}">
+          Watch {{ home.slug }}
+        </a>
+      </p>
+    {% endfor %}
+  </section>
+{% endblock content %}

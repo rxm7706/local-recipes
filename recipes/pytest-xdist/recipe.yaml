@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.9.0"
+
+package:
+  name: pytest-xdist
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz
+  sha256: be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0
+  run:
+    - pluggy
+    - python >=${{ python_min }}
+    - execnet >=2.1
+    - pytest >=7.0.0
+
+tests:
+  - python:
+      imports:
+        - xdist
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-xdist
+  license: MIT
+  license_file: LICENSE
+  summary: pytest xdist plugin for distributed testing, most importantly across multiple CPUs
+  description: |
+    pytest xdist plugin for distributed testing, most importantly across multiple CPUs
+  repository: https://github.com/pytest-dev/pytest-xdist
+  documentation: https://pytest-xdist.readthedocs.io/en/latest
+
+extra:
+  recipe-maintainers:
+    - goanpeca
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-xdist
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-xdist
+  cfe-purls:
+    - pkg:conda/pytest-xdist@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-xdist@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest-xdist
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-xdist
+  cfe-import-names: [xdist]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-xdist-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.8.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:47:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm; run +pluggy)
+####

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-slick-reporting
+  version: 1.5.1
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-slick-reporting/django_slick_reporting-${{ version }}.tar.gz
+  sha256: 819b32a0c17bff5652462e7d5dc2f8316d82db744bd777be9504646dcb8c2e51
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >=2.2
+    - python-dateutil >2.8.1
+    - pytz
+    - simplejson
+    - django-crispy-forms
+tests:
+  - python:
+      imports:
+        - slick_reporting
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: A one-stop report and analytics generation and computation with batteries included
+  license: BSD-3-Clause
+  license_file: LICENSE.md
+  homepage: https://django-slick-reporting.com/
+  repository: https://github.com/ra-systems/django-slick-reporting
+  documentation: https://django-slick-reporting.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-slick-reporting
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-slick-reporting
+  cfe-purls:
+    - pkg:conda/django-slick-reporting@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-slick-reporting@${{ version }}
+  cfe-upstream-repo: https://github.com/ra-systems/django-slick-reporting
+  cfe-upstream-homepage: https://django-slick-reporting.com/
+  cfe-import-names: [slick_reporting]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-slick-reporting-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T19:55:35Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:56:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: source URL written out literally, the canonical form, so the refresh can read it.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+#    # 2026-11-05 refresh_wave A-W19-5: refreshed 1.4.0 -> 1.5.0
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 1.5.0 -> 1.5.1
+####

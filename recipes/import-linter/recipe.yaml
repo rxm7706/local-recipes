@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: import-linter
+  version: "2.17"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/i/import-linter/import_linter-${{ version }}.tar.gz
+  sha256: 74a4640c96b71965624d296508c3274655d3e4c2593c27b8330dd0570ebd6886
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - lint-imports = importlinter.cli:lint_imports_command
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - fastapi
+    - uvicorn
+    - rich >=14.2.0
+    - python >=${{ python_min }}
+    - click >=6
+    - grimp >=3.17
+    - tomli >=1.2.1
+    - typing-extensions >=3.10.0.0
+    - typing_extensions >=3.10.0.0
+
+tests:
+  - python:
+      imports:
+        - importlinter
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - lint-imports --help
+
+about:
+  summary: Enforces rules for the imports within and between Python packages.
+  license: BSD-2-Clause
+  license_file: LICENSE
+  homepage: https://pypi.org/project/import-linter/
+
+extra:
+  recipe-maintainers:
+    - millsks
+    - rxm7706
+    - cshaley
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: import-linter
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: import-linter
+  cfe-purls:
+    - pkg:conda/import-linter@${{ version }}?channel=conda-forge
+    - pkg:pypi/import-linter@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/import-linter/
+  cfe-upstream-homepage: https://pypi.org/project/import-linter/
+  cfe-import-names: [import_linter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/import-linter-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-to-2.12, meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T11:43:09Z
+  cfe-generated-by-version: 8.65.0
+  cfe-generated-at-datetime: 2026-07-03T04:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:22:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-07-03 punch-list full-gate pass (tracker issue -> local verification).
+#    # 2026-10-10 refresh_wave B-25-6: refreshed 2.13 -> 2.15
+####

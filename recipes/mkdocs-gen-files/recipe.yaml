@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  name: mkdocs-gen-files
+  version: "0.6.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 57d7ff2229e23d077e46d14a33db6d37c8823f6ce1a503c874c1764a71679763
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - gen-files = mkdocs_gen_files.plugin:GenFilesPlugin
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - mkdocs >=1.4.1,<=1.6.1
+    - properdocs >=1.6.5
+
+tests:
+  - python:
+      pip_check: true
+      python_version: ${{ python_min }}.*
+      imports:
+        - mkdocs_gen_files
+
+
+about:
+  summary: MkDocs plugin to programmatically generate documentation pages during the build
+  description: MkDocs plugin to programmatically generate documentation pages during the build
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://oprypin.github.io/mkdocs-gen-files/
+  repository: https://github.com/oprypin/mkdocs-gen-files
+  documentation: https://oprypin.github.io/mkdocs-gen-files/
+
+extra:
+  recipe-maintainers:
+    - cpcloud
+    - dhirschfeld
+    - soapy1
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkdocs-gen-files
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mkdocs-gen-files
+  cfe-purls:
+    - pkg:conda/mkdocs-gen-files@${{ version }}?channel=conda-forge
+    - pkg:pypi/mkdocs-gen-files@${{ version }}
+  cfe-upstream-repo: https://github.com/oprypin/mkdocs-gen-files
+  cfe-upstream-homepage: https://oprypin.github.io/mkdocs-gen-files/
+  cfe-import-names: [mkdocs_gen_files]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mkdocs-gen-files-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:00:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

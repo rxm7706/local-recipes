@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Each atlas capability's marker says what is built, open or retired"
+description = "each capability's marker to say whether it is built, open or retired, and each open half to name the story or deferred-work row it waits on"
+verify = "CAP-18..CAP-31 read exactly `(retired 2026-11-10: never built)`, CAP-44..CAP-47 `(retired 2026-09-09: …; superseded by CAP-50)`, CAP-61..CAP-67 and CAP-69 `(shipped <date>)`, CAP-43 and CAP-68 `(ready …)`; every open half is a `not met: <clause>, DW-<id>` or `operator act open, DW-<id>` qualifier; every satellite subsection opens with the retired lead line; Story 36.3 has a `blocked` story spec; t"
+covers = ["ATLAS-CAP-7", "ATLAS-CAP-18", "ATLAS-CAP-19", "ATLAS-CAP-21", "ATLAS-CAP-22", "ATLAS-CAP-23", "ATLAS-CAP-24", "ATLAS-CAP-25", "ATLAS-CAP-26", "ATLAS-CAP-27", "ATLAS-CAP-28", "ATLAS-CAP-29", "ATLAS-CAP-30", "ATLAS-CAP-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "46-1-each-atlas-capability-s-marker-says-what-is-built-open-or-retired"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The atlas capabilities describe the code that runs"
+description = "each capability to describe the pipelines, legacy reads, data-root resolvers, flags and exit codes the code has"
+verify = "CAP-1 counts seven sealed pipelines and five governed additions, CAP-51 and CAP-52 carry their restored intent and success, every archived companion cite is a path that exists, CAP-36 lists the legacy reads, CAP-64 and CAP-65 name `pyforge.atlas.live_public_sources` and hold to the story-close figures in `live-sources.md`, CAP-69 states the four resolvers, CAP-72 names the `SelfExplainML` channel,"
+covers = ["ATLAS-CAP-1", "ATLAS-CAP-35", "ATLAS-CAP-36", "ATLAS-CAP-43", "ATLAS-CAP-50", "ATLAS-CAP-51", "ATLAS-CAP-52", "ATLAS-CAP-54", "ATLAS-CAP-55", "ATLAS-CAP-56", "ATLAS-CAP-59", "ATLAS-CAP-64", "ATLAS-CAP-65", "ATLAS-CAP-69", "ATLAS-CAP-70", "ATLAS-CAP-71", "ATLAS-CAP-72"]
+after = ["46.1"]
+hitl = false
+risk = "low"
+v6_key = "46-2-the-atlas-capabilities-describe-the-code-that-runs"

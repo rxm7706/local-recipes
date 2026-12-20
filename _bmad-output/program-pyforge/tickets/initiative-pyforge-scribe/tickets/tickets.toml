@@ -1,0 +1,337 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-team-memory-capture-promotion"
+title = "Team Memory — Capture & Promotion"
+description = "A developer (human or agent) captures a decision once, at the moment it's made, and it becomes visible to every teammate and every agent session from then on."
+covers = ["SCRIBE-REQ-1", "SCRIBE-REQ-2", "SCRIBE-REQ-3", "SCRIBE-REQ-4", "SCRIBE-REQ-5", "SCRIBE-REQ-6", "SCRIBE-REQ-7", "SCRIBE-REQ-8", "SCRIBE-REQ-14", "SCRIBE-REQ-15"]
+
+[[epic]]
+id = 2
+slug = "epic-knowledge-graph-compile-recall"
+title = "Knowledge Graph — Compile & Recall"
+description = "A developer or agent asks \"why did we do X\" and gets a grounded, cited answer, compiled nightly from the tools the team already uses."
+covers = ["SCRIBE-REQ-9", "SCRIBE-REQ-10", "SCRIBE-REQ-11", "SCRIBE-REQ-12", "SCRIBE-REQ-13"]
+
+[[epic]]
+id = 3
+slug = "epic-scribe-reaches-the-raw-transcripts"
+title = "Scribe reaches the raw transcripts"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-17", "SCRIBE-CAP-18"]
+
+[[epic]]
+id = 4
+slug = "epic-graphstore-on-the-shared-plugin-contract"
+title = "GraphStore on the shared plugin contract"
+description = "canopy:FR-45."
+covers = []
+
+[[epic]]
+id = 5
+slug = "epic-scribe-owns-remaining-skill-persona-and-one-port"
+title = "Scribe owns remaining skill/persona and one portal job"
+description = "Steward 29.1 compiled the SKF *shape* from scribe."
+covers = []
+after = [{ epic = 4, needs = "Story 4.1, which Story 5.1 waits on" }]
+
+[[epic]]
+id = 6
+slug = "epic-the-compile-surface-extras-graphify-and-cocoinde"
+title = "The compile_surface extras — graphify and cocoindex behind the ports"
+description = "Binds the two \"bind now\" estate pins (`spec-pyforge-unifying-strategy/stack.md` § *Estate leverage*; Dream Grounding 2026-08-30: Scribe's three CAP-18 ports are `graph_store` / `compile_surface` / `recall_ranker`, and \"behind GraphStore\" means ingest writes GraphNodes *through* the persist port) as optional `compile_surface` ingest extras on Story 4.1's shipped plugin contract."
+covers = []
+after = [{ epic = 2, needs = "Story 2.3, which Story 6.3 waits on" }, { epic = 4, needs = "Story 4.1, which Story 6.1 waits on" }]
+
+[[epic]]
+id = 7
+slug = "epic-scribe-keeps-the-docs-with-three-utility-skills"
+title = "Scribe keeps the docs with three utility skills"
+description = "Spec binding."
+covers = []
+
+[[epic]]
+id = 8
+slug = "epic-scribe-in-effect-the-compile-runs-on-a-schedule"
+title = "Scribe in effect — the compile runs on a schedule the estate owns"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-6", "SCRIBE-CAP-7", "SCRIBE-CAP-8", "SCRIBE-CAP-11", "SCRIBE-CAP-14", "SCRIBE-CAP-15"]
+after = [{ epic = 2, needs = "Stories 2.2 and 2.4, which Stories 8.3 and 8.5 wait on" }, { epic = 3, needs = "Story 3.3, which Story 8.1 waits on" }, { epic = 6, needs = "Stories 6.1 and 6.3, which Stories 8.2 and 8.4 wait on" }]
+
+[[epic]]
+id = 9
+slug = "epic-scoped-retrieve-can-cite-the-posters-numbers"
+title = "Scoped retrieve can cite the poster’s numbers"
+description = "Spec binding."
+covers = []
+after = [{ epic = 8, needs = "Story 8.3, which Story 9.1 waits on" }]
+
+[[epic]]
+id = 10
+slug = "epic-the-story-you-are-on-compiles-the-ones-you-finis"
+title = "The story you are on compiles; the ones you finished do not"
+description = "Spec binding."
+covers = []
+after = [{ epic = 8, needs = "Story 8.4, which Story 10.1 waits on" }]
+
+[[epic]]
+id = 11
+slug = "epic-recall-withholds-what-landed-after-last-night-s"
+title = "Recall withholds what landed after last night's compile"
+description = "Spec binding."
+covers = []
+after = [{ epic = 8, needs = "Story 8.4, which Story 11.1 waits on" }]
+
+[[epic]]
+id = 12
+slug = "epic-every-recall-door-uses-the-same-default-bag"
+title = "Every recall door uses the same default bag"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-21"]
+after = [{ epic = 8, needs = "Story 8.5, which Story 12.1 waits on" }]
+
+[[epic]]
+id = 13
+slug = "epic-planning-novels-stay-files-the-graph-holds-point"
+title = "Planning novels stay files; the graph holds pointers"
+description = "Spec binding."
+covers = []
+after = [{ epic = 8, needs = "Story 8.4, which Story 13.1 waits on" }]
+
+[[epic]]
+id = 14
+slug = "epic-named-docs-extras-never-the-docs-tree"
+title = "Named docs extras, never the docs tree"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-19"]
+after = [{ epic = 8, needs = "Story 8.4, which Story 14.1 waits on" }]
+
+[[epic]]
+id = 15
+slug = "epic-graphify-walks-the-named-code-trees-not-the-ware"
+title = "Graphify walks the named code trees, not the warehouse"
+description = "Spec binding."
+covers = []
+after = [{ epic = 8, needs = "Story 8.2, which Story 15.1 waits on" }]
+
+[[epic]]
+id = 16
+slug = "epic-recall-names-the-surface-not-a-kind-bag"
+title = "Recall names the surface, not a kind bag"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-25"]
+after = [{ epic = 8, needs = "Story 8.5, which Story 16.1 waits on" }]
+
+[[epic]]
+id = 17
+slug = "epic-one-owner-for-where-is-this-symbol"
+title = "One owner for “where is this symbol?”"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-5"]
+after = [{ epic = 8, needs = "Story 8.6, which Story 17.1 waits on" }]
+
+[[epic]]
+id = 18
+slug = "epic-planning-retrieve-names-the-planning-surface"
+title = "Planning retrieve names the planning surface"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-22", "SCRIBE-CAP-23", "SCRIBE-CAP-24"]
+after = [{ epic = 16, needs = "Story 16.1, which Story 18.1 waits on" }]
+
+[[epic]]
+id = 19
+slug = "epic-the-session-contract-reaches-every-harness"
+title = "The session contract reaches every harness"
+description = "Spec binding."
+covers = ["SCRIBE-CAP-28", "SCRIBE-REQ-17"]
+
+[[epic]]
+id = 20
+slug = "epic-the-managed-instruction-block-carries-no-aspirat"
+title = "The managed instruction block carries no aspiration (spec-pyforge-scribe CAP-30)"
+description = "Minted 2026-09-20 (evening) from the Dream entry of the same name."
+covers = ["SCRIBE-CAP-30"]
+
+[[epic]]
+id = 21
+slug = "epic-the-instruction-surface-names-the-estate-first"
+title = "The instruction surface names the estate first (spec-python-foundry-cutover fnd:CAP-15)"
+description = "Minted 2026-09-25 from steward's `docs/dreams/pyforge-unifying-strategy.md` § *Consolidation — 2026-09-25* (Input 3, folded from PR #1563)."
+covers = ["SCRIBE-CAP-27"]
+
+[[epic]]
+id = 22
+slug = "epic-the-local-postgres-cluster-starts-from-any-check"
+title = "The local Postgres cluster starts from any checkout (spec-pyforge-scribe CAP-31)"
+description = "Minted 2026-09-25 from the station Dream's entry of the same date (found landing PR #1605)."
+covers = ["SCRIBE-CAP-31"]
+
+[[epic]]
+id = 23
+slug = "epic-the-instruction-surface-loads-once"
+title = "The instruction surface loads once (spec-pyforge-scribe CAP-27)"
+description = "Minted 2026-09-26 from the station Dream's entry of the same date (found landing Story 21.1)."
+covers = ["SCRIBE-CAP-27"]
+
+[[epic]]
+id = 24
+slug = "epic-every-session-reads-one-derived-picture-of-the-b"
+title = "Every session reads one derived picture of the BMAD estate (spec-pyforge-scribe CAP-32)"
+description = "Minted 2026-09-29 from the station Dream's entry of the same date (research pass of 2026-09-12, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/technical-bmad-suite-lifecycle-agent-knowledge-surface-2026-09-12/technical-bmad-suite-lifecycle-agent-knowledge-surface-2026-09-12.md`)."
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-32"]
+
+[[epic]]
+id = 25
+slug = "epic-the-estate-catalog-reads-only-in-tree-skills"
+title = "The estate catalog reads only in-tree skills (spec-pyforge-scribe CAP-32)"
+description = "Minted 2026-09-30 from the station Dream's Realization log entry of the same date: a defect in CAP-32's realization, not a new capability, so no CAP is minted."
+covers = ["SCRIBE-CAP-32"]
+
+[[epic]]
+id = 26
+slug = "epic-phase-4-5-of-the-deferral-burn-down-scribe-s-ope"
+title = "Phase 4+5 of the deferral burn-down: scribe's open medium and low deferrals"
+description = "Minted 2026-10-03 from the station Dream's Realization log entry of the same date: the operator's Phase 4+5 rulings on the deferral burn-down (open medium and low rows close together through fix stories; then, the same day, exactly one story per station)."
+covers = []
+
+[[epic]]
+id = 27
+slug = "epic-the-instruction-surface-carries-the-requirement"
+title = "The instruction surface carries the requirement-arrow rule (spec-pyforge-scribe CAP-27, CAP-29; spec-one-chain-per-station CAP-5 amended)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's ask of 2026-10-26 that the requirement-arrow rule be encoded so agents stay aligned."
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-29"]
+
+[[epic]]
+id = 29
+slug = "epic-every-pre-rule-scribe-runtime-capability-sits-be"
+title = "Every pre-rule scribe runtime capability sits behind a kill switch (1 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8): every capability the flag inventory reads as reachable at runtime and minted before the rule date sits behind one flag that defaults ON in every environment, a kill switch (spec-feature-flag-governance CAP-7; Q6 one flag per CAP; Q3 a flag-off verb stays listed and refuses with the usage code)."
+covers = ["SCRIBE-CAP-32"]
+
+[[epic]]
+id = 28
+slug = "epic-the-archived-scribe-dreams-live-in-one-archive-h"
+title = "The archived scribe Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 30
+slug = "epic-the-absorbed-scribe-spec-folders-live-in-one-arc"
+title = "The absorbed scribe Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 32
+slug = "epic-the-instruction-surface-team-memory-and-the-seed"
+title = "The instruction surface, team memory and the seed state the ruled cutover (spec-pyforge-scribe CAP-1, CAP-27, CAP-35)"
+description = "Minted 2026-11-10 from the station Dream's Realization-log entry of the same date."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-27", "SCRIBE-CAP-35", "SCRIBE-REQ-20"]
+
+[[epic]]
+id = 33
+slug = "epic-scribe-s-suite-is-an-oracle-a-second-root-can-ru"
+title = "Scribe's suite is an oracle a second root can run (spec-pyforge-scribe CAP-28, CAP-31; relay of spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-10 from the station Dream's Realization-log entry of the same date."
+covers = ["SCRIBE-CAP-28", "SCRIBE-CAP-31"]
+
+[[epic]]
+id = 31
+slug = "epic-the-scribe-spec-and-its-public-contract-say-what"
+title = "The scribe Spec and its public contract say what the code does (spec-pyforge-scribe CAP-4, CAP-33, CAP-34; the truth sweep amends CAP-1..3, CAP-6, CAP-9, CAP-17, CAP-18, CAP-21..23, CAP-31, CAP-32)"
+description = "Minted 2026-11-10 from the station Dream's Realization-log entry of the same date: the fleet cutover-readiness audit at `82a2b18828` (`research/cutover-readiness-audit-2026-11-10.md`) and the operator rulings of 2026-11-10 with their two addenda (`docs/dreams/pyforge-unifying-strategy.md` § Realization log)."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-4", "SCRIBE-CAP-27", "SCRIBE-CAP-32", "SCRIBE-CAP-33", "SCRIBE-CAP-34", "SCRIBE-REQ-18", "SCRIBE-REQ-19", "SCRIBE-REQ-21"]
+after = [{ epic = 32, needs = "Stories 32.1, 32.2 and 32.3, which Stories 31.2 and 31.4 wait on" }, { epic = 33, needs = "Stories 33.1 and 33.2, which Stories 31.2 and 31.4 wait on" }]
+
+[[epic]]
+id = 34
+slug = "epic-the-src-platform-import-guard-reads-code-not-tex"
+title = "The src/platform import guard reads code, not text (spec-pyforge-scribe CAP-31; relay of spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator, 2026-11-21: \"fix the scribe guard too\"."
+covers = ["SCRIBE-CAP-31"]
+
+[[epic]]
+id = 35
+slug = "epic-the-stale-guard-fires-on-every-store-and-refresh"
+title = "The stale guard fires on every store, and refresh, the DSN and the CLI's errors follow the contract (spec-pyforge-scribe CAP-26, CAP-33, CAP-9, CAP-3, CAP-4)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["SCRIBE-CAP-3", "SCRIBE-CAP-4", "SCRIBE-CAP-9", "SCRIBE-CAP-26", "SCRIBE-CAP-33"]
+
+[[epic]]
+id = 36
+slug = "epic-scribe-s-exit-codes-are-held-to-their-declared-d"
+title = "Scribe's exit codes are held to their declared domain (spec-pyforge-steward:CAP-184)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: \"rederive the open convention gaps and fix them all\", then, on the list of those that need no further ruling, \"Yes, start them\"."
+covers = []
+
+[[epic]]
+id = 37
+slug = "epic-every-session-loads-the-hubs-not-every-record"
+title = "Every session loads the hubs, not every record (spec-pyforge-scribe CAP-36, CAP-1)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 (\"Two-tier hub index\", \"Archive them\", \"Stop writing them\", \"One PR, two stories\", then \"Start build\")."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-36", "SCRIBE-REQ-22"]
+
+[[epic]]
+id = 38
+slug = "epic-the-compiled-skill-describes-the-hub-write-path"
+title = "The compiled skill describes the hub write path (spec-pyforge-scribe CAP-1, CAP-32)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 (\"run skf-update-skill on pyforge-scribe\", \"as a single pr\")."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-32"]
+
+[[epic]]
+id = 39
+slug = "epic-the-sample-s-remaining-scribe-findings-are-fixed"
+title = "The sample's remaining scribe findings are fixed (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = []
+
+[[epic]]
+id = 40
+slug = "epic-the-sentinel-text-comes-home"
+title = "The Sentinel text comes home (spec-pyforge-scribe CAP-37; CAP-27 realized)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date, *The Sentinel text comes home before Claude Design closes*, on the operator's rulings of 2026-11-28 (\"repatriate the sentinel material into the repo\", then \"Land the text\")."
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-37", "SCRIBE-REQ-23"]
+
+[[epic]]
+id = 41
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 42
+slug = "epic-the-rulings-and-the-lessons-reach-every-harness"
+title = "The rulings and the lessons reach every harness (spec-pyforge-scribe CAP-27 amended; CAP-1 realized)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the rulings and the lessons reach every harness\", on the operator's rulings D2, D2a, D6, D7, D12 and D13 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 2, 4 and 6)."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-27"]
+
+[[epic]]
+id = 43
+slug = "epic-every-harness-reads-the-whole-contract-its-card"
+title = "Every harness reads the whole contract, its card and its skills (spec-pyforge-scribe CAP-27 and CAP-29 amended; CAP-1 and CAP-36 realized)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"every harness reads the whole contract, its card and its skills\" (Phase 3 of \"the rulings and the lessons reach every harness\"), on the operator's rulings D6, D11, D13, D21, D28, D30, D31, D32 and D33 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 4 and 6, Phase 3 items 12, 14, 14a, 19 and 21)."
+covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-27", "SCRIBE-CAP-29", "SCRIBE-REQ-16"]
+
+[[epic]]
+id = 44
+slug = "epic-the-instruction-surface-team-memory-recall-and-t"
+title = "The instruction surface, team memory, recall and the estate catalog follow the estate to BMAD v7 (spec-pyforge-scribe CAP-38; CAP-2, CAP-10, CAP-12, CAP-13, CAP-16, CAP-20, CAP-27, CAP-28, CAP-32 and CAP-35 amended; CAP-1, CAP-4 and CAP-36 realized)"
+description = "Minted 2026-12-06 from the station Dream's entry of the same date, \"scribe's part of the move to BMAD v7\", on the operator's rulings (a) to (k) of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator rules the shape of the move to BMAD v7\") and the Spec pass that minted `spec-pyforge-scribe` CAP-38 and gave CAP-2, CAP-10, CAP-12, CAP-13, CAP-16, CAP-20, CAP-27 and CAP-32 one dated clause each, registered as FR-57 to FR-59 with FR-16 amended in place."
+covers = ["SCRIBE-CAP-2", "SCRIBE-CAP-10", "SCRIBE-CAP-12", "SCRIBE-CAP-13", "SCRIBE-CAP-16", "SCRIBE-CAP-20", "SCRIBE-CAP-27", "SCRIBE-CAP-32", "SCRIBE-CAP-35", "SCRIBE-CAP-38", "SCRIBE-REQ-24", "SCRIBE-REQ-25", "SCRIBE-REQ-26"]
+
+[[epic]]
+id = 45
+slug = "epic-scribe-s-converted-history-passes-v7-s-rules"
+title = "Scribe's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of that date, \"scribe's part of the operator's answers on the move to BMAD v7\", on the operator's rulings of that day (am), \"Judge everything by v7 rules\", (an), \"Rewrite until clean\", and (au), \"After the merge; gates flip when clean (Recommended)\" (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\")."
+covers = []
+
+[[epic]]
+id = 46
+slug = "epic-every-rule-an-agent-learns-reaches-every-harness"
+title = "Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)"
+description = "Minted 2026-12-19 from the steward Dream's entry of that day (\"Every rule an agent learns reaches every machine and every harness, and binds where it bites\"), on operator rulings (ek), (el), (em), (eo) and (ep) of that day."
+covers = ["SCRIBE-CAP-39", "SCRIBE-CAP-40", "SCRIBE-CAP-41", "SCRIBE-CAP-42", "SCRIBE-CAP-43"]

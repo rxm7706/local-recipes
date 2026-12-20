@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ai-storyteller-cli
+  version: "0.3.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/ai_storyteller_cli-${{ version }}.tar.gz
+  sha256: 841ba91d6f81d088f77c663433912c2cfdd61cdaf52f0a8d9fdd49231023d967
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - storyteller = storyteller.cli:app
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - typer >=0.9.0
+    - rich >=13.0.0
+    - python-dotenv >=1.0.0
+    - google-generativeai >=0.3.0
+    - openai >=1.0.0
+    - anthropic >=0.3.0
+    - mcp >=0.1.0
+    - pydantic >=2.0.0
+    - textual
+
+tests:
+  - python:
+      imports:
+        - storyteller
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+    script:
+      - storyteller --help
+
+about:
+  summary: AI Storyteller and DM Assistant
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://pypi.org/project/ai-storyteller-cli/
+
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ai-storyteller-cli
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ai-storyteller-cli
+  cfe-purls:
+    - pkg:conda/ai-storyteller-cli@${{ version }}?channel=conda-forge
+    - pkg:pypi/ai-storyteller-cli@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/ai-storyteller-cli/
+  cfe-import-names: [storyteller]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

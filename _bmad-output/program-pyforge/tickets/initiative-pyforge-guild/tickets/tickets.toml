@@ -1,0 +1,29 @@
+# One [[epic]] per guild Spec, in build order (operator ruling 2026-12-19 (dx)). Each epic's entries are the station Stories that built the Spec's mechanisms.
+
+[[epic]]
+id = 1
+slug = "epic-the-charter-s-constants-have-one-home"
+title = "The Charter's constants have one home, and doctor reads it from there"
+description = "Every value the Charter fixes is declared once, in the guild roster, and doctor reads it from there."
+covers = ["GLDCHR-CAP-3"]
+
+[[epic]]
+id = 2
+slug = "epic-the-coverage-gate-rule-is-enforced"
+title = "The coverage-gate independence rule is enforced by the stations' work"
+description = "No station evaluates the CI gate that judges it or holds the floor that binds it, and the gate's base names the remote-tracking ref."
+covers = ["GATCOV-CAP-1", "GATCOV-CAP-2", "GATCOV-CAP-3", "GATCOV-CAP-4"]
+
+[[epic]]
+id = 3
+slug = "epic-the-feature-flag-rule-is-enforced"
+title = "The feature-flag rule is enforced by the stations' work"
+description = "A feature story carries a flag block or an exemption, a gate reds each violation, dispatch refuses a story the gate would red, and the one flag tree holds the overlays and metadata the rule reads."
+covers = ["FTFLAG-CAP-1", "FTFLAG-CAP-2", "FTFLAG-CAP-3", "FTFLAG-CAP-4", "FTFLAG-CAP-5", "FTFLAG-CAP-6", "FTFLAG-CAP-7"]
+
+[[epic]]
+id = 4
+slug = "epic-the-one-chain-rule-is-enforced"
+title = "The one-chain-per-station rule is enforced by the stations' work"
+description = "Each station keeps one chain: a new folder needs an exemption, a requirement cites a defined capability, a fold is proven complete before its file moves, and the chain standard says what is true."
+covers = ["CHNSTN-CAP-1", "CHNSTN-CAP-2", "CHNSTN-CAP-3", "CHNSTN-CAP-5", "CHNSTN-CAP-6", "CHNSTN-CAP-7", "CHNSTN-CAP-8", "CHNSTN-CAP-9", "CHNSTN-CAP-10", "CHNSTN-CAP-11"]

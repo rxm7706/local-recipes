@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.4.6"
+
+package:
+  name: pytest-print
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/c1/d4/513367c73f5a7c55f675d8ddd4075d4db487320355df2c5788cd46f3a8c7/pytest_print-1.4.6.tar.gz
+  sha256: fe12b5f6dbf9e8d8f8f6318be584a1885a51bcfe0133ec66474abba702dfda27
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-fancy-pypi-readme
+    - python-sbom
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.5
+    - hatchling >=1.28
+  run:
+    - python >=${{ python_min }}
+    - pytest >=9.0.2
+
+tests:
+  - python:
+      imports:
+        - pytest_print
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-print
+  license: MIT
+  license_file: LICENSE
+  summary: pytest-print adds the printer fixture you can use to print messages to the user (directly to the pytest runner, not stdout)
+  description: |
+    pytest-print adds the printer fixture you can use to print messages to the user (directly to the pytest runner, not stdout)
+  repository: https://github.com/pytest-dev/pytest-print
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-print
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-print
+  cfe-purls:
+    - pkg:conda/pytest-print@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-print@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest-print
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-print
+  cfe-import-names: [pytest_print]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T17:38:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:08:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # P4/P5 Create-recipe local-only. pytest-print.
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom; run pin pytest (pytest >=9.0.2 vs pytest >=9.1.1))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom; run pin pytest (pytest >=9.0.2 vs pytest >=9.1.1))
+####

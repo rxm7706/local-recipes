@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "5.3.2"
+
+package:
+  name: decorator
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/decorator/decorator-${{ version }}.tar.gz
+  sha256: d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.0
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - decorator
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/decorator/
+  license: BSD-2-Clause
+  license_file: LICENSE.txt
+  summary: Decorators for Humans
+  description: |
+    Decorators for Humans
+
+extra:
+  recipe-maintainers:
+    - msarahan
+    - pelson
+    - ocefpaf
+    - scopatz
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: decorator
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: decorator
+  cfe-purls:
+    - pkg:conda/decorator@${{ version }}?channel=conda-forge
+    - pkg:pypi/decorator@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/decorator/
+  cfe-import-names: [decorator]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/decorator-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.3.1
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T02:04:38Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:40:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:04:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 5.3.1 -> 5.3.2; maintainers added: rxm7706
+####

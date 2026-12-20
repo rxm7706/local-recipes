@@ -1,0 +1,14 @@
+---
+name: "word-bookkeeping-memlog-lines-as-surface-reconcile"
+description: "Start bookkeeping memlog lines 'Surface reconcile'; any other line is a decision: re-render SPEC.md, re-stamp the chain"
+metadata:
+  type: feedback
+---
+
+A memlog `(event)` line that begins `Surface reconcile` (or `Story N.M landed`) is bookkeeping: scribe's `test_spec_not_behind_memlog` ignores it, and chain-currency ignores it for the `spec->prd` edge while it is trailing (scripts/fleet_scan.py). Any other line is a decision: it reds `test_spec_not_behind_memlog` (pyforge-scribe-live-test) until `SPEC.md` is re-rendered, and it moves the Spec's contract date, so `chain_currency_sweep_check` reds every stage more than 2 days older (brief, PRD, architecture spine, epics) until each is re-read and re-stamped with a dated `## Currency reconciliation — <date>` note; a bare `updated:` bump is forbidden (_bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md). A new `planning-artifacts/research/` file trips the `research->brief` edge the same way.
+
+**Why:** Hit eight times between 2026-09-27 and 2026-11-27 (PR #1637 minting a CAP, a docs-only review PR on 2026-10-07 refused twice, the 2026-11-24/25 defect changes, PRs #2396 and #2425). Corrected 2026-11-28: an older note said any memlog append trips chain-currency; trailing Surface-reconcile lines do not. Settled 2026-11-28: when a decision is owed and fixable now, render the Spec in the change (with the operator's approval, see `spec-md-renders-need-operator-approval-in-session`); a deferred-work row is only for a Spec correction blocked on a named thing, never a way around the test.
+
+**How to apply:** 1. Word reconcile and bookkeeping lines 'Surface reconcile <date>: <paths> …'. 2. For a decision, render SPEC.md in the same change and re-stamp brief, PRD, spine and epics with a Currency reconciliation note saying what moved (or that no FR/AD moved). 3. Check before pushing: `pixi run --frozen -e pyforge-guild python scripts/chain_currency_sweep_check.py --project <slug> --json` (findings[].evidence.staleBy).
+
+**Source:** archive/.claude/memory/feedback/a-memlog-append-or-a-new-planning-artifacts-research-file-al.md item (1), archive/.claude/memory/feedback/minting-a-cap-on-a-station-whose-prd-or-architecture-spine-i.md item (1), archive/.claude/memory/feedback/traps-met-closing-eleven-defect-stories-across-eight-station.md item (2), archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (6), archive/.claude/memory/feedback/traps-met-extending-one-declaration-across-five-stations-in.md item (3), archive/.claude/memory/feedback/traps-met-guarding-the-gitops-branch-before-any-cloud-run-20.md item (5), archive/.claude/memory/feedback/traps-met-landing-a-documentation-fix-with-two-code-stories.md item (1)

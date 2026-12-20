@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.6.2"
+
+package:
+  name: pygtrie
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ff/06/31cf0821ada10cb65be108388ddf08d6c6990af90369db26b86776c3e86c/pygtrie-2.6.2.tar.gz
+  sha256: 879264597743ef52bf80f2dff085364088c0848ae22544db95dad2bf52e06471
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - packaging
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pygtrie
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/mina86/pygtrie
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A pure Python trie data structure implementation.
+  description: |
+    A pure Python trie data structure implementation.
+
+extra:
+  recipe-maintainers:
+    - Suor
+    - shcheklein
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygtrie
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygtrie
+  cfe-purls:
+    - pkg:conda/pygtrie@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygtrie@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mina86/pygtrie
+  cfe-import-names: [pygtrie]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pygtrie-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.5.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:29:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:41:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:24:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +packaging -setuptools)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +packaging -setuptools)
+####

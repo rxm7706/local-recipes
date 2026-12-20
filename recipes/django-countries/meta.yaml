@@ -1,0 +1,47 @@
+{% set name = "django-countries" %}
+{% set version = "9.1.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/django_countries-{{ version }}.tar.gz
+  sha256: c1027417e1d1ebad5ac8fbc45a7578fc400c4fc895d6b865e001c16ba4be0939
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - uv-build >=0.9.6,<0.10.0
+    - pip
+  run:
+    - python >={{ python_min }}
+    - asgiref
+    - typing_extensions
+    - django >=3.2,<6.0
+
+test:
+  imports:
+    - django_countries
+    - django_countries.graphql
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/SmileyChris/django-countries/
+  summary: Provides a country field for Django models.
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - rxm7706

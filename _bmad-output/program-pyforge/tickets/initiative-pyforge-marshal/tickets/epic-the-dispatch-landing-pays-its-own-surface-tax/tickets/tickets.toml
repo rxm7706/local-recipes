@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 53.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatched session is told and gated like a loop session"
+description = "the session to be told it must name every governed path it changes (and cite a repo path on every deferral), and to have the S-13.7 surface guard in its own verification"
+verify = "a session that changes governed files and names them passes; one that does not fails its own verification with the guard's"
+covers = ["MARSHL-CAP-261"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "53-1-the-dispatched-session-is-told-and-gated-like-a-loop-session"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The landing reconciles from git facts and runs intake"
+description = "`dispatch_land` to name the branch's changed governed paths on the owning Spec and every co-governor from `git diff`, stamp exactly those Specs, and finalize to run intake — journaling that it had to"
+verify = "on the fixture every path is named on the right Specs and `spec-surface` is green on the merged tree; a branch sharing a Spec"
+covers = ["MARSHL-CAP-261"]
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-2-the-landing-reconciles-from-git-facts-and-runs-intake"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The supervisor entrypoint reaches the floor"
+description = "`dispatch_supervisor/__main__.py` unit-covered to the 80% floor and the exception removed"
+verify = "`pyforge-marshal-coverage-gate` reports the module ≥ 80% and its OK line names no exception for marshal; `pyforge-marshal-test` green"
+covers = ["MARSHL-CAP-264"]
+after = ["53.2"]
+hitl = false
+risk = "low"
+v6_key = "53-3-the-supervisor-entrypoint-reaches-the-floor"
+
+[[entry]]
+id = 4
+type = "story"
+title = "A dispatch landing leaves every Spec it touched stampable"
+description = "a dispatch landing to name every path it changed on every Spec that governs it, co-governors included"
+verify = "a real-git fixture where a branch changes a path governed by its own station Spec and by `spec-pyforge-core`, with core's memlog already moved by another story, lands with both Specs naming the path and both scoped stamps succeeding; the fix names the cause in the story's Auto Run Result"
+covers = ["MARSHL-CAP-261"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "53-4-a-dispatch-landing-leaves-every-spec-it-touched-stampable"

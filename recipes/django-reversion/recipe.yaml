@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-reversion
+  version: "6.5.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-reversion/django_reversion-${{ version }}.tar.gz
+  sha256: 100fa722e9bf9cb68865b678f90e5415166c3798d839e10f8fced636bf63c09d
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - babel
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django >=5.2
+
+tests:
+  - python:
+      imports:
+        - reversion
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: django-reversion is an extension to the Django web framework that provides version control for model instances.
+  description: django-reversion is an extension to the Django web framework that provides version control for model instances.
+  homepage: https://github.com/etianen/django-reversion
+  repository: https://github.com/etianen/django-reversion
+  documentation: https://django-reversion.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - elanqo
+    - cshaley
+    - sannykr
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-reversion
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-reversion
+  cfe-purls:
+    - pkg:conda/django-reversion@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-reversion@${{ version }}
+  cfe-upstream-repo: https://github.com/etianen/django-reversion
+  cfe-upstream-homepage: https://github.com/etianen/django-reversion
+  cfe-import-names: [reversion]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-reversion-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T02:38:34Z
+  cfe-generated-by-version: 8.102.2
+  cfe-generated-at-datetime: 2026-11-02T03:34:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:52:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 mason Story 25.18: canonical CFE block added by hand before refresh-wave (no-cfe-block)
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 6.3.0 -> 6.5.0
+#    # 2026-11-01 mason Story 25.18 hand steps: CFE block added; literal source.url; run django >=5.2 (feedstock); host python pin .*
+####

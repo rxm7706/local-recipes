@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.21.2"
+
+package:
+  name: jupyter-server
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyter-server/jupyter_server-${{ version }}.tar.gz
+  sha256: 25af94cf53acee1f3c604aae4a5156f1402243d19655cab197de42f6c4c71a25
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-nodejs-version
+    - hatch-jupyter-builder
+    - nodejs
+  run:
+    - python >=${{ python_min }}
+    - anyio >=3.1.0
+    - argon2-cffi >=21.1
+    - jinja2 >=3.0.3
+    - jupyter-client >=7.4.4
+    - jupyter-core !=5.0.*,>=4.12
+    - jupyter-events >=0.11.0
+    - jupyter-server-terminals >=0.4.4
+    - nbconvert >=6.4.4
+    - nbformat >=5.3.0
+    - overrides >=5.0
+    - packaging >=22.0
+    - prometheus_client >=0.9
+    - pywinpty !=3.0.4,>=2.0.1
+    - pyzmq >=24
+    - send2trash >=1.8.2
+    - terminado >=0.8.3
+    - tornado >=6.2.0
+    - traitlets >=5.6.0
+    - websocket-client >=1.7
+
+    - nbconvert-core
+tests:
+  - python:
+      imports:
+        - jupyter_server
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://jupyter-server.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications.
+  description: |
+    The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications.
+  repository: https://github.com/jupyter-server/jupyter_server
+  documentation: https://jupyter-server.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+    - maartenbreddels
+    - blink1073
+    - minrk
+    - jasongrout
+    - bollwyvl
+    - Zsailer
+    - Carreau
+    - Yann-P
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyter_server
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyter-server
+  cfe-purls:
+    - pkg:conda/jupyter_server@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyter-server@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter-server/jupyter_server
+  cfe-upstream-homepage: https://jupyter-server.readthedocs.io
+  cfe-import-names: [jupyter_server]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyter_server-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:58:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:33:48Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:23:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-jupyter-builder +nodejs -hatch-nodejs-version; run +nbconvert-core -nbconvert -pywinpty)
+####

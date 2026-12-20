@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.57.0"
+
+package:
+  name: ggshield
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/ggshield/ggshield-${{ version }}.tar.gz
+  sha256: dec40be023a1c763c4df3da274b482e2280a243e10206a7f3f068e421e6c188c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling ==1.33.0
+    - 3.10
+  run:
+    - python >=${{ python_min }}
+    - charset-normalizer ~=3.1.0
+    - click <9,>=8.1.0
+    - configupdater <4,>=3.2
+    - cryptography <51,>=43.0.1
+    - filelock >=3.19.1
+    - keyring <26,>=25.0.0
+    - marshmallow-dataclass <9,>=8.7.0
+    - marshmallow <5,>=3.18
+    - notify-py >=0.3.43
+    - oauthlib <5,>=3.2.1
+    - packaging >=22.0
+    - platformdirs ~=4.2
+    - pygitguardian ~=1.36.0
+    - pyjwt <3,>=2.13.0
+    - python-dotenv <2,>=0.21.0
+    - pyyaml <7,>=6.0.1
+    - requests <3,>=2.32.0
+    - rich ~=13.0
+    - ruamel.yaml <0.20,>=0.19
+    - sigstore <5,>=4.0.0
+    - tomli >=2.4.0
+    - tomlkit <0.16,>=0.13.3
+    - truststore >=0.10.1
+    - typing_extensions ~=4.14
+    - unearth >=0.18.2
+    - urllib3 <3,>=2.2.2
+
+tests:
+  - python:
+      imports:
+        - ggshield
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/GitGuardian/ggshield
+  license: MIT
+  license_file: LICENSE
+  summary: Detect secrets from all sources using GitGuardian's brains
+  description: |
+    Detect secrets from all sources using GitGuardian's brains
+
+extra:
+  recipe-maintainers:
+    - REPLACE_MAINTAINER
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ggshield
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ggshield
+  cfe-purls:
+    - pkg:conda/ggshield@${{ version }}?channel=conda-forge
+    - pkg:pypi/ggshield@${{ version }}
+  cfe-upstream-repo: https://github.com/GitGuardian/ggshield
+  cfe-upstream-homepage: https://github.com/GitGuardian/ggshield
+  cfe-import-names: [ggshield]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T09:43:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-15T09:43:27Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:23:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

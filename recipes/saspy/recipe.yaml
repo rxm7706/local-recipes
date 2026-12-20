@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.110.0"
+
+package:
+  name: saspy
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/1c/f2/1eae8b257f14203bc922c29c154c975895bf727a05f0b48871ee84aee616/saspy-5.110.0.tar.gz
+  sha256: 030cc3659c51e8ac1c76b2bfb409b1296bf6ae32125fbf20946c0b5f502d6e40
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - ipython
+    - pygments
+    - pandas
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - saspy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/sassoftware/saspy
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A Python interface to SAS
+  description: |
+    A Python interface to SAS
+
+extra:
+  recipe-maintainers:
+    - tomweber-sas
+    - DMcGee-SAS
+    - pecarmon-sas
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: saspy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: saspy
+  cfe-purls:
+    - pkg:conda/saspy@${{ version }}?channel=conda-forge
+    - pkg:pypi/saspy@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/sassoftware/saspy
+  cfe-import-names: [saspy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/saspy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.108.6
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T07:04:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:12:26Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:15:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel; run +ipython +pandas +pygments)
+####

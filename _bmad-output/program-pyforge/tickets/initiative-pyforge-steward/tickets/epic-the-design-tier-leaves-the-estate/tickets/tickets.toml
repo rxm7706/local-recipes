@@ -1,0 +1,39 @@
+# One [[entry]] per `### Story 152.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The deck-drift duty retires with the Design bridge"
+description = "steward to stop carrying a duty that watches files no pull writes any more"
+verify = "`steward --help` lists 30 duties without `deck-drift`, and `estate reconcile` runs only its other warn-only step"
+covers = ["STEWRD-CAP-135"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "152-1-the-deck-drift-duty-retires-with-the-design-bridge"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The herald portal's home stops asking for a deck status"
+description = "its home to render without calling `herald deck status`"
+verify = "`GET /stations/herald/` answers 200 for the `pyforge:station:herald` role and 403 without it, and renders no `herald-deck-status` section"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status"
+notes = ["needs: herald:67.3"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "The Guild environment carries the pinned Playwright headless shell herald's refresh run needs, and herald drops its unused mcp dependency"
+description = "the Guild environment to carry the headless shell `deck-trio` and `deck-export` measure in, and herald to stop declaring the MCP SDK it no longer imports"
+verify = "`deck-trio <slug> --deck` and `deck-export <slug>` under `-e pyforge-guild` find the shell and print no `derive-skipped: no chrome`"
+covers = ["STEWRD-CAP-5", "HERALD-CAP-66"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency"
+notes = ["needs: herald:67.3", "needs: herald:67.5"]

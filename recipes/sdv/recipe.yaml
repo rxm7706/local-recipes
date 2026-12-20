@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.2.0"
+
+package:
+  name: sdv
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/b5/ac/9e35eb259016ac7a166537357e00c446de47a9dc66880e384c7d5cc3a8cf/sdv-2.2.0.tar.gz
+  sha256: c41083ae198ffc686e68f23b7546015487748e76d0e14d63f26b63321ee8ce96
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pytest-runner
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - boto3 <2.0.0,>=1.28
+    - botocore <2.0.0,>=1.31
+    - cloudpickle >=2.1.0
+    - python-graphviz >=0.13.2
+    - numpy >=1.22.2
+    - pandas <3,>=1.4.0
+    - tqdm >=4.29
+    - copulas >=0.12.1
+    - ctgan >=0.11.1
+    - deepecho >=0.7.0
+    - rdt >=1.18.2
+    - sdmetrics >=0.28.1
+    - platformdirs >=4.0
+    - pyyaml >=6.0.1
+
+    - graphviz >=0.13.2
+tests:
+  - python:
+      imports:
+        - sdv
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/sdv/
+  license: BUSL-1.1
+  license_file: LICENSE
+  summary: Generate synthetic data for single table, multi table and sequential data
+  description: |
+    Generate synthetic data for single table, multi table and sequential data
+  repository: https://github.com/sdv-dev/SDV/
+
+extra:
+  recipe-maintainers:
+    - amontanez24
+    - fealho
+    - frances-h
+    - pvk-developer
+    - rwedge
+    - gsheni
+    - R-Palazzo
+    - sarahmish
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sdv
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sdv
+  cfe-purls:
+    - pkg:conda/sdv@${{ version }}?channel=conda-forge
+    - pkg:pypi/sdv@${{ version }}
+  cfe-upstream-repo: https://github.com/sdv-dev/SDV/
+  cfe-upstream-homepage: https://pypi.org/project/sdv/
+  cfe-import-names: [sdv]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sdv-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.38.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:06:54Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:17:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:06:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner -wheel)
+####

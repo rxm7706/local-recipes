@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.4.0"
+
+recipe:
+  name: contourpy
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/c/contourpy/contourpy-1.4.0.tar.gz
+  sha256: 20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1
+
+build:
+  number: 0
+  skip: match(python, "<3.11")
+
+outputs:
+  - package:
+      name: contourpy
+    build:
+      script: build.sh
+    requirements:
+      build:
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib("c") }}
+        - if: build_platform != target_platform
+          then:
+            - cross-python_${{ target_platform }}
+            - meson >=1.2.0
+            - meson-python >=0.13.1
+            - ninja
+            - pybind11 >=2.13.2,!=2.13.3
+            - python
+      host:
+        - pip
+        - meson >=1.2.0
+        - meson-python >=0.13.1
+        - ninja
+        - pkg-config
+        - pybind11 >=2.13.2,!=2.13.3
+        - python
+      run:
+        - numpy >=1.25
+        - python
+    tests:
+      - python:
+          imports:
+            - contourpy
+            - contourpy.util
+          pip_check: true
+      - script:
+          - python -c "from contourpy.util import build_config; from pprint import pprint; pprint(build_config())"
+          - python -c "import platform, sys; print(sys.version, platform.uname())"
+          - pytest -v
+        requirements:
+          run:
+            - pytest
+        files:
+          source:
+            - tests/__init__.py
+            - tests/test_minimal.py
+            - tests/util_test.py
+
+about:
+  description: |
+    ContourPy is a Python library for calculating contours of 2D quadrilateral
+    grids.  It is written in C++11 and wrapped using pybind11.
+  documentation: https://contourpy.readthedocs.io
+  homepage: https://github.com/contourpy/contourpy
+  license: BSD-3-Clause
+  license_file: LICENSE
+  repository: https://github.com/contourpy/contourpy
+  summary: Python library for calculating contours of 2D quadrilateral grids.
+
+extra:
+  recipe-maintainers:
+    - ianthomas23
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: contourpy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: contourpy
+  cfe-purls:
+    - pkg:conda/contourpy@${{ version }}?channel=conda-forge
+    - pkg:pypi/contourpy@${{ version }}
+  cfe-upstream-repo: https://github.com/contourpy/contourpy
+  cfe-upstream-homepage: https://github.com/contourpy/contourpy
+  cfe-import-names: [contourpy, contourpy.util]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/contourpy-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:12:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

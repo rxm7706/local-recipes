@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 106.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The two `mypy` lanes keep separate caches"
+description = "each environment's mypy run to read and write a cache of its own"
+verify = "each package's mypy run gets `--cache-dir <package>/.mypy_cache/<environment>`, the environment read from `PIXI_ENVIRONMENT_NAME`, else the basename of `CONDA_PREFIX`, else that of `sys.prefix`"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "106-1-the-two-mypy-lanes-keep-separate-caches"

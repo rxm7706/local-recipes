@@ -1,0 +1,189 @@
+{% set version = "1.30.0" %}
+
+{% set libs = [
+    "common", "exporter_in_memory", "exporter_ostream_metrics",
+    "exporter_ostream_span", "exporter_otlp_grpc", "exporter_otlp_grpc_client",
+    "exporter_otlp_grpc_log", "exporter_otlp_grpc_metrics", "exporter_otlp_http",
+    "exporter_otlp_http_client", "exporter_otlp_http_metric", "exporter_prometheus",
+    "exporter_zipkin_trace", "http_client_curl", "metrics", "otlp_recordable",
+    "proto", "resources", "trace", "version"
+] %}
+# not available on windows
+{% set libs = libs + ["exporter_ostream_logs", "exporter_otlp_http_log", "logs"] %}  # [not win]
+
+package:
+  name: opentelemetry-sdk
+  version: {{ version }}
+
+source:
+  - url: https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v{{ version }}.tar.gz
+    sha256: 85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f
+    patches:
+      - patches/0001-cross_compile_grpc_cpp_plugin_path.patch  # [build_platform != target_platform]
+      - patches/0002-add-missing-shared-library-dependencies.patch
+      - patches/0003-add-necessary-abseil-linkage.patch
+      - patches/0004-Define-NOMINMAX-for-Windows.patch  # [win]
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - {{ compiler('cxx') }}
+    - {{ stdlib("c") }}
+    - cmake >=3.1
+    - ninja
+    - proto-opentelemetry-proto =1.6.0
+
+    # For cross-compiling
+    - curl                    # [build_platform != target_platform]
+    - libgrpc                 # [build_platform != target_platform]
+    - libprotobuf             # [build_platform != target_platform]
+    - nlohmann_json >=3.10.5  # [build_platform != target_platform]
+    - zlib                    # [build_platform != target_platform]
+    - prometheus-cpp          # [build_platform != target_platform]
+  host:
+    - libabseil
+    - libcurl
+    - libgrpc
+    - libprotobuf
+    - nlohmann_json >=3.10.5
+    - zlib
+    - prometheus-cpp
+
+outputs:
+  - name: libopentelemetry-cpp-headers
+    script: install.sh  # [unix]
+    script: install.bat  # [win]
+    requirements:
+      build:
+        - cmake
+    test:
+      commands:
+        # headers
+        - test -d $PREFIX/include/opentelemetry                  # [unix]
+        - if not exist %LIBRARY_INC%\opentelemetry exit 1        # [win]
+
+        # absence of all libraries (static & shared)
+        {% for each_lib in libs %}
+        - test ! -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.a                # [unix]
+        - test ! -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.so               # [linux]
+        - test ! -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.dylib            # [osx]
+        - if exist %LIBRARY_BIN%\opentelemetry_{{ each_lib }}.dll exit 1         # [win]
+        - if exist %LIBRARY_LIB%\opentelemetry_{{ each_lib }}.lib exit 1         # [win]
+        {% endfor %}
+
+        # absence of CMake metadata (reserved for libopentelemetry-cpp)
+        - test ! -d $PREFIX/lib/cmake/opentelemetry-cpp          # [unix]
+        - if exist %LIBRARY_LIB%\cmake\opentelemetry-cpp exit 1  # [win]
+
+  # compatibility output for old naming convention
+  - name: cpp-opentelemetry-api
+    requirements:
+      host:
+        - {{ pin_subpackage("libopentelemetry-cpp-headers", exact=True) }}
+      run:
+        - {{ pin_subpackage("libopentelemetry-cpp-headers", exact=True) }}
+    test:
+      commands:
+        - echo "tested in other output"
+
+  - name: libopentelemetry-cpp
+    script: install.sh  # [unix]
+    script: install.bat  # [win]
+    build:
+      run_exports:
+        - {{ pin_subpackage("libopentelemetry-cpp", max_pin="x.x") }}
+    requirements:
+      build:
+        - cmake
+      host:
+        - {{ pin_subpackage("libopentelemetry-cpp-headers", exact=True) }}
+        - libabseil
+        - libcurl
+        - libgrpc
+        - libprotobuf
+        - nlohmann_json >=3.10.5
+        - zlib
+        - prometheus-cpp
+      run:
+        - {{ pin_subpackage("libopentelemetry-cpp-headers", exact=True) }}
+        - nlohmann_json
+        - prometheus-cpp
+      run_constrained:
+        # make sure we don't co-install with old version of old package name
+        - cpp-opentelemetry-sdk ={{ version }}
+
+    test:
+      commands:
+        # headers; not exhaustive, just a subset for testing
+        {% set headers = [
+            "exporters/ostream/common_utils.h", "exporters/otlp/otlp_http.h",
+            "exporters/prometheus/collector.h", "ext/http/common/url_parser.h",
+            "proto/common/v1/common.pb.h", "sdk/common/atomic_shared_ptr.h",
+            "sdk/metrics/data/point_data.h", "sdk/metrics/meter.h",
+            "sdk/resource/resource.h", "sdk/trace/sampler.h", "sdk/version/version.h"
+        ] %}
+        # not available on windows
+        {% set headers = headers + ["sdk/logs/logger.h"] %}  # [not win]
+        {% for each_header in headers %}
+        - test -f $PREFIX/include/opentelemetry/{{ each_header }} || (echo "{{ each_header }} not found" && exit 1)  # [unix]
+        - if not exist %LIBRARY_INC%\opentelemetry\{{ "\\".join(each_header.split("/")) }} exit 1                    # [win]
+        {% endfor %}
+
+        # libraries
+        {% for each_lib in libs %}
+        # shared
+        - test -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.so                 # [linux]
+        - test -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.dylib              # [osx]
+        - if not exist %LIBRARY_BIN%\opentelemetry_{{ each_lib }}.dll exit 1     # [win]
+        - if not exist %LIBRARY_LIB%\opentelemetry_{{ each_lib }}.lib exit 1     # [win]
+
+        # absence of static libraries
+        - test ! -f $PREFIX/lib/libopentelemetry_{{ each_lib }}.a                # [unix]
+        {% endfor %}
+
+        # cmake
+        - test -f ${PREFIX}/lib/cmake/opentelemetry-cpp/opentelemetry-cpp-config.cmake              # [unix]
+        - if not exist %LIBRARY_LIB%\cmake\opentelemetry-cpp\opentelemetry-cpp-config.cmake exit 1  # [win]
+
+  # compatibility output for old naming convention
+  - name: cpp-opentelemetry-sdk
+    build:
+      run_exports:
+        - {{ pin_subpackage("libopentelemetry-cpp", max_pin="x.x") }}
+    requirements:
+      host:
+        # match host deps to avoid hash collisions between wrappers
+        - libabseil
+        - libcurl
+        - libgrpc
+        - libprotobuf
+        - nlohmann_json
+        - zlib
+        - prometheus-cpp
+        - {{ pin_subpackage("libopentelemetry-cpp", exact=True) }}
+      run:
+        - {{ pin_subpackage("libopentelemetry-cpp", exact=True) }}
+    test:
+      commands:
+        - echo "tested in other output"
+about:
+  home: https://github.com/open-telemetry/opentelemetry-cpp
+  license: Apache-2.0
+  license_family: APACHE
+  license_file: LICENSE
+  summary: The OpenTelemetry C++ Client
+  description: |
+    OpenTelemetry is a collection of tools, APIs, and SDKs. Use it to
+    instrument, generate, collect, and export telemetry data (metrics,
+    logs, and traces) to help you analyze your software’s performance
+    and behavior.
+  doc_url: https://opentelemetry.io/docs/instrumentation/cpp/
+  dev_url: https://github.com/open-telemetry/opentelemetry-cpp
+
+extra:
+  recipe-maintainers:
+    - lidavidm
+    - h-vetinari
+  feedstock-name: cpp-opentelemetry-sdk

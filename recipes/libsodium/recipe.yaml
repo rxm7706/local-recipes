@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.7.4"
+
+package:
+  name: libsodium
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/l/libsodium/libsodium-2.7.4.tar.gz
+  sha256: 4365bba14f497ed31cf60f72254e7e51fd70810ddbbdd49450aa76a4dedaa8de
+  # patches:
+    # to regen stable branch patch list, see stable-patches/README.md
+
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: unix
+      then:
+        - libtool
+        - make
+  run_exports:
+    - ${{ pin_subpackage("libsodium", upper_bound="x.x.x") }}
+
+tests:
+  - package_contents:
+      lib:
+        - if: unix
+          then: sodium
+        - if: win
+          then: libsodium
+      include:
+        - sodium.h
+        - sodium/version.h
+      files:
+        not_exists:
+          - if: unix
+            then:
+              - lib/libsodium.a
+          - if: win
+            then:
+              - Library/lib/libsodium_static.lib
+  - script:
+      - if: unix
+        then:
+          - cmake -S test -B test/build $CMAKE_ARGS
+        else:
+          - cmake -G Ninja -S test -B test/build %CMAKE_ARGS%
+      - cmake --build test/build
+      - ctest --test-dir test/build --output-on-failure
+    files:
+      recipe:
+        - test/
+    requirements:
+      run:
+        - cmake
+        - ${{ compiler("c") }}
+        - ${{ stdlib("c") }}
+        - if: unix
+          then:
+            - make
+          else:
+            - ninja
+
+about:
+  license: ISC
+  license_file: LICENSE
+  summary: A modern and easy-to-use crypto library
+  description: |
+    Sodium is a new, easy-to-use software library for encryption, decryption,
+    signatures, password hashing and more. It is a portable, cross-compilable,
+    installable, packageable fork of NaCl, with a compatible API, and an
+    extended API to improve usability even further. Its goal is to provide all
+    of the core operations needed to build higher-level cryptographic tools.
+  homepage: https://libsodium.org
+  repository: https://github.com/jedisct1/libsodium
+  documentation: https://download.libsodium.org/doc
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - minrk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libsodium
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libsodium
+  cfe-purls:
+    - pkg:conda/libsodium@${{ version }}?channel=conda-forge
+    - pkg:pypi/libsodium@${{ version }}
+  cfe-upstream-repo: https://github.com/jedisct1/libsodium
+  cfe-upstream-homepage: https://libsodium.org
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libsodium-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:31Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

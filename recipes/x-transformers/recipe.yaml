@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "1.42.11"
+
+package:
+  name: x-transformers
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/x/x-transformers/x_transformers-${{ version }}.tar.gz
+  sha256: eb342ffc5b86193354f27dcdbfd3e13746dd102bf5ddffa21f3286fdc07bde0e
+
+build:
+  noarch: python
+  number: 1
+  script: python -m pip install . -vv --no-deps --no-build-isolation 
+
+
+requirements:
+  host:
+    - pip
+    - pytest-runner
+    - python ${{ python_min }}.*
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - pytorch >=2.0.0
+    - einx >=0.3.0
+    - einops >=0.8.0
+    - packaging >=21.0.0
+
+tests:
+  - script:
+      - pytest -vvv tests
+    requirements:
+      run:
+        - pytest
+        - python ${{ python_min }}.*
+    files:
+      source:
+        - tests/
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - x_transformers
+
+about:
+  homepage: https://github.com/lucidrains/x-transformers
+  license: MIT
+  license_file: LICENSE
+  summary: A concise but complete full-attention transformer with a set of promising experimental features from various papers
+  description: |
+    A concise but fully-featured transformer, complete with a set of promising experimental features from various papers.
+  documentation: https://github.com/lucidrains/x-transformers?tab=readme-ov-file#usage
+
+extra:
+  recipe-maintainers:
+    - iamthebot
+    - lucidrains
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: x-transformers
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: x-transformers
+  cfe-purls:
+    - pkg:conda/x-transformers@${{ version }}?channel=conda-forge
+    - pkg:pypi/x-transformers@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/lucidrains/x-transformers
+  cfe-import-names: [x_transformers]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

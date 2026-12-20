@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.91"
+
+package:
+  name: inkscape
+  version: ${{ version }}
+
+source:  # [win]
+  url: ${{ 'https://inkscape.org/en/gallery/item/3932/Inkscape-0.91-1-win32.7z' if win32 else 'https://inkscape.org/en/gallery/item/3938/Inkscape-${{ version }}-1-win64.7z' if win64 else '' }}
+  file_name: ${{ 'Inkscape-${{ version }}-1.7z' if win else '' }}
+  sha1: ${{ '28250e737449df653a8cc853f1a4d8207183c4a4' if win32 else '724707f66aa48be0a5746d71da5bf328cb2745bf' if win64 else '' }}
+
+build:
+  number: 0
+  skip: not win
+
+requirements:
+  build:
+    - 7za
+
+tests:
+  - script:
+      - inkscape --help
+
+about:
+  license: GPL 2, LGPL 2
+  summary: vector graphics editor (repackaged)
+  homepage: https://inkscape.org
+
+extra:
+  recipe-maintainers:
+    - janschulz
+    - jschueller
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: inkscape
+  cfe-upstream-registry: generic
+  cfe-upstream-name: inkscape
+  cfe-purls:
+    - pkg:conda/inkscape@${{ version }}?channel=conda-forge
+    - pkg:generic/inkscape@${{ version }}
+  cfe-upstream-repo: https://inkscape.org
+  cfe-upstream-homepage: https://inkscape.org
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

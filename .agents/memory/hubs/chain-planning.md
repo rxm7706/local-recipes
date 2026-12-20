@@ -1,0 +1,39 @@
+# Chain and planning detectors
+
+Read when: writing a memlog line, changing an initiative ticket's requirement lines, or minting a CAP, Epic or Story.
+
+## Entries
+
+- [a-what-still-needs-decomposing-sweep-cannot-trust-the-planni](../feedback/a-what-still-needs-decomposing-sweep-cannot-trust-the-planni.md) — Find undecomposed Dream seeds by grep, not by the planning detectors; check dispatchability with drain --plan
+- [check-origin-main-s-highest-epic-number-on-the-owning-statio](../feedback/check-origin-main-s-highest-epic-number-on-the-owning-statio.md) — Check origin/main's highest epic number on the station before minting an Epic and before each merge of main
+- [regenerate-the-tea-matrix-after-each-story-edit](../feedback/regenerate-the-tea-matrix-after-each-story-edit.md) — After minting a Story or editing a story spec, run scripts/bmad_tea_playwright.py --project pyforge-<station>
+- [agents-record-memlog-entries-as-their-own](../feedback/agents-record-memlog-entries-as-their-own.md) — Record a memlog entry as the agent's own and quote the operator's ruling in its text; an agent's --by user is refused
+- [double-apostrophes-in-single-quoted-yaml-titles](../feedback/double-apostrophes-in-single-quoted-yaml-titles.md) — Double an apostrophe inside a single-quoted story-spec YAML title; flag-gate misreports the invalid YAML
+- [a-pyproject-edit-needs-a-station-retro](../feedback/a-pyproject-edit-needs-a-station-retro.md) — Budget a station retro whenever a package pyproject.toml moves; chain-currency dates the code stage by it
+- [grep-the-chain-for-every-renamed-literal](../feedback/grep-the-chain-for-every-renamed-literal.md) — Before claiming no capability text moves, grep the initiative ticket, the PRD and the spine for every renamed literal
+- [keep-chain-keys-out-of-the-feed-until-the-chain-merges](../feedback/keep-chain-keys-out-of-the-feed-until-the-chain-merges.md) — Keep a chain's new story keys out of the Tier-3 feed until the chain PR merges
+- [verify-the-detector-not-just-the-artifact](../feedback/verify-the-detector-not-just-the-artifact.md) — A detector's output is a claim, not evidence; when it contradicts a hand-grounded doc, check the detector first
+- [a-fix-forward-story-joins-its-done-epic](../feedback/a-fix-forward-story-joins-its-done-epic.md) — Add a fix-forward Story to the epic it belongs to even when that epic is done; never default to a new epic
+- [chain-currency-cost-is-stages-not-diff-size](../feedback/chain-currency-cost-is-stages-not-diff-size.md) — Price a change that touches many stations by the chain stages it dates forward per station, not by its diff size
+- [deferred-work-promote-verbatim-id-needs-rename](../feedback/deferred-work-promote-verbatim-id-needs-rename.md) — Hand-promote a Tier-3 entry with a generic DW-<n> id under a station-scoped id; deferred_work_promote keeps it as is
+- [dream-trim-waits-for-spec](../feedback/dream-trim-waits-for-spec.md) — Before trimming a planning doc flagged too long, read its own Realization log; trim a Dream only after its Spec exists
+- [estate-env-capabilities-belong-to-steward](../feedback/estate-env-capabilities-belong-to-steward.md) — Route a capability on the estate's pixi.toml, environments or libraries whole to Steward; never split it
+- [folded-dream-paragraphs-stay-verbatim](../feedback/folded-dream-paragraphs-stay-verbatim.md) — Never edit a folded Dream section in place; amend it with a separate dated addendum paragraph after the block
+- [historical-prose-keeps-original-names](../feedback/historical-prose-keeps-original-names.md) — On a rename or delete, repoint every live pointer but leave dated records naming the old artifact as written
+- [mint-a-dw-id-before-naming-it-in-the-ledger](../feedback/mint-a-dw-id-before-naming-it-in-the-ledger.md) — Run deferred-work intake before writing a new DW id anywhere in the ledger; any DW- token there counts as taken
+- [parallel-mint-agents-brief](../feedback/parallel-mint-agents-brief.md) — A parallel chain-mint brief pre-assigns CAP and Epic numbers, an owner per shared file and each shared helper's home
+- [verify-bmad-ownership-against-current-docs](../feedback/verify-bmad-ownership-against-current-docs.md) — Before moving a BMAD artifact that looks misfiled, check the current Dream, Spec and script docs; frontmatter goes stale
+- [a-story-spec-s-deferred-entry-fails-detectors-ci-s-deferred](../feedback/a-story-spec-s-deferred-entry-fails-detectors-ci-s-deferred.md) — Ingest a story spec's deferred entry with deferred_work_intake --fix; editing its summary orphans the twin
+- [when-an-amendment-changes-a-story-s-scope-change-its-title-i](../feedback/when-an-amendment-changes-a-story-s-scope-change-its-title-i.md) — Retitle a story without re-keying it; its entry id and plan file name may keep the minted slug
+- [a-memlog-event-line-that-begins-surface-reconcile-or-story-n](../feedback/a-memlog-event-line-that-begins-surface-reconcile-or-story-n.md) — Word bookkeeping memlog lines 'Surface reconcile'; any other line is a decision the ticket must carry
+- [a-memlog-decision-line-tells-scribe-s-meta-test-test-spec-no](../feedback/a-memlog-decision-line-tells-scribe-s-meta-test-test-spec-no.md) — Record a release of blocked Stories on a memlog as an (event) Surface reconcile line, never a (decision) line
+- [operator-ruling-dl-2026-12-18-a-requirement-line-derived-fro](../feedback/operator-ruling-dl-2026-12-18-a-requirement-line-derived-fro.md) — Rewrite a PRD-derived requirement line as one EARS clause; the PRD's FR-n keeps the detail
+- [a-parked-or-dropped-line-in-a-ticket-s-notes-with-each-id-wr](../feedback/a-parked-or-dropped-line-in-a-ticket-s-notes-with-each-id-wr.md) — Park or drop an uncovered id with a Notes line naming each id; ticket-trace and chain-completeness both accept it
+- [operator-ruling-dm-2026-12-18-under-bmad-v7-a-capability-lin](../feedback/operator-ruling-dm-2026-12-18-under-bmad-v7-a-capability-lin.md) — Move a capability line's former text verbatim into its capabilities companion; keep the line one intent clause
+- [doctor-s-bmad-output-hygiene-warns-stale-dream-status-when-a](../feedback/doctor-s-bmad-output-hygiene-warns-stale-dream-status-when-a.md) — Before flipping a Dream to realized, run status-body-consistency: no progress or promissory phrase may stay
+- [pyforge-steward-cutover-plan-append-writes-each-new-capabili](../feedback/pyforge-steward-cutover-plan-append-writes-each-new-capabili.md) — After cutover plan --append, set each new row's mode until --check exits 0; steward's live test fails defaulted rows
+- [edit-planning-text-plans-tickets-ledgers-dream-addenda-with](../feedback/edit-planning-text-plans-tickets-ledgers-dream-addenda-with.md) — Edit planning text with an anchored script: each old text must occur exactly once, or nothing changes
+- [in-an-initiative-s-capabilities-companion-keep-each-capabili](../feedback/in-an-initiative-s-capabilities-companion-keep-each-capabili.md) — In a capabilities companion keep each CAP's text under its own ## heading with no deeper heading inside
+- [accept-a-fold-a-renumbering-or-any-mechanical-rewrite-by-rea](../feedback/accept-a-fold-a-renumbering-or-any-mechanical-rewrite-by-rea.md) — Accept a fold, renumbering or mechanical rewrite by reading a sample of changed tokens against their targets
+- [a-story-spec-that-carries-a-flag-block-must-name-its-test-fi](../feedback/a-story-spec-that-carries-a-flag-block-must-name-its-test-fi.md) — Name a flagged story's Verification test files from the repo root; run flag_gate_check --spec once it reaches built
+- [a-pr-from-a-parallel-agent-that-adds-a-station-capability-mu](../feedback/a-pr-from-a-parallel-agent-that-adds-a-station-capability-mu.md) — A PR that adds a station capability carries the whole Dream-to-code chain before it merges

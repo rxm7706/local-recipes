@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  # pyproject.toml declares 0.1.0 with no corresponding git tag, so this is a
+  # pre-release snapshot.
+  version: "0.1.0.dev0"
+  commit: "6868817518876de8fd170c6a8354daca273b6191"
+
+package:
+  name: harness2
+  version: ${{ version }}
+
+source:
+  url: https://github.com/google-research/harness2/archive/${{ commit }}.tar.gz
+  sha256: cac34a788b36bda093b86499ece65bd6333e27cea189b6d954a415432295d603
+  patches:
+    - patches/0001-harness2-vendored-dirs-from-sys-prefix.patch
+    - patches/0002-remove-python-ceiling.patch
+
+build:
+  number: 0
+  noarch: python
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+    - wheel
+  run:
+    - python ${{ python_min }}.*
+    - git
+    - coreutils
+    # Upstream only declares POSIX support (pyproject.toml
+    # classifiers list "Operating System :: POSIX" alone);
+    # restrict via the __unix virtual package instead.
+    # https://conda-forge.org/docs/how-to/advanced/noarch/#noarch-packages-with-os-specific-dependencies
+    - __unix
+
+tests:
+  - python:
+      imports:
+        - harness2
+      pip_check: true
+  - script:
+      - harness2 --help
+      - harness2-judge --help
+      - harness2-report --help
+      - harness2-setup --help
+      - harness2-check --help
+      - harness2-demo --help
+      - harness2-bridge --help
+      - python -c "import harness2.install as i; m = i.missing_runners(); assert m == '', m"
+  - script:
+      - cd tests
+      - python -m unittest discover -v
+    files:
+      source:
+        - harness2/
+        - third_party/
+        - dependencies/
+        - tests/
+        - scripts/
+        - pyproject.toml
+        - README.md
+        - .env.example
+
+about:
+  homepage: https://github.com/google-research/harness2
+  repository: https://github.com/google-research/harness2
+  documentation: https://github.com/google-research/harness2#readme
+  summary: Harness², recursive agent harnessing for an open world
+  description: |
+    Harness² is a plug-and-play framework for recursive agent harnessing: it
+    refines the execution harness around a fixed-weight model (prompts,
+    tools, memory, skills, orchestration) through a contrastive
+    Propose-Probe-Compose step at the task level, and carries adopted
+    harnesses and evidence-supported lessons forward through a persistent
+    improvement harness across tasks. Upstream reports gains from a single
+    Harness² step across three professional benchmarks (JobBench, LAB, and
+    WorkBuddy-Bench) and four model-harness configurations.
+
+    This package installs the `harness2` library and its CLI: `harness2`
+    (run a sweep), `harness2-setup`, `harness2-check`, `harness2-demo`,
+    `harness2-report`, `harness2-judge`, and `harness2-bridge`.
+    `harness2-setup <bench>` additionally needs the benchmark runner
+    overlays and compatibility patches upstream ships under `third_party/`;
+    this package vendors that directory and points `harness2-setup` at it
+    automatically (see the design note in this recipe), so it works without
+    a separate checkout of the harness2 repository. Actually running a
+    benchmark still requires `harness2-setup <bench>` to clone its external
+    dependencies (job-bench-eval, harvey-labs, workbuddy-bench, OpenCode,
+    and optionally Codex) and an executor CLI (OpenCode or Codex) on PATH;
+    see `third_party/README.md` and `dependencies/PINNED.md` in the
+    upstream repository for what each benchmark pulls in.
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - third_party/jb_runner/LICENSE
+    - third_party/lab_runner/LICENSE
+    - third_party/wb_runner/LICENSE
+    - third_party/licenses/
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: harness2
+  cfe-upstream-registry: github
+  cfe-upstream-name: harness2
+  cfe-purls:
+    - pkg:conda/harness2@${{ version }}?channel=conda-forge
+    - pkg:github/harness2@${{ version }}
+  cfe-upstream-repo: https://github.com/google-research/harness2
+  cfe-upstream-homepage: https://github.com/google-research/harness2
+  cfe-import-names: [harness2]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-16T17:23:53Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

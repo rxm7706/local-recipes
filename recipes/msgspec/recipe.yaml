@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: msgspec
+  version: "0.23.0"
+
+recipe:
+  name: ${{ name|lower }}-split
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: a0d57d3ca7734542eb6861e72d974ab051e6cf73ea6b01b263f77170593362be
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: msgspec
+      version: ${{ version }}
+    build:
+      skip: match(python, "<3.8")
+      script: python -m pip install . -vv
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then: python
+        - if: build_platform != target_platform
+          then: cross-python_${{ target_platform }}
+        - ${{ compiler('c') }}
+        - ${{ stdlib("c") }}
+      host:
+        - python
+        - setuptools >=80
+        - setuptools-scm >=8
+        - pip
+      run:
+        - python
+    tests:
+      - python:
+          imports:
+            - msgspec
+          pip_check: true
+      - requirements:
+          run:
+            - pip
+            - python
+        script:
+          - python -c "from importlib.metadata import version; print(version('${{ name }}'))"
+          - python -c "from importlib.metadata import version; assert '${{ version }}' == version('${{ name }}')"
+  - package:
+      name: msgspec-yaml
+      version: ${{ version }}
+    requirements:
+      run:
+        - ${{ pin_subpackage(name) }}
+        - pyyaml
+    tests:
+      - python:
+          imports:
+            - msgspec
+          pip_check: false
+  - package:
+      name: msgspec-toml
+      version: ${{ version }}
+    requirements:
+      run:
+        - ${{ pin_subpackage(name) }}
+        - if: match(python, "<3.11")
+          then: tomli
+        - tomli-w
+    tests:
+      - python:
+          imports:
+            - msgspec
+          pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: |
+    A fast serialization and validation library, with builtin support for JSON,
+    MessagePack, YAML, and TOML.
+  description: |
+    `msgspec` is a fast serialization and validation library for Python,
+    supporting JSON, MessagePack, YAML, and TOML. It integrates well with
+    Python's type annotations, providing ergonomic (and performant!) schema
+    validation.
+  homepage: https://jcristharif.com/msgspec/
+  repository: https://github.com/jcrist/msgspec
+  documentation: https://jcristharif.com/msgspec/
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - jcrist
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: msgspec
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: msgspec
+  cfe-purls:
+    - pkg:conda/msgspec@${{ version }}?channel=conda-forge
+    - pkg:pypi/msgspec@${{ version }}
+  cfe-upstream-repo: https://github.com/jcrist/msgspec
+  cfe-upstream-homepage: https://jcristharif.com/msgspec/
+  cfe-import-names: [msgspec]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/msgspec-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-17T04:27:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

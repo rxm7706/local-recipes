@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Injectable AQL adapter (CAP-1)"
+description = "it resolves virtual-repo topology to the backing repositories and"
+verify = "it resolves virtual-repo topology to the backing repositories and"
+covers = ["ATLAS-CAP-32"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-injectable-aql-adapter-cap-1"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Identity join and internal flag (CAP-2, CAP-3)"
+description = "the public package"
+verify = "the public package"
+covers = ["ATLAS-CAP-33", "ATLAS-CAP-34"]
+after = ["15.1"]
+hitl = false
+risk = "low"
+v6_key = "14-2-identity-join-and-internal-flag-cap-2-cap-3"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Kedro pipeline surfacing (CAP-4)"
+description = "its rows land in the"
+verify = "its rows land in the"
+covers = []
+after = ["15.2"]
+hitl = false
+risk = "low"
+v6_key = "14-3-kedro-pipeline-surfacing-cap-4"

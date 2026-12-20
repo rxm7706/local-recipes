@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.53.0"
+
+package:
+  name: libuv
+  version: ${{ version }}
+
+source:
+  url: https://github.com/libuv/libuv/archive/v${{ version }}.tar.gz
+  sha256: 279f3f67a24bb9921fe999ca6cd5e332fade8d515873ef9ba054b70e70a31d9e
+  patches:
+    # linux.c:1638:21: error: 'CLOCK_BOOTTIME' undeclared
+    - boottime.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - if: unix
+      then:
+        - automake
+        - autoconf
+        - libtool
+        - make
+        - sed
+        - cmake-no-system
+        - ninja
+  run_exports:
+    - ${{ pin_subpackage('libuv', upper_bound='x') }}
+
+tests:
+  - package_contents:
+      include:
+        - uv.h
+      lib:
+        - uv
+      files:
+        exists:
+          - if: osx
+            then: lib/libuv.1.dylib
+          - if: linux
+            then: lib/libuv.so.1
+          - if: win
+            then:
+              - Library/lib/pkgconfig/libuv.pc
+              - Library/lib/uv.lib
+            else: lib/pkgconfig/libuv.pc
+        not_exists:
+          - lib/libuv.a
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Cross-platform asynchronous I/O
+  description: |
+    libuv is a multi-platform support library with a focus on asynchronous I/O.
+    It was primarily developed for use by Node.js, but it's also used by Luvit,
+    Julia, pyuv, and others.
+  homepage: http://libuv.org/
+  repository: https://github.com/libuv/libuv
+  documentation: http://docs.libuv.org/
+
+extra:
+  recipe-maintainers:
+    - jjerphan
+    - frol
+    - mariusvniekerk
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libuv
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libuv
+  cfe-purls:
+    - pkg:conda/libuv@${{ version }}?channel=conda-forge
+    - pkg:pypi/libuv@${{ version }}
+  cfe-upstream-repo: http://libuv.org/
+  cfe-upstream-homepage: http://libuv.org/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libuv-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T02:59:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:59:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

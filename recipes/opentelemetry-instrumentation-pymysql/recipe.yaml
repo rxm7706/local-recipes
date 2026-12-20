@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-instrumentation-pymysql
+  version: "0.67b1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/opentelemetry_instrumentation_pymysql-${{ version }}.tar.gz
+  sha256: 30954a544ad3f161dab366319c5f3f2ec981f3b875aa3b3c2157e5dcac77d9a7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation-dbapi ==0.67b1
+    - opentelemetry-instrumentation ==0.67b1
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.37b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.38b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.39b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.40b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.41b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.42b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.43b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - opentelemetry-test-utils ==0.44b0
+    # - opentelemetry-instrumentation-pymysql
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+    # - pymysql <2
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.instrumentation
+      pip_check: true
+      python_version: ${{ python_min }}.*
+
+about:
+  summary: OpenTelemetry PyMySQL instrumentation
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-pymysql
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opentelemetry-instrumentation-pymysql
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opentelemetry-instrumentation-pymysql
+  cfe-purls:
+    - pkg:conda/opentelemetry-instrumentation-pymysql@${{ version }}?channel=conda-forge
+    - pkg:pypi/opentelemetry-instrumentation-pymysql@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-pymysql
+  cfe-import-names: [opentelemetry, opentelemetry.instrumentation]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:35Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:35Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: DoubleMetaphone
+  version: "1.2"
+  md5: 7c807bacfca8f5168adb28e68299b720
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | lower }}-${{ version }}.tar.gz
+  md5: ${{ md5 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 1
+  skip: win and match(python, ">=3,<4")
+  script: python setup.py install --single-version-externally-managed --record record.txt
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - setuptools
+    - cython
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - doublemetaphone
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python wrapper for C++ Double Metaphone
+  homepage: https://github.com/datamade/doublemetaphone
+  repository: https://github.com/datamade/doublemetaphone
+
+extra:
+  recipe-maintainers:
+    - proinsias
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: doublemetaphone
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: doublemetaphone
+  cfe-purls:
+    - pkg:conda/doublemetaphone@${{ version }}?channel=conda-forge
+    - pkg:pypi/doublemetaphone@${{ version }}
+  cfe-upstream-repo: https://github.com/datamade/doublemetaphone
+  cfe-upstream-homepage: https://github.com/datamade/doublemetaphone
+  cfe-import-names: [doublemetaphone]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

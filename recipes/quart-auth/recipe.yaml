@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.0"
+
+package:
+  name: quart-auth
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/81/7d/85fd311098ad8797b95980afe635b9705ddd499442951f5cc03227af0f19/quart_auth-0.12.0.tar.gz
+  sha256: 245e0e52417f29a344cbbd59028b0728a43c035b0795eeab08acb1e84ae1e728
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - pdm-backend
+  run:
+    - python >=${{ python_min }}
+    - quart >=0.18
+
+tests:
+  - python:
+      imports:
+        - quart_auth
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/quart-auth/
+  license: MIT
+  license_file: LICENSE
+  summary: A Quart extension to provide secure cookie authentication
+  description: |
+    A Quart extension to provide secure cookie authentication
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: quart-auth
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: quart-auth
+  cfe-purls:
+    - pkg:conda/quart-auth@${{ version }}?channel=conda-forge
+    - pkg:pypi/quart-auth@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/quart-auth/
+  cfe-upstream-homepage: https://pypi.org/project/quart-auth/
+  cfe-import-names: [quart_auth]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:37:05Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T22:55:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:48:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -typing-extensions)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run -typing-extensions)
+####

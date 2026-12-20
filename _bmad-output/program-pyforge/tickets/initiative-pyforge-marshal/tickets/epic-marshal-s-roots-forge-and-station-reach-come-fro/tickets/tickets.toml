@@ -1,0 +1,50 @@
+# One [[entry]] per `### Story 115.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal finds the checkout and the loop home through its guarded roots, and the guard that says so can fire"
+description = "the landing loaders and `marshal watch` to find the checkout and the loop home through marshal's guarded roots, and the loop-home guard to be able to fire"
+verify = "no bare parent index remains in the two landing modules; outside a checkout the land loaders are absent (MRS-LAND-011) and the deploy loader's error folds into MRS-DEPLOY-027; the guard rejects its untagged fixture and passes the tagged, docstring and `help=` forms; `watch` honours the override"
+covers = ["MARSHL-REQ-158", "MARSHL-REQ-249"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "115-1-marshal-finds-the-checkout-and-the-loop-home-through-its-guarded-roots-and-the-guard-that-says-so-can-fire"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A landing reaches the spec-surface verdict through Doctor's command, never an import"
+description = "to read the spec-surface verdict from Doctor's own command in the worktree I am landing"
+verify = "stdout that parses as a JSON list is the verdict whether Doctor exits 0 or 2; a launch failure, a timeout, another exit code or stdout that is not a JSON list is unavailable: MRS-DISP-047 (warn, no refusal) on the first read and MRS-DISP-048 (refuse) on a re-read"
+covers = ["MARSHL-REQ-248"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "115-2-a-landing-reaches-the-spec-surface-verdict-through-doctor-s-command-never-an-import"
+
+[[entry]]
+id = 3
+type = "story"
+title = "marshal-mcp registers every tool it lists, and a seed failure exits with the code its taxonomy documents"
+description = "the server to register every tool it lists and a seed failure to reach the shell with the code its taxonomy documents"
+verify = "the registered names equal `TOOL_SPECS` and the test's two mutations fail it, push and retire refuse with the flag off, a schema-breaking state file exits 5 and a broken packaged manifest exits 10 through `main`, and a non-seed handler that returns 5 still exits 2"
+covers = ["MARSHL-REQ-148", "MARSHL-REQ-177"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "115-3-marshal-mcp-registers-every-tool-it-lists-and-a-seed-failure-exits-with-the-code-its-taxonomy-documents"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Marshal's forge repository is the root of record's"
+description = "marshal's forge repository read from core's root-of-record function at each use"
+verify = "no repository slug remains in marshal source; `local-recipes` gives the local-recipes slug, `foundry` gives the seam's foundry slug, and no flag tree gives the default; a malformed tree reports MRS-DISP-018 (dispatch land), MRS-DEPLOY-014 (land, `deploy batch-pr`) or MRS-WATCH-004 (watch), and `core/findings.py` does not move"
+covers = ["CUTOVR-CAP-8", "CORE-CAP-13", "MARSHL-REQ-60"]
+after = ["115.1", "115.2"]
+hitl = false
+risk = "low"
+v6_key = "115-4-marshal-s-forge-repository-is-the-root-of-record-s"
+notes = ["waited on 117.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11639); kept as a note by ruling (dr)"]

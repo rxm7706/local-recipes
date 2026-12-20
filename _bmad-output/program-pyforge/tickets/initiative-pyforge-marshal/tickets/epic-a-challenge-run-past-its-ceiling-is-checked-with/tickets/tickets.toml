@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 119.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A challenge run past its ceiling is checked without a race"
+description = "the test waits a bounded time for the pid file, checks that a session which wrote it is dead, and counts a session that never wrote it as killed before its first line"
+verify = "the test passes under load as it does alone, a session that outlives its ceiling still fails it, and no other test changes"
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "119-1-a-challenge-run-past-its-ceiling-is-checked-without-a-race"

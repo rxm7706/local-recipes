@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every warden PRD FR arrow names the Spec capability that realizes it"
+description = "every FR arrow to name the capability the Spec actually carries"
+verify = "each of the six bullets carries the arrow in the spec-pyforge-warden memlog's 2026-10-25 table as amended after review, and every cited CAP exists"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-every-warden-prd-fr-arrow-names-the-spec-capability-that-realizes-it"

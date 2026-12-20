@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 28.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "PostgreSQL driver behind the existing port"
+description = "the graph store on PostgreSQL/pgvector with a local path remaining"
+verify = "it passes against both the durable driver and the local path"
+covers = ["STEWRD-REQ-35", "UNIFY-CAP-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "28-1-postgresql-driver-behind-the-existing-port"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Semantic recall"
+description = "recall that matches meaning, not only tokens"
+verify = "it returns that target"
+covers = ["STEWRD-REQ-36", "UNIFY-CAP-14"]
+after = ["28.1"]
+hitl = false
+risk = "low"
+v6_key = "28-2-semantic-recall"

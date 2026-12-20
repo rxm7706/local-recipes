@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.2.0"
+
+package:
+  name: python-toon
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-toon/python_toon-${{ version }}.tar.gz
+  sha256: 1b9fcb3fa225cb7973a2637834de08a26236013ab04da0cf80c4af73e141ccf2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - toon
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/xaviviro/python-toon
+  license: MIT
+  license_file: LICENSE
+  summary: TOON (Token-Oriented Object Notation) encoder/decoder for Python - Bidirectional JSON-to-TOON converter optimized for LLMs
+  description: |
+    TOON (Token-Oriented Object Notation) encoder/decoder for Python - Bidirectional JSON-to-TOON converter optimized for LLMs
+  repository: https://github.com/xaviviro/python-toon
+  documentation: https://github.com/toon-format/spec
+
+extra:
+  recipe-maintainers:
+    - moritzwilksch
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-toon
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-toon
+  cfe-purls:
+    - pkg:conda/python-toon@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-toon@${{ version }}
+  cfe-upstream-repo: https://github.com/xaviviro/python-toon
+  cfe-upstream-homepage: https://github.com/xaviviro/python-toon
+  cfe-import-names: [toon]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-toon-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T06:28:37Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:55:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:29:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 0.1.3 -> 0.2.0; maintainers added: rxm7706
+####

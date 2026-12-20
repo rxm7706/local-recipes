@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 101.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The landing line lists every surface the CI master switch pauses"
+description = "the landing record and its PR-body line to name every surface the master paused, read from steward's `paused_by_master`"
+verify = "`ci_pauses_at_merge.surfaces` and the `CI paused at merge:` line name `master:PAUSE_ALL_CI` and every row whose `paused_by_master` is the JSON boolean `true`, except a row declared `opt-in-off` whose own switch is not `true`; every row Story 100.1's rule lists stays listed, sorted and once; an envelope with no `paused_by_master` gives exactly 100.1's list"
+covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses"

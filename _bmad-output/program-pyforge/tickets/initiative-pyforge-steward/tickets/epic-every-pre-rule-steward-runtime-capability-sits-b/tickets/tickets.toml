@@ -1,0 +1,109 @@
+# One [[entry]] per `### Story 114.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`steward budget`: a declared ceiling and an honest spend signal sits behind a kill switch"
+description = "spec-pyforge-steward CAP-4 (`steward budget`: a declared ceiling and an honest spend signal) behind one flag that defaults ON"
+verify = "`pyforge.steward.budget` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward budget` through `pyforge.core.flags`; OFF: `steward budget` is listed disabled and refuses with usage code 2"
+covers = ["STEWRD-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-1-steward-budget-a-declared-ceiling-and-an-honest-spend-signal-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Frame draft re-grounding: the estate claims conformance the way the draft now asks sits behind a kill switch"
+description = "spec-pyforge-steward CAP-6 (Frame draft re-grounding: the estate claims conformance the way the draft now asks) behind one flag that defaults ON"
+verify = "`pyforge.steward.frame_upstream_check` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `python -m pyforge.steward.frames --upstream-check` (the `frame-upstream-check` task) through `pyforge.core.flags`; OFF: the opt-in upstream check refuses with usage code 2 and names the flag; `frame-preflight` is untouched"
+covers = ["STEWRD-CAP-6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-2-frame-draft-re-grounding-the-estate-claims-conformance-the-way-the-draft-now-asks-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`workspace clean` removes merged worktrees, archived rather than deleted sits behind a kill switch"
+description = "spec-pyforge-steward CAP-107 (`workspace clean` removes merged worktrees, archived rather than deleted) behind one flag that defaults ON"
+verify = "`pyforge.steward.workspace_clean` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward workspace clean` through `pyforge.core.flags`; OFF: `steward workspace clean` is listed disabled and refuses with usage code 2"
+covers = ["STEWRD-CAP-107"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-3-workspace-clean-removes-merged-worktrees-archived-rather-than-deleted-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 4
+type = "story"
+title = "only the worktrees it created; Marshal's loop-homes stay invisible sits behind a kill switch"
+description = "spec-pyforge-steward CAP-108 (only the worktrees it created; Marshal's loop-homes stay invisible) behind one flag that defaults ON"
+verify = "`pyforge.steward.workspace_own_worktrees_only` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward workspace clean` through `pyforge.core.flags`; OFF: `steward workspace clean` refuses with usage code 2; a loop home is never touched"
+covers = ["STEWRD-CAP-108"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-4-only-the-worktrees-it-created-marshal-s-loop-homes-stay-invisible-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 5
+type = "story"
+title = "the deployment perimeter ships with the pattern sits behind a kill switch"
+description = "spec-pyforge-steward CAP-114 (the deployment perimeter ships with the pattern) behind one flag that defaults ON"
+verify = "`pyforge.steward.deploy_perimeter` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward deploy perimeter` through `pyforge.core.flags`; OFF: `steward deploy perimeter` is listed disabled and refuses with usage code 2"
+covers = ["STEWRD-CAP-114"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-5-the-deployment-perimeter-ships-with-the-pattern-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 6
+type = "story"
+title = "the pre-commit set: attribution lines and un-preflighted pushes are refused by hooks, not prose sits behind a kill switch"
+description = "spec-pyforge-steward CAP-154 (the pre-commit set: attribution lines and un-preflighted pushes are refused by hooks, not prose) behind one flag that defaults ON"
+verify = "`pyforge.steward.setup_hooks` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward setup` through `pyforge.core.flags`; OFF: `steward setup` refuses with usage code 2; a machine is never bootstrapped with fewer hooks"
+covers = ["STEWRD-CAP-154"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-6-the-pre-commit-set-attribution-lines-and-un-preflighted-pushes-are-refused-by-hooks-not-prose-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 7
+type = "story"
+title = "steward reads `origin/main` and its own branches by their full refs sits behind a kill switch"
+description = "spec-pyforge-steward CAP-158 (steward reads `origin/main` and its own branches by their full refs) behind one flag that defaults ON"
+verify = "`pyforge.steward.workspace_full_refs` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `steward workspace start`, `steward workspace status`, `steward workspace clean` through `pyforge.core.flags`; OFF: `steward workspace start|status|clean` refuse with usage code 2; a short ref is never read"
+covers = ["STEWRD-CAP-158"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-7-steward-reads-origin-main-and-its-own-branches-by-their-full-refs-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 8
+type = "story"
+title = "One client, carrying identity sits behind a kill switch"
+description = "spec-pyforge-unifying-strategy CAP-6 (One client, carrying identity) behind one flag that defaults ON"
+verify = "`pyforge.steward.station_client_identity` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `django_pyforge.station_client.StationHttpClient`, read through `django_pyforge.flags.evaluate_boolean` through `pyforge.core.flags` or `django_pyforge.flags`; OFF: the shared client refuses to make a station call; no portal falls back"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "114-8-one-client-carrying-identity-sits-behind-a-kill-switch"
+
+[[entry]]
+id = 9
+type = "story"
+title = "the retrofit kill switches retire on their cleanup date"
+description = "each key removed from the tree, its reader and its two-state test on 2027-01-24 (the Q4 clock, `on_everywhere` 2026-10-26 plus 90 days), declared with `retires-flag:` by this station"
+verify = "this story removes each key from the tree and the overlays, its read site and its test, declares every key under `retires-flag:`, and the inventory reads each row as `retired by 114-9`"
+covers = []
+after = ["114.1"]
+hitl = false
+risk = "low"
+v6_key = "114-9-the-retrofit-kill-switches-retire-on-their-cleanup-date"

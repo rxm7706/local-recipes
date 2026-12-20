@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.47.0"
+
+package:
+  name: unstructured-client
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5a/47/71cac9171a8adcca3a0591ad780a1da0e3fd3395fee2c6c00c93a3822b38/unstructured_client-0.47.0.tar.gz
+  sha256: 10f2293fc6ad8d196bc72f46ef9b91a1acdc46d0318f5e302859cd5692cbdec3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - poetry
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - certifi
+    - python >=${{ python_min }}
+    - aiofiles >=25.1.0
+    - httpcore >=1.0.9
+    - httpx >=0.28.1
+    - pydantic >=2.12.5
+    - pypdf >=6.9.2
+    - pypdfium2 >=5.6.0
+    - requests-toolbelt >=1.0.0
+
+tests:
+  - python:
+      imports:
+        - unstructured_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/unstructured-client/
+  license: MIT
+  license_file: LICENSE
+  summary: Python Client SDK for Unstructured API
+  description: |
+    Python Client SDK for Unstructured API
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: unstructured-client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: unstructured-client
+  cfe-purls:
+    - pkg:conda/unstructured-client@${{ version }}?channel=conda-forge
+    - pkg:pypi/unstructured-client@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/unstructured-client/
+  cfe-import-names: [unstructured_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/unstructured-client-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.46.1
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:44:48Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:34:04Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:24:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +poetry -setuptools -wheel; run +certifi)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +poetry -setuptools -wheel; run +certifi)
+####

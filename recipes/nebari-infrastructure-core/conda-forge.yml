@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json
+# conda-forge.yml — mirrors the feedstock's root conda-forge.yml
+build_platform:
+ osx_64: osx_arm64
+ win_arm64: win_64
+provider:
+ osx_arm64: default
+ linux_aarch64: default
+conda_build:
+ error_overlinking: true
+conda_install_tool: pixi
+conda_build_tool: rattler-build
+conda_forge_output_validation: true
+github:
+ branch_name: main
+ tooling_branch_name: main
+test: native_and_emulated
+bot:
+ automerge: true
+ inspection: update-grayskull
+ check_solvable: true
+ run_deps_from_wheel: true
+
+#### CFE metadata AND comments
+# CFE comments
+#    # 2026-11-28: a verbatim mirror of conda-forge/nebari-infrastructure-core-feedstock's
+#    # root conda-forge.yml after feedstock PR #1 ("add platforms"); only the two top
+#    # comment lines and this block are local. It replaces the staged-recipes pre-seed,
+#    # which never reached the feedstock: staged-recipes #34747 shipped recipe.yaml only,
+#    # so G83's forwarding had nothing to forward and the ARM legs came by a feedstock PR.
+#    # provider enables the native osx_arm64 and linux_aarch64 legs; build_platform
+#    # cross-builds osx_64 on osx_arm64 and win_arm64 on win_64 (those two legs skip
+#    # their test phase, G82); test: native_and_emulated runs tests wherever the leg
+#    # executes. run_deps_from_wheel is a no-op for this Go package (no wheel), and
+#    # conda_build.error_overlinking is a no-op under rattler-build (G83); both are the
+#    # feedstock's keys and stay as mirrored.
+#    # This #### CFE block is local-recipes-only and stripped before any push (G62).
+####

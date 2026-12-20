@@ -1,0 +1,377 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[project]
+name = "pyforge-marshal"
+version = "0.1.0"
+description = "Deterministic BMAD-loop supervisor: wraps bmad-loop with gates-as-objects, run supervision, landing, fleet status, and adapter portability."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "rxm7706" }]
+# Marshal's own direct dependencies (architecture Stack table) -- declared
+# here rather than inherited transitively from bmad-loop, even though
+# PyYAML/tomlkit/psutil also happen to resolve in-environment via
+# bmad-loop's own flattened noarch recipe. jsonschema is entirely new
+# surface (envelope + journal schema validation). Story 1.7 makes bmad-loop
+# itself a declared runtime dependency: adapters/harness_bmadloop.py now
+# lazily imports bmad_loop.adapters.multiplexer/profile,
+# bmad_loop.bmadconfig, and bmad_loop.sprintstatus (inside the relevant
+# HarnessPort methods, never at module top level) to back `marshal
+# preflight`'s harness/adapter/story-feed checks (AD-19). The range matches
+# AD-3/Story 1.9's planned conda pin -- pre-1.0, so the upper bound excludes
+# a minor bump that could rename/remove any of the modules this module reads.
+# 2026-09-26: cap widened <0.12 -> <0.13 after bmad-loop 0.12.0 was verified --
+# the four lazily-imported modules are still shipped and the marshal suite
+# passes against 0.12.0 (DW-marshal-bmad-loop-0-12-cap-2026-09-26).
+# 2026-12-06: cap widened <0.13 -> <0.14 after bmad-loop 0.13.2 was verified
+# -- every bmad_loop module, file and CLI flag marshal reaches still ships,
+# and both suite halves pass on 0.13.2 and 0.12.0 (Story 1.13; the estate
+# floor stays 0.12.0 until bmad-suite 2026.12.6 moves it, DW-steward-100-15-2).
+dependencies = [
+    "PyYAML>=6.0",
+    # The <0.13.3 cap mirrored dagster-dg-core's; dagster-dg-core 1.13.28 asks
+    # "<0.16,!=0.13.3", so the cap now held the estate's tomlkit back alone
+    # (steward Story 162.1). Pre-1.0, so the upper bound stays below 1.0; 0.13.3
+    # stays excluded, as dagster-dg-core excludes it.
+    "tomlkit>=0.13,!=0.13.3,<1",
+    "psutil>=7.2.2",
+    "jsonschema>=4.25",
+    "bmad-loop>=0.11.0,<0.14",
+    "pyforge-core",
+    # Story 10.1: Genesis's template engine (architecture Stack table,
+    # AD-52). Imported nowhere but seed/engine/copier.py (P-02, proven by
+    # tests/meta/test_p02_copier_sole_ownership.py).
+    "copier>=9.17,<10",
+    "packaging>=24.0",
+    # Story 103.1: official MCP SDK for marshal-mcp (MCPServer stdio surface).
+    "mcp>=2.2.0",
+]
+
+[project.scripts]
+marshal = "pyforge.marshal.cli.main:main"
+# Story 18.1 (FR-153/FR-154): PATH-relative MCP server for per-home
+# `.mcp.json` registration via policy `mcp_servers` (AD-43). Never an
+# absolute path — `marshal init` renders the basename into the home.
+marshal-mcp = "pyforge.marshal.mcp.server:main"
+
+# Story 26.1: today's loop runner is the default plugin on the shared
+# S-32.1 group. Do not add a parallel pyforge.marshal.hooks group.
+[project.entry-points."pyforge.core.hooks"]
+marshal-runner-bmad-loop = "pyforge.marshal.adapters.harness_bmadloop:BmadLoopHarness"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyforge"]
+
+# Story 22.8: ship the packaged session-harness CLI profiles (FR-193 CAP-8)
+# as data files inside the package tree. Story 19.3's own coverage-floors
+# force-include (coverage_thresholds.toml) left this block 2026-09-20 (doctor
+# Story 24.1, GATCOV-CAP-1/GATCOV-CAP-2): the gate module
+# and its thresholds file both moved outside every pyforge.<station>
+# package -- scripts/coverage_gate.py and docs/governance/coverage-thresholds.toml.
+[tool.hatch.build.targets.wheel.force-include]
+"src/pyforge/marshal/data/harness_profiles" = "pyforge/marshal/data/harness_profiles"
+"src/pyforge/marshal/data/bmad_loop_plugins" = "pyforge/marshal/data/bmad_loop_plugins"
+
+[tool.pytest.ini_options]
+# Story 1.4: tests/integration/test_init_worktree.py is a real end-to-end
+# `marshal init` provision + re-run against a throwaway temp git repo --
+# dominated by real `git worktree add` subprocess calls, too slow for the
+# default pyforge-marshal-test task (pixi.toml passes -m "not slow" there)
+# to stay a sub-minute loop. Mirrors pyforge-warden's identical convention.
+# Story 116.1 (MARSHL-CAP-305): a module that reads the live tree outside this package carries
+# `pytestmark = pytest.mark.live_tree` and fails, never skips, when what it reads is absent; the marker text is
+# steward's (Story 117.4, STEWRD-CAP-175).
+markers = [
+    "slow: dominated by real git/subprocess calls, not part of the default pyforge-marshal-test task",
+    "live_tree: the module reads the repository outside its own package (planning artifacts, docs, pixi.toml, the workflows, other stations); it runs in the station's live-tree half and fires on what it reads",
+]
+
+[tool.importlinter]
+root_packages = ["pyforge.marshal"]
+# subprocess/os/time and bmad_loop are all external to root_packages --
+# import-linter requires this flag before it will validate a forbidden
+# contract naming an external module.
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "AD-4: core is pure -- no I/O, subprocess, clock, or adapters"
+type = "forbidden"
+source_modules = ["pyforge.marshal.core"]
+forbidden_modules = ["subprocess", "os", "time", "pyforge.marshal.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "AD-3: only adapters/harness_bmadloop.py may reference bmad_loop"
+type = "forbidden"
+# Deliberately excludes pyforge.marshal.adapters as a whole package from
+# source_modules -- see architecture.md's "Import-linter contract scope
+# gap" design note: including it would also forbid harness_bmadloop.py
+# itself, the one module this contract must let import bmad_loop. A future
+# adapter module that wrongly imports bmad_loop is NOT caught by this
+# contract until that module's own story adds it to source_modules.
+# pyforge.marshal.coverage_gate (Story 19.3 / FR-131) is REMOVED from this
+# list 2026-09-20 (doctor Story 24.1, GATCOV-CAP-1):
+# the evaluator moved to scripts/coverage_gate.py, outside every
+# pyforge.<station> package, so this contract has nothing left to say about
+# it -- a station's own AD-3 seam cannot forbid a module the station no
+# longer ships.
+source_modules = [
+    "pyforge.marshal.cli",
+    "pyforge.marshal.core",
+    "pyforge.marshal.data",  # Story 93.1 bmad-loop plugin payloads (no bmad_loop imports)
+    "pyforge.marshal.dispatch_supervisor",
+    "pyforge.marshal.dispatch_verify",  # Story 22.3 / FR-193 CAP-3 dispatch gate runner
+    "pyforge.marshal.dispatch_verification_journal",  # Story 22.17 shared dispatch-verification journal payloads
+    "pyforge.marshal.dispatch_land",  # Story 22.4 / FR-193 CAP-4
+    "pyforge.marshal.dispatch_land_finalize",  # Story 22.4 finalize subprocess dispatch land composer
+    "pyforge.marshal.dispatch_land_heal",  # Story 28.20 / CAP-4 mechanical land heal
+    "pyforge.marshal.dispatch_fleet_supervisor",  # Story 22.7 / FR-193 CAP-7 campaign supervisor
+    "pyforge.marshal.mcp",
+    "pyforge.marshal.ports",
+    "pyforge.marshal.scope",  # Story 20.6 / FR-190 CAP-1 verify_scope primitive
+    "pyforge.marshal.seed",
+    "pyforge.marshal.supervisor",
+]
+forbidden_modules = ["bmad_loop"]
+# Story 1.7: import-linter's default (false) checks INDIRECT chains too, so
+# the moment harness_bmadloop.py gained a real `import bmad_loop...` (Story
+# 1.10 only ever rendered a vendored template -- no such import existed
+# until this story), the pre-existing cli.config -> harness_bmadloop edge
+# (Story 1.10's write_policy_toml wiring) became a "cli imports bmad_loop"
+# violation under strict/transitive checking, even though cli.config never
+# writes that import itself. AD-3's own wording ("only ... may invoke the
+# harness binary, import its package") is about DIRECT import authorship,
+# not about whether a caller may use harness_bmadloop.py's public API (the
+# whole point of the seam) -- true regardless of indirect-checking, so this
+# flag makes the contract's enforcement match its stated intent rather than
+# loosen it: cli/core/ports/seed/supervisor still may never themselves write
+# `import bmad_loop`.
+# Story 18.1: mcp/ added to source_modules — the FastMCP surface must not
+# import bmad_loop either (thin CLI wrappers only).
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "AD-9: the supervisor has no control channel back to cli"
+type = "forbidden"
+# Story 3.4: the supervisor is a separate OS process that observes a run
+# from outside and never trusts session self-report (AD-9) -- a session
+# can never disable, silence, or reconfigure its own supervisor. The
+# session's own front door (cli/) already has no code path back into a
+# separate OS process's internals; this contract makes that absence
+# structural rather than an unenforced convention. Deliberately the
+# mirror image of the AD-3 contract above (which lists `supervisor` in
+# ITS OWN source_modules, forbidding supervisor -> bmad_loop): this one
+# forbids the other direction, supervisor -> cli.
+source_modules = ["pyforge.marshal.supervisor"]
+forbidden_modules = ["pyforge.marshal.cli"]
+
+[[tool.importlinter.contracts]]
+name = "AD-9: the dispatch supervisors have no control channel back to cli"
+type = "forbidden"
+# Story 22.7 added the fleet-drain CAMPAIGN supervisor to this contract
+# rather than minting a sixth: it is the same discipline over the same
+# seam. Its own module docstring asserts "this module imports no
+# pyforge.marshal.cli module" -- it drives the campaign the way an operator
+# would, by running the published `marshal factory drain --once` command
+# through the ProcessPort seam, so the claim needs teeth, not prose (the
+# same reasoning the Story 8.4 contract below records).
+source_modules = [
+    "pyforge.marshal.dispatch_supervisor",
+    "pyforge.marshal.dispatch_fleet_supervisor",
+]
+forbidden_modules = ["pyforge.marshal.cli"]
+
+[[tool.importlinter.contracts]]
+name = "Story 8.4 review finding: regions never imports model.manifest (avoids a package cycle)"
+type = "forbidden"
+# seed/model/manifest.py already imports FROM seed/regions/markers.py
+# (Story 7.4/8.1), so the reverse edge would be a package import cycle.
+# regions/apply.py's own module docstring already asserts this in prose
+# ("insert_region imports model.manifest's types nowhere"); this contract
+# gives that claim teeth, matching this repo's own established preference
+# for mechanical enforcement over docstring-only claims (AD-61's fs.py
+# meta-test precedent: "so the guard cannot be routed around").
+source_modules = ["pyforge.marshal.seed.regions"]
+forbidden_modules = ["pyforge.marshal.seed.model.manifest"]
+
+# Story 66.1 (STEWRD-CAP-153, 2026-09-20): the lint gate `pixi run -e pyforge-guild ruff`
+# / `ruff-format` reads THIS block (run from inside the package). Line width is ruff format's job;
+# E501 is off because 290 legacy long strings/comments predate the gate -- format keeps code at 120.
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+extend-exclude = ["*/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]   # re-exports
+"**/tests/**" = ["E402"]    # test modules that bootstrap sys.path before importing the package
+
+# Story 66.1 (STEWRD-CAP-153, 2026-09-20): the type gate `pixi run -e pyforge-guild mypy`
+# reads THIS block (run from inside the package). The [[tool.mypy.overrides]] entries below are the
+# 2026-09-20 baseline: every finding the gate met on its first run, disabled PER MODULE with exactly
+# the error codes that module trips -- never `ignore_errors` -- so the gate is live for every other
+# module and every other code. Tighten or drop an entry whenever its module is touched.
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "src"
+explicit_package_bases = true   # `pyforge` is a namespace package (no src/pyforge/__init__.py)
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+# Sibling stations and bmad_loop ship no py.typed marker; their imports are checked as untyped, not refused.
+disable_error_code = ["import-untyped"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.adapters.fs_local"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.adapters.harness_bmadloop"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "call-overload", "index", "operator", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.adapters.oidc_pkce"
+disable_error_code = ["union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.adapters"
+disable_error_code = ["arg-type", "call-overload"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.config"
+disable_error_code = ["arg-type", "call-overload", "index", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.deploy"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.dispatch"
+disable_error_code = ["arg-type", "attr-defined", "call-overload", "list-item", "union-attr", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.gate"
+disable_error_code = ["arg-type", "attr-defined", "call-overload", "index"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.init"
+disable_error_code = ["arg-type", "attr-defined", "index"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.land"
+disable_error_code = ["arg-type", "attr-defined"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.refresh"
+disable_error_code = ["arg-type", "attr-defined", "call-overload", "unused-ignore"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.retire"
+disable_error_code = ["arg-type", "attr-defined"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.spin"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "call-overload", "index"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.status"
+disable_error_code = ["arg-type", "assignment", "attr-defined", "no-redef"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.upstream"
+disable_error_code = ["attr-defined"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.cli.watch"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.dispatch_survival"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.harness_profile"
+disable_error_code = ["index"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.journal"
+disable_error_code = ["arg-type", "return-value"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.layer_savings_sources"
+disable_error_code = ["attr-defined", "unused-ignore"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.policy"
+disable_error_code = ["arg-type", "attr-defined", "operator"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.retire"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.status"
+disable_error_code = ["arg-type", "assignment", "no-redef"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.tier_routing"
+disable_error_code = ["arg-type", "attr-defined", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.token_economy_benchmark"
+disable_error_code = ["arg-type", "call-overload", "dict-item"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.core.verdict"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.dispatch_land"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.dispatch_land_finalize.__main__"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.dispatch_supervisor.__main__"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.dispatch_verify"
+disable_error_code = ["arg-type", "attr-defined"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.migrate.registry"
+disable_error_code = ["func-returns-value"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.model.manifest"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.model.version"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.plan.build"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.verbs.adopt"
+disable_error_code = ["arg-type", "assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.seed.verbs.update"
+disable_error_code = ["arg-type", "assignment", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.marshal.supervisor.__main__"
+disable_error_code = ["arg-type", "misc", "union-attr"]

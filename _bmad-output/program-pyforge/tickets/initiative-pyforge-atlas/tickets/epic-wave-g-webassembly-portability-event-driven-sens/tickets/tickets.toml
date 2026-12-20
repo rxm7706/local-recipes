@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Compile the intelligence layer to Pyodide / DuckDB-WASM"
+description = "the Vizro-AI dashboard + BSL layer running in-browser via Pyodide / DuckDB-WASM"
+verify = "the dashboard loads and queries run client-side in the browser with no backend"
+covers = ["ATLAS-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Emit Parquet artifacts to a static web host"
+description = "Parquet artifacts published to a static host and pulled via HTTP Range"
+verify = "Parquet artifacts are published to the static host (Q4 default: GitHub Pages) and consumed by the WASM runtime via HTTP Range"
+covers = ["ATLAS-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-2-emit-parquet-artifacts-to-a-static-web-host"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Implement Dagster Sensors for near-real-time ingestion"
+description = "the pipeline event-driven via Dagster Sensors on upstream events (PyPI/GitHub webhooks or RSS)"
+verify = "it triggers the relevant pipeline incrementally via a Dagster Sensor"
+covers = ["ATLAS-REQ-6", "ATLAS-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-3-implement-dagster-sensors-for-near-real-time-ingestion"

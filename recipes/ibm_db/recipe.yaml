@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+# v1 recipe format
+
+context:
+  version: "3.4.0"
+  build_number: 0
+
+package:
+  name: ibm_db
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/i/ibm_db/ibm_db-${{ version }}.tar.gz
+  sha256: 447012fb6b7011a52098469cfb2bbe733dc0642849ec6baf9e93857299e2bc3a
+  patches:
+    - 0001-Omit-GCC-check.patch
+
+build:
+  number: 0
+  # the osx-64 libdb2.dylib is built using gcc, which is incompatible with the conda-forge ecosystem
+  # otool -L $SP_DIR/clidriver/lib/libdb2.dylib|grep gcc
+  # https://github.com/ibmdb/db2drivers/issues/3#issuecomment-2566168370
+  skip:
+    - if: osx and x86_64
+      then: true
+  script:
+    - if: win
+      then: ${{ PYTHON }} -m pip install . -vv
+    - if: not win
+      then: build.sh
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - if: linux
+      then: libxml2
+    - if: ppc64le
+      then: libnuma
+  run:
+    - python
+    - setuptools
+    - if: linux
+      then: libxcrypt1
+
+tests:
+  - if: win
+    then:
+      - script:
+          - python -c "import os; os.add_dll_directory(os.environ['SP_DIR'] + '\\clidriver\\bin'); import ibm_db; import ibm_db_dbi"
+  - if: not win
+    then:
+      - python:
+          imports:
+            - ibm_db
+            - ibm_db_dbi
+
+about:
+  homepage: https://pypi.org/project/ibm-db/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python DBI driver for DB2 (LUW, zOS, i5) and IDS
+  description: |
+    This extension is the implementation of Python Database API Specification v2.0
+    The extension supports DB2 (LUW, zOS, i5) and IDS (Informix Dynamic Server)
+  documentation: https://github.com/ibmdb/python-ibmdb/wiki
+  repository: https://github.com/ibmdb/python-ibmdb
+
+extra:
+  recipe-maintainers:
+    - SabaKauser
+    - xhochy
+    - amukherjee28
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ibm_db
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ibm_db
+  cfe-purls:
+    - pkg:conda/ibm_db@${{ version }}?channel=conda-forge
+    - pkg:pypi/ibm-db@${{ version }}
+  cfe-upstream-repo: https://github.com/ibmdb/python-ibmdb
+  cfe-upstream-homepage: https://pypi.org/project/ibm-db/
+  cfe-import-names: [ibm_db, ibm_db_dbi]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ibm_db-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:41:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

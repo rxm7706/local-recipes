@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-monitor-opentelemetry-exporter
+  version: 1.0.0b61
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/azure-monitor-opentelemetry-exporter/azure_monitor_opentelemetry_exporter-${{ version }}.tar.gz
+  sha256: 4f089ff78b09c03b4441fba3b8dce5ff1e82eb4ac6d076dbac0ed1626abbb1fb
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - typing_extensions
+    - azure-storage-blob
+    - django
+    - fastapi
+    - flask
+    - isodate
+    - psycopg2
+    - requests
+    - uvicorn
+    - python >=${{ python_min }}
+    - azure-core <2.0.0,>=1.38.0
+    - azure-identity >=1.17,<2.dev0
+    - fixedint ==0.1.6
+    - msrest >=0.6.10
+    - opentelemetry-api >=1.45.0,<1.46.dev0
+    - opentelemetry-sdk >=1.45.0,<1.46.dev0
+    - psutil <8,>=5.9
+
+tests:
+  - python:
+      imports:
+        - azure.monitor.opentelemetry.exporter
+        - azure.monitor.opentelemetry.exporter._generated
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Microsoft Azure Monitor Opentelemetry Exporter Client Library for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/monitor/azure-monitor-opentelemetry-exporter
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - conda-forge/opentelemetry-api
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-monitor-opentelemetry-exporter
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-monitor-opentelemetry-exporter
+  cfe-purls:
+    - pkg:conda/azure-monitor-opentelemetry-exporter@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-monitor-opentelemetry-exporter@${{ version }}
+  cfe-upstream-repo: https://github.com/Azure/azure-sdk-for-python
+  cfe-upstream-homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/monitor/azure-monitor-opentelemetry-exporter
+  cfe-import-names: [azure.monitor.opentelemetry.exporter]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-monitor-opentelemetry-exporter-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:51:34Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-13T18:56:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-5: refreshed 1.0.0b56 -> 1.0.0b58
+#    # 2026-12-10 refresh_wave B-co-v0-rest-96: refreshed 1.0.0b58 -> 1.0.0b60
+####

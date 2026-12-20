@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`GraphStore` port + flat-file v1 adapter"
+description = "a `GraphStore` protocol with a flat-file/index concrete adapter"
+verify = "a `GraphStore` protocol defines write operations (an upsert-node-shaped call, an invalidate-edge-shaped call for supersession) and read operations (query-by-citation-path), and a concrete flat-file/index adapter (extending `.claude/memory/MEMORY.md`'s existing pattern, per the architecture's Deferred note) implements it — no other module imports a specific storage engine's client library directly "
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-graphstore-port-flat-file-v1-adapter"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Nightly compile from named tool surfaces"
+description = "`scribe graph compile --nightly` to read `.claude/memory/`, `.memlog.md` files, git history, retros, and CHANGELOGs, and rebuild the graph unattended"
+verify = "graph nodes are produced, each traceable to its source file/commit, via the `GraphStore` port from Story 2.1 (FR-9)."
+covers = ["SCRIBE-REQ-9", "SCRIBE-REQ-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-nightly-compile-from-named-tool-surfaces"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Fact supersession in the compiled graph"
+description = "a decision that supersedes a prior one to invalidate — not delete — the prior record"
+verify = "the prior record's node remains present in the graph, marked with ended validity, rather than removed (FR-10) — conceptually the Graphiti-derived bi-temporal pattern the domain research flagged, implemented storage-engine-agnostically per AD-5."
+covers = ["SCRIBE-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-fact-supersession-in-the-compiled-graph"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`scribe recall` — grounded, cited answers"
+description = "`scribe recall \"<query>\"` to answer from the compiled graph with a citation to the record it's grounded in"
+verify = "the response includes at least one citation resolvable to a real file/record in the repo (FR-12) — no response is returned without a resolvable citation (AD-8)."
+covers = ["SCRIBE-REQ-12", "SCRIBE-REQ-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-scribe-recall-grounded-cited-answers"

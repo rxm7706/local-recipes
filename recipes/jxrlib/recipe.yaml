@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1"
+
+package:
+  name: jxrlib
+  version: ${{ version }}
+
+source:
+  url: http://http.debian.net/debian/pool/main/j/jxrlib/jxrlib_${{ version }}.orig.tar.gz
+  sha256: c7287b86780befa0914f2eeb8be2ac83e672ebd4bd16dc5574a36a59d9708303
+  patches:
+    - if: unix
+      then: usecmake.patch
+    - define_byteswap.patch
+
+build:
+  number: 3
+  script: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - if: unix
+      then: cmake
+    - if: unix
+      then: make
+  run_exports:
+    - ${{ pin_subpackage('jxrlib', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libjxrglue${SHLIB_EXT}
+      - if: unix
+        then: test -f ${PREFIX}/lib/libjpegxr${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\libjxrglue.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\libjpegxr.lib exit 1
+
+about:
+  license: BSD-2-Clause
+  summary: jxrlib - JPEG XR Library by Microsoft, built from Debian hosted sources.
+  description: This package seems to be no longer maintained by the original developer (Microsoft).
+  license_file: LICENSE
+  homepage: https://packages.debian.org/source/sid/jxrlib
+
+extra:
+  recipe-maintainers:
+    - csachs
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jxrlib
+  cfe-upstream-registry: generic
+  cfe-upstream-name: jxrlib
+  cfe-purls:
+    - pkg:conda/jxrlib@${{ version }}?channel=conda-forge
+    - pkg:generic/jxrlib@${{ version }}
+  cfe-upstream-repo: https://packages.debian.org/source/sid/jxrlib
+  cfe-upstream-homepage: https://packages.debian.org/source/sid/jxrlib
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jxrlib-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:43:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

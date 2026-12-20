@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One AGENTS.md, reached natively or by a one-line pointer from every harness"
+description = "Claude Code loads the verified `bmad:context` block through `@AGENTS.md`; Gemini CLI / Antigravity load `AGENTS.md` first through the checked-in `.gemini/settings.json`; VS Code chat loads it through `chat.useAgentsMdFile`; Cursor, Codex, the Copilot cloud agent, Devin and Jules keep loading it natively"
+verify = "Claude Code loads the verified `bmad:context` block through `@AGENTS.md`; Gemini CLI / Antigravity load `AGENTS.md` first through the checked-in `.gemini/settings.json`; VS Code chat loads it through `chat.useAgentsMdFile`; Cursor, Codex, the Copilot cloud agent, Devin and Jules keep loading it natively"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness"
+
+[[entry]]
+id = 2
+type = "story"
+title = "scribe capture and recall run from the session default environment"
+description = "`pixi run -e pyforge-guild scribe --help` lists `capture` / `recall` / `graph`; the core package's run-deps (`typer`, `pydantic`, `pyforge-core`) are the only additions; `graphifyy`, `cocoindex` and `psycopg` stay in `-e pyforge-scribe`"
+verify = "`pixi run -e pyforge-guild scribe --help` lists `capture` / `recall` / `graph`; the core package's run-deps (`typer`, `pydantic`, `pyforge-core`) are the only additions; `graphifyy`, `cocoindex` and `psycopg` stay in `-e pyforge-scribe`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-2-scribe-capture-and-recall-run-from-the-session-default-environment"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The instruction surface is version-aware — Claude Code's built-in agents-md mod"
+description = "every parity meta-test passes; the check warns on a runtime below 2.1.277 or a non-pinned mode and is silent without `claude`; `governance-currency` is green on both files"
+verify = "every parity meta-test passes; the check warns on a runtime below 2.1.277 or a non-pinned mode and is silent without `claude`; `governance-currency` is green on both files"
+covers = []
+after = ["19.1"]
+hitl = false
+risk = "low"
+v6_key = "19-3-the-instruction-surface-is-version-aware-claude-code-s-built-in-agents-md-mod"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every doc that teaches capture or recall names the session env, and a guard holds it"
+description = "every doc and compiled skill that teaches `scribe capture` or `scribe recall` to name `-e pyforge-guild`, and the CAP-28 meta-test to read each of them"
+verify = "`test_governance_docs_no_longer_route_capture_or_recall_to_the_scribe_env` fails naming the how-to and the skill; once the scribe README and the how-to name `-e pyforge-guild` and steward Story 29.4 recompiles the skill from that README, it passes for every entry"
+covers = ["SCRIBE-CAP-28", "SCRIBE-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "19-4-every-doc-that-teaches-capture-or-recall-names-the-session-env-and-a-guard-holds-it"

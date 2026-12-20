@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.40.0"
+
+package:
+  name: msal
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/msal/msal-${{ version }}.tar.gz
+  sha256: 333d1bd95a4cf81034b187b96077db46d7e501a2e4eb3ccad10e3d842ea92b8b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - requests <3,>=2.0.0
+    - pyjwt <3,>=1.0.0
+    - cryptography <51,>=2.5
+
+tests:
+  - python:
+      imports:
+        - msal
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/AzureAD/microsoft-authentication-library-for-python
+  license: MIT
+  license_file: LICENSE
+  summary: The Microsoft Authentication Library (MSAL) for Python library enables your app to access the Microsoft Cloud by supporting authentication of users with Microsoft Azure Active Directory accounts (AAD) and Microsoft Accounts (MSA) using industry standard OAuth2 and OpenID Connect.
+  description: |
+    The Microsoft Authentication Library (MSAL) for Python library enables your app to access the Microsoft Cloud by supporting authentication of users with Microsoft Azure Active Directory accounts (AAD) and Microsoft Accounts (MSA) using industry standard OAuth2 and OpenID Connect.
+  documentation: https://msal-python.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - janjagusch
+    - roederja
+    - dhirschfeld
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: msal
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: msal
+  cfe-purls:
+    - pkg:conda/msal@${{ version }}?channel=conda-forge
+    - pkg:pypi/msal@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/AzureAD/microsoft-authentication-library-for-python
+  cfe-import-names: [msal]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/msal-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.37.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:34:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:48:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:35:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 1.37.0 -> 1.40.0; maintainers added: rxm7706
+####

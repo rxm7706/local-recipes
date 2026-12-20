@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The leaf exists and is provably a leaf"
+description = "`pyforge-core` exists as a pure-stdlib member and a"
+verify = "`pyforge-core` exists as a pure-stdlib member and a"
+covers = ["MARSHL-REQ-179"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-the-leaf-exists-and-is-provably-a-leaf"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Atomic write has one implementation"
+description = "one `pyforge.core` implementation replaces ALL of"
+verify = "one `pyforge.core` implementation replaces ALL of"
+covers = ["MARSHL-REQ-180", "CORE-CAP-2"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "14-2-atomic-write-has-one-implementation"
+
+[[entry]]
+id = 3
+type = "story"
+title = "One lattice, one envelope, one exception root"
+description = "each collapses to one core declaration with observable behaviour frozen"
+verify = "each collapses to one core declaration with observable behaviour frozen"
+covers = ["MARSHL-REQ-181", "MARSHL-REQ-182", "MARSHL-REQ-183", "CORE-CAP-3", "CORE-CAP-4"]
+after = ["14.1"]
+hitl = false
+risk = "low"
+v6_key = "14-3-one-lattice-one-envelope-one-exception-root"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The subprocess seam is reconciled and sole ownership is gated"
+description = "one guard is chosen"
+verify = "one guard is chosen"
+covers = ["MARSHL-REQ-184", "MARSHL-REQ-185"]
+after = ["14.2", "14.3"]
+hitl = false
+risk = "low"
+v6_key = "14-4-the-subprocess-seam-is-reconciled-and-sole-ownership-is-gated"

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pysqlite3
+  version: "0.6.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pysqlite3/pysqlite3-${{ version }}.tar.gz
+  sha256: 67b4a2c3e0f3b780cc8e5ac0efdc55a2bb99a63027070b4541eb8acd3dfb55ff
+
+build:
+  number: 1
+  noarch: generic
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - sqlite
+  host:
+    - pip
+    - python >=3.8
+    - sqlite
+    - setuptools
+  run:
+    - python >=3.8
+    - sqlite
+
+tests:
+  - python:
+      imports:
+        - pysqlite3
+      pip_check: true
+
+about:
+  summary: DB-API 2.0 interface for Sqlite 3.x
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/coleifer/pysqlite3
+
+extra:
+  recipe-maintainers:
+    - psortos
+    - rxm7706
+    - mxr-conda
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysqlite3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pysqlite3
+  cfe-purls:
+    - pkg:conda/pysqlite3@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysqlite3@${{ version }}
+  cfe-upstream-repo: https://github.com/coleifer/pysqlite3
+  cfe-upstream-homepage: https://github.com/coleifer/pysqlite3
+  cfe-import-names: [pysqlite3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: generic
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pysqlite3-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T13:59:50Z
+  cfe-generated-by-version: 8.99.9
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-14T06:43:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 0.6.0 -> 0.6.1
+####

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.12.0"
+
+package:
+  name: microsoft-agents-m365copilot
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/m/microsoft-agents-m365copilot/microsoft_agents_m365copilot-${{ version }}.tar.gz
+    sha256: 3173d7cb81cbb8627d1082ffb6703f18cf74b1cf154912e691ef890b34326cb8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - microsoft-agents-m365copilot-core >=1.0.0
+    - microsoft-kiota-authentication-azure >=1.8.0,<2.0.0
+    - microsoft-kiota-bundle >=1.8.0,<2.0.0
+    - httpx >=0.23.0
+
+tests:
+  - python:
+      imports:
+        - microsoft_agents_m365copilot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Microsoft Agents M365 Copilot Python SDK
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/microsoft/Agents-M365Copilot/tree/main/python
+  repository: https://github.com/microsoft/Agents-M365Copilot
+  documentation: https://github.com/microsoft/Agents-M365Copilot/tree/main/python/packages/microsoft_agents_m365copilot
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: microsoft-agents-m365copilot
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: microsoft-agents-m365copilot
+  cfe-purls:
+    - pkg:conda/microsoft-agents-m365copilot@${{ version }}?channel=conda-forge
+    - pkg:pypi/microsoft-agents-m365copilot@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/Agents-M365Copilot
+  cfe-upstream-homepage: https://github.com/microsoft/Agents-M365Copilot/tree/main/python
+  cfe-import-names: [microsoft_agents_m365copilot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/microsoft-agents-m365copilot-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T22:10:50Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:11:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+#    # 2026-11-02 refresh_wave B-S25-17: refreshed 1.10.0 -> 1.11.0
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 1.11.0 -> 1.12.0
+####

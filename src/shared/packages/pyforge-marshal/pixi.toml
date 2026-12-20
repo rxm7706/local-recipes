@@ -1,0 +1,51 @@
+# pyforge-marshal (Marshal): pixi build workspace member (doctor/warden mirror, Story 1.1).
+#
+# This is a MEMBER package of the parent `staged-recipes` workspace: there is
+# deliberately NO [workspace] table here. The root ../../../../pixi.toml owns
+# workspace config (channels, platforms, environments, the `preview = ["pixi-build"]`
+# flag) and pulls this package in via a path dependency in the
+# `[feature.pyforge-marshal.dependencies]` table. `pixi-build-python` builds
+# this into a conda package.
+#
+# Story 1.1 scaffolds the package layout, the closed verdict lattice + finding
+# registry (core/model.py, core/findings.py, core/verdict.py), and a
+# --version/--help-only CLI. bmad-loop wrapping, gates, supervision, and the
+# remaining ports/adapters land story-by-story against
+# _bmad-output/projects/pyforge-marshal/planning-artifacts/.
+
+[package]
+name = "pyforge-marshal"
+version = "0.1.0"
+
+[package.build.backend]
+name = "pixi-build-python"
+version = "0.*"
+
+[package.host-dependencies]
+python = "3.14.10.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
+hatchling = "*"
+
+[package.run-dependencies]
+python = ">=3.14"
+pyyaml = ">=6.0"
+# Matches pyproject.toml: the <0.13.3 cap mirrored dagster-dg-core's, which
+# 1.13.28 lifted to "<0.16,!=0.13.3" (steward Story 162.1).
+tomlkit = ">=0.13,!=0.13.3,<1"
+psutil = ">=7.2.2"
+jsonschema = ">=4.25"
+# Story 1.7: adapters/harness_bmadloop.py now lazily imports bmad_loop's own
+# multiplexer/profile/bmadconfig/sprintstatus modules -- see pyproject.toml's
+# matching entry for the range's history (0.9.x hardcodes /bmad-dev-auto and
+# stalls unattended on BMAD >=6.11, so the floor is 0.11.0).
+# 2026-09-26: cap widened <0.12 -> <0.13 — bmad-loop 0.12.0 verified (modules
+# marshal lazily imports still shipped; suite green); DW-marshal-bmad-loop-0-12-cap-2026-09-26.
+# 2026-12-06: cap widened <0.13 -> <0.14 — bmad-loop 0.13.2 verified (Story 1.13).
+bmad-loop = ">=0.11.0,<0.14"
+pyforge-core = { path = "../pyforge-core" }
+# Story 10.1: Genesis's template engine (architecture Stack table, AD-52).
+# Imported nowhere but seed/engine/copier.py (P-02, proven by
+# tests/meta/test_p02_copier_sole_ownership.py). Matches pyproject.toml's
+# identical pin -- see tests/meta/test_manifest_sync.py.
+copier = ">=9.17,<10"
+packaging = ">=24.0"
+mcp = ">=2.2.0"  # Story 103.1: marshal-mcp official SDK (matches pyproject.toml; pixi.lock records this exact string, so the two stay ">=2.2.0")

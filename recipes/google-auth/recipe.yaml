@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.63.7"
+
+package:
+  name: google-auth
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/26/2b/92aed12f9db3d91370db1d0b6245f13a98154a1606080fdf97c6cdca41dc/google_auth-2.63.7.tar.gz
+  sha256: 98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - aiohttp
+    - pyu2f
+    - requests
+    - python >=${{ python_min }}
+    - pyasn1-modules >=0.2.1
+    - cryptography >=38.0.3
+
+tests:
+  - python:
+      imports:
+        - google.auth
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Authentication Library
+  description: |
+    Google Authentication Library
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - jan-janssen
+    - jreback
+    - parthea
+    - theacodes
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-auth
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-auth
+  cfe-purls:
+    - pkg:conda/google-auth@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-auth@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth
+  cfe-import-names: [google.auth]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-auth-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:52:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:51:58Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:40:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aiohttp +pyu2f +requests; run pin cryptography (cryptography >=38.0.3 vs cryptography >=41.0.5))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +aiohttp +pyu2f +requests; run pin cryptography (cryptography >=38.0.3 vs cryptography >=41.0.5))
+####

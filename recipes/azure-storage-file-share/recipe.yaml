@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-storage-file-share
+  version: "12.27.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/azure-storage-file-share/azure_storage_file_share-${{ version }}.tar.gz
+  sha256: bc970feb3b8fa4e381944de516ccea697d93e20867840775e4dc06fc915d0af1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - azure-core >=1.30.0
+    - cryptography >=2.1.4
+    - typing_extensions >=4.6.0
+    - isodate >=0.6.1
+
+tests:
+  - python:
+      imports:
+        - azure.storage.fileshare
+        - azure.storage.fileshare._generated
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Microsoft Azure Azure File Share Storage Client Library for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-share
+
+extra:
+  recipe-maintainers:
+    - davidbrochart
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-storage-file-share
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-storage-file-share
+  cfe-purls:
+    - pkg:conda/azure-storage-file-share@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-storage-file-share@${{ version }}
+  cfe-upstream-repo: https://github.com/Azure/azure-sdk-for-python
+  cfe-upstream-homepage: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-share
+  cfe-import-names: [azure.storage.fileshare]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-storage-file-share-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T09:21:17Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T18:57:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 refresh_wave B-25-5: refreshed 12.26.0 -> 12.27.0
+####

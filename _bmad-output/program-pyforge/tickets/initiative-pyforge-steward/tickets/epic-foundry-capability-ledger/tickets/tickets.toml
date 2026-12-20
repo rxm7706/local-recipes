@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 55.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Tracked capability ledger"
+description = "every live capability classified in one tracked yaml"
+verify = "each extract has a mode row"
+covers = []
+after = ["54.1"]
+hitl = false
+risk = "low"
+v6_key = "55-1-tracked-capability-ledger"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Extract detector in detectors-ci"
+description = "unclassified or undated rows to fail `detectors-ci`"
+verify = "it sees `CAP-9` and does not see"
+covers = []
+after = ["55.1"]
+hitl = false
+risk = "low"
+v6_key = "55-2-extract-detector-in-detectors-ci"
+
+[[entry]]
+id = 3
+type = "story"
+title = "verified-in-foundry joins the case list"
+description = "a `verified-in-foundry` claim to name a case-list id"
+verify = "the finding is HARD"
+covers = []
+after = ["55.1"]
+hitl = false
+risk = "low"
+v6_key = "55-3-verified-in-foundry-joins-the-case-list"

@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.7.0"
+
+package:
+  name: huggingface-hub
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/huggingface-hub/huggingface_hub-${{ version }}.tar.gz
+  sha256: b26eb4d291078cb7dfa29f7673e58c9656e2f6cdefb6af7ea409b2e372e52e4c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - click <9.0.0,>=8.4.2
+    - filelock >=3.10.0
+    - fsspec >=2023.5.0
+    - hf-xet <2.0.0,>=1.5.2
+    - httpx <1,>=0.23.0
+    - packaging >=20.9
+    - pyyaml >=5.1
+    - tqdm >=4.42.1
+    - typing_extensions >=4.1.0
+
+    - httpx2
+tests:
+  - python:
+      imports:
+        - huggingface_hub
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/huggingface/huggingface_hub
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Client library to download and publish models, datasets and other repos on the huggingface.co hub
+  description: |
+    Client library to download and publish models, datasets and other repos on the huggingface.co hub
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - hanouticelina
+    - LysandreJik
+    - osanseviero
+    - Wauplin
+    - BastianZim
+    - sugatoray
+    - setu4993
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: huggingface_hub
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: huggingface-hub
+  cfe-purls:
+    - pkg:conda/huggingface_hub@${{ version }}?channel=conda-forge
+    - pkg:pypi/huggingface-hub@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/huggingface/huggingface_hub
+  cfe-import-names: [huggingface_hub]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/huggingface_hub-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:29:51Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:42:12Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:16:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +httpx2 -httpx)
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 68.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Capability-effect runs a project's git greps side by side"
+description = "the capability-effect detector's per-symbol greps to run at once"
+verify = "the detector's findings are line for line the same, and it and its live test run in under half the time"
+covers = ["STEWRD-CAP-175"]
+after = ["21.9"]
+hitl = false
+risk = "low"
+v6_key = "68-1-capability-effect-runs-a-project-s-git-greps-side-by-side"

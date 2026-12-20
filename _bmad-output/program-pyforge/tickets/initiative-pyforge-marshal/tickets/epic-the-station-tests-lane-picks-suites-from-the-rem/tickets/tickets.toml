@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 63.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The station-tests lane picks suites from the remote-tracking ref"
+description = "the lane's `changes` job to diff from `refs/remotes/origin/${GITHUB_BASE_REF}`"
+verify = "a base built from a short `origin/${…}` (a GitHub expression or a shell variable) fails the test, naming the file and line"
+covers = ["CORE-CAP-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "63-1-the-station-tests-lane-picks-suites-from-the-remote-tracking-ref"

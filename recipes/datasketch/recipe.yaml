@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: datasketch
+  version: "2.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/datasketch-${{ version }}.tar.gz
+  sha256: e0570e170f7e64b8d6fb1cc2e4ce36a9f7036c5100167e50a0770addc50558c2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }},<4.0
+    - numpy >=1.11
+    - scipy >=1.0.0
+
+tests:
+  - python:
+      imports:
+        - datasketch
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: Probabilistic data structures for processing and searching very large datasets
+  license: MIT
+  license_file: LICENSE
+  homepage: https://ekzhu.github.io/datasketch
+  repository: https://github.com/ekzhu/datasketch
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: datasketch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: datasketch
+  cfe-purls:
+    - pkg:conda/datasketch@${{ version }}?channel=conda-forge
+    - pkg:pypi/datasketch@${{ version }}
+  cfe-upstream-repo: https://github.com/ekzhu/datasketch
+  cfe-upstream-homepage: https://ekzhu.github.io/datasketch
+  cfe-import-names: [datasketch]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/datasketch-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-06-20T00:00:00Z
+  cfe-generated-by-version: 8.37.0
+  cfe-generated-at-datetime: 2026-06-20T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:34:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####

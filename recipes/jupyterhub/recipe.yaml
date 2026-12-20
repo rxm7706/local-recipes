@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.2.0"
+
+package:
+  name: jupyterhub
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyterhub/jupyterhub-${{ version }}.tar.gz
+  sha256: 9b610f59dab1d53ffab52c7f3905d43a4582ced7724ac27f67882be60131d5d7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - alembic >=1.4
+    - async_generator >=1.9
+    - certipy >=0.1.2
+    - idna
+    - importlib-metadata >=3.6
+    - jinja2 >=2.11.0
+    - jupyter-events
+    - oauthlib >=3.0
+    - packaging
+    - prometheus_client >=0.5.0
+    - pydantic >=2
+    - python-dateutil
+    - requests
+    - sqlalchemy >=1.4.1
+    - tornado >=5.1
+    - traitlets >=4.3.2
+    - if: win
+      then:
+        - psutil
+
+tests:
+  - python:
+      imports:
+        - jupyterhub
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://hub.jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: "JupyterHub: A multi-user server for Jupyter notebooks"
+  description: |
+    JupyterHub: A multi-user server for Jupyter notebooks
+  repository: https://github.com/jupyterhub/jupyterhub
+  documentation: https://jupyterhub.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - minrk
+    - blink1073
+    - consideRatio
+    - manics
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyterhub
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyterhub
+  cfe-purls:
+    - pkg:conda/jupyterhub@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyterhub@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyterhub/jupyterhub
+  cfe-upstream-homepage: https://hub.jupyter.org
+  cfe-import-names: [jupyterhub]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterhub-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:23:15Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:36:27Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-15T21:26:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -alembic -async-generator -certipy -idna -importlib-metadata -jinja2 -jupyter-events -oauthlib -packaging -prometheus-client -psutil -pydantic -python -python-dateutil -requests -sqlalchemy -tornado -traitlets)
+#    # 2026-12-16 refresh_wave A-lob-gap: needs-review, dependency-fix (host -pip -python -setuptools -setuptools-scm; run -alembic -async-generator -certipy -idna -importlib-metadata -jinja2 -jupyter-events -oauthlib -packaging -prometheus-client -psutil -pydantic -python -python-dateutil -requests -sqlalchemy -tornado -traitlets)
+####

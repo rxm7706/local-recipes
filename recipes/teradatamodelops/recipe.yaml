@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "7.3.6"
+
+package:
+  name: teradatamodelops
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/t/teradatamodelops/teradatamodelops-${{ version }}.tar.gz
+  sha256: 460b56a9110f17edd1d8a07e1fcfa590406e80a360a50a5133969b327e6cf9a2
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - aoa = tmo.tmo_cli:main
+      - teradatamodelops = tmo.tmo_cli:main
+      - tmo = tmo.tmo_cli:main
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+  run:
+    - python >=${{ python_min }}
+    - aia >=0.2.0
+    - certifi >=2026.7.22
+    - cryptography >=50.0.2
+    - gitpython >=3.2.0
+    - jinja2 >=3.1.6
+    - matplotlib >=3.10.9
+    - numpy >=1.26.4
+    - oauthlib >=4.0.0
+    - pandas >=2.3.3
+    - pyyaml >=6.0.3
+    - requests >=2.34.2
+    - requests-oauthlib >=2.0.0
+    - teradataml >=20.0.0.12
+
+tests:
+  - script:
+      - python -m pytest tests/ -v -o log_level=INFO
+    requirements:
+      run:
+        - pytest
+        - pytest-mock
+    files:
+      source:
+        - tests/
+      recipe:
+        - pytest.ini
+  - script:
+      - tmo --version
+      - aoa --version
+      - teradatamodelops --version
+  - python:
+      imports:
+        - tmo
+        - aoa
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Teradata-PE/avmo-ModelOpsPythonSDK
+  summary: Python client for Teradata ModelOps (TMO)
+  description: |
+    teradatamodelops provides the CLI (installed as tmo, teradatamodelops,
+    and the legacy aoa alias from its former AnalyticsOps Accelerator name)
+    and Python SDK for Teradata ModelOps, covering the model lifecycle --
+    defining, training, evaluating, scoring, and deploying models -- against
+    Teradata Vantage.
+  license: LicenseRef-Teradata-EULA
+  license_file:
+    - LICENSE.txt
+    - LICENSE-3RD-PARTY.txt
+  documentation: https://pypi.org/project/teradatamodelops/
+  repository: https://github.com/Teradata-PE/avmo-ModelOpsPythonSDK
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: teradatamodelops
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: teradatamodelops
+  cfe-purls:
+    - pkg:conda/teradatamodelops@${{ version }}?channel=conda-forge
+    - pkg:pypi/teradatamodelops@${{ version }}
+  cfe-upstream-repo: https://github.com/Teradata-PE/avmo-ModelOpsPythonSDK
+  cfe-upstream-homepage: https://github.com/Teradata-PE/avmo-ModelOpsPythonSDK
+  cfe-import-names: [tmo, aoa]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:31:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

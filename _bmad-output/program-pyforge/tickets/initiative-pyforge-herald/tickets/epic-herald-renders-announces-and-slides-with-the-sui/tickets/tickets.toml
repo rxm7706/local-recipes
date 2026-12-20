@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The first station video renders from Herald's studio"
+description = "one `<station>.mp4` renders in the studio, is gitignored, this repo's `_bmad/` checksum is unchanged, and the register row records the render date and the four approval gates walked"
+verify = "one `<station>.mp4` renders in the studio, is gitignored, this repo's `_bmad/` checksum is unchanged, and the register row records the render date and the four approval gates walked"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-1-the-first-station-video-renders-from-heralds-studio"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Release comms go through `bmad-os-changelog` and `-social`"
+description = "one release (the next suite refresh) has its note produced through them, the register names herald as sole wielder, and CLAUDE.md is untouched"
+verify = "one release (the next suite refresh) has its note produced through them, the register names herald as sole wielder, and CLAUDE.md is untouched"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-2-release-comms-go-through-bmad-os-changelog-and-social"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`slides-generator` is herald-wielded"
+description = "the register names herald as sole wielder and the routing line states the boundary (draft only; never a deck head)"
+verify = "the register names herald as sole wielder and the routing line states the boundary (draft only; never a deck head)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "18-3-slides-generator-is-herald-wielded"

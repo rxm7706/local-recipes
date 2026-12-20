@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "84.2.1"
+
+package:
+  name: setuptools
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz
+  sha256: 3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc
+  patches:
+    # distutils patches from python-feedstock
+    - patches/0021-Add-d1trimfile-SRC_DIR-to-make-pdbs-more-relocatable.patch
+
+build:
+  number: 0
+  noarch: python
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - setuptools
+      pip_check: false
+    requirements:
+      run:
+        - python
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Download, build, install, upgrade, and uninstall Python packages
+  description: |
+    Setuptools is a fully-featured, actively-maintained, and stable library
+    designed to facilitate packaging Python projects.
+  homepage: https://github.com/pypa/setuptools
+  repository: https://github.com/pypa/setuptools
+  documentation: http://pythonhosted.org/setuptools/
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - rgommers
+    - jakirkham
+    - msarahan
+    - ocefpaf
+    - nicoddemus
+    - isuruf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: setuptools
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: setuptools
+  cfe-purls:
+    - pkg:conda/setuptools@${{ version }}?channel=conda-forge
+    - pkg:pypi/setuptools@${{ version }}
+  cfe-upstream-repo: https://github.com/pypa/setuptools
+  cfe-upstream-homepage: https://github.com/pypa/setuptools
+  cfe-import-names: [setuptools]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/setuptools-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-84.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:26:12Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:26:12Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:15:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

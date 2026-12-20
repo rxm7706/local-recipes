@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 26.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A touched live-proof-only surface gets an advisory Doctor finding naming it"
+description = "a `Finding` fires naming the matched surface, quoting the catalog's own \"how to prove it"
+verify = "a `Finding` fires naming the matched surface, quoting the catalog's own \"how to prove it"
+covers = ["DOCTOR-CAP-77"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "26-1-a-touched-live-proof-only-surface-gets-an-advisory-doctor-finding-naming-it"

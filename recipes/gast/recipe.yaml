@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.7.0"
+
+package:
+  name: gast
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/gast/gast-${{ version }}.tar.gz
+  sha256: 0bb14cd1b806722e91ddbab6fb86bba148c22b40e7ff11e248974e04c8adfdae
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - gast
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/serge-sans-paille/gast/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python AST that abstracts the underlying Python version
+  description: |
+    Python AST that abstracts the underlying Python version
+
+extra:
+  recipe-maintainers:
+    - CurtLH
+    - martinRenou
+    - conda-forge/pythran
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gast
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gast
+  cfe-purls:
+    - pkg:conda/gast@${{ version }}?channel=conda-forge
+    - pkg:pypi/gast@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/serge-sans-paille/gast/
+  cfe-import-names: [gast]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gast-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.7.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:38:24Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:38:24Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:00:25Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "26.4"
+
+package:
+  name: packaging
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/packaging/packaging-${{ version }}.tar.gz
+  sha256: c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.13.*
+    - pip
+    - flit-core >=3.12
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - packaging
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/packaging/
+  license: Apache-2.0 OR BSD-2-Clause
+  license_file: LICENSE
+  summary: Core utilities for Python packages
+  description: |
+    Core utilities for Python packages
+  repository: https://github.com/pypa/packaging
+  documentation: https://packaging.pypa.io/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - nicoddemus
+    - matthewfeickert
+    - ofek
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: packaging
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: packaging
+  cfe-purls:
+    - pkg:conda/packaging@${{ version }}?channel=conda-forge
+    - pkg:pypi/packaging@${{ version }}
+  cfe-upstream-repo: https://github.com/pypa/packaging
+  cfe-upstream-homepage: https://pypi.org/project/packaging/
+  cfe-import-names: [packaging]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/packaging-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:10:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:35:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:24:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['packaging']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -packaging)
+####

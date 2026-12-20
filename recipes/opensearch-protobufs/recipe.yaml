@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  name: opensearch-protobufs
+  version: "1.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+# Upstream issue tracking adding source distribution:
+# https://github.com/opensearch-project/opensearch-protobufs/issues/307
+# The wheel contains only generated Python protobuf/gRPC code (no compiled extensions),
+# so installing from the pre-built wheel is equivalent to building from source.
+source:
+  - url: https://pypi.org/packages/py3/o/opensearch_protobufs/opensearch_protobufs-${{ version }}-py3-none-any.whl
+    sha256: 5e01933cf0c3dcfff7a490ab48f75c3942371a24461372529c7f8c40b5f9fb31
+  - url: https://raw.githubusercontent.com/opensearch-project/opensearch-protobufs/${{ version }}/LICENSE.txt
+    sha256: 09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b
+
+build:
+  noarch: python
+  number: 0
+  script: python -m pip install opensearch_protobufs-${{ version }}-py3-none-any.whl
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - grpcio >=1.70.0
+    - protobuf >=3.25.8
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - opensearch.protobufs.schemas
+        - opensearch.protobufs.services
+      pip_check: true
+
+about:
+  homepage: https://github.com/opensearch-project/opensearch-protobufs
+  summary: OpenSearch Protobufs / Generated Code for client-server gRPC APIs
+  description: |
+    This repository stores the Protobufs and generated code used for client-server
+    gRPC APIs in OpenSearch. It provides Python bindings for the OpenSearch protobuf
+    schemas and services, enabling gRPC communication with OpenSearch.
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  repository: https://github.com/opensearch-project/opensearch-protobufs
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opensearch-protobufs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opensearch-protobufs
+  cfe-purls:
+    - pkg:conda/opensearch-protobufs@${{ version }}?channel=conda-forge
+    - pkg:pypi/opensearch-protobufs@${{ version }}
+  cfe-upstream-repo: https://github.com/opensearch-project/opensearch-protobufs
+  cfe-upstream-homepage: https://github.com/opensearch-project/opensearch-protobufs
+  cfe-import-names: [opensearch.protobufs.schemas, opensearch.protobufs.services]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

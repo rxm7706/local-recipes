@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 69.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "herald deck history lists and writes every version of a deck's outputs"
+description = "to list every version git holds of a deck's poster, deck, summary, Marp sources and exports, and to write one out"
+verify = "the listing names every commit that changed each tracked output with its date and subject, and the written files equal `git show <commit>:<path>` byte for byte"
+covers = ["HERALD-CAP-67", "HERALD-REQ-60"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Each published infographic has a History page on the site"
+description = "each infographic to link to its History, where every committed version of the poster renders and downloads"
+verify = "it writes `herald/infographics/history/<slug>/index.html` listing every committed version of the poster, newest first, each with a rendered page and a download link, and each infographic page links to its History"
+covers = ["HERALD-CAP-67", "HERALD-REQ-60"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "69-2-each-published-infographic-has-a-history-page-on-the-site"

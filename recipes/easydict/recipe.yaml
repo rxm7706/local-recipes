@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.15"
+
+package:
+  name: easydict
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ae/17/4b68af2d740d3c3be67eef4753688529c073de896cd18561ad1ab5cccd38/easydict-1.15.tar.gz
+  sha256: 4f13e66dbcb95fbef0f09db04ac7ef30234843f9693f456a60b5b36b7fecf307
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - easydict
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/makinacorpus/easydict
+  license: LGPL-3.0-only
+  license_file: LICENSE
+  summary: Access dict values as attributes (works recursively).
+  description: |
+    Access dict values as attributes (works recursively).
+
+extra:
+  recipe-maintainers:
+    - zhaofeng-shu33
+    - jeongseok-meta
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: easydict
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: easydict
+  cfe-purls:
+    - pkg:conda/easydict@${{ version }}?channel=conda-forge
+    - pkg:pypi/easydict@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/makinacorpus/easydict
+  cfe-import-names: [easydict]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/easydict-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.13
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:33:11Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:57:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:25:02Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=0: Fetching info for easydict...
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+# Generated: /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.cursor/cdao-p15-noarch-build/gen/easydict/recipe.yaml
+
+####

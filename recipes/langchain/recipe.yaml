@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.7.0"
+
+package:
+  name: langchain
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/75/a1/0fd122b43291056eafa256d407711f693ec5c2594ded380722f1d77f82ca/langchain-1.7.0.tar.gz
+  sha256: 3bc542540004ad1af9390593f774e16601068eb6e82e1f36364a3b89ef5d74d4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - langchain-core <2.0.0,>=1.5.4
+    - langgraph <1.3.0,>=1.2.11
+    - pydantic >=2.7.4
+
+tests:
+  - python:
+      imports:
+        - langchain
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://docs.langchain.com/
+  license: MIT
+  license_file: LICENSE
+  summary: Building applications with LLMs through composability
+  description: |
+    Building applications with LLMs through composability
+  repository: https://github.com/langchain-ai/langchain
+  documentation: https://reference.langchain.com/python/langchain/langchain/
+
+extra:
+  recipe-maintainers:
+    - dlqqq
+    - baskaryan
+    - hinthornw
+    - ccurme
+    - sydney-runkle
+    - YYYasin19
+    - pavelzw
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: langchain
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: langchain
+  cfe-purls:
+    - pkg:conda/langchain@${{ version }}?channel=conda-forge
+    - pkg:pypi/langchain@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/langchain
+  cfe-upstream-homepage: https://docs.langchain.com/
+  cfe-import-names: [langchain]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/langchain-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:42:55Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:01:23Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:22:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin pydantic (pydantic <3.0.0,>=2.7.4 vs pydantic >=2.7.4))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin pydantic (pydantic <3.0.0,>=2.7.4 vs pydantic >=2.7.4))
+####

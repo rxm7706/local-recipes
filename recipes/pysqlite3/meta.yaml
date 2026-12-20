@@ -1,0 +1,49 @@
+{% set name = "pysqlite3" %}
+{% set version = "0.6.2" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pysqlite3-{{ version }}.tar.gz
+  sha256: 67b4a2c3e0f3b780cc8e5ac0efdc55a2bb99a63027070b4541eb8acd3dfb55ff
+
+build:
+  noarch: generic
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ stdlib('c') }}
+    - sqlite
+  host:
+    - pip
+    - python >=3.8
+    - sqlite
+    - setuptools
+  run:
+    - python >=3.8
+    - sqlite
+
+test:
+  imports:
+    - pysqlite3
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/coleifer/pysqlite3
+  summary: DB-API 2.0 interface for Sqlite 3.x
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - psortos
+    - rxm7706
+    - mxr-conda

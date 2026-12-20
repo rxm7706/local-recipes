@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.1"
+
+package:
+  name: libnsl
+  version: ${{ version }}
+
+source:
+  url: https://github.com/thkukuk/libnsl/archive/v${{ version }}.tar.gz
+  sha256: 59048b53be8d3904bf939313debf13956a881b0de79da40f7719a77bcd1e9c53
+
+build:
+  number: 1
+  skip: not linux
+  script: build.sh
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - make
+    - pkg-config
+    - libtool
+  run_exports:
+    - ${{ pin_subpackage('libnsl', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - test -f ${PREFIX}/lib/libnsl.so
+
+about:
+  license: LGPL-2.1-only
+  license_file: COPYING
+  summary: Public client interface library for NIS(YP)
+  homepage: https://github.com/thkukuk/libnsl
+
+extra:
+  recipe-maintainers:
+    - izahn
+    - isuruf
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libnsl
+  cfe-upstream-registry: github
+  cfe-upstream-name: libnsl
+  cfe-purls:
+    - pkg:conda/libnsl@${{ version }}?channel=conda-forge
+    - pkg:github/libnsl@${{ version }}
+  cfe-upstream-repo: https://github.com/thkukuk/libnsl
+  cfe-upstream-homepage: https://github.com/thkukuk/libnsl
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libnsl-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:30Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:30Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

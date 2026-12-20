@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.19"
+
+package:
+  name: chatterbot
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/ChatterBot/chatterbot-${{ version }}.tar.gz
+  sha256: 5452520bf4e3b9d026e4ba4ec1c4161a8c721a97a6f022f95a5eb601eda3319a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - click
+    - mathparse <0.3,>=0.2
+    - python-dateutil <2.10,>=2.9
+    - sqlalchemy <2.1,>=2.0
+    - spacy <3.9,>=3.8
+    - tqdm
+
+tests:
+  - python:
+      imports:
+        - chatterbot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/ChatterBot/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: ChatterBot is a machine learning, conversational dialog engine
+  description: |
+    ChatterBot is a machine learning, conversational dialog engine
+  repository: https://github.com/gunthercox/ChatterBot
+  documentation: https://docs.chatterbot.us
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: chatterbot
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ChatterBot
+  cfe-purls:
+    - pkg:conda/chatterbot@${{ version }}?channel=conda-forge
+    - pkg:pypi/chatterbot@${{ version }}
+  cfe-upstream-repo: https://github.com/gunthercox/ChatterBot
+  cfe-upstream-homepage: https://pypi.org/project/ChatterBot/
+  cfe-import-names: [chatterbot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:10:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-16T22:47:55Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:18:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -click)
+####

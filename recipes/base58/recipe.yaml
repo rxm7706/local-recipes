@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: base58
+  version: "2.1.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/keis/base58/archive/v${{ version }}.tar.gz
+  sha256: 5df25ce3b3d2f7e9d5289b2c75ba9e5291b59b1c34f4f7c90df5ae5f87fe5fb9
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - base58 = base58.__main__:main
+
+requirements:
+  host:
+    - setuptools
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - base58
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - base58 --help
+
+about:
+  summary: Base58 and Base58Check implementation
+  license: MIT
+  license_file: COPYING
+  homepage: https://github.com/keis/base58
+
+extra:
+  recipe-maintainers:
+    - step21
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: base58
+  cfe-upstream-registry: github
+  cfe-upstream-name: base58
+  cfe-purls:
+    - pkg:conda/base58@${{ version }}?channel=conda-forge
+    - pkg:github/base58@${{ version }}
+  cfe-upstream-repo: https://github.com/keis/base58
+  cfe-upstream-homepage: https://github.com/keis/base58
+  cfe-import-names: [base58]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0b260604"
+
+package:
+  name: agent-framework-bedrock
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/agent-framework-bedrock/agent_framework_bedrock-${{ version }}.tar.gz
+  sha256: 07c927df0516dba84fe3a784201bd28c63fcf1dc12e744d17eb3a16135eca2f8
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - agent-framework-core <2,>=1.8.0
+    - boto3 <2.0.0,>=1.35.0
+    - botocore <2.0.0,>=1.35.0
+
+tests:
+  - python:
+      imports:
+        - agent_framework.amazon
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: |
+    Amazon Bedrock integration for Microsoft Agent Framework.
+  homepage: https://pypi.org/project/agent-framework-bedrock/
+  repository: https://github.com/microsoft/agent-framework
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: agent-framework-bedrock
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: agent-framework-bedrock
+  cfe-purls:
+    - pkg:conda/agent-framework-bedrock@${{ version }}?channel=conda-forge
+    - pkg:pypi/agent-framework-bedrock@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/agent-framework
+  cfe-upstream-homepage: https://pypi.org/project/agent-framework-bedrock/
+  cfe-import-names: [agent_framework.amazon]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:18Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:18Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

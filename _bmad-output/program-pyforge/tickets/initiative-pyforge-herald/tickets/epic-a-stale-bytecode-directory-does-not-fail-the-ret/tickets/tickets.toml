@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 71.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the retired-transport test judges importable source, not leftover bytecode"
+description = "the test that proves herald ships no Claude Design transport to ignore a stale `__pycache__` directory"
+verify = "the test passes there and in a clean checkout, and fails when a `transport` module or package with source is present"
+covers = ["HERALD-CAP-4", "HERALD-CAP-25"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode"

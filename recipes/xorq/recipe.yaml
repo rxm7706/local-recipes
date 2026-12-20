@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.2"
+
+package:
+  name: xorq
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/x/xorq/xorq-${{ version }}.tar.gz
+  sha256: 9f432b648fd3cd1fc35a504a1045487b08d37ed0e8160159e1610bf86b8eaeea
+  patches:
+    - patches/0001-strip-cli-tool-deps-for-conda-forge.patch
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - xorq = xorq.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<=3.14
+    - attrs >=24.1.0
+    - pyarrow >=18.0.0   #,<22
+      # xorq.flight.action imports pyarrow.flight unconditionally; conda-forge
+      # splits the runtime out so pyarrow alone may land pyarrow-core without
+      # libarrow_flight.so. Pin the runtime explicitly.
+    - libarrow-flight >=18.0.0   #,<22
+    - structlog >=24.2.0,<26
+    - python-cityhash >=0.4.7,<1
+    - pandas >=2.2.3,<3
+    - pyarrow-hotfix >=0.4,<1
+    - geoarrow-types >=0.2,<1
+    - pythran >=0.17.0
+    - setuptools
+    - atpublic >=5.1
+    - parsy >=2
+    - packaging >=22
+    - numpy >=1.22.4
+    - python-xxhash >=3.0
+    - pygments >=2.13
+    - python-dateutil >=2.8.2
+    - pytz >=2022.7
+    - sqlglot >=23.4,!=26.32.0,<28.7.0
+    - tomlkit >=0.12
+    - toolz >=0.11
+    - typing_extensions >=4.3.0
+    - py-yaml12
+    - cloudpickle >=3.1.1
+    - envyaml >=1.10.211231
+    - xorq-datafusion ==0.2.10
+    - opentelemetry-sdk >=1.32.1
+    - opentelemetry-exporter-otlp >=1.32.1
+    - opentelemetry-exporter-otlp-proto-grpc >=1.32.1
+    - opentelemetry-exporter-prometheus >=0.55b1
+    - prometheus_client >=0.22.1
+    - cryptography >=45.0.3
+    - strenum >=0.4.15
+    - uv >=0.7.20
+    - rich >=13.9.4
+    - click >=8.0
+    - gitpython >=3.1.46
+    - textual >=1.0.0
+    - filelock >=3.13
+    - xorq-dasher >=0.1.1
+      # new hard dep in 0.3.36 (Rust/PyO3 Arrow record-batch cache);
+      # packaged alongside this bump as recipes/batchcorder.
+    - batchcorder ==0.1.3
+
+tests:
+  - python:
+      imports:
+        - xorq
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - xorq --help
+
+about:
+  summary: Data processing library built on top of Ibis and DataFusion to write multi-engine data workflows.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://www.xorq.dev/
+  documentation: https://docs.xorq.dev/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xorq
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xorq
+  cfe-purls:
+    - pkg:conda/xorq@${{ version }}?channel=conda-forge
+    - pkg:pypi/xorq@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://www.xorq.dev/
+  cfe-import-names: [xorq]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "false:pythran-caps-setuptools-below-py312"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-14T07:25:30Z
+  cfe-generated-by-version: 8.84.0
+  cfe-generated-at-datetime: 2026-08-17T05:23:03Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:26:03Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: pip_check false mirrors the feedstock: pythran caps setuptools below python 3.12.
+#    # 2026-11-05 Story 25.19: run additions taken from the feedstock so the refresh can proceed.
+#    # 2026-11-05 refresh_wave A-W19-failed: needs-review, dependency-fix (run +envyaml +geoarrow-types +numpy +packaging +pyarrow-hotfix +pygments +python-cityhash +python-xxhash +pythran)
+#    # 2026-11-05 refresh_wave A-W19-fix1: refreshed 0.4.6 -> 0.4.11
+#    # 2026-12-14 refresh_wave A-currency-2026-12-13: refreshed 0.4.11 -> 0.5.2
+####

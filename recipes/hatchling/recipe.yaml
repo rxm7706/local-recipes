@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.33.0"
+
+package:
+  name: hatchling
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/hatchling/hatchling-${{ version }}.tar.gz
+  sha256: 4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - packaging
+    - pathspec
+    - pluggy
+    - tomlkit
+    - trove-classifiers
+  run:
+    - python >=${{ python_min }}
+    - packaging >=24.2
+    - pathspec >=0.10.1
+    - pluggy >=1.0.0
+    - tomli >=1.2.2
+    - tomlkit >=0.11.1
+    - trove-classifiers
+
+    - editables
+tests:
+  - python:
+      imports:
+        - hatchling
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://hatch.pypa.io/latest/
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Modern, extensible Python build backend
+  description: |
+    Modern, extensible Python build backend
+  repository: https://github.com/pypa/hatch/tree/master/backend
+
+extra:
+  recipe-maintainers:
+    - ofek
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hatchling
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hatchling
+  cfe-purls:
+    - pkg:conda/hatchling@${{ version }}?channel=conda-forge
+    - pkg:pypi/hatchling@${{ version }}
+  cfe-upstream-repo: https://github.com/pypa/hatch/tree/master/backend
+  cfe-upstream-homepage: https://hatch.pypa.io/latest/
+  cfe-import-names: [hatchling]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/hatchling-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T03:23:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:39:46Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:10:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # added run deps from import test: ['hatchling']
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +packaging +pathspec +pluggy +tomlkit +trove-classifiers -hatchling; run +editables -hatchling -tomli)
+####

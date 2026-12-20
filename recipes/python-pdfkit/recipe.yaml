@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  pypi_name: pdfkit
+  name: python-pdfkit
+  version: "1.0.0"
+  sha256: 992f821e1e18fc8a0e701ecae24b51a2d598296a180caee0a24c0af181da02a9
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ pypi_name[0] }}/${{ pypi_name }}/${{ pypi_name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - pip
+    - python >=2.7,<3.0|>=3.2
+    - setuptools
+  run:
+    - python >=2.7,<3.0|>=3.2
+    - wkhtmltopdf
+
+tests:
+  - python:
+      imports:
+        - pdfkit
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Wkhtmltopdf python wrapper to convert html to pdf
+  homepage: https://github.com/JazzCore/python-pdfkit
+
+extra:
+  recipe-maintainers:
+    - scopatz
+    - jsta
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-pdfkit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-pdfkit
+  cfe-purls:
+    - pkg:conda/python-pdfkit@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-pdfkit@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/JazzCore/python-pdfkit
+  cfe-import-names: [pdfkit]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-pdfkit-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:26:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:26:42Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # generate failed rc=1: Fetching info for python-pdfkit...
+#    Error: Failed to fetch PyPI metadata for 'python-pdfkit' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/python-pdfkit/json
+
+####

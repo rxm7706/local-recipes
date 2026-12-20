@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.14.0"
+
+package:
+  name: bindep
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/bindep/bindep-${{ version }}.tar.gz
+  sha256: 0c804c7e48dd17db24cb39121ade7171f684fb463c8aa01d0338cd11d254364a
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - bindep = bindep.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - pbr >=6.1.1
+  run:
+    - python >=${{ python_min }}
+    - distro >=1.7
+    - packaging
+    - parsley
+    - pbr >=2
+
+tests:
+  - python:
+      imports:
+        - bindep
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      pip_check: true
+
+about:
+  summary: |
+    Binary dependency utility
+  homepage: https://pypi.org/project/bindep/
+  repository: https://pypi.org/project/bindep/
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bindep
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bindep
+  cfe-purls:
+    - pkg:conda/bindep@${{ version }}?channel=conda-forge
+    - pkg:pypi/bindep@${{ version }}
+  cfe-upstream-repo: https://pypi.org/project/bindep/
+  cfe-upstream-homepage: https://pypi.org/project/bindep/
+  cfe-import-names: [bindep]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

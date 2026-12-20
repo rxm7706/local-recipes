@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: boringcatalog
+  version: "0.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/boringcatalog-${{ version }}.tar.gz
+  sha256: 8d3dad2e3bcd35311f1070c1cb4a0efdb8ff44078d3f7fdd06b4a14050fb24cf
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - ice = boringcatalog.cli:cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - s3fs >=2023.12.0
+    - pyiceberg >=0.9.0
+    - click >=8.0.0
+    - python-duckdb >=0.9.0
+
+tests:
+  - python:
+      imports:
+        - boringcatalog
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - ice --help
+
+about:
+  summary: A DuckDB-based Iceberg catalog implementation
+  homepage: https://github.com/boringdata/boring-catalog
+  license: Apache-2.0
+  license_file: License.md
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: boringcatalog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: boringcatalog
+  cfe-purls:
+    - pkg:conda/boringcatalog@${{ version }}?channel=conda-forge
+    - pkg:pypi/boringcatalog@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/boringdata/boring-catalog
+  cfe-import-names: [boringcatalog]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

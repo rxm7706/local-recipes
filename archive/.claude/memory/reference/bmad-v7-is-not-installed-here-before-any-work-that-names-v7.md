@@ -1,0 +1,12 @@
+---
+name: "bmad-v7-is-not-installed-here-before-any-work-that-names-v7"
+description: "Before BMAD v7 work read the 2026-12-05 research record; v7 is not installed and a move re-platforms the chain"
+metadata:
+  type: reference
+---
+
+BMAD v7 is not installed here. Before any work that names v7, read `.claude/docs/bmad-v7-knowledge-base.md`: its section 12 is the card for agents, and its section 8 lists what a move would touch here. BMAD-METHOD v7 (v7.0.0 on 2026-11-29, v7.2.0 on 2026-12-04) replaces the v6 installer, the YAML configuration, `epics.md`, `sprint-status.yaml` and `bmad-spec` with Agent Skills, layered TOML and a ticket tree.
+
+**Why:** found 2026-12-05 (scribe Story 24.4). An in-place upgrade would break the planning chain, the multi-project resolver, steward's upgrade path and marshal's dispatch contract. conda-forge already publishes `bmad-method` 7.x, and the installer command without a version now resolves to v7. Until 2026-12-06 `pixi.toml` pinned the package with a floor and no ceiling.
+
+**How to apply:** never run a v7 install, `bmad setup` or `bmad migrate` in the shared checkout, a worktree or a loop home. The operator ordered the move to v7 on 2026-12-06, every module with it, and ruled the order of work: "Cap first: <7 now, lifted by upgrade PR". The cap landed that day (steward Story 100.8): both declarations in `pixi.toml` carry a ceiling below 7, the pin policy's row is a `cap` hold, and the change that moves the estate lifts it. The same day the core moved to 6.12.4, the last 6.x release, and Skill Forge to 12.0.0 (steward Stories 100.9 and 100.10). The 6.12 core installer fetches the Skill Forge skills from upstream's default branch, whatever the pin says. Since steward Story 100.12 the apply then lays the skill folders, and the `shared` and `knowledge` folders beside them, from the package the lock pins; that step has run in unit tests only until the next apply, so still bring the pin, the lock and the release catalog to one release before an apply. The move is a steward program, seeded on steward's Dream that day; no Story has landed the move. Before planning any part of it, read the snapshot's section 14, the addendum of 2026-12-06: it corrects the snapshot (no released bmad-loop drives a v7 ticket tree) and records a rehearsal on a disposable clone. Re-verify the record against upstream before relying on a detail: `gh release list --repo bmad-code-org/BMAD-METHOD --limit 5`.

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: tree-sitter-sql
+  version: "0.3.13"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/DerekStride/tree-sitter-sql/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 591b4744bbb35a6e2b18c6530658c7eaf9e25ccef4d76f1198a96dc12453b748
+
+build:
+  number: 0
+  script:
+    - tree-sitter generate
+    - ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - nodejs *
+    - tree-sitter-cli
+  host:
+    - pip
+    - python
+    - setuptools >=43
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - tree_sitter_sql
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  summary: SQL grammar for tree-sitter
+  license: MIT
+  license_file:
+    - LICENSE
+  homepage: https://github.com/DerekStride/tree-sitter-sql
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tree-sitter-sql
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tree-sitter-sql
+  cfe-purls:
+    - pkg:conda/tree-sitter-sql@${{ version }}?channel=conda-forge
+    - pkg:pypi/tree-sitter-sql@${{ version }}
+  cfe-upstream-repo: https://github.com/DerekStride/tree-sitter-sql
+  cfe-upstream-homepage: https://github.com/DerekStride/tree-sitter-sql
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tree-sitter-sql-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T23:55:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:58:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 0.3.11 -> 0.3.13; maintainers added: rxm7706
+####

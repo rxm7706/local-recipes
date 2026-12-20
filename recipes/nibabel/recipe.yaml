@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.5.0"
+
+package:
+  name: nibabel
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/nibabel/nibabel-${{ version }}.tar.gz
+  sha256: e45480281866dc2a804483d8a1434bfda3b43d2765c21531a0b9965a0dcbc985
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27
+    - hatch-vcs
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - importlib_resources >=5.12
+    - numpy >=1.25
+    - packaging >=20
+    - typing_extensions >=4.6
+
+tests:
+  - python:
+      imports:
+        - nibabel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://nipy.org/nibabel
+  license: MIT
+  summary: Access a multitude of neuroimaging data formats
+  description: |
+    Access a multitude of neuroimaging data formats
+
+extra:
+  recipe-maintainers:
+    - arokem
+    - grlee77
+    - effigies
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nibabel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nibabel
+  cfe-purls:
+    - pkg:conda/nibabel@${{ version }}?channel=conda-forge
+    - pkg:pypi/nibabel@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://nipy.org/nibabel
+  cfe-import-names: [nibabel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nibabel-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:46:38Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:02:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:45:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+####

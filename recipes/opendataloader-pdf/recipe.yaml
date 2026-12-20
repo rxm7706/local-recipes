@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "2.5.0"
+
+package:
+  name: opendataloader-pdf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/opendataloader-pdf/opendataloader_pdf-${{ version }}.tar.gz
+  sha256: 6e77f876f90ee45c67168c8d79f39bd9ff8c5c85a885ae879a2e6abc0aaba878
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - opendataloader-pdf = opendataloader_pdf.wrapper:main
+      - opendataloader-pdf-hybrid = opendataloader_pdf.hybrid_server:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - openjdk >=11
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - opendataloader_pdf
+      pip_check: true
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - opendataloader-pdf --help
+
+about:
+  homepage: https://github.com/opendataloader-project/opendataloader-pdf
+  summary: PDF Parser for AI-ready data. Extract Markdown, JSON, and HTML from any PDF.
+  description: |
+    OpenDataLoader PDF is an open-source PDF parser that extracts structured
+    Markdown, JSON (with bounding boxes), and HTML from any PDF. It features
+    deterministic local extraction with correct reading order, table detection,
+    heading hierarchy, and built-in AI safety filters. Hybrid mode adds OCR,
+    complex table extraction, formula extraction, and chart descriptions.
+  license: Apache-2.0
+  license_file:
+    - src/opendataloader_pdf/LICENSE
+    - src/opendataloader_pdf/THIRD_PARTY/
+  documentation: https://opendataloader.org/docs/quick-start-python
+  repository: https://github.com/opendataloader-project/opendataloader-pdf
+
+extra:
+  recipe-maintainers:
+    - killua156
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: opendataloader-pdf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: opendataloader-pdf
+  cfe-purls:
+    - pkg:conda/opendataloader-pdf@${{ version }}?channel=conda-forge
+    - pkg:pypi/opendataloader-pdf@${{ version }}
+  cfe-upstream-repo: https://github.com/opendataloader-project/opendataloader-pdf
+  cfe-upstream-homepage: https://github.com/opendataloader-project/opendataloader-pdf
+  cfe-import-names: [opendataloader_pdf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:35Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:35Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

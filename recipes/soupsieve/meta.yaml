@@ -1,0 +1,40 @@
+{% set version = "4.1.5" %}
+
+package:
+  name: soupsieve
+  version: "{{ version }}"
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/soupsieve/soupsieve-{{ version }}.tar.gz
+  sha256: ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - hatchling
+  run:
+    - python >={{ python_min }}
+
+test:
+  requires:
+    - beautifulsoup4
+    - python {{ python_min }}
+  imports:
+    - soupsieve
+
+about:
+  home: http://facelessuser.github.io/soupsieve
+  license: MIT
+  license_file: LICENSE.md
+  summary: A modern CSS selector implementation for BeautifulSoup
+
+extra:
+  recipe-maintainers:
+    - MementoRC
+    - jschueller

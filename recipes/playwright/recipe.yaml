@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: playwright
+  version: "1.66.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/microsoft/${{ name }}/archive//v${{ version }}.tar.gz
+  sha256: d8ebe0afbb692c530f48eb697cdedec13b4a3c7fb0fb286c9fff638d4cbdda7b
+
+build:
+  number: 0
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - if: not win
+      then: nodejs
+      else: m2w64-jq
+  host:
+    - yarn <2
+    - nodejs
+    - pnpm
+    - pnpm-licenses
+  run:
+    - nodejs
+
+tests:
+  - script:
+      - if: not win
+        then: playwright --version | grep "${{ version }}"
+        else:
+          - playwright --version | findstr "${{ version }}"
+          - where playwright
+
+about:
+  summary: Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.
+  description: |
+    Playwright is a framework for Web Testing and Automation. It allows
+    testing Chromium, Firefox and WebKit with a single API.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://playwright.dev
+  repository: https://github.com/microsoft/playwright
+  documentation: https://playwright.dev/docs/
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+    - IzerOnadimQC
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: playwright
+  cfe-upstream-registry: github
+  cfe-upstream-name: playwright
+  cfe-purls:
+    - pkg:conda/playwright@${{ version }}?channel=conda-forge
+    - pkg:github/playwright@${{ version }}
+  cfe-upstream-repo: https://github.com/microsoft/playwright
+  cfe-upstream-homepage: https://playwright.dev
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/playwright-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:36:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

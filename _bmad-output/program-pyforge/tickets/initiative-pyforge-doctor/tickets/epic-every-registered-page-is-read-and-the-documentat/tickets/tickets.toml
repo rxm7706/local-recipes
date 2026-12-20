@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 59.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every generated page is regenerated from a clean tree, and the workflow inventory is the sixth"
+description = "each generated page regenerated from a clean tree, and `docs/reference/github-workflows.md` rendered from `.github/workflows/*.yml`"
+verify = "every workflow file under `.github/workflows/` has a row; each generator is idempotent on the unchanged tree; `docs/map.yaml` registers the page as `kind: generated`"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-1-every-generated-page-is-regenerated-from-a-clean-tree-and-the-workflow-inventory-is-the-sixth"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The stale authored pages are re-read against the sources that moved"
+description = "each stamped page whose source moved after `verified:` re-read against that source and corrected"
+verify = "`docs-currency` names none of the 19 pages; no page cites a hub file (`pixi.toml`, `AGENTS.md`) it does not restate; the dead reference in `pause-ci.md` resolves or is reworded"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-2-the-stale-authored-pages-are-re-read-against-the-sources-that-moved"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every unstamped authored page is verified and stamped"
+description = "every authored page that never carried a stamp verified against the tree and stamped"
+verify = "every `kind: authored` page in `docs/map.yaml` carries `verified:` and a non-empty `sources:` whose every path exists, or a `checked_by:` naming a pixi task; `docs/reference/agent-instruction-notes.md` keeps its historical sections and its headings"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-3-every-unstamped-authored-page-is-verified-and-stamped"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The package-level pages fold into the four quadrants"
+description = "the pages under `src/shared/packages/pyforge-*/docs/` folded into `docs/` and registered"
+verify = "no `.md` remains under `src/shared/packages/pyforge-*/docs/` except doctor's `detector-incident-log.md`, which a marshal capability names and a package-half test reads (`DW-doctor-59-4-1`; test fixtures are not documentation and stay); each new page is a `docs/map.yaml` row owned by its station; a duplicate of an existing page folds only what is unique"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-4-the-package-level-pages-fold-into-the-four-quadrants"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Atlas, doctor, warden and the steward operator duties each have a how-to"
+description = "a how-to for atlas, for doctor, for warden, and for the steward duties an operator runs"
+verify = "each of the three stations and the steward duties an operator runs are named in a how-to; a duty that is operator-consent only says an agent runs its plan form; a duty left to the cheat sheet is listed with its reason in the PR body"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-5-atlas-doctor-warden-and-the-steward-operator-duties-each-have-a-how-to"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The front doors describe the tree as it is"
+description = "the root README, the platform and package READMEs, the quadrant indexes and the `MAP.md` preamble checked against the tree"
+verify = "`general-docs-consistency` stays OK; every link and path in the front doors resolves; the `MAP.md` preamble describes the shelf as it is and the generated section is untouched by hand"
+covers = ["DOCTOR-CAP-84"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "59-6-the-front-doors-describe-the-tree-as-it-is"
+
+[[entry]]
+id = 7
+type = "story"
+title = "docs-currency fails a page that is unstamped, stale or dead-referenced"
+description = "`docs-currency` to fail an authored page with no stamp, a stale or dead-referenced page, a stale generated page and a `MAP.md` that differs from its render"
+verify = "on fixture trees: an unstamped authored page fails; a resolving `checked_by:` yields no finding and an unresolvable one fails; a moved source, a missing source path and a dead backticked reference each fail; a source touched on the `verified:` date passes; an unreadable `map.yaml` still yields one WARN and no FAIL"
+covers = ["DOCTOR-CAP-84"]
+after = ["59.2", "59.3"]
+hitl = false
+risk = "low"
+v6_key = "59-7-docs-currency-fails-a-page-that-is-unstamped-stale-or-dead-referenced"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The registry, the baselines and the chain close once, after every unit's last edit"
+description = "the registry, the generated pages, the spec-surface stamps and the chain closed once, after every other story's last edit, and the PR bar replayed on the final head"
+verify = "`docs-currency-check`, `docs-map-hygiene-check`, `spec-surface-check`, `chain-completeness-check` and `story-status-check` exit 0; `pages-build`, `pages-check` and `docs-site-validate` exit 0; a full-scope `pr-preflight` exits 0 on the final head, run alone on the machine"
+covers = ["DOCTOR-CAP-84"]
+after = ["59.1", "59.2", "59.3", "59.4", "59.5", "59.6", "59.7"]
+hitl = false
+risk = "low"
+v6_key = "59-8-the-registry-the-baselines-and-the-chain-close-once-after-every-unit-s-last-edit"

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "8.10.0"
+
+package:
+  name: jupyter-client
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyter-client/jupyter_client-${{ version }}.tar.gz
+  sha256: 9f7116294dca55f1785be880057d44544db9b1567718d92cb33c58886afb9497
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5
+  run:
+    - python >=${{ python_min }}
+    - jupyter-core >=5.1
+    - python-dateutil >=2.8.2
+    - pyzmq >=25.0
+    - tornado >=6.4.1
+    - traitlets >=5.3
+    - typing_extensions >=4.13.0
+    - if: win
+      then:
+        - paramiko
+
+tests:
+  - python:
+      imports:
+        - jupyter_client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Jupyter protocol implementation and client libraries
+  description: |
+    Jupyter protocol implementation and client libraries
+  repository: https://github.com/jupyter/jupyter_client
+  documentation: https://jupyter-client.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - minrk
+    - pelson
+    - ocefpaf
+    - carreau
+    - SylvainCorlay
+    - bollwyvl
+    - davidbrochart
+    - blink1073
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyter_client
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyter-client
+  cfe-purls:
+    - pkg:conda/jupyter_client@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyter-client@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter/jupyter_client
+  cfe-upstream-homepage: https://jupyter.org
+  cfe-import-names: [jupyter_client]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyter_client-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:55:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:27:50Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -paramiko)
+####

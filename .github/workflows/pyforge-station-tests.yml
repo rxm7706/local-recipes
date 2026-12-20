@@ -1,0 +1,2043 @@
+name: PyForge station tests
+
+# DW-14-2-1 (pyforge-herald deferred-work ledger): no CI workflow ran herald's
+# own pytest suite -- its Chromium-dependent render gate had zero CI coverage.
+# Auditing all 8 stations found the same gap almost everywhere: only
+# pyforge-marshal's full suite happens to run today, as a side effect of
+# coverage-gates.yml's coverage measurement (`coverage_gates_ci.py` invokes
+# pytest over the whole `tests/unit` tree to compute `--cov`) -- a different
+# workflow's implementation detail, not a guarantee this workflow should lean
+# on. pyforge-doctor's only CI-run task, `pyforge-doctor-scripts-test`
+# (detectors.yml), tests the repo-root detector CLI's integration with
+# doctor's registry -- NOT doctor's own package suite at
+# `src/shared/packages/pyforge-doctor/tests` (1440 tests, zero CI coverage
+# before this workflow). So every one of the 8 stations gets its own job
+# here, uniformly, each gated on that station's own changed paths so an
+# unrelated station's PR doesn't pay for eight suites. Marshal and doctor's
+# jobs are therefore intentionally redundant with coverage-gates.yml /
+# detectors.yml -- cheap insurance, not wasted work, since neither of those
+# workflows contracts to keep running the full suite forever. Story 52.2 added
+# a ninth, NON-station job beside them: `core-test` (pyforge-core's own suite,
+# sole-ownership meta-tests included), gated differently from the eight -- it
+# runs whenever the shared surface OR any single station changed, because
+# those meta-tests scan every station's tree. Story 19.5 added a tenth:
+# `testing-kit-test` (the testing kit's own suite), gated on the shared
+# surface OR the two non-station inputs its tests read.
+#
+# Story 98.1 (STEWRD-CAP-159): every job runs when a tracked
+# path ITS TESTS READ changes, not only when its own package does. Herald
+# Story 38.1 changed scripts/lint_types.py and django-herald and steward's
+# test_lint_types_django_tables.py went red on main with no job to catch it:
+# the suites read far outside their own package (scripts, the django-*
+# portal packages, other stations' src, .github/workflows, the planning
+# artifacts the doctor and marshal gatherers walk). The rule, as built: one
+# pathspec array per job in the `changes` step, and `on.*.paths` (identical)
+# carrying the union as GitHub globs. The arrays are not remembered, they
+# are derived -- steward's tests/meta/test_station_tests_trigger_map.py reads
+# each suite's tests (and the root-handoff declarations for the tests that
+# give the bare repo root to the code under test), and proves a one-path diff
+# of every read fires its job's output AND the on.pull_request.paths filter.
+# Planning content triggers like any other read (operator ruling 2026-10-12,
+# "Trigger on planning too"); the cost is more runs on planning-only PRs.
+# Local twin: pr-preflight picks its lanes by running this `changes` step.
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pyforge-station-tests.yml'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - '.claude/**'
+      - '.agents/hooks.json'
+      - '.agents/hooks/**'
+      - '.agents/mcp/**'
+      - '.agents/mcp_config.json'
+      - '.agents/memory/**'
+      - '.agents/rules/invariants-card.md'
+      - '.agents/scripts/**'
+      - '.agents/skills/**'
+      - '.cursor/**'
+      - '.cursorrules'
+      - '.dockerignore'
+      - '.gemini/**'
+      - '.github/copilot-instructions.md'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.marshal/**'
+      - '.pre-commit-config.yaml'
+      - '.vscode/settings.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'Containerfile'
+      - 'GEMINI.md'
+      - 'README.md'
+      - '_bmad-output/**'
+      - '_bmad-output/PROJECTS.md'
+      - '_bmad-output/harness-profiles/*.toml'
+      - '_bmad-output/harness-profiles/cursor.toml'
+      - '_bmad-output/policy-defaults.toml'
+      - '_bmad-output/program-pyforge/**'
+      - '_bmad-output/projects/*/README.md'
+      - '_bmad-output/projects/**'
+      - '_bmad-output/projects/pyforge-doctor/README.md'
+      - '_bmad-output/projects/pyforge-marshal/**'
+      - '_bmad-output/projects/pyforge-warden/**'
+      - '_bmad/**'
+      - 'archive/**'
+      - 'docs-site/**'
+      - 'docs/**'
+      - 'docs/foundry/capability-ledger.yaml'
+      - 'presentations/**'
+      - 'recipes/**'
+      - 'scripts/**'
+      - 'scripts/tests/**'
+      - 'skills-lock.json'
+      - 'src/platform/**'
+      - 'src/platform/config/flags.json'
+      - 'src/shared/packages/django-*/**'
+      - 'src/shared/packages/django-pyforge/**'
+      - 'src/shared/packages/pyforge-*/tests/**'
+      - 'src/shared/packages/pyforge-atlas/**'
+      - 'src/shared/packages/pyforge-core/**'
+      - 'src/shared/packages/pyforge-doctor/**'
+      - 'src/shared/packages/pyforge-herald/**'
+      - 'src/shared/packages/pyforge-marshal/**'
+      - 'src/shared/packages/pyforge-mason/**'
+      - 'src/shared/packages/pyforge-scribe/**'
+      - 'src/shared/packages/pyforge-steward/**'
+      - 'src/shared/packages/pyforge-testing-kit/**'
+      - 'src/shared/packages/pyforge-warden/**'
+      - 'tests/packaging/test_ot_handoffs.py'
+      - 'tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json'
+      - 'tests/scripts/test_deck_currency.py'
+      - 'tests/scripts/test_deck_facts.py'
+      - 'tests/scripts/test_pre_shell_hook.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pyforge-station-tests.yml'
+      - 'pixi.toml'
+      - 'pixi.lock'
+      - '.claude/**'
+      - '.agents/hooks.json'
+      - '.agents/hooks/**'
+      - '.agents/mcp/**'
+      - '.agents/mcp_config.json'
+      - '.agents/memory/**'
+      - '.agents/rules/invariants-card.md'
+      - '.agents/scripts/**'
+      - '.agents/skills/**'
+      - '.cursor/**'
+      - '.cursorrules'
+      - '.dockerignore'
+      - '.gemini/**'
+      - '.github/copilot-instructions.md'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.marshal/**'
+      - '.pre-commit-config.yaml'
+      - '.vscode/settings.json'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'Containerfile'
+      - 'GEMINI.md'
+      - 'README.md'
+      - '_bmad-output/**'
+      - '_bmad-output/PROJECTS.md'
+      - '_bmad-output/harness-profiles/*.toml'
+      - '_bmad-output/harness-profiles/cursor.toml'
+      - '_bmad-output/policy-defaults.toml'
+      - '_bmad-output/program-pyforge/**'
+      - '_bmad-output/projects/*/README.md'
+      - '_bmad-output/projects/**'
+      - '_bmad-output/projects/pyforge-doctor/README.md'
+      - '_bmad-output/projects/pyforge-marshal/**'
+      - '_bmad-output/projects/pyforge-warden/**'
+      - '_bmad/**'
+      - 'archive/**'
+      - 'docs-site/**'
+      - 'docs/**'
+      - 'docs/foundry/capability-ledger.yaml'
+      - 'presentations/**'
+      - 'recipes/**'
+      - 'scripts/**'
+      - 'scripts/tests/**'
+      - 'skills-lock.json'
+      - 'src/platform/**'
+      - 'src/platform/config/flags.json'
+      - 'src/shared/packages/django-*/**'
+      - 'src/shared/packages/django-pyforge/**'
+      - 'src/shared/packages/pyforge-*/tests/**'
+      - 'src/shared/packages/pyforge-atlas/**'
+      - 'src/shared/packages/pyforge-core/**'
+      - 'src/shared/packages/pyforge-doctor/**'
+      - 'src/shared/packages/pyforge-herald/**'
+      - 'src/shared/packages/pyforge-marshal/**'
+      - 'src/shared/packages/pyforge-mason/**'
+      - 'src/shared/packages/pyforge-scribe/**'
+      - 'src/shared/packages/pyforge-steward/**'
+      - 'src/shared/packages/pyforge-testing-kit/**'
+      - 'src/shared/packages/pyforge-warden/**'
+      - 'tests/packaging/test_ot_handoffs.py'
+      - 'tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json'
+      - 'tests/scripts/test_deck_currency.py'
+      - 'tests/scripts/test_deck_facts.py'
+      - 'tests/scripts/test_pre_shell_hook.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyforge-station-tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
+jobs:
+  changes:
+    # ci-surfaces: pyforge-station-tests.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true') }}
+    runs-on: ubuntu-latest
+    # Story 124.2 (STEWRD-CAP-175): every suite runs as two jobs, its package half and its live-tree half
+    # (the modules marked pytest.mark.live_tree). A station's package half fires on `<s>` (its package and the shared
+    # surface), its live-tree half on `<s>_live` (that, plus what its live_tree modules read). pyforge-core's live-tree
+    # half keeps the `core` output, which every station's change fires (CORE-CAP-8); its package half fires
+    # on `core_package`, the shared surface. The kit's halves fire on `testing_kit` and `testing_kit_live`.
+    outputs:
+      core: ${{ steps.filter.outputs.core }}
+      core_package: ${{ steps.filter.outputs.core_package }}
+      testing_kit: ${{ steps.filter.outputs.testing_kit }}
+      testing_kit_live: ${{ steps.filter.outputs.testing_kit_live }}
+      atlas: ${{ steps.filter.outputs.atlas }}
+      atlas_live: ${{ steps.filter.outputs.atlas_live }}
+      doctor: ${{ steps.filter.outputs.doctor }}
+      doctor_live: ${{ steps.filter.outputs.doctor_live }}
+      herald: ${{ steps.filter.outputs.herald }}
+      herald_live: ${{ steps.filter.outputs.herald_live }}
+      marshal: ${{ steps.filter.outputs.marshal }}
+      marshal_live: ${{ steps.filter.outputs.marshal_live }}
+      mason: ${{ steps.filter.outputs.mason }}
+      mason_live: ${{ steps.filter.outputs.mason_live }}
+      scribe: ${{ steps.filter.outputs.scribe }}
+      scribe_live: ${{ steps.filter.outputs.scribe_live }}
+      steward: ${{ steps.filter.outputs.steward }}
+      steward_live: ${{ steps.filter.outputs.steward_live }}
+      warden: ${{ steps.filter.outputs.warden }}
+      warden_live: ${{ steps.filter.outputs.warden_live }}
+      atlas_groups: ${{ steps.filter.outputs.atlas_groups }}
+      atlas_live_groups: ${{ steps.filter.outputs.atlas_live_groups }}
+      doctor_live_groups: ${{ steps.filter.outputs.doctor_live_groups }}
+      herald_groups: ${{ steps.filter.outputs.herald_groups }}
+      herald_live_groups: ${{ steps.filter.outputs.herald_live_groups }}
+      marshal_groups: ${{ steps.filter.outputs.marshal_groups }}
+      marshal_live_groups: ${{ steps.filter.outputs.marshal_live_groups }}
+      steward_groups: ${{ steps.filter.outputs.steward_groups }}
+      steward_live_groups: ${{ steps.filter.outputs.steward_live_groups }}
+      warden_groups: ${{ steps.filter.outputs.warden_groups }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Story 117.11 (STEWRD-CAP-175): two commits, not full history. On a pull_request HEAD is the
+          # merge commit and its first parent is the base tip, so the three-dot diff below has its merge base; on a
+          # push HEAD~1 is the previous tip. A full clone of this repository cost ~20 s per job.
+          fetch-depth: 2
+          # Story 117.18 (STEWRD-CAP-175): this job only compares trees (`git diff --quiet` between
+          # two commits), so it fetches no file contents and checks out nothing but .github/. The two-commit fetch
+          # with every blob took 11 to 16 s of this job's 15 to 21 s, and every station job waits on it.
+          filter: blob:none
+          sparse-checkout: |
+            .github
+          sparse-checkout-cone-mode: true
+
+      - name: Compute per-station changed paths
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CORE-CAP-10: never a name a local ref or tag can wear. The local twin (preflight_ci) and
+            # the trigger-map harness keep a full history with a real remote-tracking ref, so it wins when it exists;
+            # the two-commit CI checkout has none, and the merge commit's first parent is the base tip (Story 117.11).
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          else
+            BASE="$(git hash-object -t tree /dev/null)"
+          fi
+          # pyforge-core / pyforge-testing-kit / pixi.toml / pixi.lock changes
+          # are shared surface -- any of them re-runs every station (and
+          # core-test and testing-kit-test), since all eight depend on
+          # pyforge-core and pixi.lock pins every env at once.
+          SHARED_CHANGED=false
+          if ! git diff --quiet "$BASE"...HEAD -- \
+              src/shared/packages/pyforge-core \
+              src/shared/packages/pyforge-testing-kit \
+              pixi.toml pixi.lock \
+              .github/workflows/pyforge-station-tests.yml 2>/dev/null; then
+            SHARED_CHANGED=true
+          fi
+          # Story 98.1 (STEWRD-CAP-159): each job runs when a tracked path its tests
+          # read changes. One array per job, below, carries those paths as git pathspecs; the
+          # pathspecs stay quoted so git, not the shell, matches a glob -- a deleted file still
+          # counts. `on.pull_request.paths` / `on.push.paths` carry the same paths as GitHub globs
+          # and steward's tests/meta/test_station_tests_trigger_map.py derives them from the tests
+          # themselves and proves every one fires its job. The shared surface above stays: it runs
+          # every job.
+          # Story 124.2 (STEWRD-CAP-175): every station's suite is split as Story 117.4 split doctor's
+          # and steward's. `<s>_paths` is the package half's (its own package: it reads nothing outside it);
+          # `<s>_live_paths` is the live-tree half's, the paths its pytest.mark.live_tree modules read (the array the
+          # whole suite carried before, renamed, and what the derivation added since), derived by steward's
+          # tests/meta/test_station_tests_trigger_map.py.
+          atlas_paths=(
+            src/shared/packages/pyforge-atlas
+          )
+          atlas_live_paths=(
+            .agents/skills
+            .claude/skills
+            .github/workflows
+            .gitignore
+            AGENTS.md
+            CLAUDE.md
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas
+            _bmad/config.toml
+            _bmad/custom
+            _bmad/scripts/resolve_customization.py
+            _bmad/skf
+            docs/dashboard/README.md
+            docs/governance/ci-surfaces.yaml
+            docs/reference
+            recipes
+            scripts
+            src/platform
+            src/shared/packages
+            tests/packaging/test_ot_handoffs.py
+          )
+          # Story 117.4 (doctor 55.4): the package half reads nothing outside its package; the live-tree half
+          # (pyforge-doctor-live-test) carries the paths its pytest.mark.live_tree modules read, derived by
+          # steward's tests/meta/test_station_tests_trigger_map.py.
+          doctor_paths=(
+            src/shared/packages/pyforge-doctor
+          )
+          doctor_live_paths=(
+            .agents/scripts
+            .agents/skills
+            .agents/memory
+            .claude/skills
+            .cursor/rules
+            .dockerignore
+            .github/copilot-instructions.md
+            .github/workflows/detectors.yml
+            .github/workflows/pages.yml
+            AGENTS.md
+            CLAUDE.md
+            Containerfile
+            GEMINI.md
+            README.md
+            _bmad
+            _bmad-output
+            _bmad-output/program-pyforge
+            '_bmad-output/projects/*/README.md'
+            _bmad-output/projects/pyforge-doctor/README.md
+            archive
+            docs/404.md
+            docs/MAP.md
+            docs/_STYLE_GUIDE.md
+            docs/campaigns
+            docs/dashboard
+            docs/dreams
+            docs/explanation
+            docs/foundry
+            docs/foundry/capability-ledger.yaml
+            docs/foundry/frames/pyforge.frame.md
+            docs/foundry/marketplace
+            docs/governance
+            docs/how-to
+            docs/index.md
+            docs/intake
+            docs/map.yaml
+            docs/reference
+            docs/tutorials
+            'recipes/*/recipe.yaml'
+            recipes/bmad-suite/suite-members.yaml
+            recipes/docker/recipe.yaml
+            scripts
+            skills-lock.json
+            src
+          )
+          herald_paths=(
+            src/shared/packages/pyforge-herald
+          )
+          herald_live_paths=(
+            src/shared/packages/pyforge-herald
+            .agents/skills
+            .claude/skills
+            .github/workflows
+            .gitignore
+            AGENTS.md
+            CLAUDE.md
+            _bmad-output/program-pyforge
+            _bmad/scripts/resolve_customization.py
+            _bmad/skf
+            docs
+            docs-site
+            presentations
+            scripts/deck_currency.py
+            scripts/deck_facts.py
+            scripts/docs_roadmap.py
+            src/platform
+            src/shared/packages/django-herald
+            'src/shared/packages/pyforge-*/pyproject.toml'
+            src/shared/packages/pyforge-steward/src
+            src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py
+            tests/scripts/test_deck_currency.py
+            tests/scripts/test_deck_facts.py
+          )
+          marshal_paths=(
+            src/shared/packages/pyforge-marshal
+          )
+          marshal_live_paths=(
+            src/shared/packages/pyforge-marshal
+            .agents/skills
+            .claude
+            .cursor
+            .gemini
+            .github/copilot-instructions.md
+            .github/workflows/detectors.yml
+            .gitignore
+            .marshal
+            AGENTS.md
+            CLAUDE.md
+            README.md
+            _bmad
+            _bmad-output/PROJECTS.md
+            '_bmad-output/harness-profiles/*.toml'
+            _bmad-output/harness-profiles/cursor.toml
+            _bmad-output/policy-defaults.toml
+            _bmad-output/program-pyforge
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station
+            _bmad-output/projects
+            '_bmad-output/projects/*/README.md'
+            _bmad-output/projects/pyforge-marshal
+            archive
+            docs
+            docs/dreams
+            docs/governance/preserve-purge-list.json
+            docs/how-to/troubleshoot-bmad-agent-loops.md
+            docs/reference/story-spec-flag-block.md
+            scripts
+            scripts/.spec-surface-baseline.json
+            scripts/bmad-loop-worktree
+            scripts/bmad_loop_baseline_drift_check.py
+            scripts/coverage_gate.py
+            scripts/detectors.py
+            scripts/flag_gate_check.py
+            scripts/fleet_picture.py
+            scripts/fleet_scan.py
+            scripts/index_freshness_check.py
+            scripts/missing_preserve_check.py
+            scripts/promote_sprint_status.py
+            scripts/spec_surface_check.py
+            scripts/spec_surface_reconcile.py
+            src
+            src/platform
+            src/shared/packages/django-marshal
+            src/shared/packages/django-pyforge/src
+            'src/shared/packages/pyforge-*/tests/*'
+            src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/scan_submit.py
+            src/shared/packages/pyforge-atlas/tools/bootstrap.py
+            src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py
+            src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py
+          )
+          mason_paths=(
+            src/shared/packages/pyforge-mason
+          )
+          mason_live_paths=(
+            src/shared/packages/pyforge-mason
+            .agents/scripts/conda-forge-expert
+            .agents/skills
+            .claude/skills
+            AGENTS.md
+            CLAUDE.md
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
+            _bmad/scripts/resolve_customization.py
+            _bmad/skf
+            archive/docs/specs/feedstock-failure-remediation.md
+            archive/docs/specs/feedstock-platform-expansion.md
+            docs/how-to/feedstock-failure-remediation.md
+            docs/how-to/feedstock-platform-expansion.md
+            docs/reference/agent-instruction-notes.md
+            recipes/click-help-colors
+            scripts/cfe_rebuild_guard_check.py
+            src/platform
+            src/shared/packages/django-mason
+            src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
+            src/shared/packages/django-pyforge/src/django_pyforge/templates/django_pyforge/base.html
+          )
+          scribe_paths=(
+            src/shared/packages/pyforge-scribe
+          )
+          scribe_live_paths=(
+            .agents/hooks.json
+            .agents/rules/invariants-card.md
+            .agents/skills
+            .agents/hooks/pre-shell.py
+            .agents/memory
+            .claude/settings.json
+            .claude/skills
+            .cursor/hooks.json
+            '.cursor/rules/*.mdc'
+            .cursor/rules/scribe-recall.mdc
+            .cursor/rules/specs.mdc
+            .cursor/rules/trunk-worktree-pr.mdc
+            .cursorrules
+            .gemini/settings.json
+            .github/copilot-instructions.md
+            .gitignore
+            .vscode/settings.json
+            AGENTS.md
+            CLAUDE.md
+            GEMINI.md
+            _bmad-output/projects/pyforge-warden
+            '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/.memlog.md'
+            '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/initiative-pyforge-*.md'
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
+            _bmad/scripts/resolve_customization.py
+            _bmad/skf/config.yaml
+            archive/docs/intake/sentinel
+            docs/dreams/README.md
+            docs/foundry/capability-id-map.yaml
+            docs/governance
+            docs/how-to/README.md
+            docs/how-to/one-chain-station-ops.md
+            docs/how-to/pixi-tasks.md
+            docs/reference/agent-instruction-notes.md
+            docs/reference/agents-md-on-trigger.md
+            docs/reference/bmad-estate-llms-full.md
+            docs/reference/library-llms-full.md
+            docs/tutorials/getting-started.md
+            pixi.toml
+            presentations/pyforge-scribe/facts.yaml
+            presentations/pyforge-warden/facts.yaml
+            'scripts/*_check.py'
+            scripts/bmad_estate_check.py
+            scripts/claude_instruction_mode_check.py
+            scripts/detectors.py
+            scripts/fleet_scan.py
+            scripts/harness_projection.py
+            'scripts/scribe_*.py'
+            src/platform
+            src/shared/packages
+          )
+          # Story 117.4 (doctor 55.4): the package half reads nothing outside its package; the live-tree half
+          # (pyforge-steward-live-test) carries the paths its pytest.mark.live_tree modules read, derived by
+          # steward's tests/meta/test_station_tests_trigger_map.py.
+          steward_paths=(
+            src/shared/packages/pyforge-steward
+          )
+          steward_live_paths=(
+            src/shared/packages/pyforge-steward
+            recipes/bmad-eval-quality/recipe.yaml
+            recipes/nebari-infrastructure-core/recipe.yaml
+            recipes/silo/recipe.yaml
+            scripts/pre_push_preflight.sh
+            src/shared/packages/pyforge-atlas
+            src/shared/packages/pyforge-doctor
+            src/shared/packages/pyforge-herald
+            src/shared/packages/pyforge-marshal
+            src/shared/packages/pyforge-scribe
+            src/shared/packages/pyforge-warden
+            src/shared/packages/pyforge-warden/pixi.toml
+            .agents/hooks/pre-shell.py
+            .claude/hooks/session-start.sh
+            .agents/memory/feedback
+            .agents/memory/hubs
+            .agents/memory/MEMORY.md
+            .claude/settings.json
+            .agents/skills
+            .claude/skills
+            .agents/mcp
+            .agents/mcp_config.json
+            .cursor/environment.json
+            .cursor/mcp.json
+            .gemini/settings.json
+            .github/workflows
+            .gitignore
+            .pre-commit-config.yaml
+            AGENTS.md
+            CLAUDE.md
+            _bmad
+            _bmad-output/PROJECTS.md
+            _bmad-output/policy-defaults.toml
+            _bmad-output/program-pyforge
+            '_bmad-output/projects/*/.bmad-config.toml'
+            '_bmad-output/projects/*/README.md'
+            archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/SPEC.md
+            archive/docs/dreams/build-league-scorecard.md
+            docs-site/scripts
+            docs-site/src/lib
+            docs/404.md
+            docs/dreams
+            docs/foundry
+            docs/foundry/capability-ledger.yaml
+            docs/governance
+            docs/index.md
+            docs/map.yaml
+            docs/how-to/bootstrap-a-machine-with-steward.md
+            docs/how-to/configure-your-coding-agent.md
+            docs/how-to/host-nebari.md
+            docs/how-to/ocp-cluster-bringup.md
+            docs/how-to/pixi-tasks.md
+            docs/how-to/run-a-deferral-burn-down.md
+            docs/reference/agent-brief-template.md
+            docs/reference/agents-md-on-trigger.md
+            docs/reference/bmad-estate-llms-full.md
+            docs/reference/environments.md
+            docs/reference/library-llms-full.md
+            recipes/bmad-suite
+            recipes/click-help-colors
+            scripts/bmad-loop-worktree
+            scripts/bmad_override_check.py
+            scripts/bmad_v7_convert.py
+            scripts/bmad_v7_fold.py
+            scripts/bmad_v7_fold_check.py
+            scripts/bmad_v7_fold_guild.py
+            scripts/bmad_v7_verify.py
+            scripts/cap_citation_files.toml
+            scripts/ci_canary.py
+            scripts/claude_instruction_mode_check.py
+            scripts/coverage_gates_ci.py
+            scripts/detectors.py
+            scripts/lint_types.py
+            scripts/mcp_manifest.py
+            scripts/memlog.py
+            scripts/pages_artifact_download.py
+            scripts/pages_build_stamp.py
+            scripts/pages_changes.py
+            scripts/pages_fleet_status.py
+            scripts/pixi_env_matrix.py
+            scripts/platform-ci-local.sh
+            scripts/precommit_config_check.py
+            scripts/skill_lock_check.py
+            scripts/target_version_check.py
+            scripts/v6_planning_path_check.py
+            scripts/tests
+            skills-lock.json
+            src/platform
+            'src/shared/packages/django-*/*'
+            'src/shared/packages/pyforge-*/tests/*'
+            src/shared/packages/pyforge-herald/src/pyforge/herald/pages_env.py
+            src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
+            src/shared/packages/pyforge-mason
+            tests/packaging/test_ot_handoffs.py
+            tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json
+            tests/scripts/test_deck_facts.py
+            tests/scripts/test_pre_shell_hook.py
+          )
+          warden_paths=(
+            src/shared/packages/pyforge-warden
+          )
+          warden_live_paths=(
+            src/shared/packages/pyforge-warden
+            .agents/skills
+            .claude/skills
+            AGENTS.md
+            CLAUDE.md
+            '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/initiative-pyforge-*.md'
+            _bmad-output/program-pyforge/tickets/initiative-pyforge-warden
+            docs/foundry/capability-id-map.yaml
+            _bmad/scripts/resolve_customization.py
+            _bmad/skf
+            scripts
+            src
+            src/platform
+            src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
+            src/shared/packages/django-warden
+          )
+          # Story 52.2 (CORE-CAP-8): pyforge-core's own suite runs whenever the shared
+          # surface OR any single station moved -- its sole-ownership meta-tests scan every sibling
+          # station's src tree. Story 98.1: it also scans all of src/ and scripts/ (the
+          # preserve-refs grammar test), the django-* portal packages included, so core_paths names
+          # those roots; the atlas quartet's test file stays a core input as it was. Story 124.2: those
+          # readers are core's live-tree half, which keeps the `core` output (core-live-test); the
+          # package half (core-test) reads nothing outside pyforge-core, which is shared surface, so
+          # `core_package` is the shared surface alone.
+          core_paths=(
+            _bmad-output/program-pyforge
+            _bmad/method/scripts
+            'docs/governance/*/SPEC.md'
+            docs/governance/guild-roster.json
+            scripts
+            src
+            tests/packaging/test_ot_handoffs.py
+          )
+          CORE_CHANGED="$SHARED_CHANGED"
+          for s in atlas doctor herald marshal mason scribe steward warden; do
+            unset -n job_paths 2>/dev/null || true
+            declare -n job_paths="${s}_paths"
+            station_path="src/shared/packages/pyforge-$s"
+            if [ "$SHARED_CHANGED" = "true" ] || ! git diff --quiet "$BASE"...HEAD -- "${job_paths[@]}" 2>/dev/null; then
+              echo "$s=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$s=false" >> "$GITHUB_OUTPUT"
+            fi
+            if ! git diff --quiet "$BASE"...HEAD -- "$station_path" 2>/dev/null; then
+              CORE_CHANGED=true
+            fi
+            # Story 117.4 / Story 124.2: the live-tree half fires on the package, the shared surface and what its
+            # live_tree modules read (`<s>_live_paths`); the package half above fires on the package alone.
+            live_name="${s}_live_paths"
+            if declare -p "$live_name" >/dev/null 2>&1; then
+              unset -n live_paths 2>/dev/null || true
+              declare -n live_paths="$live_name"
+              if [ "$SHARED_CHANGED" = "true" ] || ! git diff --quiet "$BASE"...HEAD -- "$station_path" "${live_paths[@]}" 2>/dev/null; then
+                echo "${s}_live=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "${s}_live=false" >> "$GITHUB_OUTPUT"
+              fi
+            fi
+          done
+          if ! git diff --quiet "$BASE"...HEAD -- "${core_paths[@]}" 2>/dev/null; then
+            CORE_CHANGED=true
+          fi
+          echo "core=$CORE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "core_package=$SHARED_CHANGED" >> "$GITHUB_OUTPUT"
+          # Story 19.5: the testing kit's own suite reads two inputs outside the
+          # shared surface -- django-pyforge (its station API contract test) and
+          # the platform flag tree (test_flags.py's shape check). Story 124.2: the
+          # kit's lane guard (tests/meta/test_testing_kit_lane_wired.py) pins this
+          # rule on `testing_kit`, the package half's output.
+          TESTING_KIT_CHANGED="$SHARED_CHANGED"
+          if ! git diff --quiet "$BASE"...HEAD -- \
+              src/shared/packages/django-pyforge \
+              src/platform/config/flags.json 2>/dev/null; then
+            TESTING_KIT_CHANGED=true
+          fi
+          echo "testing_kit=$TESTING_KIT_CHANGED" >> "$GITHUB_OUTPUT"
+          # Story 124.2 (STEWRD-CAP-175): the kit's live-tree half fires on the kit's rule above and
+          # on what its live_tree modules read (django-pyforge, the flag tree, the testing charter's contract),
+          # derived by steward's tests/meta/test_station_tests_trigger_map.py.
+          testing_kit_live_paths=(
+            '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md'
+            _bmad/method/scripts
+            src/platform/config/flags.json
+            src/shared/packages/django-pyforge
+          )
+          TESTING_KIT_LIVE_CHANGED="$TESTING_KIT_CHANGED"
+          if ! git diff --quiet "$BASE"...HEAD -- "${testing_kit_live_paths[@]}" 2>/dev/null; then
+            TESTING_KIT_LIVE_CHANGED=true
+          fi
+          echo "testing_kit_live=$TESTING_KIT_LIVE_CHANGED" >> "$GITHUB_OUTPUT"
+          # Story 117.41 (STEWRD-CAP-175): every sharded suite's shard count, normal and crowded, in this
+          # one table. The account runs at most 40 jobs at once, and a pull request that runs every station starts about
+          # 11 in the other workflows (Platform CI 4, Detectors 3 and four single jobs; PR #2446, 2026-11-28), so a run
+          # whose station test jobs would number more than 29 at the normal counts takes the crowded ones. Each output
+          # above starts one job, a sharded one at its normal count. Each suite's group list is an output its job's
+          # matrix reads (fromJSON). tests/scripts/test_station_tests_shard_counts.py runs this section.
+          job_budget=29
+          declare -A shards_normal=(
+            [atlas]=3 [atlas_live]=2 [doctor_live]=2 [herald]=2 [herald_live]=4
+            [marshal]=4 [marshal_live]=2 [steward]=2 [steward_live]=4 [warden]=2
+          )
+          declare -A shards_crowded=(
+            [atlas]=3 [atlas_live]=2 [doctor_live]=1 [herald]=1 [herald_live]=3
+            [marshal]=3 [marshal_live]=1 [steward]=1 [steward_live]=3 [warden]=1
+          )
+          planned=0
+          while IFS='=' read -r name value; do
+            if [ "$value" = true ]; then
+              planned=$(( planned + ${shards_normal[$name]:-1} ))
+            fi
+          done < "$GITHUB_OUTPUT"
+          if [ "$planned" -gt "$job_budget" ]; then
+            mode=crowded
+          else
+            mode=normal
+          fi
+          echo "shards: $planned station test jobs at the normal counts, budget $job_budget: $mode counts"
+          for suite in "${!shards_normal[@]}"; do
+            if [ "$mode" = crowded ]; then
+              count=${shards_crowded[$suite]}
+            else
+              count=${shards_normal[$suite]}
+            fi
+            echo "${suite}_groups=[$(seq -s, 1 "$count")]" >> "$GITHUB_OUTPUT"
+          done
+
+  # Story 52.2 (CORE-CAP-8): until this job, NO workflow invoked
+  # the `pyforge-core-test` pixi task -- `pyforge-core/**` appeared above only
+  # as a shared-surface TRIGGER for the eight station jobs, and
+  # pyforge-pip-install.yml runs a hand-enumerated subset that never held the
+  # four `tests/meta/*_sole_ownership.py` guards (CAP-5/CAP-7's enforcement).
+  # Six violations accumulated unseen between 2026-09-07 and 09-15 and were
+  # cleared by Story 52.1; this job is what keeps that from recurring. It runs
+  # the pixi TASK (the whole `tests/` tree, meta included), never a file list
+  # -- enumeration is how the meta-tests were lost. A peer of the station
+  # jobs, gated on `core` (shared surface OR any station), not a gate on them.
+  # Story 98.1: core reads all of `src/` and `scripts/` (the
+  # `test_preserve_refs_sole_grammar.py` scan roots), the `django-*` portal
+  # packages included, so `core_paths` names those roots and the
+  # `on.*.paths` list enumerates `src/` instead of one `src/**` glob (each
+  # package family is its own trigger). Before 98.1 this comment called the
+  # `django-*` packages "deliberately not `core` inputs"; that was wrong.
+  # (django-pyforge is also a path trigger for testing-kit-test.)
+  # Pinned by pyforge-core's `tests/meta/test_conformance_lane_wired.py`.
+  # Story 124.2 (STEWRD-CAP-175; CORE-CAP-8 as amended for Story 117.1): the suite runs
+  # as two jobs. core-test runs the package half, which reads nothing outside pyforge-core, on `core_package`
+  # (the shared surface); core-live-test runs the live-tree half -- the scans of every station's tree and of
+  # src/ and scripts/ -- on `core`, which any single station's change fires.
+  core-test:
+    # ci-surfaces: pyforge-station-tests.core-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.core_package == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
+      # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-core
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-core pyforge-core-package-test
+
+  # Story 124.2: pyforge-core's live-tree half keeps the `core` gate (shared surface OR any station OR core_paths).
+  core-live-test:
+    # ci-surfaces: pyforge-station-tests.core-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.core == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-core
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-core pyforge-core-live-test
+
+  testing-kit-test:
+    # Story 19.5 (TEST-CAP-3): until this job, NO
+    # workflow invoked the `pyforge-testing-kit-test` pixi task -- the kit
+    # appeared above only as a shared-surface TRIGGER for the station jobs and
+    # core-test, and the local `pyforge-station-tests` aggregate skipped it too.
+    # Its suite went red unseen when steward Story 76.2 gave
+    # src/platform/config/flags.json flagd `metadata`. A peer of core-test,
+    # gated on `testing_kit`: the shared surface OR one of the two other inputs
+    # its tests read (django-pyforge and the platform flag tree). Pinned by the
+    # kit's `tests/meta/test_testing_kit_lane_wired.py`. Story 124.2 (STEWRD-CAP-175;
+    # TEST-CAP-3, TEST-CAP-7): this job runs the package
+    # half, which runs with no host package on its path; testing-kit-live-test runs the
+    # live-tree half.
+    # ci-surfaces: pyforge-station-tests.testing-kit-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.testing_kit == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-testing-kit
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-testing-kit pyforge-testing-kit-package-test
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the kit's suite -- the modules marked
+  # pytest.mark.live_tree, with django-pyforge on the path -- fires on `testing_kit_live`, the kit's own rule.
+  testing-kit-live-test:
+    # ci-surfaces: pyforge-station-tests.testing-kit-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.testing_kit_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-testing-kit
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-testing-kit pyforge-testing-kit-live-test
+
+  atlas-test:
+    # ci-surfaces: pyforge-station-tests.atlas-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.atlas == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 3 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.atlas_groups) }}
+    env:
+      # No PLAYWRIGHT_BROWSERS_PATH here (steward Story 131.1): the environment's activation hook points it at
+      # $CONDA_PREFIX/share/ms-playwright, where playwright-chromium* put the browser, and it never overrides a
+      # value already set -- a job-level value would send Playwright and test_wasm_smoke.py's
+      # _chromium_executable() to an empty directory.
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-atlas.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-atlas
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Three of atlas's gates fail loud (never silently skip) when their
+      # prerequisite isn't provisioned: the dashboard E2E suite AND the WASM
+      # smoke test both need a real Chromium (unconditionally -- both launch
+      # Playwright's own managed browser directly, never a system one),
+      # test_emit_range.py's PUBLISH_RANGE_REQUIRED path needs the DuckDB
+      # httpfs extension, and test_wasm_smoke.py's WASM_SMOKE_REQUIRED path
+      # needs the built WASM artifact. All three provisioned here so a fresh
+      # runner has what a maintainer's already-provisioned machine has.
+      # Story 117.7 (STEWRD-CAP-175; the STEWRD-CAP-174 shape): install the browser alone, launch it
+      # once, and pull its system packages through apt only when it does not launch on the runner image --
+      # the apt download was 636-668 s on a slow mirror for libraries the image already carries.
+      - name: Check Chromium launches for the dashboard E2E + WASM smoke gates
+        run: |
+          probe() {
+            pixi run --frozen -e pyforge-atlas python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as playwright:
+              playwright.chromium.launch().close()
+          PY
+          }
+          # steward Story 131.1: Chromium comes from the lock (playwright-chromium*), so nothing is downloaded here.
+          if probe; then
+            echo "Chromium launches on this runner image; no system packages installed."
+          else
+            echo "::warning::Chromium does not launch on this runner image; installing its system packages through apt (playwright install-deps chromium)."
+            pixi run --frozen -e pyforge-atlas python -m playwright install-deps chromium
+            if ! probe; then
+              echo "::error::Chromium still does not launch after playwright install-deps chromium."
+              exit 1
+            fi
+          fi
+      - name: Provision the DuckDB httpfs extension
+        run: pixi run --frozen -e pyforge-atlas python -c "import duckdb; duckdb.connect().execute('INSTALL httpfs')"
+      # Story 149.2: the WASM build's npm is pyforge-atlas's, the estate's one nodejs; no setup-node.
+      - name: Build the WASM smoke-test artifact
+        run: pixi run --frozen -e pyforge-atlas python src/shared/packages/pyforge-atlas/wasm/build.py
+      # Story 124.2: the package half (kedro-test, its alias, now runs both halves; atlas-live-test runs the other).
+      - run: pixi run --frozen -e pyforge-atlas pyforge-atlas-test
+      # Story 117.10: this shard's report; the atlas-gate job merges every shard's and judges the floor.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/atlas-unit.json .steward/coverage/atlas-unit-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-atlas-unit-${{ matrix.group }}
+          path: .steward/coverage/atlas-unit-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the atlas suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (atlas-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  # Its modules launch no browser and build no WASM artifact: Chromium, the DuckDB httpfs extension and the WASM
+  # build stay with the package half, whose integration tests use them.
+  atlas-live-test:
+    # ci-surfaces: pyforge-station-tests.atlas-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.atlas_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.28 (STEWRD-CAP-175): 2 shards, as steward's live half runs 4; each of the task's three
+    # pytest runs takes its pytest-split group, and each shard uploads its own coverage report for atlas-gate to merge.
+    # The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.atlas_live_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path=tests/durations/pyforge-atlas-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-atlas
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-atlas pyforge-atlas-live-test
+      # Story 117.42 (STEWRD-CAP-175): the catalog check runs once a run, here, not in each of
+      # atlas-test's three shards. This shard was the live half's shorter one (76 s against 87 s on PR #2446), and
+      # the live half fires on every path the package half fires on, so the check runs on every run it ran on before.
+      - name: Check the Kedro catalog (once a run)
+        if: matrix.group == '2'
+        run: pixi run --frozen -e pyforge-atlas kedro-catalog-check
+      # The live-tree half's report, merged with the package half's by the gate job.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/atlas-live.json .steward/coverage/atlas-live-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-atlas-live-${{ matrix.group }}
+          path: .steward/coverage/atlas-live-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.10 (STEWRD-CAP-175): the atlas suite runs as shards, so the floor is judged here from
+  # every shard's coverage report merged (coverage_gates_ci.py --report, repeatable); it rides the package half's
+  # rule. Story 124.2: it reads the live-tree half's report too.
+  atlas-gate:
+    # ci-surfaces: pyforge-station-tests.atlas-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.atlas == 'true')) }}
+    needs: [changes, atlas-test, atlas-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-atlas-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for atlas (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: atlas
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report ".steward/coverage/atlas-unit*.json" --report ".steward/coverage/atlas-live*.json"
+
+  doctor-test:
+    # ci-surfaces: pyforge-station-tests.doctor-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.doctor == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-doctor
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-doctor pyforge-doctor-test
+      # Story 117.4: the package half's report, merged with the live-tree half's by the doctor-gate job.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-doctor-unit
+          path: .steward/coverage/doctor-unit.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.4 (STEWRD-CAP-175, ruling D4): the live-tree half of the doctor suite -- the modules
+  # marked pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (doctor-test) fires on the package and the shared surface only.
+  doctor-live-test:
+    # ci-surfaces: pyforge-station-tests.doctor-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.doctor_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 2 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.doctor_live_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-doctor-live.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-doctor
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Story 57.3: the live writer-lock proof reads `git merge-base refs/remotes/origin/main HEAD`
+      # (DOCTOR-CAP-100). A pull request's two-commit checkout has no remote ref, so the merge commit's
+      # first parent (the base tip, the base Story 117.11's gates take) is named as it; a push checkout already has it.
+      # Doctor Story 71.1: a run dispatched on a branch has neither, so it fetches main and deepens both sides until
+      # they meet; a dispatch on main already has the ref.
+      # Doctor Story 85.1: a pull request into another base (the BMAD v7 execution branch) has a base tip that is not
+      # main, so it takes the dispatched run's path.
+      - name: Name the base tip as origin/main
+        if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          if git rev-parse -q --verify refs/remotes/origin/main >/dev/null; then
+            exit 0
+          fi
+          if [ "$EVENT" = pull_request ] && [ "$BASE_REF" = main ]; then
+            git update-ref refs/remotes/origin/main "$(git rev-parse HEAD^1)"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          for deepen in 25 100 400; do
+            if git merge-base refs/remotes/origin/main HEAD >/dev/null; then
+              exit 0
+            fi
+            git fetch --no-tags --deepen="$deepen" origin +refs/heads/main:refs/remotes/origin/main "$GITHUB_SHA"
+          done
+          git merge-base refs/remotes/origin/main HEAD
+      - run: pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test
+      # Story 117.4: the live-tree half's report, merged with the package half's by the doctor-gate job.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/doctor-live.json .steward/coverage/doctor-live-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-doctor-live-${{ matrix.group }}
+          path: .steward/coverage/doctor-live-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.4: the coverage floor is judged from the union of both halves' reports (Story 117.2's --report, now
+  # repeatable); it rides the package half's rule and needs both halves' artifacts.
+  doctor-gate:
+    # ci-surfaces: pyforge-station-tests.doctor-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.doctor == 'true')) }}
+    needs: [changes, doctor-test, doctor-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-doctor-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for doctor (every shard of both halves)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: doctor
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report .steward/coverage/doctor-unit.json --report ".steward/coverage/doctor-live*.json"
+
+  herald-test:
+    # ci-surfaces: pyforge-station-tests.herald-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.herald == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 2 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.herald_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-herald.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 124.2: the package half; its render gate (tests/unit/test_deck_qa.py) launches Chromium. The built-site
+      # tests are live-tree modules and run in herald-live-test, with the docs-site install.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-herald
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # DW-14-2-1: the render gate's real-browser tests need Chromium. Steward Story 112.1 / CAP-174's shape
+      # (the Platform CI test job, the atlas job): install Playwright's own chromium, launch it once, and pull its
+      # system packages through apt only when that launch fails. `which google-chrome` alone proved nothing:
+      # on PR #2335 the render gate's chrome-channel launch failed on a runner that had google-chrome, and the
+      # bundled fallback the test then tries had never been installed (herald-test (1), 2026-10-27).
+      - name: Verify a browser is present for the render gate
+        run: |
+          probe() {
+            pixi run --frozen -e pyforge-herald python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as playwright:
+              playwright.chromium.launch().close()
+          PY
+          }
+          # steward Story 131.1: Chromium comes from the lock (playwright-chromium*), so nothing is downloaded here.
+          if probe; then
+            echo "Chromium launches on this runner image; no system packages installed."
+          else
+            echo "::warning::Chromium does not launch on this runner image; installing its system packages through apt (playwright install-deps chromium)."
+            pixi run --frozen -e pyforge-herald python -m playwright install-deps chromium
+            if ! probe; then
+              echo "::error::Chromium still does not launch after playwright install-deps chromium."
+              exit 1
+            fi
+          fi
+      - run: pixi run --frozen -e pyforge-herald pyforge-herald-test
+      # Story 117.10: this shard's report; the herald-gate job merges every shard's and judges the floor.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/herald-unit.json .steward/coverage/herald-unit-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-herald-unit-${{ matrix.group }}
+          path: .steward/coverage/herald-unit-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the herald suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (herald-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  # Herald Story 45.1, carried to the live half: its built-site tests (pages_astro.needs_astro) build Astro from
+  # docs-site/node_modules, so the job sets up the `site` environment beside herald's, runs docs-site-install
+  # first (npm ci in the site env) and sets HERALD_DOCS_SITE_REQUIRED, under which a built-site test whose install
+  # is missing fails, never skips. pyforge-herald-live-test itself stays npm-free for the SBOM laptop gate
+  # (CUTOVR-CAP-13).
+  herald-live-test:
+    # ci-surfaces: pyforge-station-tests.herald-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.herald_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Herald Story 58.1 (STEWRD-CAP-175): sharded as the package half is; each shard uploads its own
+    # coverage report and the gate merges them. Steward Story 117.21: three shards, since herald Story 59.1 lets the
+    # builds of one shard run side by side, each xdist worker in its own copy of docs-site/. Steward Story 117.33: four
+    # shards. On the runner the built-site tests cost two to three times their laptop timings, so three shards left the
+    # heaviest one about 54 s of tests for four workers (66 to 72 s with start-up); four leave each under 40 s, once herald
+    # Story 63.1 keeps a self-building test out of test_site_shell.py's `shell` group.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.herald_live_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-herald.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Herald Story 69.2 (HERALD-CAP-67): the built-site tests build the History pages, which read
+          # every commit of each gallery poster (git log --follow), and the build refuses a shallow clone; so every
+          # commit and tree, not Story 117.11's two commits. No blob up front: the checkout fetches the tested
+          # commit's, and `git show` fetches an older poster's from the promisor remote when a test asks for it.
+          fetch-depth: 0
+          filter: blob:none
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-herald site
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Steward Story 117.21: no setup-uv. test_skf_validators_pass runs `uv run`, and uv is a dependency of herald's
+      # pixi environment (steward Story 126.2), on PATH inside `pixi run`; installing it again cost 12 to 15 s here.
+      - run: pixi run --frozen -e site docs-site-install
+      - run: pixi run --frozen -e pyforge-herald pyforge-herald-live-test
+        env:
+          HERALD_DOCS_SITE_REQUIRED: "1"
+          # Story 117.13: Astro renames docs-site/.astro/ into pytest's temp dir, which fails with EXDEV when /tmp is
+          # another filesystem, as on runner image 20261101.64.1. runner.temp sits beside the checkout.
+          TMPDIR: ${{ runner.temp }}
+      # This shard's report of the live-tree half; the gate job merges every shard's with the package half's.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/herald-live.json .steward/coverage/herald-live-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-herald-live-${{ matrix.group }}
+          path: .steward/coverage/herald-live-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.10 (STEWRD-CAP-175): the herald suite runs as shards, so the floor is judged here from
+  # every shard's coverage report merged (coverage_gates_ci.py --report, repeatable); it rides the package half's
+  # rule. Story 124.2: it reads the live-tree half's report too.
+  herald-gate:
+    # ci-surfaces: pyforge-station-tests.herald-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.herald == 'true')) }}
+    needs: [changes, herald-test, herald-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-herald-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for herald (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: herald
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report ".steward/coverage/herald-unit*.json" --report ".steward/coverage/herald-live*.json"
+
+  marshal-test:
+    # ci-surfaces: pyforge-station-tests.marshal-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.marshal == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 4 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.marshal_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-marshal
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Seed verbs + integration harnesses create real commits; GHA runners
+      # have no git identity by default (same precedent as coverage-gates.yml).
+      - run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+      - run: pixi run --frozen -e pyforge-marshal pyforge-marshal-test
+      # Story 117.10: this shard's report; the marshal-gate job merges every shard's and judges the floor.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/marshal-unit.json .steward/coverage/marshal-unit-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-marshal-unit-${{ matrix.group }}
+          path: .steward/coverage/marshal-unit-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the marshal suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (marshal-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  marshal-live-test:
+    # ci-surfaces: pyforge-station-tests.marshal-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.marshal_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Steward Story 117.21 (STEWRD-CAP-175): 2 shards, as the steward live half has; each uploads its own
+    # coverage report and the marshal gate merges them. The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.marshal_live_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-marshal
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # Seed verbs + integration harnesses create real commits; GHA runners
+      # have no git identity by default (same precedent as coverage-gates.yml).
+      - run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+      - run: pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
+      # This shard's report of the live-tree half; the gate job merges every shard's with the package half's.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/marshal-live.json .steward/coverage/marshal-live-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-marshal-live-${{ matrix.group }}
+          path: .steward/coverage/marshal-live-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.10 (STEWRD-CAP-175): the marshal suite runs as shards, so the floor is judged here from
+  # every shard's coverage report merged (coverage_gates_ci.py --report, repeatable); it rides the package half's
+  # rule. Story 124.2: it reads the live-tree half's report too.
+  marshal-gate:
+    # ci-surfaces: pyforge-station-tests.marshal-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.marshal == 'true')) }}
+    needs: [changes, marshal-test, marshal-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-marshal-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for marshal (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: marshal
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report ".steward/coverage/marshal-unit*.json" --report ".steward/coverage/marshal-live*.json"
+
+  mason-test:
+    # ci-surfaces: pyforge-station-tests.mason-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.mason == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-mason
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-mason pyforge-mason-test
+      # Story 124.2: the package half's report, merged with the live-tree half's by the mason-gate job (Story
+      # 117.2's gate, which read this job's report in place, moved there with the split).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-mason-unit
+          path: .steward/coverage/mason-unit.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the mason suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (mason-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  mason-live-test:
+    # ci-surfaces: pyforge-station-tests.mason-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.mason_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-mason
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-mason pyforge-mason-live-test
+      # The live-tree half's report, merged with the package half's by the gate job.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-mason-live
+          path: .steward/coverage/mason-live.json
+          if-no-files-found: error
+          retention-days: 3
+      # Story 16.2: the first real estate caller of `mason recipe build` --
+      # runs on every execution of this already-existing lane (not only on
+      # demand), against mason's own env, so `mason doctor`'s post-16.1
+      # "recipe verb available" claim is actually exercised here, not just
+      # decomposed and merged. Does not replace the local-recipes
+      # recipe-build route as the estate's primary path. Story 124.2: it
+      # builds recipes/click-help-colors, a read outside mason's package, so
+      # it moved from mason-test to the live-tree half's job.
+      - run: pixi run --frozen -e pyforge-mason pyforge-mason-recipe-build-smoke
+
+  # Story 124.2 (STEWRD-CAP-175): the coverage floor is judged from the union of both halves' reports
+  # (Story 117.2's --report, repeatable); it rides the package half's rule and needs both halves' artifacts.
+  mason-gate:
+    # ci-surfaces: pyforge-station-tests.mason-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.mason == 'true')) }}
+    needs: [changes, mason-test, mason-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-mason-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for mason (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: mason
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report .steward/coverage/mason-unit.json --report ".steward/coverage/mason-live*.json"
+
+  scribe-test:
+    # ci-surfaces: pyforge-station-tests.scribe-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.scribe == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-scribe
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-scribe pyforge-scribe-test
+      # Story 124.2: the package half's report, merged with the live-tree half's by the scribe-gate job (Story
+      # 117.2's gate, which read this job's report in place, moved there with the split).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-scribe-unit
+          path: .steward/coverage/scribe-unit.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the scribe suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (scribe-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  scribe-live-test:
+    # ci-surfaces: pyforge-station-tests.scribe-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.scribe_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      # Story 124.2: only the live-tree half needs the server (scribe's tests/meta/test_live_tree_split.py holds
+      # every `postgres` test `live_tree` too), so the service rides this job and not scribe-test.
+      # pyforge-scribe's durable GraphStore (Story 28.1) needs a real
+      # PostgreSQL + pgvector; the test suite's own conftest.py fails loudly
+      # (does not silently skip) when it can't reach one. Port/user/password/
+      # db match tests/unit/conftest.py's _DEFAULT_PG_DSN verbatim, so
+      # SCRIBE_GRAPH_DSN does not need to be set. Steward Story 117.31: probed every second while it starts, as
+      # Platform CI's services are, so the job no longer waits 13 s for its first health check.
+      postgres:
+        image: pgvector/pgvector:pg17  # PostgreSQL 17, like every pin in the estate (steward Story 67.1)
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: scribe
+          POSTGRES_DB: scribe_graph
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+          --health-start-period 30s
+          --health-start-interval 1s
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-scribe
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - name: Enable pgvector extension
+        env:
+          PGPASSWORD: scribe
+        run: psql -h 127.0.0.1 -p 5433 -U postgres -d scribe_graph -c "CREATE EXTENSION IF NOT EXISTS vector;"
+      - run: pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test
+      # The live-tree half's report, merged with the package half's by the gate job.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-scribe-live
+          path: .steward/coverage/scribe-live.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the coverage floor is judged from the union of both halves' reports
+  # (Story 117.2's --report, repeatable); it rides the package half's rule and needs both halves' artifacts.
+  scribe-gate:
+    # ci-surfaces: pyforge-station-tests.scribe-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.scribe == 'true')) }}
+    needs: [changes, scribe-test, scribe-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-scribe-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for scribe (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: scribe
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report .steward/coverage/scribe-unit.json --report ".steward/coverage/scribe-live*.json"
+
+  steward-test:
+    # ci-surfaces: pyforge-station-tests.steward-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.steward == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 2 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.steward_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-steward.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-steward
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-steward pyforge-steward-test
+      # Story 117.4: the package half's report, merged with the live-tree half's by the steward-gate job.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/steward-unit.json .steward/coverage/steward-unit-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-steward-unit-${{ matrix.group }}
+          path: .steward/coverage/steward-unit-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.4 (STEWRD-CAP-175, ruling D4): the live-tree half of the steward suite -- the modules
+  # marked pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (steward-test) fires on the package and the shared surface only.
+  steward-live-test:
+    # ci-surfaces: pyforge-station-tests.steward-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.steward_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.10 (STEWRD-CAP-175): 4 shards; each runs its pytest-split group on top of xdist and
+    # uploads its own coverage report, which the gate job merges with the others' (minutes are free on this public
+    # repository; the wall is one shard). The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.steward_live_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-steward-live.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-steward
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-steward pyforge-steward-live-test
+      # Story 117.4: the live-tree half's report, merged with the package half's by the steward-gate job.
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/steward-live.json .steward/coverage/steward-live-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-steward-live-${{ matrix.group }}
+          path: .steward/coverage/steward-live-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 117.4: the coverage floor is judged from the union of both halves' reports (Story 117.2's --report, now
+  # repeatable); it rides the package half's rule and needs both halves' artifacts.
+  steward-gate:
+    # ci-surfaces: pyforge-station-tests.steward-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.steward == 'true')) }}
+    needs: [changes, steward-test, steward-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-steward-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for steward (every shard of both halves)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: steward
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report ".steward/coverage/steward-unit*.json" --report ".steward/coverage/steward-live*.json"
+
+  warden-test:
+    # ci-surfaces: pyforge-station-tests.warden-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.warden == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Story 117.38 (STEWRD-CAP-175): 2 shards, as steward-test runs (Story 117.10); the one job took 88 to
+    # 92 s, 55 to 65 s of it the suite. Each shard runs its pytest-split group on top of xdist and uploads its own
+    # coverage report, which warden-gate merges with the others'. The local preflight runs the task unsharded.
+    # Story 117.41 (STEWRD-CAP-175): the changes job's shard table sets the count (fewer on a crowded
+    # run), and --splits reads strategy.job-total, so the split always matches the matrix. A one-shard job runs the
+    # suite with no pytest-split options: at --splits 1, pytest-split 0.11.0's chunking can step past its one group
+    # (IndexError) once the summed durations reach the whole, as warden-test did on dispatch 46144823146.
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.changes.outputs.warden_groups) }}
+    env:
+      PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-warden.json', strategy.job-total, matrix.group) || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-warden
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-warden pyforge-warden-test
+      # Story 124.2: the package half's report, merged with the live-tree half's by the warden-gate job (Story
+      # 117.2's gate, which read this job's report in place, moved there with the split).
+      - name: Name this shard's coverage report
+        run: mv .steward/coverage/warden-unit.json .steward/coverage/warden-unit-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-warden-unit-${{ matrix.group }}
+          path: .steward/coverage/warden-unit-${{ matrix.group }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the live-tree half of the warden suite -- the modules marked
+  # pytest.mark.live_tree -- fires on the package, the shared surface and what those modules read; the package
+  # half (warden-test) fires on the package and the shared surface only. Story 117.4's shape, applied here.
+  # Its checkout is the whole tree (pixi.lock, pixi.toml, .agents/skills/** with its links under .claude/skills/,
+  # and src/** among it): warden's live modules read them, and a missing tree is a failure, never a skip.
+  warden-live-test:
+    # ci-surfaces: pyforge-station-tests.warden-live-test
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.warden_live == 'true')) }}
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-warden
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      - run: pixi run --frozen -e pyforge-warden pyforge-warden-live-test
+      # The live-tree half's report, merged with the package half's by the gate job.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-warden-live
+          path: .steward/coverage/warden-live.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # Story 124.2 (STEWRD-CAP-175): the coverage floor is judged from the union of both halves' reports
+  # (Story 117.2's --report, repeatable); it rides the package half's rule and needs both halves' artifacts.
+  warden-gate:
+    # ci-surfaces: pyforge-station-tests.warden-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && (needs.changes.outputs.warden == 'true')) }}
+    needs: [changes, warden-test, warden-live-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+      # Story 117.27: the gate judges the uploaded reports with the standard library alone, so it needs
+      # no pixi environment (scripts/coverage_gates_ci.py; tests/scripts/test_coverage_gates_ci_driver.py).
+      - uses: ./.github/actions/setup-estate-python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-warden-*
+          path: .steward/coverage
+          merge-multiple: true
+      - name: Coverage gate for warden (both halves' reports)
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+          COVERAGE_GATES_STATIONS: warden
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # CAP-4: never a name a local ref or tag can wear; Story 117.11: the two-commit checkout has no remote ref,
+            # so the merge commit's first parent (the base tip) is the base; the remote ref wins where it exists.
+            if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+              BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+            else
+              BASE="$(git rev-parse HEAD^1)"
+            fi
+          else
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || git hash-object -t tree /dev/null)"
+          fi
+          python scripts/coverage_gates_ci.py --base "$BASE" --head HEAD --suites unit --report ".steward/coverage/warden-unit*.json" --report ".steward/coverage/warden-live*.json"
+
+  # Story 48.10: CAP-5 needs a build time — the root Containerfile was
+  # referenced by no workflow until this job. Mirrors platform-ci.yml's
+  # docker/podman matrix (spec 10.3 / Story 48.10).
+  guild-container:
+    # ci-surfaces: station-tests.guild-container
+    # render: python scripts/ci_surface_gates.py --render
+    # Story 117.6 (STEWRD-CAP-175, ruling D1): the two image builds (263 s + 150 s, after 110-170 s of
+    # freeing the runner's disk) ran on every pull_request of this workflow with no path gate. They run on
+    # push-to-main and nightly in ci-canary.yml (registry row station-tests.guild-container, trigger: main).
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true' && vars.PAUSE_CONTAINER_BUILDS != 'true' && (github.event_name != 'pull_request')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [docker, podman]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Ensure podman is available (rootless)
+        if: matrix.engine == 'podman'
+        run: |
+          if ! command -v podman >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y podman
+          fi
+          podman --version
+          id -u
+
+      - name: Free runner disk for the guild image build
+        # Steward Story 117.39 (STEWRD-CAP-175): the runner's root disk now has about 87 GB free, and
+        # deleting the toolchains took 136 to 163 s. They are deleted only when less than 50 GB is free, which is
+        # more than this step ever left on the old ~14 GB runners (about 39 to 45 GB after deleting).
+        run: |
+          df -h / | tail -1
+          available_gb=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+          if [ "$available_gb" -ge 50 ]; then
+            echo "${available_gb} GB free: nothing to delete"
+            exit 0
+          fi
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/lib/jvm \
+            /usr/local/.ghcup /usr/share/swift || true
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          df -h / | tail -1
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.85.0
+          environments: pyforge-steward
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+
+      - name: Build root Containerfile and run container gates (${{ matrix.engine }})
+        run: pixi run --frozen -e pyforge-steward pyforge-steward-guild-image-build -- ${{ matrix.engine }}

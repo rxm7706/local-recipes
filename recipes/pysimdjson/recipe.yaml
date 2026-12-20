@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pysimdjson
+  version: "7.0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 44cf276e48912a3b9c7ca362c14da8420a7ac15a9f1a16ec95becff86db3904a
+
+build:
+  number: 1
+  skip: match(python, "<3.9")
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - pip
+    - python
+    - cython
+    - setuptools >=74.1
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - simdjson
+      pip_check: true
+
+about:
+  summary: simdjson bindings for python
+  license_file: LICENSE
+  license: Apache-2.0 AND MIT
+  homepage: http://github.com/TkTech/pysimdjson
+
+extra:
+  recipe-maintainers:
+    - CJ-Wright
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysimdjson
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pysimdjson
+  cfe-purls:
+    - pkg:conda/pysimdjson@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysimdjson@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/TkTech/pysimdjson
+  cfe-import-names: [simdjson]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:39Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:39Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

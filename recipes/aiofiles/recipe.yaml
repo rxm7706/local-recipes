@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "25.1.0"
+
+package:
+  name: aiofiles
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/aiofiles/aiofiles-${{ version }}.tar.gz
+  sha256: a8d728f0a29de45dc521f18f07297428d56992a742f0cd2701ba86e44d23d5b2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - aiofiles
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/aiofiles/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: File support for asyncio.
+  description: |
+    File support for asyncio.
+  repository: https://github.com/Tinche/aiofiles
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - kszucs
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aiofiles
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aiofiles
+  cfe-purls:
+    - pkg:conda/aiofiles@${{ version }}?channel=conda-forge
+    - pkg:pypi/aiofiles@${{ version }}
+  cfe-upstream-repo: https://github.com/Tinche/aiofiles
+  cfe-upstream-homepage: https://pypi.org/project/aiofiles/
+  cfe-import-names: [aiofiles]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aiofiles-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T05:41:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:41:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T00:20:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

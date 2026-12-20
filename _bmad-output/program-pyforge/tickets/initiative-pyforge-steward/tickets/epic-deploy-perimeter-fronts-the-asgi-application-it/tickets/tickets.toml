@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 86.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Deploy perimeter renders the ASGI application it is given"
+description = "`steward deploy perimeter --asgi-application <module:attr>` to put that application in the daphne unit"
+verify = "the rendered daphne unit's `ExecStart` names that application and carries no replace-the-placeholder comment, and the duty's summary names it; without `--asgi-application` the daphne unit, the nginx edge config and the grants SQL are byte-identical to a render at `6d5e84cb6b`"
+covers = ["STEWRD-CAP-114"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-1-deploy-perimeter-renders-the-asgi-application-it-is-given"

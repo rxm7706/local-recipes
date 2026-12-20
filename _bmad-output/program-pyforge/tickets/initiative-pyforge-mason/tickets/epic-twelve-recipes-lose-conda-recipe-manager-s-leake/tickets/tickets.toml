@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The twelve recipes carrying conda-recipe-manager's sentinel key are repaired"
+description = "each of the twelve `recipe.yaml` files to say in v1 what its `meta.yaml` says"
+verify = "`grep -rl 'object at 0x' recipes/ --include=recipe.yaml` finds only `recipes/ctng-compilers/recipe.yaml`"
+covers = ["MASON-CAP-32", "MASON-REQ-54"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-1-the-twelve-recipes-carrying-conda-recipe-manager-s-sentinel-key-are-repaired"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CFE's validation reds a recipe with a non-string key or a Python object repr"
+description = "`validate_recipe` to refuse a `recipe.yaml` whose parsed tree holds a non-string mapping key or a Python object's repr"
+verify = "`validate_recipe` exits non-zero on fixtures with a sentinel key (nested, not top-level), an int key and a"
+covers = ["MASON-CAP-32", "MASON-REQ-54"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-2-cfe-s-validation-reds-a-recipe-with-a-non-string-key-or-a-python-object-repr"
+
+[[entry]]
+id = 3
+type = "story"
+title = "ctng-compilers loses its sentinel key once rattler-build renders its output graph"
+description = "`recipes/ctng-compilers/recipe.yaml` to say in v1 what its `meta.yaml` says, as the ten Story 22.1 landed do"
+verify = "`grep -rl 'object at 0x' recipes/ --include=recipe.yaml` no longer lists `recipes/ctng-compilers/recipe.yaml`, and"
+covers = ["MASON-CAP-32", "MASON-REQ-54"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-3-ctng-compilers-loses-its-sentinel-key-once-rattler-build-renders-its-output-graph"
+
+[[entry]]
+id = 4
+type = "story"
+title = "vc loses its sentinel key once rattler-build can emit its vc14 track feature"
+description = "`recipes/vc/recipe.yaml` to say in v1 what its `meta.yaml` says, as the other ten now do"
+verify = "`grep -rl 'object at 0x' recipes/ --include=recipe.yaml` no longer finds `recipes/vc/recipe.yaml`, and the file"
+covers = ["MASON-CAP-32", "MASON-REQ-54"]
+after = ["22.1"]
+hitl = false
+risk = "low"
+v6_key = "22-4-vc-loses-its-sentinel-key-once-rattler-build-can-emit-its-vc14-track-feature"

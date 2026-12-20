@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: aws-c-common
+  version: "1.0.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: ba77547aba0da9b4ed3d652cccab79cfd40fa7a6fa031f63f02e927b55567269
+  patches:
+    - 0001-Explicitly-remove-Werror.patch
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - cmake !=3.19.0,!=3.19.1
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ninja
+  run_exports:
+    - ${{ pin_subpackage("aws-c-common", upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/lib/libaws-c-common${SHLIB_EXT}
+      - if: unix
+        then: test -f $PREFIX/include/aws/common/config.h
+      - if: unix
+        then: test -f $PREFIX/lib/cmake/aws-c-common/modules/AwsCFlags.cmake
+      - if: unix
+        then: "! grep Werror $PREFIX/lib/cmake/AwsCFlags.cmake"
+      - if: win
+        then: if not exist %PREFIX%\\Library\\bin\\aws-c-common.dll exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\include\\aws\\common\\config.h exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\lib\\cmake\\aws-c-common\\modules\\AwsCFlags.cmake exit 1
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Core c99 package for AWS SDK for C. Includes cross-platform primitives, configuration, data structures, and error handling.
+  homepage: https://github.com/awslabs/aws-c-common
+  repository: https://github.com/awslabs/aws-c-common
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-c-common
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-c-common
+  cfe-purls:
+    - pkg:conda/aws-c-common@${{ version }}?channel=conda-forge
+    - pkg:github/aws-c-common@${{ version }}
+  cfe-upstream-repo: https://github.com/awslabs/aws-c-common
+  cfe-upstream-homepage: https://github.com/awslabs/aws-c-common
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-c-common-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:03:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

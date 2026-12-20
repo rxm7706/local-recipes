@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 73.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A follow-up review run is judged and landed by its own branch"
+description = "a run on that `done` spec to be supervised, verified and landed as its own piece of work, and its row closed when it lands"
+verify = "the launch INTENT carries `followup_review` naming `DW-FRR-51-2`; the supervisor stays LIVE until the run's own branch"
+covers = ["MARSHL-CAP-281", "MARSHL-REQ-228"]
+after = ["66.1", "72.1"]
+hitl = false
+risk = "low"
+v6_key = "73-1-a-follow-up-review-run-is-judged-and-landed-by-its-own-branch"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A drain schedules the follow-up review a landed story recommended"
+description = "open follow-up-review rows whose story still asks for one queued after the station's backlog, a bounded few per campaign"
+verify = "it dispatches one follow-up review run for 51.2 (Story 73.1's launch), and after that run lands and closes the row, the next"
+covers = ["MARSHL-CAP-281", "MARSHL-REQ-228"]
+after = ["73.1"]
+hitl = false
+risk = "low"
+v6_key = "73-2-a-drain-schedules-the-follow-up-review-a-landed-story-recommended"

@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: arch
+  version: "9.0.0"
+
+package:
+  name: arch-py
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 83a02c8dfbe94e3fe56aaff225c6e2d35b738e589009202c576ff173fb1e3d21
+
+build:
+  number: 0
+  skip: match(python, "<3.10") or python_impl == "pypy"
+  script:
+    - if: ppc64le
+      then: export PYTHONUNBUFFERED=1
+    # Cross-compilation stuff vendored from numpy-feedstock
+    # necessary for cross-compilation to point to the right env
+    - if: build_platform != target_platform
+      then: export PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig
+    - if: build_platform != target_platform
+      then: echo "python = '${PREFIX}/bin/python'" >> ${CONDA_PREFIX}/meson_cross_file.txt
+    - if: unix
+      then: MESON_ARGS_REDUCED="$(echo $MESON_ARGS | sed 's/--buildtype release //g')"
+    - if: unix
+      then: ${{ PYTHON }} -m pip install -vv --no-deps --ignore-installed . -Csetup-args=${MESON_ARGS_REDUCED// / -Csetup-args=}
+    - if: not unix
+      then: ${{ PYTHON }} -m pip install -vv --no-deps --ignore-installed .
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.0.13
+    - if: build_platform != target_platform
+      then: numpy
+    - if: build_platform != target_platform
+      then: meson-python
+    - if: build_platform != target_platform
+      then: ninja
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - pip
+    - cython >=3.0.13
+    - numpy
+    - meson
+    - meson-python
+    - ninja
+    - setuptools
+    - setuptools_scm =9.2.0
+  run:
+    - python
+    - pandas >=1.4
+    - scipy >=1.8
+    - statsmodels >=0.13
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - arch
+        - arch.unitroot
+        - arch.univariate
+        - arch.bootstrap
+        - arch.covariance
+        - arch.data
+        - arch.utility
+        - arch._version
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - pytest >=8.4.2
+        - pytest-xdist
+    script:
+      - if: (build_platform == target_platform) and (python_impl == "cpython")
+        then: python -c "import arch; arch.test(['-m', '(not slow)'])"
+
+about:
+  license: NCSA
+  license_file: LICENSE.md
+  summary: Autoregressive Conditional Heteroskedasticity (ARCH) and other tools for financial econometrics
+  description: |
+    Autoregressive Conditional Heteroskedasticity (ARCH) and other tools for
+    financial econometrics, written in Python  (with Cython and/or Numba
+    used to improve performance)
+  homepage: https://github.com/bashtage/arch
+  repository: https://github.com/bashtage/arch
+  documentation: https://arch.readthedocs.org/en/latest/
+
+extra:
+  recipe-maintainers:
+    - DanielBok
+    - bashtage
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: arch-py
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: arch
+  cfe-purls:
+    - pkg:conda/arch-py@${{ version }}?channel=conda-forge
+    - pkg:pypi/arch@${{ version }}
+  cfe-upstream-repo: https://github.com/bashtage/arch
+  cfe-upstream-homepage: https://github.com/bashtage/arch
+  cfe-import-names: [arch, arch.unitroot, arch.univariate, arch.bootstrap, arch.covariance, arch.data, arch.utility, arch._version]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/arch-py-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T09:59:12Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlalchemy-databricks
+  version: "0.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/sqlalchemy-databricks/sqlalchemy-databricks-${{ version }}.tar.gz
+  sha256: d6efc02643962a1841eeb9139b942efc0246440c9cef3e7f7ebb3ea8d38eb5c0
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+    - pyhive >=0,<1
+    - sqlalchemy >=1,<2
+    - databricks-sql-connector >=2,<3
+
+tests:
+  - python:
+      imports:
+        - sqlalchemy_databricks
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: SQLAlchemy Dialect for Databricks
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/crflynn/sqlalchemy-databricks
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlalchemy-databricks
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlalchemy-databricks
+  cfe-purls:
+    - pkg:conda/sqlalchemy-databricks@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlalchemy-databricks@${{ version }}
+  cfe-upstream-repo: https://github.com/crflynn/sqlalchemy-databricks
+  cfe-upstream-homepage: https://github.com/crflynn/sqlalchemy-databricks
+  cfe-import-names: [sqlalchemy_databricks]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sqlalchemy-databricks-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T13:03:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: asyncpg
+  version: 0.32.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 45e64e56714d888330b884aad1dfb363d0bf43fb343e3d1a8968525f3bade478
+
+build:
+  number: 0
+  script:
+    - if: win
+      then: del asyncpg\pgproto\pgproto.c asyncpg\protocol\protocol.c
+    - if: unix
+      then: rm asyncpg/pgproto/pgproto.c asyncpg/protocol/protocol.c
+    - ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - cython
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - cython
+    - setuptools
+    - pip
+  run:
+    - python
+    - async-timeout >=4.0.3
+
+tests:
+  - python:
+      imports:
+        - asyncpg
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A fast PostgreSQL Database Client Library for Python/asyncio.
+  description: |
+    asyncpg is a database interface library designed specifically for
+    PostgreSQL and Python/asyncio. asyncpg is an efficient, clean
+    implementation of PostgreSQL server binary protocol for use with Python's
+    asyncio framework.
+  homepage: https://github.com/MagicStack/asyncpg
+  repository: https://github.com/MagicStack/asyncpg
+  documentation: https://magicstack.github.io/asyncpg
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: asyncpg
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: asyncpg
+  cfe-purls:
+    - pkg:conda/asyncpg@${{ version }}?channel=conda-forge
+    - pkg:pypi/asyncpg@${{ version }}
+  cfe-upstream-repo: https://github.com/MagicStack/asyncpg
+  cfe-upstream-homepage: https://github.com/MagicStack/asyncpg
+  cfe-import-names: [asyncpg]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/asyncpg-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T10:02:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

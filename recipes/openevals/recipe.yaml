@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.6"
+
+package:
+  name: openevals
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/openevals/openevals-${{ version }}.tar.gz
+  sha256: 5cdbc2a2f0797ba29e251e425ca68d274bc843544f13be948c691642c861c819
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - langchain >=0.3.18
+    - langchain-openai >=0.3.6
+    - langsmith >=0.3.32
+    - rich >=13.9.4
+
+tests:
+  - python:
+      imports:
+        - openevals
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/langchain-ai/openevals
+  repository: https://github.com/langchain-ai/openevals
+  license: MIT
+  license_file: LICENSE
+  summary: Open-source evaluators for LLM applications
+  description: |
+    Open-source evaluators for LLM applications
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openevals
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openevals
+  cfe-purls:
+    - pkg:conda/openevals@${{ version }}?channel=conda-forge
+    - pkg:pypi/openevals@${{ version }}
+  cfe-upstream-repo: https://github.com/langchain-ai/openevals
+  cfe-upstream-homepage: https://github.com/langchain-ai/openevals
+  cfe-import-names: [openevals]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-approval-on-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/34044
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T22:29:52Z
+  cfe-generated-by-version: 8.66.0
+  cfe-generated-at-datetime: 2026-07-03T12:05:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:30:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: requirements taken from the feedstock so the refresh can proceed: -wheel.
+#    # 2026-07-03 net-new prerequisite for agentevals (universal-mcp chain) (tracker punch-list chain).
+#    # 2026-11-05 refresh_wave A-W19-5: refreshed 0.2.0 -> 0.2.2
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.2.2 -> 0.2.6
+####

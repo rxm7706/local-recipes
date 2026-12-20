@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "93df5d126fc5409cbe6297c26c7841b0bd1e7f8b82fb29f6e99bd319a7b7bf2a",
+      "source": "presentations/pyforge-marshal/project/PyForge Marshal Infographic standalone.html",
+      "url": "https://claude.ai/artifact/2uZnxxB8sK5iasqvyeZCbK",
+      "version": "1795945141-9624"
+    }
+  ]
+}

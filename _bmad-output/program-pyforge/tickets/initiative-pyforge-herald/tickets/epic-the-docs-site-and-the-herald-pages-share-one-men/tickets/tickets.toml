@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The docs home links the herald pages from its left menu and a shared top menu"
+description = "a Herald group in the docs left menu and one top menu on every docs and herald page"
+verify = "the docs left menu lists Tutorials, How-to, Reference, Explanation, Herald, with Herald holding Overview, Dossier, Infographics, Decks and Kedro-Viz; every docs and herald page shows the top menu Docs, Overview, Dossier, Infographics, Decks, Kedro-Viz; every href resolves to a file in the artifact under the configured base path"
+covers = ["HERALD-CAP-58", "HERALD-REQ-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-the-docs-home-links-the-herald-pages-from-its-left-menu-and-a-shared-top-menu"

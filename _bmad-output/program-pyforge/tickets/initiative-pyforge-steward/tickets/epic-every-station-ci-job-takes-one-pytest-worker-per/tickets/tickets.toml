@@ -1,0 +1,14 @@
+# One [[entry]] per `### Story 160.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the station suites, the scripts suite and the CFE meta lane run four workers on CI"
+description = "every CI job that runs a suite under `-n auto` to start one worker per vCPU"
+verify = "each job that is not slower on four workers runs its test step with `PYTEST_XDIST_AUTO_NUM_WORKERS: 4` in its `env` on the pull request's CI, and passes"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci"
+notes = ["needs: mason:51.1"]

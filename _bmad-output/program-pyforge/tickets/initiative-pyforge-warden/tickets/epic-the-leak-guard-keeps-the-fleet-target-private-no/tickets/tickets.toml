@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 18.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The leak guard forbids the listed terms everywhere and the organisation's name in warden's files"
+description = "the leak guard to forbid the repository and project names I list everywhere, and the organisation's name only in warden's own files"
+verify = "each `leak_guard_terms` entry is forbidden in every tracked file and in every file the branch changes; the organisation's name is forbidden only in warden's own files (the declared warden-owned paths, a team-memory entry that names warden, and a line that names warden in the memory index, in another Spec's memlog or in another changed file); a failure prints paths only"
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = ["16.5"]
+hitl = false
+risk = "low"
+v6_key = "18-1-the-leak-guard-forbids-the-listed-terms-everywhere-and-the-organisation-s-name-in-warden-s-files"

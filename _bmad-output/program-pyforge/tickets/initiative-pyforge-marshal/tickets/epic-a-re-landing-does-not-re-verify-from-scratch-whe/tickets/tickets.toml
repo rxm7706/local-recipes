@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 102.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A landing reuses its verified verdict when only a merge of main moved the branch"
+description = "a station to opt in to reusing its verified verdict when the story's own code is unchanged since that verdict"
+verify = "the land-only path runs only the narrow re-check (the S-13.7 guard, `story-status-check`, `deferred-work-check` and the two commit checks), journals `verdict: verified`, `mode: reused`, the reused verdict's id and head and the exempt-file evidence, and lands through `execute_dispatch_land` with its CI wait unchanged; anything else, a red narrow re-check included, re-verifies in full with the decli"
+covers = ["MARSHL-CAP-161", "MARSHL-REQ-193"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "102-1-a-landing-reuses-its-verified-verdict-when-only-a-merge-of-main-moved-the-branch"

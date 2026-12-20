@@ -1,0 +1,109 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Engine protocol and provisioning"
+description = "**every external tool behind one adapter protocol**"
+verify = "every engine adapter implements `name`, `probe() -> version | None`, and its operation"
+covers = ["MASON-REQ-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-engine-protocol-and-provisioning"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`mason package build`"
+description = "**to build my wheel, sdist, and conda package in one command**"
+verify = "a wheel and an sdist are produced via PEP-517 (`python -m build`)"
+covers = ["MASON-REQ-15", "MASON-REQ-21", "MASON-REQ-22"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-mason-package-build"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Ship-target vocabulary and dry-run default"
+description = "**a small, explicit set of ship targets that default to doing nothing**"
+verify = "exactly three forms are accepted: `pypi`, `conda-forge`, `channel:<name>`"
+covers = ["MASON-REQ-16", "MASON-REQ-19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-ship-target-vocabulary-and-dry-run-default"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The `pypi` ship target"
+description = "**to publish my wheel to PyPI**"
+verify = "the wheel and sdist are uploaded via the `twine` engine adapter"
+covers = ["MASON-REQ-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-the-pypi-ship-target"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The `channel:<name>` ship target"
+description = "**to upload my conda package to a named channel**"
+verify = "the `.conda` artifact is uploaded to the named channel via an engine adapter"
+covers = ["MASON-REQ-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-5-the-channel-name-ship-target"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The `conda-forge` ship target"
+description = "**conda-forge shipping to reuse the same submission path as `mason recipe submit`**"
+verify = "it calls the submission function implemented in `recipe.py` (S-2.9)"
+covers = ["MASON-REQ-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-6-the-conda-forge-ship-target"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The `ship` verb and TestPyPI rehearsal"
+description = "**a real `ship` verb and a rehearsal target**"
+verify = "`mason package ship --to <targets>` exists as the canonical shipping command"
+covers = ["MASON-REQ-15", "MASON-REQ-16", "MASON-REQ-24", "MASON-REQ-50"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-9-the-ship-verb-and-testpypi-rehearsal"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Asymmetric receipts, partial failure, and idempotence"
+description = "**a receipt that distinguishes done from queued and survives a retry**"
+verify = "every target carries an explicit `state` of `not_attempted`, `failed`, `pending`, or"
+covers = ["MASON-REQ-17", "MASON-REQ-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-7-asymmetric-receipts-partial-failure-and-idempotence"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Mason ships Mason"
+description = "**Mason to publish its own release**"
+verify = "`pyforge-mason` is published and the receipt shows `terminal` with a URL"
+covers = ["MASON-REQ-24"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-8-mason-ships-mason"

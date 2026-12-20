@@ -1,0 +1,145 @@
+# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Baseline-drift detector at the seam"
+description = "a detector — reading only"
+verify = "a detector — reading only"
+covers = ["MARSHL-CAP-50", "MARSHL-REQ-38"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-1-baseline-drift-detector-at-the-seam"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Baseline-drift defers get loud"
+description = "the detector exits non-zero and the"
+verify = "the detector exits non-zero and the"
+covers = ["MARSHL-CAP-51", "MARSHL-REQ-38"]
+after = ["20.1"]
+hitl = false
+risk = "low"
+v6_key = "20-2-baseline-drift-defers-get-loud"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The gated upstream filing"
+description = "both gates are recorded"
+verify = "both gates are recorded"
+covers = ["MARSHL-CAP-52", "MARSHL-REQ-38", "MARSHL-REQ-39"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-3-the-gated-upstream-filing"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Intent-gap attempts are preserved"
+description = "Marshal-side compensation"
+verify = "Marshal-side compensation"
+covers = ["MARSHL-CAP-61", "MARSHL-CAP-62", "MARSHL-REQ-39"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-4-intent-gap-attempts-are-preserved"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Missing-preserve detector"
+description = "the detector trips a"
+verify = "the detector trips a"
+covers = ["MARSHL-CAP-63", "MARSHL-REQ-39"]
+after = ["20.4"]
+hitl = false
+risk = "low"
+v6_key = "20-5-missing-preserve-detector"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The verify_scope primitive"
+description = "`verify_scope(root, \"A\")`"
+verify = "`verify_scope(root, \"A\")`"
+covers = ["MARSHL-CAP-75", "MARSHL-REQ-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-6-the-verify-scope-primitive"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Both guards hard-fail on drift"
+description = "`scripts/bmad-switch --current` exits non-zero"
+verify = "`scripts/bmad-switch --current` exits non-zero"
+covers = ["MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-40"]
+after = ["20.6"]
+hitl = false
+risk = "low"
+v6_key = "20-7-both-guards-hard-fail-on-drift"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The landing-evidence grammar"
+description = "ONE grammar of landing-evidence shapes"
+verify = "ONE grammar of landing-evidence shapes"
+covers = ["MARSHL-CAP-126", "MARSHL-REQ-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-8-the-landing-evidence-grammar"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Doctor consumes the grammar"
+description = "`story-status`'s evidence routes consume the shared grammar in"
+verify = "`story-status`'s evidence routes consume the shared grammar in"
+covers = ["MARSHL-CAP-127", "MARSHL-REQ-41"]
+after = ["20.8"]
+hitl = false
+risk = "low"
+v6_key = "20-9-doctor-consumes-the-grammar"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Marshal consumes the grammar"
+description = "the promotion classifiers, MRS-STATUS-010, and `marshal retire`"
+verify = "the promotion classifiers, MRS-STATUS-010, and `marshal retire`"
+covers = ["MARSHL-CAP-128", "MARSHL-REQ-41"]
+after = ["20.8"]
+hitl = false
+risk = "low"
+v6_key = "20-10-marshal-consumes-the-grammar"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Doctor's own adoption gap closes — the branch-name fallback and a loose last resort"
+description = "all 25 standing false positives go green with no per-story"
+verify = "all 25 standing false positives go green with no per-story"
+covers = ["MARSHL-CAP-129", "MARSHL-REQ-41"]
+after = ["20.9", "20.10"]
+hitl = false
+risk = "low"
+v6_key = "20-11-doctors-own-adoption-gap-closes-the-branch-name-fallback-and-a-loose-last-resort"
+
+[[entry]]
+id = 12
+type = "story"
+title = "fleet-picture names a stale primary checkout, not just stale loop homes"
+description = "the ATTENTION block names it (\"primary checkout is N commit(s)"
+verify = "the ATTENTION block names it (\"primary checkout is N commit(s)"
+covers = ["MARSHL-REQ-38"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-12-fleet-picture-names-a-stale-primary-checkout-not-just-stale-loop-homes"

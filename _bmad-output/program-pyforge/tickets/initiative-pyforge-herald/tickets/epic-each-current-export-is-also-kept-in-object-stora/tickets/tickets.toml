@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "herald deck publish puts each current export in the object store"
+description = "`herald deck publish <slug>` to put each current export of a deck in the object store, with its metadata"
+verify = "it exits 0; each current export sits at `<prefix>/sha256/<hex>` and reads back byte-identical; the manifest carries topic, kind, date, size, content type, sha256 and source commit for each; a second run uploads nothing; `herald deck exports <slug> --json` prints the records"
+covers = ["HERALD-CAP-54", "HERALD-REQ-38"]
+after = ["28.1"]
+hitl = false
+risk = "low"
+v6_key = "29-1-herald-deck-publish-puts-each-current-export-in-the-object-store"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The published exports are listed and streamed behind the herald role"
+description = "the platform to know which exports are published and to stream one to me only when I hold the herald role"
+verify = "`refresh_deck_exports` fills `DeckExport` from the manifest and the model has no binary field; the list route returns the records; the stream route streams the bytes in bounded chunks with the record's content type; an anonymous call gets 401, a caller without the herald role 403, and an unknown sha256 404; no response carries `Access-Control-Allow-Origin`"
+covers = ["HERALD-CAP-54", "HERALD-REQ-39"]
+after = ["29.1"]
+hitl = false
+risk = "low"
+v6_key = "29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role"

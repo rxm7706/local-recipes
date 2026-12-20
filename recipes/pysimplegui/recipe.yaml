@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pysimplegui
+  version: "5.0.4"
+  styledName: PySimpleGUI
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ styledName }}-${{ version }}.tar.gz
+  sha256: a53846e81056c72f7c44451a7bdd720590ca2bc43565cd4f1e9a16ee785d980c
+
+build:
+  # License doesn't allow redistribution
+  number: 0
+  skip: true
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.4
+  run:
+    - python >=3.4
+
+tests:
+  - python:
+      imports:
+        - PySimpleGUI
+      pip_check: false
+
+about:
+  license: LGPL-3.0-or-later
+  license_file: license.txt
+  summary: GUI SDK Launched in 2018 Actively developed and supported. Super-simple to create custom GUI's.  Python 2.7 & 3 Support. 100 Demo programs & Cookbook for rapid start. Extensive documentation. Examples using Machine Learning(GUI, OpenCV Integration,  Chatterbot), Rainmeter Style Floating Desktop Widgets, Matplotlib
+    + Pyplot integration, add GUI to command line scripts, PDF & Image Viewer. Great for beginners as well as advanced GUI programmers
+  homepage: https://github.com/PySimpleGUI/PySimpleGUI
+  repository: https://github.com/PySimpleGUI/PySimpleGUI
+  documentation: http://www.pysimplegui.org/
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - agcopenhaver
+    - silun
+    - rluria14
+    - oblute
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pysimplegui
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: PySimpleGUI
+  cfe-purls:
+    - pkg:conda/pysimplegui@${{ version }}?channel=conda-forge
+    - pkg:pypi/pysimplegui@${{ version }}
+  cfe-upstream-repo: https://github.com/PySimpleGUI/PySimpleGUI
+  cfe-upstream-homepage: https://github.com/PySimpleGUI/PySimpleGUI
+  cfe-import-names: [PySimpleGUI]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

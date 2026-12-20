@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.25.0"
+
+package:
+  name: pydata-sphinx-theme
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/cd/0f/86b5ade86aec3fbaf322b682698639845069aec5a1b8001df895c9bb2f3e/pydata_sphinx_theme-0.25.0.tar.gz
+  sha256: d007ed48d20bc6a55440a294e3528f019ec33d8a0b129445d8a6ee41b696c706
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - babel
+    - python ${{ python_min }}.*
+    - pip
+    - sphinx-theme-builder >=0.3.2
+  run:
+    - python >=${{ python_min }}
+    - sphinx <10,>=8.2
+    - beautifulsoup4
+    - docutils !=0.17.0
+    - babel
+    - pygments >=2.7
+    - accessible-pygments
+    - jinja2
+    - requests
+
+tests:
+  - python:
+      imports:
+        - pydata_sphinx_theme
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/pydata-sphinx-theme/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Bootstrap-based Sphinx theme from the PyData community
+  description: |
+    Bootstrap-based Sphinx theme from the PyData community
+  repository: https://github.com/pydata/pydata-sphinx-theme
+
+extra:
+  recipe-maintainers:
+    - jorisvandenbossche
+    - bollwyvl
+    - Yann-P
+    - Carreau
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pydata-sphinx-theme
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pydata-sphinx-theme
+  cfe-purls:
+    - pkg:conda/pydata-sphinx-theme@${{ version }}?channel=conda-forge
+    - pkg:pypi/pydata-sphinx-theme@${{ version }}
+  cfe-upstream-repo: https://github.com/pydata/pydata-sphinx-theme
+  cfe-upstream-homepage: https://pypi.org/project/pydata-sphinx-theme/
+  cfe-import-names: [pydata_sphinx_theme]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pydata-sphinx-theme-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:29:22Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:20:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:24:10Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +babel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +babel)
+####

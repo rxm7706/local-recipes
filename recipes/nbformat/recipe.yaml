@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.11.1"
+
+package:
+  name: nbformat
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/nbformat/nbformat-${{ version }}.tar.gz
+  sha256: 32d4521c68c6e7d5b29c76defaeed9f42ea733142b9b19f88277ce10390b9c4d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5
+    - hatch-nodejs-version
+  run:
+    - python >=${{ python_min }}
+    - python-fastjsonschema >=2.15
+    - jsonschema >=2.6
+    - jupyter-core !=5.0.*,>=4.12
+    - traitlets >=5.1
+
+tests:
+  - python:
+      imports:
+        - nbformat
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://jupyter.org
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: The Jupyter Notebook format
+  description: |
+    The Jupyter Notebook format
+  repository: https://github.com/jupyter/nbformat.git
+  documentation: https://nbformat.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - minrk
+    - pelson
+    - takluyver
+    - ocefpaf
+    - mpacer
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nbformat
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nbformat
+  cfe-purls:
+    - pkg:conda/nbformat@${{ version }}?channel=conda-forge
+    - pkg:pypi/nbformat@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter/nbformat.git
+  cfe-upstream-homepage: https://jupyter.org
+  cfe-import-names: [nbformat]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nbformat-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - version-update-to-5.11.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:59:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:59:58Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

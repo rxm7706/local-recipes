@@ -1,0 +1,133 @@
+# One [[entry]] per `### Story 48.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The ledger syncer guards blocked and missing keys"
+description = "the twin's `blocked` survives (a `STICKY_STATUSES` set mirroring `sprint_plan.py:77`), and a key present in the twin but absent from the feed is restored or refused — never silently dropped — on the bare path too (`main()` today acts on `missing` only under `--repair-feed`)"
+verify = "the twin's `blocked` survives (a `STICKY_STATUSES` set mirroring `sprint_plan.py:77`), and a key present in the twin but absent from the feed is restored or refused — never silently dropped — on the bare path too (`main()` today acts on `missing` only under `--repair-feed`)"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-1-the-ledger-syncer-guards-blocked-and-missing-keys"
+
+[[entry]]
+id = 2
+type = "story"
+title = "R-18 sizing rewrite"
+description = "HPA exists on web and worker, PodDisruptionBudgets exist, LLM inference is stated external, and `helm template` renders the resources under the chart's existing invariant tests"
+verify = "HPA exists on web and worker, PodDisruptionBudgets exist, LLM inference is stated external, and `helm template` renders the resources under the chart's existing invariant tests"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-2-r-18-sizing-rewrite"
+
+[[entry]]
+id = 3
+type = "story"
+title = "R-19 network baseline"
+description = "the platform, worker, sidecar and mcp-host pods still reach exactly their declared peers on CRC, proven by a chart invariant test and an attended bring-up note"
+verify = "the platform, worker, sidecar and mcp-host pods still reach exactly their declared peers on CRC, proven by a chart invariant test and an attended bring-up note"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-3-r-19-network-baseline"
+
+[[entry]]
+id = 4
+type = "story"
+title = "R-20 secrets profile"
+description = "it states age key custody and rotation, ships one `ExternalSecret` example for the Vault/ESO profile, and a rotation runbook for `DJANGO_SECRET_KEY`, `REDIS_PASSWORD`, the DB roles and the assertion PEM with dual-key verify during rotation"
+verify = "it states age key custody and rotation, ships one `ExternalSecret` example for the Vault/ESO profile, and a rotation runbook for `DJANGO_SECRET_KEY`, `REDIS_PASSWORD`, the DB roles and the assertion PEM with dual-key verify during rotation"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-4-r-20-secrets-profile"
+
+[[entry]]
+id = 5
+type = "story"
+title = "R-21 observability contract"
+description = "SLOs exist for `/ht/`, MCP p99, queue age and event lag, alert rules render from the chart, and Doctor's flag kill-switch has a metrics write path"
+verify = "SLOs exist for `/ht/`, MCP p99, queue age and event lag, alert rules render from the chart, and Doctor's flag kill-switch has a metrics write path"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-5-r-21-observability-contract"
+
+[[entry]]
+id = 6
+type = "story"
+title = "R-22 live browser streaming, or the pillar deleted"
+description = "either a Channels consumer over redis-broker Streams with per-`sub` filtering ships behind the `pyforge-steward[dashboard]` extra, or the pillar is deleted from the Dream with a dated operator ruling — one or the other, recorded in the same story"
+verify = "either a Channels consumer over redis-broker Streams with per-`sub` filtering ships behind the `pyforge-steward[dashboard]` extra, or the pillar is deleted from the Dream with a dated operator ruling — one or the other, recorded in the same story"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-6-r-22-live-browser-streaming-or-the-pillar-deleted"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The CAP-axis namespace pass"
+description = "no non-canopy satellite cites a bare `CAP-n`, the six double-prefix artifacts and two space-form stragglers are cleaned, and `ad_citation_check` gains the CAP form so the regression cannot recur"
+verify = "no non-canopy satellite cites a bare `CAP-n`, the six double-prefix artifacts and two space-form stragglers are cleaned, and `ad_citation_check` gains the CAP form so the regression cannot recur"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-7-the-cap-axis-namespace-pass"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The Single-Spec merge"
+description = "`dream-chain-check` and `chain-completeness-check` stay green, `extends:` is retired, and `[feature.python-agent-platform]` is not renamed — that is a separate named story if ever"
+verify = "`dream-chain-check` and `chain-completeness-check` stay green, `extends:` is retired, and `[feature.python-agent-platform]` is not renamed — that is a separate named story if ever"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-8-the-single-spec-merge"
+
+[[entry]]
+id = 9
+type = "story"
+title = "OIDC default profile — Keycloak in-cluster, BYO seam kept"
+description = "a chart-rendered deployment authenticates through it end to end, and the `COMPONENT_OIDC_*` seam remains the BYO-IdP escape hatch with a documented profile for an external IdP"
+verify = "a chart-rendered deployment authenticates through it end to end, and the `COMPONENT_OIDC_*` seam remains the BYO-IdP escape hatch with a documented profile for an external IdP"
+covers = []
+after = ["48.4"]
+hitl = false
+risk = "low"
+v6_key = "48-9-oidc-default-profile-keycloak-in-cluster-byo-seam-kept"
+
+[[entry]]
+id = 10
+type = "story"
+title = "The one-container Guild proves itself at build time — CI builds the root Containerfile"
+description = "CAP-5 — \"the image proves itself at build time\" — has a build time, and a regression in the image fails CI instead of failing silently"
+verify = "CAP-5 — \"the image proves itself at build time\" — has a build time, and a regression in the image fails CI instead of failing silently"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-10-the-one-container-guild-proves-itself-at-build-time-ci-builds-the-root-containerfile"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The platform image can import the warden engine it calls"
+description = "`python -c \"import pyforge.warden.cli\"` resolves inside the platform environment, a test asserts it, and the compliance job runs instead of failing"
+verify = "`python -c \"import pyforge.warden.cli\"` resolves inside the platform environment, a test asserts it, and the compliance job runs instead of failing"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-11-the-platform-image-can-import-the-warden-engine-it-calls"

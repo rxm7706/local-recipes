@@ -1,0 +1,385 @@
+# Story 10.3 ("One image, both engines"): multi-stage build following the
+# same PIXI MATERIALIZATION PATTERN as the repo-root Containerfile (Story
+# 7.1) -- a pixi builder stage materializes the `python-agent-platform` env
+# (Story 10.2), and a minimal runtime stage copies the materialized env +
+# app code, with no pixi binary in the final image. Diverges from Story
+# 7.1's Containerfile in two deliberate ways:
+#   1. Runtime base is UBI9-minimal, not ubuntu -- spec-python-agent-
+#      platform's Constraints name Red Hat OCP as the first deployment
+#      target (`restricted-v2` SCC), so this image is built for that
+#      posture from the start, not retrofitted later.
+#   2. The runtime stage runs as a non-root, arbitrary-UID-compatible user
+#      (GID 0, `g+rwX` on exactly the three paths written at runtime --
+#      `MEDIA_ROOT`, `$HOME`, and `/app/.langflow`; see the permissions RUN
+#      near the bottom for why `STATIC_ROOT` and `/app` itself are
+#      deliberately NOT among them)
+#      instead of root -- OCP's `restricted-v2` assigns a RANDOM uid at
+#      deploy time, so nothing here may hardcode a specific uid.
+#
+# BUILD CONTEXT DEVIATION FROM THE SPEC'S LITERAL VERIFICATION COMMAND:
+# spec-10-3-one-image-both-engines.md's `## Verification` section names
+# `docker build -f src/platform/Containerfile -t platform-test src/platform`
+# (context = src/platform/). That command does not actually work: the
+# builder stage's `pixi install --frozen -e python-agent-platform` reads
+# the WORKSPACE-ROOT `pixi.toml`/`pixi.lock` -- the `python-agent-platform`
+# feature lives in the one repo-root manifest, same as every other pixi
+# feature in this factory -- and those two files are not inside
+# `src/platform/`. Docker cannot COPY a file from outside the build context
+# without a second `--build-context` (a BuildKit extension beyond the one
+# the spec's own Boundaries & Constraints already caps at one:
+# `--mount=type=secret`). The working invocation -- the one every command in
+# this story's Design Notes, local verification, and CI job actually uses --
+# is `docker build -f src/platform/Containerfile -t platform-test .`
+# (context = REPO ROOT), exactly mirroring how the repo-root Containerfile
+# (Story 7.1) already builds itself (`docker build -f Containerfile .`).
+# This also means the repo-root `.dockerignore` -- not a new
+# `src/platform/.dockerignore` -- governs what reaches this build; see that
+# file's own "Story 10.3" section for the platform-specific additions this
+# story made there instead.
+#
+# --platform=linux/amd64 pinned on every stage for the same reason as the
+# repo-root Containerfile: the `python-agent-platform` feature's own
+# `platforms = ["linux-64", "osx-arm64-min"]` (pixi.toml, `[feature.
+# python-agent-platform]`) has no `linux-aarch64` entry, so an unpinned
+# build on an arm64 Docker host would fail `pixi install --frozen` outright
+# with no matching lock entry for the host's native arch.
+
+# pixi.toml's own `requires-pixi` floor is `>=0.77.0` (checked live), and
+# so is every other pixi pin site in the repo, including the repo-root
+# Containerfile (Story 7.1) -- which used to sit BELOW the floor its own
+# manifest declared (`ghcr.io/prefix-dev/pixi:0.76.1` against a 0.76.2
+# floor, a hard build failure when Story 10.3 first reused that tag).
+# Closed 2026-08-21 in the same pass that raised the workspace floor to
+# 0.77.0 (see pixi.toml's `requires-pixi` comment). This tag is registered
+# in `scripts/pixi_version_registry.py` -- `pixi run -e pyforge-guild
+# pixi-version-check` fails CI if it ever drifts from the workspace floor
+# again, and `bump-pixi-version` is how you change it.
+FROM --platform=linux/amd64 ghcr.io/prefix-dev/pixi:0.85.0 AS builder
+
+# WORKDIR /app -- fixed and short, mirrors the repo-root Containerfile's own
+# `/pyforge` rationale (this repo's worktree tooling has a documented
+# path-length panic in pixi-build-backends past a ~173-byte workspace root;
+# see that Containerfile's own comment for the full citation). `/app` is 4
+# bytes.
+WORKDIR /app
+
+# Full repo checkout, not a cherry-picked subset: this builder stage needs
+# three things the platform's own `pixi.toml`/`pixi.lock` reference-only
+# COPY couldn't supply on its own -- (a) the `python-agent-platform` env
+# itself, (b) a SECOND, build-time-only env (`pyforge-steward`) to run the
+# secrets-scan gate below (see that RUN step's own comment for why this
+# lives here and not in the final stage), which is a local path dependency
+# on `src/shared/packages/pyforge-steward` + `pyforge-core`, and (c)
+# `scripts/container-gates` itself. Copying the whole tree once, exactly
+# like the repo-root Containerfile does, is simpler and less error-prone
+# than cherry-picking each of those paths individually -- this is a
+# BUILDER-stage-only cost (discarded from the final image; see the runtime
+# stage below, which COPYs only the two specific artifacts it needs).
+COPY . /app
+
+# .pixi/config.toml is tracked and load-bearing but deliberately NOT reached
+# via the COPY above -- see the repo-root Containerfile's identical comment
+# for the full reasoning (retro action item 9, 2026-09-05): reproducing its
+# one setting directly here removes the need for a `.dockerignore` negation
+# that would otherwise force the builder to walk the whole `.pixi/` tree.
+RUN mkdir -p .pixi && printf 'run-post-link-scripts = "insecure"\n' > .pixi/config.toml
+
+# --frozen: install EXACTLY what pixi.lock says, matching the repo-root
+# Containerfile's own convention and rationale (see that file's comment on
+# `pixi install --frozen` for the full `--frozen` vs `--locked` reasoning).
+RUN pixi install --frozen -e python-agent-platform
+
+# The activation script for `python-agent-platform` -- sourced by the
+# runtime entrypoint below so gunicorn/Django/langflow/dbgpt all land on
+# PATH without shipping the pixi binary itself into the runtime stage.
+RUN pixi shell-hook -e python-agent-platform -s bash > /app/shell-hook.sh
+
+# Django-host extras (django-structlog, django-allauth, uvicorn-worker, …)
+# live on [feature.python-agent-platform.dependencies] and are installed by
+# `pixi install --frozen -e python-agent-platform` above. There is no pip --no-deps
+# layer (spec-platform-image-one-pixi-env). Overlaps fail at lock, not at image build.
+
+# Story 7.3 ("Credentials never enter image layers") gate, reused verbatim
+# (AD-2 -- no second scanner) -- see that story's spec for the full
+# rationale of the gate itself.
+#
+# DEVIATION FROM THE SPEC'S LITERAL "final stage" WORDING: the Boundaries &
+# Constraints line says this RUN step lives in "the final stage". It runs
+# in the BUILDER stage here instead, for one concrete reason: `steward`
+# (the binary `scripts/container-gates secrets-scan` subprocesses into) is
+# the `pyforge-steward` package's own console script, which is NOT -- and
+# must not become -- a dependency of `python-agent-platform` (that env is
+# scoped to exactly the three agentic engines + the Django-host deps CAP-5
+# names; pulling in a whole factory station CLI to satisfy a build-time
+# gate would be real scope creep on "one factory-sourced environment").
+# This builder stage already has full pixi + the whole checkout (see the
+# `COPY . /app` above), so it can materialize `pyforge-steward` as a
+# SEPARATE, build-time-only env the same way the repo-root Containerfile
+# materializes `pyforge-container` -- and, critically, this env is never
+# COPY'd into the runtime stage, so it costs nothing in the shipped image.
+# The safety property the spec's wording protects -- "a finding fails
+# `docker build`/`podman build` itself, not a later `docker run`" -- holds
+# identically here: a nonzero `RUN` in ANY stage aborts the whole build.
+# SCOPE = exactly what the runtime stage ships that this build produced:
+# `src/platform` (the human-authored tree its `COPY src/platform/ /app/`
+# brings in, already narrowed by the same repo-root `.dockerignore` that
+# governs that COPY) PLUS `/app/shell-hook.sh` (generated above by `pixi
+# shell-hook` and `COPY --from=builder`'d into the runtime stage, so it is
+# genuinely shipped content and not builder-only). Scanning the hook matches
+# Story 7.1's own precedent, which scans `/shell-hook.sh` and
+# `/entrypoint.sh` alongside its code tree -- `pixi shell-hook` renders
+# activation-time environment variables into that file, which is exactly the
+# shape a build-host credential would take if one ever leaked into the
+# builder's environment. (Today it emits only `PATH`/`CONDA_*`/`PIXI_*` and
+# Story 27.6's `LIQUIBASE_ANALYTICS_ENABLED=false`; the gate is what keeps
+# that true rather than assumed.)
+# NOT scanned, deliberately: the rest of the `/app` monorepo checkout (never
+# copied into the runtime stage -- scanning it would just re-run Story 7.3's
+# already-proven-clean gate over content this image never ships) and the
+# materialized conda env under `.pixi/envs/` (third-party package payload
+# from the lock, not authored here). `/app/entrypoint.sh` is generated in
+# the runtime stage from a fixed `printf` literal with no build-time
+# interpolation, so it carries no leak surface to scan.
+RUN pixi install --frozen -e pyforge-steward
+RUN pixi shell-hook -e pyforge-steward -s bash > /app/steward-shell-hook.sh
+RUN bash -c "source /app/steward-shell-hook.sh \
+    && python3 /app/scripts/container-gates secrets-scan \
+        /app/src/platform /app/shell-hook.sh \
+        /app/src/shared/packages/django-pyforge/src \
+        /app/src/shared/packages/django-warden/src \
+        /app/src/shared/packages/django-atlas/src \
+        /app/src/shared/packages/django-doctor/src \
+        /app/src/shared/packages/django-herald/src \
+        /app/src/shared/packages/django-marshal/src \
+        /app/src/shared/packages/django-mason/src \
+        /app/src/shared/packages/django-scribe/src \
+        /app/src/shared/packages/django-steward/src \
+        /app/src/shared/packages/pyforge-steward/src \
+        /app/src/shared/packages/pyforge-core/src \
+        /app/src/shared/packages/pyforge-mason/src \
+        /app/src/shared/packages/pyforge-herald/src"
+
+FROM --platform=linux/amd64 registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS runtime
+
+# WORKDIR /app -- same absolute path as the builder stage. This is not
+# cosmetic: `pixi shell-hook`'s output bakes ABSOLUTE paths into
+# `/app/.pixi/envs/python-agent-platform/...` for this exact env, so the
+# runtime stage must reuse the identical path or the copied hook script
+# would source activation scripts that no longer exist.
+WORKDIR /app
+
+# Only the materialized env + its activation hook -- not the whole
+# checkout the builder stage happens to contain (that included the full
+# monorepo, the `pyforge-steward` build-time env, and pixi's own package
+# cache, none of which belong in the runtime image).
+COPY --from=builder /app/.pixi/envs/python-agent-platform /app/.pixi/envs/python-agent-platform
+COPY --from=builder /app/shell-hook.sh /app/shell-hook.sh
+
+# App code -- fresh from the build context (repo root), not from the
+# builder stage, so this COPY (and its exclusions) is governed by the
+# repo-root `.dockerignore` alone, same as everything else in this stage.
+COPY src/platform/ /app/
+# Story 18.1: chrome package lives under src/shared; runtime COPY of
+# src/platform cannot see it. Place the module next to config/ so Django
+# can import django_pyforge without a hatchling build in the image env.
+COPY src/shared/packages/django-pyforge/src/django_pyforge /app/django_pyforge
+# Steward 19.1: warden portal lives under src/shared; same COPY shape as chrome.
+COPY src/shared/packages/django-warden/src/django_warden_fabric /app/django_warden_fabric
+# Steward 19.2: remaining station shells (projection-only chrome).
+COPY src/shared/packages/django-atlas/src/django_atlas_portal /app/django_atlas_portal
+# Story 23.1: atlas board imports pyforge.steward.dashboard; platform COPY
+# of src/platform cannot see the factory package, same shape as chrome.
+COPY src/shared/packages/pyforge-steward/src/pyforge /app/pyforge
+# Story 14.2 made pyforge.steward depend on pyforge.core (atomic_write). The
+# builder installs both as editable .pth entries pointing at /app/src/shared/...,
+# which this stage does not carry -- so collectstatic died with
+# `ModuleNotFoundError: No module named 'pyforge.core'` (Platform CI, 2026-09-04).
+# Same COPY shape as steward above; both are `pyforge` namespace packages
+# (no __init__.py), so steward/ and core/ merge under /app/pyforge/.
+COPY src/shared/packages/pyforge-core/src/pyforge/core /app/pyforge/core
+# Story 49.14: mason portal boot reconcile imports pyforge.mason.boot at runtime.
+COPY src/shared/packages/pyforge-mason/src/pyforge/mason /app/pyforge/mason
+# Herald Epic 19.1: config/station_api.py's register_station_api("herald", 1)
+# imports pyforge.herald.station_api by name at ASGI app load time (never a
+# direct `pyforge.*` import from src/platform/ itself, per that module's own
+# docstring) -- without this line the image crashes on boot with
+# ModuleNotFoundError: No module named 'pyforge.herald' the moment
+# config/asgi.py loads (never caught by Platform CI's own `test` job, which
+# runs against the separate platform-ci-test pixi env that already declares
+# pyforge-herald -- only a real container run exercises this path). Same
+# namespace-package COPY shape as steward/core/mason above; station_api.py's
+# own module-level code is zero-import beyond stdlib typing, so the heavier
+# pyforge-herald runtime deps (mcp, httpx2, playwright, python-pptx) that a
+# live webhook request would lazily need stay out of this image.
+COPY src/shared/packages/pyforge-herald/src/pyforge/herald /app/pyforge/herald
+COPY src/shared/packages/django-doctor/src/django_doctor_portal /app/django_doctor_portal
+COPY src/shared/packages/django-herald/src/django_herald_portal /app/django_herald_portal
+COPY src/shared/packages/django-marshal/src/django_marshal_portal /app/django_marshal_portal
+COPY src/shared/packages/django-mason/src/django_mason_portal /app/django_mason_portal
+COPY src/shared/packages/django-scribe/src/django_scribe_portal /app/django_scribe_portal
+COPY src/shared/packages/django-steward/src/django_steward_portal /app/django_steward_portal
+# Probe portals are test fixtures, not production station shells.
+RUN rm -rf /app/django_pyforge/probe_portal /app/django_pyforge/workclass_probe
+
+# Same `exec -- "$@"` pattern (and the same reason) as the repo-root
+# Containerfile's entrypoint: without the `--` terminator, a leading-dash
+# CMD override (e.g. an operator running `<image> --help` against some
+# future management command) would be parsed as bash's OWN option instead
+# of being handed to `exec`.
+RUN printf '#!/bin/bash\nset -e\nsource /app/shell-hook.sh\nexec -- "$@"\n' > /app/entrypoint.sh \
+    && chmod +x /app/entrypoint.sh
+
+# $HOME is a DEDICATED SUBDIRECTORY, deliberately not `/app` itself.
+# An arbitrary UID needs a writable `$HOME` (gunicorn 26 opens a control
+# socket at `$HOME/.gunicorn/gunicorn.ctl` on boot; other libraries want a
+# cache/config dir), and the obvious way to give it one is `HOME=/app` plus
+# `chmod g+rwX /app`. That was the earlier shape here, and review caught
+# what it actually grants: on POSIX, permission to unlink or rename an entry
+# comes from the DIRECTORY, not the file. A group-writable `/app` therefore
+# lets the runtime user `rm /app/entrypoint.sh` and write its own in place,
+# or `mv /app/config /app/config.old` -- the file MODES stay read-only and
+# are entirely beside the point. That turns "the app cannot modify its own
+# code" into a claim this image did not hold, and it is reachable by anything
+# that gets code execution as the runtime user.
+# Pointing `$HOME` at `/app/.home` (group-0-owned, `g+rwX`) gives every
+# library the writable home it wants while `/app` stays root:root 0755 --
+# traversable and readable by any UID, unlinkable by none. Created here
+# rather than in the permissions RUN below because `collectstatic`/`compress`
+# run in between and read `$HOME`.
+RUN mkdir -p /app/.home
+ENV HOME=/app/.home
+ENV DJANGO_SETTINGS_MODULE=config.settings.production
+
+# `collectstatic` -- REQUIRED before this image can serve a single real
+# page. `production.py`'s `STORAGES["staticfiles"]` is WhiteNoise's
+# `CompressedManifestStaticFilesStorage`, which raises `ValueError: Missing
+# staticfiles manifest entry` for any `{% static %}` reference (six of them
+# in `platformapp/templates/base.html` alone -- extended by essentially
+# every real page including the Django admin) unless the manifest already
+# exists on disk. `/ht/` and the FastAPI `/api/health` seam never exercise
+# `{% static %}`, so this gap shipped past every one of this story's own
+# smoke tests -- caught only in review. `DJANGO_SECRET_KEY`/`DJANGO_ADMIN_URL`
+# have no defaults in `production.py` (`env("...")`, no `default=`), so
+# `django.setup()` itself fails without them even for a build-time-only
+# command that touches no real secret or database -- these two values are
+# BUILD-TIME-ONLY placeholders, scoped to this single `RUN`'s environment,
+# never persisted as image `ENV` (the running container gets its real
+# `DJANGO_SECRET_KEY` from a runtime secret injection, unchanged by this
+# story). `DATABASE_URL`/`REDIS_URL` both have real defaults in
+# `base.py`/`production.py` and are never touched by either command below.
+#
+# THREE passes are required, in this exact order -- caught live in review
+# across two iterations, neither single-pass ordering works:
+#   1. `collectstatic` -- WhiteNoise's `CompressedManifestStaticFilesStorage`
+#      (`STORAGES["staticfiles"]`) requires its manifest to already exist on
+#      disk before ANY `{% static %}` reference resolves. `{% compress %}`
+#      blocks in `templates/base.html` contain `{% static %}` tags
+#      internally, so running `compress` first (attempted first, before this
+#      fix) fails silently -- `Compressed 0 block(s) from 152 template(s)`,
+#      no error, no output -- because compress can't resolve those inner
+#      `{% static %}` references without a manifest that doesn't exist yet.
+#   2. `compress --force` -- NOW `{% static %}` resolves (pass 1's manifest
+#      exists), so this generates the actual bundled/hashed CSS+JS output
+#      django-compressor's `COMPRESS_OFFLINE = True` requires (that file's
+#      own comment: "required when using Whitenoise") plus its own offline
+#      manifest, found by `STATICFILES_FINDERS`'s registered
+#      `compressor.finders.CompressorFinder` (`config/settings/base.py`).
+#   3. `collectstatic` again -- pass 1's manifest doesn't know about pass
+#      2's newly-generated compressed files yet (they didn't exist during
+#      pass 1); without this second pass django's `{% compress %}` tag 500s
+#      at request time with `OfflineGenerationError: ... offline
+#      compression enabled but key "..." is missing from offline manifest`
+#      (confirmed live, the collectstatic-then-compress-only two-pass
+#      attempt still 500'd the home page for exactly this reason).
+#
+# VENDORED-ASSET PRECONDITION, recorded here because this RUN is where it
+# fails: `CompressedManifestStaticFilesStorage` also hard-fails on any file
+# a collected asset REFERENCES but that isn't vendored alongside it. Story
+# 10.1's `platformapp/static/{css,js}/vendor/bootstrap.min.*` each ended
+# with a `sourceMappingURL=bootstrap.min.*.map` comment while neither `.map`
+# was ever vendored, so pass 1 aborted the build with `ValueError: The file
+# 'css/vendor/bootstrap.min.css.map' could not be found`. Fixed by stripping
+# those two trailing comments (a pure DevTools debugging hint; the app is
+# unaffected, and the tree stays fully offline/zero-CDN rather than pulling
+# two more binary artifacts). IF YOU RE-VENDOR BOOTSTRAP FROM A CDN, the
+# comments come back and this RUN fails again -- either strip them the same
+# way or vendor the two `.map` files too.
+# CAP-3: collectstatic imports production settings; COMPONENT_RUNTIME=local
+# keeps stage-1/2 refusals from treating the image build as a live deploy
+# (build still may use the cookiecutter placeholder admin URL).
+RUN COMPONENT_RUNTIME=local \
+    DJANGO_SECRET_KEY=build-time-collectstatic-placeholder-not-a-real-secret \
+    DJANGO_ADMIN_URL=admin/ \
+    bash -c "source /app/shell-hook.sh \
+        && python manage.py collectstatic --noinput \
+        && python manage.py compress --force \
+        && python manage.py collectstatic --noinput"
+
+# Arbitrary-UID / rootless setup (OCP `restricted-v2`): group-own by GID 0,
+# rather than chmod'ing for one hardcoded UID, because `restricted-v2`
+# assigns a RANDOM uid at deploy time and keeps only the declared GID.
+#
+# EXACTLY THREE PATHS ARE GROUP-WRITABLE, and the distinction between them and
+# everything else is the whole security posture of this image:
+#   - `MEDIA_ROOT` (`config/settings/base.py`: `APPS_DIR / "media"`) -- user
+#     uploads; genuinely written at runtime.
+#   - `$HOME` (`/app/.home`, created above) -- gunicorn's control socket and
+#     any library cache/config dir.
+#   - `/app/.langflow` -- Langflow's config + knowledge-base scratch
+#     (`LANGFLOW_CONFIG_DIR` / `LANGFLOW_KNOWLEDGE_BASES_DIR` default to
+#     `BASE_DIR / ".langflow" / {config,knowledge_bases}` in
+#     `config/settings/base.py`). `create_app()` mkdir's both at import
+#     time; without this grant the arbitrary-UID gunicorn worker dies with
+#     `PermissionError: /app/.langflow` before `/ht/` can ever 200 (caught
+#     in platform-ci `container` on PR #567). Same category as `MEDIA_ROOT`
+#     (ephemeral runtime scratch, gitignored as `src/platform/.langflow/`),
+#     NOT a `$HOME` substitute -- `/app` itself stays unwritable.
+# `STATIC_ROOT` (`BASE_DIR / "staticfiles"`, populated by `collectstatic`
+# above) is group-READABLE ONLY (`g+rX`, no `w`). Nothing writes to it after
+# the build -- WhiteNoise's `CompressedManifestStaticFilesStorage` serves it
+# read-only from a manifest baked in three passes above -- and it is the one
+# tree in this image whose contents are handed to every visitor's browser as
+# executable JS. Leaving it writable would let anything running as the
+# runtime user rewrite `/app/staticfiles/js/vendor/bootstrap.min.<hash>.js`
+# in place and have WhiteNoise serve the modified bundle, with no image-layer
+# change to detect it. (Consequence, stated so it isn't rediscovered as a
+# bug: `manage.py collectstatic` cannot be re-run inside a running container.
+# That is the intended posture for an immutable image; re-run it in a build.)
+#
+# `/app` ITSELF IS DELIBERATELY NOT IN THIS LIST -- it stays root:root 0755,
+# group `r-x`. An earlier revision made it group-writable to serve as
+# `$HOME`; review caught that POSIX takes unlink/rename permission from the
+# DIRECTORY, so that grant let the runtime user replace `/app/entrypoint.sh`
+# outright. `$HOME` moved to `/app/.home` (see the `ENV HOME=` block above)
+# precisely so this line no longer has to touch `/app`.
+#
+# This app's own `LOGGING` config (`config/settings/base.py` and
+# `production.py`) uses a `console` `StreamHandler` only -- there is no
+# on-disk log directory to chmod. If a future story adds a file-based log
+# handler, that story must extend the writable list here.
+RUN chmod -R go-w /app \
+    && mkdir -p /app/platformapp/media /app/.langflow \
+    && chgrp -R 0 /app/platformapp/media /app/.home /app/.langflow \
+    && chmod -R g+rwX /app/platformapp/media /app/.home /app/.langflow \
+    && chgrp -R 0 /app/staticfiles \
+    && chmod -R g+rX /app/staticfiles
+
+# USER 1001:0 -- an arbitrary example non-root uid paired with GID 0, never
+# read by anything in this image (nothing here branches on "is my uid
+# 1001"). OCP's `restricted-v2` SCC overrides this to a RANDOM uid at
+# deploy time and keeps the declared GID; `docker run --user 12345:0` in
+# this story's own Verification proves the image works under a UID that
+# was never baked in anywhere, which is the actual property this
+# Containerfile has to deliver -- 1001 itself carries no significance
+# beyond "not 0".
+USER 1001:0
+
+# Declares the port `CMD`'s gunicorn actually binds. Pure metadata (it opens
+# nothing by itself), but it is what makes `docker/podman run -P` publish
+# anything at all and what compose/orchestrator tooling reads to discover the
+# service port -- without it this image advertises no port despite existing
+# to serve one.
+EXPOSE 8000
+
+ENTRYPOINT ["/app/entrypoint.sh"]
+CMD ["gunicorn", "config.asgi:application", "--bind", "0.0.0.0:8000", "--worker-class", "uvicorn_worker.UvicornWorker"]

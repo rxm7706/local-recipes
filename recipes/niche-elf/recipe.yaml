@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.6"
+
+package:
+  name: niche-elf
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/niche-elf/niche_elf-${{ version }}.tar.gz
+  sha256: a4f6e68b5e6bc069a14f087bcc199411a598353d6ca050248551f112bb5565e5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - niche_elf
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Minimal ELF writer used by pwndbg for symbol syncing
+  homepage: https://github.com/k4lizen/niche-elf
+  license: GPL-3.0-only
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: niche-elf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: niche-elf
+  cfe-purls:
+    - pkg:conda/niche-elf@${{ version }}?channel=conda-forge
+    - pkg:pypi/niche-elf@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/k4lizen/niche-elf
+  cfe-import-names: [niche_elf]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald deck pull slug prototype pull with etag short circuit"
+description = "Herald deck pull slug prototype pull with etag short circuit"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-herald-deck-pull-slug-prototype-pull-with-etag-short-circuit"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Commit opt in"
+description = "Commit opt in"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-commit-opt-in"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Marp source pull"
+description = "Marp source pull"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-marp-source-pull"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Standalone bundle pull"
+description = "Standalone bundle pull"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-standalone-bundle-pull"

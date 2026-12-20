@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: libgpg-error
+  version: "1.62"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://mirrors.dotsrc.org/gcrypt/libgpg-error/${{ name }}-${{ version }}.tar.bz2
+  sha256: d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then:
+        - make
+        - libtool
+        - automake
+        - xz-tools
+    - if: osx
+      then: gnuconfig
+    - gettext-tools
+    - pkg-config
+  host:
+    - if: osx
+      then: libintl-devel
+  run_exports:
+    - ${{ pin_subpackage('libgpg-error') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/lib/libgpg-error${SHLIB_EXT}
+
+about:
+  license: LGPL-2.1-only
+  license_file: COPYING
+  summary: a small library that originally defined common error values for all GnuPG components
+  homepage: https://www.gnupg.org/software/libgpg-error/index.html
+
+extra:
+  recipe-maintainers:
+    - martindurant
+    - mariusvniekerk
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libgpg-error
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libgpg-error
+  cfe-purls:
+    - pkg:conda/libgpg-error@${{ version }}?channel=conda-forge
+    - pkg:pypi/libgpg-error@${{ version }}
+  cfe-upstream-repo: https://www.gnupg.org/software/libgpg-error/index.html
+  cfe-upstream-homepage: https://www.gnupg.org/software/libgpg-error/index.html
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libgpg-error-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T18:46:57Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.61 -> 1.62; maintainers added: rxm7706
+####

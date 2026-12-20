@@ -1,0 +1,39 @@
+# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The doctor Spec's markers and text say what the code does"
+description = "every capability marker and every sentence of the doctor Spec to say what the code does"
+verify = "every one of the 100 capabilities carries exactly one dated marker in CHAIN-STANDARD section 4's grammar; only CAP-94..CAP-100 read ready; CAP-33, CAP-50 and CAP-53 read `(retired <date>)` and the twenty closed one-time campaigns read `(retired 2026-11-10: closed one-time campaign)`; the Spec names five verbs and the sources dispatcher, the two sanctioned writes and the scope of AD-2"
+covers = ["DOCTOR-CAP-96", "DOCTOR-CAP-98", "DOCTOR-CAP-99", "DOCTOR-CAP-26", "DOCTOR-CAP-27", "DOCTOR-CAP-30", "DOCTOR-CAP-31", "DOCTOR-CAP-32", "DOCTOR-CAP-33", "DOCTOR-CAP-35", "DOCTOR-CAP-37", "DOCTOR-CAP-38", "DOCTOR-CAP-39", "DOCTOR-CAP-40", "DOCTOR-CAP-41", "DOCTOR-CAP-44", "DOCTOR-CAP-45", "DOCTOR-CAP-46", "DOCTOR-CAP-47", "DOCTOR-CAP-48", "DOCTOR-CAP-49", "DOCTOR-CAP-50", "DOCTOR-CAP-51", "DOCTOR-CAP-52", "DOCTOR-CAP-53", "DOCTOR-CAP-54", "DOCTOR-CAP-55", "DOCTOR-CAP-56", "DOCTOR-CAP-58", "DOCTOR-CAP-60", "DOCTOR-CAP-61", "DOCTOR-CAP-63", "DOCTOR-CAP-64", "DOCTOR-CAP-65", "DOCTOR-CAP-66", "DOCTOR-CAP-67", "DOCTOR-CAP-68", "DOCTOR-CAP-70", "DOCTOR-REQ-29", "DOCTOR-REQ-30", "DOCTOR-REQ-31"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "57-1-the-doctor-spec-s-markers-and-text-say-what-the-code-does"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Doctor's public contract is one companion file, and a meta-test reds what it lacks"
+description = "Doctor's public contract written once, in `contract.md` beside the Spec, with a meta-test that reds what it lacks"
+verify = "a code entry the file lacks and a file entry the code lacks each fail the test, on the live tree and on synthetic input (8 or more mutation cases), and the 19 computed `check=` sites and the one computed environment read equal the `## Computed check sites` table"
+covers = ["DOCTOR-CAP-97", "DOCTOR-REQ-28"]
+after = ["56.1", "56.2", "56.3", "56.4", "56.5"]
+hitl = false
+risk = "low"
+v6_key = "57-2-doctor-s-public-contract-is-one-companion-file-and-a-meta-test-reds-what-it-lacks"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Doctor's chain closes: the oracle meta-test, the live ledger proof, the new capabilities shipped"
+description = "the oracle meta-test, the live ledger proof, the shipped markers of CAP-94..CAP-100, the Spec's new companion and surface, the deferred rows and the test-architecture page"
+verify = "every source module and DISPATCH gather is exercised and every check code named by an unmarked module (or the shrink-only gap list); no CAP of this change reads ready; `contract.md` and `scripts/detectors.py` are on the Spec; the nine DW-doctor-cutover-2026-11-10 rows are written and open"
+covers = ["DOCTOR-CAP-94", "DOCTOR-CAP-95", "DOCTOR-CAP-96", "DOCTOR-CAP-97", "DOCTOR-CAP-98", "DOCTOR-CAP-99", "DOCTOR-CAP-100"]
+after = ["56.1", "56.2", "56.3", "56.4", "56.5", "57.1", "57.2"]
+hitl = false
+risk = "low"
+v6_key = "57-3-doctor-s-chain-closes-the-oracle-meta-test-the-live-ledger-proof-the-new-capabilities-shipped"
+notes = ["waited on 58.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)", "waited on 58.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)"]
+

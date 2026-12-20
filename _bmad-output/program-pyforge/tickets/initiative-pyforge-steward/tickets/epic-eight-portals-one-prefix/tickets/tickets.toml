@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 19.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden moves and is renamed"
+description = "Warden at `/stations/warden/` with `/compliance/` still working"
+verify = "distribution is `django-warden`, module `django_warden_fabric`, label `warden_fabric`"
+covers = ["UNIFY-CAP-3"]
+after = ["18.1"]
+hitl = false
+risk = "low"
+v6_key = "19-1-warden-moves-and-is-renamed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Seven more portal shells under the prefix"
+description = "every station reachable at `/stations/<name>/` in one session"
+verify = "none re-authenticate and all are same-origin with Lane 1"
+covers = ["STEWRD-REQ-9", "STEWRD-REQ-10", "UNIFY-CAP-3", "UNIFY-CAP-6"]
+after = ["19.1", "18.3"]
+hitl = false
+risk = "low"
+v6_key = "19-2-seven-more-portal-shells-under-the-prefix"

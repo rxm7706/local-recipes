@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Suite drift maps every active member, derived from the roster"
+description = "`packages_checked` reads 12 (`pyforge-core` is not a suite member and is excluded — see this story's spec Design Notes, \"Why 12, not 13\"), each member names its probe class in the finding evidence, the fail-open budget is unchanged, and a fixture of the 2026-08-21 bmad-loop lag (0.9.0 vs 0.11.0) fires `warn`"
+verify = "`packages_checked` reads 12 (`pyforge-core` is not a suite member and is excluded — see this story's spec Design Notes, \"Why 12, not 13\"), each member names its probe class in the finding evidence, the fail-open budget is unchanged, and a fixture of the 2026-08-21 bmad-loop lag (0.9.0 vs 0.11.0) fires `warn`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-1-suite-drift-maps-every-active-member-derived-from-the-roster"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The render-HALT class has a detector"
+description = "it reports `warn` naming the key and both paths, `ok` on today's tree, a fixture with a planted `[core] user_skill_level` beside `[modules.bmm] user_skill_level` fires, and a missing layer file is fail-open"
+verify = "it reports `warn` naming the key and both paths, `ok` on today's tree, a fixture with a planted `[core] user_skill_level` beside `[modules.bmm] user_skill_level` fires, and a missing layer file is fail-open"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-2-the-render-halt-class-has-a-detector"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`frozen-path-changed` exists"
+description = "a change under a frozen path is a `fail` naming the capability and the path, an absent ledger is `ok` (pre-cutover), and the fixture plants one frozen-path edit; `cutover-readiness.md` G11 flips to landed by steward memlog relay"
+verify = "a change under a frozen path is a `fail` naming the capability and the path, an absent ledger is `ok` (pre-cutover), and the fixture plants one frozen-path edit; `cutover-readiness.md` G11 flips to landed by steward memlog relay"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-3-frozen-path-changed-exists"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`bmad-os-root-cause-analysis` is doctor-wielded"
+description = "the register names doctor as its sole wielder, the register row names it and the AD-2 meta-test passes, and CLAUDE.md is untouched"
+verify = "the register names doctor as its sole wielder, the register row names it and the AD-2 meta-test passes, and CLAUDE.md is untouched"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-4-bmad-os-root-cause-analysis-is-doctor-wielded"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The version-drift Spec's open questions are written back"
+description = "§ Open Questions is empty, the answers appear as constraints or assumptions, `status: shipped` survives the derive, and `dream-chain-check` / `spec-surface-check` stay ok"
+verify = "§ Open Questions is empty, the answers appear as constraints or assumptions, `status: shipped` survives the derive, and `dream-chain-check` / `spec-surface-check` stay ok"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-5-the-version-drift-spec-s-open-questions-are-written-back"

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "BMAD persona consults conda-forge-expert"
+description = "a `bmad-agent-mason` persona that consults `conda-forge-expert`"
+verify = "the persona transcript uses only `pyforge mason …` and `POST /stations/mason/mcp`"
+covers = []
+after = ["10.1"]
+hitl = false
+risk = "low"
+v6_key = "11-1-bmad-persona-consults-conda-forge-expert"
+
+[[entry]]
+id = 2
+type = "story"
+title = "First portal slice — last diagnose"
+description = "`/stations/mason/` to show one `mason diagnose` (or equivalent) result"
+verify = "one diagnosis renders via PortalClient only"
+covers = []
+after = ["11.1"]
+hitl = false
+risk = "low"
+v6_key = "11-2-first-portal-slice-last-diagnose"

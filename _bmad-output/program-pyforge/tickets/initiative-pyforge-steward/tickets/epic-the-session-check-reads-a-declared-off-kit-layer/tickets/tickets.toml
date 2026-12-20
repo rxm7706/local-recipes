@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 81.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The session check reads a declared-off kit layer as silent"
+description = "`steward session check` to treat a `layer-off` kit item as marshal does, silent"
+verify = "`token-kit` and `codegraph-index` are ok, and the `token-kit` detail names the item with its status"
+covers = ["STEWRD-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "81-1-the-session-check-reads-a-declared-off-kit-layer-as-silent"

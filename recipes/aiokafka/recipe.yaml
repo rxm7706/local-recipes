@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: aiokafka
+  version: "0.15.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 8457e45565544c0888679943a0de2a284526d2ce489ad861f4b740f2f58b5dd0
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.0.5
+    - if: build_platform != target_platform
+      then: zlib
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - cython >=3.0.5
+    - python
+    - pip
+    - setuptools
+    - zlib
+  run:
+    - python
+    - async-timeout
+    - packaging
+    - typing-extensions
+
+tests:
+  - python:
+      imports:
+        - aiokafka
+      pip_check: true
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: asyncio client for Kafka
+  description: |
+    AIOKafkaProducer is a high-level, asynchronous message producer.
+  homepage: https://github.com/aio-libs/aiokafka
+  repository: https://github.com/aio-libs/aiokafka
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: aiokafka
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aiokafka-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T19:56:37Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Added so the recipe can be refreshed and stamped.
+  ####
+  recipe-maintainers:
+    - timkpaine

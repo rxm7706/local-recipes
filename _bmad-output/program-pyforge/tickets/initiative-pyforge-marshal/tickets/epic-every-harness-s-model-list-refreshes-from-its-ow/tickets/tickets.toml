@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 84.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "An operator-run refresh reads every harness's live model list and reports drift"
+description = "one command that reads each harness's live model list and tells me which declared ids it no longer carries"
+verify = "it reads each harness's live list from the source its profile declares (a command such as `cursor-agent models`,"
+covers = ["MARSHL-CAP-285", "MARSHL-REQ-232"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-1-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The model-list refresh tests can fail, and a partial listing is never complete"
+description = "tests that catch a key leak or a partial listing, and the small gaps closed"
+verify = "the sentinel never appears, no redirect target is contacted, a partial listing is `unavailable`, and no non-id line is parsed"
+covers = ["MARSHL-CAP-285"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "84-2-the-model-list-refresh-tests-can-fail-and-a-partial-listing-is-never-complete"

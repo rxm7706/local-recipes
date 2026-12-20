@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_max: "3.13"
+  version: "0.12.0"
+
+package:
+  name: lark-parser
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/lark-parser/lark-parser-${{ version }}.tar.gz
+  sha256: 15967db1f1214013dca65b1180745047b9be457d73da224fcda3d9dd4e96a138
+
+build:
+  number: 0
+  noarch: python
+  skip: match(python, ">=3.13")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<${{ python_max }}
+
+tests:
+  - python:
+      imports:
+        - lark
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/lark-parser/lark
+  license: MIT
+  license_file: LICENSE
+  summary: a modern parsing library
+  description: |
+    a modern parsing library
+
+extra:
+  recipe-maintainers:
+    - tarcisioe
+    - mlin
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lark-parser
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lark-parser
+  cfe-purls:
+    - pkg:conda/lark-parser@${{ version }}?channel=conda-forge
+    - pkg:pypi/lark-parser@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/lark-parser/lark
+  cfe-import-names: [lark]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lark-parser-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.12.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:12:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:12:08Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:21:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

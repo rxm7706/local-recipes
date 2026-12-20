@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: 0.41.2
+
+package:
+  name: eventlet
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/eventlet/eventlet-${{ version }}.tar.gz
+  sha256: 721b86b77fca33a735598292022ac6feef99747bf48f52defdada6b572acd5af
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . -vv --no-build-isolation --no-deps
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.3
+    - hatchling >=1.12.2
+  run:
+    - python >=${{ python_min }}
+    - greenlet >=1.0
+    - dnspython >=1.15.0
+tests:
+  - python:
+      imports:
+        - eventlet
+        - eventlet.green
+        # moved to separate test since it needs pyopenssl
+        # - eventlet.green.OpenSSL
+        - eventlet.green.http
+        - eventlet.green.urllib
+        - eventlet.greenio
+        - eventlet.hubs
+        - eventlet.support
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pyopenssl
+        - python ${{ python_min }}.*
+    script:
+      - python -c "import eventlet.green.OpenSSL"
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Highly concurrent networking library
+  homepage: http://eventlet.net
+  repository: https://github.com/eventlet/eventlet
+  documentation: http://eventlet.net
+
+extra:
+  recipe-maintainers:
+    - synapticarbors
+    - anguslees
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: eventlet
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: eventlet
+  cfe-purls:
+    - pkg:conda/eventlet@${{ version }}?channel=conda-forge
+    - pkg:pypi/eventlet@${{ version }}
+  cfe-upstream-repo: https://github.com/eventlet/eventlet
+  cfe-upstream-homepage: http://eventlet.net
+  cfe-import-names: [eventlet, eventlet.green, eventlet.green.http, eventlet.green.urllib, eventlet.greenio, eventlet.hubs, eventlet.support]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:25Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:25Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

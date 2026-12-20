@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 72.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald's test builds copy a build already made from the same inputs"
+description = "a test build whose inputs match a build already made in the run to copy that build instead of making it again"
+verify = "the build is copied from the cached output into the test's own output directory, the worker copy's `public/` and `build/` are restored as the build left them, the cached exit code and output are returned, and Astro does not run; the first build under a key holds a lock the others wait on; and a run with the docs-site install present makes no more builds than it has distinct keys, counted from the "
+covers = ["STEWRD-CAP-175"]
+after = ["59.1", "61.1"]
+hitl = false
+risk = "low"
+v6_key = "72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs"

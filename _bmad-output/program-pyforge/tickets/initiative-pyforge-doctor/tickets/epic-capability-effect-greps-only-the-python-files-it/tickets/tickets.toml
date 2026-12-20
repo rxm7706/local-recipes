@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 80.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Capability-effect greps only the Python files it counts"
+description = "capability-effect's `git grep` to open only the Python files whose hits it counts"
+verify = "a git fixture whose ignored non-Python file names the symbol yields no hit from that file, an ignored Python file still yields its hit, and the same test fails against the grep as it stood"
+covers = ["DOCTOR-CAP-17"]
+after = ["21.9", "68.1"]
+hitl = false
+risk = "low"
+v6_key = "80-1-capability-effect-greps-only-the-python-files-it-counts"

@@ -1,0 +1,46 @@
+{% set name = "vision-explanation-methods" %}
+{% set version = "0.1.4" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/vision_explanation_methods-{{ version }}.tar.gz
+  sha256: 97cae3d931dd8990d0ea8f69d9011bdeb69e63bd858cfe3443054e602e0e6974
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - numpy <3
+    - tqdm
+    - matplotlib-base >=3.9
+    - ml-wrappers >=0.6.0,<0.7
+
+test:
+  imports:
+    - vision_explanation_methods
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/microsoft/vision-explanation-methods
+  summary: Microsoft Vision Explanation Methods SDK for Python
+  license: MIT
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - rxm7706

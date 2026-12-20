@@ -1,0 +1,50 @@
+{% set name = "google-cloud-scheduler" %}
+{% set version = "2.21.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/google_cloud_scheduler-{{ version }}.tar.gz
+  sha256: 0c5f0d98b0aeede68072fc49c58b491db05ead8d498e53dcdd33eb8185c1979f
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >={{ python_min }},<4.0
+    - google-api-core >=1.34.1,<3.0.0,!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,!=2.10.*
+    - google-auth >=2.14.1,<3.0.0,!=2.24.0,!=2.25.0
+    - grpcio >=1.33.2,<2.0.0
+    #- grpcio >=1.75.1,<2.0.0  # [py>=314]
+    - proto-plus >=1.22.3,<2.0.0
+    #- proto-plus >=1.25.0,<2.0.0  # [py>=313]
+    - protobuf >=3.20.2,<7.0.0,!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5
+
+test:
+  imports:
+    - google
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-scheduler
+  summary: Google Cloud Scheduler API client library
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706

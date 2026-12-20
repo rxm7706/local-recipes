@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: versioneer-518
+  version: "0.19"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/versioneer-518-${{ version }}.tar.gz
+  sha256: a287608997415f45401849d1227a42bb41b80a6e4a7da5776666f85ce6faec41
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps
+
+requirements:
+  host:
+    - pip
+    - python >=2.7
+  run:
+    - python >=2.7
+
+tests:
+  - python:
+      imports:
+        - versioneer
+      pip_check: true
+
+about:
+  summary: Non-vendored versioneer in the spirit of PEP 518.
+  license: NIST-PD
+  license_file: LICENSE
+  description: >
+    This is a tool for managing a recorded version number in setuptools-based python projects. The goal is to remove the tedious and error-prone "update the embedded version string" step from your release process. Making a new release should be as easy as recording a new tag in your version-control system, and maybe making
+    new tarballs.
+  homepage: https://github.com/python-versioneer/versioneer-518
+  repository: https://github.com/python-versioneer/versioneer-518
+
+extra:
+  recipe-maintainers:
+    - Midnighter
+    - bucknerns
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: versioneer-518
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: versioneer-518
+  cfe-purls:
+    - pkg:conda/versioneer-518@${{ version }}?channel=conda-forge
+    - pkg:pypi/versioneer-518@${{ version }}
+  cfe-upstream-repo: https://github.com/python-versioneer/versioneer-518
+  cfe-upstream-homepage: https://github.com/python-versioneer/versioneer-518
+  cfe-import-names: [versioneer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:49Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:49Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

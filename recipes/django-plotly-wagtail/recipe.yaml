@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-plotly-wagtail
+  version: "0.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/django_plotly_wagtail-${{ version }}.tar.gz
+  sha256: 7fe54468eddd417caee9691f94a87d83859f7e97bcb2b0322045e0d91eabc8c5
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - django >3.2
+    - django-plotly-dash
+    - wagtail
+    - dash-bootstrap-components
+    - dash-core-components
+    - dash-html-components
+    - dash-table
+
+tests:
+  - python:
+      imports:
+        - dpwagtail
+      python_version: ${{ python_min }}.*
+      pip_check: true
+
+about:
+  summary: Django Wagtail use of django-plotly-dash and plotly dash
+  license: NGPL
+  license_file: LICENSE
+  homepage: https://gitlab.com/GibbsConsulting/django-plotly-wagtail
+  repository: https://gitlab.com/GibbsConsulting/django-plotly-wagtail
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-plotly-wagtail
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-plotly-wagtail
+  cfe-purls:
+    - pkg:conda/django-plotly-wagtail@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-plotly-wagtail@${{ version }}
+  cfe-upstream-repo: https://gitlab.com/GibbsConsulting/django-plotly-wagtail
+  cfe-upstream-homepage: https://gitlab.com/GibbsConsulting/django-plotly-wagtail
+  cfe-import-names: [dpwagtail]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-plotly-wagtail-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:48:40Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

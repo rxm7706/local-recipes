@@ -1,0 +1,38 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Scaffold the Kedro + pixi project via `nebi`"
+description = "the Kedro project structure and pixi wiring initialized by `nebi` with its own lean env and `kedro-test` gate"
+verify = "a Kedro project skeleton exists, scaffolded by `nebi`"
+covers = ["ATLAS-REQ-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-scaffold-the-kedro-pixi-project-via-nebi"
+notes = ["v6 Deps names 0.1, which is no story of this station"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Define the Data Catalog for all sources + outputs"
+description = "every API source and Parquet output declared as a Kedro dataset in `conf/base/catalog.yml`"
+verify = "all current data access is represented declaratively in `catalog.yml`"
+covers = ["ATLAS-REQ-1", "ATLAS-CAP-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-define-the-data-catalog-for-all-sources-outputs"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Implement `IncrementalParquetDataset` for TTL gating"
+description = "the `*_fetched_at` TTL incremental logic encapsulated in one reusable dataset class with per-dataset TTLs"
+verify = "it exists and round-trips TTL state"
+covers = ["ATLAS-REQ-3", "ATLAS-REQ-4", "ATLAS-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-implement-incrementalparquetdataset-for-ttl-gating"

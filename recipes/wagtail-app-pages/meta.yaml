@@ -1,0 +1,43 @@
+{% set name = "wagtail-app-pages" %}
+{% set version = "0.3.9" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/wagtail_app_pages-{{ version }}.tar.gz
+  sha256: ab2e829d779303550aacb64f69079b6aef3b60e0b6cac0bc74f50726e95fce64
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - python >={{ python_min }}
+    - wagtail >=6.0,<7.5
+
+test:
+  imports:
+    - wagtail_app_pages
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/mwesterhof/wagtail_app_pages
+  summary: Full MVC support for wagtail pages
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706

@@ -1,0 +1,124 @@
+# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Relocate atlas data defaults and add pyforge-atlas-bootstrap"
+description = "`globals.yml` store paths resolve under `${paths.data_root}/stores/` (not"
+verify = "`globals.yml` store paths resolve under `${paths.data_root}/stores/` (not"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Remove cf_atlas.db seeds from production datasets"
+description = "no"
+verify = "no"
+covers = []
+after = ["21.1"]
+hitl = false
+risk = "low"
+v6_key = "20-2-remove-cf_atlas-db-seeds-from-production-datasets"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Tier 0 harden and `--live-catalog` contract"
+description = "verification BOOLs read Parquet only; scale gates pass. *(Landed PR #941, 2026-08-30. Scope"
+verify = "verification BOOLs read Parquet only; scale gates pass. *(Landed PR #941, 2026-08-30. Scope"
+covers = []
+after = ["21.2"]
+hitl = false
+risk = "low"
+v6_key = "20-3-tier-0-harden-and-live-catalog-contract"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Tier 1 catalog sources (SelfExplainML, Anaconda, Basilisk, AOSS)"
+description = "all Tier 1 entries in"
+verify = "all Tier 1 entries in"
+covers = []
+after = ["21.3"]
+hitl = false
+risk = "low"
+v6_key = "20-4-tier-1-catalog-sources-selfexplainml-anaconda-basilisk-aoss"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Tier 2 sources (about, curated orgs, Artifactory names)"
+description = "CDO universe"
+verify = "CDO universe"
+covers = []
+after = ["21.4"]
+hitl = false
+risk = "low"
+v6_key = "20-5-tier-2-sources-about-curated-orgs-artifactory-names"
+
+[[entry]]
+id = 6
+type = "story"
+title = "upstream_discovery identity join and export Parquet"
+description = "`identity_export_parquet`"
+verify = "`identity_export_parquet`"
+covers = []
+after = ["21.5"]
+hitl = false
+risk = "low"
+v6_key = "20-6-upstream_discovery-identity-join-and-export-parquet"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Quartet thin-out and gist wrapper"
+description = "inventory scripts delegate"
+verify = "inventory scripts delegate"
+covers = []
+after = ["21.6"]
+hitl = false
+risk = "low"
+v6_key = "20-7-quartet-thin-out-and-gist-wrapper"
+
+[[entry]]
+id = 8
+type = "story"
+title = "End-to-end verification gate"
+description = "`parity-diff` and `bsl-metric-check` pass — Epic 21 success signal."
+verify = "`parity-diff` and `bsl-metric-check` pass — Epic 21 success signal."
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-8-end-to-end-verification-gate"
+notes = ["v6 Deps names 21.7, which is no story of this station"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Vizro bootstrap health pages (optional, CAP-5)"
+description = "three BSL health pages"
+verify = "three BSL health pages"
+covers = ["ATLAS-CAP-40"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-9-vizro-bootstrap-health-pages-optional-cap-5"
+notes = ["v6 Deps names 21.8, which is no story of this station"]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Kedro-Viz CI path sync (optional, CAP-6)"
+description = "`kedro-viz-publish.yml` republishes"
+verify = "`kedro-viz-publish.yml` republishes"
+covers = ["ATLAS-CAP-41"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "20-10-kedro-viz-ci-path-sync-optional-cap-6"
+notes = ["v6 Deps names 21.8, which is no story of this station"]

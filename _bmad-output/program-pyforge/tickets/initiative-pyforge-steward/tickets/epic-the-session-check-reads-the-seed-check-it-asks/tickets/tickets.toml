@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 73.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`steward session check` reads `marshal seed check`'s envelope, whatever its exit code"
+description = "the session check to read the kit from the seed check's JSON envelope whatever the seed check exits"
+verify = "`token-kit` is non-ok naming those three kit items and `codegraph-index` is non-ok naming `instrument-unavailable`;"
+covers = ["STEWRD-CAP-162"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "73-1-steward-session-check-reads-marshal-seed-check-s-envelope-whatever-its-exit-code"

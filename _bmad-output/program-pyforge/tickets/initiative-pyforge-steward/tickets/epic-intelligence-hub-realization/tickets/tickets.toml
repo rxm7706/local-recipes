@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 53.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Charter carries the Hub vocabulary map"
+description = "the Charter Lexicon carries the whitepaper→PyForge map and the reverse"
+verify = "the Charter Lexicon carries the whitepaper→PyForge map and the reverse"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "53-1-the-charter-carries-the-hub-vocabulary-map"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Company and eight station Frames pass in-repo preflight"
+description = "one Company"
+verify = "one Company"
+covers = []
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-2-company-and-eight-station-frames-pass-in-repo-preflight"
+
+[[entry]]
+id = 3
+type = "story"
+title = "One tracked track.json per run"
+description = "one structured Track record lists Guards, Gates, enumerated fields,"
+verify = "one structured Track record lists Guards, Gates, enumerated fields,"
+covers = []
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-3-one-tracked-track-json-per-run"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Guards as a library without a second verdict"
+description = "a Spec can name which paper Guard"
+verify = "a Spec can name which paper Guard"
+covers = []
+after = ["53.1"]
+hitl = false
+risk = "low"
+v6_key = "53-4-guards-as-a-library-without-a-second-verdict"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Adopt the frame-spec v0.3 working draft"
+description = "the nine git-store Frames and B's first Frame tree to follow the v0.3 working draft (Apache-2.0)"
+verify = "every tracked `.frame.md` uses `frame [0.3]` and the Apache-2.0 IRI"
+covers = []
+after = ["53.2"]
+hitl = false
+risk = "low"
+v6_key = "53-5-adopt-the-frame-spec-v0-3-working-draft"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Frame identity is the qualified-ref identifier, not the name"
+description = "the nine Frames to satisfy frame-spec v0.3 in full — qualified-ref identifiers, prose titles, sequence-shaped repeatables — and the preflight to key off `identifier`"
+verify = "every Frame carries a `qualified-ref` identifier (`pyforge/company`,"
+covers = []
+after = ["53.5"]
+hitl = false
+risk = "low"
+v6_key = "53-6-frame-identity-is-the-qualified-ref-identifier-not-the-name"

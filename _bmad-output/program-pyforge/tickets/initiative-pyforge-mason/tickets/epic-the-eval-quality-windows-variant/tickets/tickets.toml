@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`bmad-eval-quality` builds a `__win` variant"
+description = "the pixi pin can leave the target tables, `steward suite pipeline-truth` reads the member current on all three platforms after the operator uploads, and the CFE CHANGELOG carries the retro entry"
+verify = "the pixi pin can leave the target tables, `steward suite pipeline-truth` reads the member current on all three platforms after the operator uploads, and the CFE CHANGELOG carries the retro entry"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "14-1-bmad-eval-quality-builds-a-__win-variant"

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "6.5.1"
+
+package:
+  name: django-modelcluster
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-modelcluster/django_modelcluster-${{ version }}.tar.gz
+  sha256: a33f28fab3dce2031ab2f4eb4ddb7cb82d8f5d1a620fa0547350170db80a7d35
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=71
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=4.2
+
+tests:
+  - python:
+      imports:
+        - modelcluster
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/wagtail/django-modelcluster
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE
+  summary: Django extension to allow working with clusters of models as a single unit, independently of the database
+  description: |
+    django-modelcluster extends Django foreign key relations. It
+    introduces a new type of relation, ParentalKey, where the
+    related models are stored locally to the parent model until
+    the parent is explicitly saved.
+  documentation: https://github.com/wagtail/django-modelcluster
+  repository: https://github.com/wagtail/django-modelcluster
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - darynwhite
+    - rxm7706
+    - sannykr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-modelcluster
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-modelcluster
+  cfe-purls:
+    - pkg:conda/django-modelcluster@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-modelcluster@${{ version }}
+  cfe-upstream-repo: https://github.com/wagtail/django-modelcluster
+  cfe-upstream-homepage: https://github.com/wagtail/django-modelcluster
+  cfe-import-names: [modelcluster]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-modelcluster-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:52Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T11:14:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

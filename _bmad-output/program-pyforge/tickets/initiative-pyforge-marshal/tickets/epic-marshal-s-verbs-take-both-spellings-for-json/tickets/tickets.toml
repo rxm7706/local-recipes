@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 124.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal's verbs take both spellings for JSON"
+description = "every marshal verb that prints JSON to take both `--json` and `--format {text,json}`"
+verify = "each such verb also takes the other spelling with the same result, and `contract.md` lists it"
+covers = ["STEWRD-CAP-185"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "124-1-marshal-s-verbs-take-both-spellings-for-json"

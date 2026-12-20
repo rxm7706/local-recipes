@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pendulum
+  version: 3.3.0
+
+package:
+  name: pendulum
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pendulum-${{ version }}.tar.gz
+  sha256: 9aceb5b24e9f55381df08187397e88546b5ba82f698b741cbf1a05c5e2369116
+
+build:
+  number: 0
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1.0,<2.0
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('rust') }}
+    - cargo-bundle-licenses
+  host:
+    - python
+    - maturin >=1.0,<2.0
+    - poetry-core
+    - pip
+  run:
+    - python
+    - python-dateutil >=2.6
+    - tzdata >=2020.1
+    # from test extra
+    - time-machine >=2.6.0,<3.0.0
+
+tests:
+  - python:
+      imports:
+        - pendulum
+      pip_check: true
+  - script:
+      - python -c "from pendulum._pendulum import parse_iso8601"
+      - python -c "from pendulum._helpers import days_in_year"
+
+about:
+  license: MIT
+  license_file:
+    - THIRDPARTY.yml
+    - LICENSE
+  summary: Python datetimes made easy
+  description: |
+    Drop-in replacement for the standard datetime class.
+    It behaves exactly like it but with many improvements.
+  homepage: https://pendulum.eustace.io
+  repository: https://github.com/sdispater/pendulum
+  documentation: https://pendulum.eustace.io/docs/
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pendulum
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pendulum
+  cfe-purls:
+    - pkg:conda/pendulum@${{ version }}?channel=conda-forge
+    - pkg:pypi/pendulum@${{ version }}
+  cfe-upstream-repo: https://github.com/sdispater/pendulum
+  cfe-upstream-homepage: https://pendulum.eustace.io
+  cfe-import-names: [pendulum]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pendulum-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:36Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:36Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:14:38Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.6.0"
+
+package:
+  name: sacrebleu
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/sacrebleu/sacrebleu-${{ version }}.tar.gz
+  sha256: 91499b6cd46138d95154fff1e863c2f9be57e82f0c719d8dd718d0006cf6c566
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=8
+  run:
+    - python >=${{ python_min }}
+    - portalocker
+    - regex
+    - tabulate >=0.8.9
+    - numpy >=1.17
+    - colorama
+    - lxml
+
+tests:
+  - python:
+      imports:
+        - sacrebleu
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/sacrebleu/
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Hassle-free computation of shareable, comparable, and reproducible BLEU, chrF, and TER scores
+  description: |
+    Hassle-free computation of shareable, comparable, and reproducible BLEU, chrF, and TER scores
+  repository: https://github.com/mjpost/sacrebleu
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sacrebleu
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sacrebleu
+  cfe-purls:
+    - pkg:conda/sacrebleu@${{ version }}?channel=conda-forge
+    - pkg:pypi/sacrebleu@${{ version }}
+  cfe-upstream-repo: https://github.com/mjpost/sacrebleu
+  cfe-upstream-homepage: https://pypi.org/project/sacrebleu/
+  cfe-import-names: [sacrebleu]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sacrebleu-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.6.0
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T12:09:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:09:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:02:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

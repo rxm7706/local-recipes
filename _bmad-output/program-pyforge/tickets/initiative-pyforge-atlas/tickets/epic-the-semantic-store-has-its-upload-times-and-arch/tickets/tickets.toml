@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The semantic store reads its upload times and archived flag"
+description = "`semantic_packages` to carry each package's latest upload, its age, its 30-day releases and its version count, and the archived flag the cf-graph holds, and version-downloads to show each version's upload date"
+verify = "`semantic_packages` carries `latest_conda_upload`, `latest_upload_age_days`, `releases_30d` and `total_versions` as legacy derives them, and `feedstock_archived` from either source"
+covers = ["ATLAS-CAP-69"]
+after = ["37.6"]
+hitl = false
+risk = "low"
+v6_key = "38-1-the-semantic-store-reads-its-upload-times-and-archived-flag"

@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 48.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One registry orders every section of the Pages site"
+description = "`docs/map.yaml` to carry every section of the Pages site in one additive `sections:` list that `docs-map-hygiene` validates, and `docs/MAP.md` to name every published root and every top-level directory as they are today"
+verify = "`load_map_yaml` accepts the `sections:` list (`herald`: Overview, Dossier, Infographics, Decks; `pipelines`: `dashboard/kedro-viz/`) and refuses an entry missing `key`, `label`, `href`, `owner` or `order`; `docs-map-hygiene` yields one `sections` WARN for a duplicate `key` or `order` or an `href` that is absolute, carries `://` or `..`, or does not end in `/`, and one `unnamed-top-level` WARN for "
+covers = ["DOCTOR-CAP-90", "DOCTOR-REQ-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-1-one-registry-orders-every-section-of-the-pages-site"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A Pages deploy more than a day behind its inputs is named in fleet-picture"
+description = "`fleet-picture` to compare the live site's `last-modified` with the latest commit on `main` that touched a published input, to name a site more than a day behind, and to say so when it cannot read either"
+verify = "the source makes one HTTP request (HEAD, then GET when HEAD is not 2xx) with `urllib.request`, reads the latest commit on `refs/remotes/origin/main` over the eleven published-input pathspecs through `cli_bridge.run_git`, and yields one `pages-liveness-stale` WARN naming the URL, both timestamps, the lag in whole hours and the commit when the commit is more than 24 hours newer than `last-modified`,"
+covers = ["DOCTOR-CAP-91", "DOCTOR-REQ-24"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-2-a-pages-deploy-more-than-a-day-behind-its-inputs-is-named-in-fleet-picture"
+
+[[entry]]
+id = 3
+type = "story"
+title = "pages-liveness reads its published inputs from pages.yml"
+description = "`pages-liveness` to judge the inputs `pages.yml` deploys on, pinned to that workflow by a test, and to judge the clock rather than wait for the next commit"
+verify = "`PUBLISHED_INPUTS` equals the workflow's `on.push.paths`, each glob read without its trailing `/`, less five named exclusions (`.github/workflows/pages.yml`, `scripts/pages_*.py`, steward's `pages.py` and `marketplace_pages.py`, herald's `pages_env.py`: they build or deploy the site and publish nothing), so it gains `docs/foundry/marketplace`, and a path added to or dropped from the filter fails t"
+covers = ["DOCTOR-CAP-91"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "48-3-pages-liveness-reads-its-published-inputs-from-pages-yml"

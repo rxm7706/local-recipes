@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: svgwrite
+  version: "1.4.3"
+  sha256: a8fbdfd4443302a6619a7f76bc937fc683daf2628d9b737c891ec08b8ce524c3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.zip
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.zip
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+    - pyparsing >=2.0.1
+  run:
+    - python >=${{ python_min }}
+    - pyparsing >=2.0.1
+
+tests:
+  - python:
+      imports:
+        - svgwrite
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE.TXT
+  summary: A Python library to create SVG drawings.
+  description: A Python library to create SVG drawings.
+  homepage: https://github.com/mozman/svgwrite
+  repository: https://github.com/mozman/svgwrite
+  documentation: http://svgwrite.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - jeromekelleher
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: svgwrite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: svgwrite
+  cfe-purls:
+    - pkg:conda/svgwrite@${{ version }}?channel=conda-forge
+    - pkg:pypi/svgwrite@${{ version }}
+  cfe-upstream-repo: https://github.com/mozman/svgwrite
+  cfe-upstream-homepage: https://github.com/mozman/svgwrite
+  cfe-import-names: [svgwrite]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:46Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:46Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

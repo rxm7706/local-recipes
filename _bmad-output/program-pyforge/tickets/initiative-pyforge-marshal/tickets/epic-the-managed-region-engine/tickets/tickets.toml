@@ -1,0 +1,62 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marker grammar and the per-format registry"
+description = "one canonical marker grammar rendered in the right comment syntax"
+verify = "the comment style is selected from the registry by the artifact's declared `format`"
+covers = ["MARSHL-REQ-130", "MARSHL-REQ-132"]
+after = ["7.4"]
+hitl = false
+risk = "low"
+v6_key = "8-1-marker-grammar-and-the-per-format-registry"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Region parser — span discovery, nesting rejection, fence awareness"
+description = "to locate every managed region in a file precisely and refuse malformed ones"
+verify = "it returns, per region: name, model-version, declared sha, body byte-span, and"
+covers = []
+after = ["8.1"]
+hitl = false
+risk = "low"
+v6_key = "8-2-region-parser-span-discovery-nesting-rejection-fence-awareness"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Span substitution — the update primitive"
+description = "to replace a region's body by pure byte-span substitution"
+verify = "only the bytes between the markers change; every byte outside the span is"
+covers = []
+after = ["8.2", "7.3"]
+hitl = false
+risk = "low"
+v6_key = "8-3-span-substitution-the-update-primitive"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Anchor resolution and region insertion"
+description = "to insert a region into a pre-existing file at a declared anchor"
+verify = "insertion occurs immediately after the first matching anchor line"
+covers = ["MARSHL-REQ-133"]
+after = ["8.2", "8.3"]
+hitl = false
+risk = "low"
+v6_key = "8-4-anchor-resolution-and-region-insertion"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Marker deletion as a sanctioned opt-out"
+description = "deleting the markers to be a permanent, greppable opt-out"
+verify = "the region is classified `opted-out`, not `managed-region-missing`"
+covers = ["MARSHL-REQ-134"]
+after = ["8.4"]
+hitl = false
+risk = "low"
+v6_key = "8-5-marker-deletion-as-a-sanctioned-opt-out"
+notes = ["waited on 10.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:2157); kept as a note by ruling (dr)"]

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-msilib
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name|replace("-", "_") }}-${{ version }}.tar.gz
+  sha256: 1f9369ffd470be26d8ea89537b8789aa4a3fcbe348e960f39201e47658f1bcef
+  patches:
+    - py310.patch
+
+build:
+  number: 0
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+  skip: not win
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools >=78.1.1,<84
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - msilib
+  - files:
+      source:
+        - pyproject.toml
+        - tests
+    requirements:
+      run:
+        - coverage >=7.13.0
+        - pytest >=9.0.3
+    script:
+      - coverage run
+
+about:
+  license: PSF-2.0
+  license_file: LICENSE
+  summary: Read and write Microsoft Installer files.
+  description: |
+    This library is legacy code borrowed from Python 3.12, intended to allow
+    cx_Freeze's bdist_msi command to continue working in Python 3.13+. 
+  homepage: https://github.com/marcelotduarte/python-msilib
+  documentation: https://docs.python.org/3.12/library/msilib.html
+
+extra:
+  recipe-maintainers:
+    - marcelotduarte
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-msilib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-msilib
+  cfe-purls:
+    - pkg:conda/python-msilib@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-msilib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/marcelotduarte/python-msilib
+  cfe-import-names: [msilib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:41Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

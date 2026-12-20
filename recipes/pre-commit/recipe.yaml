@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.7.0"
+
+package:
+  name: pre-commit
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pre-commit/pre_commit-${{ version }}.tar.gz
+  sha256: 1f3deee12b914c8fa184bd2b5953391c2e4f36763e403d4a23dc9983fa7c6e86
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - cfgv >=2.0.0
+    - identify >=1.0.0
+    - nodeenv >=0.11.1
+    - pyyaml >=5.1
+    - virtualenv >=20.10.0
+
+tests:
+  - python:
+      imports:
+        - pre_commit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pre-commit/pre-commit
+  license: MIT
+  license_file: LICENSE
+  summary: A framework for managing and maintaining multi-language pre-commit hooks.
+  description: |
+    A framework for managing and maintaining multi-language pre-commit hooks.
+
+extra:
+  recipe-maintainers:
+    - deadsnakes-issues-bot
+    - nicoddemus
+    - xmnlab
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pre-commit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pre-commit
+  cfe-purls:
+    - pkg:conda/pre-commit@${{ version }}?channel=conda-forge
+    - pkg:pypi/pre-commit@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pre-commit/pre-commit
+  cfe-import-names: [pre_commit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pre-commit-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:28:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:12:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:20:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -cfgv -identify -nodeenv -python -pyyaml -virtualenv)
+####

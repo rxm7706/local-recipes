@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The instruction surface carries the requirement-arrow rule"
+description = "the requirement-arrow rule and the multi-station-PR shape stated once in AGENTS.md as pointers, the incident behind them in the notes file, and the ruling in team memory"
+verify = "items 6 and 7 carry the two bullets, the block carries the pointer and the pitfall with its provenance line at 2026-10-26 / `92fa3edbbd`, the notes file carries the incident, and `.claude/memory/` carries the two captures with `MEMORY.md` lines"
+covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-29"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-the-instruction-surface-carries-the-requirement-arrow-rule"

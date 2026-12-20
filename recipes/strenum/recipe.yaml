@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.0"
+
+package:
+  name: strenum
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/80/c6/08eb36e25f318037c93ae16f75e515e95ebf2801e42428d10b7ff332f9dd/strenum-0.5.0.tar.gz
+  sha256: 9c50a5ce647c0a625ac25c1b719039e745466b6a04bd001aee6376381d8cdce7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - setuptools-scm
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - strenum
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/irgeek/StrEnum
+  license: MIT
+  license_file: LICENSE
+  summary: An Enum that inherits from str.
+  description: |
+    An Enum that inherits from str.
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: strenum
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: strenum
+  cfe-purls:
+    - pkg:conda/strenum@${{ version }}?channel=conda-forge
+    - pkg:pypi/strenum@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/irgeek/StrEnum
+  cfe-import-names: [strenum]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/strenum-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.4.15
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:38:20Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:10:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:20:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +setuptools-scm)
+####

@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.1"
+
+package:
+  name: optimum
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/optimum/optimum-${{ version }}.tar.gz
+  sha256: 6bc1fed5574ac26e5bb89c6fcddf66826a46350fd2d82a318e888069383e8a8a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - transformers >=4.29
+    - pytorch >=1.11
+    - packaging
+    - numpy
+    - huggingface-hub >=0.8.0
+
+    - protobuf
+    - sentencepiece
+tests:
+  - python:
+      imports:
+        - optimum.fx
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/huggingface/optimum
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Optimum Library is an extension of the Hugging Face Transformers library, providing a framework to integrate third-party libraries from Hardware Partners and interface with their specific functionality.
+  description: |
+    Optimum Library is an extension of the Hugging Face Transformers library, providing a framework to integrate third-party libraries from Hardware Partners and interface with their specific functionality.
+
+extra:
+  recipe-maintainers:
+    - ilya-lavrenov
+    - sugatoray
+    - shermansiu
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: optimum
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: optimum
+  cfe-purls:
+    - pkg:conda/optimum@${{ version }}?channel=conda-forge
+    - pkg:pypi/optimum@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/huggingface/optimum
+  cfe-import-names: [optimum.fx]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/optimum-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.3.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:06:25Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:28:19Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:24:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license-mapped:Apache->Apache-2.0
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +protobuf +sentencepiece; run pin huggingface-hub (huggingface-hub >=0.8.0 vs huggingface_hub >=0.8.0))
+####

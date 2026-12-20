@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: "cmdstan"
+  version: "2.40.0"
+  cxx_compiler_version: "15"
+  posix: "m2-' if win else "
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - if: "x86 or arm64"
+    then:
+      url: https://github.com/stan-dev/${{ name }}/releases/download/v${{ version }}/${{ name }}-${{ version }}.tar.gz
+      sha256: 26d21c9737b35728e926f9b7a5d7362b38dc23e2e7d5e166c890e1fa74dac90c
+  - if: "aarch64"
+    then:
+      url: https://github.com/stan-dev/${{ name }}/releases/download/v${{ version }}/${{ name }}-${{ version }}-linux-arm64.tar.gz
+      sha256: c31e9f45a701c47f547381080ee804bf7e2428aace68eff68d4262b5c406aa63
+  - if: "ppc64le"
+    then:
+      url: https://github.com/stan-dev/${{ name }}/releases/download/v${{ version }}/${{ name }}-${{ version }}-linux-ppc64el.tar.gz
+      sha256: 6c8b282da98a8ecb99b8468df3559414968a7702b1d7ee824f9a42d1f13b481f
+
+build:
+  number: 1
+  # binary_relocation: false
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}        # [not win]
+    - ${{ stdlib("c") }}            # [not win]
+    - if: win
+      then: ${{ compiler('m2w64_cxx') }}
+    - if: win
+      then: ${{ stdlib("m2w64_c") }}
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+
+    - m2-filesystem  # [win]
+
+    - m2-sed  # [win]
+
+    - m2-coreutils  # [win]
+
+  host:
+    - tbb-devel                    # [not win]
+  run:
+    - ${{ compiler('cxx') }}        # [not win]
+    - ${{ stdlib("c") }}            # [not win]
+    - if: win
+      then: ${{ compiler('m2w64_cxx') }}
+    - if: win
+      then: ${{ stdlib("m2w64_c") }}
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+
+    - tbb-devel                    # [not win]
+    - m2-filesystem  # [win]
+
+    - m2-sed  # [win]
+
+    - m2-coreutils  # [win]
+
+    - gxx_${{ target_platform }} >=${{ cxx_compiler_version }}  # [linux]
+  run_constraints:
+    - tbb >=2021                   # [win]
+
+tests: []
+#   downstreams:
+#     - cmdstanpy
+#     - r-cmdstanr                   # [not win]
+
+about:
+  homepage: https://mc-stan.org/users/interfaces/cmdstan.html
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE
+  summary: CmdStan, the command line interface to Stan
+  description: |
+    <b>CmdStan</b> is the command line interface to Stan, a package providing
+
+    * full Bayesian inference using the No-U-Turn sampler (NUTS), a variant of Hamiltonian Monte Carlo (HMC),
+    * penalized maximum likelihood estimation (MLE) using optimization, either Newton or quasi-Newton algorithms BFGS and L-BFGS,
+    * approximate Bayesian inference using automatic differentiation variational inference (ADVI),
+    * a full first- and higher-order automatic differentiation library based on C++ template overloads, and
+    * a supporting fully-templated matrix, linear algebra, and probability special function library.
+  documentation: https://mc-stan.org/docs/cmdstan-guide/index.html
+  repository: https://github.com/stan-dev/cmdstan
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - WardBrian
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cmdstan
+  cfe-upstream-registry: github
+  cfe-upstream-name: cmdstan
+  cfe-purls:
+    - pkg:conda/cmdstan@${{ version }}?channel=conda-forge
+    - pkg:github/cmdstan@${{ version }}
+  cfe-upstream-repo: https://github.com/stan-dev/cmdstan
+  cfe-upstream-homepage: https://mc-stan.org/users/interfaces/cmdstan.html
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cmdstan-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:11:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

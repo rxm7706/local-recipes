@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: boilerpy3
+  version: "1.0.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/boilerpy3-${{ version }}.tar.gz
+  sha256: a9fede212f80a36dbc7d4f93e35d8636911cb6b37085a3230557d16ad0f076c8
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - boilerpy3
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Python port of Boilerpipe, for HTML boilerplate removal and text extraction
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/jmriebold/BoilerPy3
+
+extra:
+  recipe-maintainers:
+    - masci
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: boilerpy3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: boilerpy3
+  cfe-purls:
+    - pkg:conda/boilerpy3@${{ version }}?channel=conda-forge
+    - pkg:pypi/boilerpy3@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jmriebold/BoilerPy3
+  cfe-import-names: [boilerpy3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

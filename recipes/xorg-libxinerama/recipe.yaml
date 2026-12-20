@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 1.1.6
+  xorg_category: "lib"
+  xorg_name: "libXinerama"
+  name: "xorg-libXinerama"
+  am_version: 1.16
+  lib_idents: ["Xinerama"]
+
+ # keep synchronized with build.sh
+
+package:
+  name: ${{  name | lower  }}
+  version: ${{  version  }}
+
+source:
+  url: https://www.x.org/releases/individual/${{  xorg_category  }}/${{  xorg_name  }}-${{  version  }}.tar.xz
+  sha256: d00fc1599c303dc5cbc122b8068bdc7405d6fcb19060f4597fc51bd3a8be51d7
+
+build:
+  number: 1
+requirements:
+  run_exports:
+    - ${{  pin_subpackage('xorg-libxinerama', upper_bound="x.x")  }}
+
+  build:
+    - if: win
+      then: m2-autoconf
+    - if: win
+      then: m2-automake${{  am_version  }}
+    - if: win
+      then: m2-libtool
+    - if: unix
+      then: pkg-config
+    - if: win
+      then: m2-pkg-config
+    - if: unix
+      then: gnuconfig
+    - if: win
+      then: m2-base
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+    - if: not win
+      then: ${{  compiler('c')  }}
+    - if: not win
+      then: ${{  compiler('cxx')  }}
+    - if: not win
+      then: ${{  stdlib('c')  }}
+    - if: win
+      then: ${{  compiler('m2w64_c')  }}
+    - if: win
+      then: ${{  compiler('m2w64_cxx')  }}
+    - if: win
+      then: ${{  stdlib('m2w64_c')  }}
+    - if: not win
+      then: autoconf
+    - if: not win
+      then: automake ${{  am_version  }}
+    - if: not win
+      then: libtool
+  host:
+    - xorg-util-macros
+    - xorg-libx11
+    - xorg-libxext
+    - xorg-xorgproto
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/lib/libXinerama${SHLIB_EXT}
+      - if: win
+        then: if not exist %PREFIX%/Library/lib/libXinerama.dll.a exit /b 1
+      - if: win
+        then: if not exist %PREFIX%/Library/bin/msys-Xinerama-*.dll exit /b 1
+      - if: win
+        then: if exist %PREFIX%/Library/lib/libXinerama.a exit /b 1
+
+about:
+  homepage: https://gitlab.freedesktop.org/xorg/lib/libxinerama
+  license: MIT
+  license_family: MIT
+  license_file: COPYING
+  summary: Client library for the Xinerama extension to the X11 protocol.
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: xorg-libxinerama
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xorg-libxinerama-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:25Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+  ####
+  # CFE comments
+  # Parse repair 2026-12-15: evaluated context expressions and expanded Jinja loops or folded duplicate selector keys into if/then. Tests and comments kept.
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - hmaarrfk

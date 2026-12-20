@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: markitdown-mcp-server
+  version: "0.1.11"
+  python_min: '3.12'
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/markitdown_mcp_server-${{ version }}.tar.gz
+  sha256: 52b58a3a968bda782faa57ff9cfab79e70837eebfb74051726b6ac39ada6b2c9
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - markitdown-mcp-server = markitdown_mcp_server:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - markitdown >=0.1.1
+    - mcp >=1.9.1,<2
+
+tests:
+  - python:
+      imports:
+        - markitdown_mcp_server
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - markitdown-mcp-server --help
+
+about:
+  summary: MCP server for converting documents to markdown using MarkItDown
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/KorigamiK/markitdown_mcp_server
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: markitdown-mcp-server
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: markitdown-mcp-server
+  cfe-purls:
+    - pkg:conda/markitdown-mcp-server@${{ version }}?channel=conda-forge
+    - pkg:pypi/markitdown-mcp-server@${{ version }}
+  cfe-upstream-repo: https://github.com/KorigamiK/markitdown_mcp_server
+  cfe-upstream-homepage: https://github.com/KorigamiK/markitdown_mcp_server
+  cfe-import-names: [markitdown_mcp_server]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/markitdown-mcp-server-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:06:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: mcp capped below 2: upstream uses the low-level server API that mcp 2 changed.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

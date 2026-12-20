@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Integrate `kedro-dagster` for scheduling + execution"
+description = "the Kedro DAG compiled into a Dagster repository with schedules, retries, profiles, and per-node timeouts"
+verify = "schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)"
+covers = ["ATLAS-REQ-6", "ATLAS-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-integrate-kedro-dagster-for-scheduling-execution"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Integrate `kedro-viz` + expose a pixi task"
+description = "the topological DAG rendered by `kedro-viz` behind a dedicated pixi task"
+verify = "it launches the Kedro-Viz server"
+covers = ["ATLAS-REQ-6", "ATLAS-CAP-4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-integrate-kedro-viz-expose-a-pixi-task"

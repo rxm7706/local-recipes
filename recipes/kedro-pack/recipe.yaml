@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-pack
+  version: "0.18.12.1"
+  module_name: kedro_pack
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/k/kedro-pack/kedro_pack-${{ version }}.tar.gz
+  sha256: e8d0692702f0e7c972f92a723bb5e60812f259d390c40fa1f83bad01459577dd
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install .  -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*
+    - poetry-core >=1.0.0
+    - pip
+  run:
+    - python 3.10.*
+    - kedro ==0.18.12
+    - kedro-datasets ==1.6.0
+    - kedro-airflow ==0.6.0
+    - kedro-mlflow ==0.11.9
+    - kedro-viz ==6.4.0
+    - kedro-light ==2023.3.13
+
+tests:
+  - python:
+      imports:
+        - kedro_pack
+        - kedro
+        - kedro_datasets
+        - kedro_airflow
+        - kedro_mlflow
+        - kedro_viz
+        - kedro_light
+      pip_check: false
+      python_version: 3.10.*
+
+about:
+  summary: A generic recipe to install the kedro framework and additional kedro plugins.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/millsks/kedro-pack
+
+extra:
+  recipe-maintainers:
+    - elanqo
+    - cshaley
+    - zaigner
+    - rxm7706
+    - millsks
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-pack
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-pack
+  cfe-upstream-homepage: https://github.com/millsks/kedro-pack
+  cfe-import-names: [kedro_pack, kedro, kedro_datasets, kedro_airflow, kedro_mlflow, kedro_viz, kedro_light]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-pack-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:42:07Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Sentinel text lands in the intake archive"
+description = "the ancestor effort's build spec, decks, superseded drafts and design-token tools in the repository"
+verify = "`archive/docs/intake/sentinel/` holds the 23 files beside `COMMIT_MSG.txt`, `PR_BODY.md` and `README.md`, and no image"
+covers = ["SCRIBE-CAP-37", "SCRIBE-REQ-23"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-1-the-sentinel-text-lands-in-the-intake-archive"
+
+[[entry]]
+id = 2
+type = "story"
+title = "AGENTS.md follows herald's retired Design verbs"
+description = "its herald skill line and its Read-on-trigger row for decks to name only what herald keeps"
+verify = "the herald entry of the SKF block is the export's text for the rebuilt skill (the verbs herald keeps, no Design write or pull), never a hand edit, and the Read-on-trigger row names no `claude-design` MCP and no section that no longer exists"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "40-2-agents-md-follows-herald-s-retired-design-verbs"

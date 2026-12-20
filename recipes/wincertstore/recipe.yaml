@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.2.1"
+
+package:
+  name: wincertstore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/wincertstore/wincertstore-0.2.1.zip
+  sha256: ebd681f45f4e156493b4fa54f134b9a171d9c0a8de40ae1a0bc96c3092cb8b12
+
+build:
+  number: 0
+  noarch: python
+  script: sed -i 's/<3\.4\.\*/<3.4/' setup.py && ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - wincertstore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/tiran/wincertstore
+  license: PSF-2.0
+  license_file: LICENSE
+  summary: Python module to extract CA and CRL certs from Windows' cert store (ctypes based).
+  description: |
+    Python module to extract CA and CRL certs from Windows' cert store (ctypes based).
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - patricksnape
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wincertstore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wincertstore
+  cfe-purls:
+    - pkg:conda/wincertstore@${{ version }}?channel=conda-forge
+    - pkg:pypi/wincertstore@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/tiran/wincertstore
+  cfe-import-names: [wincertstore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wincertstore-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.2.1
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T04:27:34Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T04:27:34Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:24:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # (agent rationale parks here, organized by recipe location — never
+#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+####

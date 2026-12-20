@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.0.0"
+  jupyterlab_min: "4.6.0"
+  jupyterlab_max: "4.7.0"
+  python_check_max: "3.14"
+  grep: ${{ 'grep -iE' if unix else 'findstr /c' }}
+
+package:
+  name: jupyter-collaboration-ui
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyter-collaboration-ui/jupyter_collaboration_ui-${{ version }}.tar.gz
+  sha256: 70f47eb02bd7d51a8b4cb70fa90ebe4d2f0eac350d915c5c3b3018c928aa5f1d
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  host:
+    - hatch-jupyter-builder >=0.5
+    - hatchling >=1.4.0
+    - jupyter-builder >=1.2.0
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+  run_constraints:
+    - jupyterlab >=${{ jupyterlab_min }},<${{ jupyterlab_max }}
+
+tests:
+  - python:
+      imports: jupyter_collaboration_ui
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - requirements:
+      run:
+        - jupyterlab
+    script:
+      - pip check
+      - jupyter labextension list --debug
+      - jupyter labextension list --debug 2>&1 | ${{ grep }} "collaboration-extension.*OK"
+
+about:
+  summary: JupyterLab/Jupyter Notebook 7+ extension providing user interface integration for real time collaboration
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE
+    - jupyter_collaboration_ui/labextension/static/third-party-licenses.json
+  homepage: https://pypi.org/project/jupyter-collaboration-ui
+  repository: https://github.com/jupyterlab/jupyter-collaboration
+  documentation: https://jupyterlab-realtime-collaboration.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - conda-forge/jupyter-collaboration
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jupyter-collaboration-ui
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jupyter-collaboration-ui
+  cfe-purls:
+    - pkg:conda/jupyter-collaboration-ui@${{ version }}?channel=conda-forge
+    - pkg:pypi/jupyter-collaboration-ui@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyterlab/jupyter-collaboration
+  cfe-upstream-homepage: https://pypi.org/project/jupyter-collaboration-ui
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

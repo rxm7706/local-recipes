@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.14.0"
+
+package:
+  name: pyqtgraph
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/py3/p/pyqtgraph/pyqtgraph-0.14.0-py3-none-any.whl
+  sha256: 7abb7c3e17362add64f8711b474dffac5e7b0e9245abdf992e9a44119b7aa4f5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.25.0
+    - colorama
+
+tests:
+  - python:
+      imports:
+        - pyqtgraph
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://www.pyqtgraph.org
+  license: MIT
+  license_file: LICENSE
+  summary: Scientific Graphics and GUI Library for Python
+  description: |
+    Scientific Graphics and GUI Library for Python
+  repository: https://github.com/pyqtgraph/pyqtgraph
+  documentation: https://pyqtgraph.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - astaric
+    - marcelotrevisani
+    - ksunden
+    - j9ac9k
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyqtgraph
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyqtgraph
+  cfe-purls:
+    - pkg:conda/pyqtgraph@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyqtgraph@${{ version }}
+  cfe-upstream-repo: https://github.com/pyqtgraph/pyqtgraph
+  cfe-upstream-homepage: http://www.pyqtgraph.org
+  cfe-import-names: [pyqtgraph]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyqtgraph-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.14.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:00:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:00:43Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-08-18T04:00:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

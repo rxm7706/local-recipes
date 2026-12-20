@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.0.2"
+
+package:
+  name: plumbum
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/plumbum/plumbum-${{ version }}.tar.gz
+  sha256: 233751d7819c9e6743ec1c2405927eb4fa52a284c7b894bd10e28106a9309a92
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27.0
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - plumbum
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/tomerfiliba/plumbum
+  license: MIT
+  license_file: LICENSE
+  summary: "Plumbum: shell combinators library"
+  description: |
+    Plumbum: shell combinators library
+  documentation: https://plumbum.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - henryiii
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: plumbum
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: plumbum
+  cfe-purls:
+    - pkg:conda/plumbum@${{ version }}?channel=conda-forge
+    - pkg:pypi/plumbum@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/tomerfiliba/plumbum
+  cfe-import-names: [plumbum]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/plumbum-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:07:44Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:07:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:27:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

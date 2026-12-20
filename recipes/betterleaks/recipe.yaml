@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.0.3"
+  go_mod: github.com/betterleaks/betterleaks/v2
+  ldflags: "-s -w -X=${{ go_mod }}/version.Version=${{ version }}"
+
+package:
+  name: betterleaks
+  version: ${{ version }}
+
+source:
+  url: https://github.com/betterleaks/betterleaks/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+      GOTOOLCHAIN: local
+      GO_LDFLAGS: ${{ ldflags }}
+    content:
+      - if: unix
+        then: bash "${RECIPE_DIR}/build.sh"
+        else: call "%RECIPE_DIR%\build.bat"
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - betterleaks version
+      - betterleaks --help
+  - package_contents:
+      bin:
+        - betterleaks
+
+about:
+  summary: Find leaked secrets everywhere
+  license: MIT
+  license_file:
+    - LICENSE
+    - library_licenses/
+  homepage: https://betterleaks.com
+  repository: https://github.com/betterleaks/betterleaks
+  documentation: https://github.com/betterleaks/betterleaks#readme
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: betterleaks
+  cfe-upstream-registry: golang
+  cfe-upstream-name: github.com/betterleaks/betterleaks/v2
+  cfe-purls:
+    - pkg:conda/betterleaks@${{ version }}?channel=conda-forge
+    - pkg:golang/github.com/betterleaks/betterleaks/v2@${{ version }}
+  cfe-upstream-repo: https://github.com/betterleaks/betterleaks
+  cfe-upstream-homepage: https://betterleaks.com
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-18T03:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-18T03:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-18T03:07:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    No PyPI package. Hand-authored from .goreleaser.yml and main.go at tag
+#    v2.0.3. Anaconda.org conda-forge/betterleaks returned 404 on 2026-12-18.
+# source:
+#    Tag archive of v2.0.3. sha256
+#    ed864ac46d9a660fdc2e5d1c71887aff337cf69fce283bd60ad8321ce46963e5
+#    measured 2026-12-18 from a streamed download of the tag archive. Release
+#    assets are prebuilt binaries, not source. GitHub tag archives can be
+#    re-gzipped.
+# build:
+#    go.mod says go 1.26.0. Leave compiler("go-nocgo") unpinned so the 1.27
+#    line can satisfy it. GOTOOLCHAIN=local blocks a toolchain download.
+#    CGO_ENABLED=0 matches .goreleaser.yml, so no stdlib("c"). github.com/betterleaks/go-re2
+#    then takes its wasm2go path, not cre2. ldflags match the release build and
+#    set version.Version, which `betterleaks version` and -V print. go-licenses
+#    bundles third-party licenses; the project LICENSE is MIT and ships via
+#    about.license_file. The module graph is fetched at build time (no vendor
+#    directory). config/betterleaks.toml is embedded and is in the tag archive.
+# tests:
+#    `version` prints version.Version. `--help` exits. A bare invocation is the
+#    default scan command.
+####

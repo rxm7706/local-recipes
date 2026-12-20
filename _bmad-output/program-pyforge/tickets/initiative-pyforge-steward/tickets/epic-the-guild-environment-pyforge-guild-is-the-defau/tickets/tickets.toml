@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 63.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The `pyforge-guild` feature and environment exist and the Guild tasks live in it"
+description = "`pixi install -e pyforge-guild` from cold is under 1 GB on disk and `pixi run -e pyforge-guild detectors-ci` is green on `main`"
+verify = "`pixi install -e pyforge-guild` from cold is under 1 GB on disk and `pixi run -e pyforge-guild detectors-ci` is green on `main`"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "63-1-the-pyforge-guild-feature-and-environment-exist-and-the-guild-tasks-live-in-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every agent surface names `pyforge-guild` as the session default"
+description = "the planning/detector invocations read `-e pyforge-guild`; recipe invocations still read `-e local-recipes`; scribe recall still reads `-e pyforge-scribe`"
+verify = "the planning/detector invocations read `-e pyforge-guild`; recipe invocations still read `-e local-recipes`; scribe recall still reads `-e pyforge-scribe`"
+covers = ["STEWRD-CAP-5"]
+after = ["63.1"]
+hitl = false
+risk = "low"
+v6_key = "63-2-every-agent-surface-names-pyforge-guild-as-the-session-default"
+
+[[entry]]
+id = 3
+type = "story"
+title = "One deny list, one hook — the Guild session guardrails are enforced, not asserted"
+description = "the hook denies with a one-line reason naming the sanctioned form (`-e pyforge-guild`, \"a dependency is a pixi.toml change in a PR\", \"`uv run _bmad/scripts/memlog.py` then re-derive\", …) — and never denies anything not on the list (the list is closed; adding to it is a governance act on `guild-roster.json`)"
+verify = "the hook denies with a one-line reason naming the sanctioned form (`-e pyforge-guild`, \"a dependency is a pixi.toml change in a PR\", \"`uv run _bmad/scripts/memlog.py` then re-derive\", …) — and never denies anything not on the list (the list is closed; adding to it is a governance act on `guild-roster.json`)"
+covers = ["STEWRD-CAP-5"]
+after = ["63.1"]
+hitl = false
+risk = "low"
+v6_key = "63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`steward session check` — one verdict for the session preconditions, run from every entry point"
+description = "it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated session is a finding, because drift probes fail open); the codegraph index present (absent in every fresh clone); the Tier-3 feed present for the project in hand — and when absent, the one sanctioned remedy: seed it by copying the tracked twin (`cp planning-artifacts/sprint-status-ledger.yaml implementation-artifacts/sprint-status.yaml`; verified 2026-09-16 in a fresh clone: `sprint-ledger-sync` then reports `unchanged`, tree clean); scribe recall reachability (absent by design in `pyforge-guild` — reported, not failed)"
+verify = "it reports, as findings not prose: pixi present and `pyforge-guild` materialised at the frozen lock; `bmad-method` at the pinned version (reuse doctor's drift verdict, do not re-implement); the token kit — `headroom` on PATH, this harness's caveman skill installed, the three context layers not `layer-off` (reuse `marshal seed check`); `gh auth status` and `gh api rate_limit` (an unauthenticated se"
+covers = ["STEWRD-CAP-5"]
+after = ["63.1", "63.3"]
+hitl = false
+risk = "low"
+v6_key = "63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point"
+
+[[entry]]
+id = 5
+type = "story"
+title = "`pyforge-foundry-full` — the fleet's whole dependency closure is one locked artifact"
+description = "`pixi lock` solves `pyforge-foundry-full` (648 packages on linux-64); `pyforge-steward-test` passes in a station-envs-only worktree; `pyforge-station-tests` green on the lock; `llms-full-check` clean; `pixi-version-check` clean over 18 sites"
+verify = "`pixi lock` solves `pyforge-foundry-full` (648 packages on linux-64); `pyforge-steward-test` passes in a station-envs-only worktree; `pyforge-station-tests` green on the lock; `llms-full-check` clean; `pixi-version-check` clean over 18 sites"
+covers = []
+after = ["63.1"]
+hitl = false
+risk = "low"
+v6_key = "63-5-pyforge-foundry-full-the-fleet-s-whole-dependency-closure-is-one-locked-artifact"
+
+[[entry]]
+id = 6
+type = "story"
+title = "No station code assumes the `local-recipes` environment at runtime"
+description = "`pixi run -e pyforge-guild <task>` works for each; the guard lists exactly the marshal and herald offenders until 46.12 / 25.1 land, then zero"
+verify = "`pixi run -e pyforge-guild <task>` works for each; the guard lists exactly the marshal and herald offenders until 46.12 / 25.1 land, then zero"
+covers = []
+after = ["63.5"]
+hitl = false
+risk = "low"
+v6_key = "63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Two `platform-ci-local` runs at once never share services or a work dir"
+description = "a second concurrent `platform-ci-local` run either to wait for the first under a bounded lock or to take its own ports and work dir"
+verify = "it never shares the first's ports, work dir, container name or image tag: either it waits on an exclusive machine-wide lock and then runs, failing after a bounded wait (`PLATFORM_CI_LOCAL_LOCK_WAIT`) with exit 2 and a message naming the holder (pid, checkout root, stages, start time), or each run takes its own free ports, work dir, container name and tag; the story records its choice in its Spec C"
+covers = ["STEWRD-CAP-152"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir"
+
+[[entry]]
+id = 8
+type = "story"
+title = "`marp` resolves in the Guild env, so `deck-export` runs where every agent runs"
+description = "`pixi run -e pyforge-guild deck-export <slug>` to find `marp` on its own, and every usage line for a Guild task to name `-e pyforge-guild`"
+verify = "`pixi run --frozen -e pyforge-guild marp --version` and `pixi run --frozen -e pyforge-guild deck-export pyforge-scribe` exit 0 with no `PATH` prefix (the standalone HTML is byte-identical; the PPTX and stamps regenerate and are restored with `git checkout`); `pixi.lock` carries `marp-cli` 4.2.3 in `pyforge-guild`, `default`, `pyforge-foundry-full` and `pyforge-foundry-full-stack` on every platform"
+covers = ["STEWRD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs"

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.7.1"
+
+package:
+  name: progressbar2
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/progressbar2/progressbar2-${{ version }}.tar.gz
+  sha256: e7e1c1b6fe6495051c41c44fc50980ba37f8d874deb94ea680528b1a0442ff1a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - python-utils >=3.8.1
+    - if: win
+      then:
+        - pywin32
+
+tests:
+  - python:
+      imports:
+        - progressbar
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/progressbar2/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A Python Progressbar library to provide visual (yet text based) progress to long running operations.
+  description: |
+    A Python Progressbar library to provide visual (yet text based) progress to long running operations.
+  documentation: https://progressbar-2.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - maartenbreddels
+    - WoLpH
+    - marcelotrevisani
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: progressbar2
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: progressbar2
+  cfe-purls:
+    - pkg:conda/progressbar2@${{ version }}?channel=conda-forge
+    - pkg:pypi/progressbar2@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/progressbar2/
+  cfe-import-names: [progressbar]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/progressbar2-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.6.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:33:59Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:15:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:21:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run -pywin32)
+####

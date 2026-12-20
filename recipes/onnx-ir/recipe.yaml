@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: onnx-ir
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/onnx-ir/onnx_ir-${{ version }}.tar.gz
+  sha256: 5d853d5d952f78d1d835526950bccad9e14395fefb9a98de2028d0c04a008fe5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=77
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - packaging
+    - numpy
+    - onnx >=1.16
+    - typing_extensions >=4.10
+    - ml_dtypes >=0.5.0
+    - sympy >=1.13
+
+tests:
+  - python:
+      imports:
+        - onnx_ir
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Efficient in-memory representation for ONNX
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/onnx/ir-py
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - apmorton
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: onnx-ir
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: onnx-ir
+  cfe-purls:
+    - pkg:conda/onnx-ir@${{ version }}?channel=conda-forge
+    - pkg:pypi/onnx-ir@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/onnx/ir-py
+  cfe-import-names: [onnx_ir]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/onnx-ir-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T19:41:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

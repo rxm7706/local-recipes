@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+context:
+  version: "15.7.4"
+
+package:
+  name: sql-formatter
+  version: ${{ version }}
+
+source:
+  url: https://registry.npmjs.org/sql-formatter/-/sql-formatter-${{ version }}.tgz
+  sha256: c844ac53f813cdb555ca57772c64d4bce643e0175adb6ade2c2ed4cbfb4787ac
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  host:
+    - jq
+    - nodejs
+    - pnpm
+    - pnpm-licenses
+  run:
+    - nodejs
+
+tests:
+  - script:
+      - sql-formatter --help
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+    - third-party-licenses.txt
+  summary: A whitespace formatter for different query languages
+  homepage: https://github.com/sql-formatter-org/sql-formatter
+  repository: https://github.com/sql-formatter-org/sql-formatter
+
+extra:
+  recipe-maintainers:
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sql-formatter
+  cfe-upstream-registry: npm
+  cfe-upstream-name: sql-formatter
+  cfe-purls:
+    - pkg:conda/sql-formatter@${{ version }}?channel=conda-forge
+    - pkg:npm/sql-formatter@${{ version }}
+  cfe-upstream-repo: https://github.com/sql-formatter-org/sql-formatter
+  cfe-upstream-homepage: https://github.com/sql-formatter-org/sql-formatter
+  cfe-import-names: []
+  cfe-source-kind: npm-registry-tarball
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

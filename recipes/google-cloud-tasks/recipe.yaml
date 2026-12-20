@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.26.0"
+
+package:
+  name: google-cloud-tasks
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-tasks/google_cloud_tasks-${{ version }}.tar.gz
+  sha256: df33be57411c57bd791461d0bbcd6d04b4e0e55f9c65b68682706cad247c5b06
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.25.0
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.26.1
+    - protobuf <8.0.0,>=6.33.5
+    - grpc-google-iam-v1 <1.0.0,>=0.14.2
+
+tests:
+  - python:
+      imports:
+        - google.cloud.tasks
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-tasks
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Tasks API client library
+  description: |
+    Google Cloud Tasks API client library
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-tasks
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-tasks
+  cfe-purls:
+    - pkg:conda/google-cloud-tasks@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-tasks@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-tasks
+  cfe-import-names: [google.cloud.tasks]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-tasks-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:39:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:39:14Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:58:19Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

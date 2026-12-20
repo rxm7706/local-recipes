@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 126.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Three open rows close: classify is total, the live-path guard holds no dead entry, and CAP-305 names both guard parts"
+description = "every registered code classified, no dead guard entry, and CAP-305 to name what is built"
+verify = "`classify` answers every registered code, and the totality test fails by code when one is missing"
+covers = ["MARSHL-CAP-13", "MARSHL-CAP-305"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts"

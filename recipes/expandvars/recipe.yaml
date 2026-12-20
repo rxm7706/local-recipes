@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.1.2"
+
+package:
+  name: expandvars
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/e/expandvars/expandvars-${{ version }}.tar.gz
+  sha256: 6c5822b7b756a99a356b915dd1267f52ab8a4efaa135963bd7f4bd5d368f71d7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - expandvars
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/sayanarijit/expandvars
+  license: MIT
+  license_file: LICENSE
+  summary: Expand system variables Unix style
+  description: |
+    Expand system variables Unix style
+
+extra:
+  recipe-maintainers:
+    - tierriminator
+    - soapy1
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: expandvars
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: expandvars
+  cfe-purls:
+    - pkg:conda/expandvars@${{ version }}?channel=conda-forge
+    - pkg:pypi/expandvars@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/sayanarijit/expandvars
+  cfe-import-names: [expandvars]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/expandvars-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.1.2
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:10:40Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:10:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:45:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

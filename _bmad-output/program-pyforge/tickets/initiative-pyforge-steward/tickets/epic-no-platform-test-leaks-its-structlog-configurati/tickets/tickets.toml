@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 94.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "No platform test leaves structlog configured differently"
+description = "the OIDC sync test to put structlog's configuration back, and a guard that fails any platform test that does not"
+verify = "a fixture in the test module saves `structlog.get_config()` (its processors list copied) before that test and calls `structlog.configure(saved)` after it, pass or fail, so a probe run after the module sees the platform's configuration; and an autouse guard in `src/platform/conftest.py` records the configuration once per session before the first test, compares it after every test and, on a differen"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "94-1-no-platform-test-leaves-structlog-configured-differently"

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: scrapy-playwright
+  version: "0.0.48"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/scrapy_playwright-${{ version }}.tar.gz
+  sha256: 626779aa8bcacd61eebc3e21e362c62cbb5ae75f168a254885f1f7ca9b68d9d2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - scrapy >=2.0,!=2.4.0
+    - playwright-python >=1.15
+
+tests:
+  - python:
+      imports:
+        - scrapy_playwright
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Playwright integration for Scrapy
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/scrapy-plugins/scrapy-playwright
+
+extra:
+  recipe-maintainers:
+    - luftuq
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scrapy-playwright
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: scrapy-playwright
+  cfe-purls:
+    - pkg:conda/scrapy-playwright@${{ version }}?channel=conda-forge
+    - pkg:pypi/scrapy-playwright@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/scrapy-plugins/scrapy-playwright
+  cfe-import-names: [scrapy_playwright]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

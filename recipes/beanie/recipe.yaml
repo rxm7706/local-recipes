@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: beanie
+  version: "2.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/roman-right/beanie/archive/refs/tags/${{ version }}.tar.gz
+  sha256: fe689f021551965ee43e091e078bc107c35d128dbe4443a9f721cf0e2ba5a673
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - beanie = beanie.executors.migrate:migrations
+
+requirements:
+  host:
+    - pip
+    - flit-core
+    - python ${{ python_min }}.*
+  run:
+    - click >=7
+    - motor >=2.5,<4.0
+    - pydantic >=1.10.0,<3
+    - python >=${{ python_min }}
+    - tomli
+    - lazy-model >=0.2.0
+
+tests:
+  - python:
+      imports:
+        - beanie
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - beanie --help
+
+about:
+  summary: Asynchronous Python ODM for MongoDB
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://roman-right.github.io/beanie/
+  repository: https://github.com/roman-right/beanie
+
+extra:
+  recipe-maintainers:
+    - awvwgk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: beanie
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: beanie
+  cfe-purls:
+    - pkg:conda/beanie@${{ version }}?channel=conda-forge
+    - pkg:pypi/beanie@${{ version }}
+  cfe-upstream-repo: https://github.com/roman-right/beanie
+  cfe-upstream-homepage: https://roman-right.github.io/beanie/
+  cfe-import-names: [beanie]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/beanie-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.2.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:18:42Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:18:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:42:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

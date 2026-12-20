@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: python-rapidjson
+  version: 1.26
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: db95af0b5ed5f89d4f91480477a0ea8c7646283e489dd9046e28503e85e08f98
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - rapidjson
+  - files:
+      source:
+        - tests
+    requirements:
+      run:
+        - pytest
+        - pytz
+    script:
+      - pytest tests
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python wrapper around rapidjson
+  description: |
+    Python wrapper around RapidJSON. RapidJSON is an extremely fast C++ json serialization library.
+    We do not support legacy python versions, you will need to upgrade to Python 3 to use this library.
+  homepage: https://github.com/python-rapidjson/python-rapidjson
+  repository: https://github.com/python-rapidjson/python-rapidjson
+  documentation: https://python-rapidjson.readthedocs.io
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: python-rapidjson
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-rapidjson-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T23:35:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - hajapy
+    - dbast

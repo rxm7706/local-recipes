@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 150.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's skill test checks each citation's line, and its description welcomes the persona"
+description = "EGM sample finding(s) S59, S60 fixed"
+verify = "steward's suites pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona"

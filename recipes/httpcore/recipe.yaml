@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.9"
+
+package:
+  name: httpcore
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/httpcore/httpcore-${{ version }}.tar.gz
+  sha256: 6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-fancy-pypi-readme
+  run:
+    - python >=${{ python_min }}
+    - certifi
+    - h11 >=0.16
+
+tests:
+  - python:
+      imports:
+        - httpcore
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://www.encode.io/httpcore/
+  license: BSD-3-Clause
+  summary: A minimal low-level HTTP client.
+  description: |
+    A minimal low-level HTTP client.
+  repository: https://github.com/encode/httpcore
+  documentation: https://www.encode.io/httpcore
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpcore
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpcore
+  cfe-purls:
+    - pkg:conda/httpcore@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpcore@${{ version }}
+  cfe-upstream-repo: https://github.com/encode/httpcore
+  cfe-upstream-homepage: https://www.encode.io/httpcore/
+  cfe-import-names: [httpcore]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/httpcore-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-17T23:37:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T23:37:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:15:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

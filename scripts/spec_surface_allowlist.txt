@@ -1,0 +1,132 @@
+# spec_surface_check allowlist — every exemption explicit + reason-tagged.
+# Shrinks as backfill waves land (spec-regenerable-factory CAP-2).
+.claude/**               # non-CFE agent config (other skills, docs, settings); CFE surface is kernel-governed
+docs/dreams/**           # Tier-0 prose (Dream convention governs), not code
+docs/reference/**        # reference prose; catalog drift has its own detector (llms-full-check)
+docs/intake/**           # intake inbox (triage rules in its README), not code
+docs/campaigns/**        # operator checklists (v1 feedstock trackers), not code; outside the four Diátaxis quadrants so the docs site does not publish them
+docs/foundry/**          # the foundry tracking/contract tree (EPOCH.md, capability-ledger.yaml, frames/*.frame.md, guards/README.md, tracks/*) -- both natural owners (spec-foundry-capability-ledger, spec-foundry-regenerate-not-fold) deliberately declare `surface: []`; same class as docs/dreams/**/docs/governance/** below, not code (found live 2026-09-14, 15 files ungoverned)
+docs/governance/**           # the CONSTITUTIVE governance kernel (Charter §5, precedes stations). Cannot declare a `surface:` — its four Specs folded into the guild initiative (steward Story 164.10), whose ticket's surface does not claim the kernel's data, so this kernel is not a spec to this detector at all. Same class as docs/dreams/**: a contract, not code. Governing it would mean moving it under a station, which is a governance decision, not a detector fix.
+archive/**               # discarded material, retained for history
+recipes/**               # the recipe product line; per-recipe governance is the conda-forge-expert workflow, not spec re-derivation. Was the drift-exempt surface of spec-fleet-stewardship (absorbed into spec-pyforge-mason, whose drift is not exempt; surface-drift: exempt is per Spec), archived 2026-10-27 (CHNSTN-CAP-11, mason Story 36.1). recipes/openfeature-*/** and recipes/liquibase/** stay governed by spec-pyforge-unifying-strategy.
+_bmad/**                 # BMAD installer tree (vendor-managed, regenerated)
+_bmad-output/**          # the contracts themselves (bmad-drift-check governs)
+# --- scripts/ : formerly ONE blanket `scripts/**` glob, split 2026-08-08 ----------
+# The blanket entry's reason named two detectors (bmad_drift_check, llms_full_check)
+# and "misc harness" — true when written. The directory has since grown to 12
+# detectors plus the promote/sync machinery, and the glob silently absorbed every
+# one that no Spec claimed: 20 tracked files, including 6 detectors AND the detector
+# registry itself, were ungoverned with NO finding emitted. `allow_hits` only reports
+# a glob matching *nothing*, so a too-BROAD glob is invisible by construction — which
+# is how the Deps-grammar drift (see forward_dependency_check.py § COVERAGE) went
+# unnoticed. Entries are now per-file: a new unclaimed detector is a finding, not a
+# silent exemption.
+#
+# NOT ownership. These are exemptions pending the Charter §6 re-home that moves each
+# verdict to Doctor (`sources/*.py`, structurally barred from importing the station it
+# judges — the pattern sources/marshal.py established 2026-08-08). Delete each line as
+# its detector lands in Doctor -- EXCEPT the two residual mutation-only entries below
+# (spec_surface_check.py, bmad_drift_check.py): their verdicts already landed, but the
+# files stay on disk permanently for --fix/--write-baseline capability Doctor's
+# read-only ports deliberately don't have, so their lines don't delete when the rest do.
+scripts/spec_surface_check.py         # mutation-only residual (Story 6.9 review pass 1) — no longer a detector (no DETECTOR marker); the read-only coverage/drift verdict retired into spec-pyforge-doctor-governed sources/chain.py::gather_spec_surface. Kept for --write-baseline/--spec NAME, live-depended-on by SYNC-RUNBOOK.md Step 3 and spec-surface-drift-reconciliation's own active CAP-1.
+scripts/bmad_drift_check.py           # mutation-only residual (Story 6.9 review pass 1) — no longer a detector (no DETECTOR marker); the read-only 18-finding-kind verdict retired into spec-pyforge-doctor-governed sources/factory.py::gather. Kept for --json/--groundtruth, --fix, --write-baseline, live-depended-on by SYNC-RUNBOOK.md (its --specs report retired in marshal Story 76.1).
+scripts/spec_surface_reconcile.py     # bmad-loop's own install-free S-13.7 verify-step command (harness_bmadloop.py's _SURFACE_RECONCILE_COMMAND) — reaches sources/chain.py::gather_spec_surface via a sys.path insert, never pip/pixi. Not a detector: no pixi task invokes it by name, no DETECTOR marker.
+scripts/deferred_work_baseline.py     # mutation-only stamper (Story 7.2) — never a detector, no pixi task, no DETECTOR marker; mirrors scripts/spec_surface_check.py's own allowlisted shape (Boundaries: the story keeps this producer out of spec-pyforge-doctor-governed sources/chain.py, which stays read-only). Stamps the dated cut-off Story 7.3 will arm chain.py::_anonymous() against.
+scripts/worktree_sweep.py            # operator hygiene sweep (dry-run default, --execute): classifies registered worktrees by ledger status + origin presence + dirt class; interim home until the rule set folds into `marshal retire` (DW-HYGIENE-2026-09-05-1)
+scripts/orphan_tip_archive.py        # Story 87.16 one-off orphan-tip archive recovery (CAP-287 FR-234): GitHub branch_deletion activity + Story 87.1 retirement table, manifest under preserve-manifests/, local annotated archive tags only
+scripts/legacy_preserve_promote.py   # Story 87.12 one-off legacy ref promotion (CAP-287 FR-234): dry-run manifest for attempt-preserve-dirty, kept branches, legacy tags, rescue/dangling classification; local preserve/archive twins via pyforge.core.preserve_refs; push only reviewed rows through content gate
+scripts/.deferred-work-baseline.json  # data stamped by the script above (Story 7.2) — per-project count of anonymous Tier-3 deferred-work entries grandfathered at this commit. Not yet read by any detector (Story 7.3's job); same allowlisted-data treatment as its stamper.
+scripts/deferred_work_promote.py      # mutation-only promoter (Story 8.3) — never a detector, no pixi task, no DETECTOR marker; same allowlisted shape as scripts/deferred_work_baseline.py above (Boundaries: keeps this producer out of spec-pyforge-doctor-governed sources/chain.py, which stays read-only). Imports chain.py's read-only classify_tier3_entries/mint_id_for_entry (Stories 8.1/8.2) and owns the only write site for promoting a legacy Tier-3 orphan into the tracked deferred-work ledger.
+scripts/chain_sprawl_baseline.py      # mutation-only stamper (doctor Story 25.1, CHNSTN-CAP-2) — never a detector, no pixi task, no DETECTOR marker; --snapshot once at the ruling SHA, --prune only ever removes. Same allowlisted shape as deferred_work_baseline.py above. Its detector is `python -m pyforge.doctor.sources chain-sprawl` (sources/one_chain.py, spec-pyforge-doctor's surface); its data is docs/governance/chain-sprawl-baseline.json (docs/governance/** above). The owning Spec is guild-owned under docs/governance/ and so cannot declare a surface here.
+scripts/fr_baseline.py                # mutation-only stamper (doctor Story 25.2, CHNSTN-CAP-5) — same class and same reasons as chain_sprawl_baseline.py; --snapshot once, --project pyforge-<s> re-baselines one station at its fold PR. Data: docs/governance/fr-baseline.json.
+scripts/flag_rule.py                  # pure classifier for the flag rule (doctor Story 34.1, FTFLAG-CAP-1) -- never a detector, no pixi task, no DETECTOR marker; judges nothing (no finding, no exit code: Story 34.2's gate reads it). Reads the exemption list from docs/governance/guild-roster.json and the pre-rule population from docs/governance/flag-rule-baseline.json (docs/governance/** above). The owning Spec is guild-owned under docs/governance/ and so cannot declare a surface here, same shape as scripts/coverage_gate.py below.
+scripts/flag_rule_baseline.py         # mutation-only stamper (doctor Story 34.1, FTFLAG-CAP-1) -- same class and same reasons as chain_sprawl_baseline.py above; --convert once at the move to BMAD v7 (doctor Story 83.6; the --snapshot of PR #1654 went with the v6 rows), --prune only ever removes. Data: docs/governance/flag-rule-baseline.json.
+scripts/flag_gate_check.py            # the flag gate (doctor Story 34.2, FTFLAG-CAP-2) -- a repo-scope detector (`DETECTOR = {"scope": "repo"}`, the `flag-gate-check` pixi task, a `detectors-ci` row) that judges every Smith's story specs and the one flag tree (src/platform/config/flags.json). It reads the exemption list and the pre-rule population through scripts/flag_rule.py above (docs/governance/** above). Outside every pyforge.<station> package on purpose (Charter section 6), pinned by the meta-test in pyforge-doctor and its companion in pyforge-core. The owning Spec is guild-owned under docs/governance/ and so cannot declare a surface here, same shape as scripts/coverage_gate.py below.
+scripts/flag_inventory.py             # the per-station flag inventory (doctor Story 34.4, FTFLAG-CAP-7) -- a report, never a detector (no DETECTOR marker, no detectors-ci row; the `flag-inventory` pixi task only invokes it). Writes docs/governance/flag-inventory/pyforge-<station>.md (docs/governance/** above) and reuses the gate's classifier (scripts/flag_gate_check.py, scripts/flag_rule.py above) so the two cannot disagree; its one station-side import is Doctor's own capability join (pyforge.doctor.sources.capability_effect). The owning Spec is guild-owned under docs/governance/ and so cannot declare a surface here, same shape as scripts/coverage_gate.py below.
+scripts/loop_stall_check.py           # detector — stays Marshal's: an operational watchdog over live runs, not a conformance verdict on an artifact
+scripts/fleet_picture.py              # progress REPORT, not a detector — never gates, always exits 0; read-only over the tracked sprint ledgers + `marshal status`. Allowlisted for the same reason unpushed_work_check.py is: operator tooling, not a governed surface.
+scripts/fleet-poll-hourly.sh          # hourly :30 git-sync + AGENT_LOOP_TICK sentinel for fleet-picture polls; operator tooling, not a governed surface.
+scripts/fleet_poll_sync.sh            # loop/* fast-forward-only sync extracted for Story 87.13 tests; sourced by fleet-poll-hourly.sh; operator tooling, not a governed surface.
+scripts/unpushed_work_check.py        # detector — stays Marshal's: same operational class as loop_stall_check
+scripts/mason_cfe_surface_check.py    # detector (Story 5.2, FR-45/AD-15) — repo-level conformance verdict (Mason never modifies the conda-forge-expert surface), same class as unpushed_work_check.py/loop_stall_check.py: no owning spec's `surface:` claims a repo-root scripts/ file, so it is allowlisted rather than governed
+scripts/spec_surface_allowlist.txt    # this file — the allowlist cannot govern itself
+scripts/normalize_deferred_ledgers.py # one-off ledger-format migration utility
+scripts/seed_claude_consent.py        # local harness bootstrap (agent consent seeding)
+scripts/sync_pypi_mappings.py         # CFE mapping-cache refresh helper (skill surface governs the cache)
+scripts/mirror-channels.py            # air-gap/JFrog channel mirroring helper (enterprise-deployment governs)
+scripts/load-env.sh                   # shell env bootstrap
+scripts/offline-build.sh              # air-gapped build entry
+scripts/submit_pr.sh                  # staged-recipes submission helper
+scripts/sync-upstream-conda-forge.sh  # upstream sync helper
+tests/**                 # inherited staged-recipes lint tests (upstream-owned shape)
+_skf-learn/**            # vendored skill-forge learning corpus (upstream module docs)
+azure-pipelines.yml      # inherited staged-recipes CI entry (upstream-owned shape)
+build-locally.py         # inherited staged-recipes build entry (upstream-owned)
+test-recipes.py          # inherited staged-recipes test entry (upstream-owned)
+conda-forge.yml          # inherited staged-recipes config (upstream-owned)
+conda_build_config.yaml  # inherited staged-recipes pinning shim (upstream-owned)
+pre-commit-config.yaml   # inherited staged-recipes hooks config (upstream-owned)
+helm/lasuite-docs/values.yaml  # stray inherited file — archive candidate, flagged 2026-07-23
+.github/**               # CI: inherited staged-recipes + dashboard workflow
+.cursor/**               # thin per-tool pointer files (AGENTS.md family)
+.agents/hooks.json       # Antigravity's session-hook registration (steward Story 158.2), the agy twin of .cursor/hooks.json under .cursor/**; exact path, so scribe Story 43.3's .agents/ files are not absorbed
+.agents/mcp_config.json  # Antigravity's MCP config (steward Story 158.2, tracked after its live MCP denial, ruling D40), the agy twin of .cursor/mcp.json under .cursor/**; exact path, as above
+.devin/skills/**         # Devin's skill links (steward Story 164.11): each is a link to .agents/skills/<name>, held by skill-lock-check's layout check (Story 164.9), never governed; .claude/skills/ links fall under .claude/** above
+.scripts/**              # inherited staged-recipes helper scripts (upstream-owned)
+# AGENTS.md removed 2026-09-13 — spec-scribe-knowledge-layers CAP-5
+# (surface) now governs it. GEMINI.md removed 2026-09-19 — spec-pyforge-scribe
+# CAP-27 governs the per-tool pointer family (GEMINI.md, .gemini/settings.json,
+# .github/copilot-instructions.md). CLAUDE.md stays allowlisted.
+README.md                # repo front page
+CHANGELOG.md             # historical record
+LICENSE*                 # license
+.gitattributes           # repo plumbing
+.azure-pipelines/**      # inherited staged-recipes CI legs (upstream-owned)
+.ci_support/**           # inherited staged-recipes CI support (upstream-owned)
+.appveyor.yml.notused    # inherited staged-recipes remnant (upstream-owned)
+.vscode/**               # IDE metadata (settings.json is tracked); .idea/** removed 2026-09-05, untracked entirely (gitignored) rather than allowlisted
+.prettierignore          # repo plumbing
+.pixi/**                 # tracked pixi shim files (env itself is gitignored)
+# --- pixi-version enforcement trio + verdict applier (2026-08-21) ------
+# The pixi-version trio was built 2026-08-21 morning as direct repo tooling after the
+# 4th/5th pin-site drifts broke CI (see feedback_pixi_toml_pin_sites_dont_auto_propagate)
+# — no Dream/Spec chain produced it, so no `surface:` can claim it; delete these lines
+# when a Spec does. apply_verification_verdicts.py is the deferred-work verification
+# campaign's applier (PRs #145-147 lineage), same no-owning-Spec class.
+scripts/pixi_version_registry.py     # single source of truth for the 16 pixi pin sites
+scripts/pixi_version_check.py        # detector (pixi task pixi-version-check)
+scripts/bump_pixi_version.py         # mutator (pixi task bump-pixi-version)
+scripts/apply_verification_verdicts.py  # DW verification-campaign verdict applier
+scripts/apply_actions_policy.py      # repo-governance script (applies .github/actions-policy.toml to GitHub Actions permissions) — no owning station, no pixi task, no DETECTOR marker; allowlisted pending a governance-tier home
+pyforge.toml                          # repo-root bootstrap manifest scaffolded by pyforge-steward's `initrepo` (Story 17.2, bootstrap.py::scaffold_pyforge_toml); no folder-format spec surface claims it yet — allowlisted pending steward claiming it, same class as build-pixi-mirror.py above
+scripts/memlog_fidelity_check.py     # steward Story 44.13 detector (pixi task memlog-fidelity-check; own contract: its plan, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-cutover-to-python-foundry/tickets/story-memlog-fidelity-plan.md, a story-level file, not an initiative surface); spec-pyforge-unifying-strategy's surface (its nearest folder-spec) does not include scripts/** — allowlisted pending steward claiming it properly
+scripts/.cap-citation-baseline.json  # marshal Story 28.24 supervisor-finalize artifact; own contract: its plan, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-chain-tells-the-truth/tickets/story-the-cap-axis-namespace-pass-plan.md, a story-level file, not an initiative surface — allowlisted pending steward claiming it properly (fleet hygiene sweep 2026-09-12, discovered via mason 15.1's failed verify)
+scripts/platform-provision-osv-offline-db.sh  # pyforge-warden Story 12.4 CI step (offline OSV DB provisioning for golden-path promotion); no folder-spec's surface includes scripts/** for this path yet — allowlisted pending warden claiming it properly
+scripts/docs_pixi_tasks.py           # pyforge-doctor Story 30.3 (DOCTOR-CAP-84) generator: docs/how-to/pixi-tasks.md from pixi.toml's task tables. Named in spec-pyforge-doctor/.memlog.md's 2026-09-24 entry as a surface gain (same precedent as scripts/docs_map_render.py, already claimed there for Story 30.2), but SPEC.md itself is hook-blocked from a direct hand-edit (AGENTS.md: re-derive via bmad-spec) — allowlisted pending that re-derivation claiming it properly.
+scripts/docs_environments.py         # pyforge-doctor Story 30.3, same class and same memlog entry as scripts/docs_pixi_tasks.py above — generator for the new docs/reference/environments.md page. Allowlisted pending SPEC.md re-derivation claiming it properly.
+scripts/docs_detectors.py            # pyforge-doctor Story 30.3, same class as scripts/docs_pixi_tasks.py above — generator for the new docs/reference/detectors.md page. Allowlisted pending SPEC.md re-derivation claiming it properly.
+scripts/docs_skills_catalog.py       # pyforge-doctor Story 30.3, same class as scripts/docs_pixi_tasks.py above — generator for the new docs/reference/skills-catalog.md page. Allowlisted pending SPEC.md re-derivation claiming it properly.
+scripts/docs_station_cli.py          # pyforge-doctor Story 30.3, same class as scripts/docs_pixi_tasks.py above — generator for docs/reference/station-cheat-sheet.md. Allowlisted pending SPEC.md re-derivation claiming it properly.
+scripts/docs_bmad_estate.py          # pyforge-doctor Story 30.4 (DOCTOR-CAP-84), same class as scripts/docs_pixi_tasks.py above — the generator door docs/map.yaml names for docs/reference/bmad-estate-llms-full.md; it hands both modes to `scribe catalog bmad-estate`. Named in spec-pyforge-doctor/.memlog.md. Allowlisted pending SPEC.md re-derive.
+scripts/_docs_gen_common.py          # pyforge-doctor Story 30.3, same class as scripts/docs_pixi_tasks.py above — shared derived_at/tree stamp plumbing for all five docs-* generators, no pixi task of its own. Allowlisted pending SPEC.md re-derivation claiming it properly.
+.steward/estate-refresh/**           # Story 100.2 CAP-167 tracked estate refresh journals (.gitkeep + dated JSON); memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
+scripts/_ci_surface_gates_render.py  # Story 99.2 CAP-166 pause-fragment render module; memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
+scripts/ensure-cfe-env.sh  # Story 100.7 CAP-167 verify-env script (the recipe-factory smoke estate verify runs; renamed from ensure-local-recipes-env.sh by steward Story 159.4 when the factory moved to cfe); memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
+scripts/ci_canary.py  # Story 99.6 CAP-166 weekly canary matrix helper; memlog names surface gain pending bmad-spec re-derive of spec-pyforge-steward
+# --- the BMAD v7 move's own scripts (wave 2, 2026-12-17). Planning is frozen on main until the move merges (AGENTS.md
+# § Policy): a code fix that adds a file no Spec's surface covers lists it here; each line goes when its Spec's
+# surface claims the file after the move merges.
+scripts/bmad_v7_convert.py           # steward Story 164.3: converts the v6 planning tree into the program store; the move's one-shot converter, kept to re-run the conversion proof
+scripts/bmad_v7_fold.py              # steward Stories 164.4 and 164.10: folds each Spec into its initiative ticket; its --repair keeps citations and paths current after every landing
+scripts/bmad_v7_fold_check.py        # steward Story 164.4: checks the fold's output against its rules
+scripts/bmad_v7_fold_guild.py        # steward Story 164.10: folds the four governance Specs into the guild initiative
+scripts/bmad_v7_verify.py            # steward Story 164.3: verifies the converted store against the v6 tree it came from
+scripts/bmad_tea_playwright.py       # the test-architecture matrix generator the tea_playwright_check detector reads (prefixed ids since the green-fix lane g9, 2026-12-17)
+scripts/fresh_clone_proof.py         # steward Story 165.12 (STEWRD-CAP-194): proves a fresh clone with an empty Tier 3 passes the gates and can dispatch
+scripts/v6_planning_path_check.py    # steward Story 165.4: the guard that no live file names a retired v6 planning path
+scripts/v6_planning_path_baseline.toml  # steward Story 165.4: the guard's baseline, grouped by the lane that clears each entry; only shrinks
+scripts/cap_citation_rewrite.py      # steward Story 165.13: rewrites each live capability citation to its prefixed id (operator ruling (ch)); re-run at each landing
+scripts/cap_citation_files.toml      # steward Story 165.13: the rewrite's and the check's list of live, dated, kept and elsewhere files
+scripts/cap_citation_check.py        # steward Story 165.13: the repo detector that no live file cites a capability in a pre-move form
+scripts/bmad_v7_cutover.py           # steward Story 165.9 (STEWRD-CAP-199): the cutover's Deps check and the Tier-3 copy, verify and restore outside every checkout; a one-shot tool of the merge and the way back

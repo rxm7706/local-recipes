@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Team memory moves into hubs, and what a check or a doc already holds is archived"
+description = "the imported team-memory index to list a few hubs that each say when to read them"
+verify = "`MEMORY.md` lists only hubs under its three type headings, each hub line saying when to read it, and every live record is linked from exactly one hub"
+covers = ["SCRIBE-CAP-36", "SCRIBE-REQ-22"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-1-team-memory-moves-into-hubs"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The index test holds the two-tier shape"
+description = "a test that fails when the imported index lists anything but hubs, grows past its budget, or indexes a landing receipt"
+verify = "it exits 1 naming the file for each case CAP-36's success lists, each planted in a fixture tree beside its clean twin, and exits 0 on the live tree"
+covers = ["SCRIBE-REQ-22"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-2-the-index-test-holds-the-two-tier-shape"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`scribe capture` files each record's line under a hub"
+description = "`scribe capture` to append my record's line to the hub it belongs to"
+verify = "a capture writes the record and exactly one line under the `## Entries` heading of its type's hub, or of the hub `--hub` names, and never writes `MEMORY.md`"
+covers = ["SCRIBE-CAP-1"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-3-scribe-capture-files-each-record-s-line-under-a-hub"
+
+[[entry]]
+id = 4
+type = "story"
+title = "`scribe capture --description` states the rule in the hub line"
+description = "to name the one-line description the hub shows"
+verify = "the frontmatter description and the hub line carry exactly that text, whitespace collapsed"
+covers = []
+after = ["37.3"]
+hitl = false
+risk = "low"
+v6_key = "37-4-scribe-capture-description-states-the-rule-in-the-hub-line"

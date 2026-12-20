@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: hishel
+  version: "1.3.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/hishel-${{ version }}.tar.gz
+  sha256: 0a79c3d9c33b1d79ed4897610d25843ed448d830d5f977c9c629e607ee207fa9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-fancy-pypi-readme
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - msgpack-python >=1.1.2
+    - typing_extensions >=4.14.1
+tests:
+  - python:
+      imports:
+        - hishel
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Persistent cache implementation for httpx and httpcore
+  homepage: https://github.com/karpetrosyan/hishel
+  repository: https://github.com/karpetrosyan/hishel
+  documentation: https://hishel.com
+
+extra:
+  recipe-maintainers:
+    - karpetrosyan
+    - parkerhancock
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hishel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hishel
+  cfe-purls:
+    - pkg:conda/hishel@${{ version }}?channel=conda-forge
+    - pkg:pypi/hishel@${{ version }}
+  cfe-upstream-repo: https://github.com/karpetrosyan/hishel
+  cfe-upstream-homepage: https://github.com/karpetrosyan/hishel
+  cfe-import-names: [hishel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

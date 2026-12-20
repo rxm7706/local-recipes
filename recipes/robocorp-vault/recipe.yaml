@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robocorp-vault
+  version: "1.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robocorp-vault/robocorp_vault-${{ version }}.tar.gz
+  sha256: 3d48071895b898c3e49504f17a48d42cf930ff771518cd19f4105ca962a157aa
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - if: win
+      then: echo f | xcopy /f /y /S %RECIPE_DIR%\README.md %SRC_DIR%\README.md
+    - if: unix
+      then: cp -R ${{ RECIPE_DIR }}/README.md ${{ SRC_DIR }}/README.md
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - cryptography >=46.0.5
+    - requests >=2.28.2
+    - pyyaml >=6.0.0,<7.0.0
+    - tenacity >=8.0.1
+
+tests:
+  - python:
+      imports:
+        - robocorp.vault
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Robocorp Control Room Vault API integration library
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/robo/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robocorp-vault
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robocorp-vault
+  cfe-purls:
+    - pkg:conda/robocorp-vault@${{ version }}?channel=conda-forge
+    - pkg:pypi/robocorp-vault@${{ version }}
+  cfe-upstream-repo: https://github.com/robocorp/robocorp
+  cfe-upstream-homepage: https://github.com/robocorp/robocorp
+  cfe-import-names: [robocorp_vault]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robocorp-vault-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T00:42:43Z
+  cfe-generated-by-version: 8.99.1
+  cfe-generated-at-datetime: 2026-10-10T08:27:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:43:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Story 25.4: canonical block stamped before Wave 0-leftovers repair rerun.
+#    # 2026-11-02 refresh_wave B-S25-17: refreshed 1.4.1 -> 1.4.2
+####

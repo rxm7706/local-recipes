@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.11.4"
+
+package:
+  name: markdown
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/Markdown/markdown-${{ version }}.tar.gz
+  sha256: c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0
+  run:
+    - python >=${{ python_min }}
+
+    - importlib-metadata
+tests:
+  - python:
+      imports:
+        - markdown
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://Python-Markdown.github.io/
+  license: BSD-3-Clause
+  summary: Python implementation of John Gruber's Markdown.
+  description: |
+    Python implementation of John Gruber's Markdown.
+  repository: https://github.com/Python-Markdown/markdown
+  documentation: https://Python-Markdown.github.io/
+
+extra:
+  recipe-maintainers:
+    - djsutherland
+    - philip-khor
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: markdown
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: markdown
+  cfe-purls:
+    - pkg:conda/markdown@${{ version }}?channel=conda-forge
+    - pkg:pypi/markdown@${{ version }}
+  cfe-upstream-repo: https://github.com/Python-Markdown/markdown
+  cfe-upstream-homepage: https://Python-Markdown.github.io/
+  cfe-import-names: [markdown]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/markdown-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:23:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:25:12Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:44:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +importlib-metadata)
+####

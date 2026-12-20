@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kedro-docker
+  version: "0.7.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/kedro_docker-${{ version }}.tar.gz
+  sha256: 556afbc39ad0d0df73e11d90da38f1a8b9e9d77663017e138ec6ec9787047205
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.2
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0
+    - anyconfig >=0.10.0,<0.11.dev0
+    - kedro >=0.16.0
+    - semver >=2.10,<3.dev0
+    - click >=4.0,<8.2.0
+
+tests:
+  - python:
+      imports:
+        - kedro_docker
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  summary: Kedro-Docker makes it easy to package Kedro projects with Docker.
+  homepage: https://kedro.org/
+  description: |
+    Kedro-Docker makes it easy to package Kedro projects with Docker.
+  repository: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-docker
+  documentation: https://github.com/kedro-org/kedro-plugins/blob/main/kedro-docker/README.md
+  license: Apache-2.0
+  license_file:
+    - LICENSE.md
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kedro-docker
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kedro-docker
+  cfe-purls:
+    - pkg:conda/kedro-docker@${{ version }}?channel=conda-forge
+    - pkg:pypi/kedro-docker@${{ version }}
+  cfe-upstream-repo: https://github.com/kedro-org/kedro-plugins/tree/main/kedro-docker
+  cfe-upstream-homepage: https://kedro.org/
+  cfe-import-names: [kedro_docker]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kedro-docker-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-13T21:39:15Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:39:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+#    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 0.6.2 -> 0.7.0
+####

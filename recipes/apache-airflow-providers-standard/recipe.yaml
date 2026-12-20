@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.22.1"
+
+package:
+  name: apache-airflow-providers-standard
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/apache-airflow-providers-standard/apache_airflow_providers_standard-${{ version }}.tar.gz
+  sha256: bdae65101ccd0297ccca3eb44106049d14f593f8b41f298948bcce7fd820e4a3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core ==3.12.0
+  run:
+    - python >=${{ python_min }}
+    - airflow >=2.11.0
+    - apache-airflow-providers-common-compat >=1.14.1
+
+    - apache-airflow
+tests:
+  - python:
+      imports:
+        - airflow
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/apache-airflow-providers-standard/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Provider package apache-airflow-providers-standard for Apache Airflow
+  description: |
+    Provider package apache-airflow-providers-standard for Apache Airflow
+  repository: https://github.com/apache/airflow
+  documentation: https://airflow.apache.org/docs/apache-airflow-providers-standard/1.17.0
+
+extra:
+  recipe-maintainers:
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apache-airflow-providers-standard
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: apache-airflow-providers-standard
+  cfe-purls:
+    - pkg:conda/apache-airflow-providers-standard@${{ version }}?channel=conda-forge
+    - pkg:pypi/apache-airflow-providers-standard@${{ version }}
+  cfe-upstream-repo: https://github.com/apache/airflow
+  cfe-upstream-homepage: https://pypi.org/project/apache-airflow-providers-standard/
+  cfe-import-names: [airflow]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/apache-airflow-providers-standard-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:31:13Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T06:14:10Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:00:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +apache-airflow -airflow)
+####

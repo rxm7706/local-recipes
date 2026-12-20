@@ -1,0 +1,48 @@
+{% set name = "azure-core" %}
+{% set version = "1.41.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/azure_core-{{ version }}.tar.gz
+  sha256: f46ff5dfcd230f25cf1c19e8a34b8dc08a337b2503e268bb600a16c00db8ad5a
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+  run:
+    - flask ==2.2.5
+    - python >={{ python_min }}
+    - requests >=2.21.0
+    - six >=1.11.0
+    - typing_extensions >=4.6.0
+
+test:
+  imports:
+    - azure.core
+    - azure.core.pipeline
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/core/azure-core
+  summary: Microsoft Azure Core Library for Python
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - TomAugspurger
+    - marcelotrevisani

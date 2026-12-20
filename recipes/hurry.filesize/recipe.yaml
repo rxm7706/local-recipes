@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.9"
+
+package:
+  name: hurry.filesize
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/hurry.filesize/hurry.filesize-${{ version }}.tar.gz
+  sha256: f5368329adbef86accd3bc9490522340bb79260455ae89b1a42c10f63801b9a6
+
+build:
+  number: 3
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - setuptools
+
+tests:
+  - python:
+      imports:
+        - hurry
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/hurry.filesize/
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: A simple Python library for human readable file sizes (or anything sized in bytes).
+  description: |
+    A simple Python library for human readable file sizes (or anything sized in bytes).
+
+extra:
+  recipe-maintainers:
+    - iamthebot
+    - rxm7706
+    - raivivek
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hurry.filesize
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hurry-filesize
+  cfe-purls:
+    - pkg:conda/hurry.filesize@${{ version }}?channel=conda-forge
+    - pkg:pypi/hurry-filesize@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: UNKNOWN
+  cfe-import-names: [hurry]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/hurry.filesize-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.9
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T09:42:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:42:35Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:30:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: build.number bumped: the recipe changed at the same version (G113).
+#    # 2026-11-05 Story 25.19: licence, license_file and run setuptools taken from the feedstock; homepage taken from the feedstock.
+####

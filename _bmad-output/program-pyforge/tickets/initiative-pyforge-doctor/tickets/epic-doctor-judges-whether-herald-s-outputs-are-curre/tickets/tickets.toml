@@ -1,0 +1,27 @@
+# One [[entry]] per `### Story 74.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Doctor judges whether herald outputs are current and names drift in fleet-picture"
+description = "a Doctor source to run herald's deck currency check from Doctor's own checkout and say, beside the other probes, whether the decks and pages are current"
+verify = "the source runs that script from Doctor's own checkout through `cli_bridge.run_argv` and yields one `deck-currency` OK row for a `current` report, one `deck-currency-drift` WARN naming the number of findings and the first by deck, surface and line for a `drifted` report, and one `deck-currency-unavailable` WARN with `unevaluable: true` on exit 2, any other exit, a traceback, a report it cannot rea"
+covers = ["DOCTOR-CAP-101", "DOCTOR-REQ-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture"
+notes = ["needs: herald:67.4"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "docs-currency covers the herald pages and the roadmap, and the Design-bridge proofs retire"
+description = "the registry to hold the pages herald writes or documents, and the roadmap's generated page, to the same stamp, dead-reference and generator rules as every other page, and the live-proof catalogue to stop naming the bridge herald retires"
+verify = "`pixi run --frozen -e pyforge-guild docs-currency-check` exits 0 with only the OK row; fixture trees show a herald page citing a removed `transport/` module and a source moved past `verified:` each red `docs-currency-authored-stale`, and the roadmap row's generator exiting 1 reds `docs-currency-generated-stale`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire"
+notes = ["needs: herald:67.3", "needs: herald:67.8"]

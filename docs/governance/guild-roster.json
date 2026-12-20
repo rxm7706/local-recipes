@@ -1,0 +1,646 @@
+{
+  "$comment": [
+    "CONSTITUTIVE DATA — the single home for the Guild's own vocabulary.",
+    "",
+    "WHY THIS FILE EXISTS. Four constants were shared between",
+    "scripts/bmad_drift_check.py and docs/dashboard/generate.py. Two were",
+    "IMPORTED (stations, guild_dreams) after a hand-mirrored copy of",
+    "guild_dreams drifted on 2026-07-28 and the board warned on a Dream the",
+    "Charter explicitly permits. The other two (dream_statuses, dream_types)",
+    "were still RE-DECLARED in both files -- identical by luck, not by",
+    "construction, and labelled 'Mirrored in ...' as though that were the",
+    "design rather than the defect. Doctor Story 6-8 consolidates all four.",
+    "",
+    "WHY HERE, AND NOT IN EITHER CONSUMER. `stations` is the eight Smiths of",
+    "docs/dreams/pyforge-charter.md §§1-8 and `guild_dreams` is the Charter",
+    "itself: this is constitutive data, not detector or board data, so it",
+    "belongs beside the governance kernel rather than inside a tool that",
+    "happens to read it. Practically, it also has to be reachable from BOTH",
+    "the local-recipes environment (which ran generate.py, retired by steward",
+    "Story 30.2, and cannot import",
+    "pyforge.doctor) and from Doctor's own package -- every Doctor source is",
+    "repo-rooted via its `target: Path`, so a repo-relative JSON file is",
+    "readable from both with no import, no sys.path insert, and no packaging",
+    "concern. A new scripts/*.py module would have been ungoverned and would",
+    "have needed retiring again by Story 6-9.",
+    "",
+    "STDLIB JSON ON PURPOSE: no YAML dependency, so the leanest environment",
+    "can read it.",
+    "",
+    "CHANGING THIS FILE IS A GOVERNANCE ACT. `stations` is the Guild's",
+    "membership and `guild_dreams` is the list of Dreams allowed to name no",
+    "station. Adding to either is a Charter §5 decision, not a config tweak."
+  ],
+
+  "stations": [
+    "herald",
+    "marshal",
+    "atlas",
+    "warden",
+    "mason",
+    "doctor",
+    "scribe",
+    "steward"
+  ],
+
+  "guild_dreams": [
+    "pyforge-charter",
+    "coverage-gate-independence",
+    "one-chain-per-station",
+    "feature-flag-governance"
+  ],
+  "$comment_guild_dreams": [
+    "The Dreams that may name no station. `guild` is NOT a ninth station.",
+    "",
+    "`pyforge-charter`: the one Dream that CONSTITUTES the stations.",
+    "",
+    "2026-08-08: closed at one. `pyforge-genesis` was absorbed into the",
+    "Charter (Dream § Satellite: The Seed; Spec CAP-5..CAP-8) once its",
+    "project had dissolved and its installer half had moved to the Marshal --",
+    "two names for one record.",
+    "",
+    "2026-09-14: re-opened by Charter amendment for exactly one further",
+    "shape -- a gate that judges all eight Smiths, which no Smith can own",
+    "without grading itself on one row (Charter Section 5, the doctrine",
+    "applied to itself). `coverage-gate-independence` is that gate. The test",
+    "is structural: cross-cutting, shared or unowned does NOT qualify; the",
+    "artifact must judge every Smith. Its mechanism stories stay a Smith's",
+    "(Doctor's) under the outcome/mechanism rule.",
+    "",
+    "2026-09-16: the same shape a second time. `one-chain-per-station` amends",
+    "the Lexicon's reading of Dream-first (Dream-append-first) and mints",
+    "`chain-sprawl-check`, a gate over every Smith's planning tree -- no Smith",
+    "can own a rule that grades its own Dream and Spec count (steward alone",
+    "carries 22 open Dreams). Operator-ruled 2026-09-16 (six rulings in the",
+    "Spec memlog). Mechanism stories stay Doctor's; the per-station fold",
+    "stories stay each Smith's. Whether the Lexicon amendment also needs the",
+    "Section 5 ritual is the Spec's third open question.",
+    "",
+    "2026-09-28: the same shape a third time. `feature-flag-governance` is a",
+    "blocking gate over every Smith's story specs: every capability ships",
+    "behind a flag, and a check outside every station package refuses a",
+    "story that names neither a flag nor an exemption from a closed list.",
+    "Operator-ruled 2026-09-28 at the intake triage (four rulings in the Spec",
+    "memlog). Mechanism stories stay Doctor's; the retrofit stories stay",
+    "each Smith's."
+  ],
+
+  "dream_statuses": [
+    "dreamt",
+    "pitched",
+    "specified",
+    "realized",
+    "archived"
+  ],
+  "$comment_fold_exemptions": [
+    "The CLOSED list of reasons a NEW docs/dreams/*.md file or specs/spec-*/ folder may exist",
+    "outside a station's one chain (spec-one-chain-per-station CAP-1, operator 2026-09-16).",
+    "Dream-APPEND-first: new work is a dated section of the station Dream + a CAP on the station",
+    "Spec + a Story -- never a new file. chain-sprawl-check (doctor 25.1) reads THIS list and",
+    "nothing else (vocabulary-one-name-one-job CAP-2: one declared source). Adding a value here",
+    "is a governance act; the four are: different-owner (the work has a different accountable",
+    "Smith), different-lifecycle (it ends when the station does not), cross-station-seam (a",
+    "shared package every station imports -- pyforge-core, the testing kit), governance (a",
+    "Lexicon amendment cannot be a section of a station Dream)."
+  ],
+  "fold_exemptions": [
+    "different-owner",
+    "different-lifecycle",
+    "cross-station-seam",
+    "governance"
+  ],
+  "$comment_flag_exemptions": [
+    "The CLOSED list of reasons a story spec of `type: feature` may carry a `flag-exempt:`",
+    "value instead of a `flag:` block (spec-feature-flag-governance CAP-1, operator ruling Q2",
+    "2026-09-28). scripts/flag_rule.py reads THIS list and nothing else -- the code holds no",
+    "copy (one declared source), and a unit test fails a hard-coded value there. Adding,",
+    "renaming or removing a value here is a governance act, never a code change; the five",
+    "are: flag-infrastructure (the flag rule's own machinery: the tree, its fixture, its",
+    "gate), docs-only (the story changes prose and no behaviour), recipe-build (a",
+    "conda-forge recipe build, which is not a runtime capability), planning-ledger-only (the",
+    "story moves planning artifacts or ledgers and nothing else), detector-or-gate (a check",
+    "that judges; a gated gate would report a silent green under fidelity-enforcement). The",
+    "block's shape and both spellings are written once in",
+    "docs/reference/story-spec-flag-block.md."
+  ],
+  "flag_exemptions": [
+    "flag-infrastructure",
+    "docs-only",
+    "recipe-build",
+    "planning-ledger-only",
+    "detector-or-gate"
+  ],
+  "$comment_flag_retrofit_cover_exemptions": [
+    "The closed-list values under which an EXEMPT retrofit story covers a runtime capability in Doctor's",
+    "flag inventory (spec-feature-flag-governance CAP-7; doctor Story 51.1). flag-infrastructure (operator",
+    "ruling R4, 2026-10-26): a flag on the flag platform itself is recursive. detector-or-gate (operator ruling",
+    "2026-10-26, amending R4 for atlas CAP-20): a capability that is itself a gate has no entry point a",
+    "switch could gate, and the Spec's fidelity Constraint says a gated gate is a silent green. The",
+    "inventory reads such a story as the CAP's cover (`exempt: <value> (<story key>)`), never as an",
+    "unflagged runtime row, and only for the CAPs the story's Parent: line names; a prose citation covers",
+    "nothing. Every other exemption value covers nothing. scripts/flag_inventory.py reads THIS list and",
+    "nothing else; it holds no copy. Adding a value here is a governance act, never a code change."
+  ],
+  "flag_retrofit_cover_exemptions": ["flag-infrastructure", "detector-or-gate"],
+  "$comment_dream_statuses": [
+    "The Dream lifecycle -- each state names the ACT THAT COMPLETED. There is",
+    "deliberately no `building` state: status declares what EXISTS (stable,",
+    "honestly hand-declarable) and the board DERIVES what is happening from",
+    "live build lines. A `building` status was considered and rejected -- it",
+    "would go stale the moment a line pauses or finishes, which is exactly how",
+    "pyforge-warden came to read `in-spec` while shipped 31/31, and deckcraft",
+    "`dreamt` while holding a deck AND a Spec (both found + fixed 2026-07-25).",
+    "",
+    "`pitched` (Ruling 6, archive/docs/dreams/vocabulary-one-name-one-job.md, operator",
+    "accepted 2026-09-15) is DECLARED, OPTIONAL, NOT REQUIRED. Never required",
+    "to advance `dreamt` to `specified`; never backfilled onto an existing",
+    "Dream. Use it only once Herald has actually made the case (a deck",
+    "exists) and the Spec is still `draft` -- forcing the rung on every Dream",
+    "would invent ceremony the factory does not run (steward Story 59.3).",
+    "",
+    "This is a separate, unrelated fact from BMAD's own `optional`",
+    "retrospective-lattice value (the story-ledger's correctly-reused term,",
+    "Ruling 5) -- the two share no spelling and nothing else beyond sitting",
+    "side by side as Guild vocabulary. The full cross-walk lives in the",
+    "Charter's `### BMAD vocabulary` subsection, docs/dreams/pyforge-charter.md."
+  ],
+
+  "dream_types": [
+    "dream",
+    "practice"
+  ],
+  "$comment_dream_types": [
+    "`practice` marks a perpetual concern -- tended, never finished. They sit",
+    "OUTSIDE the lifecycle: excluded from backlog (nobody can close them) and",
+    "from realized (never done)."
+  ],
+
+  "spec_statuses": [
+    "draft",
+    "ready",
+    "in-progress",
+    "shipped",
+    "archived",
+    "absorbed",
+    "superseded",
+    "extension-point"
+  ],
+  "$comment_spec_statuses": [
+    "The Spec lifecycle -- all eight live values, one definition each. Before",
+    "this declaration (steward Story 59.1), only `extension-point` carried a",
+    "prose definition (docs/dreams/README.md); the other seven existed only",
+    "as hardcoded sets split across pyforge.doctor.sources.board",
+    "(OPEN_SPEC_STATUSES / DELIVERED_SPEC_STATUSES, covering draft / ready /",
+    "in-progress / shipped) and pyforge.doctor.sources.one_chain",
+    "(_CLOSED_SPEC_STATUSES, covering archived / absorbed / superseded).",
+    "the guild initiative's one-chain-per-station/CHAIN-STANDARD.md §4 already",
+    "listed all eight values in a summary table (added 2026-09-17), but with",
+    "no per-value definition and not machine-readable -- that gap, not the",
+    "bare enumeration, is this declaration's actual delta.",
+    "",
+    "`draft`: the contract's open questions are unanswered; nothing downstream",
+    "can bind to it yet.",
+    "`ready`: the contract binds, forever -- each CAP reads `(ready <date>)`,",
+    "then `(shipped <date>)` once met.",
+    "`in-progress`: GRANDFATHERED -- see spec_statuses_grandfathered below.",
+    "Never written to a new Spec; existing files stay open until next edited.",
+    "`shipped`: every CAP delivered. Spec-terminal -- see spec_statuses_terminal",
+    "below -- and a Spec-only fact, distinct from story `done` and Dream",
+    "`realized` (the full cross-walk lives in the Charter's Lexicon, not here).",
+    "`archived`: abandoned outright, not delivered.",
+    "`absorbed`: folded into another chain; its CAPs live in the absorbing",
+    "chain's own epic.",
+    "`superseded`: replaced by a later Spec; abandoned, not delivered.",
+    "`extension-point`: a recognised parked-Spec state -- the chain exists and",
+    "the contract is deliberately left open, a seam a later effort extends. It",
+    "does NOT satisfy a Dream's `specified` (docs/dreams/README.md) -- the",
+    "Spec-side sibling of a Dream's `dreamt`.",
+    "",
+    "THE THREE ENDED ACTS. `archived`, `absorbed`, and `superseded` all mean",
+    "the Spec stopped without shipping, but they answer different questions --",
+    "abandoned outright, folded into a sibling chain, or replaced by a",
+    "successor -- so they stay three distinct values and are never collapsed",
+    "into one (spec_statuses_ended_acts).",
+    "",
+    "SHIPPED IS TERMINAL, NOT AN ENDED ACT. `shipped` is grouped as",
+    "Spec-terminal (spec_statuses_terminal = the three ended acts plus",
+    "`shipped`) precisely because it is NOT one of the three ended acts -- it",
+    "is the one terminal value that delivered rather than ended.",
+    "",
+    "GRANDFATHERED. `in-progress` is the sole grandfathered value",
+    "(spec_statuses_grandfathered): no new Spec may be minted at it, and",
+    "existing Specs stay open until next edited. See",
+    "the guild initiative's one-chain-per-station/CHAIN-STANDARD.md §4 for what",
+    "finally retires it.",
+    "",
+    "RECOMMENDED, NOT REQUIRED. This enum is recommended, not required. A",
+    "Spec carrying an unregistered status value must be preserved exactly as",
+    "written and must produce a warning -- it must never be silently reset to",
+    "a value in this list."
+  ],
+  "spec_statuses_ended_acts": [
+    "archived",
+    "absorbed",
+    "superseded"
+  ],
+  "spec_statuses_terminal": [
+    "shipped",
+    "archived",
+    "absorbed",
+    "superseded"
+  ],
+  "spec_statuses_grandfathered": [
+    "in-progress"
+  ],
+  "spec_statuses_ready_or_beyond": [
+    "ready",
+    "in-progress",
+    "shipped",
+    "absorbed"
+  ],
+  "$comment_spec_statuses_ready_or_beyond": [
+    "Backs docs/dreams/README.md:71's rule: a Dream at `specified` needs a covering",
+    "Spec at `ready` or beyond (pyforge.doctor.sources.chain::_SPEC_READY_FOR_SPECIFIED's",
+    "own CAP-1-vocabulary subset -- five Story/ledger/Dream words outside CAP-1's enum",
+    "stay literal in that module and are never sourced from here).",
+    "",
+    "`archived`/`superseded` are deliberately excluded -- an ended-without-delivering",
+    "Spec does not satisfy the Dream's contract. `absorbed` IS included -- its CAPs",
+    "live on in the absorbing chain, so the contract is still covered, just elsewhere.",
+    "This is a derived grouping of already-declared spec_statuses values (steward",
+    "Story 59.2), the same kind of addition as spec_statuses_terminal/_ended_acts/",
+    "_grandfathered above -- not a Charter Section 5 act (that clause guards",
+    "`stations`/`guild_dreams` specifically, per this file's own top comment)."
+  ],
+
+  "$comment_exit_code_domains": [
+    "Every exit-code domain a verdict module projects, by member name and number",
+    "(steward Story 137.1, spec-pyforge-steward:CAP-184, the exit-code half of",
+    "spec-vocabulary-one-name-one-job CAP-2; DW-VOCAB-2026-09-14-8). Each domain maps",
+    "a member name -- a lattice rung's own enum value where the module has one -- to",
+    "the code it exits with; a domain's code set is the set of its values. Several",
+    "names may share one code. In-process code reads the same table from",
+    "`pyforge.core.exit_domains` (the `pyforge.core.roster` pattern, CAP-137): an",
+    "installed package never reads this file, and a live-tree test in pyforge-core",
+    "fails when the two differ. No number here is new: each was already the code",
+    "its module used.",
+    "",
+    "`doctor`: a doctor source (`pyforge.doctor.verdict`). `fail` is 2 and there is",
+    "no 1: doctor reports operability, not policy, so it omits warden's policy rung.",
+    "A `warn` finding never changes the exit code.",
+    "`warden`: a warden scan (`pyforge.warden.verdict`). `warn-as-error` is the",
+    "code `--warn-is-error` gives a `warn`; `--allow-empty` downgrades the empty-",
+    "extraction `indeterminate` to the `clean` code.",
+    "`marshal`: every marshal verb but `seed` (`pyforge.marshal.core.verdict`, AD-7's",
+    "frozen domain). `ok` and `usage` are CLI-boundary constants, not rungs; `usage`",
+    "shares 2 with `scope-violation` and is a distinct concern.",
+    "`marshal-seed`: marshal's `seed` verb (`pyforge.marshal.seed.errors`), one code",
+    "per error leaf; admitted only when the dispatched command is `seed`.",
+    "`detectors`: the `scripts/detectors.py` aggregator. `could-not-run` is 2.",
+    "The five below have no verdict module (steward Story 142.1, CAP-184 as amended",
+    "2026-11-26): each station spells its own numbers, and a meta-test in its suite",
+    "holds them to this declaration.",
+    "`mason`: the `mason` CLI (`pyforge.mason.exit_codes`). `cfe-unavailable` is 3.",
+    "`herald`: the `herald` CLI (`pyforge.herald.errors`). `failed` is the default",
+    "for an unmapped error; `conflict` is 3 and `transport` is 4.",
+    "`steward`: the `steward` CLI (`pyforge.steward.cli`). `refusal` is 3, a duty's",
+    "documented refusal; `internal-error` is 70 (EX_SOFTWARE), a crash, never 1.",
+    "These are the codes steward itself decides. `keys exec` and `deploy nic` run a",
+    "child process and return its code unchanged, which can be any other number.",
+    "`scribe`: the `scribe` CLI (`pyforge.scribe.cli`). `drift` is 1: `catalog",
+    "bmad-estate --check` is the one command that raises it (Click also exits 1",
+    "when a run is aborted); `could-not-run` is 2 and covers usage.",
+    "`atlas`: the station's frozen domain. `pyforge atlas` itself exits 0, 1 or 2",
+    "(Click's codes, and 2 for a refused flag); `interrupted` is the 130 of its",
+    "other entry points and of the bill-of-materials gate.",
+    "3 is gate-failed in `marshal`, cfe-unavailable in `mason`, conflict in `herald`",
+    "and refusal in `steward`: the same rule holds, a code is read in its own domain.",
+    "",
+    "THE INVERSION. 2 is FAIL to a doctor source and could-not-run to the",
+    "aggregator, so a code is read in the domain of the surface that produced it,",
+    "never another's (docs/reference/judgement-vocabulary.md, Severity and exit",
+    "codes). `exit_code_domains_narrowing` names each domain whose code set is a",
+    "subset of another's by design: doctor's of warden's."
+  ],
+  "exit_code_domains": {
+    "doctor": {"ok": 0, "warn": 0, "fail": 2, "interrupted": 130},
+    "warden": {
+      "clean": 0, "not-applicable": 0, "bypassed": 0, "warn": 0,
+      "warn-as-error": 1, "policy-violation": 1, "indeterminate": 1,
+      "error": 2, "interrupted": 130
+    },
+    "marshal": {
+      "ok": 0, "clean": 0, "warn": 0, "unevaluable": 1, "scope-violation": 2,
+      "usage": 2, "gate-failed": 3, "error": 4, "interrupted": 130
+    },
+    "marshal-seed": {
+      "conformance-failure": 1, "usage": 2, "precondition-failure": 3,
+      "never-write-violation": 4, "state-invalid": 5, "internal-error": 10
+    },
+    "detectors": {"pass": 0, "unmeasured": 0, "findings": 1, "could-not-run": 2},
+    "mason": {"ok": 0, "failed": 1, "usage": 2, "cfe-unavailable": 3, "interrupted": 130},
+    "herald": {"ok": 0, "failed": 1, "usage": 2, "conflict": 3, "transport": 4, "interrupted": 130},
+    "steward": {"ok": 0, "failed": 1, "usage": 2, "refusal": 3, "internal-error": 70, "interrupted": 130},
+    "scribe": {"ok": 0, "drift": 1, "could-not-run": 2},
+    "atlas": {"ok": 0, "failed": 1, "usage": 2, "interrupted": 130}
+  },
+  "exit_code_domains_narrowing": {"doctor": "warden"},
+
+  "$comment_roots": [
+    "`roots.this` names the root this checkout is (`local-recipes` here; B's",
+    "roster names `foundry`). The writer lock compares it with",
+    "`pyforge.core.cutover_root.root_of_record().root` (fnd:CAP-8, fnd:AD-24): the",
+    "session denial `chain-write-off-the-writer` below and doctor's writer-lock",
+    "source (spec-pyforge-doctor:CAP-100) both read it here, as data, because a",
+    "checkout's identity has to be readable without pyforge installed. Only the",
+    "name lives here: each root's forge slug stays in core's `FORGE_SLUGS`",
+    "(spec-pyforge-core:CAP-13), never a second copy, and the hook's `--repo`",
+    "and push checks read `FORGE_SLUGS[roots.this]` (steward Story 121.4)."
+  ],
+  "roots": {
+    "this": "local-recipes"
+  },
+
+  "$comment_session_denials": [
+    "The CLOSED list of what `.agents/hooks/pre-shell.py` denies -- the Guild",
+    "session guardrails, enforced rather than merely asserted in AGENTS.md/",
+    "CLAUDE.md prose (steward Story 63.3, spec-pyforge-steward CAP-5). ONE",
+    "script serves every harness that registers it (Claude Code's `PreToolUse` on `Bash`, on",
+    "`Edit`/`Write`/`NotebookEdit` and on every `mcp__` tool -- steward Story 168.4;",
+    "Cursor's `beforeShellExecution` deny and its `preToolUse`",
+    "deny on edits, deletes and MCP calls, which also covers the hooks Cursor imports from",
+    "`.claude/settings.json` -- steward Story 156.5, ruling D8; Antigravity's `PreToolUse` deny",
+    "on `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, registered in",
+    "`.agents/hooks.json` -- steward Story 158.2, live-verified with agy 1.5.22; the matcher also",
+    "names agy's model-facing `sed_file`, `notebook_edit`, `send_command_input` and",
+    "`notebook_execution`, a call that reaches the hook under one of those names is read or denied,",
+    "and their hook-facing names are unverified, DW-steward-158-2-review-2026-12-02-1). Gemini CLI,",
+    "GitHub Copilot CLI",
+    "and Devin have no verified deny surface for this hook; every rule and steward denial on",
+    "this list (the writer lock's `chain-write-off-the-writer` among them) stays",
+    "instruction-only there, as written in AGENTS.md. This comment names no count: the list",
+    "below is the count.",
+    "",
+    "Each entry's `id` MUST have exactly one matching callable in the script's",
+    "own `MATCHERS` dict, in both directions -- `load_denial_rules()` raises",
+    "(fail loud, never a silent skip) on any drift between the two, at every",
+    "invocation. `reason` is the one-line message shown to the agent, naming",
+    "the sanctioned form; for the rules with more than one trigger shape",
+    "(`git-commit-guardrail`, `direct-write-governed-path`,",
+    "`unreachable-ref-deletion`, `chain-write-off-the-writer`) it is an object",
+    "keyed by sub-case rather than a single string. `chain-write-off-the-writer`",
+    "also carries `paths`, the one declared glob list both halves of the writer",
+    "lock read (this hook in session, doctor's writer-lock source on the branch):",
+    "`**` spans path separators, `*` and `?` do not.",
+    "",
+    "CHANGING THIS LIST IS A GOVERNANCE ACT, same as `stations`/`guild_dreams`",
+    "above: adding, removing or reshaping a denial is a deliberate decision,",
+    "never a drive-by code edit to pre-shell.py alone. The hook never denies",
+    "anything not named here, outside its failure posture, which adds no id: it",
+    "fails closed on a hook payload it does not recognise on a gated tool (a shell,",
+    "an edit or delete, or an MCP submission tool), and when it cannot import what",
+    "it needs (steward Stories 156.5 and 155.2), denying the call with a message",
+    "naming the hook."
+  ],
+  "protected_refs": [
+    {
+      "refname": "refs/heads/loop/",
+      "kind": "operational-branch",
+      "scope": "both",
+      "rules": ["deletion", "non_fast_forward"]
+    },
+    {
+      "refname": "refs/heads/attempt-preserve/",
+      "kind": "legacy",
+      "scope": "both",
+      "rules": ["deletion"]
+    },
+    {
+      "refname": "refs/heads/gitops/",
+      "kind": "operational-branch",
+      "scope": "origin",
+      "rules": ["creation", "update", "deletion", "non_fast_forward"],
+      "bypass": ["DeployKey"]
+    },
+    {
+      "refname": "refs/tags/preserve/",
+      "kind": "preserve-tag",
+      "scope": "both",
+      "rules": ["deletion", "update", "non_fast_forward"]
+    },
+    {
+      "refname": "refs/tags/archive/",
+      "kind": "archive-tag",
+      "scope": "both",
+      "rules": ["deletion", "update", "non_fast_forward"]
+    },
+    {
+      "refname": "refs/tags/rescue/",
+      "kind": "legacy",
+      "scope": "both",
+      "rules": ["deletion", "update", "non_fast_forward"]
+    },
+    {
+      "refname": "refs/tags/pre-bmad-v7",
+      "kind": "cutover-tag",
+      "scope": "both",
+      "rules": ["deletion", "update", "non_fast_forward"]
+    }
+  ],
+  "session_denials": [
+    {
+      "id": "adhoc-package-install",
+      "applies_to": "bash",
+      "trigger": "pip install / uv pip install / conda install / npx <x> other than the three Skills CLI forms npx skills add, npx skills install --frozen-lockfile and npx skills update",
+      "reason": "Dependencies are pinned in pixi.toml + pixi.lock, not installed ad hoc -- add it to pixi.toml in a PR; a skill goes through the Skills CLI as `npx skills add`, `npx skills install --frozen-lockfile` (a restore from skills-lock.json) or `npx skills update`, and `pixi run -e pyforge-guild skill-lock-check` judges what it leaves."
+    },
+    {
+      "id": "pixi-add-or-update",
+      "applies_to": "bash",
+      "trigger": "pixi add / pixi update",
+      "reason": "a dependency is a pixi.toml change in a PR, not a live `pixi add`/`pixi update` -- edit pixi.toml, run `pixi lock`, and open a PR (regenerate environment.yaml too)."
+    },
+    {
+      "id": "steward-estate-transitive",
+      "applies_to": "bash",
+      "trigger": "pyforge steward estate refresh --transitive (or pixi run … pyforge steward estate refresh --transitive)",
+      "reason": "`pixi update` is operator-only — run `pyforge steward estate refresh` without `--transitive` inside a worktree that lands through a PR, or have the operator run `--transitive` by hand."
+    },
+    {
+      "id": "steward-estate-realize-yes",
+      "applies_to": "bash",
+      "trigger": "pyforge steward estate realize --yes (or pixi run … pyforge steward estate realize --yes)",
+      "reason": "Installer-owned trees re-apply only under operator `pyforge steward estate realize --yes` — agents run `pyforge steward estate realize --plan` (ruling Q10)."
+    },
+    {
+      "id": "steward-deploy-nic-up-yes",
+      "applies_to": "bash",
+      "trigger": "pyforge steward deploy nic up … --yes (or pixi run … pyforge steward deploy nic up … --yes)",
+      "reason": "A non-local NKP bring-up (deploy nic up on any provider but local kind) builds cloud resources only under the operator's own `--yes` (spec-pyforge-steward CAP-176, Story 118.8) — agents run `pyforge steward deploy nic validate --config <cfg>`, and kind's local up needs no `--yes`."
+    },
+    {
+      "id": "git-commit-guardrail",
+      "applies_to": "bash",
+      "trigger": "git commit on main, in the primary checkout, or with a Co-Authored-By / AI-attribution line",
+      "reason": {
+        "checkout": "Never commit on main or in the primary checkout -- branch from origin/main into a worktree (`pyforge steward workspace start <slug>`) and commit there.",
+        "attribution": "Commit messages carry no Co-Authored-By line and no AI attribution -- the commit-msg hook already refuses these (AGENTS.md Policy); drop the line."
+      }
+    },
+    {
+      "id": "gh-pr-merge-squash",
+      "applies_to": "bash",
+      "trigger": "gh pr merge --squash",
+      "reason": "Merge with `gh pr merge --merge`, never `--squash` -- squash is disabled in repository settings and a squash subject orphans landing-evidence detection."
+    },
+    {
+      "id": "gh-pr-merge-admin",
+      "applies_to": "bash",
+      "trigger": "gh pr merge --admin; gh api with method PUT on repos/<this repository>/pulls/<n>/merge (this checkout's slug, gh's {owner}/{repo} placeholders or a full API URL), the REST merge (a query string read off), also behind a runner such as pixi run and inside an eval or a function the line defines (steward Story 157.4 and its review)",
+      "reason": "Merge with `gh pr merge <n> --merge` once the checks are green, never `--admin` or a REST merge (`gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`) -- either bypasses the Detectors and lint-types checks the ruleset docs/governance/rulesets/required-checks.json requires on main (ruling D20 of 2026-11-29)."
+    },
+    {
+      "id": "gh-pr-create-missing-repo",
+      "applies_to": "bash",
+      "trigger": "gh pr create without --repo rxm7706/local-recipes",
+      "reason": "Create with `gh pr create --repo rxm7706/local-recipes` -- omitting --repo can target the wrong repository."
+    },
+    {
+      "id": "uv-run-outside-repo-root",
+      "applies_to": "bash",
+      "trigger": "uv run with cwd != the repo (or worktree) root",
+      "reason": "Run `uv run` from the repo root -- from a subdirectory it creates a stray .venv there; cd to the repo/worktree root first."
+    },
+    {
+      "id": "spec-surface-bare-write-baseline",
+      "applies_to": "bash",
+      "trigger": "spec_surface_check.py --write-baseline without --spec",
+      "reason": "Stamp scoped: `python scripts/spec_surface_check.py --write-baseline --spec <project>/<spec>` -- a bare --write-baseline accepts every other Spec's pending drift as correct."
+    },
+    {
+      "id": "direct-write-governed-path",
+      "applies_to": "edit_write",
+      "trigger": "a direct write to the capability id map, to a file under an archive-v6/ folder of the planning store, to a container ticket's requirement or invariant lines with no decision appended first to the ticket's .memlog.md, or to a tracked path under implementation-artifacts/",
+      "reason": {
+        "id_map": "Never hand-edit docs/foundry/capability-id-map.yaml -- the fold writes it; change what the fold reads and run `scripts/bmad_v7_fold.py`, as the lead session does after each landing.",
+        "archive": "Never hand-edit a file under an archive-v6/ folder of the planning store -- it is the v6 record the conversion and the fold archived byte for byte; the live text is the initiative ticket and its tickets.",
+        "container_ticket": "Never hand-edit a container ticket's requirement or invariant lines; change them through `bmad-agent-po` (Sofia), which records the decision in the ticket's `.memlog.md` first.",
+        "implementation_artifacts": "Never track anything under implementation-artifacts/ -- it is Tier 3 and gitignored; this path is already tracked, which is the bug to fix, not to perpetuate by editing it further."
+      }
+    },
+    {
+      "id": "protected-ref-deletion",
+      "applies_to": "bash",
+      "trigger": "any deletion form for a protected_refs entry (tag or branch): git tag -d; push delete or :refs/… refspec; gh api DELETE on refs/heads or refs/tags; git update-ref -d; git push --mirror; push/fetch --prune covering a listed prefix; rm -rf or git worktree remove under ~/.bmad-loops/, and under BMAD_LOOP_HOME_ROOT when it is set (both roots pyforge-core's loop-home resolver names); gh pr merge --delete-branch with an explicit loop/ head",
+      "reason": "Protected refs and loop homes are not deleted from an agent session -- hand the operator the branch or loop home to retire, and remove a loop home only after an explicit operator decision."
+    },
+    {
+      "id": "unreachable-ref-deletion",
+      "applies_to": "bash",
+      "trigger": "git push delete, :refs/… refspec, git branch -d/-D, git tag -d, gh api DELETE, or update-ref -d on a ref outside protected_refs whose tip is not on origin/main and is not contained in a preserve/ or archive/ tag",
+      "reason": {
+        "unreachable": "This ref's tip is not on origin/main and no preserve/ or archive/ tag holds it -- hand the operator what you need deleted before deleting from an agent session.",
+        "fetch_remedy": "Cannot resolve this remote branch's tip -- run `git fetch origin` so refs/remotes/origin/<branch> exists, then retry or hand the operator the deletion request."
+      }
+    },
+    {
+      "id": "git-push-to-main",
+      "applies_to": "bash",
+      "trigger": "a write that moves main of this repository without a pull request: git push whose refspec writes main (main, heads/main, refs/heads/main, a glob that matches it, HEAD or @ while main is checked out, or a matching push : or +:), --all, --branches or --mirror (or a unique prefix git takes of one), or no refspec while main is checked out, whose configured target is main (push.default upstream or tracking, branch.<b>.merge refs/heads/main) or whose push.default is matching (from git -c, GIT_CONFIG_* variables, exported earlier on the line, or the repository's config), or a remote.<name>.push or remote.<name>.mirror given on the command line that writes main, the destination also counting as this repository when a url.<base>.insteadOf or pushInsteadOf on the line points at it; an option's value is never read as an option, and the repository given as a word wins over --repo; gh api writes (a query string read off) of repos/<this repository>/git/refs/heads/main (any method but DELETE), /merges, or /contents/<path> with no field naming another branch; git and gh also behind a runner (pixi run, conda run, setsid, ...), inside an eval or a function the line defines, with a redirect or & glued to a word read off. Never a deletion (protected-ref-deletion's), never a push that writes nothing (--dry-run or -n, last one winning against --no-dry-run; -h, --help), never a tag push (--tags with no refspec), and never a push xargs completes from its input (steward Story 157.4 and its review)",
+      "reason": "main moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green: push your branch (`git push origin <branch>`) and open the PR. Marshal finalize's promote push is the one direct writer of main, and it runs inside marshal, never from a session's shell."
+    },
+    {
+      "id": "git-push-skips-pre-push-hook",
+      "applies_to": "bash",
+      "trigger": "git push with --no-verify or an abbreviation git takes (--no-veri and longer), a redirect or & glued to it read off; a core.hooksPath override or an included config file (include.path, includeIf.<condition>.path; each key in any case) through git -c or --config-env on git's command line, or through GIT_CONFIG_KEY_<n> or GIT_CONFIG_PARAMETERS; GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM, HOME or XDG_CONFIG_HOME set; pre-commit's SKIP naming pre-push-preflight -- each environment form an assignment before the command, through env, or exported earlier on the line (export, declare -x, typeset -x); git also behind a runner (pixi run, uv run, conda run, mamba run, micromamba run, xargs, setsid, stdbuf, flock, ionice, chrt, taskset, doas) and inside an eval or a function the line defines (steward Story 157.3 and its review, Story 157.4's review)",
+      "reason": "Every push runs the pre-push preflight, and its one opt-out is journaled: set PYFORGE_PREFLIGHT_SKIP=1 with a PYFORGE_PREFLIGHT_SKIP_REASON for `git push`. Never `--no-verify`, a core.hooksPath override (on git's command line, through GIT_CONFIG_* variables, an included config file, or a config file GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM, HOME or XDG_CONFIG_HOME points git at) or pre-commit's SKIP: they leave no line in .steward/preflight-skips.log."
+    },
+    {
+      "id": "outward-git-push",
+      "applies_to": "bash",
+      "trigger": "git push to a network destination other than rxm7706/local-recipes; git remote add/set-url of a foreign URL in this repository or a worktree (shared git config)",
+      "reason": "Outward git pushes and foreign remotes in this checkout are the operator's -- hand them the `git push` or `git remote` command and wait for explicit confirmation. Local paths and `git push origin` to rxm7706/local-recipes stay allowed, except a push that skips the pre-push hook (git-push-skips-pre-push-hook) or moves main (git-push-to-main); unresolvable remotes: run `git remote -v`."
+    },
+    {
+      "id": "preflight-receipt-hand-post",
+      "applies_to": "bash",
+      "trigger": "a gh api write (any method or field form) to repos/<this repository>/statuses/<sha> -- this checkout's slug, gh's {owner}/{repo} placeholders or a full API URL -- whatever the status's context (a query string read off); gh also behind a runner such as pixi run and inside an eval or a function the line defines (steward Story 157.3 and its review, Story 157.4's review)",
+      "reason": "The pyforge/preflight-full receipt is posted only by a full preflight that passed: run `pixi run -e pyforge-guild pr-preflight` with PYFORGE_PREFLIGHT_SCOPE=full on a clean tree, and post a recorded receipt with `pyforge steward preflight receipt post --sha <sha>`. Never post a commit status on this repository by hand (`gh api repos/<owner>/<repo>/statuses/<sha>`)."
+    },
+    {
+      "id": "outward-github-write",
+      "applies_to": "bash",
+      "trigger": "gh repo fork/create, gh gist create|edit|delete; gh pr/issue/release write verbs on another repository; gh api writes outside rxm7706/local-recipes or on fork/user/org repo endpoints",
+      "reason": "Writing on another GitHub repository is outward work -- hand the operator the `gh` command and wait for explicit confirmation. Reads and writes aimed at rxm7706/local-recipes stay allowed, except a commit status (preflight-receipt-hand-post), a REST merge (gh-pr-merge-admin) or a write that moves main (git-push-to-main); gh api graphql stays instruction-only (AGENTS.md)."
+    },
+    {
+      "id": "outward-package-submission",
+      "applies_to": "bash",
+      "trigger": "mason recipe submit or package ship with --yes; CFE submit-pr/prepare-pr without --dry-run, as a pixi task in any environment or as the script itself (steward Story 159.1); the shell MCP client .agents/mcp/mcp_call.py naming submit_pr or prepare_submission_branch without a JSON-true dry_run in its arguments, or migrate_to_v1, or a tool it cannot read (steward Story 168.1); feedrattler; conda-smithy register-github/register-ci/register-feedstock-token/update-anaconda-token and aliases",
+      "reason": "Package and feedstock submission is outward work -- hand the operator `pyforge mason recipe submit <recipe_dir> --yes` or `pyforge mason package ship --to <targets>` and wait for explicit confirmation; dry-run submit/prepare only until they approve a real run."
+    },
+    {
+      "id": "outward-mcp-submission",
+      "applies_to": "mcp",
+      "trigger": "a conda_forge_server submission tool: submit_pr or prepare_submission_branch with dry_run not true, and migrate_to_v1, in any harness spelling (mcp__<server>__<tool>, mcp_<server>_<tool>, <server>-<tool>, <server>/<tool>, <server>.<tool>, Cursor's MCP:<tool>, a bare <tool> beside mcp_server_name), the name read in lower case with hyphens as underscores, the server conda_forge_server or any name ending in _conda_forge_server (a prefix such as a Claude plugin's) (steward Story 158.1)",
+      "reason": "conda_forge_server MCP submission without dry_run, and migrate_to_v1, are outward work -- hand the operator the tool call (dry_run true for submit/prepare only) and wait for explicit confirmation."
+    },
+    {
+      "id": "chain-write-off-the-writer",
+      "applies_to": "edit_write",
+      "trigger": "an Edit or Write to a chain path (a Dream, a Frame, the capability ledger, the planning store, the globs in paths) on a checkout that is not the root of record pyforge.cutover_root names, or with no flag tree in reach",
+      "paths": [
+        "docs/dreams/**",
+        "docs/foundry/frames/**",
+        "docs/foundry/capability-ledger.yaml",
+        "_bmad-output/program-pyforge/**"
+      ],
+      "reason": {
+        "off_writer": "This checkout is not the writer: pyforge.cutover_root names {root} ({slug}) the root of record, and only the root of record writes a Dream, a Frame, the planning store or the capability ledger (the writer lock, fnd:CAP-8). Write it on the root of record, then bump the pin.",
+        "default": "No flag tree is in reach, so the root of record ({root}) is only the default, which proves no writer (fnd:AD-24). Run from a checkout whose src/platform/config/flags.json names the root of record, or set PYFORGE_FLAGS_PATH to that tree; off the writer, write on the root of record, then bump the pin."
+      }
+    },
+    {
+      "id": "outside-model-session",
+      "applies_to": ["mcp", "bash"],
+      "trigger": "an MCP tool of a server whose tools send a prompt to another vendor's model (mcp_servers, the server named as a whole word under any prefix or suffix, by Claude Code's mcp_server.name, Cursor's mcp_server_name, Antigravity's ServerName or the tool's own spelling; mcp_tools names its tools for Cursor's MCP:<tool>, which names no server), and a shell launch of a harness's command-line agent (commands: each marshal harness profile's binary, and Codex's), also behind a runner (pixi run, uv run, env, timeout, ...), headroom wrap, bash -c or $(...); a read-only form (read_only: the flags under *, the forms listed for the command, or subcommand words ending in --help or -h, redirections aside) is allowed. No ask path: the operator runs a launch (rulings (er) and (ex) of 2026-12-19, steward Story 168.4)",
+      "mcp_servers": ["gemini"],
+      "mcp_tools": ["gemini_batch_get", "gemini_batch_submit", "gemini_chat", "gemini_get_model", "gemini_list_models"],
+      "commands": ["agy", "claude", "codex", "copilot", "cursor-agent", "devin", "gemini"],
+      "read_only": {
+        "*": ["--version", "-v", "-V", "--help", "-h"],
+        "agy": ["mcp list"],
+        "claude": ["auth status", "mcp list", "plugin list"],
+        "codex": ["login status", "mcp list"],
+        "copilot": ["mcp list"],
+        "cursor-agent": ["status", "models", "--list-models", "mcp list"],
+        "devin": ["mcp list"],
+        "gemini": ["mcp list"]
+      },
+      "reason": "Nothing about the repository goes to an outside service, and no other AI harness or model session starts, without the operator's explicit ask (rulings (er) and (ex)): hand the operator the tool call or the command, which the operator runs; a Story's harness session starts only through marshal's measured dispatch (marshal factory dispatch). A harness's version, help, status, auth status, mcp list and models stay allowed."
+    },
+    {
+      "id": "session-guard-write",
+      "applies_to": ["edit_write", "bash"],
+      "trigger": "in every session, an edit, or a shell write (a redirection; tee; sed or perl -i; cp, install, ln or rsync onto it; mv, rm, unlink, truncate or shred, of it or of a folder holding it; dd of=; git rm, mv, checkout or restore of it; a relative path read against a cd, pushd or popd earlier on the line, outside a subshell and into a folder that exists, a variable the line assigns a literal value expanded), of the session guard or of a file that registers it (paths: Claude Code's per-machine local settings and .claude/hooks/session-start.sh among them), or of guild-roster.json's session_denials rows (an edit that leaves them as they are is allowed; a shell write to the roster is judged as one that changes them), in this repository or any worktree of it; a scratch clone (git clone) is another repository; the hook's test file stays editable (ruling (ek), principle P5; rulings (ew) and (ey); steward Story 168.4)",
+      "paths": [".agents/hooks.json", ".agents/hooks/pre-shell.py", ".claude/hooks/session-start.sh", ".claude/settings.json", ".claude/settings.local.json", ".cursor/hooks.json"],
+      "reason": "The session guard (`.agents/hooks/pre-shell.py`), its denial rows (`docs/governance/guild-roster.json`'s session_denials) and the settings and hook files that register it change only by a patch the operator applies, in every session: make the change and its tests on a scratch clone (`git clone`, never a worktree of this repository) and hand the operator the patch file, or the operator edits the file by hand. When a cd target is a variable the line does not assign, write by absolute path or with `git -C <clone>`."
+    },
+    {
+      "id": "gh-pr-merge-finalize-unchained",
+      "applies_to": "bash",
+      "trigger": "gh pr merge followed on the same line by marshal's landing finalize (python -m pyforge.marshal.dispatch_land_finalize, behind any runner) with an operator other than && between them: ;, a new line, ||, | or & (a new line right after an operator continues the line; a bash -c payload read too) (steward Story 168.4)",
+      "reason": "Chain the landing finalize to its merge with &&: `gh pr merge <n> --merge && pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize <slug> <key> --landing-subject \"<subject>\"`, so that it runs only after a merge that succeeded; chained by ; it once marked a story done after the merge had failed."
+    },
+    {
+      "id": "child-session-spawn",
+      "applies_to": "mcp",
+      "trigger": "a session starter (tools: Claude Code's start_session, hand_off_to_session and move_to_cloud, and the scheduled-task create and run) called inside a subagent (the payload's agent_id) or inside a session another session launched; nested Agent calls are allowed. The launched-session half is advisory: it reads the lineage record the desktop app writes at the head of the transcript the payload's transcript_path names, which no document describes and which may lag the session's first call. Cursor and Antigravity send no field that tells a child session from its parent, so there the rule stays instruction-only (ruling (ek), principle P5; ruling (ev); steward Story 168.4)",
+      "tools": ["mcp__ccd_session__hand_off_to_session", "mcp__ccd_session__move_to_cloud", "mcp__ccd_session__start_session", "mcp__scheduled-tasks__create_scheduled_task", "mcp__scheduled-tasks__run_scheduled_task"],
+      "reason": {
+        "subagent": "A subagent starts no session of its own (rulings (ek), principle P5, and (ev)): do the work yourself, with subagents of your own if you need them, and hand back one report; the lead's own conversation starts every session.",
+        "launched": "A session another session started starts no session of its own (rulings (ek), principle P5, and (ev)): do the work yourself, with subagents if you need them, and hand back to the session that started you; the lead's own conversation starts every further session."
+      }
+    }
+  ]
+}

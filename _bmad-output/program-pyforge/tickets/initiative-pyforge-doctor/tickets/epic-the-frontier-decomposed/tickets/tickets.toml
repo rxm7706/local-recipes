@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Health scoring (FR-10)"
+description = "a composite health grade (A–F) per dependency, synthesized from Doctor's own already-gathered Finding data"
+verify = "it returns a grade in `{A, B, C, D, F}` computed as a pure function over that list — zero new subprocess or MCP calls (a meta-test asserts no such import exists in `doctor.score`, mirroring Story 3.1's AD-4 guard on `prescribe`)."
+covers = ["DOCTOR-CAP-5", "DOCTOR-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-health-scoring-fr-10"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Persistent fleet-health surface (FR-11)"
+description = "the fleet's health condition written to a tracked, at-a-glance surface after a `monitor --fleet` run"
+verify = "its content is derived solely from that run's `Finding`/`Source` output (Epic 2's existing shape) — no independent second gather is triggered to produce it."
+covers = ["DOCTOR-CAP-6", "DOCTOR-REQ-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-persistent-fleet-health-surface-fr-11"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Adoption-tracking watch axis (FR-12)"
+description = "`--watch adoption` to normalize cf_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes"
+verify = "`doctor.sources.atlas` calls the `adoption_stage`/`version_downloads` MCP tools and normalizes their output into `Finding(source=Source.ADOPTION, ...)` objects — following Story 2.1's exact MCP-first pattern."
+covers = ["DOCTOR-CAP-7", "DOCTOR-REQ-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-adoption-tracking-watch-axis-fr-12"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Safe upgrade-path recommendation (FR-13)"
+description = "a Prescription to name a specific next-safe-version target when one is confidently known"
+verify = "the Prescription includes a `safe_upgrade_target` field naming that version."
+covers = ["DOCTOR-CAP-8", "DOCTOR-REQ-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-4-safe-upgrade-path-recommendation-fr-13"

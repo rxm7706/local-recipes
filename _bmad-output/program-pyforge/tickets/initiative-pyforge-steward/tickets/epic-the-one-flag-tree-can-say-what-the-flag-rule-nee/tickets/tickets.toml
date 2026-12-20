@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 76.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The one flag tree carries per-environment values, so off in production is a value"
+description = "each flag's value per environment written beside the one tree, rendered into the tree each environment mounts, and read the same way by the host and by a station CLI"
+verify = "the rendered tree for that environment carries that variant, the others keep the tree's, and the host's FILE"
+covers = []
+after = ["75.1"]
+hitl = false
+risk = "low"
+v6_key = "76-1-the-one-flag-tree-carries-per-environment-values-so-off-in-production-is-a-value"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every flag in the tree carries its owner, story and cleanup clock in flagd metadata"
+description = "every flag in the tree to name its owner, story, creation date, the date it went ON everywhere and its cleanup date"
+verify = "the metadata check refuses a flag missing a field or carrying a malformed date, and refuses `on_everywhere` set"
+covers = []
+after = ["76.1"]
+hitl = false
+risk = "low"
+v6_key = "76-2-every-flag-in-the-tree-carries-its-owner-story-and-cleanup-clock-in-flagd-metadata"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The ledger query's flags fold into the one tree and evaluate through OpenFeature"
+description = "the six steward flags that read `.steward/flags.json` and `FLAGS_<NAME>` to live in the one tree and evaluate through OpenFeature"
+verify = "`eval_flag` reads each through `pyforge.core.flags.read_boolean`; `--flag name=value` stays a per-invocation"
+covers = []
+after = ["76.1", "76.2"]
+hitl = false
+risk = "low"
+v6_key = "76-3-the-ledger-query-s-flags-fold-into-the-one-tree-and-evaluate-through-openfeature"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The pyforge.three_surfaces demo flag leaves the tree"
+description = "`pyforge.three_surfaces` removed from the one tree, and the host's FILE provider made ready without naming it"
+verify = "the host starts against the real tree, `evaluate_cutover_root()` reads `local-recipes`, an unloadable tree still"
+covers = []
+after = ["76.2"]
+hitl = false
+risk = "low"
+v6_key = "76-4-the-pyforge-three-surfaces-demo-flag-leaves-the-tree"

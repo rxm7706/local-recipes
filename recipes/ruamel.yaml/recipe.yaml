@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.19.1"
+
+package:
+  name: ruamel.yaml
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/r/ruamel.yaml/ruamel_yaml-${{ version }}.tar.gz
+  sha256: 53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - ruamel
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - ruamel.yaml.clib
+    - python >=${{ python_min }}
+    - clibz
+
+tests:
+  - python:
+      imports:
+        - clibz
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://sourceforge.net/p/ruamel-yaml/
+  license: MIT
+  license_file: LICENSE
+  summary: ruamel.yaml is a YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order
+  description: |
+    ruamel.yaml is a YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order
+  repository: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/
+  documentation: https://yaml.dev/doc/ruamel.yaml
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+    - davidbrochart
+    - jakirkham
+    - mbargull
+    - mwcraig
+    - ocefpaf
+    - pelson
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ruamel.yaml
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ruamel-yaml
+  cfe-purls:
+    - pkg:conda/ruamel.yaml@${{ version }}?channel=conda-forge
+    - pkg:pypi/ruamel-yaml@${{ version }}
+  cfe-upstream-repo: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/
+  cfe-upstream-homepage: https://sourceforge.net/p/ruamel-yaml/
+  cfe-import-names: [clibz]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ruamel.yaml-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:08:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:08:19Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:25:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['clibz']
+####

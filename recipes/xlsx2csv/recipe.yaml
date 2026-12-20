@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: xlsx2csv
+  version: "0.8.6"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/xlsx2csv-${{ version }}.tar.gz
+  sha256: 618fc502612860de8ab8e3d6195e99ef332fffc68337f6b89e59690aad0d20b5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - xlsx2csv = xlsx2csv:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61.2.0
+    - wheel
+    - setuptools-scm >=3.4.3
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - xlsx2csv
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - xlsx2csv --help
+
+about:
+  summary: xlsx to csv converter
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/dilshod/xlsx2csv
+
+extra:
+  recipe-maintainers:
+    - borchero
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xlsx2csv
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: xlsx2csv
+  cfe-purls:
+    - pkg:conda/xlsx2csv@${{ version }}?channel=conda-forge
+    - pkg:pypi/xlsx2csv@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/dilshod/xlsx2csv
+  cfe-import-names: [xlsx2csv]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

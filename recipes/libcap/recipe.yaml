@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.78"
+
+package:
+  name: libcap
+  version: ${{ version }}
+
+source:
+  url: https://mirrors.edge.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-${{ version }}.tar.xz
+  sha256: 0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11
+
+build:
+  number: 1
+  skip: not linux
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - make
+    - pkg-config
+  run_exports:
+    - ${{ pin_subpackage('libcap', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - test -f "$PREFIX/lib/libcap.so"
+
+about:
+  license: BSD-3-Clause
+  license_file: License
+  summary: Implements the user-space interfaces to the POSIX 1003.1e capabilities available in Linux kernels
+  homepage: https://directory.fsf.org/wiki/Libcap
+
+extra:
+  recipe-maintainers:
+    - scopatz
+    - ehfd
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libcap
+  cfe-upstream-registry: generic
+  cfe-upstream-name: libcap
+  cfe-purls:
+    - pkg:conda/libcap@${{ version }}?channel=conda-forge
+    - pkg:generic/libcap@${{ version }}
+  cfe-upstream-repo: https://directory.fsf.org/wiki/Libcap
+  cfe-upstream-homepage: https://directory.fsf.org/wiki/Libcap
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

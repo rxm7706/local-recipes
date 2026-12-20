@@ -1,0 +1,112 @@
+# One [[entry]] per `### Story 136.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the loop-home root resolves in one leaf function"
+description = "every station, portal and script to read the loop-home root from one leaf function"
+verify = "with the variable set, every moved caller reads the override. With it unset, every caller answers as before,"
+covers = ["CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-15", "MARSHL-REQ-256"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-1-the-loop-home-root-resolves-in-one-leaf-function"
+
+[[entry]]
+id = 2
+type = "story"
+title = "an Antigravity dispatch profile launches agy once its hook is live-verified"
+description = "a dispatch profile that launches the Antigravity CLI and stays refused until its deny hook is live-verified"
+verify = "`--harness antigravity` refuses with `MRS-DISP-003`, its skip reading `MRS-DISP-068`. A preference"
+covers = ["MARSHL-CAP-306", "CORE-CAP-15", "MARSHL-REQ-255"]
+after = ["136.1", "136.7", "136.4"]
+hitl = false
+risk = "low"
+v6_key = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
+notes = ["needs: scribe:43.3", "needs: steward:158.2", "needs: doctor:78.3", "v6 Deps names 158.2, which is no story of this station"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "a Codex dispatch profile launches codex once its hook is live-verified"
+description = "a dispatch profile for the Codex CLI that stays refused until its deny hook is live-verified"
+verify = "`--harness codex` refuses with `MRS-DISP-003`, its skip reading `MRS-DISP-068`. A preference"
+covers = ["MARSHL-CAP-306", "MARSHL-REQ-255"]
+after = ["136.2"]
+hitl = false
+risk = "low"
+v6_key = "136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified"
+notes = ["needs: scribe:43.3", "needs: steward:158.3", "v6 Deps names 158.3, which is no story of this station"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "marshal completes the tracked skill links in a loop home"
+description = "`adapters sync`, `adapters conform` and `preflight` to complete and check that tracked tree in the home instead of refusing it"
+verify = "sync, conform and preflight pass on such a home, every canonical skill resolves under `.agents/skills`, a tracked versioned `pyforge-x` link is confirmed, and `git status --porcelain` is empty. The eleven named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal adapters sync <slug>` each after the refresh past 43.3's merge; that operator ac"
+covers = ["MARSHL-CAP-6", "MARSHL-REQ-156", "MARSHL-REQ-5", "MARSHL-REQ-70", "MARSHL-REQ-71"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home"
+
+[[entry]]
+id = 5
+type = "story"
+title = "marshal merges its MCP entry into the tracked .mcp.json in a loop home"
+description = "`marshal init`, `preflight` and `refresh` to merge marshal's entry into that tracked file in the home and keep it there"
+verify = "`.mcp.json` lists its tracked servers and `marshal`, `git status --porcelain` is empty, preflight passes, a fast-forward past an upstream `.mcp.json` change succeeds, and a policy change after `init` does not refuse the home. The nine named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal init <slug>` each, which preflight names. A bmad-l"
+covers = ["MARSHL-CAP-133", "MARSHL-REQ-156", "MARSHL-REQ-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home"
+
+[[entry]]
+id = 6
+type = "story"
+title = "the Devin dispatch profile launches the installed Devin CLI"
+description = "marshal's Devin profile corrected from the installed Devin CLI before steward records its hook"
+verify = "`--harness devin` refuses with `MRS-DISP-003`, its skip reading `MRS-DISP-068`, until 158.5's record lands. A preference `[devin, cursor]` resolves `cursor`. With a fixture record, the walk reaches `devin`'s binary check. The rendered launch carries the prompt once, last."
+covers = ["MARSHL-CAP-165", "MARSHL-CAP-306", "MARSHL-REQ-255"]
+after = ["136.2"]
+hitl = false
+risk = "low"
+v6_key = "136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli"
+notes = ["needs: steward:158.5", "needs: steward:158.5", "v6 Deps names 158.5, which is no story of this station"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "the advisory lock holds against every contender"
+description = "the lock to admit one holder at a time however many callers contend"
+verify = "three contenders never hold the lock at once, in one process with three descriptors and across three subprocess workers (a 30 s acquire timeout, a sleep outside the lock, one 120 s wall bound the three share). Release unlinks before it unlocks, and leaves a file it does not hold. Acquire retries past an unlinked sidecar and times out across retries. A worker process that first imports `shutil` and"
+covers = ["MARSHL-CAP-4", "MARSHL-REQ-57"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-7-the-advisory-lock-holds-against-every-contender"
+
+[[entry]]
+id = 8
+type = "story"
+title = "marshal init provisions the top-level implementation-artifacts link"
+description = "the home to carry the top-level `_bmad-output/implementation-artifacts` link the installed BMAD configuration points at"
+verify = "a home `marshal init` provisions resolves its story feed, and `verify_scope` reads the marker and both links as agreeing; a re-run on a converged home writes nothing and exits 0; a link that names another project is reported as scope drift and not repointed, as today; and a real directory at that path is never deleted or replaced: `init` refuses, names it and exits non-zero"
+covers = ["MARSHL-CAP-58"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-8-marshal-init-provisions-the-top-level-implementation-artifacts-link"
+
+[[entry]]
+id = 9
+type = "story"
+title = "marshal preflight checks a loop home without writing"
+description = "`marshal preflight` to run every check and write nothing when asked"
+verify = "with `--check` no file is created, changed or removed in the home, the main checkout or the machine's state directory, where the acknowledgement file lives, and no declared MCP server is started; each seed file a run without `--check` would copy reads as such in the report, each kit item a run would provision or refresh reads as planned and is not applied, and each declared MCP server reads as res"
+covers = ["MARSHL-CAP-1"]
+after = ["136.8"]
+hitl = false
+risk = "low"
+v6_key = "136-9-marshal-preflight-checks-a-loop-home-without-writing"

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Lane 3 BSL reads the estate cache"
+description = "BSL to query the named estate Parquet cache"
+verify = "planted rows return"
+covers = ["UNIFY-CAP-19"]
+after = ["34.2"]
+hitl = false
+risk = "low"
+v6_key = "36-1-lane-3-bsl-reads-the-estate-cache"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Estate cache Vizro page"
+description = "a Lane 3 page for the estate Parquet cache"
+verify = "page `estate-cache` exists with a stable id and title"
+covers = ["UNIFY-CAP-19"]
+after = ["36.1"]
+hitl = false
+risk = "low"
+v6_key = "36-2-estate-cache-vizro-page"

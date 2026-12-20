@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.70.0"
+
+package:
+  name: openai
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/8a/37/d0a1080e165c1ee918a3410015d1f1b6da1e03911dd143653c4aeebc5aaf/openai-3.70.0.tar.gz
+  sha256: 7a679a40a5c946a2af53e8360dca22ead9f3c37ee89f68293e9ea7c5d0b3d988
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling ==1.26.3
+    - hatch-fancy-pypi-readme
+  run:
+    - python >=${{ python_min }}
+    - anyio <5,>=4.10.0
+    - distro <2,>=1.7.0
+    - httpx2 <3,>=2.7.0
+    - jiter <1,>=0.10.0
+    - pydantic <3,>=1.9.0
+    - sniffio
+    - tqdm >4
+    - typing_extensions <5,>=4.14
+
+tests:
+  - python:
+      imports:
+        - openai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/openai/openai-python
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: The official Python library for the openai API
+  description: |
+    The official Python library for the openai API
+  repository: https://github.com/openai/openai-python
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: openai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: openai
+  cfe-purls:
+    - pkg:conda/openai@${{ version }}?channel=conda-forge
+    - pkg:pypi/openai@${{ version }}
+  cfe-upstream-repo: https://github.com/openai/openai-python
+  cfe-upstream-homepage: https://github.com/openai/openai-python
+  cfe-import-names: [openai]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/openai-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.2.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T22:40:04Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T02:12:35Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T07:55:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -hatch-fancy-pypi-readme; run -distro -tqdm; run pin typing-extensions (typing_extensions <5,>=4.14 vs typing_extensions >=4.14,<5))
+####

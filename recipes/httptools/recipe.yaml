@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: httptools
+  version: "0.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/MagicStack/httptools/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 670db09274b70b78ea8da41ae35960dee4a3fb01d31f68bd695c7e1b6cf2fa54
+  - url: https://github.com/nodejs/http-parser/archive/2343fd6b5214b2ded2cdcf76de2bf60903bb90cd.tar.gz
+    sha256: 23c94c21959a94fcd71f7bfb161700d0e06541a7bd238f88d8819e6087fd2117
+    target_directory: vendor/http-parser
+  - url: https://github.com/nodejs/llhttp/archive/610a87d755f6bae466cd871c2ba97574ccac5483.tar.gz
+    sha256: fd0c4232a2cba3e741d0a14b02cfb9f1cf37869d7a318cc33373668a0fe1db28
+    target_directory: vendor/llhttp
+
+build:
+  number: 0
+  script:
+    - ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - pip
+    - setuptools
+    - cython
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - httptools
+      pip_check: true
+
+about:
+  summary: Fast HTTP parser
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/MagicStack/httptools
+
+extra:
+  recipe-maintainers:
+    - kszucs
+    - xhochy
+    - carlodri
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httptools
+  cfe-upstream-registry: github
+  cfe-upstream-name: httptools
+  cfe-purls:
+    - pkg:conda/httptools@${{ version }}?channel=conda-forge
+    - pkg:github/httptools@${{ version }}
+  cfe-upstream-repo: https://github.com/MagicStack/httptools
+  cfe-upstream-homepage: https://github.com/MagicStack/httptools
+  cfe-import-names: [httptools]
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/httptools-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:16:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

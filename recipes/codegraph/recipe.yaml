@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.6.7"
+
+package:
+  name: codegraph
+  version: ${{ version }}
+
+source:
+  url: https://github.com/colbymchenry/codegraph/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 268bceedeac62d145b7ab62a4bab66baa8cf83ddaea12867d80db8af49fa8cec
+
+build:
+  number: 0
+  # NOT noarch: the native extraction kernel (codegraph-kernel/) is a Rust
+  # cdylib compiled per target platform.
+  script:
+    - if: unix
+      then: |
+        set -ex
+        printf 'packages:\n  - "ui"\n' > pnpm-workspace.yaml
+        pnpm install --ignore-scripts
+        npm run build
+        export CFLAGS="${CFLAGS:-} -D_BSD_SOURCE -D_DEFAULT_SOURCE"
+        ( cd codegraph-kernel && cargo build --release )
+        mkdir -p kernel
+        # rattler-build's rust compiler activation sets a target-triple-specific
+        # cargo output dir (target/<triple>/release/), not plain target/release/
+        # -- find rather than assume the path so this works whichever triple
+        # the host build resolves to.
+        KERNEL_LIB=$(find codegraph-kernel/target -maxdepth 3 \( -name "libcodegraph_kernel.so" -o -name "libcodegraph_kernel.dylib" \) -print -quit)
+        [ -n "$KERNEL_LIB" ] || { echo "error: built codegraph-kernel library not found under codegraph-kernel/target" >&2; exit 1; }
+        cp "$KERNEL_LIB" kernel/codegraph-kernel.node
+        export npm_config_prefix="${PREFIX}"
+        npm pack --ignore-scripts
+        npm install --global "${SRC_DIR}/colbymchenry-codegraph-${{ version }}.tgz"
+        INSTALLDIR="${PREFIX}/lib/node_modules/@colbymchenry/codegraph"
+        mkdir -p "${INSTALLDIR}/kernel"
+        cp kernel/codegraph-kernel.node "${INSTALLDIR}/kernel/codegraph-kernel.node"
+        find "${INSTALLDIR}/node_modules" -type d -name .bin -exec rm -rf {} +
+        ( cd codegraph-kernel && cargo-bundle-licenses --format yaml --output THIRDPARTY.yml )
+        pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
+      else: |
+        (echo packages:& echo   - "ui")> pnpm-workspace.yaml
+        if %ERRORLEVEL% neq 0 exit /b 1
+        call pnpm install --ignore-scripts
+        if %ERRORLEVEL% neq 0 exit /b 1
+        call npm run build
+        if %ERRORLEVEL% neq 0 exit /b 1
+        cd codegraph-kernel
+        call cargo build --release
+        if %ERRORLEVEL% neq 0 exit /b 1
+        cd ..
+        mkdir kernel
+        set "KERNEL_DLL="
+        for /r codegraph-kernel\target %%F in (codegraph_kernel.dll) do if exist "%%F" set "KERNEL_DLL=%%F"
+        if not defined KERNEL_DLL (
+          echo error: codegraph_kernel.dll not found under codegraph-kernel\target
+          exit /b 1
+        )
+        copy /Y "%KERNEL_DLL%" kernel\codegraph-kernel.node
+        if %ERRORLEVEL% neq 0 exit /b 1
+        call npm config set prefix "%PREFIX%"
+        if %ERRORLEVEL% neq 0 exit /b 1
+        call npm pack --ignore-scripts
+        if %ERRORLEVEL% neq 0 exit /b 1
+        call npm install --userconfig nonexistentrc -g colbymchenry-codegraph-${{ version }}.tgz
+        if %ERRORLEVEL% neq 0 exit /b 1
+        set "INSTALLDIR=%PREFIX%\node_modules\@colbymchenry\codegraph"
+        mkdir "%INSTALLDIR%\kernel"
+        copy /Y kernel\codegraph-kernel.node "%INSTALLDIR%\kernel\codegraph-kernel.node"
+        if %ERRORLEVEL% neq 0 exit /b 1
+        cd codegraph-kernel
+        call cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+        if %ERRORLEVEL% neq 0 exit /b 1
+        cd ..
+        call pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
+        if %ERRORLEVEL% neq 0 exit /b 1
+
+requirements:
+  build:
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('rust') }}
+    - nodejs >=20,<25
+    - pnpm
+    - pnpm-licenses
+    - cargo-bundle-licenses
+  host:
+    # <25: Node 25's V8 turboshaft WASM JIT has a Zone-allocator bug codegraph
+    # hard-blocks on at startup (upstream issue #81) -- constrains the variant
+    # so the run_export never resolves to the broken nodejs 26 build.
+    - nodejs >=20,<25
+  run:
+    - nodejs
+
+tests:
+  - script:
+      - codegraph --help
+      - node -e "const path=require('path'); const prefix=process.env.PREFIX||process.env.CONDA_PREFIX; const base=process.platform==='win32'?path.join(prefix,'node_modules'):path.join(prefix,'lib','node_modules'); const loaderPath=path.join(base,'@colbymchenry','codegraph','dist','extraction','kernel','loader.js'); const {getKernel}=require(loaderPath); const k=getKernel(); if(!k){console.error('native kernel failed to load'); process.exit(1);} const info=k.contractInfo(); if(!info.languages||info.languages.length===0){console.error('kernel loaded but reports zero languages'); process.exit(1);} console.log('native kernel OK:', info.languages.join(','));"
+  - package_contents:
+      files:
+        - ${{ 'node_modules' if win else 'lib/node_modules' }}/@colbymchenry/codegraph/package.json
+        - ${{ 'node_modules' if win else 'lib/node_modules' }}/@colbymchenry/codegraph/dist/bin/codegraph.js
+        - ${{ 'node_modules' if win else 'lib/node_modules' }}/@colbymchenry/codegraph/kernel/codegraph-kernel.node
+
+about:
+  summary: Pre-indexed code knowledge graph for coding agents - fewer tokens, fewer tool calls, 100% local
+  description: |
+    codegraph builds a pre-indexed knowledge graph of your codebase and
+    keeps it synced on code changes, so coding agents (Claude Code, Codex,
+    Gemini, Cursor, OpenCode, AntiGravity, Kiro, Hermes) can answer
+    structure questions from the graph instead of re-reading files —
+    fewer tokens and fewer tool calls, fully local. Built from source: a
+    TypeScript CLI plus a Rust/napi native extraction kernel (tree-sitter
+    parse+extract) compiled for this platform, with a WASM tree-sitter
+    pipeline as the runtime fallback when the native kernel is unavailable.
+
+    Run ``codegraph`` in a repository to index it and wire up the agent
+    integrations.
+  homepage: https://github.com/colbymchenry/codegraph
+  repository: https://github.com/colbymchenry/codegraph
+  documentation: https://github.com/colbymchenry/codegraph#readme
+  license: MIT
+  license_file:
+    - LICENSE
+    - third-party-licenses.txt
+    - codegraph-kernel/THIRDPARTY.yml
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: codegraph
+  cfe-upstream-registry: npm
+  cfe-upstream-name: "@colbymchenry/codegraph"
+  cfe-purls:
+    - pkg:conda/codegraph@${{ version }}?channel=conda-forge
+    - pkg:npm/%40colbymchenry/codegraph@${{ version }}
+  cfe-upstream-repo: https://github.com/colbymchenry/codegraph
+  cfe-upstream-homepage: https://github.com/colbymchenry/codegraph
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/codegraph-feedstock
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/34314
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T03:34:21Z
+  cfe-generated-by-version: 8.84.0
+  cfe-generated-at-datetime: "2026-07-12T16:35:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:01:29Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Rewritten 2026-08-30 to address CHANGES_REQUESTED review
+#    # (pullrequestreview-4820477297, baszalmstra) on staged-recipes PR
+#    # #34314. Reviewer's 4 asks, all applied:
+#    #  1. Build from the GitHub tag source instead of repackaging the
+#    #     PUBLISHED npm bundle (which ships per-platform Bun-compiled
+#    #     binaries + its own vendored Node runtime -- confirmed by
+#    #     inspecting the repo: the PUBLISHED package.json differs
+#    #     entirely from the repo's own package.json, which builds a
+#    #     normal `tsc` TypeScript CLI + a `codegraph-kernel/` Rust/napi
+#    #     cdylib -- see codegraph-kernel/Cargo.toml, build.rs,
+#    #     scripts/build-kernel.sh, scripts/build-bundle.sh,
+#    #     src/extraction/kernel/loader.ts, all read directly from the
+#    #     v1.6.0 tag).
+#    #  2. `nodejs` in `run:` is genuinely required now (NOT redundant):
+#    #     the from-source build does not vendor its own Node runtime the
+#    #     way the npm-published bundle does (build-bundle.sh downloads +
+#    #     ships an official Node binary); this package runs under
+#    #     conda-forge's own nodejs, which the npm-created bin shim
+#    #     resolves via PATH at runtime. The reviewer's "redundant" point
+#    #     was specific to the OLD prebuilt-bundle design.
+#    #  3. The Rust kernel (codegraph-kernel/, crate-type=cdylib) is built
+#    #     via `cargo build --release` (not `cargo install` -- it's a
+#    #     library, not a CLI binary; see SKILL.md's "Rust libraries
+#    #     (cdylib/staticlib)" exception) and installed at
+#    #     kernel/codegraph-kernel.node next to dist/, exactly matching
+#    #     upstream's own "release bundle layout" (scripts/build-bundle.sh
+#    #     step 3b) and the loader's search path #2 in
+#    #     src/extraction/kernel/loader.ts (candidatePaths():
+#    #     `<package-root>/kernel/codegraph-kernel.node`).
+#    #  4. WASM stays the runtime fallback as-is (loader.ts: any load
+#    #     failure -- missing binary, dlopen error, ABI/kind-table
+#    #     mismatch -- resolves to null and extraction silently falls
+#    #     back to the wasm pipeline; nothing to change there).
+#    #  5/6. Tests: `package_contents` replaces the two `test -f` checks;
+#    #     a `node -e` script test now `require()`s the built
+#    #     dist/extraction/kernel/loader.js, calls getKernel(), and
+#    #     asserts it returns a non-null module reporting >=1 supported
+#    #     language -- i.e. it verifies the native kernel actually LOADS
+#    #     (ABI + NodeKind/EdgeKind table match), not just that
+#    #     `codegraph --help` runs (which would pass even on the pure-wasm
+#    #     fallback path).
+#    #
+#    #  nodejs host is capped `>=20,<25` (was bare `nodejs`): codegraph's
+#    #  own CLI hard-blocks (process.exit) on Node major >=25 -- a real V8
+#    #  turboshaft WASM JIT Zone-allocator bug (src/bin/node-version-check.ts,
+#    #  upstream issue #81) -- and conda-forge-pinning currently ships BOTH
+#    #  nodejs 24 and 26 as candidate variants. Left unconstrained, rattler
+#    #  would happily build (and ship) a codegraph variant against nodejs 26
+#    #  that crashes on every invocation. Constraining `host:` to `<25`
+#    #  restricts the variant matrix to the nodejs-24 build only; `run:`
+#    #  stays bare so it inherits the pin purely from nodejs's own
+#    #  run_export (G103 -- do not also hand-pin `run: nodejs <25`, that
+#    #  would conflict with the run_export and make the test env
+#    #  unsolvable).
+#    # 2026-11-01 refresh_wave B-25-18-b1: refreshed 1.6.0 -> 1.6.2; maintainers added: pb01ka
+#    # 2026-11-01 mason Story 25.18 hand steps: BFP: write pnpm-workspace.yaml (ui workspace) before pnpm install, as the feedstock build.sh does; host nodejs >=20,<25 hold kept
+#    # 2026-11-01 mason Story 25.18 review round: conda-forge/codegraph-feedstock verified live; on-conda-forge status and feedstock set (G78)
+# build:
+#    # Only the linux-64 leg (unix branch, `cargo build --release` +
+#    # `npm run build`) was actually built + tested locally this session.
+#    # The win branch mirrors the same steps with `call`-prefixed .cmd
+#    # shims (pnpm/npm/pnpm-licenses) per the build.bat convention, but is
+#    # UNVERIFIED -- no Windows host available. codegraph-kernel's
+#    # build.rs compiles 4 vendored C grammars (kotlin/lua/scala/dart) via
+#    # the `cc` crate on top of the Rust build, hence both
+#    # compiler('c')+stdlib('c') AND compiler('rust').
+#    # `npm ci`/`pnpm install`/`npm install --global` all need network at
+#    # BUILD time -- fine, conda-forge build jobs have network; only the
+#    # TEST phase is offline (G73).
+# tests:
+#    # package_contents.bin was deliberately left out (only .files) -- npm's
+#    # Windows global-bin linking creates 3 files per command
+#    # (`codegraph`, `codegraph.cmd`, `codegraph.ps1`) and this repo has no
+#    # verified precedent yet for package_contents.bin against that shape;
+#    # `codegraph --help` in the script test already exercises the bin
+#    # functionally.
+#    #
+#    # Fixed 2026-08-30 (Azure buildId 1577029, win_64 leg): npm's global
+#    # install layout is NOT the same across platforms -- on unix, `npm
+#    # install -g` with prefix=$PREFIX places the package at
+#    # $PREFIX/lib/node_modules/<name>; on Windows it places it directly at
+#    # %PREFIX%\node_modules\<name> (no `lib\`). The Rust build + `npm run
+#    # build` both succeeded on win_64 (confirmed in the log), but the
+#    # build script's INSTALLDIR still hardcoded `%PREFIX%\lib\...`, so the
+#    # compiled kernel.node got copied into an empty, disconnected
+#    # directory tree while the real npm-installed package (package.json,
+#    # dist/bin/codegraph.js) sat at the non-`lib` path -- exactly what the
+#    # package_contents failure showed (kernel.node matched at the wrong
+#    # `lib/` path; package.json + dist/bin/codegraph.js did not, because
+#    # they were never there). Fixed by dropping `lib\` from the Windows
+#    # INSTALLDIR, making package_contents.files platform-conditional
+#    # (`${{ 'node_modules' if win else 'lib/node_modules' }}`, precedent:
+#    # recipes/arro3-core, recipes/arrow-cpp), and computing the same
+#    # platform split inside the kernel-load script test via
+#    # `process.platform==='win32'` instead of hardcoding 'lib'. Only
+#    # re-verified on linux-64 locally (still green, unaffected by the
+#    # fix); the win_64 fix itself is unverified pending the next CI run --
+#    # no Windows host available this session.
+####

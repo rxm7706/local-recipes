@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.42"
+
+package:
+  name: tableauserverclient
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/58/ec/722516d0a6d461756f069fced79614c55b459b25acff909ab1c5e0e7d26d/tableauserverclient-0.42.tar.gz
+  sha256: 3474de006b4b7a5df539e800bb512e79b1bc382ba63309222b8388821664a1c3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - versioneer[toml]
+    - pytest-runner
+    - versioneer[toml]
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0
+  run:
+    - python >=${{ python_min }}
+    - defusedxml >=0.7.1
+    - packaging >=23.1
+    - requests >=2.32
+    - urllib3 <3,>=2.6.0
+    - typing_extensions >=4.0
+
+    - typing-extensions >=4.0
+tests:
+  - python:
+      imports:
+        - tableauserverclient
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/tableauserverclient/
+  license: MIT
+  license_file: LICENSE
+  summary: A Python module for working with the Tableau Server REST API.
+  description: |
+    A Python module for working with the Tableau Server REST API.
+
+extra:
+  recipe-maintainers:
+    - patlougheed
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tableauserverclient
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tableauserverclient
+  cfe-purls:
+    - pkg:conda/tableauserverclient@${{ version }}?channel=conda-forge
+    - pkg:pypi/tableauserverclient@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/tableauserverclient/
+  cfe-import-names: [tableauserverclient]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tableauserverclient-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.41
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:38:45Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:19:18Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:18:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['versioneer']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner +versioneer[toml]; run -versioneer)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +pytest-runner +versioneer[toml]; run -versioneer)
+####

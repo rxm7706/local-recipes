@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: minify-html
+  version: "0.18.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/minify_html-${{ version }}.tar.gz
+  sha256: 43998530ef537701f003a8e908b756d78eff303c86b041a95855e290518ba79c
+
+build:
+  number: 0
+  script:
+    env:
+      PYO3_USE_ABI3_FORWARD_COMPATIBILITY: 1
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - python
+    - ${{ stdlib("c") }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('rust') }}
+    - cargo-bundle-licenses
+  host:
+    - python
+    - maturin >=0.13
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - minify_html
+      pip_check: true
+
+about:
+  summary: Extremely fast and smart HTML + JS + CSS minifier
+  license: MIT
+  license_file: minify-html/LICENSE
+  homepage: https://github.com/wilsonzlin/minify-html
+
+extra:
+  recipe-maintainers:
+    - jan-janssen
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: minify-html
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: minify-html
+  cfe-purls:
+    - pkg:conda/minify-html@${{ version }}?channel=conda-forge
+    - pkg:pypi/minify-html@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/wilsonzlin/minify-html
+  cfe-import-names: [minify_html]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

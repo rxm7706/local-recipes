@@ -1,0 +1,62 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CFE-independence test"
+description = "**automated proof that two of three verb families work without CFE**"
+verify = "every `mason package` and every `mason environment` verb executes with the CFE root"
+covers = ["MASON-REQ-44"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-cfe-independence-test"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Governance test"
+description = "**automated proof that Mason never wrote to the conda-forge-expert surface**"
+verify = "no implementation commit in that range touches `.claude/skills/conda-forge-expert/`,"
+covers = ["MASON-REQ-45"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-governance-test"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Delegation-fidelity test"
+description = "**proof that Mason transforms presentation and not semantics**"
+verify = "the semantic content of the two results matches"
+covers = ["MASON-REQ-46"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-3-delegation-fidelity-test"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Free-inheritance verification"
+description = "**evidence that a CFE improvement reaches Mason with no change to Mason**"
+verify = "the improved behaviour is observed"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-4-free-inheritance-verification"
+notes = ["supersedes: spec-5-4-free-inheritance-verification.md names spec-5-4-free-inheritance-verification-2.md its successor (kept in archive-v6/specs/)"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Rule-2 conda-forge-expert retrospective"
+description = "**the mandatory retrospective that closes any conda-forge effort**"
+verify = "it reviews the build against the conda-forge-expert skill and identifies corrections,"
+covers = ["MASON-REQ-45", "MASON-REQ-47"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-5-rule-2-conda-forge-expert-retrospective"

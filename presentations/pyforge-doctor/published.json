@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "1c0bb06ced52182a6c7c5bec4f7a9a10171dcc4a0923f9b1571a279854fc1d8a",
+      "source": "presentations/pyforge-doctor/project/PyForge Doctor Infographic standalone.html",
+      "url": "https://claude.ai/artifact/V9Ufcbycph6zbJ7FYBrtEE",
+      "version": "1795945170-4410"
+    }
+  ]
+}

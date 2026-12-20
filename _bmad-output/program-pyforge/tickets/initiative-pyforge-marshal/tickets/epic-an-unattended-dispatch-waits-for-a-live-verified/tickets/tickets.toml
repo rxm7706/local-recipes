@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 135.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "an unattended dispatch runs only on a harness whose deny hook is live-verified"
+description = "marshal to refuse a harness whose deny hook is not live-verified"
+verify = "with fixture profiles, `--harness copilot` refuses with `MRS-DISP-003` naming the missing record, `--harness cursor` and `--harness claude` proceed to the existing walk, a preference `[copilot, cursor]` skips copilot with its finding and resolves cursor, an overlay that sets the field is rejected, and an unparseable date refuses"
+covers = ["MARSHL-CAP-306"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified"

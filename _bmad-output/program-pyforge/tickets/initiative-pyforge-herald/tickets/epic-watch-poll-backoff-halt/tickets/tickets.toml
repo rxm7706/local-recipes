@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Poll loop with quiescence debounce"
+description = "Poll loop with quiescence debounce"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-poll-loop-with-quiescence-debounce"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Idle backoff"
+description = "Idle backoff"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-idle-backoff"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Halt on auth error"
+description = "Halt on auth error"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-halt-on-auth-error"

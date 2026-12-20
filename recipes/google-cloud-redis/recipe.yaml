@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.23.0"
+
+package:
+  name: google-cloud-redis
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-redis/google_cloud_redis-${{ version }}.tar.gz
+  sha256: 578dae5d878ba0b98ec2e5d4e523d291706ad3218d2c0377b1104f4d62a1f026
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+tests:
+  - python:
+      imports:
+        - google.cloud.redis
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-redis
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Redis API client library
+  description: |
+    Google Cloud Redis API client library
+
+extra:
+  recipe-maintainers:
+    - parthea
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-redis
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-redis
+  cfe-purls:
+    - pkg:conda/google-cloud-redis@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-redis@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-redis
+  cfe-import-names: [google.cloud.redis]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-redis-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:32:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:32:46Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:57:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

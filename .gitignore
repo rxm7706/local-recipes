@@ -1,0 +1,1116 @@
+# marshal-seed:begin region=model-ignores model-version=1.0.0 sha=4d1c8fdb
+# BMAD: personal config (user-scoped) and per-developer artifacts.
+# Note: the planning store (`_bmad-output/program-*/`, `_bmad-output/initiative-*/`,
+# `_bmad-output/backlog/`) is committed team work.
+# Note: project-scoped implementation-artifacts (Tier 3) are gitignored (per-developer scratch).
+_bmad-output/projects/*/implementation-artifacts/
+# ...and the same path as a SYMLINK. The trailing-slash rule above matches only
+# real directories, so in a bmad-loop home -- where `bmad-loop-worktree` creates
+# implementation-artifacts as a Tier-3 backlink to the main checkout -- the path
+# comes back untracked, and `bmad-loop run` refuses to start on a dirty worktree.
+# No trailing slash = matches the symlink too.
+_bmad-output/projects/*/implementation-artifacts
+
+# A parked loop home keeps what `marshal init` wrote before the move to BMAD v7:
+# the active-project marker and the two root artifact links. Nothing reads them
+# after the move; they stay ignored so such a home stays clean.
+_bmad/custom/.active-project
+_bmad-output/planning-artifacts
+_bmad-output/implementation-artifacts
+# Personal per-project config.
+_bmad-output/projects/*/.bmad-config.user.toml
+
+# bmad-loop runtime scratch: run worktrees and their cache, never tracked.
+.bmad-loop/runs/
+.bmad-loop/cache/
+# Derived harness policy: rendered whole from the canonical EffectivePolicy on
+# every `marshal config --write-harness-policy` run (AD-12/AD-35). The model
+# classifies it generated-derived, so leaving it tracked leaves every adopting
+# repo permanently dirty -- the same failure the symlink rule above prevents.
+.bmad-loop/policy.toml
+# Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
+# wire-compression bmad-loop profile overlay `factory spin` writes per
+# adapter when the `wire` layer is on. Untracked and not ignored, it makes
+# `bmad-loop run` refuse the loop home with "git worktree is not clean" --
+# the same failure shape `.bmad-loop/policy.toml` above already exists to
+# prevent.
+.bmad-loop/profiles/
+
+# marshal init (AD-43) renders policy-declared MCP servers into the loop home's
+# root `.mcp.json` (copy-when-absent); bmad-loop seeds the same configs into run
+# worktrees. Untracked, it makes `marshal refresh` and `bmad-loop run` refuse the
+# home as dirty -- the same failure shape `.bmad-loop/profiles/` above prevents.
+/.mcp.json
+
+# The plan artifact (AD-57): derived, cheap to regenerate, and a committed
+# stale plan is a hazard -- so the plan file is ignored, but NOT the whole
+# `.marshal/` directory: `.marshal/seed-state.yml` is git-tracked (AD-52).
+.marshal/plan.json
+# marshal-seed:end region=model-ignores
+django-kedro-src/
+pypi_source_distribution/
+pypi_built_distribution/
+output/
+work/
+
+# macOS folder metadata
+.DS_Store
+
+# macOS specific files
+MacOSX*.sdk.tar.xz
+SDKs/
+
+# User builds
+build_artifacts
+miniforge3/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.egg-info
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+dist-conda/
+# import-linter writes its cache into the cwd (the repo root when running the
+# README's lint-imports command without --no-cache)
+.import_linter_cache/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+#*.log
+local_settings.py
+
+# Warden fleet target config and inventory export (Story 16.1) — operator-local only.
+.warden/
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#pdm.lock
+#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
+#   in version control.
+#   https://pdm.fming.dev/#use-with-ide
+.pdm.toml
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+# AUD-CFE-008: these three were covered only by the LOCAL .git/info/exclude, so
+# a fresh clone had no rule for them and a stray secret file could be committed.
+# Keep them in the tracked .gitignore, where every clone gets them.
+.env.github
+.secrets
+.private
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#  and can be added to the global gitignore or merged into this file.  For a more nuclear
+#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
+# Adopted 2026-09-05: 1936 auto-generated .iml files (one per pixi/conda
+# dependency) plus jsLibraryMappings.xml (embeds this machine's absolute
+# worktree paths, so it diffs on every worktree create/destroy) were pure
+# noise with zero shared-config value in this solo-maintainer repo -- and
+# the "iml files" commit (55107c2cd2) is the one the 2026-09-04 retro found
+# had silently carried a real dependency-ceiling regression (retro action
+# items 3/4) alongside the noise, exactly the failure class a noisy diff
+# enables. Untracked via `git rm -r --cached .idea/`; still present on disk
+# per-machine, IDE-managed.
+.idea/
+
+# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
+# Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
+
+# User-specific stuff
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+
+# AWS User-specific
+.idea/**/aws.xml
+
+# Generated files
+.idea/**/contentModel.xml
+
+# Sensitive or high-churn files
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+
+# Gradle
+.idea/**/gradle.xml
+.idea/**/libraries
+
+# Gradle and Maven with auto-import
+# When using Gradle or Maven with auto-import, you should exclude module files,
+# since they will be recreated, and may cause churn.  Uncomment if using
+# auto-import.
+# .idea/artifacts
+# .idea/compiler.xml
+# .idea/jarRepositories.xml
+# .idea/modules.xml
+# .idea/*.iml
+# .idea/modules
+# *.iml
+# *.ipr
+
+# CMake
+cmake-build-*/
+
+# Mongo Explorer plugin
+.idea/**/mongoSettings.xml
+
+# File-based project format
+*.iws
+
+# IntelliJ
+out/
+
+# mpeltonen/sbt-idea plugin
+.idea_modules/
+
+# JIRA plugin
+atlassian-ide-plugin.xml
+
+# Cursive Clojure plugin
+.idea/replstate.xml
+
+# SonarLint plugin
+.idea/sonarlint/
+
+# Crashlytics plugin (for Android Studio and IntelliJ)
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+# Editor-based Rest Client
+.idea/httpRequests
+
+# Android studio 3.1+ serialized cache file
+.idea/caches/build_file_checksums.ser
+
+# PyCharm
+#  Visual Studio specific template is maintained in a separate VisualStudio.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
+#  and can be added to the global gitignore or merged into this file.
+#
+
+## Ignore Visual Studio temporary files, build results, and
+## files generated by popular Visual Studio add-ons.
+##
+## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+# Uncomment if you have tasks that create the project's static files in wwwroot
+#wwwroot/
+
+# Visual Studio 2017 auto generated files
+Generated\ Files/
+
+# MSTest test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Build Results of an ATL Project
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+# Benchmark Results
+BenchmarkDotNet.Artifacts/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# StyleCop
+StyleCopReport.xml
+
+# Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Chutzpah Test files
+_Chutzpah*
+
+# Visual C++ cache files
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio Trace Files
+*.e2e
+
+# TFS 2012 Local Workspace
+$tf/
+
+# Guidance Automation Toolkit
+*.gpState
+
+# ReSharper is a .NET coding add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity is a build add-in
+_TeamCity*
+
+# DotCover is a Code Coverage Tool
+*.dotCover
+
+# AxoCover is a Code Coverage Tool
+.axoCover/*
+!.axoCover/settings.json
+
+# Coverlet is a free, cross platform Code Coverage Tool
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Visual Studio code coverage results
+*.coverage
+*.coveragexml
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web workbench (sass)
+.sass-cache/
+
+# Installshield output folder
+[Ee]xpress/
+
+# DocProject is a documentation generator add-in
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+# Click-Once directory
+publish/
+
+# Publish Web Output
+*.[Pp]ublish.xml
+*.azurePubxml
+# Note: Comment the next line if you want to checkin your web deploy settings,
+# but database connection strings (with potential passwords) will be unencrypted
+*.pubxml
+*.publishproj
+
+# Microsoft Azure Web App publish settings. Comment the next line if you want to
+# checkin your Azure Web App publish settings, but sensitive information contained
+# in these scripts will be unencrypted
+PublishScripts/
+
+# NuGet Packages
+*.nupkg
+# NuGet Symbol Packages
+*.snupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+# except our monorepo's first-party source packages under src/**/packages/
+# (unity-data-stack src/shared/packages convention) — these are tracked source,
+# NOT .NET/NuGet package caches. Re-include the member dirs + their contents.
+!src/**/packages/*/
+!src/**/packages/*/**
+# ...but never the tool caches inside them. The negation above re-includes them,
+# and only a later rule can re-ignore (a lower-precedence info/exclude cannot).
+# In a fresh worktree the nested .gitignore mypy/ruff/pytest write for themselves
+# may not exist yet: on 2026-09-29 a dispatch auto-checkpoint committed 38
+# .mypy_cache files (42.5 MB) from src/shared/packages/pyforge-doctor/.
+src/**/packages/*/**/.mypy_cache/
+src/**/packages/*/**/.ruff_cache/
+src/**/packages/*/**/.pytest_cache/
+src/**/packages/*/**/__pycache__/
+src/**/packages/*/**/.hypothesis/
+src/**/packages/*/**/.coverage
+src/**/packages/*/**/.coverage.*
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/[Pp]ackages/repositories.config
+# NuGet v3's project.json files produces more ignorable files
+*.nuget.props
+*.nuget.targets
+
+# Microsoft Azure Build Output
+csx/
+*.build.csdef
+
+# Microsoft Azure Emulator
+ecf/
+rcf/
+
+# Windows Store app package directories and files
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+
+# Visual Studio cache files
+# files ending in .cache can be ignored
+*.[Cc]ache
+# but keep track of directories ending in .cache
+!?*.[Cc]ache/
+
+# Others
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+# Including strong name files can present a security risk
+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
+#*.snk
+
+# Since there are multiple workflows, uncomment next line to ignore bower_components
+# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
+#bower_components/
+
+# RIA/Silverlight projects
+Generated_Code/
+
+# Backup & report files from converting an old project file
+# to a newer Visual Studio version. Backup files are not needed,
+# because we have git ;-)
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Business Intelligence projects
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+
+# Microsoft Fakes
+FakesAssemblies/
+
+# GhostDoc plugin setting file
+*.GhostDoc.xml
+
+# Node.js Tools for Visual Studio
+.ntvs_analysis.dat
+node_modules/
+
+# Visual Studio 6 build log
+*.plg
+
+# Visual Studio 6 workspace options file
+*.opt
+
+# Visual Studio 6 auto-generated workspace file (contains which files were open etc.)
+*.vbw
+
+# Visual Studio 6 auto-generated project file (contains which files were open etc.)
+*.vbp
+
+# Visual Studio 6 workspace and project file (working project files containing files to include in project)
+*.dsw
+*.dsp
+
+# Visual Studio 6 technical files
+#*.ncb
+#*.aps
+
+# Visual Studio LightSwitch build output
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+_Pvt_Extensions
+
+# Paket dependency manager
+.paket/paket.exe
+paket-files/
+
+# FAKE - F# Make
+.fake/
+
+# CodeRush personal settings
+.cr/personal
+
+# Python Tools for Visual Studio (PTVS)
+#__pycache__/
+*.pyc
+
+# Cake - Uncomment if you are using it
+# tools/**
+# !tools/packages.config
+
+# Tabs Studio
+*.tss
+
+# Telerik's JustMock configuration file
+*.jmconfig
+
+# BizTalk build output
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI analysis results
+OpenCover/
+
+# Azure Stream Analytics local run output
+ASALocalRun/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# NVidia Nsight GPU debugger configuration file
+*.nvuser
+
+# MFractors (Xamarin productivity tool) working folder
+.mfractor/
+
+# Local History for Visual Studio
+.localhistory/
+
+# Visual Studio History (VSHistory) files
+.vshistory/
+
+# BeatPulse healthcheck temp database
+healthchecksdb
+
+# Backup folder for Package Reference Convert tool in Visual Studio 2017
+MigrationBackup/
+
+# Ionide (cross platform F# VS Code tools) working folder
+.ionide/
+
+# Fody - auto-generated XML schema
+FodyWeavers.xsd
+
+# VS Code files for those working on multiple tools
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+*.swp
+*.swo
+# Local History for Visual Studio Code
+.history/
+
+# Cursor local working output (campaigns, logs, queues). Tracked files under
+# .cursor/ (e.g. .cursor/rules/) stay tracked until git rm --cached.
+.cursor/
+
+# Windows Installer files from build outputs
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# JetBrains Rider
+*.sln.iml
+/.idea/sqldialects.xml
+/recipes/.webui_secret_key
+/recipes/open-webui/openhands
+
+# Conda/Rattler Build Artifacts
+build_artifacts/
+conda-bld/
+*.conda
+*.tar.bz2
+
+# Jupyter checkpoints
+**/.ipynb_checkpoints/*
+
+# Pixi
+.pixi/
+pixi.lock
+# ...except hand-authored pixi.lock test fixtures (Story 2.6) — these are
+# checked-in test data, never a real per-env resolved lockfile.
+!src/shared/packages/pyforge-warden/tests/fixtures/**/pixi.lock
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# macOS SDK downloads
+.sdk/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PyPI-Conda mapping cache files (generated locally, not tracked in git)
+# These files are large (~8MB total) and can be regenerated from parselmouth
+# Only custom.yaml, different_names.json, and stats.json are tracked
+.agents/skills/conda-forge-expert/pypi_conda_mappings/unified.json
+.agents/skills/conda-forge-expert/pypi_conda_mappings/by_pypi_name.json
+.agents/skills/conda-forge-expert/pypi_conda_mappings/by_conda_name.json
+
+# Generated CVE database and skill-scoped data (refreshed via `pixi run update-cve-db`)
+.claude/data/
+
+# pyforge-atlas run-admission lock store (AD-23, admission.py). Sibling of the Kedro
+# data root: when PYFORGE_ATLAS_DATA_ROOT=<repo>/data, locks land in <repo>/data.locks/
+# (not under src/shared/packages/pyforge-atlas/, where the member .gitignore already
+# ignores data.locks/). Zero-byte *.lock markers + optional *.holder.json sidecars;
+# ephemeral — recreated on every kedro run, never commit.
+data.locks/
+
+# Repo-root Kedro data when PYFORGE_ATLAS_DATA_ROOT=<repo>/data (bootstrap chain default).
+# Anchored to the repo root (Story 30.2 fix) -- an unanchored `data/` matches at ANY depth,
+# silently swallowing every station's own package `data/` dir (pyforge-doctor, -steward,
+# -warden, -marshal all ship real tracked files there, e.g. report-schema.json). Found live
+# 2026-09-20: a newly added src/shared/packages/pyforge-doctor/.../data/docs-map-schema.json
+# was invisible to `git add -A` -- present on disk, tracked nowhere, would have shipped in no
+# build and silently degraded docs-currency to a permanent fail-open WARN.
+/data/
+
+# Claude Code harness runtime artifacts (session lock from ScheduleWakeup, etc.)
+.claude/scheduled_tasks.lock
+
+# headroom MCP wrapper's own per-process env-var ownership state (PID/port, never
+# meaningful across a process restart)
+.claude/.headroom_wrap_marker.json
+.claude/.headroom_wrap_owners.json
+
+# SKF export results (scribe Story 42.4, ruling D12): every `skf-export-skill` run writes
+# export-skill-result-<YYYYMMDD-HHmmss>.json and its copy export-skill-result-latest.json beside
+# the skills, the per-machine output SKF's own pipelines read after an export. Never tracked.
+.agents/skills/export-skill-result-*.json
+
+# pyforge-marshal: advisory-lock sidecar files (Story 4.9, AD-42) --
+# `marshal deploy promote`'s FsPort.acquire_advisory_lock creates
+# `planning-artifacts/specs.lock` to serialize concurrent promotions;
+# release_advisory_lock best-effort removes it, but a crashed holder can
+# leave it behind (harmless -- its mere existence never blocks a later
+# acquire, only a live flock hold does), so it's ignored rather than
+# tracked either way. `deploy promote` still locks that v6 folder.
+_bmad-output/projects/*/planning-artifacts/specs.lock
+# Story 136.7 (AD-42): every other marshal lock's sidecar; release removes each, so only a crashed holder leaves one.
+# After the move to BMAD v7 the one left is beside an initiative's deferral ledger in the planning store, the store's
+# only untracked file besides the migration backup below (steward Story 165.8, STEWRD-CAP-194).
+_bmad-output/program-pyforge/tickets/initiative-*/deferred-work-ledger.md.lock
+/.marshal-kit.lock
+
+# The BMAD v6-to-v7 migration's backup of `_bmad/` and the output folder
+# (`migrate_v6.py --clean`, the method migration): never committed, and it
+# writes its own `.gitignore` holding `*`; named here too so a copy without
+# that file stays out (steward Story 165.8, STEWRD-CAP-194).
+/.v6-v7-migration-backup-*/
+
+# spec_surface_check.py --write-baseline (Story 12.5, DW-13-5-2/-3): the
+# advisory-flock sidecar (deliberately never unlinked) and the atomic-replace
+# temp file next to the committed baseline.
+scripts/.spec-surface-baseline.json.lock
+scripts/.spec-surface-baseline.json.tmp
+
+# BMAD: personal config (user-scoped) and per-developer artifacts.
+# Note: _bmad/custom/*.user.toml is already handled by _bmad/custom/.gitignore.
+# Note: the planning store (`_bmad-output/program-pyforge/`) is committed team work.
+# Note: project-scoped implementation-artifacts are gitignored (per-developer scratch).
+_bmad/config.user.toml
+
+# Junie: personal config (user-scoped) and per-developer artifacts.
+.junie/
+
+# kedro-viz session store / stats (prototypes/cf-atlas-kedro-viz; build/ is
+# already covered by the global build/ rule above)
+.viz/
+# `bmad-loop clean`'s default (non---hard) sweep archives concluded runs here
+# as .tar.gz rather than deleting them -- never listed alongside runs/cache/
+# above, so it showed up as untracked cruft in every loop-home worktree and
+# `bmad-loop run` refuses to start on a dirty worktree (found live 2026-08-13,
+# pyforge-steward, after a routine `bmad-loop clean`).
+.bmad-loop/archive/
+# marshal writes its model-cost catalog sidecar beside the loop policy in every
+# loop home (harness_bmadloop.py: _MODEL_COST_CATALOG_SIDECAR) and never
+# removes it; untracked + not ignored it made `bmad-loop validate` report
+# "git worktree is not clean" on the marshal home (steward prove-landed,
+# 2026-09-06, 7/8 homes clean).
+.bmad-loop/marshal-model-cost-catalog.json
+# bmad-loop writes the story's HEAD commit hash to this file at the run-worktree
+# root and never removes it. It has no in-repo producer or consumer (`grep -rn
+# claude_hash` across scripts, hooks, .bmad-loop/ and settings finds neither), and
+# it was NOT gitignored -- so the loop's own `git add -A` swept it into a merge
+# commit and it rode onto loop/pyforge-scribe. Scribe's Story 1.2 review predicted
+# exactly that ("any later `git add -A` automation would sweep it into a commit")
+# and the prediction came true in the same run that made it; the entry is now
+# DW-1-2-* in that project's tracked deferred-work ledger. The real fix belongs
+# upstream in bmad-loop (write it outside the worktree, or ignore it there); this
+# line is the local containment so it cannot reach main again.
+claude_hash.txt
+# Derived artifact (Story 1.10, AD-12/AD-35): rendered whole from the
+# canonical EffectivePolicy by adapters/harness_bmadloop.py on every write --
+# never hand-edited, never tracked (closes the F-1 cross-project bleed where
+# a loop home's hand-edit rode `git push origin HEAD:main` onto every
+# project).
+# Derived artifact (Story 6.2, AD-12/AD-36): the skill-tree projection
+# manifest cli/adapters.py::run_adapters_sync writes per loop home --
+# bookkeeping for stale-projection detection only, never hand-edited, never
+# tracked (same precedent as .bmad-loop/policy.toml above).
+.bmad-loop/skill-projection.json
+# Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
+# wire-compression bmad-loop profile overlay `factory spin` writes per
+# adapter when the `wire` layer is on
+# (adapters/harness_bmadloop.py::write_spin_wire_profile_overlay). Live gap
+# found 2026-09-10: untracked and not ignored, it made `bmad-loop run`
+# refuse pyforge-marshal's own loop home with "git worktree is not clean" --
+# the same failure shape `.bmad-loop/policy.toml` above already exists to
+# prevent. Directory-scoped (not a single filename) because it is
+# per-adapter, same precedent as `.bmad-loop/archive/`.
+# pyforge-marshal Story 28.2 (SPEC-marshal-token-economy CAP-2): the
+# loop-home-scoped wire-compression (CCR) store the harness-seam wrapper
+# writes into. The store lives INSIDE the loop home / dispatch worktree on
+# purpose -- that is what makes it torn down with the worktree instead of
+# accumulating in a user-global cache -- which puts runtime state in a git
+# checkout. Ignored for the same two reasons `.bmad-loop/archive/` and
+# `claude_hash.txt` above are: `bmad-loop run` refuses to start on a dirty
+# worktree, and the loop's own `git add -A` would otherwise sweep a
+# multi-megabyte sqlite cache into a merge commit.
+#
+# Scoped to `wire/`, NOT to the `.marshal/` namespace: that namespace is the
+# Genesis seed subsystem's, and it holds files this repo deliberately leaves
+# visible to git -- `.marshal/seed-state.yml`, whose documented remedy for a
+# `state-invalid` finding is "Restore ... from version control"
+# (`src/shared/packages/pyforge-marshal/docs/finding-remedy-reference.md`),
+# and `.marshal/plan.json`. `seed/verbs/adopt.py` already handles its own
+# dirty-tree problem by EXCLUDING `.marshal/` with a git pathspec
+# (`':!.marshal/'`) rather than ignoring it, so a blanket rule here would
+# both shadow a documented recovery path and silently duplicate a mechanism
+# that already exists one layer down.
+#
+# `**/` keeps the any-depth reach the over-broad rule this replaces had: a
+# loop home is normally its own worktree root (so this file IS its
+# toplevel), but an anchored `.marshal/wire/` would silently stop ignoring
+# the store the moment a home sat one directory deeper.
+**/.marshal/wire/
+# Story 83.25: run-scoped Cursor ``cli-config.json`` copies (may hold auth).
+**/.marshal/cursor-config/
+
+# pyforge-marshal Story 28.3 (SPEC-marshal-token-economy CAP-3/CAP-4): the
+# other two per-loop-home token-economy kit artifacts Genesis provisions
+# (`marshal seed kit --apply`, and `marshal preflight`'s own call to it).
+# Ignored for exactly the reason the CCR store above is: both land INSIDE a
+# loop home / dispatch worktree by design, `bmad-loop run` refuses to start
+# on a dirty worktree, and the loop's own `git add -A` would otherwise sweep
+# them into a merge commit. Verified live rather than assumed -- a real
+# `marshal seed kit --apply` in a scratch repo leaves `?? .claude/` and
+# `?? .codegraph/` in `git status` without these rules.
+#
+# `**/.agents/skills/caveman/`, NOT `.agents/` and NOT `.agents/skills/`:
+# this repo TRACKS `.agents/skills/**` (conda-forge-expert, the pyforge-*
+# station skills; the one real skill tree since steward Story 164.9), the
+# links to it under `.claude/skills/` and `.claude/settings.json`, so
+# anything broader would shadow real source. Only the caveman
+# subdirectory is tool-deployed.
+#
+# `.codegraph/` ships its own self-ignoring `.gitignore` ("ignore everything
+# here except this file"), which is deliberately visible to git -- so the
+# index bytes are already ignored, but the directory still shows up
+# untracked because of that one file. The rule below is what closes it.
+**/.agents/skills/caveman/
+# Story 139.21: the deployed caveman skill's link in the harness folder Claude Code reads (a link is a file to git, so
+# no trailing slash).
+**/.claude/skills/caveman
+**/.codegraph/
+
+# Derived artifact (Story 6.2, AD-12/AD-36): the projected skill tree(s)
+# cli/adapters.py::run_adapters_sync creates in a loop home, derived from the
+# skills it reads through .claude/skills (links to the real tree under
+# .agents/skills/ since steward Story 164.9). Root-anchored (mirrors
+# /.herald/ above). Every
+# tracked entry under .agents/ outside skills/ is force-added (`git add -f`;
+# `git ls-files .agents` lists them), and anything untracked there stays
+# ignored. .agents/skills/ is tracked: the Skills CLI lays every locked BMAD
+# skill there and `skills-lock.json` records it (steward Story 164.1,
+# STEWRD-CAP-191); `skill-lock-check` refuses an entry there
+# that is neither locked nor on docs/governance/estate-skills.toml.
+/.agents/*
+!/.agents/skills/
+# Steward Story 168.1 (STEWRD-CAP-202): the one MCP manifest, the conda-forge MCP server and its shell client live in
+# the neutral folder, so every harness reads one source and the folder is tracked whole.
+!/.agents/mcp/
+# Scribe Story 46.5 (SCRIBE-CAP-43): team memory lives in the neutral folder, so every harness reads one tracked home.
+!/.agents/memory/
+# Steward Story 168.5 (STEWRD-CAP-206): the conda-forge-expert command-line wrappers and the session guard live in the
+# neutral folder too, so every harness reads one copy and each folder is tracked whole.
+!/.agents/scripts/
+!/.agents/hooks/
+# The record of the last `.mcp.json` that scripts/mcp_manifest.py --write-local rendered in this clone (its sha256), beside
+# the file it describes: untracked like it, so a clone that rendered one stays clean.
+/.mcp.json.sha256
+_bmad/_memory/
+
+# Parked artifact-fork evidence dirs (local-only Tier-3 copies; see each dir's README)
+_bmad-output/projects/*/_root-fallback-fork-*/
+
+# pyforge-herald: repo-local bridge state (Story 1.4, AD-5) -- the operational
+# etag/state store `herald deck` reads and writes, never the source of truth
+# for anything git tracks. Root-anchored: AD-5 puts the store at the repo
+# root only, and an unanchored pattern would silently swallow any future
+# tracked `.herald/` test fixture deeper in the tree.
+/.herald/
+
+# The VisualStudio template block above contributes a blanket `*.log`, which
+# silently swallowed the conda-forge-expert failure-analyzer's own `.log` test
+# fixtures: `tests/fixtures/error_logs/` sat EMPTY and `unmatched.log` could
+# never be added, so test_failure_analyzer.py's two unmatched-log cases ran
+# against a missing file and asserted on "Log file not found" instead of on the
+# no-match contract. Found 2026-08-09 while landing doctor 6.7 -- the same
+# failure class as the `/.claude/skills` .git/info/exclude incidents: a broad
+# ignore rule hides only NEW files, so `git status` can never show you what it
+# is costing. Negated narrowly (this one fixture tree), not by weakening `*.log`.
+!.agents/skills/conda-forge-expert/tests/fixtures/error_logs/
+!.agents/skills/conda-forge-expert/tests/fixtures/error_logs/**/*.log
+
+# pyforge-steward `sync` duty (Epic 8, Story 8.1): the operator's real
+# `.steward/sync-config.yaml` names live GitHub project/field IDs and Jira
+# base URL/field IDs for an external board -- not a secret itself, but
+# deployment-specific and never meant to be committed to THIS repo (this
+# repo only ships the tracked template). Mirrors the `.env`/`.env.example`
+# convention above: the example stays tracked, the real file is ignored.
+.steward/sync-config.yaml
+
+# pyforge-steward `workspace` duty (Epic 13, Story 13.1): machine-local
+# bookkeeping of tool-created scratch worktrees + their archive-not-delete
+# tarballs. Never commit — paths are host-absolute and archives hold full
+# trees.
+.steward/workspaces.yaml
+# The empty flock sentinels beside it and beside the tracked keys inventory (workspace.py
+# `_locked_bookkeeping`, keys.py `_locked_inventory`); a sentinel is never deleted, by design.
+.steward/.workspaces.yaml.lock
+.steward/.keys-inventory.yaml.lock
+# Story 117.2: the coverage JSON each station suite writes for its gate to judge (never tracked).
+.steward/coverage/
+# Story 66.2: the pre-push hook journals every PYFORGE_PREFLIGHT_SKIP=1 here.
+.steward/preflight-skips.log
+.steward/preflight-runs.jsonl
+# Story 117.58: the salt that keys a secret-like input in the preflight's environment digest (mode 0600, never tracked).
+.steward/preflight-digest.salt*
+.steward/nic-deploy.jsonl
+.steward/nkp-pack-deploy.jsonl
+.steward/preflight/
+.steward/estate-verify/
+.steward/workspace-archive/
+# The machine-local baseline the retired steward `deck-drift` duty wrote
+# (Story 59.4; retired with the Design bridge by Story 152.1). Nothing writes
+# or reads it now; a machine that ran the duty may still hold one, so it
+# stays ignored until its owner deletes it -- host-scratch, not repo content.
+.steward/deck-integrity-baseline.json
+.steward/ci-vars.json
+.steward/ci-status.json
+
+# Fleet-drain / agent scratch worktrees (`git worktree add` under repo root).
+# Machine-local checkouts with pixi envs — never commit; remove with
+# `git worktree remove` after story merge+finalize.
+.worktrees/
+
+# CDO packaging inventory: local consumption workbook + secret gist id.
+# Tracked template is conf/conda-forge-packaging-inventory-operations.local.env.example.
+docs/Analysis_Dataset-*.xlsx
+conf/conda-forge-packaging-inventory-operations.local.env
+
+# Story 11.1: LANGFLOW_CONFIG_DIR/LANGFLOW_KNOWLEDGE_BASES_DIR's local-dev
+# default (config/settings/base.py) -- ephemeral runtime scratch (AD-6), same
+# category as staticfiles/media, never git-tracked.
+src/platform/.langflow/
+_bmad/render/
+
+# Story 12.3: scripts/build-pixi-mirror.py's own documented usage example
+# (`--dest ci-airgap-mirror`, a relative path at the repo root) -- CI-runtime
+# scratch only, hundreds of MB across 428 packages, never git-tracked. A
+# developer following that example verbatim locally should not risk
+# `git add -A` staging it.
+/ci-airgap-mirror/
+
+# Manticore local studio engines (venv, ONNX voices, static ffmpeg).
+# Project scripts, slides, and preview.mp4 stay trackable.
+manticore/engines/audio-lab/.venv/
+manticore/engines/audio-lab/models/
+manticore/engines/audio-lab/hf-cache/
+manticore/engines/bin/
+
+# skf-audit-skill / skf-campaign compilation workspace (ccc-bridge.md calls it
+# exactly that -- a scratch workspace excluded from context collection, same
+# class as `_skf-learn` and the skills output folder). Timestamped audit
+# Story 60.3: generated vendored tree from `steward catalog ship` (recipe build copies it).
+src/shared/packages/pyforge-steward/catalog/snapshot/
+
+# results, drift reports, and snapshots are regenerated per run, never
+# governed by a spec surface -- never git-tracked.
+forge-data/
+
+# docs/dashboard/ holds README (tracked); atlas stages Kedro-Viz under kedro-viz/ (gitignored)
+# and the static Vizro boards under vizro/ (Story 30.2; gitignored, shipped as a workflow artifact).
+docs/dashboard/kedro-viz/
+docs/dashboard/vizro/
+# the Vizro export's staging and swap-aside siblings (.vizro-*, .vizro-old-*), left only by a killed run
+docs/dashboard/.vizro-*/
+
+# Story 43.7 retired docsite/: a checkout that merged the deletion keeps its ignored leftovers (__pycache__/, the
+# old build inputs under docsite/content/), which stay out of sight here instead of showing as untracked files.
+/docsite/
+
+# Story 42.1: the fleet board's build input, written by a Guild step of steward's Pages workflow
+# (docs-site/src/lib/status.ts reads it); a fixture lives under pyforge-herald's tests/fixtures/.
+# Story 43.6 (CAP-61): the changes page's and the runs page's build inputs, written by Guild steps
+# of steward's Pages workflow (absent is a normal build; docs-site/src/lib/agent-surface.ts).
+# Story 43.7 moved all four beside the generator's committed content (docs-site/src/content/).
+docs-site/src/content/fleet-status.json
+docs-site/src/content/changes.json
+docs-site/src/content/marshal-status.json
+docs-site/src/content/herald-progress.json
+
+# Story 27.1: Starlight docs-site build outputs (local-only).
+docs-site/node_modules/
+docs-site/build/
+docs-site/.astro/
+# Story 43.3: written from scratch on every Astro build by docs-site/scripts/populate-public.mts (the twins, the
+# family downloads, the dashboard exports and the font licences); never tracked.
+docs-site/public/
+# Override repo-root `lib/` (Python packaging) so vendored upstream helper is tracked.
+!docs-site/src/lib/

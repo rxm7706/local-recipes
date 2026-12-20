@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.0.5"
+
+package:
+  name: tqdm-joblib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tqdm-joblib/tqdm_joblib-${{ version }}.tar.gz
+  sha256: 34dd63c92e1b88b5118661a41eaf91001cac2687bfe217a4b6a9ab1bbf0f1c64
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - tqdm
+    - joblib
+
+tests:
+  - python:
+      imports:
+        - tqdm_joblib
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: Tracking progress of joblib.Parallel execution
+  license: CC-BY-SA-4.0
+  license_file: LICENSE.txt
+  homepage: https://github.com/louisabraham/tqdm_joblib
+
+extra:
+  recipe-maintainers:
+    - FGarridoV
+    - sandervancranenburgh
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tqdm-joblib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tqdm-joblib
+  cfe-purls:
+    - pkg:conda/tqdm-joblib@${{ version }}?channel=conda-forge
+    - pkg:pypi/tqdm-joblib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/louisabraham/tqdm_joblib
+  cfe-import-names: [tqdm_joblib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:47Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:47Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

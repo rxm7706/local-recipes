@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The Pages artifact builds for the host that deploys it"
+description = "the one Pages build to take the site URL and base path of the host that runs it"
+verify = "`pixi run -e site pages-build` with a fixture enterprise URL and base path produces an artifact whose internal links and assets resolve under that base, and with the public values produces today's artifact; with the flag OFF the host inputs are ignored and the public build results"
+covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
+after = ["27.2"]
+hitl = false
+risk = "low"
+v6_key = "31-1-the-pages-artifact-builds-for-the-host-that-deploys-it"
+
+[[entry]]
+id = 2
+type = "story"
+title = "How to deploy the docs site to GitHub Enterprise Pages"
+description = "a how-to that takes the repository's Pages site from mirror to a working internal URL"
+verify = "it names each enterprise-side step with its command or setting, links the air-gapped mirror how-to instead of restating it, and ends with the check that the deployed site makes no request to another origin"
+covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
+after = ["31.1"]
+hitl = false
+risk = "low"
+v6_key = "31-2-how-to-deploy-the-docs-site-to-github-enterprise-pages"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The public Pages build loads no third-party resource from herald's own pages"
+description = "herald's pages to load their fonts from the site itself, with no stylesheet, preconnect or font from another origin"
+verify = "the scan over a fresh build returns 0 findings; no herald page carries a stylesheet, preconnect or font load from any third-party origin; `git grep -E 'fonts\\.(googleapis|gstatic)\\.com' -- docsite/` prints nothing; and, with Story 31.1's check, `pages-check` reports 0 findings under `herald/`"
+covers = ["HERALD-CAP-56", "HERALD-REQ-42"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-3-the-public-pages-build-loads-no-third-party-resource-from-herald-s-own-pages"

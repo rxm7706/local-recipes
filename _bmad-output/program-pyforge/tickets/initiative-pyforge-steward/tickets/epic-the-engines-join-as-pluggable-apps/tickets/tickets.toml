@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Langflow joins as a pluggable app"
+description = "an ASGI dispatcher mounts Langflow's app at"
+verify = "an ASGI dispatcher mounts Langflow's app at"
+covers = ["PLTFRM-CAP-2"]
+after = ["10.1", "10.2"]
+hitl = false
+risk = "low"
+v6_key = "11-1-langflow-joins-as-a-pluggable-app"
+
+[[entry]]
+id = 2
+type = "story"
+title = "DB-GPT joins via its configured integration pattern"
+description = "a"
+verify = "a"
+covers = ["PLTFRM-CAP-3"]
+after = ["10.1", "10.2", "10.5"]
+hitl = false
+risk = "low"
+v6_key = "11-2-db-gpt-joins-via-its-configured-integration-pattern"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Async work never blocks Django"
+description = "LLM/AWEL work dispatches to workers that call each"
+verify = "LLM/AWEL work dispatches to workers that call each"
+covers = ["PLTFRM-CAP-4"]
+after = ["11.1", "11.2"]
+hitl = false
+risk = "low"
+v6_key = "11-3-async-work-never-blocks-django"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Isolation and statelessness proven"
+description = "schema inspection asserts each engine's tables live only"
+verify = "schema inspection asserts each engine's tables live only"
+covers = ["PLTFRM-CAP-2", "PLTFRM-CAP-3"]
+after = ["11.1", "11.2"]
+hitl = false
+risk = "low"
+v6_key = "11-4-isolation-and-statelessness-proven"

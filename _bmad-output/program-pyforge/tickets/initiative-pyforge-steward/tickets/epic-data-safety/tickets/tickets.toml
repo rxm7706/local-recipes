@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "DR contract and PostgreSQL backup"
+description = "a written DR contract and a scheduled PostgreSQL base backup with WAL archiving plus a restore drill"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-1-dr-contract-and-postgresql-backup"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Query-plane process boundary"
+description = "the `.duckdb` file confined to one process on RWO storage with Parquet as the shared artifact"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-2-query-plane-process-boundary"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Scribe DDL moves into the changelog"
+description = "Scribe's `CREATE EXTENSION` / schema / table DDL moved into a scribe-owned Liquibase changeset"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-3-scribe-ddl-moves-into-the-changelog"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Broker TLS is verified"
+description = "`rediss://` brokers verified against the corporate CA with `CERT_NONE` confined to the laptop"
+verify = "they pass"
+covers = ["UNIFY-CAP-21"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "41-4-broker-tls-is-verified"

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: webdriver-manager
+  version: "4.1.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/webdriver_manager-${{ version }}.tar.gz
+  sha256: 230515ff4dc4c2feff1add25306ca262421b31016d77ded305e8dd921266445f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=69
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - python-dotenv
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - webdriver_manager
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Library provides the way to automatically manage drivers for different browsers
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/SergeyPirogov/webdriver_manager
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: webdriver-manager
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: webdriver-manager
+  cfe-purls:
+    - pkg:conda/webdriver-manager@${{ version }}?channel=conda-forge
+    - pkg:pypi/webdriver-manager@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/SergeyPirogov/webdriver_manager
+  cfe-import-names: [webdriver_manager]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:49Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:49Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

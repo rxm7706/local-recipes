@@ -1,0 +1,31 @@
+# pyforge-testing-kit — pixi build workspace member (pyforge-core mirror, Story 19.2).
+#
+# This is a MEMBER package of the parent `staged-recipes` workspace: there is
+# deliberately NO [workspace] table here. The root ../../../../pixi.toml owns
+# workspace config (channels, platforms, environments, the `preview = ["pixi-build"]`
+# flag) and pulls this package in via a path dependency in the
+# `[feature.pyforge-testing-kit.dependencies]` table. `pixi-build-python` builds
+# this into a conda package.
+#
+# Own package (Q-26): test-support primitives only. Marshal Story 74.1 (operator ruling
+# 2026-09-30) retired the stdlib-leaf premise: two run-deps, openfeature-sdk (the flag
+# fixture's InMemoryProvider) and pyforge-core (branch_diff_guard.py's process seam).
+# Spec: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
+#       spec-19-2-the-shared-test-support-kit.md
+
+[package]
+name = "pyforge-testing-kit"
+version = "0.1.0"
+
+[package.build.backend]
+name = "pixi-build-python"
+version = "0.*"
+
+[package.host-dependencies]
+python = "3.14.10.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
+hatchling = "*"
+
+[package.run-dependencies]
+python = ">=3.14"
+openfeature-sdk = ">=0.10.0"
+pyforge-core = { path = "../pyforge-core" }  # Story 74.1: branch_diff_guard.py runs git through pyforge.core.process

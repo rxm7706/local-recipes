@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 96.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A story spec carries each frontmatter key once"
+description = "a dispatched story's spec to reach verification with each frontmatter key once, the build skills told to replace a key rather than add one, and the repeats already on `main` cleaned"
+verify = "before any verify command runs, marshal keeps the occurrence git wrote last, removes the others in place, checks the result with a YAML parse, commits the changed specs and journals a `dispatch-spec-frontmatter` pair; a repeat whose values differ but share the newest commit time, or an edit the parse rejects, leaves the spec unchanged and refuses under a new `MRS-GATE-0nn` naming the spec and the "
+covers = ["MARSHL-CAP-161"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "96-1-a-story-spec-carries-each-frontmatter-key-once"

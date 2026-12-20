@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Cluster requires mcp-host"
+description = "the Helm chart and production check to refuse a cluster without mcp-host"
+verify = "it fails"
+covers = ["STEWRD-CAP-70"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-cluster-requires-mcp-host"

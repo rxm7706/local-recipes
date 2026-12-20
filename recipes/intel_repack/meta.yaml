@@ -1,0 +1,1480 @@
+{% set tbb_version = "2023.2.0" %}
+# this variable defines oneMKL specific version
+{% set mkl_version = "2026.2.1" %}
+# oneMKL x.y SYCL libraries are built with compiler x.y and need runtime >=x.y,<x+1
+{% set mkl_sycl_rt_version = mkl_version.split('.')[:2]|join('.') %}
+# this variable defines oneMKL specific buildnum
+{% set mkl_buildnum = "" %}
+{% set mkl_buildnum = "11" %}  # [linux]
+{% set mkl_buildnum = "12" %}  # [win]
+# this variable defines oneDAL specific version
+{% set dal_version = "2026.3.0" %}
+# this variable defines oneDAL specific buildnum
+{% set dal_buildnum = "" %}
+{% set dal_buildnum = "519" %}  # [linux]
+{% set dal_buildnum = "518" %}  # [win]
+# this variable defines openmp specific version
+{% set openmp_version = "2026.2.0" %}
+# this variable defines openmp specific buildnum
+{% set openmp_buildnum = "" %}
+{% set openmp_buildnum = "863" %}  # [linux]
+{% set openmp_buildnum = "864" %}  # [win]
+
+# this variable defines impi specific version
+{% set impi_version = "2021.19.0" %}
+# this variable defines impi specific buildnum
+{% set impi_buildnum = "0" %}
+{% set impi_buildnum = "561" %}  # [linux]
+{% set impi_buildnum = "562" %}  # [win]
+
+# this variable defines onedpl specific version
+{% set onedpl_version = "2022.14.0" %}
+# this variable defines onedpl specific buildnum
+{% set onedpl_buildnum = "154" %}  # [linux]
+{% set onedpl_buildnum = "155" %}  # [win]
+
+
+{% set my_channel_targets = channel_targets if channel_targets is defined else ['conda-forge', 'defaults'] %}
+
+{% set intel_ch = "https://software.repos.intel.com/python/conda" %}
+# use this if our build script changes and we need to increment beyond intel's version
+{% set dstbuildnum = '0' %}
+# impi outputs only: linux-64 2021.19.0 build 561 shipped without its libfabric dependency
+{% set impi_dstbuildnum = dstbuildnum %}
+{% set impi_dstbuildnum = '1' %}  # [linux]
+
+
+# More info about OpenMP mutex could be found on conda-forge wiki:
+# https://conda-forge.org/docs/maintainer/knowledge_base/#openmp
+{% set openmp_pkg = "llvm-openmp" %}
+{% set use_openmp_mutex = not win and 'conda-forge' in my_channel_targets %}
+
+# MKL major that conda-forge's libblas MKL builds accept. The blas-feedstock
+# builds against mkl-devel from here, so on a major bump the MKL ecosystem
+# test is skipped; bump this after the blas migration to turn it back on.
+{% set libblas_mkl_major = "2026" %}
+# no "mkl" in this name: conda-build counts any jinja "if" containing it as a
+# use of the mkl variant, which changes the mkl build hash
+{% set run_ecosystem_test = 'conda-forge' in my_channel_targets and mkl_version.split('.')[0] == libblas_mkl_major %}
+
+package:
+  name: intel_repack
+  # Use oneDAL as overall repack package version
+  version: {{ dal_version }}
+
+source:
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 52abfeb730e9b4081a33f193db224334cca822f8951664697a7fac19435bb33b  # [linux]
+    sha256: d86bc5095efcf8045507d4fb5577f74238a93baf471dd6f4115bf857a7763724  # [win]
+    folder: mkl
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-devel-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 788bd52b9cefb3de4827030733ce54d8bc1dc000e4d700889101c423d2fb1f01  # [linux]
+    sha256: 30e7a63de1fb624382edcdff203620bfb7a47c7d378d509649470d06a556328e  # [win]
+    folder: mkl-devel
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-include-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: a7edca7887ef0909c52a9531f846fe40fe1892684cbf9c68ff3a13a4c5e3f395  # [linux]
+    sha256: af2fb624c689f8c9ccd8137afc38e16c5c6ac2476615c5c67fc9f6a496c57a0c  # [win]
+    folder: mkl-include
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-static-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 1d186a13958501d70d2d35b89d73a0a8eda277c25f6f9fb7d05ccbf4e2634358  # [linux]
+    sha256: b87fc03b59a7492d6131c5b1b53af38245c509a28f893d74dc5949c0d833d4cd  # [win]
+    folder: mkl-static
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-blas-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 491d81487a14d6b3d6276b7f52ad4e9756cfb432f285490b1cb5f72e70e91f2f  # [linux]
+    sha256: c950bb2b91adc6d57f0c65dbcf7474ac7a2e0cd6fe87c18bbd75634a4085e85b  # [win]
+    folder: onemkl-sycl-blas
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-datafitting-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 2af86e81966d0417c66d261f49103f3c40d9e2a29fab50a0681c0fa6e2202f99  # [linux]
+    sha256: 52f2107015de07599badb69d37c50b0be6f01cbd6b66585954fe079dae6ef934  # [win]
+    folder: onemkl-sycl-datafitting
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-dft-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: bcb00ad14e62966702d90b4f8572264e7ee03049e660cc2172ab7c3f46df976f  # [linux]
+    sha256: b099b745a85a5c6879ed4725019ef454372d7a99580a083378cb97c02b7cd4ec  # [win]
+    folder: onemkl-sycl-dft
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-lapack-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: f184c1c9e44105421dc0536c01aa58329c4693b321f363657829cabe41c275b6  # [linux]
+    sha256: c68b9156e2c635753747c6f29de0313cc33bc4fcf9bbe495bbc538c16d6a12c3  # [win]
+    folder: onemkl-sycl-lapack
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-rng-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 0bd4164e997ab878f817aa4400f5acaad3ca388b5870d7bf32766f810143bf71  # [linux]
+    sha256: be0148634ba91c40b7b72b719be000755fcaae12089572bda54802876b22ac04  # [win]
+    folder: onemkl-sycl-rng
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-sparse-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 27dcab13466b3749037fd415ca16c50658eabb684f207c5913233d9881790a6d  # [linux]
+    sha256: 3bd3685cc7d19d528a6bba6985b9e857645d9e83eb69465b4e5162af8ca1bcce  # [win]
+    folder: onemkl-sycl-sparse
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-stats-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: a399131aebd1e2d967401fadb5284c8cc0934622bdc62a354fdafab299cd3b4e  # [linux]
+    sha256: 0c769e9fb90d936f4e1ffb9e6781f47b44d8fa371e64ee2d7075765ea981a90e  # [win]
+    folder: onemkl-sycl-stats
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-vm-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: bdcf59c9cefd6d952df26770ebdf11aa76af5bfe364d95aab2b9f2db580d4964  # [linux]
+    sha256: 42d42514a7ac3b25d52193761d392e6b6df69dac42517036b5ad2e660bca1125  # [win]
+    folder: onemkl-sycl-vm
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onemkl-sycl-include-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: a23dec3430943260d7655cf467db91fd2fac00b8b3506861cc06cea22a151a0e  # [linux]
+    sha256: 90e72b7daa737e3302c26a23b1db634af2d03849602b68440615c2c846ddf0af  # [win]
+    folder: onemkl-sycl-include
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-devel-dpcpp-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: 26c653572f9ae061ef44f92241aedc9439c971e47542415664436b34b965ff5e  # [linux]
+    sha256: b2e825129b44427bd816ea14a8b53fad530368f23381cef52dc6da1a0bb33a70  # [win]
+    folder: mkl-devel-dpcpp
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/mkl-dpcpp-{{ mkl_version }}-intel_{{ mkl_buildnum }}.conda
+    sha256: de5bb634f5f3a42018a7a6ad43cb1b26b7fd95b03f318f5f417fbce75eaa160b  # [linux]
+    sha256: ca692bfe861bd0a5b9fdc40c657bc751ea4c855c60c19d5b2f040b2a6fbeda4b  # [win]
+    folder: mkl-dpcpp
+    no_hoist: true
+  {% if win or 'conda-forge' not in my_channel_targets %}
+  - url: {{ intel_ch }}/{{ target_platform }}/intel-openmp-{{ openmp_version }}-intel_{{ openmp_buildnum }}.conda
+    sha256: 6c0eecf5939d7d63a7298d98daf6415f7d6e02f90b90e0449c7b7adb17a48589  # [win]
+    folder: intel-openmp
+    no_hoist: true
+  {% endif %}
+  - url: {{ intel_ch }}/{{ target_platform }}/dal-{{ dal_version }}-intel_{{ dal_buildnum }}.conda
+    sha256: 7436c6d125222dc65d893a5354c2ce58739fc1c0af3ddc634b92f383092c137e  # [linux]
+    sha256: 56466def9ebc97ac05ae9022c23097fcca60f5d30fcd4d17ff62461d3d485933  # [win]
+    folder: dal
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/dal-gpu-{{ dal_version }}-intel_{{ dal_buildnum }}.conda
+    sha256: cc88e144a65168a1f5da58a1ee0e9dde94e46f5fc868a56ae94661cfd9b8402a  # [linux]
+    sha256: 247ca92a4ac5f134580432d11cb4d03ada8af20d4e0045e018566ced176a8bb8  # [win]
+    folder: dal-gpu
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/dal-include-{{ dal_version }}-intel_{{ dal_buildnum }}.conda
+    sha256: ec8b2ecbc3d554fac283219f7730b1481cc7aa2f5b7b8014cae527093c63fd1c  # [linux]
+    sha256: a0d4636c1849d32d431bbdfd460f63691df8d26922e93535021afaef64a3b230  # [win]
+    folder: dal-include
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/dal-static-{{ dal_version }}-intel_{{ dal_buildnum }}.conda
+    sha256: 7b58b8898b4f23e92465b1f1c9b8dfea75ce4ab59c1dc0da560ef2de62118a55  # [linux]
+    sha256: e8e922d3c7107922c768d03e45b751de9d9f7f337f2a23a8cf81abc804d64e4b  # [win]
+    folder: dal-static
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/dal-devel-{{ dal_version }}-intel_{{ dal_buildnum }}.conda
+    sha256: 79294c035a1b1725fbaf6fbbcd62096eb7f0e014ba3d92d95d6bcd746927ebb1  # [linux]
+    sha256: b5e9279b29241e227eec7eaf66a3af42219b92b12e4f49d5a92fa33fbecfbf0b  # [win]
+    folder: dal-devel
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/impi_rt-{{ impi_version }}-intel_{{ impi_buildnum }}.conda
+    sha256: fcfb40d9ab74a56beb752a225ff9fd2ee2aeb788126b9f2698698a28d18f41b8  # [linux]
+    sha256: f4a76ba6e2b946b7796923a86138a5912196e6e02ae730cd3f8211ba64b46976  # [win]
+    folder: impi_rt
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/impi-devel-{{ impi_version }}-intel_{{ impi_buildnum }}.conda
+    sha256: 0335bb66619fd041c99bb9ef5342a958bdb045b4ccbd298c90a324aa558209e6  # [linux]
+    sha256: 51a9db5c835959739eb1138af7051f957808c4ad3c7446eae0726fbc6461b46c  # [win]
+    folder: impi-devel
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/onedpl-devel-{{ onedpl_version }}-intel_{{ onedpl_buildnum }}.conda
+    sha256: 8ca225ba232bf642c7622d8b3291f8694beab978ed01de4fe5725a8ea86aca2c  # [linux]
+    sha256: 9f558115260a5afac463158e4e74ceb93004f902a63d16dc972f60792e28d919  # [win]
+    folder: onedpl-devel
+    no_hoist: true
+build:
+  number: {{ dal_buildnum|int + dstbuildnum|int }}
+  binary_relocation: false
+  detect_binary_files_with_prefix: false
+  skip: True                                  # [not (linux64 or win)]
+
+outputs:
+  - name: mkl
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
+        - {{ stdlib('c') }}
+        - {{ openmp_pkg }}
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - tbb-devel {{ tbb_version.split('.')[0] }}.*
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl/info/licenses/license.txt
+         - mkl/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+        {% if run_ecosystem_test %}
+        # consumers as users get them: gfortran-built, reaching MKL through
+        # libblas
+        - libblas * *mkl
+        - numpy *
+        - scipy
+        - threadpoolctl
+        {% endif %}
+      files:
+        - tests/load_libs.py
+        - tests/mkl_layers.py
+        - tests/mkl_ecosystem.py
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - test -f $PREFIX/lib/libmkl_core.so.3  # [linux]
+        - if not exist %LIBRARY_BIN%\\mkl_core.3.dll exit 1  # [win]
+        # MPI-only libraries, and CPU kernels that would fault on older CPUs
+        - python tests/load_libs.py blacs scalapack cdft avx mc3
+        - python tests/mkl_layers.py
+        {% if run_ecosystem_test %}
+        - python tests/mkl_ecosystem.py
+        {% endif %}
+
+  - name: mkl-include
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl-include/info/licenses/license.txt
+         - mkl-include/info/licenses/tpp.txt
+      summary: Headers for building against Intel® oneMKL libraries
+      description: |
+        Intel® oneAPI Math Kernel Library headers for developing software that uses oneMKL.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - {{ compiler('c') }}  # [linux]
+      commands:
+        - ls -A $PREFIX/include/*  # [linux]
+        - test -f $PREFIX/include/mkl.h  # [linux]
+        - $CC -fsyntax-only -x c -include mkl.h -I$PREFIX/include /dev/null  # [linux]
+        - if not exist %LIBRARY_INC%\\mkl.h exit 1  # [win]
+
+  - name: onemkl-sycl-blas
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-blas/info/licenses/license.txt
+         - onemkl-sycl-blas/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_blas.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_blas.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-datafitting
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-datafitting/info/licenses/license.txt
+         - onemkl-sycl-datafitting/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_data_fitting.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_data_fitting.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-dft
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-dft/info/licenses/license.txt
+         - onemkl-sycl-dft/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_dft.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_dft.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-lapack
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-blas', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-blas', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-lapack/info/licenses/license.txt
+         - onemkl-sycl-lapack/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_lapack.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_lapack.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-rng
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-rng/info/licenses/license.txt
+         - onemkl-sycl-rng/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_rng.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_rng.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-sparse
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        - {{ pin_subpackage('onemkl-sycl-blas', exact=True) }}
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        - {{ pin_subpackage('onemkl-sycl-blas', exact=True) }}
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-sparse/info/licenses/license.txt
+         - onemkl-sycl-sparse/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_sparse.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_sparse.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-stats
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-stats/info/licenses/license.txt
+         - onemkl-sycl-stats/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_stats.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_stats.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-vm
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    build:
+      ignore_run_exports_from:
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ c_stdlib }}_{{ target_platform }} {{ c_stdlib_sycl_version }}  # [linux]
+        - {{ stdlib('c') }}  # [not linux]
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      host:
+        - intel-sycl-rt {{ mkl_sycl_rt_version }}.*
+        # cpu runtime
+        - intel-opencl-rt {{ mkl_sycl_rt_version }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+      run:
+        # We need mkl because onemkl-sycl-* packages uses symbols from mkl, but
+        # not linked directly so you can chose different implementations.
+        # More information could be found at:
+        # https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-0/layered-model-concept.html
+        - {{ pin_subpackage('mkl', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-vm/info/licenses/license.txt
+         - onemkl-sycl-vm/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library runtime libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+          - test -f $PREFIX/lib/libmkl_sycl_vm.so.6  # [linux]
+          # takes its MKL symbols from the application's MKL link line
+          - python tests/load_libs.py +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+          - if not exist %LIBRARY_BIN%\\mkl_sycl_vm.6.dll exit 1  # [win]
+
+  - name: onemkl-sycl-include
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - onemkl-sycl-include/info/licenses/license.txt
+         - onemkl-sycl-include/info/licenses/tpp.txt
+      summary: Headers for building against Intel® oneMKL oneAPI interface libraries
+      description: |
+        Intel® oneAPI Math Kernel Library oneAPI interface headers for developing software that uses oneMKL.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      commands:
+        - ls -A $PREFIX/include/*  # [linux]
+        - test -f $PREFIX/include/oneapi/mkl.hpp  # [linux]
+        - if not exist %LIBRARY_INC%\\oneapi\\mkl.hpp exit 1  # [win]
+
+  - name: mkl-dpcpp
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      run:
+        - {{ pin_subpackage('mkl', exact=True) }}
+        - dpcpp-cpp-rt {{ mkl_version.split('.')[0] }}.*
+        - intel-opencl-rt {{ mkl_version.split('.')[0] }}.*
+        - {{ pin_subpackage('onemkl-sycl-blas', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-datafitting', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-dft', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-lapack', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-rng', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-sparse', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-stats', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-vm', exact=True) }}
+      run_constrained:
+        # If libblas/liblapack are present in the environment they must be backed
+        # by MKL, otherwise BLAS/LAPACK symbol collisions can occur at runtime
+        # (e.g. between MKL and OpenBLAS loaded into the same process).
+        - libblas =*=*mkl
+        - libcblas =*=*mkl
+        - liblapack =*=*mkl
+        - liblapacke =*=*mkl
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl-dpcpp/info/licenses/license.txt
+         - mkl-dpcpp/info/licenses/tpp.txt
+      summary: Intel® oneAPI Math Kernel Library SYCL libraries
+      description: |
+        Intel® oneAPI Math Kernel Library is Intel®-Optimized Math Library for Numerical Computing on CPUs & GPUs.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+    test:
+      commands:
+          - ls -A $PREFIX/lib/*  # [linux]
+
+  - name: mkl-devel-dpcpp
+    version: {{ mkl_version }}
+    number: {{ mkl_buildnum|int + dstbuildnum|int + 1|int }}
+    build:
+      script:
+        - cp -f $SRC_DIR/mkl/info/licenses/license.txt $SRC_DIR  # [linux]
+        - chmod 664 $SRC_DIR/license.txt  # [linux]
+        - cp -rv $SRC_DIR/$PKG_NAME/* $PREFIX  # [linux]
+        - rm -rf $PREFIX/info  # [linux]
+        - set "src=%SRC_DIR%\%PKG_NAME%"  # [win]
+        - COPY "%src%\info\LICENSE.txt" "%SRC_DIR%"  # [win]
+        - robocopy /E "%src%" "%PREFIX%"  # [win]
+        - if %ERRORLEVEL% GEQ 8 exit 1  # [win]
+        - rd /s /q %PREFIX%\info  # [win]
+      run_exports:
+        - {{ pin_subpackage('mkl-dpcpp') }}
+    requirements:
+      run:
+        - {{ pin_subpackage('mkl-devel', exact=True) }}
+        - {{ pin_subpackage('mkl-dpcpp', exact=True) }}
+        - {{ pin_subpackage('onemkl-sycl-include', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      summary: Devel package for building against Intel® oneMKL SYCL libraries
+      description: |
+        Intel® oneAPI Math Kernel Library SYCL libraries for developing software that uses oneMKL with SYCL.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl-devel-dpcpp/info/licenses/license.txt
+         - mkl-devel-dpcpp/info/licenses/tpp.txt
+    test:
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - ls -A $PREFIX/include/*  # [linux]
+        - test -f $PREFIX/lib/libmkl_sycl.so  # [linux]
+        - if not exist %LIBRARY_LIB%\\mkl_sycl_dll.lib exit 1  # [win]
+
+  # skip: instead of a jinja if, as conda-build matches each rendered output
+  # to its raw text block by position
+  - name: intel-openmp
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ openmp_buildnum|int + dstbuildnum|int }}
+    version: {{ openmp_version }}
+    build:
+      skip: {{ (not win and 'conda-forge' in my_channel_targets) | lower }}
+      host:
+        - intel-cmplr-lib-ur {{ openmp_version.split('.')[0] }}.*
+      run_constrained:
+        # prevent clobbering if user tries to install llvm's implementation
+        # TODO: use intel mutex or build windows torch in conda-froge
+        # https://github.com/conda-forge/intel-graphics-compiler-feedstock/pull/59
+        - llvm-openmp <0a0
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/overview.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - intel-openmp/info/licenses/license.txt
+         - intel-openmp/info/licenses/tpp.txt
+      summary: Intel® oneAPI Compiler OpenMP runtime
+      description: |
+        Intel® oneAPI Compiler OpenMP runtime implementation
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/overview.html
+    test:
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - test -f $PREFIX/lib/libomp5.so  # [linux]
+        - if not exist %LIBRARY_BIN%\\omptarget.dll exit 1  # [win]
+
+  # mutex package to keep only one blas implementation in a given env
+  - name: blas
+    version: "1.0"
+    build:
+      string: mkl
+      skip: {{ ('conda-forge' in my_channel_targets) | lower }}
+    test:
+      commands:
+        - echo 'works!'
+    about:
+      home: https://github.com/conda-forge/intel_repack-feedstock
+      license: BSD-3-Clause
+      license_file: ANACONDA_LICENSE
+      summary: 'BLAS mutex for MKL'
+
+  - name: mkl-devel
+    version: {{ mkl_version }}
+    script: install-devel.sh   # [linux]
+    script: install-devel.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    build:
+      run_exports:
+        - {{ pin_subpackage('mkl') }}
+        {% if 'conda-forge' not in my_channel_targets %}
+        - {{ pin_subpackage('blas', exact=True) }}
+        {% endif %}
+    requirements:
+      run:
+        - {{ pin_subpackage('mkl', exact=True) }}
+        - {{ pin_subpackage('mkl-include', exact=True) }}
+        {% if 'conda-forge' not in my_channel_targets %}
+        - blas * mkl
+        {% endif %}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      summary: Devel package for building against Intel® oneMKL libraries
+      description: |
+        Intel® oneAPI Math Kernel Library headers and libraries for developing software that uses oneMKL.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl-devel/info/licenses/license.txt
+         - mkl-devel/info/licenses/tpp.txt
+    test:
+      requires:
+        # cmake also needs a compiler to run package detection, see
+        # https://discourse.cmake.org/t/questions-about-find-package-cli-msvc/6194
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
+        - cmake
+        - ninja
+        - pkg-config
+        - mkl-static {{ mkl_version }}  # [linux]
+        - tbb-devel  # [linux]
+      files:
+        - cmake_test/
+        - tests/src/mkl_dgemm.c
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - ls -A $PREFIX/include/*  # [linux]
+        - ls -A $PREFIX/lib/pkgconfig/*  # [linux]
+        - test -f $PREFIX/lib/pkgconfig/mkl-sdl.pc  # [linux]
+        - if not exist %LIBRARY_LIB%\\pkgconfig\\mkl-sdl.pc exit 1  # [win]
+
+        # test integrity of CMake metadata
+        - cd cmake_test
+        - cmake -GNinja $CMAKE_ARGS .   # [unix]
+        - cmake -GNinja %CMAKE_ARGS% .  # [win]
+        # build and run through every threading layer and link type
+        - for t in sequential gnu_thread tbb_thread intel_thread; do for l in dynamic static; do cmake -S . -B build_$t$l -GNinja $CMAKE_ARGS -DMKL_THREADING=$t -DMKL_LINK=$l && cmake --build build_$t$l && ./build_$t$l/mkl_dgemm || exit 1; done; done  # [linux]
+
+  - name: mkl-static
+    version: {{ mkl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ mkl_buildnum|int + dstbuildnum|int }}
+    requirements:
+      run:
+        - {{ pin_subpackage('mkl-include', exact=True) }}
+        - tbb {{ tbb_version.split('.')[0] }}.*
+        {% if 'conda-forge' not in my_channel_targets %}
+        - blas * mkl
+        {% endif %}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+      summary: Static libraries for Intel® oneMKL libraries
+      description: |
+        Intel® oneAPI Math Kernel Library static libraries for developing software that uses oneMKL.<br/>
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.<br/>
+        Using oneMKL in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html <br/>
+        Integrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - mkl-static/info/licenses/license.txt
+         - mkl-static/info/licenses/tpp.txt
+    test:
+      requires:
+        - {{ compiler('c') }}  # [linux]
+      files:
+        - tests/src/mkl_dgemm.c
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - test -f $PREFIX/lib/libmkl_core.a  # [linux]
+        - $CC tests/src/mkl_dgemm.c -I$PREFIX/include -o mkl_dgemm -Wl,--start-group $PREFIX/lib/libmkl_intel_lp64.a $PREFIX/lib/libmkl_sequential.a $PREFIX/lib/libmkl_core.a -Wl,--end-group -lpthread -lm -ldl  # [linux]
+        - ./mkl_dgemm  # [linux]
+        - if not exist %LIBRARY_LIB%\\mkl_core.lib exit 1  # [win]
+
+  - name: dal
+    version: {{ dal_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ dal_buildnum|int + dstbuildnum|int }}
+    build:
+      binary_relocation: false
+      detect_binary_files_with_prefix: false
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
+        - {{ stdlib('c') }}
+      host:
+        - tbb-devel {{ tbb_version.split('.')[0] }}.*
+
+    about:
+      home: https://github.com/uxlfoundation/oneDAL
+      summary: Intel® oneDAL runtime libraries
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - dal/info/licenses/license.txt
+         - dal/info/licenses/tpp.txt
+      description: |
+        OneAPI Data Analytics Library (oneDAL) is a C++ and DPC++ library (powering the
+        <a href="https://uxlfoundation.github.io/scikit-learn-intelex" target="_blank">Extension for Scikit-learn in Python</a>)
+        which implements accelerated machine learning routines for tabular data (e.g. linear regression, K-means clustering,
+        random forests, etc.) for CPUs, GPUs, and multi-node distributed setups.
+        <br/><br/>
+        Acceleration on CPUs is achieved by leveraging SIMD instructions and exploiting cache structures of modern hardware,
+        while GPU acceleration leverages the SYCL framework and the oneMKL library.
+        <br/><br/>
+        OneDAL is part of the <a href="http://www.uxlfoundation.org" target="_blank">UXL Foundation</a>
+        and is an implementation of the <a href="https://oneapi-spec.uxlfoundation.org" target="_blank">oneAPI specification</a>
+        for the oneDAL component.
+      doc_url: http://uxlfoundation.github.io/oneDAL
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+        - test -f $PREFIX/lib/libonedal.so.4  # [linux]
+        - if not exist %LIBRARY_BIN%\\onedal.4.dll exit 1  # [win]
+        - python tests/load_libs.py
+
+  - name: dal-gpu
+    version: {{ dal_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ dal_buildnum|int + dstbuildnum|int }}
+    build:
+      binary_relocation: false
+      detect_binary_files_with_prefix: false
+      ignore_run_exports_from:
+        - intel-sycl-rt
+        - intel-cmplr-lib-rt
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        - intel-opencl-rt
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
+        - {{ stdlib('c') }}
+      host:
+        - mkl-dpcpp {{ dal_version.split('.')[0] }}.*
+        - intel-sycl-rt {{ dal_version.split('.')[0] }}.*
+        - intel-cmplr-lib-rt {{ dal_version.split('.')[0] }}.*
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # cpu runtime
+        - intel-opencl-rt {{ dal_version.split('.')[0] }}.*
+        {% if use_openmp_mutex %}
+        - _openmp_mutex * *_llvm
+        {% endif %}
+      run:
+        - {{ pin_subpackage('dal', exact=True) }}
+        - mkl-dpcpp {{ dal_version.split('.')[0] }}.*
+      run_constrained:
+        - {{ pin_compatible('intel-sycl-rt') }}
+        - {{ pin_compatible('intel-cmplr-lib-rt') }}
+        - {{ pin_compatible('ocl-icd') }}  # [linux]
+        - {{ pin_compatible('khronos-opencl-icd-loader') }}  # [win]
+        - {{ pin_compatible('intel-opencl-rt') }}
+
+    about:
+      home: https://github.com/uxlfoundation/oneDAL
+      summary: Intel® oneDAL runtime libraries
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - dal-gpu/info/licenses/license.txt
+         - dal-gpu/info/licenses/tpp.txt
+      description: |
+        OneAPI Data Analytics Library (oneDAL) is a C++ and DPC++ library (powering the
+        <a href="https://uxlfoundation.github.io/scikit-learn-intelex" target="_blank">Extension for Scikit-learn in Python</a>)
+        which implements accelerated machine learning routines for tabular data (e.g. linear regression, K-means clustering,
+        random forests, etc.) for CPUs, GPUs, and multi-node distributed setups.
+        <br/><br/>
+        Acceleration on CPUs is achieved by leveraging SIMD instructions and exploiting cache structures of modern hardware,
+        while GPU acceleration leverages the SYCL framework and the oneMKL library.
+        <br/><br/>
+        OneDAL is part of the <a href="http://www.uxlfoundation.org" target="_blank">UXL Foundation</a>
+        and is an implementation of the <a href="https://oneapi-spec.uxlfoundation.org" target="_blank">oneAPI specification</a>
+        for the oneDAL component.
+      doc_url: http://uxlfoundation.github.io/oneDAL
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+        - test -f $PREFIX/lib/libonedal_dpc.so.4  # [linux]
+        # extends oneDAL core and takes MKL symbols from the application
+        - python tests/load_libs.py +libtbb.so.12 +libonedal_thread.so.4 +libonedal_core.so.4 +libonedal_parameters.so.4 +libonedal.so.4 +libmkl_core.so.3 +libmkl_sequential.so.3 +libmkl_intel_ilp64.so.3  # [linux]
+        - if not exist %LIBRARY_BIN%\\onedal_dpc.4.dll exit 1  # [win]
+
+  - name: dal-include
+    version: {{ dal_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ dal_buildnum|int + dstbuildnum|int }}
+    about:
+      home: https://github.com/uxlfoundation/oneDAL
+      summary: Headers for building against Intel® oneDAL libraries
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - dal-include/info/licenses/license.txt
+         - dal-include/info/licenses/tpp.txt
+      description: |
+        OneAPI Data Analytics Library (oneDAL) is a C++ and DPC++ library (powering the
+        <a href="https://uxlfoundation.github.io/scikit-learn-intelex" target="_blank">Extension for Scikit-learn in Python</a>)
+        which implements accelerated machine learning routines for tabular data (e.g. linear regression, K-means clustering,
+        random forests, etc.) for CPUs, GPUs, and multi-node distributed setups.
+        <br/><br/>
+        Acceleration on CPUs is achieved by leveraging SIMD instructions and exploiting cache structures of modern hardware,
+        while GPU acceleration leverages the SYCL framework and the oneMKL library.
+        <br/><br/>
+        OneDAL is part of the <a href="http://www.uxlfoundation.org" target="_blank">UXL Foundation</a>
+        and is an implementation of the <a href="https://oneapi-spec.uxlfoundation.org" target="_blank">oneAPI specification</a>
+        for the oneDAL component.
+      doc_url: http://uxlfoundation.github.io/oneDAL
+    test:
+      commands:
+        - ls -A $PREFIX/include/*  # [linux]
+        - test -f $PREFIX/include/daal.h  # [linux]
+
+  - name: dal-static
+    version: {{ dal_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ dal_buildnum|int + dstbuildnum|int }}
+    requirements:
+      host:
+        - tbb-devel {{ tbb_version.split('.')[0] }}.*
+      run:
+        - {{ pin_subpackage('dal-include', exact=True) }}
+    about:
+      home: https://github.com/uxlfoundation/oneDAL
+      summary: Static libraries for Intel® oneDAL
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - dal-static/info/licenses/license.txt
+         - dal-static/info/licenses/tpp.txt
+      description: |
+        OneAPI Data Analytics Library (oneDAL) is a C++ and DPC++ library (powering the
+        <a href="https://uxlfoundation.github.io/scikit-learn-intelex" target="_blank">Extension for Scikit-learn in Python</a>)
+        which implements accelerated machine learning routines for tabular data (e.g. linear regression, K-means clustering,
+        random forests, etc.) for CPUs, GPUs, and multi-node distributed setups.
+        <br/><br/>
+        Acceleration on CPUs is achieved by leveraging SIMD instructions and exploiting cache structures of modern hardware,
+        while GPU acceleration leverages the SYCL framework and the oneMKL library.
+        <br/><br/>
+        OneDAL is part of the <a href="http://www.uxlfoundation.org" target="_blank">UXL Foundation</a>
+        and is an implementation of the <a href="https://oneapi-spec.uxlfoundation.org" target="_blank">oneAPI specification</a>
+        for the oneDAL component.
+      doc_url: http://uxlfoundation.github.io/oneDAL
+    test:
+      requires:
+        - {{ compiler('cxx') }}  # [linux]
+        - cmake  # [linux]
+        - ninja  # [linux]
+        - dal-devel {{ dal_version }}  # [linux]
+        - mkl-static {{ mkl_version }}  # [linux]
+        - mkl-devel {{ mkl_version }}  # [linux]
+        - tbb-devel  # [linux]
+      files:
+        - tests/src/dal_mean.cpp
+        - tests/dal_cmake/
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - test -f $PREFIX/lib/libonedal.a  # [linux]
+        - test -f $PREFIX/lib/libonedal_core.a  # [linux]
+        - cmake -S tests/dal_cmake -B build -GNinja $CMAKE_ARGS -DONEDAL_LINK=static  # [linux]
+        - cmake --build build  # [linux]
+        - ./build/dal_mean  # [linux]
+        - if not exist %LIBRARY_LIB%\\onedal.lib exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\onedal_core.lib exit 1  # [win]
+
+  - name: dal-devel
+    version: {{ dal_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ dal_buildnum|int + dstbuildnum|int }}
+    build:
+      run_exports:
+        - {{ pin_subpackage('dal') }}
+      ignore_run_exports_from:
+        - intel-sycl-rt
+        - intel-cmplr-lib-rt
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        - intel-opencl-rt
+    requirements:
+      host:
+        - intel-sycl-rt {{ dal_version.split('.')[0] }}.*
+        - intel-cmplr-lib-rt {{ dal_version.split('.')[0] }}.*
+        - ocl-icd  # [linux]
+        - khronos-opencl-icd-loader  # [win]
+        # cpu runtime
+        - intel-opencl-rt {{ dal_version.split('.')[0] }}.*
+      run:
+        - {{ pin_subpackage('dal-include', exact=True) }}
+        - {{ pin_subpackage('dal', exact=True) }}
+        - {{ pin_subpackage('dal-gpu', exact=True) }}
+      run_constrained:
+        - {{ pin_compatible('intel-sycl-rt') }}
+        - {{ pin_compatible('intel-cmplr-lib-rt') }}
+        - {{ pin_compatible('ocl-icd') }}  # [linux]
+        - {{ pin_compatible('khronos-opencl-icd-loader') }}  # [win]
+        - {{ pin_compatible('intel-opencl-rt') }}
+    about:
+      home: https://github.com/uxlfoundation/oneDAL
+      summary: Devel package for building against Intel® oneDAL shared libraries
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - dal-devel/info/licenses/license.txt
+         - dal-devel/info/licenses/tpp.txt
+      description: |
+        OneAPI Data Analytics Library (oneDAL) is a C++ and DPC++ library (powering the
+        <a href="https://uxlfoundation.github.io/scikit-learn-intelex" target="_blank">Extension for Scikit-learn in Python</a>)
+        which implements accelerated machine learning routines for tabular data (e.g. linear regression, K-means clustering,
+        random forests, etc.) for CPUs, GPUs, and multi-node distributed setups.
+        <br/><br/>
+        Acceleration on CPUs is achieved by leveraging SIMD instructions and exploiting cache structures of modern hardware,
+        while GPU acceleration leverages the SYCL framework and the oneMKL library.
+        <br/><br/>
+        OneDAL is part of the <a href="http://www.uxlfoundation.org" target="_blank">UXL Foundation</a>
+        and is an implementation of the <a href="https://oneapi-spec.uxlfoundation.org" target="_blank">oneAPI specification</a>
+        for the oneDAL component.
+      doc_url: http://uxlfoundation.github.io/oneDAL
+    test:
+      requires:
+        - {{ compiler('cxx') }}  # [linux]
+        - cmake  # [linux]
+        - ninja  # [linux]
+        - tbb-devel  # [linux]
+      files:
+        - tests/src/dal_mean.cpp
+        - tests/dal_cmake/
+      commands:
+        - ls -A $PREFIX/lib/*  # [linux]
+        - cmake -S tests/dal_cmake -B build -GNinja $CMAKE_ARGS -DONEDAL_LINK=dynamic  # [linux]
+        - cmake --build build  # [linux]
+        - ./build/dal_mean  # [linux]
+        - if not exist %LIBRARY_LIB%\\onedal_dpc_dll.lib exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\onedal_dll.lib exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\onedal_core_dll.lib exit 1  # [win]
+
+  - name: impi_rt
+    version: {{ impi_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ impi_buildnum|int + impi_dstbuildnum|int }}  # [linux or win]
+    build:
+      detect_binary_files_with_prefix: false
+    requirements:
+      build:
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
+        - {{ stdlib('c') }}
+        - {{ openmp_pkg }}
+      run:
+        - mpi 1.0 impi
+        # since 2021.19 libfabric is no longer bundled with Intel MPI
+        - libfabric >=2.6  # [linux]
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
+      summary: Intel® MPI Library
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - impi_rt/info/licenses/license.txt
+         - impi_rt/info/licenses/tpp.txt
+      description: |
+        Intel® MPI Library is a multifabric message-passing library that implements the open 
+        source MPICH specification. Use the library to create, maintain, and test advanced, 
+        complex applications that perform better on HPC clusters based on Intel® and 
+        compatible processors.
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
+    test:
+      requires:
+        - python *
+      files:
+        - tests/load_libs.py
+      commands:
+        - ls -A $PREFIX/bin/*  # [linux]
+        - ls -A $PREFIX/lib/*  # [linux]
+        - test -f $PREFIX/bin/mpiexec  # [linux]
+        # the Level Zero hooks need a GPU driver
+        - python tests/load_libs.py ze_hooks  # [linux]
+        - I_MPI_FABRICS=shm mpiexec -n 2 true  # [linux]
+        # shm alone never loads libfabric; go through OFI so a missing libfabric fails
+        - test -f $PREFIX/lib/libfabric.so.1  # [linux]
+        - I_MPI_FABRICS=ofi FI_PROVIDER=tcp mpiexec -n 2 true  # [linux]
+        - test -f $PREFIX/bin/impi_info  # [linux]
+        - test -f $PREFIX/lib/libmpi.so  # [linux]
+        - if not exist %LIBRARY_BIN%\\mpiexec.exe exit 1  # [win]
+        - if not exist %LIBRARY_BIN%\\impi_info.exe exit 1  # [win]
+        - if not exist %LIBRARY_BIN%\\impi.dll exit 1  # [win]
+
+  - name: impi-devel
+    version: {{ impi_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ impi_buildnum|int + impi_dstbuildnum|int }}  # [linux or win]
+    build:
+      detect_binary_files_with_prefix: false
+      run_exports:
+        - {{ pin_subpackage('impi_rt', min_pin="x.x.x", max_pin="x.x.x") }}
+    requirements:
+      run:
+        - {{ pin_subpackage('impi_rt', exact=True) }}
+    about:
+      home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
+      summary: Devel package for building against Intel® MPI libraries
+      license: LicenseRef-IntelSimplifiedSoftwareOct2022
+      license_family: Proprietary
+      license_file:
+         - impi-devel/info/licenses/license.txt
+         - impi-devel/info/licenses/tpp.txt
+      description: |
+        Intel® MPI Library is a multifabric message-passing library that implements the open 
+        source MPICH specification. Use the library to create, maintain, and test advanced, 
+        complex applications that perform better on HPC clusters based on Intel® and 
+        compatible processors.
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.
+      doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
+    test:
+      requires:
+        - {{ compiler('c') }}  # [linux]
+      files:
+        - tests/src/mpi_hello.c
+      commands:
+        - ls -A $PREFIX/bin/*  # [linux]
+        - test -f $PREFIX/bin/mpicc  # [linux]
+        - I_MPI_CC=$CC mpicc tests/src/mpi_hello.c -o mpi_hello  # [linux]
+        - I_MPI_FABRICS=shm mpiexec -n 2 ./mpi_hello  # [linux]
+        - test -f $PREFIX/bin/mpifc  # [linux]
+        - test -f $PREFIX/bin/mpicxx  # [linux]
+        - test -f $PREFIX/include/mpi.h  # [linux]
+        - if not exist %LIBRARY_BIN%\\mpicc.bat exit 1  # [win]
+        - if not exist %LIBRARY_BIN%\\mpicl.bat exit 1  # [win]
+        - if not exist %LIBRARY_BIN%\\mpifc.bat exit 1  # [win]
+        - if not exist %LIBRARY_BIN%\\mpicxx.bat exit 1  # [win]
+        - if not exist %LIBRARY_INC%\\mpi.h exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\impi.lib exit 1  # [win]
+        # Test for Fortran support files  # [win]
+        - if not exist %LIBRARY_INC%\\mpif.h exit 1  # [win]
+        - if not exist %LIBRARY_INC%\\mpiof.h exit 1  # [win]
+        - if not exist %LIBRARY_INC%\\mpi\\mpi.mod exit 1  # [win]
+        - if not exist %LIBRARY_INC%\\mpi\\mpi_f08.mod exit 1  # [win]
+
+  - name: onedpl-devel
+    version: {{ onedpl_version }}
+    script: repack.sh   # [linux]
+    script: repack.bat  # [win]
+    number: {{ onedpl_buildnum|int + dstbuildnum|int }}  # [linux or win]
+    about:
+      home: https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/dpc-library.html
+      summary: Intel® oneAPI DPC++ Library
+      license: Apache-2.0
+      license_file:
+         - onedpl-devel/share/licensing/dpl/license.txt
+         - onedpl-devel/share/licensing/dpl/third-party-programs.txt
+      description: |
+        The Intel® oneAPI DPC++ Library (oneDPL) is a companion to the
+        Intel® oneAPI DPC++/C++ Compiler and provides an alternative for C++ 
+        developers who create heterogeneous applications and solutions. Its APIs
+        are based on familiar standards—C++ STL, Parallel STL (PSTL),
+        Boost.Compute, and SYCL*—to maximize productivity and performance across
+        CPUs, GPUs, and FPGAs.
+        This package is a repackaged set of binaries obtained directly from Intel's conda channel.
+      doc_url: https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/dpc-library.html
+    test:
+      requires:
+        - {{ compiler('cxx') }}  # [linux]
+        - tbb-devel  # [linux]
+      files:
+        - tests/src/onedpl_reduce.cpp
+      commands:
+        - ls -A $PREFIX/include/oneapi/*  # [linux]
+        - $CXX -std=c++17 tests/src/onedpl_reduce.cpp -I$PREFIX/include -L$PREFIX/lib -Wl,-rpath,$PREFIX/lib -ltbb -o onedpl_reduce  # [linux]
+        - ./onedpl_reduce  # [linux]
+        - test -f $PREFIX/include/oneapi/dpl/cmath  # [linux]
+        - test -f $PREFIX/lib/cmake/oneDPL/oneDPLConfig.cmake  # [linux]
+        - test -f $PREFIX/lib/pkgconfig/dpl.pc  # [linux]
+        - if not exist %LIBRARY_INC%\\oneapi\\dpl\\cmath exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\cmake\\oneDPL\\oneDPLConfig.cmake exit 1  # [win]
+        - if not exist %LIBRARY_LIB%\\pkgconfig\\dpl.pc exit 1  # [win]
+# please the linter
+about:
+  home: https://github.com/conda-forge/intel_repack-feedstock
+  license: LicenseRef-IntelSimplifiedSoftwareOct2022
+  summary: 'Repackaged Intel libraries'
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - ekomarova
+    - beckermr
+    - napetrov
+    - xaleryb
+    - jharlow-intel
+    - david-cortes-intel
+    - ZzEeKkAa

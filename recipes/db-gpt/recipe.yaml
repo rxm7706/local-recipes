@@ -1,0 +1,538 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.8.3"
+
+recipe:
+  name: dbgpt-split
+  version: ${{ version }}
+
+source:
+  url: https://github.com/eosphoros-ai/DB-GPT/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 98dc6cda3dfaf40e573f7c8e26b316b6e394b95208b811990752a48c424a17c4
+  patches:
+    # Loosens packages/dbgpt-client/pyproject.toml's sqlalchemy>=2.0.25,<2.0.29
+    # cap to <2.1 to match the loosened dbgpt-client run: dep below (G26:
+    # pip_check reads the WHEEL's dist-info METADATA, which still bakes in
+    # upstream's cap unless the source pyproject is patched too).
+    - patches/0001-loosen-dbgpt-core-numpy-cap.patch
+    - patches/0002-loosen-dbgpt-ext-onnxruntime-cap.patch
+    - patches/0003-loosen-dbgpt-client-sqlalchemy-cap.patch
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: dbgpt
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: |
+        ${{ PYTHON }} -c "import pathlib; p=pathlib.Path('packages/dbgpt-core/pyproject.toml'); p.write_text(p.read_text().replace('==', '>='))"
+        ${{ PYTHON }} -m pip install ./packages/dbgpt-core --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - aiohttp >=3.8.4
+        - apscheduler >=3.10,<4
+        - chardet >=5.1.0
+        - importlib-resources >=5.12.0
+        - cachetools
+        - pydantic >=2.6.0
+        - typeguard
+        - snowflake-id
+        - typing_inspect
+        - tomli >=2.2.1
+    tests:
+      - python:
+          imports:
+            - dbgpt
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-ext
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: |
+        ${{ PYTHON }} -c "import pathlib; p=pathlib.Path('packages/dbgpt-ext/pyproject.toml'); p.write_text(p.read_text().replace('==', '>='))"
+        ${{ PYTHON }} -m pip install ./packages/dbgpt-ext --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - pymysql
+        # bs4 is an under-declared hard import in dbgpt_ext.rag
+        - beautifulsoup4
+    tests:
+      - python:
+          imports:
+            - dbgpt_ext
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-serve
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-serve --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt-ext', lower_bound='x.x.x', upper_bound='x.x.x') }}
+    tests:
+      - python:
+          imports:
+            - dbgpt_serve
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-cli
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - prettytable
+        - click
+        - psutil >=5.9.4
+        - colorama >=0.4.6
+        - tomlkit
+        - rich
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-client
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-client --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-ext', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-cli', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - shortuuid
+        - sqlalchemy >=2.0.25,<2.1  # TODO: tighten if upstream re-caps
+        - msgpack-python
+        - cloudpickle
+        - httpx
+        - fastapi >=0.100.0,<0.113.0
+        - tenacity <=8.3.0
+    tests:
+      - python:
+          imports:
+            - dbgpt_client
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+      - python:
+          imports:
+            - dbgpt_client
+          pip_check: true
+          python_version:
+            - 3.14.*
+      - script:
+          - python -c "import sqlalchemy as sa; ver = sa.__version__; parts = tuple(int(x) for x in ver.split('.')[:3]); assert parts >= (2, 0, 25), f'need sqlalchemy >=2.0.25, got {ver}'; import dbgpt_client; print('dbgpt_client + sqlalchemy', ver, 'OK')"
+
+  - package:
+      name: dbgpt-sandbox
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-sandbox --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - psutil >=5.9.0
+        - colorama >=0.4.4
+        - docker-py >=6.0.0
+        - fastapi >=0.68.0
+        - uvicorn >=0.15.0
+        - pydantic >=1.8.0
+        - python-multipart >=0.0.5
+        - selenium >=4.0.0
+        - typing_extensions >=4.0.0
+    tests:
+      - python:
+          imports:
+            - dbgpt_sandbox
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-acc-auto
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-accelerator/dbgpt-acc-auto --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+    tests:
+      - python:
+          imports:
+            - dbgpt_acc_auto
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-acc-flash-attn
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-accelerator/dbgpt-acc-flash-attn --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+    tests:
+      - python:
+          imports:
+            - dbgpt_acc_flash_attn
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-proxy-openai
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - openai >=1.59.6
+        - tiktoken >=0.8.0
+        - socksio
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-proxy-tongyi
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - dashscope
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-ext-rag
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt-ext', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - spacy >=3.7
+        - markdown
+        - python-pptx
+        - python-docx
+        - olefile
+        - pypdf
+        - pdfplumber
+        - onnxruntime >=1.14.1
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-ext-chromadb
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt-ext', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - chromadb >=0.4.22
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-agent
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - termcolor
+        - pandas >=2.2.3
+        - numpy >=1.21.0
+        - auto-gpt-plugin-template >=0.0.3
+        - mcp >=1.4.1
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-framework
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - jinja2
+        - coloredlogs
+        - seaborn
+        - gtts >=2.3.1
+        - jsonschema
+        - python-jsonpath
+        - tokenizers >=0.14
+        - alembic >=1.12.0
+        - openpyxl >=3.1.2
+        - xlrd >=2.0.1
+        - gitpython
+        - python-graphviz
+        - cryptography
+        - pympler
+        - python-duckdb
+        - duckdb-engine >=0.9.1
+        - schedule
+        - sqlparse >=0.4.4
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-code
+      version: ${{ version }}
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - pyzmq
+        - lyric-py >=0.1.7
+        - lyric-py-worker >=0.1.7
+        - lyric-js-worker >=0.1.7
+        - lyric-component-ts-transpiling >=0.1.7
+    tests:
+      - python:
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: dbgpt-app
+      version: ${{ version }}
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install ./packages/dbgpt-app --no-deps --no-build-isolation -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage('dbgpt', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-ext', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-serve', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-client', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-sandbox', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-acc-auto', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-proxy-openai', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-proxy-tongyi', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-ext-rag', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-ext-chromadb', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-agent', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-framework', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        - ${{ pin_subpackage('dbgpt-code', lower_bound='x.x.x', upper_bound='x.x.x') }}
+        # direct deps from dbgpt-app's own pyproject.toml
+        - aiofiles
+        - httpx >=0.24.0  # tighter pin than dbgpt-client's unversioned httpx
+        - pyparsing
+    tests:
+      - python:
+          imports:
+            - dbgpt_app
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+about:
+  homepage: https://github.com/eosphoros-ai/DB-GPT
+  repository: https://github.com/eosphoros-ai/DB-GPT
+  documentation: http://docs.dbgpt.cn/docs/overview
+  license: MIT
+  license_file: LICENSE
+  summary: An open-source AI native data app development framework with AWEL and agents (DB-GPT)
+
+extra:
+  feedstock-name: db-gpt
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: db-gpt
+  cfe-upstream-registry: github
+  cfe-upstream-name: eosphoros-ai/DB-GPT
+  cfe-purls:
+    - pkg:conda/dbgpt@${{ version }}?channel=conda-forge
+    - pkg:github/eosphoros-ai/DB-GPT@v${{ version }}
+  cfe-upstream-repo: https://github.com/eosphoros-ai/DB-GPT
+  cfe-upstream-homepage: https://github.com/eosphoros-ai/DB-GPT
+  cfe-import-names: [dbgpt, dbgpt_ext, dbgpt_serve, dbgpt_client, dbgpt_sandbox, dbgpt_acc_auto, dbgpt_acc_flash_attn, dbgpt_app]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/db-gpt-feedstock
+  cfe-forge-recipe-updates-needed: []
+  cfe-forge-blocker-list: []
+  cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33883
+  cfe-last-checked: 2026-10-10T12:50:00Z
+  cfe-generated-by-version: 8.62.0
+  cfe-generated-at-datetime: 2026-07-01T08:34:44Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-14T08:38:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#   Recipe body is a verbatim MIRROR of conda-forge/db-gpt-feedstock (dbgpt-split,
+#   16 outputs at v0.8.2 build 2, 2026-10-10 live read). Staged-recipes #33883
+#   merged 2026-07-16; feedstock PRs #4–#6 landed sqlalchemy and py314 loosenings.
+# extra:
+#   recipe-maintainers: rxm7706, pb01ka (superset of deployed feedstock, G53).
+# cfe-submission-pr:
+#   historical pointer at staged-recipes #33883 (submission of record).
+#
+# story-13.2 (2026-09-02): loosened dbgpt-client's sqlalchemy
+# >=2.0.25,<2.0.29 -> >=2.0.25,<2.1 (spec: spec-13-2-dbgpt-client-sqlalchemy-
+# cap-admits-python-3-14.md) — the old cap has no cp314 sqlalchemy build and
+# blocks dbgpt-app (the platform's DB-GPT sidecar). Added patches/0003-loosen-
+# dbgpt-client-sqlalchemy-cap.patch (G26 METADATA alignment), build.number 0->1,
+# a py3.14 pip_check block, and a script test proving sqlalchemy >=2.0.25 on
+# py3.14. Feedstock PR #4 (conda-forge/db-gpt-feedstock).
+#
+# 2026-09-03 (py3.14 unblock, numpy + onnxruntime): resynced this mirror to the
+# LIVE feedstock at cfa8ae5 (PR #5 "py314" merged 2026-09-02: v0.8.1 -> 0.8.2,
+# python >=3.11 on every output) and pruned the local-only patches 0001/0002
+# (the feedstock loosens `==` pins in-build via a python replace instead).
+# Then loosened the two remaining caps that have no cp314 conda-forge build:
+#   dbgpt-agent   run: numpy >=1.21.0,<2.0.0      -> numpy >=1.21.0
+#                 (numpy 1.x stops at py3.12; 1.26.4 is the last 1.x)
+#   dbgpt-ext-rag run: onnxruntime >=1.14.1,<=1.18.1 -> onnxruntime >=1.14.1
+#                 (the first onnxruntime with a cp314 build is 1.28.0)
+# Both caps originate in upstream extras -- dbgpt-core's [agent] extra and
+# dbgpt-ext's [storage_chromadb] extra -- so the WHEEL METADATA is loosened
+# too via source patches 0001/0002 (G26 alignment; same mechanism as the
+# feedstock's own patch 0003 for the sqlalchemy cap). Upstream's comment on
+# the numpy cap ("numpy should less than 2.0.0") gives no reason; pandas
+# >=2.2.3 supports numpy 2, and the dbgpt-app "*" test leg (py3.14, numpy 2.x,
+# onnxruntime 1.28) is the runtime check. build.number 1->2.
+# source:
+#   patches: 0001 numpy cap (dbgpt-core), 0002 onnxruntime cap (dbgpt-ext)
+# run (dbgpt-agent):
+#   numpy >=1.21.0        # was <2.0.0; no numpy 1.x cp314 build exists
+# run (dbgpt-ext-rag):
+#   onnxruntime >=1.14.1  # was <=1.18.1; first cp314 onnxruntime is 1.28.0
+####

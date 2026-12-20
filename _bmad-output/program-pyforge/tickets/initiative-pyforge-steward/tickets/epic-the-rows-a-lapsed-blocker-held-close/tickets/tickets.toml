@@ -1,0 +1,133 @@
+# One [[entry]] per `### Story 136.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's last two modules derive the station-packages directory from the root layout"
+description = "`five_tier.py` and `preflight_suite_reduction.py` to read the station-packages directory from `root_layout.STATION_PACKAGES_DIR`"
+verify = "`LAYOUT_EXCEPTIONS` is empty, `test_portability.py` passes, every path the two modules returned before is the same path, and no steward module but `root_layout.py` joins those three segments"
+covers = ["STEWRD-CAP-182"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-1-steward-s-last-two-modules-derive-the-station-packages-directory-from-the-root-layout"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Three steward package-data files cite today's capability ids"
+description = "the sprint-ledger-query schema, the measure catalog and the estate catalog to cite the station Spec's ids"
+verify = "no file under the steward package cites `spec-sprint-ledger-query-module`, `spec-build-league-scorecard` or `spec-self-hosted-bmad-marketplace` as a live id, the three files cite spec-pyforge-steward:CAP-148, CAP-45 and CAP-117, and a test fails when one of them cites an absorbed Spec again"
+covers = ["STEWRD-CAP-179"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-2-three-steward-package-data-files-cite-today-s-capability-ids"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The host's ingest imports steward's transport by its public name"
+description = "the pipeline to import `default_transport`, and the diff guard to admit an edit of a carved-out file that shrinks the breach"
+verify = "the pipeline imports the public name, every one of the 20 guards passes on this branch, a test shows the guard still reds a changed `src/platform` file outside the four that imports `pyforge`, and the allowlist is written in one place two tests read"
+covers = ["STEWRD-CAP-182"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-3-the-host-s-ingest-imports-steward-s-transport-by-its-public-name"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The eight station personas cite their requirements and capabilities in qualified form"
+description = "each requirement and capability id the persona cites to name the chain it belongs to"
+verify = "no persona `SKILL.md` or `customize.toml` cites one of the four ids bare, every persona contract test passes, and a test fails when a persona cites one bare again"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-4-the-eight-station-personas-cite-their-requirements-and-capabilities-in-qualified-form"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Story lines in steward's epics cite today's capability ids"
+description = "each Story line in steward's `epics.md` to cite the station Spec's id"
+verify = "no Story FR/AD line cites an absorbed steward Spec's capability as a live id, every re-keyed id is a capability `spec-pyforge-steward` defines, and the lines left unresolved are counted by kind in the story's change log"
+covers = ["STEWRD-CAP-179"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-5-story-lines-in-steward-s-epics-cite-today-s-capability-ids"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The tests that ran in no CI job run in one"
+description = "steward's two share-tree tests and scribe's five skipped tests to run in a CI job whose environment holds what they need"
+verify = "the two share-tree tests pass in a job on `pyforge-guild`, the five scribe tests pass in the job on `pyforge-foundry-full`, each locally through its pixi task, and no CI job, ci-surfaces row, budget or dependency is added"
+covers = ["STEWRD-CAP-175", "SCRIBE-CAP-26", "STEWRD-CAP-166"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-6-the-tests-that-ran-in-no-ci-job-run-in-one"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Each sharded suite splits by recorded durations"
+description = "each sharded test job to split its tests by how long they take"
+verify = "`tests/durations/` holds a non-empty durations file for every `--durations-path` the workflow names, and a test fails when the workflow names one that is missing or empty"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-7-each-sharded-suite-splits-by-recorded-durations"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The seven atlas gate tasks run in atlas's own environment"
+description = "`dashboard-dryrun`, `dashboard-serve`, `vizro-ai-dryrun`, `publish`, `publish-range`, `wasm-build` and `wasm-smoke` to run in `-e pyforge-atlas`"
+verify = "each moved task resolves and runs in `-e pyforge-atlas`, is no longer defined under `feature.local-recipes`, and `gate-contract.md`'s table and its meta-test agree with `pixi.toml`"
+covers = ["STEWRD-CAP-5", "ATLAS-CAP-50", "ATLAS-CAP-69"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-8-the-seven-atlas-gate-tasks-run-in-atlas-s-own-environment"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The two named-test steps have a local preflight lane"
+description = "the two steps Story 136.6 added to the lint-types job to run as lanes of `pr-preflight`"
+verify = "a full-scope `pr-preflight` lists and runs `steward-share-tree-test` in `pyforge-guild` and `scribe-plane-and-portal-test` in `pyforge-foundry-full`, and `pixi run --dry-run -e pyforge-guild pr-preflight-lanes` resolves every task"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-9-the-two-named-test-steps-have-a-local-preflight-lane"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Six station skills and their briefs cite the persona ids in qualified form"
+description = "the atlas, doctor, herald, marshal, scribe and warden skill briefs and compiled skills to cite the host's requirements and the strategy's capabilities by their qualified ids"
+verify = "no active compiled skill or brief of the six stations cites one of the four ids bare, every `[MANUAL]` block is byte-identical to its earlier text, each `active` link serves the rebuilt version, and no other skill directory changes"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-10-six-station-skills-and-their-briefs-cite-the-persona-ids-in-qualified-form"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The Story lines the page did not resolve name their capabilities"
+description = "each Story line Story 136.5 left to name the capability the Story realizes, where the Story's own record shows it"
+verify = "every id written is a capability its Spec defines whose intent the Story's work matches, Stories 12.9 and 59.2 cite today's ids or record why not, and the lines still without a resolvable capability are counted by reason in the story's change log"
+covers = ["STEWRD-CAP-179"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "136-11-the-story-lines-the-page-did-not-resolve-name-their-capabilities"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.1.0"
+
+package:
+  name: pybind11
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pybind11/pybind11-${{ version }}.tar.gz
+  sha256: a1cc06b524ab3edca51f8ad3895f9c4fa20b8b19283173dff4ae781449dc9639
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - scikit-build-core >=0.11.2
+    - cmake
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pybind11
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pybind/pybind11
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Seamless operability between C++11 and Python
+  description: |
+    Seamless operability between C++11 and Python
+  documentation: https://pybind11.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - ax3l
+    - SylvainCorlay
+    - wjakob
+    - henryiii
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pybind11
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pybind11
+  cfe-purls:
+    - pkg:conda/pybind11@${{ version }}?channel=conda-forge
+    - pkg:pypi/pybind11@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pybind/pybind11
+  cfe-import-names: [pybind11]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pybind11-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T03:25:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:25:56Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:22:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

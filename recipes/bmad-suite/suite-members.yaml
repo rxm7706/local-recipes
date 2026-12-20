@@ -1,0 +1,108 @@
+# Canonical bmad-suite population — single source for:
+#   - recipes/bmad-suite/recipe.yaml run requirements (active members only)
+#   - pyforge-doctor bmad_method suite watched set (Story 19.1 — all members w/ recipes)
+#   - steward suite pipeline-truth cross-check
+#
+# Active members match PrivateChannel + install-matrix.md (6 products since the move to
+# BMAD v7, steward Story 164.6, 2026-12-11: seven members left the active set; 13 before;
+# 2026-09-05: bmad-method-wds-expansion retired -> deprecated, bmad-eval-quality joined).
+# Deprecated members: local recipes kept in-repo but removed from the channel /
+# metapackage (parked or superseded). They stay listed here for drift/catalog
+# completeness — never written into recipe.yaml run deps.
+#
+# Retired without a local recipe (historical only — do not re-add without recipe):
+#   - bmad-story-automator — upstream retired for bmad-loop; recipe deleted 2026-08-21
+
+members:
+  # --- Active PrivateChannel (included in bmad-suite metapackage) ---
+  - name: bmad-method
+    description: '"Build More Architect Dreams" - Agile Ai Driven Development — Turn an idea or change request into working software without giving up the thinking.'
+    urls:
+      - https://github.com/bmad-code-org/BMAD-METHOD
+      - https://bmadcode.com/
+      - https://docs.bmad-method.org/
+  - name: bmad-loop
+    description: Deterministic ralph-loop orchestrator that drives the BMAD implementation phase unattended.
+    urls:
+      - https://github.com/bmad-code-org/bmad-loop
+      - https://github.com/bmad-code-org/bmad-loop#readme
+  - name: bmad-method-test-architecture-enterprise
+    description: TEA (Murat) — risk-based test strategy, test automation and release-gate decisions.
+    urls:
+      - https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+      - https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
+  - name: bmad-module-skill-forge
+    description: Turns code and docs into instructions AI agents can actually follow (Quick/Forge/Forge+/Deep tiers).
+    urls:
+      - https://github.com/armelhbobdad/bmad-module-skill-forge
+  - name: bmad-eval-quality
+    description: Compiles, seals, preflights and scores Behavioral Evaluation Contracts via a clean-vs-planted-defect twin run.
+    urls:
+      - https://github.com/bmad-code-org/bmad-eval-quality
+    notes: eval-quality CLI (compile/seal/preflight/score); tag-sourced since 1.3.0 (2026-09-09 — left the 0.2.0.dev0 commit pin per CFE G109) — Dream docs/dreams/bmad-eval-quality.md, Story 45.1
+  - name: bmad-manticore
+    description: AI video-production pipeline packaged as an installable BMad module (15 mc-* skills).
+    urls:
+      - https://github.com/bmad-code-org/bmad-manticore
+
+  # --- Deprecated / removed from PrivateChannel (manifest only, not metapackage) ---
+  # Left the active set at the move to BMAD v7 (steward Story 164.6, 2026-12-11):
+  - name: bmad-builder
+    deprecated: true
+    description: BMad Core expansion module for creating, sharing and discovering AI modules and agents.
+    urls:
+      - https://github.com/bmad-code-org/bmad-builder
+      - https://bmad-builder-docs.bmad-method.org
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (aq), 'All four leave (Recommended)'; archived upstream, Toolsmith takes its place inside BMAD-METHOD and comes from the Skills CLI lock. Recipe kept"
+  - name: bmad-creative-intelligence-suite
+    deprecated: true
+    description: Creative agent suite for innovation, design thinking, storytelling and presentations.
+    urls:
+      - https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
+      - http://cis-docs.bmad-method.org
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (aq), 'All four leave (Recommended)'; Creative takes its place inside BMAD-METHOD and comes from the Skills CLI lock. Recipe kept"
+  - name: bmad-utility-skills
+    deprecated: true
+    description: Utility skills for BMad Method contributors — PR review, triage, changelog, root-cause analysis.
+    urls:
+      - https://github.com/bmad-code-org/bmad-utility-skills
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (ar), 'Leave the suite (Recommended)'; the ten upstream utility skills stay installed from the committed Skills CLI lock (Story 164.1), beside the estate's own bmad-os-docs-audit, so the package would be a second copy. Recipe kept"
+  - name: bmad-labs-skills
+    deprecated: true
+    description: Community BMAD skills marketplace for Claude Code (22 general-purpose skills).
+    urls:
+      - https://github.com/bmad-labs/skills
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (ar), 'Leave the suite (Recommended)'; the four consented labs skills stay installed from the committed Skills CLI lock (Story 164.1), so the package would be a second copy. Recipe kept"
+  - name: bmad-module-template
+    deprecated: true
+    description: Scaffolding template for authoring a new installable BMad Method module.
+    urls:
+      - https://github.com/bmad-code-org/bmad-module-template
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): the second 2026-12-06 Dream entry's ruling (b) removes the module template. Recipe kept"
+  - name: bmad-dashboard
+    deprecated: true
+    description: VS Code extension giving BMad Method V6 projects a live project dashboard.
+    urls:
+      - https://github.com/bmad-code-org/bmad-method-ui
+      - https://github.com/bmad-code-org/bmad-method-ui#readme
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): the second 2026-12-06 Dream entry's ruling (b) removes the dashboard; a VS Code extension for BMad Method V6 projects. Recipe kept; the opt-in bmad-ui pixi environment still installs it"
+  - name: mybmad-dashboard
+    deprecated: true
+    description: Self-hosted web dashboard for BMad Method V6 projects (linux/osx per upstream).
+    urls:
+      - https://github.com/bmad-code-org/bmad-method-ui
+      - https://github.com/bmad-code-org/bmad-method-ui/tree/main/web
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (aq), 'All four leave (Recommended)'; a dashboard for BMad Method V6 projects. Recipe kept; the opt-in bmad-ui pixi environment still installs it"
+  # Retired before the move:
+  - name: bmad-method-wds-expansion
+    deprecated: true
+    notes: upstream deprecated (bmad-modules.yaml deprecated=true; folded into bmm as the bmad-ux skill) — retired from the metapackage 2026-09-05, recipe kept for catalog completeness
+  - name: bmad-autopilot
+    deprecated: true
+    notes: community precursor loop; unix-only; parked — superseded by bmad-loop
+  - name: bmad-dashboard-extension
+    deprecated: true
+    notes: elvince VS Code extension fork; parked — superseded by bmad-dashboard (method-ui)
+  - name: bmalph
+    deprecated: true
+    notes: Ralph-loop CLI; parked on channel — superseded by bmad-loop for BMAD orchestration

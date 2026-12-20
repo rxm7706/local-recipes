@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 78.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A landing unions append-only memlogs instead of refusing"
+description = "a landing whose only conflicts are appended memlog entries to heal itself"
+verify = "each memlog resolves to `main`'s frontmatter and body followed by the branch's new entries in their order,"
+covers = ["MARSHL-CAP-283", "MARSHL-REQ-230"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "78-1-a-landing-unions-append-only-memlogs-instead-of-refusing"

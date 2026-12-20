@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "13.0.1"
+
+package:
+  name: wcmatch
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/wcmatch/wcmatch-${{ version }}.tar.gz
+  sha256: 66f772f5cc9d493c0444bd347cfae85dc4254742a45823d65e29f9c1ee201cf7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=0.21.1
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - bracex >=3.0
+tests:
+  - python:
+      imports:
+        - wcmatch
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+
+about:
+  summary: Wildcard/glob file name matcher.
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/facelessuser/wcmatch
+
+extra:
+  recipe-maintainers:
+    - asford
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wcmatch
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wcmatch
+  cfe-purls:
+    - pkg:conda/wcmatch@${{ version }}?channel=conda-forge
+    - pkg:pypi/wcmatch@${{ version }}
+  cfe-upstream-repo: https://github.com/facelessuser/wcmatch
+  cfe-upstream-homepage: https://github.com/facelessuser/wcmatch
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wcmatch-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:02:46Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:02:50Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 11.0.1 -> 13.0.1; maintainers added: rxm7706
+####

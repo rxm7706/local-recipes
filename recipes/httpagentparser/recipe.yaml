@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: httpagentparser
+  version: "1.8.2"
+  sha256: 77e1d03fb40f1c34afa2d210ed7667dddb5b601efa154513cd08713d17a3aa6c
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+
+build:
+  number: 0
+  noarch: python
+  script: python setup.py install --single-version-externally-managed --record record.txt
+
+requirements:
+  build:
+    - python
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - httpagentparser
+      pip_check: false
+
+about:
+  license: MIT
+  summary: Extracts OS Browser etc information from http user agent string
+  # license_file: LICENSE.txt  # https://github.com/shon/httpagentparser/pull/76
+  homepage: http://shon.github.com/httpagentparser
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: httpagentparser
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: httpagentparser
+  cfe-purls:
+    - pkg:conda/httpagentparser@${{ version }}?channel=conda-forge
+    - pkg:pypi/httpagentparser@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://shon.github.com/httpagentparser
+  cfe-import-names: [httpagentparser]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

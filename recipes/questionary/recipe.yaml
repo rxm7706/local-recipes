@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: questionary
+  version: "2.1.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3d7e980292bb0107abaa79c68dd3eee3c561b83a0f89ae482860b181c8bd412d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry >=1.0.5
+  run:
+    - python >=${{ python_min }}
+    - prompt_toolkit >=2.0,<4.0
+
+tests:
+  - python:
+      imports:
+        - questionary
+        - questionary.prompts
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Python library to build pretty command line prompts.
+  description: Easy to use multi-select lists, confirmations, free text prompts...
+  homepage: https://github.com/tmbo/questionary
+  repository: https://github.com/tmbo/questionary
+  documentation: https://github.com/tmbo/questionary#documentation
+
+extra:
+  recipe-maintainers:
+    - apeltzer
+    - ewels
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: questionary
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: questionary
+  cfe-purls:
+    - pkg:conda/questionary@${{ version }}?channel=conda-forge
+    - pkg:pypi/questionary@${{ version }}
+  cfe-upstream-repo: https://github.com/tmbo/questionary
+  cfe-upstream-homepage: https://github.com/tmbo/questionary
+  cfe-import-names: [questionary, questionary.prompts]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/questionary-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:16:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

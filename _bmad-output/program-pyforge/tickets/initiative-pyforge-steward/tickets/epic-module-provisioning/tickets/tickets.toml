@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`provision --module <name>`"
+description = "the"
+verify = "the"
+covers = ["STEWRD-CAP-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-provision-module-name"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`provision --list-modules`"
+description = "each supported module is"
+verify = "each supported module is"
+covers = ["STEWRD-CAP-19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-2-provision-list-modules"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Partial install is a named failure"
+description = "the result is a named failure — never counted as provisioned, never silent."
+verify = "the result is a named failure — never counted as provisioned, never silent."
+covers = ["STEWRD-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-3-partial-install-is-a-named-failure"

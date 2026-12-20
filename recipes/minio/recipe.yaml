@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: minio
+  version: "7.2.20"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/minio/minio-${{ version }}.tar.gz
+  sha256: 95898b7a023fbbfde375985aa77e2cd6a0762268db79cf886f002a9ea8e68598
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - typing_extensions
+    - python >=${{ python_min }}
+    - certifi
+    - urllib3
+    - argon2-cffi
+    - pycryptodome
+
+tests:
+  - python:
+      imports:
+        - minio
+        - minio.api
+        - minio.helpers
+        - minio.error
+        - minio.sse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: MinIO Python Library for Amazon S3 Compatible Cloud Storage for Python
+  description: |
+    The MinIO Python Client SDK provides simple APIs to access any Amazon S3
+    compatible object storage server.
+  homepage: https://github.com/minio/minio-py
+  repository: https://github.com/minio/minio-py
+  documentation: https://docs.min.io/docs/python-client-api-reference
+
+extra:
+  recipe-maintainers:
+    - guzman-raphael
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: minio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: minio
+  cfe-upstream-homepage: https://github.com/minio/minio-py
+  cfe-import-names: [minio, minio.api, minio.helpers, minio.error, minio.sse]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/minio-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T22:13:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.9.6"
+
+package:
+  name: pyinotify
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/p/pyinotify/pyinotify-${{ version }}.tar.gz
+  sha256: 9c998a5d7606ca835065cdabc013ae6c66eb9ea76a00a1e3bc6e0cfe2b4f71f4
+
+build:
+  number: 1007
+  skip: not linux
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+    - if: match(python, "==3.12")
+      then: pyasyncore
+
+tests:
+  - python:
+      imports:
+        - pyinotify
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Monitoring filesystems events with inotify on Linux. http://github.com/seb-m/pyinotify/wiki
+  homepage: http://github.com/seb-m/pyinotify
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyinotify
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyinotify
+  cfe-purls:
+    - pkg:conda/pyinotify@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyinotify@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/seb-m/pyinotify
+  cfe-import-names: [pyinotify]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

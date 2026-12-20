@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.15.0"
+
+package:
+  name: statsmodels
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/a8/1f/a3cbf6ed7cf6286afec694bfef561f3e51483197716717fb8476f1f0c50e/statsmodels-0.15.0.tar.gz
+  sha256: 5d257fe58d0772bc46a557880ca78e2a8e07fec7bfd9d11074aef8e33e1aecbc
+
+build:
+  number: 0
+  skip: python_impl == "pypy"
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.0.10,<4
+    - if: build_platform != target_platform
+      then: numpy
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - setuptools-scm
+    - meson-python
+    - python
+    - pip
+    - setuptools
+    - cython >=3.0.10,<4
+    # Do not add any constraint on numpy here to use global pinning
+    - numpy
+    - scipy >=1.13.0
+    - pandas >=1.4
+    - patsy >=0.5.6
+    - setuptools_scm >=8.0.0,<9
+  run:
+    - formulaic
+    - numpy <3,>=1.22.3
+    - python
+    - scipy !=1.9.2,>=1.8
+    - pandas !=2.1.0,>=1.4
+    - patsy >=0.5.6
+    - packaging >=21.3
+
+tests:
+  - python:
+      imports:
+        - statsmodels
+      pip_check: true
+
+about:
+  license: BSD-3-Clause
+  license_file: INSTALL.txt
+  summary: Statistical computations and models for use with SciPy
+  homepage: https://www.statsmodels.org
+  repository: https://github.com/statsmodels/statsmodels
+  documentation: https://www.statsmodels.org/stable/
+
+extra:
+  recipe-maintainers:
+    - tomaugspurger
+    - croth1
+    - ocefpaf
+    - bashtage
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: statsmodels
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: statsmodels
+  cfe-purls:
+    - pkg:conda/statsmodels@${{ version }}?channel=conda-forge
+    - pkg:pypi/statsmodels@${{ version }}
+  cfe-upstream-repo: https://github.com/statsmodels/statsmodels
+  cfe-upstream-homepage: https://www.statsmodels.org
+  cfe-import-names: [statsmodels]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/statsmodels-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:37:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

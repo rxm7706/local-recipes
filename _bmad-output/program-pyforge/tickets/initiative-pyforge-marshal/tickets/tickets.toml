@@ -1,0 +1,993 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-provisioned-verified-loop-homes"
+title = "Provisioned, verified loop homes"
+description = "Goal: the operator can stand up an isolated loop home for any project in one idempotent command — with policy composed and inspectable, adapter configs seeded, preflight run, and isolation from every other home provable."
+covers = ["MARSHL-CAP-8", "MARSHL-REQ-84", "MARSHL-REQ-86", "MARSHL-REQ-56", "MARSHL-REQ-78", "MARSHL-REQ-79", "MARSHL-REQ-82", "MARSHL-REQ-83", "MARSHL-REQ-80", "MARSHL-REQ-1", "MARSHL-REQ-2", "MARSHL-REQ-3", "MARSHL-REQ-4", "MARSHL-REQ-8", "MARSHL-REQ-5", "MARSHL-REQ-7", "MARSHL-REQ-76", "MARSHL-REQ-6", "MARSHL-REQ-85", "MARSHL-REQ-30", "MARSHL-REQ-28", "MARSHL-REQ-81"]
+
+[[epic]]
+id = 6
+slug = "epic-portability-proven"
+title = "Portability proven"
+description = "Goal: the operator can run the method on an agent other than the default, and hold a dated artifact that says so."
+covers = ["MARSHL-REQ-77", "MARSHL-REQ-80", "MARSHL-REQ-70", "MARSHL-REQ-71", "MARSHL-REQ-72", "MARSHL-REQ-73", "MARSHL-REQ-74", "MARSHL-REQ-75", "MARSHL-REQ-87", "MARSHL-REQ-5", "MARSHL-REQ-78"]
+after = [{ epic = 1, needs = "1.3, 1.7, 1.1" }]
+
+[[epic]]
+id = 3
+slug = "epic-supervised-unattended-runs"
+title = "Supervised unattended runs"
+description = "Reopened 2026-08-09 for S-3.9 + S-3.10."
+covers = ["MARSHL-REQ-18", "MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9", "MARSHL-REQ-11", "MARSHL-REQ-12", "MARSHL-REQ-13", "MARSHL-REQ-14", "MARSHL-REQ-15", "MARSHL-REQ-16", "MARSHL-REQ-17", "MARSHL-REQ-19", "MARSHL-REQ-20", "MARSHL-REQ-21", "MARSHL-REQ-32", "MARSHL-REQ-33", "MARSHL-REQ-34", "MARSHL-CAP-20", "MARSHL-CAP-89", "MARSHL-CAP-90", "MARSHL-CAP-123", "MARSHL-CAP-124", "MARSHL-CAP-125"]
+after = [{ epic = 1, needs = "1.1, 1.5, 1.7, 1.3" }, { epic = 6, needs = "6.1, 6.8" }]
+
+[[epic]]
+id = 2
+slug = "epic-gates-you-can-run"
+title = "Gates you can run"
+description = "Goal: the gate stops being a configuration line inside somebody else's orchestrator and becomes a first-class object a human or CI can invoke."
+covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44", "MARSHL-REQ-49", "MARSHL-REQ-45", "MARSHL-REQ-46", "MARSHL-REQ-47", "MARSHL-REQ-48", "MARSHL-REQ-51", "MARSHL-REQ-35", "MARSHL-CAP-99"]
+after = [{ epic = 1, needs = "1.1, 1.3, 1.2" }, { epic = 3, needs = "3.2" }]
+
+[[epic]]
+id = 4
+slug = "epic-landing-with-a-durable-paper-trail"
+title = "Landing with a durable paper trail"
+description = "Goal: the operator can close a wave in one command and the paper trail survives by construction."
+covers = ["MARSHL-REQ-54", "MARSHL-REQ-55", "MARSHL-REQ-6", "MARSHL-REQ-50", "MARSHL-REQ-56", "MARSHL-REQ-52", "MARSHL-REQ-53", "MARSHL-REQ-59", "MARSHL-REQ-57", "MARSHL-REQ-58", "MARSHL-REQ-60", "MARSHL-REQ-61", "MARSHL-REQ-62", "MARSHL-REQ-22", "MARSHL-REQ-23", "MARSHL-REQ-25", "MARSHL-REQ-26", "MARSHL-REQ-27", "MARSHL-CAP-9", "MARSHL-CAP-91", "MARSHL-CAP-92", "MARSHL-CAP-209", "MARSHL-CAP-211"]
+after = [{ epic = 1, needs = "1.8, 1.2, 1.3" }, { epic = 2, needs = "2.3" }, { epic = 3, needs = "3.2, 3.8" }]
+
+[[epic]]
+id = 5
+slug = "epic-fleet-visibility"
+title = "Fleet visibility"
+description = "Goal: with many loop homes live, the operator gets one view derived from ledgers rather than assembled by hand — and is told, rather than left to discover, where the ledger and git disagree."
+covers = ["MARSHL-REQ-63", "MARSHL-REQ-64", "MARSHL-REQ-65", "MARSHL-REQ-66", "MARSHL-REQ-67", "MARSHL-REQ-68", "MARSHL-REQ-69", "MARSHL-REQ-29", "MARSHL-REQ-31", "MARSHL-REQ-36", "MARSHL-REQ-37", "MARSHL-REQ-196", "MARSHL-CAP-96", "MARSHL-CAP-113", "MARSHL-CAP-114", "MARSHL-CAP-143", "MARSHL-CAP-205", "MARSHL-CAP-207", "MARSHL-CAP-212", "MARSHL-CAP-214", "MARSHL-CAP-215"]
+after = [{ epic = 1, needs = "1.6, 1.3" }, { epic = 3, needs = "3.2, 3.8" }, { epic = 4, needs = "4.5, 4.1" }]
+
+[[epic]]
+id = 14
+slug = "epic-the-shared-floor-pyforge-core"
+title = "The shared floor — pyforge-core"
+description = "Goal: FR-157..FR-163 (`spec-pyforge-core`): the five primitives written 3-20× across eight stations become one enforced leaf."
+covers = ["MARSHL-REQ-179", "MARSHL-REQ-180", "MARSHL-REQ-181", "MARSHL-REQ-182", "MARSHL-REQ-183", "MARSHL-REQ-184", "MARSHL-REQ-185", "CORE-CAP-2", "CORE-CAP-3", "CORE-CAP-4"]
+
+[[epic]]
+id = 7
+slug = "epic-foundation-the-write-guard"
+title = "Foundation & the Write Guard"
+description = "Goal: The seed module tree (inside `pyforge-marshal`), the exit-code taxonomy, the single write primitive with its never-write guard, the manifest schema and loader, the actual V1 model manifest, and the Copier fit spike."
+covers = ["MARSHL-REQ-148", "MARSHL-REQ-140", "MARSHL-REQ-88", "MARSHL-REQ-93", "MARSHL-REQ-142", "MARSHL-CAP-18", "MARSHL-REQ-141"]
+after = [{ epic = 14, needs = "14.3, 14.2" }]
+
+[[epic]]
+id = 8
+slug = "epic-the-managed-region-engine"
+title = "The Managed-Region Engine"
+description = "Goal: The one genuinely bespoke algorithm in the product — marker-delimited spans inside repo-owned files."
+covers = ["MARSHL-REQ-130", "MARSHL-REQ-132", "MARSHL-REQ-133", "MARSHL-REQ-134"]
+after = [{ epic = 7, needs = "7.4, 7.3" }]
+
+[[epic]]
+id = 9
+slug = "epic-detect-plan"
+title = "Detect & Plan"
+description = "Goal: The pure, side-effect-free half of the pipeline — walk a repo, classify every artifact, hash what is managed, and emit a reviewable plan."
+covers = ["MARSHL-REQ-103", "MARSHL-REQ-91"]
+after = [{ epic = 7, needs = "7.2, 7.4, 7.5" }, { epic = 8, needs = "8.2" }]
+
+[[epic]]
+id = 10
+slug = "epic-materialize-the-core-verbs"
+title = "Materialize & the Core Verbs"
+description = "Goal: Add writes."
+covers = ["MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109", "MARSHL-REQ-110", "MARSHL-REQ-111", "MARSHL-REQ-112", "MARSHL-REQ-113", "MARSHL-REQ-114", "MARSHL-REQ-115", "MARSHL-REQ-101", "MARSHL-REQ-102", "MARSHL-REQ-103", "MARSHL-REQ-104", "MARSHL-REQ-105", "MARSHL-REQ-106", "MARSHL-REQ-100", "MARSHL-REQ-94", "MARSHL-REQ-95", "MARSHL-REQ-96", "MARSHL-REQ-97", "MARSHL-REQ-98", "MARSHL-REQ-99"]
+after = [{ epic = 7, needs = "7.6, 7.3" }, { epic = 8, needs = "8.3, 8.4" }, { epic = 9, needs = "9.6, 9.3, 9.1" }]
+
+[[epic]]
+id = 11
+slug = "epic-derive-migrate-update"
+title = "Derive, Migrate & Update"
+description = "Goal: The generated class and the upgrade path — the reason the whole architecture exists."
+covers = ["MARSHL-REQ-136", "MARSHL-REQ-137", "MARSHL-REQ-138", "MARSHL-REQ-139", "MARSHL-REQ-116", "MARSHL-REQ-120", "MARSHL-REQ-121", "MARSHL-REQ-122", "MARSHL-REQ-123", "MARSHL-REQ-117", "MARSHL-REQ-147", "MARSHL-REQ-149"]
+after = [{ epic = 7, needs = "7.5, 7.4" }, { epic = 8, needs = "8.4, 8.3" }, { epic = 10, needs = "10.3, 10.2, 10.5" }]
+
+[[epic]]
+id = 12
+slug = "epic-packaging-oracle-hardening"
+title = "Packaging, Oracle & Hardening"
+description = "Goal: Ship it, and prove the claims that distinguish Genesis from every comparable tool — the empty-plan oracle, zero egress, the write guard, and the pattern invariants as executable tests."
+covers = ["MARSHL-REQ-144", "MARSHL-REQ-145", "MARSHL-REQ-146", "MARSHL-REQ-148"]
+after = [{ epic = 7, needs = "7.1" }, { epic = 10, needs = "10.6, 10.7, 10.5, 10.3" }, { epic = 11, needs = "11.6, 11.1, 11.2, 11.4" }]
+
+[[epic]]
+id = 13
+slug = "epic-surface-drift-reconciliation-a-gate-that-can-be"
+title = "Surface drift reconciliation — a gate that can be cleared, a signal that can be trusted"
+description = "Goal: Repair the instrument Marshal already owns."
+covers = ["MARSHL-REQ-186", "MARSHL-REQ-189", "MARSHL-REQ-187", "MARSHL-REQ-188", "MARSHL-REQ-190", "MARSHL-REQ-191", "MARSHL-REQ-24", "MARSHL-CAP-235", "MARSHL-CAP-238", "MARSHL-CAP-236", "MARSHL-CAP-237", "MARSHL-CAP-239", "MARSHL-CAP-240", "MARSHL-CAP-241"]
+
+[[epic]]
+id = 15
+slug = "epic-fleet-operations-run-themselves"
+title = "Fleet operations run themselves"
+description = "Goal: FR-133..FR-139: the two hand-run rituals this audit performed repeatedly — loop-home refresh and ledger promotion — become checked machinery."
+covers = ["MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156", "MARSHL-REQ-157", "MARSHL-CAP-231", "MARSHL-CAP-232", "MARSHL-REQ-158", "MARSHL-REQ-159", "MARSHL-REQ-160", "MARSHL-REQ-161"]
+
+[[epic]]
+id = 16
+slug = "epic-the-board-derives-truth"
+title = "The board derives truth"
+description = "Goal: FR-140..FR-143: the dashboard's path plumbing stops being hand-glued."
+covers = ["MARSHL-CAP-82", "MARSHL-REQ-162", "MARSHL-REQ-163", "MARSHL-REQ-164", "MARSHL-REQ-165"]
+
+[[epic]]
+id = 17
+slug = "epic-instruments-verified-chains-regenerable"
+title = "Instruments verified, chains regenerable"
+description = "Goal: FR-144..FR-152 (FR-148..152 = the FIRST decomposition of `spec-fleet-chain-completeness`, realized here as the `marshal chain` slice — Stories 17.3/17.4; completed by FR-192/Epic 21's `marshal planning` slice."
+covers = ["MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168", "MARSHL-REQ-169", "MARSHL-REQ-172", "MARSHL-REQ-174", "MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-173"]
+
+[[epic]]
+id = 18
+slug = "epic-the-governed-tool-surface"
+title = "The governed tool surface"
+description = "Goal: FR-153..FR-156 (`spec-agent-tool-surface`): every factory capability reachable through one governed, typed surface."
+covers = ["MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-REQ-175", "MARSHL-REQ-176", "MARSHL-CAP-23", "MARSHL-CAP-24", "MARSHL-REQ-177", "MARSHL-REQ-178"]
+
+[[epic]]
+id = 19
+slug = "epic-the-testing-charter-enforced"
+title = "The testing charter, enforced"
+description = "Goal: FR-129..FR-132 (+FR-130's kit): the fleet's test architecture becomes generated, current, and gated."
+covers = ["MARSHL-REQ-151", "MARSHL-REQ-154", "MARSHL-REQ-152", "MARSHL-REQ-153", "MARSHL-REQ-193", "TEST-CAP-5", "TEST-CAP-3", "TEST-CAP-4"]
+after = [{ epic = 14, needs = "14.1" }]
+
+[[epic]]
+id = 20
+slug = "epic-the-loop-cannot-lose-work-and-a-landing-is-alway"
+title = "The loop cannot lose work, and a landing is always recognizable"
+description = "Goal: FR-188..FR-191: the 2026-08-14 audit's four undecomposed marshal Specs become checked machinery."
+covers = ["MARSHL-CAP-50", "MARSHL-REQ-38", "MARSHL-CAP-51", "MARSHL-CAP-52", "MARSHL-REQ-39", "MARSHL-CAP-61", "MARSHL-CAP-62", "MARSHL-CAP-63", "MARSHL-CAP-75", "MARSHL-REQ-40", "MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-CAP-126", "MARSHL-REQ-41", "MARSHL-CAP-127", "MARSHL-CAP-128", "MARSHL-CAP-129"]
+
+[[epic]]
+id = 21
+slug = "epic-the-planning-chain-regenerates-itself-and-audits"
+title = "The planning chain regenerates itself, and audits whether it's coherent"
+description = "Goal: FR-192 (the second, full decomposition — completes FR-148..152's Epic 17 `marshal chain` slice as the `marshal planning` verb group; overlap resolved 2026-08-27, PRD § 18.1 — each id keeps its shipped owner, no renumber): decomposes `spec-fleet-chain-completeness`'s CAP-1..5 (found undecomposed beyond Epic 17's slice, 2026-08-15 fleet-wide decomposition audit)."
+covers = ["MARSHL-REQ-192"]
+after = [{ epic = 17, needs = "17.3" }]
+
+[[epic]]
+id = 22
+slug = "epic-single-story-dispatch-is-a-marshal-verb-not-a-se"
+title = "Single-story dispatch is a marshal verb, not a session's discipline"
+description = "Goal: FR-193 (sole assignment of this id as of 2026-08-27 — the former Story 19.4 double-cite is re-anchored to FR-132, PRD § 18.1): decomposes `spec-marshal-single-story-dispatch`'s CAP-1..8 (Spec landed 2026-08-21 from `docs/dreams/marshal-single-story-dispatch.md`; the 2026-08-21 pass covered CAP-1..6 — CAP-7 decomposed 2026-08-27 as Story 22.7, CAP-8 added and decomposed 2026-08-27 as Story 22.8 after the live cursor-auth dispatch failure)."
+covers = ["MARSHL-CAP-137", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-170", "MARSHL-CAP-275", "MARSHL-CAP-286", "MARSHL-REQ-193", "MARSHL-CAP-164", "MARSHL-CAP-168", "MARSHL-REQ-233", "MARSHL-REQ-221"]
+
+[[epic]]
+id = 23
+slug = "epic-velocity-captures-hand-driven-work"
+title = "Velocity captures hand-driven work"
+description = "Goal: FR-194: decomposes `spec-dashboard-velocity-captures-hand-driven-work`'s CAP-1..3 (Spec landed 2026-08-21 from `docs/dreams/dashboard-velocity-captures-hand-driven-work.md`; `signal-inventory.md` is part of the contract)."
+covers = ["MARSHL-REQ-194", "MARSHL-CAP-85", "MARSHL-CAP-86"]
+
+[[epic]]
+id = 24
+slug = "epic-liveness-is-one-command"
+title = "Liveness is one command"
+description = "Goal: FR-195: decomposes `spec-bmad-loop-liveness-footgun`'s CAP-1..3 (Spec landed 2026-08-21 from `docs/dreams/bmad-loop-liveness-footgun.md`; `convergence.md` is part of the contract — it catalogs what adjacent shipped machinery already covers, so nothing here re-mints Story 5.8's fallback, `loop_stall_check`, or supervised-run detection)."
+covers = ["MARSHL-CAP-64", "MARSHL-REQ-195", "MARSHL-CAP-65", "MARSHL-CAP-66"]
+
+[[epic]]
+id = 25
+slug = "epic-aligned-to-the-installed-bmad-era"
+title = "Aligned to the installed BMAD era"
+description = "Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 from `docs/dreams/bmad-611-era-alignment.md`; `alignment-inventory.md` carries the verified findings each story closes, `horizon-watches.md` the named watch-don't-build triggers)."
+covers = ["MARSHL-CAP-39", "MARSHL-CAP-33", "MARSHL-CAP-34", "MARSHL-CAP-35", "MARSHL-CAP-36", "MARSHL-CAP-38"]
+
+[[epic]]
+id = 26
+slug = "epic-loop-runner-hook-spec"
+title = "Loop/runner hook spec"
+description = "FR-45."
+covers = ["MARSHL-REQ-74"]
+
+[[epic]]
+id = 27
+slug = "epic-marshal-owns-its-skill-persona-and-one-portal-jo"
+title = "Marshal owns its skill, persona, and one portal job"
+description = "Does not copy Canopy 18–30."
+covers = ["MARSHL-REQ-64", "MARSHL-REQ-65", "MARSHL-REQ-10"]
+after = [{ epic = 26, needs = "26.1" }]
+
+[[epic]]
+id = 28
+slug = "epic-token-economy-the-loop-reads-less-says-less-and"
+title = "Token economy — the loop reads less, says less, and re-learns nothing"
+description = "Decomposes `spec-marshal-token-economy` (CAP-1..CAP-17; CAP-11/CAP-12 added 2026-08-30 from the operator's model/cost catalog — Stories 28.10/28.11; CAP-14/CAP-15 added 2026-08-31 from a live dispatch-ordering/retry incident — Stories 28.12/28.13; CAP-16/ CAP-17 added 2026-08-31 from the same incident's landing — Stories 28.14/28.15; Dream: `docs/dreams/marshal-token-economy.md` + `docs/dreams/marshal-dependency-aware-dispatch.md`)."
+covers = ["MARSHL-CAP-175", "MARSHL-CAP-176", "MARSHL-CAP-177", "MARSHL-CAP-180", "MARSHL-CAP-182", "MARSHL-CAP-181", "MARSHL-CAP-183", "MARSHL-CAP-186", "MARSHL-CAP-184", "MARSHL-CAP-185", "MARSHL-CAP-188", "MARSHL-CAP-198", "MARSHL-CAP-199", "MARSHL-CAP-200", "MARSHL-CAP-148", "MARSHL-CAP-149", "MARSHL-CAP-150", "MARSHL-CAP-151", "MARSHL-CAP-135", "MARSHL-CAP-136", "MARSHL-CAP-138", "MARSHL-CAP-139", "MARSHL-CAP-140"]
+
+[[epic]]
+id = 29
+slug = "epic-a-harness-halt-of-done-ends-the-session-not-the"
+title = "A harness halt of `done` ends the session, not the review"
+description = "Heading added 2026-09-14, retroactively."
+covers = ["MARSHL-REQ-193"]
+
+[[epic]]
+id = 30
+slug = "epic-aligned-to-bmad-6-12-the-second-era-round"
+title = "Aligned to BMAD 6.12 — the second era round"
+description = "Goal: decomposes `spec-bmad-611-era-alignment` CAP-8..11 — the 6.12 round minted 2026-09-05 from § *The 6.12.0 era shift* of `docs/dreams/bmad-611-era-alignment.md` (`alignment-inventory.md` rows #9–#14 carry the evidence each story closes; `horizon-watches.md` records the re-verdicted watches)."
+covers = ["MARSHL-CAP-40", "MARSHL-CAP-43", "MARSHL-CAP-44"]
+
+[[epic]]
+id = 31
+slug = "epic-tea-replaces-the-generator-and-marshal-s-own-est"
+title = "TEA replaces the generator, and marshal's own estate is cutover-ready"
+description = "Goal: the marshal-side half of `spec-bmad-suite-lifecycle` — TEA's workflows produce every station's test architecture and `tea-test-review` becomes a review lens (CAP-4; era-alignment CAP-13, the retired \"TEA is optional\" non-goal), the seven in-place-edited installer-owned files are governed (CAP-9 P13), loop-home readiness is defined for the cutover flip (CAP-9 G10), and two adopted skills get their marshal routing (CAP-3)."
+covers = ["MARSHL-CAP-45"]
+
+[[epic]]
+id = 32
+slug = "epic-the-operating-model-matches-its-own-instruments"
+title = "The operating model matches its own instruments"
+description = "Goal: `spec-fleet-consistency-standard` CAP-1..CAP-6 — the standard that defines the Dream-to-Code model is BMAD 6.12-accurate and derives what it can (CAP-1), the fleet speaks one test-suite vocabulary (CAP-2), no artifact survives that the toolchain no longer produces (CAP-3), dated artifacts are machine-classifiable (CAP-4), every package's declared Python floor is the floor its environment installs (CAP-5), and a detector fails when a governance document references something that no longer exists (CAP-6)."
+covers = ["MARSHL-CAP-107", "MARSHL-CAP-111", "MARSHL-CAP-110", "MARSHL-CAP-109", "MARSHL-CAP-108", "TEST-CAP-4"]
+
+[[epic]]
+id = 33
+slug = "epic-token-economy-in-effect"
+title = "Token economy in effect"
+description = "Goal: turn on what Epic 28 built, and everything of the same shape beside it."
+covers = ["MARSHL-CAP-79", "MARSHL-CAP-87", "MARSHL-CAP-180", "MARSHL-CAP-182", "MARSHL-CAP-175", "MARSHL-CAP-176", "MARSHL-CAP-220", "MARSHL-CAP-221", "MARSHL-CAP-222", "MARSHL-CAP-223", "MARSHL-REQ-35", "MARSHL-CAP-19", "MARSHL-REQ-80", "MARSHL-CAP-50", "MARSHL-CAP-51", "MARSHL-CAP-52", "MARSHL-CAP-61", "MARSHL-CAP-62", "MARSHL-CAP-75", "MARSHL-CAP-76", "MARSHL-CAP-224", "MARSHL-CAP-225", "MARSHL-CAP-227", "MARSHL-CAP-228", "MARSHL-CAP-226", "MARSHL-CAP-78"]
+
+[[epic]]
+id = 34
+slug = "epic-launch-environment-integrity-no-silent-success-f"
+title = "Launch-environment integrity — no silent-success failure and no orphaned worktree"
+description = "Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory spin`'s missing station-in-flight guard)."
+covers = []
+
+[[epic]]
+id = 35
+slug = "epic-the-templated-merge-subject-shape-never-masquera"
+title = "The templated merge-subject shape never masquerades as a same-numbered story from another project"
+description = "Goal: close the sibling gap `docs/dreams/marshal-land-cross-project-story-key-collision.md`'s own 2026-09-09 fix deliberately left open — `pyforge.core.landing_evidence."
+covers = []
+
+[[epic]]
+id = 36
+slug = "epic-the-library-catalog-can-t-see-a-station-s-own-bu"
+title = "The library catalog can't see a station's own build manifest"
+description = "Goal: close `docs/dreams/library-catalog-manifest-sync.md` — every `pyforge-*` station has a second dependency manifest (its own `src/shared/packages/pyforge-<station>/pixi.toml` `[package.run-dependencies]` table, the one `pixi-build-python` actually builds the station's conda package from) that root `pixi.toml`, `docs/reference/library-llms-full.md`, and `scripts/llms_full_check.py` were all blind to, since all three only ever read root `pixi.toml`."
+covers = []
+
+[[epic]]
+id = 37
+slug = "epic-the-chain-audited-against-the-code"
+title = "The chain audited against the code (spec-artifact-chain-reconciliation CAP-1..8)"
+description = "Retroactive."
+covers = ["MARSHL-CAP-25", "MARSHL-CAP-26", "MARSHL-CAP-28", "MARSHL-CAP-29", "MARSHL-CAP-27", "MARSHL-CAP-32", "MARSHL-CAP-30", "MARSHL-CAP-31"]
+
+[[epic]]
+id = 38
+slug = "epic-bmad-loop-cannot-dispatch-a-story-whose-dependen"
+title = "bmad-loop cannot dispatch a story whose dependency is still ahead of it (spec-bmad-loop-forward-dependency-blindness CAP-1..4)"
+description = "Retroactive."
+covers = ["MARSHL-CAP-53", "MARSHL-CAP-54", "MARSHL-CAP-55", "MARSHL-CAP-56"]
+
+[[epic]]
+id = 39
+slug = "epic-marshal-status-recovers-from-a-poisoned-harness"
+title = "`marshal status` recovers from a poisoned harness run id (spec-marshal-status-harness-run-id-poisoning CAP-1..2)"
+description = "Retroactive."
+covers = ["MARSHL-CAP-171", "MARSHL-CAP-172"]
+
+[[epic]]
+id = 40
+slug = "epic-the-genesis-installer-name-retires-completely"
+title = "The genesis-installer name retires completely (spec-genesis-installer-name-retirement CAP-1..8)"
+description = "Retroactive."
+covers = ["MARSHL-CAP-115", "MARSHL-CAP-122", "MARSHL-CAP-116", "MARSHL-CAP-117", "MARSHL-CAP-118", "MARSHL-CAP-119", "MARSHL-CAP-120", "MARSHL-CAP-121"]
+
+[[epic]]
+id = 41
+slug = "epic-every-planning-tree-tells-the-truth-about-itself"
+title = "Every planning tree tells the truth about itself (spec-bmad-output-hygiene CAP-1..12)"
+description = "Retroactive, and closing a hole the Spec opened deliberately."
+covers = ["MARSHL-CAP-67", "MARSHL-CAP-68", "MARSHL-CAP-71", "MARSHL-CAP-69", "MARSHL-CAP-70", "MARSHL-CAP-72", "MARSHL-CAP-73", "MARSHL-CAP-74"]
+
+[[epic]]
+id = 42
+slug = "epic-spec-surface-tolerates-governed-overlap"
+title = "spec-surface tolerates governed overlap (spec-surface-overlap-tolerance CAP-1..2)"
+description = "Goal: `spec-surface-check`'s DRIFT half stops flagging a file whose co-governing spec already reconciled it cleanly."
+covers = ["MARSHL-CAP-242", "MARSHL-CAP-243"]
+
+[[epic]]
+id = 43
+slug = "epic-the-citation-detector-shows-everything-it-knows"
+title = "The citation detector shows everything it knows (spec-fleet-consistency-standard CAP-6, fix)"
+description = "Minted 2026-09-14 from `DW-AD-CITATION-2026-09-14-2` — a fix on the CAP-6 detector Epic 32 shipped."
+covers = []
+after = [{ epic = 32, needs = "32.6" }]
+
+[[epic]]
+id = 44
+slug = "epic-the-operator-stops-re-pasting-the-status-prompt"
+title = "The operator stops re-pasting the status prompt — marshal watches its own runs (spec-marshal-run-watch CAP-1..5)"
+description = "Minted 2026-09-15 from `docs/dreams/marshal-run-watch.md`."
+covers = ["MARSHL-CAP-156", "MARSHL-CAP-158"]
+
+[[epic]]
+id = 45
+slug = "epic-bmad-from-inside-cursor-s-own-chat"
+title = "BMAD from inside Cursor's own chat (spec-bmad-cursor-interactive-routing CAP-2..4)"
+description = "Minted 2026-09-15 from `docs/dreams/bmad-cursor-interactive-routing.md` after CAP-1 ran in Cursor Agent interactive chat and passed."
+covers = ["MARSHL-CAP-47", "MARSHL-CAP-48"]
+
+[[epic]]
+id = 46
+slug = "epic-the-session-path-one-substrate-silent-saves-ever"
+title = "The session path — one substrate, silent saves, every harness (spec-marshal-token-economy CAP-19..24)"
+description = "Minted 2026-09-16 from the operator-ruled token-savings consolidation: the five token-savings Dreams folded into `docs/dreams/marshal-token-economy.md`, and the day-old session-path seed Spec folded into `spec-marshal-token-economy` as CAP-19..CAP-24 (no satellite Specs — one Dream, one Spec)."
+covers = ["MARSHL-CAP-262", "MARSHL-CAP-263", "MARSHL-CAP-194", "MARSHL-CAP-195", "MARSHL-CAP-196", "MARSHL-CAP-197"]
+
+[[epic]]
+id = 47
+slug = "epic-the-review-bot-remembers-the-correction-you-gave"
+title = "The review bot remembers the correction you gave two weeks ago (spec-marshal-recall-in-the-loop CAP-1..4)"
+description = "Minted 2026-09-18 from `spec-marshal-recall-in-the-loop` (`fold-exemption: cross-station-seam` — sits at the marshal loop-orchestration / scribe memory-ownership seam by design, mirroring `spec-pyforge-core`'s own precedent; not folded into this station's own `spec-pyforge-marshal` chain)."
+covers = []
+
+[[epic]]
+id = 50
+slug = "epic-the-landing-self-drives-what-the-first-autonomou"
+title = "The landing self-drives — what the first autonomous drain still needed a human for (spec-pyforge-marshal CAP-244..248)"
+description = "Minted 2026-09-18 from the station Dream's same-day Realization-log entry (`docs/dreams/pyforge-marshal.md`, Dream-append-first per `one-chain-per-station`)."
+covers = ["MARSHL-CAP-244", "MARSHL-CAP-245", "MARSHL-CAP-246", "MARSHL-CAP-247", "MARSHL-CAP-248", "MARSHL-CAP-78", "MARSHL-CAP-173", "MARSHL-REQ-197", "MARSHL-REQ-198", "MARSHL-REQ-199", "MARSHL-REQ-200"]
+
+[[epic]]
+id = 51
+slug = "epic-the-landing-self-drives-second-round-what-the-se"
+title = "The landing self-drives, second round — what the second autonomous drain still needed a human for (spec-pyforge-marshal CAP-249..256)"
+description = "Minted 2026-09-19 from the station Dream's \"2026-09-18 (later)\" Realization-log entry (`docs/dreams/pyforge-marshal.md`, Dream-append-first per `one-chain-per-station`)."
+covers = ["MARSHL-CAP-249", "MARSHL-CAP-250", "MARSHL-CAP-251", "MARSHL-CAP-252", "MARSHL-CAP-253", "MARSHL-CAP-254", "MARSHL-CAP-255", "MARSHL-CAP-256", "MARSHL-CAP-257", "MARSHL-CAP-258", "MARSHL-CAP-259", "MARSHL-CAP-260", "MARSHL-REQ-201", "MARSHL-REQ-202", "MARSHL-REQ-205", "MARSHL-REQ-207", "MARSHL-REQ-208"]
+
+[[epic]]
+id = 52
+slug = "epic-the-shared-floor-is-enforced-where-the-build-hap"
+title = "The shared floor is enforced where the build happens (spec-pyforge-core CAP-8..9)"
+description = "Minted 2026-09-19 from the marshal Dream's \"2026-09-18 (later)\" item (8) — routed to `spec-pyforge-core` (hosted here, as Epic 14 was; its own Dream is archived into the marshal Dream)."
+covers = ["CORE-CAP-6", "CORE-CAP-9", "CORE-CAP-8", "MARSHL-REQ-209"]
+
+[[epic]]
+id = 53
+slug = "epic-the-dispatch-landing-pays-its-own-surface-tax"
+title = "The dispatch landing pays its own surface tax (spec-pyforge-marshal CAP-261)"
+description = "Minted 2026-09-20 (morning) from the station Dream's entry of the same name (operator ruling 08:40Z after seven autonomous landings in twelve hours each left `main` red on `spec-surface` until a human named the paths — \"we need a permanent fix, it's causing churn and rerun\")."
+covers = ["MARSHL-CAP-261", "MARSHL-CAP-264"]
+
+[[epic]]
+id = 54
+slug = "epic-the-hand-ledger-sync-repairs-its-own-feed-drift"
+title = "The hand ledger sync repairs its own feed drift (spec-pyforge-marshal CAP-265)"
+description = "Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each needed the identical manual `--repair-feed` + hand-promote + separate PR dance because `sprint-ledger-sync`'s regression guard refused a promotion over unrelated stale feed keys (13 and 14, respectively)."
+covers = ["MARSHL-CAP-265", "MARSHL-REQ-211"]
+
+[[epic]]
+id = 55
+slug = "epic-wire-and-structure-graph-roll-out-fleet-wide-fin"
+title = "Wire and structure-graph roll out fleet-wide, finishing 28.32's deferred scope (token-economy CAP-3)"
+description = "Minted 2026-09-24 from the station Dream's token-economy sub-thread, 2026-09-24 entry."
+covers = ["MARSHL-CAP-176"]
+after = [{ epic = 28, needs = "28.31, 28.33" }]
+
+[[epic]]
+id = 56
+slug = "epic-a-landing-refusal-outlives-the-landing-status-re"
+title = "A landing refusal outlives the landing — status reports it superseded (spec-pyforge-marshal CAP-266)"
+description = "Minted 2026-09-27 from the station Dream's entry of the same name: the 2026-09-25..27 fleet pictures kept `landing refused -- MRS-DISP-020` in ATTENTION for doctor 30.3 (PR #1585) and marshal 46.6 (PR #1597) after both PRs had merged by another route, both refused head SHAs were ancestors of `origin/main`, and both keys read `done` in their tracked ledgers (`DW-marshal-disp020-stale-refusal-2026-09-25`)."
+covers = ["MARSHL-CAP-266", "MARSHL-REQ-212"]
+
+[[epic]]
+id = 57
+slug = "epic-a-loop-home-refresh-does-not-pay-a-preflight-for"
+title = "A loop-home refresh does not pay a preflight for `main`'s own commits (spec-pyforge-marshal CAP-267)"
+description = "Minted 2026-09-27 from the station Dream's entry of the same name: `marshal refresh` fast-forwarded eight `loop/<slug>` homes to `origin/main` and each push ran the repo's ~10-minute pre-push preflight (steward CAP-154)."
+covers = ["MARSHL-CAP-267", "MARSHL-REQ-213"]
+
+[[epic]]
+id = 58
+slug = "epic-the-landing-heal-sees-the-conflicts-it-was-built"
+title = "The landing heal sees the conflicts it was built to heal (spec-pyforge-marshal CAP-268)"
+description = "Minted 2026-09-27 (evening) from the station Dream's entry of the same name: Story 28.20's heal has never seen a conflict, because `merge_tree_conflict_paths` parsed a `Merge conflict in <path>` line the legacy three-arg `git merge-tree` never prints."
+covers = ["MARSHL-CAP-268", "MARSHL-REQ-214"]
+
+[[epic]]
+id = 59
+slug = "epic-the-ledger-union-heal-merges-the-base-so-the-mer"
+title = "The ledger union heal merges the base, so the merge it retries is clean (spec-pyforge-marshal CAP-269)"
+description = "Minted 2026-09-27 (evening) from the follow-up on the station Dream's (evening) entry, raised by Story 58.1's review: with conflicts visible, the union heal was reachable and fell short — a single-parent union commit clears a same-row status conflict but not adjacent added rows, and it was pushed regardless."
+covers = ["MARSHL-CAP-269", "MARSHL-REQ-215"]
+after = [{ epic = 58, needs = "58.1" }]
+
+[[epic]]
+id = 60
+slug = "epic-marshal-names-the-remote-s-branch-never-a-name-s"
+title = "Marshal names the remote's branch, never a name something local can wear (spec-pyforge-marshal CAP-270)"
+description = "Minted 2026-09-27 (night) from the station Dream's entry of the same name: Stories 57.1 and 59.1 each closed the short-name shadowing trap in one place; a sweep and two reviews found ten more, one of them a push."
+covers = ["MARSHL-CAP-270", "MARSHL-REQ-216"]
+
+[[epic]]
+id = 61
+slug = "epic-marshal-names-its-own-branches-too-never-a-name"
+title = "Marshal names its own branches too, never a name a tag can wear (spec-pyforge-marshal CAP-271)"
+description = "Minted 2026-09-27 (late) from the station Dream's entry of the same name: Story 60.1's second review found that a tag named `main` stands in for the local branch `main`, and marshal still hands git its local branches by short name."
+covers = ["MARSHL-CAP-271", "MARSHL-REQ-217"]
+
+[[epic]]
+id = 62
+slug = "epic-the-shared-test-kit-s-branch-guards-diff-against"
+title = "The shared test kit's branch guards diff against the remote (spec-pyforge-marshal CAP-272)"
+description = "Minted 2026-09-27 (late) from the station Dream's entry of the same name: doctor Story 31.1's review found that `pyforge-testing-kit` — seeded by marshal, imported by every station's \"this branch does not add X\" meta tests — defaults its branch guards to the short name `origin/main` (`DW-marshal-testing-kit-short-origin-main-2026-09-27`)."
+covers = ["MARSHL-CAP-272", "MARSHL-REQ-218"]
+
+[[epic]]
+id = 63
+slug = "epic-the-station-tests-lane-picks-suites-from-the-rem"
+title = "The station-tests lane picks suites from the remote-tracking ref (spec-pyforge-core CAP-10)"
+description = "Minted 2026-09-27 (night) from the marshal Dream's entry of the same name (`spec-pyforge-core` is hosted here, as Epics 14 and 52 were; its own Dream is archived into the marshal Dream)."
+covers = ["CORE-CAP-10"]
+
+[[epic]]
+id = 64
+slug = "epic-a-dispatch-carries-its-own-scope-never-the-share"
+title = "A dispatch carries its own scope, never the shared marker (spec-pyforge-marshal CAP-273)"
+description = "Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed under the bmad-switch-scope-enforcement fold: `marshal factory dispatch pyforge-marshal 46.9` was refused `MRS-DISP-041` while pyforge-steward held the primary checkout's shared marker and both links, and on 2026-09-27 the marker still names pyforge-steward — only one station is dispatchable at a time."
+covers = ["MARSHL-CAP-273", "MARSHL-REQ-219", "MARSHL-REQ-40"]
+
+[[epic]]
+id = 65
+slug = "epic-a-drain-can-be-asked-what-it-would-dispatch-befo"
+title = "A drain can be asked what it would dispatch before it launches anything (spec-pyforge-marshal CAP-274)"
+description = "Minted 2026-09-27 (late night) from the station Dream's entry of the same name: reading steward's drain queue by hand found 44.4–44.6 parked only in prose in `epics.md`, 44.4's Deps `done` and its spec without `## Verification`."
+covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
+
+[[epic]]
+id = 66
+slug = "epic-a-follow-up-review-a-landing-recommends-is-carri"
+title = "A follow-up review a landing recommends is carried, never dropped (spec-pyforge-marshal CAP-275)"
+description = "Minted 2026-09-28 from the station Dream's 2026-09-19 (the third drain) entry, item (5)."
+covers = ["MARSHL-CAP-275", "MARSHL-REQ-221"]
+
+[[epic]]
+id = 67
+slug = "epic-a-landed-dispatch-reads-completed-whatever-state"
+title = "A landed dispatch reads completed whatever state the primary checkout is in (spec-pyforge-marshal CAP-276)"
+description = "Minted 2026-09-28 from the station Dream's 2026-09-19 (the third drain) entry, item (2): every successful land read `stopped_externally` / `external-operator-stop`."
+covers = ["MARSHL-CAP-276", "MARSHL-REQ-222"]
+
+[[epic]]
+id = 68
+slug = "epic-a-landing-s-ledger-promotion-reaches-origin-main"
+title = "A landing's ledger promotion reaches origin/main, and a failed one is never silent (spec-pyforge-marshal CAP-277)"
+description = "Minted 2026-09-28 (later) from marshal 64.1's landing, operator direction."
+covers = ["MARSHL-CAP-277", "MARSHL-REQ-223"]
+
+[[epic]]
+id = 69
+slug = "epic-the-switch-script-runs-where-it-is-documented-to"
+title = "The switch script runs where it is documented to run (spec-pyforge-marshal CAP-278)"
+description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name, under the bmad-switch-scope-enforcement fold."
+covers = ["MARSHL-CAP-278", "MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-224"]
+
+[[epic]]
+id = 70
+slug = "epic-seed-check-judges-the-paths-the-manifest-means"
+title = "Seed check judges the paths the manifest means (spec-pyforge-marshal CAP-279)"
+description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name."
+covers = ["MARSHL-CAP-279", "MARSHL-REQ-225"]
+
+[[epic]]
+id = 71
+slug = "epic-the-front-door-names-the-environment-a-roster-st"
+title = "The front door names the environment a roster station runs in (spec-pyforge-core CAP-11)"
+description = "Minted 2026-09-28 (evening) from the marshal Dream's entry of the same name (`spec-pyforge-core` is hosted here, as Epics 14, 52 and 63 were; its own Dream is archived into the marshal Dream)."
+covers = ["CORE-CAP-11", "MARSHL-REQ-226"]
+
+[[epic]]
+id = 72
+slug = "epic-the-dispatch-supervisor-judges-merge-facts-from"
+title = "The dispatch supervisor judges merge facts from origin/main (spec-pyforge-marshal CAP-280)"
+description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name."
+covers = ["MARSHL-CAP-280", "MARSHL-REQ-227"]
+after = [{ epic = 67, needs = "67.1" }]
+
+[[epic]]
+id = 73
+slug = "epic-a-drain-runs-the-follow-up-review-a-landed-story"
+title = "A drain runs the follow-up review a landed story recommended (spec-pyforge-marshal CAP-281)"
+description = "Minted 2026-09-28 (evening) from the station Dream's entry of the same name."
+covers = ["MARSHL-CAP-281", "MARSHL-REQ-228"]
+after = [{ epic = 66, needs = "66.1" }, { epic = 72, needs = "72.1" }]
+
+[[epic]]
+id = 74
+slug = "epic-every-capability-ships-behind-a-flag-the-fixture"
+title = "Every capability ships behind a flag — the fixture, the dispatch refusal and the mandate (spec-feature-flag-governance CAP-4, CAP-3, CAP-6)"
+description = "Minted 2026-09-28 (night) from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (owner Dream `docs/dreams/feature-flag-governance.md`, `owner: guild`), whose *Who does the work* table gives Marshal three of its seven CAPs: CAP-4, because the testing kit is Marshal's cross-station seam (`spec-pyforge-testing-charter`, `fold-exemption: cross-station-seam`); CAP-3, because dispatch is Marshal's; CAP-6, because `_bmad/custom/` is where Marshal already carries bmad-build-auto's facts (Story 46.7)."
+covers = ["MARSHL-REQ-152"]
+
+[[epic]]
+id = 75
+slug = "epic-the-console-keeps-archived-dreams-and-their-spec"
+title = "The console keeps archived Dreams and their Spec owners when Dreams move to the archive (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`): archived Dreams leave `docs/dreams/` for `archive/docs/dreams/`, and CHAIN-STANDARD §11 requires every reader that lists Dreams to follow them before the first fold PR moves a file."
+covers = []
+
+[[epic]]
+id = 76
+slug = "epic-the-drift-script-s-legacy-specs-report-retires-w"
+title = "The drift script's legacy --specs report retires with its tier (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-09-29 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`)."
+covers = []
+
+[[epic]]
+id = 77
+slug = "epic-every-dispatch-session-opens-on-the-shared-codeg"
+title = "Every dispatch session opens on the shared codegraph index (spec-pyforge-marshal CAP-282)"
+description = "Minted 2026-09-29 from the station Dream's entry of the same name and the operator's direction of that day: caveman, headroom and codegraph must be installed, working and in use before the next fleet drain."
+covers = ["MARSHL-CAP-282", "MARSHL-REQ-229"]
+
+[[epic]]
+id = 78
+slug = "epic-a-landing-unions-append-only-memlogs-instead-of"
+title = "A landing unions append-only memlogs instead of refusing (spec-pyforge-marshal CAP-283)"
+description = "Minted 2026-09-30 from the station Dream's entry of the same name."
+covers = ["MARSHL-CAP-283", "MARSHL-REQ-230"]
+
+[[epic]]
+id = 79
+slug = "epic-a-landing-leaves-nothing-for-the-operator-to-fin"
+title = "A landing leaves nothing for the operator to finish (spec-pyforge-marshal CAP-229, CAP-277, CAP-261 (a))"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date and the operator's ruling of that date: the deferral burn-down's \"stop the inflow\" changes run before its Phase 2."
+covers = ["MARSHL-CAP-229", "MARSHL-CAP-261", "MARSHL-CAP-277"]
+
+[[epic]]
+id = 80
+slug = "epic-a-dispatch-landing-waits-for-its-pr-s-checks"
+title = "A dispatch landing waits for its PR's checks (spec-pyforge-marshal CAP-284)"
+description = "Minted 2026-10-01 from the station Dream's entry of the same date and the operator's ruling of that date: gate landings before the follow-up review chain runs."
+covers = ["MARSHL-CAP-284", "MARSHL-REQ-231"]
+
+[[epic]]
+id = 81
+slug = "epic-a-drain-says-why-it-dispatched-nothing-and-reads"
+title = "A drain says why it dispatched nothing, and reads a park only where one is written"
+description = "Minted 2026-10-01 (evening) from the station Dream's entry of the same date and the operator's ruling to fix both defects now."
+covers = ["MARSHL-REQ-193"]
+
+[[epic]]
+id = 82
+slug = "epic-phase-2-of-the-deferral-burn-down-marshal-s-crit"
+title = "Phase 2 of the deferral burn-down: marshal's critical and high deferrals"
+description = "Minted 2026-10-02 from the station Dream's entry of the same date and the operator's ruling to start Phase 2 of the deferral burn-down after the inflow wave."
+covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44", "MARSHL-REQ-22", "MARSHL-REQ-23", "MARSHL-REQ-31", "MARSHL-REQ-36", "MARSHL-REQ-37", "MARSHL-REQ-11", "MARSHL-REQ-12", "MARSHL-REQ-13", "MARSHL-REQ-14", "MARSHL-REQ-33", "MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9", "MARSHL-REQ-26", "MARSHL-REQ-6", "MARSHL-REQ-65", "MARSHL-REQ-48", "MARSHL-REQ-105", "MARSHL-REQ-107", "MARSHL-REQ-108", "MARSHL-REQ-109", "MARSHL-REQ-122", "MARSHL-REQ-140", "MARSHL-REQ-88", "MARSHL-REQ-93", "MARSHL-REQ-134"]
+
+[[epic]]
+id = 83
+slug = "epic-phase-2-landing-defects-dispatch-liveness-whole"
+title = "Phase 2 landing defects: dispatch liveness, whole-tree checks, the landing heal and campaign holds"
+description = "Minted 2026-10-02 (night) from the station Dream's entry of the same date, at the operator's request to chain the defects found while landing Phase 2."
+covers = ["MARSHL-CAP-283", "MARSHL-REQ-230"]
+
+[[epic]]
+id = 84
+slug = "epic-every-harness-s-model-list-refreshes-from-its-ow"
+title = "Every harness's model list refreshes from its own live source (spec-pyforge-marshal CAP-285)"
+description = "Minted 2026-10-02 from the station Dream's entry of the same date (night, later), at the operator's request to refresh the model lists for Claude, Cursor, Gemini and Copilot from their live sources."
+covers = ["MARSHL-CAP-285", "MARSHL-REQ-232"]
+
+[[epic]]
+id = 85
+slug = "epic-a-verification-refusal-goes-back-to-the-session"
+title = "A verification refusal goes back to the session that wrote the change (spec-pyforge-marshal CAP-286)"
+description = "Minted 2026-10-03 from the station Dream's entry of that date (evening), at the operator's request after the verification cost analysis: refusals were redone as whole sessions or fixed by hand."
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+
+[[epic]]
+id = 86
+slug = "epic-phase-3-of-the-deferral-burn-down-marshal-s-rule"
+title = "Phase 3 of the deferral burn-down: marshal's ruled fixes"
+description = "Minted 2026-10-03 from the operator's Phase 3 rulings on the deferral burn-down rulings page (27 fix, 33 close, 2 keep across marshal, steward and doctor; this epic carries marshal's 20 fix rulings in seven module bundles, \"group them by module, as Phase 2 did\")."
+covers = []
+after = [{ epic = 70, needs = "70.1" }]
+
+[[epic]]
+id = 87
+slug = "epic-preserved-work-is-a-protected-tag-and-no-cleanup"
+title = "Preserved work is a protected tag, and no cleanup destroys it (spec-pyforge-marshal CAP-287)"
+description = "Minted 2026-10-04 from the station Dream's entry of the same date (later): a hand-rolled cleanup deleted the loop homes, the `loop/*` branches and 41 `attempt-preserve/*` branches that `scripts/worktree_sweep.py` would have kept, because the sweeper does not reach remote branches (Story 87.1, a fix)."
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-68", "MARSHL-REQ-39", "MARSHL-REQ-193", "MARSHL-REQ-60", "MARSHL-REQ-62", "MARSHL-REQ-8", "MARSHL-REQ-26"]
+
+[[epic]]
+id = 88
+slug = "epic-marshal-s-commits-stage-every-tracked-path-they"
+title = "Marshal's commits stage every tracked path they name"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (ignored-directory commit), on the operator's ruling \"Mint both (Recommended)\"."
+covers = ["MARSHL-CAP-4", "MARSHL-REQ-54"]
+
+[[epic]]
+id = 89
+slug = "epic-a-story-lands-only-when-its-spec-says-the-work-i"
+title = "A story lands only when its spec says the work is finished and its review did not fail"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (a failed review landed), on the operator's ruling \"Yes, mint it (Recommended)\"."
+covers = ["MARSHL-CAP-169"]
+
+[[epic]]
+id = 90
+slug = "epic-a-dispatch-run-is-complete-only-when-its-session"
+title = "A dispatch run is complete only when its session has really ended"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (completed while the session ran), on the operator's ruling \"Yes, mint it (Recommended)\"."
+covers = ["MARSHL-CAP-160"]
+
+[[epic]]
+id = 91
+slug = "epic-a-derived-file-lands-only-as-its-generator-wrote"
+title = "A derived file lands only as its generator wrote it"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (a corrupt environment.yaml landed), on the operator's ruling \"yes mint both stories\"."
+covers = ["MARSHL-CAP-170"]
+
+[[epic]]
+id = 92
+slug = "epic-a-dispatch-run-is-live-only-while-its-session-re"
+title = "A dispatch run is live only while its session really runs in its worktree"
+description = "Minted 2026-10-10 from the station Dream's entry of the same date (a dead run read as live), on the operator's ruling \"yes mint both stories\", and reshaped on 2026-10-11 by the rulings \"Revert 90.1 now (Recommended)\" and \"Retitle (Recommended)\"."
+covers = ["MARSHL-CAP-160"]
+
+[[epic]]
+id = 93
+slug = "epic-recall-reaches-every-live-session"
+title = "Recall reaches every live session (spec-pyforge-marshal CAP-288..CAP-291 ← spec-marshal-recall-in-the-loop CAP-1..4)"
+description = "Minted 2026-10-11 from the station Dream's entry of the same date (recall is built and never runs), on the operator's rulings \"Mint a wiring story (Recommended)\" and \"Fold into pyforge-marshal (Recommended)\"."
+covers = ["MARSHL-CAP-288"]
+
+[[epic]]
+id = 94
+slug = "epic-a-review-entry-is-as-new-as-the-commit-that-wrot"
+title = "A review entry is as new as the commit that wrote it"
+description = "Minted 2026-10-11 from the station Dream's entry of the same date (a passing review read as older), on the operator's ruling \"Mint fix story (Recommended)\"."
+covers = ["MARSHL-CAP-169"]
+after = [{ epic = 93, needs = "93.1" }]
+
+[[epic]]
+id = 95
+slug = "epic-pre-verify-ruff-covers-the-platform-and-the-port"
+title = "Pre-verify ruff covers the platform and the portal packages"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (pre-verify ruff covers the platform and the portal packages), on the operator's ask \"Do this task here: Extend marshal pre-verify ruff to platform and portals\"."
+covers = ["MARSHL-CAP-161"]
+
+[[epic]]
+id = 96
+slug = "epic-a-story-spec-says-each-frontmatter-fact-once"
+title = "A story spec says each frontmatter fact once"
+description = "Minted 2026-10-11 from the station Dream's entry of the same date (duplicate frontmatter keys in story specs), on the operator's ask \"Do this task here: Stop story specs gaining duplicate frontmatter keys\"."
+covers = ["MARSHL-CAP-161"]
+
+[[epic]]
+id = 97
+slug = "epic-a-seed-adopted-repo-edits-its-own-files-and-keep"
+title = "A seed-adopted repo edits its own files and keeps an empty plan"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date (seed accept and repo-owned managed artifacts), on the operator's ruling \"Sign off + fix story (Recommended)\"."
+covers = ["MARSHL-CAP-12", "MARSHL-CAP-15", "MARSHL-REQ-108", "MARSHL-REQ-123", "MARSHL-REQ-124", "MARSHL-REQ-126", "MARSHL-REQ-116", "MARSHL-REQ-120", "MARSHL-REQ-121"]
+
+[[epic]]
+id = 98
+slug = "epic-the-local-preflight-judges-marshal-s-tests-the-w"
+title = "The local preflight judges marshal's tests the way CI does"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date (two tests red the local preflight), on the operator's ask \"Do this task here: “Fix two marshal tests that red local pr-preflight”\"."
+covers = ["MARSHL-CAP-13"]
+
+[[epic]]
+id = 99
+slug = "epic-seed-check-stops-waiting-on-its-probes-one-at-a"
+title = "Seed check stops waiting on its probes one at a time"
+description = "Minted 2026-10-12 from the station Dream's entry of the same date (seed check waits on its probes one at a time)."
+covers = ["MARSHL-CAP-13", "MARSHL-REQ-117"]
+
+[[epic]]
+id = 100
+slug = "epic-a-landing-says-which-ci-gates-were-paused-when-i"
+title = "A landing says which CI gates were paused when it merged (spec-pyforge-marshal CAP-292)"
+description = "Minted 2026-10-14 from the station Dream's entries of 2026-10-12 (ci pauses at merge) and 2026-10-14 (ci pauses at merge, specced), at the operator's direction to mint the CI-pause stories once steward Story 99.3 landed; it merged 2026-10-13 (`7ec2ea85f3`)."
+covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
+
+[[epic]]
+id = 101
+slug = "epic-a-landing-under-the-ci-master-switch-names-every"
+title = "A landing under the CI master switch names every gate it stopped"
+description = "Minted 2026-10-14 from the station Dream's entry of the same date (the master switch's surfaces at merge), at the operator's ask \"chain it here\"."
+covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
+
+[[epic]]
+id = 102
+slug = "epic-a-re-landing-does-not-re-verify-from-scratch-whe"
+title = "A re-landing does not re-verify from scratch when only main moved"
+description = "Minted 2026-10-15 from the station Dream's entry of the same date (a landing re-verifies when only main moved), at the operator's rulings \"chain it now and I'll mint the story chain and implement it - we need the speed to market before we move to wave 2\" and \"make sure we include this - Optional, marshal: a landing re-verification setting - that saves time too\"."
+covers = ["MARSHL-CAP-161", "MARSHL-REQ-193"]
+
+[[epic]]
+id = 103
+slug = "epic-marshal-s-own-mcp-server-starts-and-preflight-pr"
+title = "Marshal's own MCP server starts, and preflight proves it"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (marshal's own MCP server has never started), at the operator's ruling \"Go with the migration: move marshal-mcp to the official SDK MCPServer, add a real --help, and make preflight run a startup handshake."
+covers = ["MARSHL-CAP-1", "MARSHL-CAP-21", "MARSHL-CAP-22", "MARSHL-REQ-175", "MARSHL-REQ-176", "MARSHL-REQ-5"]
+
+[[epic]]
+id = 104
+slug = "epic-marshal-s-own-render-never-blocks-a-loop-home-re"
+title = "Marshal's own render never blocks a loop-home refresh"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the marshal home is dirty with marshal's own file), at the operator's direction \"fix / include / resolve the gaps identified autonomously\"."
+covers = ["MARSHL-CAP-133", "MARSHL-REQ-156", "MARSHL-REQ-5"]
+
+[[epic]]
+id = 105
+slug = "epic-the-marshal-prd-s-fr-arrows-name-the-capabilitie"
+title = "The marshal PRD's FR arrows name the capabilities the Spec carries"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR arrows were numbered, not traced), at the operator's ruling \"Apply the PRD FR→CAP re-map as proposed: 71 headings through a chore story chain, and leave FR-144..FR-147 unchanged with a note that they need a source-capability decision.\" The 2026-09-16 fold appended an `← CAP-n` arrow to every FR heading by counting, so most of FR-59..FR-65 and FR-128..FR-195 name the wrong capability."
+covers = []
+
+[[epic]]
+id = 106
+slug = "epic-the-marshal-prd-s-remaining-fr-arrows-name-what"
+title = "The marshal PRD's remaining FR arrows name what realizes them"
+description = "Minted 2026-10-25 from the station Dream's entries of the same date (the seed installer's FRs never got their arrows; FR-144..FR-147's capabilities were dropped by the fold), at the operator's rulings \"Do rows 1-5 in one PR\", \"Cite the constraint (Recommended)\" and \"Restore 4 marshal CAPs (Recommended)\"."
+covers = ["MARSHL-CAP-293", "MARSHL-CAP-294", "MARSHL-CAP-295", "MARSHL-CAP-296", "MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168", "MARSHL-REQ-169"]
+
+[[epic]]
+id = 107
+slug = "epic-a-loop-home-refresh-keeps-the-tier-3-feed-on-the"
+title = "A loop-home refresh keeps the Tier-3 feed on the tracked ledger's keys"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the refresh writes keys the ledger does not carry), at the operator's direction \"Do this task here: Find what writes truncated slugs into Tier-3 feeds\"."
+covers = ["MARSHL-CAP-265", "MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156", "MARSHL-REQ-157"]
+
+[[epic]]
+id = 108
+slug = "epic-every-marshal-requirement-derives-from-a-capabil"
+title = "Every marshal requirement derives from a capability, and the harness carries the rule (spec-one-chain-per-station CAP-5 amended; spec-pyforge-marshal CAP-297)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit (\"yes forbid it\"; ruling (a): FR-120 ← CAP-14, CAP-15)."
+covers = ["MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-14", "MARSHL-CAP-15", "MARSHL-CAP-17", "MARSHL-CAP-297", "MARSHL-REQ-123", "MARSHL-REQ-142", "MARSHL-REQ-143", "MARSHL-REQ-147", "MARSHL-REQ-148", "MARSHL-REQ-118", "MARSHL-REQ-119", "MARSHL-REQ-125", "MARSHL-REQ-127", "MARSHL-REQ-128", "MARSHL-REQ-129"]
+
+[[epic]]
+id = 109
+slug = "epic-marshal-s-planning-artifacts-fit-the-one-chain-s"
+title = "Marshal's planning artifacts fit the one-chain shape (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-10-26 from the station Dream's Realization log entry of the same date (planning artifacts outside the one-chain shape), on the 2026-10-26 re-audit of the one-chain rule (main `97c8211773`)."
+covers = []
+
+[[epic]]
+id = 111
+slug = "epic-the-archived-marshal-dreams-live-in-one-archive"
+title = "The archived marshal Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 110
+slug = "epic-every-pre-rule-marshal-runtime-capability-sits-b"
+title = "Every pre-rule marshal runtime capability sits behind a kill switch (37 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's approval of the CAP-7 retrofit sheet (R1–R8): every capability the flag inventory reads as reachable at runtime and minted before the rule date sits behind one flag that defaults ON in every environment, a kill switch (spec-feature-flag-governance CAP-7; Q6 one flag per CAP; Q3 a flag-off verb stays listed and refuses with the usage code)."
+covers = ["MARSHL-CAP-1", "MARSHL-CAP-2", "MARSHL-CAP-3", "MARSHL-CAP-5", "MARSHL-CAP-7", "MARSHL-CAP-10", "MARSHL-CAP-11", "MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-16", "MARSHL-CAP-17", "MARSHL-CAP-141", "MARSHL-CAP-154", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-163", "MARSHL-CAP-167", "MARSHL-CAP-169", "MARSHL-CAP-174", "MARSHL-CAP-229", "MARSHL-CAP-259", "MARSHL-CAP-263", "MARSHL-CAP-267", "MARSHL-CAP-275", "MARSHL-CAP-277", "MARSHL-CAP-278", "MARSHL-CAP-279", "MARSHL-CAP-281", "MARSHL-CAP-282", "MARSHL-CAP-283", "MARSHL-CAP-285", "MARSHL-CAP-288", "MARSHL-CAP-289", "MARSHL-CAP-290", "MARSHL-CAP-291", "CORE-CAP-11", "MARSHL-REQ-89", "MARSHL-REQ-90", "MARSHL-REQ-92", "MARSHL-REQ-131", "MARSHL-REQ-135", "MARSHL-REQ-235", "MARSHL-REQ-236", "MARSHL-REQ-237", "MARSHL-REQ-238"]
+
+[[epic]]
+id = 112
+slug = "epic-the-absorbed-marshal-spec-folders-live-in-one-ar"
+title = "The absorbed marshal Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 113
+slug = "epic-the-chain-has-a-challenger-egm-goldfish-reviewer"
+title = "The chain has a challenger — EGM goldfish reviewers behind six kill switches (CAP-298..CAP-303)"
+description = "Minted 2026-11-01 from `spec-pyforge-marshal` CAP-298..CAP-303 (its memlog, 2026-11-01; FR-240..FR-245) and the station Dream's entry of the same date, *A stranger reads the chain: EGM goldfish as the fleet's challenger*."
+covers = ["MARSHL-CAP-298", "MARSHL-CAP-299", "MARSHL-CAP-300", "MARSHL-CAP-301", "MARSHL-CAP-302", "MARSHL-CAP-303", "MARSHL-REQ-240", "MARSHL-REQ-241", "MARSHL-REQ-242", "MARSHL-REQ-243", "MARSHL-REQ-244", "MARSHL-REQ-245"]
+
+[[epic]]
+id = 115
+slug = "epic-marshal-s-roots-forge-and-station-reach-come-fro"
+title = "Marshal's roots, forge and station reach come from their seams, and its guards can fire (fixes under CAP-13, CAP-23, CAP-208, CAP-227, CAP-229 and CAP-261)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date and ruling 2 of 2026-11-10 (`pyforge.cutover_root` means the writer lock and the root of record; marshal's default forge remote is one of its three consumers)."
+covers = ["MARSHL-REQ-158", "MARSHL-REQ-249", "MARSHL-REQ-248", "MARSHL-REQ-148", "MARSHL-REQ-177", "CORE-CAP-13", "MARSHL-REQ-60"]
+
+[[epic]]
+id = 118
+slug = "epic-the-testing-kit-is-a-floor-a-second-root-can-reb"
+title = "The testing kit is a floor a second root can rebuild (spec-pyforge-testing-charter:CAP-6..spec-pyforge-testing-charter:CAP-7)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (`spec-pyforge-testing-charter` is hosted here, as Epic 19 was) and ruling 3 of 2026-11-10: the testing kit is `rebuild`."
+covers = ["MARSHL-REQ-253", "MARSHL-REQ-254", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-1", "TEST-CAP-4", "MARSHL-REQ-150"]
+
+[[epic]]
+id = 117
+slug = "epic-the-shared-floor-says-what-it-is-the-leaf-s-surf"
+title = "The shared floor says what it is: the leaf's surface, its root seam and its guards (spec-pyforge-core:CAP-12..spec-pyforge-core:CAP-14)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date, *The shared floor says what it is: core and the testing kit before the cutover* (`spec-pyforge-core` is hosted here, as Epics 14, 52, 63 and 71 were), and the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log: the 2026-11-10 entry, its addendum and its second addendum, \"Accept all, run mint\")."
+covers = ["MARSHL-CAP-287", "CORE-CAP-14", "CORE-CAP-8", "MARSHL-REQ-252", "CORE-CAP-13", "MARSHL-REQ-251", "MARSHL-REQ-234", "CORE-CAP-12", "MARSHL-REQ-250", "CORE-CAP-1", "CORE-CAP-10", "CORE-CAP-5", "CORE-CAP-7", "MARSHL-REQ-185", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "MARSHL-REQ-210"]
+after = [{ epic = 115, needs = "115.1, 115.2, 115.3, 115.4" }, { epic = 118, needs = "118.1, 118.2" }]
+
+[[epic]]
+id = 114
+slug = "epic-the-marshal-spec-says-what-is-built-dated-marker"
+title = "The marshal Spec says what is built: dated markers, live names and the public contract (spec-pyforge-marshal:CAP-304; Spec-truth chores under spec-one-chain-per-station:CAP-6)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date, *The Spec says what marshal is, and its roots come from one place*, and the operator's rulings of 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md`, Realization log: the 2026-11-10 entry, its addendum and its second addendum, \"Accept all, run mint\")."
+covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-CAP-208", "MARSHL-CAP-227", "MARSHL-CAP-23", "MARSHL-REQ-148", "MARSHL-REQ-158", "MARSHL-REQ-177", "MARSHL-REQ-246", "MARSHL-REQ-247", "MARSHL-REQ-248", "MARSHL-REQ-249", "MARSHL-REQ-250", "MARSHL-REQ-251", "MARSHL-REQ-252", "MARSHL-REQ-253", "MARSHL-REQ-254", "MARSHL-REQ-60", "MARSHL-CAP-206"]
+after = [{ epic = 115, needs = "115.3, 115.4" }, { epic = 117, needs = "117.5" }, { epic = 118, needs = "118.2" }]
+
+[[epic]]
+id = 116
+slug = "epic-marshal-s-suite-is-an-oracle-off-the-monorepo-an"
+title = "Marshal's suite is an oracle off the monorepo, and the change closes on a reconciled Spec (spec-pyforge-marshal:CAP-305; relay of spec-pyforge-steward:CAP-175)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date."
+covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-REQ-247", "MARSHL-CAP-208", "MARSHL-CAP-227", "MARSHL-CAP-23"]
+after = [{ epic = 114, needs = "114.2, 114.3, 114.1" }, { epic = 115, needs = "115.1, 115.2, 115.3, 115.4" }, { epic = 117, needs = "117.1, 117.2, 117.3, 117.4, 117.6, 117.7, 117.8" }]
+
+[[epic]]
+id = 119
+slug = "epic-a-challenge-run-past-its-ceiling-is-checked-with"
+title = "A challenge run past its ceiling is checked without a race (spec-pyforge-marshal:CAP-298)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator, 2026-11-21: \"fix the marshal flaky test too\"."
+covers = ["MARSHL-CAP-298", "MARSHL-REQ-240"]
+
+[[epic]]
+id = 120
+slug = "epic-the-dispatch-verification-fakes-match-a-command"
+title = "The dispatch-verification fakes match a command by its words (spec-pyforge-marshal:CAP-170)"
+description = "Minted 2026-11-21 from the station Dream's entry of the same date on the operator, 2026-11-21: \"Yes, fix it here\"."
+covers = ["MARSHL-CAP-170"]
+
+[[epic]]
+id = 121
+slug = "epic-teardown-the-front-door-and-the-required-check-r"
+title = "Teardown, the front door and the required-check read fail closed (spec-pyforge-marshal:CAP-287, CAP-304, CAP-210)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["MARSHL-CAP-210", "MARSHL-CAP-287", "MARSHL-CAP-304"]
+
+[[epic]]
+id = 122
+slug = "epic-marshal-s-verdict-and-seed-take-their-exit-codes"
+title = "Marshal's verdict and seed take their exit codes from the declaration (spec-pyforge-steward:CAP-184, spec-pyforge-marshal:CAP-304)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"Unify for real\"."
+covers = ["MARSHL-CAP-304"]
+
+[[epic]]
+id = 123
+slug = "epic-the-citation-detector-reads-station-source"
+title = "The citation detector reads station source (spec-one-chain-per-station:CAP-9)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the four open convention items: \"go with your recommendations, start in the suggested order\"."
+covers = []
+
+[[epic]]
+id = 124
+slug = "epic-marshal-s-verbs-take-both-spellings-for-json"
+title = "Marshal's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: one way to ask for JSON, by accepting both spellings on every station)."
+covers = []
+
+[[epic]]
+id = 125
+slug = "epic-marshal-s-loop-runner-plugin-is-registered-under"
+title = "Marshal's loop-runner plugin is registered under marshal's name (spec-pyforge-unifying-strategy:CAP-18)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: every plugin registration name carries its station, after checking that no operator types one; the values an operator does type stay)."
+covers = []
+
+[[epic]]
+id = 126
+slug = "epic-three-open-rows-close"
+title = "Three open rows close (spec-pyforge-marshal CAP-13, CAP-305)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26: \"lets fix these - and leave no broken windows\" (spec-pyforge-steward:CAP-183 and spec-pyforge-steward:CAP-185 still read ready though their stories landed; mason's hidden mypy errors in cli.py; three marshal deferred rows and DW-mason-37-2), then \"should close these too\" (remove `--doctor` and `mason doctor` now rather than after a release; regenerate the two compiled station skills)."
+covers = ["MARSHL-CAP-13", "MARSHL-CAP-305"]
+
+[[epic]]
+id = 127
+slug = "epic-the-tea-generator-links-stories-to-tests-without"
+title = "The TEA generator links stories to tests without a pattern per pair (spec-pyforge-testing-charter:CAP-2)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator's rulings of 2026-11-27: \"shorten marshal's tea-architecture smoke test next\", then \"lets do everything as one pr now\"."
+covers = ["TEST-CAP-2"]
+after = [{ epic = 19, needs = "19.1" }]
+
+[[epic]]
+id = 128
+slug = "epic-a-landing-unions-appended-team-memory-hub-lines"
+title = "A landing unions appended team-memory hub lines (spec-pyforge-marshal CAP-283)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 (\"Two-tier hub index\", \"One PR\", \"Start build\")."
+covers = ["MARSHL-CAP-283"]
+
+[[epic]]
+id = 129
+slug = "epic-the-untriaged-audit-findings-are-sampled-and-the"
+title = "The untriaged audit findings are sampled, and the legacy twins reviewed (spec-pyforge-marshal CAP-302, CAP-287)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 (\"Run the 60 sample\", \"Confirm: no gate\" for STW-D-F1, \"Prepare, I run them\", \"as a single pr\")."
+covers = ["MARSHL-CAP-287", "MARSHL-CAP-302"]
+
+[[epic]]
+id = 130
+slug = "epic-the-sample-s-accepted-marshal-findings-are-fixed"
+title = "The sample's accepted marshal findings are fixed (spec-pyforge-marshal CAP-298)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = ["MARSHL-CAP-298"]
+
+[[epic]]
+id = 131
+slug = "epic-marshal-s-skill-citations-are-checked-at-their-l"
+title = "Marshal's skill citations are checked at their lines (no capability text moves)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28 (\"Yes, one PR\"): the stricter skill-citation test of EGM sample finding S59 (PR #2453) reaches marshal."
+covers = []
+
+[[epic]]
+id = 132
+slug = "epic-fleet-scan-reads-the-deck-family-as-it-now-is"
+title = "fleet_scan reads the deck family as it now is (spec-pyforge-marshal CAP-60 amended)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date (\"fleet_scan reads the deck family as it now is\") on the operator's rulings of 2026-11-28: \"retire the four never-built decks\", of deckcraft \"Retire it too\", and \"Everything in one PR\"."
+covers = ["MARSHL-CAP-60"]
+
+[[epic]]
+id = 133
+slug = "epic-the-policy-rule-names-the-four-layers-the-code-f"
+title = "The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date (\"policy composes in the four layers the code folds\") on the operator's rulings of 2026-11-28: \"Four layers (Recommended)\" and \"Ride the herald PR\"."
+covers = ["MARSHL-REQ-78"]
+
+[[epic]]
+id = 134
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 135
+slug = "epic-an-unattended-dispatch-waits-for-a-live-verified"
+title = "An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"an unattended dispatch waits for a live-verified hook\", on the operator's rulings D8, D9, D17 and D21 of 2026-11-29 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1, 4 and 6, Phase 2 item 13b)."
+covers = ["MARSHL-CAP-306"]
+
+[[epic]]
+id = 138
+slug = "epic-marshal-reads-a-deps-field-through-one-grammar"
+title = "Marshal reads a Deps field through one grammar (spec-pyforge-marshal CAP-187 and CAP-152; no capability text moves)"
+description = "Minted 2026-12-03 from the station Dream's entry of the same date, \"marshal reads a story's Deps field through one grammar\", on the operator's instruction of the same day (\"Do this task here\")."
+covers = ["MARSHL-CAP-152", "MARSHL-CAP-187"]
+
+[[epic]]
+id = 137
+slug = "epic-dispatch-reads-the-cursor-hook-record-through-th"
+title = "Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"the repo overlay carries the Cursor hook record it replaces\", on operator ruling D60 of 2026-11-30 (section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`)."
+covers = ["MARSHL-CAP-306"]
+
+[[epic]]
+id = 136
+slug = "epic-loop-homes-resolve-in-one-place-antigravity-and"
+title = "Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CAP-15; spec-pyforge-marshal:CAP-306, CAP-6 and CAP-133 amended)"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, on Phase 3 of the harness parity effort."
+covers = ["MARSHL-CAP-1", "MARSHL-CAP-4", "MARSHL-CAP-6", "MARSHL-CAP-58", "MARSHL-CAP-133", "MARSHL-CAP-165", "MARSHL-CAP-306", "CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-15", "MARSHL-REQ-256", "MARSHL-REQ-255", "MARSHL-REQ-156", "MARSHL-REQ-5", "MARSHL-REQ-70", "MARSHL-REQ-71", "MARSHL-REQ-57"]
+
+[[epic]]
+id = 139
+slug = "epic-marshal-runs-on-the-ticket-tree"
+title = "Marshal runs on the ticket tree (spec-pyforge-core:CAP-16 and spec-pyforge-core:CAP-17; spec-pyforge-marshal:CAP-307 to spec-pyforge-marshal:CAP-312, and spec-pyforge-marshal:CAP-6, CAP-8, CAP-39, CAP-60, CAP-104, CAP-159, CAP-169, CAP-178, CAP-179, CAP-201, CAP-229, CAP-230, CAP-278, CAP-298 and CAP-303 amended, and spec-pyforge-marshal:CAP-102, CAP-103, CAP-105 and CAP-106 retiring through Story 139.22; spec-pyforge-testing-charter:CAP-8, and spec-pyforge-testing-charter:CAP-2 amended)"
+description = "Minted 2026-12-06 from the station Dream's entry of the same date, \"Marshal runs on the ticket tree\", on the operator's rulings (a) to (k) of that day, which `docs/dreams/pyforge-steward.md` records in full in its entry \"The operator rules the shape of the move to BMAD v7\"."
+covers = ["MARSHL-CAP-1", "MARSHL-CAP-5", "MARSHL-CAP-6", "MARSHL-CAP-7", "MARSHL-CAP-8", "MARSHL-CAP-10", "MARSHL-CAP-13", "MARSHL-CAP-37", "MARSHL-CAP-39", "MARSHL-CAP-41", "MARSHL-CAP-42", "MARSHL-CAP-60", "MARSHL-CAP-80", "MARSHL-CAP-81", "MARSHL-CAP-83", "MARSHL-CAP-84", "MARSHL-CAP-102", "MARSHL-CAP-103", "MARSHL-CAP-104", "MARSHL-CAP-105", "MARSHL-CAP-106", "MARSHL-CAP-112", "MARSHL-CAP-133", "MARSHL-CAP-134", "MARSHL-CAP-144", "MARSHL-CAP-152", "MARSHL-CAP-154", "MARSHL-CAP-155", "MARSHL-CAP-157", "MARSHL-CAP-159", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162", "MARSHL-CAP-163", "MARSHL-CAP-166", "MARSHL-CAP-169", "MARSHL-CAP-174", "MARSHL-CAP-178", "MARSHL-CAP-179", "MARSHL-CAP-187", "MARSHL-CAP-189", "MARSHL-CAP-190", "MARSHL-CAP-192", "MARSHL-CAP-193", "MARSHL-CAP-201", "MARSHL-CAP-202", "MARSHL-CAP-204", "MARSHL-CAP-213", "MARSHL-CAP-229", "MARSHL-CAP-230", "MARSHL-CAP-233", "MARSHL-CAP-234", "MARSHL-CAP-251", "MARSHL-CAP-252", "MARSHL-CAP-254", "MARSHL-CAP-259", "MARSHL-CAP-265", "MARSHL-CAP-269", "MARSHL-CAP-273", "MARSHL-CAP-274", "MARSHL-CAP-277", "MARSHL-CAP-278", "MARSHL-CAP-298", "MARSHL-CAP-299", "MARSHL-CAP-300", "MARSHL-CAP-301", "MARSHL-CAP-302", "MARSHL-CAP-303", "MARSHL-CAP-307", "MARSHL-CAP-308", "MARSHL-CAP-309", "MARSHL-CAP-310", "MARSHL-CAP-311", "MARSHL-CAP-312", "CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-16", "CORE-CAP-17", "CORE-CAP-6", "CORE-CAP-7", "MARSHL-REQ-263", "MARSHL-REQ-264", "MARSHL-REQ-193", "MARSHL-REQ-265", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-8", "MARSHL-REQ-257", "MARSHL-REQ-258", "MARSHL-REQ-158", "MARSHL-REQ-159", "MARSHL-REQ-259", "MARSHL-REQ-85", "MARSHL-REQ-78", "MARSHL-CAP-177", "MARSHL-CAP-220", "MARSHL-REQ-260", "MARSHL-REQ-261", "MARSHL-REQ-262", "MARSHL-REQ-240", "MARSHL-REQ-245", "TEST-CAP-1", "MARSHL-REQ-151", "TEST-CAP-2", "TEST-CAP-5", "MARSHL-REQ-224", "MARSHL-REQ-70", "MARSHL-REQ-71", "MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-172", "MARSHL-REQ-173", "MARSHL-REQ-174", "MARSHL-REQ-192", "MARSHL-REQ-203", "MARSHL-REQ-204", "MARSHL-REQ-206"]
+
+[[epic]]
+id = 140
+slug = "epic-marshal-s-converted-history-passes-v7-s-rules"
+title = "Marshal's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of that date."
+covers = []
+after = [{ epic = 139, needs = "139.2, 139.6, 139.19" }]

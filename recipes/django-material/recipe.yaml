@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-material
+  version: "1.12.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-material/django-material-${{ version }}.tar.gz
+  sha256: 5e3b9b6c67bd7013d08c879d1a18729015d826109d498c8079cb220e3d96de8e
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.9.*
+    - pip
+    - setuptools
+  run:
+    - python 3.9.*
+    - django >=4.2,<5.0
+    - six
+
+tests:
+  - python:
+      imports:
+        - material
+      pip_check: true
+      python_version: 3.9.*
+about:
+  summary: Material design for django forms and admin
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  description: |
+    Django-Material offers an alternative approach to rendering forms in django.
+    Strong Python/HTML code separation keeps your code DRY and free from underlying
+    HTML/CSS rendering details. Field rendering customization happens in a template,
+    not in code. Layouts allow setting relative location and size of fields.
+  homepage: http://github.com/viewflow/django-material
+  repository: https://github.com/viewflow/django-material
+  documentation: http://docs.viewflow.io/material_forms.html
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-material
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-material
+  cfe-upstream-homepage: http://github.com/viewflow/django-material
+  cfe-import-names: [material]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-material-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T19:40:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

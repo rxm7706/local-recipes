@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 86.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Seed honours recorded skips, refuses shared manifest paths, and pins directory entries"
+description = "Seed honours recorded skips, refuses shared manifest paths, and pins directory entries"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-1-seed-honours-recorded-skips-refuses-shared-manifest-paths-and-pins-directory-entries"
+
+[[entry]]
+id = 2
+type = "story"
+title = "local-recipes is genesis-adopted so the seed-adopt oracle goes green"
+description = "local-recipes is genesis-adopted so the seed-adopt oracle goes green"
+verify = "see the plan's criteria"
+covers = []
+after = ["70.1"]
+hitl = false
+risk = "low"
+v6_key = "86-2-local-recipes-is-genesis-adopted-so-the-seed-adopt-oracle-goes-green"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Spin and the journal clean up a failed launch and record what they ran"
+description = "Spin and the journal clean up a failed launch and record what they ran"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Status, the drain plan and the ledger publish read the station as it is"
+description = "Status, the drain plan and the ledger publish read the station as it is"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-4-status-drain-plan-and-the-ledger-publish-read-the-station-as-it-is"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The chain tooling sheds its retired and noisy paths"
+description = "The chain tooling sheds its retired and noisy paths"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-5-the-chain-tooling-sheds-its-retired-and-noisy-paths"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The test-coverage matrices are regenerated and their check blocks drift"
+description = "The test-coverage matrices are regenerated and their check blocks drift"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-6-the-test-coverage-matrices-are-regenerated-and-their-check-blocks-drift"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The session-close docs name the context advisory and the retired-id guard scans the planning docs"
+description = "The session-close docs name the context advisory and the retired-id guard scans the planning docs"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-7-the-session-close-docs-name-the-context-advisory-and-the-retired-id-guard-scans-the-planning-docs"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Path-form spec cites count as missing, and the retired chain verb leaves no trace"
+description = "it counts and names that cite missing, while bare `spec-template` prose stays uncounted"
+verify = "it counts and names that cite missing, while bare `spec-template` prose stays uncounted"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "86-8-path-form-spec-cites-count-as-missing-and-the-retired-chain-verb-leaves-no-trace"

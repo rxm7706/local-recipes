@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A refresh pushes its own fast-forward to `main` with the journaled preflight opt-out"
+description = "`marshal refresh` to push each loop home it just fast-forwarded to `origin/main` with the journaled pre-push opt-out and its proof as the reason"
+verify = "the push carries `PYFORGE_PREFLIGHT_SKIP=1` and a reason naming `loop/<slug>`, `origin/main` and the new sha, and a real pre-push hook receives both"
+covers = ["MARSHL-CAP-267", "MARSHL-REQ-213"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "57-1-a-refresh-pushes-its-own-fast-forward-to-main-with-the-journaled-preflight-opt-out"

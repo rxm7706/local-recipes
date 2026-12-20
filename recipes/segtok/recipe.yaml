@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "1.5.11"
+
+package:
+  name: segtok
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/segtok/segtok-${{ version }}.tar.gz
+  sha256: 8ab2dd44245bcbfec25b575dc4618473bbdf2af8c2649698cd5a370f42f3db23
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - regex
+
+tests:
+  - python:
+      imports:
+        - segtok
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fnl/segtok
+  license: MIT
+  license_file: LICENSE.txt
+  summary: sentence segmentation and word tokenization tools
+  description: |
+    sentence segmentation and word tokenization tools
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: segtok
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: segtok
+  cfe-purls:
+    - pkg:conda/segtok@${{ version }}?channel=conda-forge
+    - pkg:pypi/segtok@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/fnl/segtok
+  cfe-import-names: [segtok]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/segtok-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.5.11
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-08-18T05:20:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:20:26Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:08:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+####

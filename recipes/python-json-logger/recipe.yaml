@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "4.2.0"
+
+package:
+  name: python-json-logger
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-json-logger/python_json_logger-${{ version }}.tar.gz
+  sha256: e371ebe22ec01e289850102091a2b1f6fc9e655c7f1f5f29073936756c290afa
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pythonjsonlogger
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://nhairs.github.io/python-json-logger
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: JSON Log Formatter for the Python Logging Package
+  description: |
+    JSON Log Formatter for the Python Logging Package
+  repository: https://github.com/nhairs/python-json-logger
+
+extra:
+  recipe-maintainers:
+    - awvwgk
+    - sodre
+    - blink1073
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-json-logger
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-json-logger
+  cfe-purls:
+    - pkg:conda/python-json-logger@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-json-logger@${{ version }}
+  cfe-upstream-repo: https://github.com/nhairs/python-json-logger
+  cfe-upstream-homepage: https://nhairs.github.io/python-json-logger
+  cfe-import-names: [pythonjsonlogger]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-json-logger-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.2.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:23:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:23:28Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:22:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

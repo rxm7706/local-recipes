@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The SKF managed block lives in `AGENTS.md` only"
+description = "the SKF skills block written into one of them"
+verify = "`ides` is `[other]`, so the export targets `AGENTS.md` only; `CLAUDE.md` has no `<!-- SKF:BEGIN` / `<!-- SKF:END -->` markers, so the export's orphan check has nothing to ask about; `AGENTS.md`'s SKF block is unchanged; the line only `CLAUDE.md`'s copy carried (Mason has no SKF skill) lands in the notes file, its rule already in `AGENTS.md` § Policy"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-the-skf-managed-block-lives-in-agents-md-only"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The instruction-surface guards prove every clause they claim"
+description = "each clause CAP-27, CAP-29 and CAP-30 claim pinned by a test that fails without it: the SKF end state, the runtime check's silent and warn branches, the normalised duplicate guard over `CLAUDE.md`, every aspiration token, and no derived count typed into the managed block"
+verify = "the parity test asserts `CLAUDE.md` has no `<!-- SKF:BEGIN`, `ides` equals `['other']` and `AGENTS.md`'s `governance-currency` line names `detectors-ci` and `pr-preflight`; a stub `claude` (an executable in `tmp_path` with a `sys.executable` shebang, `PATH` set to `tmp_path` only) gives absent → exit 0 with empty stdout, 2.1.276 → exit 1, 2.1.300 unpinned → exit 1, 2.1.300 pinned → exit 0, and the"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-2-the-instruction-surface-guards-prove-every-clause-they-claim"

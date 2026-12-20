@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "20.0.0.10"
+
+package:
+  name: teradatagenai
+  version: ${{ version }}
+
+source:
+  - url: https://files.pythonhosted.org/packages/a5/ca/1bbea9ea49b1a12c8b349d7e4660cbf085b781dc48874e6f5faa6e1c393a/teradatagenai-20.0.0.10-py3-none-any.whl
+    sha256: ccf46ac9fa88bf19ada2d6bbabfab8c993f7b98258d54465b7ff522e915fef70
+
+build:
+  number: 0
+  noarch: python
+  script:
+    # teradatagenai's license is a pair of PDFs shipped as package data
+    # (teradatagenai/LICENSE*.pdf) rather than plain-text dist-info license
+    # files, so pull them out of the wheel before installing it.
+    - ${{ PYTHON }} -c "import zipfile, glob; whl = zipfile.ZipFile(glob.glob('*.whl')[0]); whl.extractall('.', [n for n in whl.namelist() if n.rsplit('/', 1)[-1].startswith('LICENSE')])"
+    - ${{ PYTHON }} -m pip install teradatagenai-${{ version }}-py3-none-any.whl -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - teradataml >=20.00.00.12
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - teradatagenai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Teradata/teradatagenai
+  summary: Teradata package for Generative-AI powered text analytics on Teradata Vantage
+  description: |
+    teradatagenai offers a comprehensive suite of APIs for a wide range of
+    text analytics applications and seamless access to Teradata's Enterprise
+    Vector Store, letting users process and analyze text data from sources
+    such as emails and academic papers directly against Teradata Vantage.
+  license: LicenseRef-Teradata-EULA
+  license_file:
+    - teradatagenai/LICENSE.pdf
+    - teradatagenai/LICENSE-3RD-PARTY.pdf
+  documentation: https://pypi.org/project/teradatagenai/
+  repository: https://github.com/Teradata/teradatagenai
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: teradatagenai
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: teradatagenai
+  cfe-purls:
+    - pkg:conda/teradatagenai@${{ version }}?channel=conda-forge
+    - pkg:pypi/teradatagenai@${{ version }}
+  cfe-upstream-repo: https://github.com/Teradata/teradatagenai
+  cfe-upstream-homepage: https://github.com/Teradata/teradatagenai
+  cfe-import-names: [teradatagenai]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:31:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

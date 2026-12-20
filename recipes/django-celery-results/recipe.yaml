@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.6.0"
+
+package:
+  name: django-celery-results
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/d/django-celery-results/django_celery_results-${{ version }}.tar.gz
+  sha256: 9abcd836ae6b61063779244d8887a88fe80bbfaba143df36d3cb07034671277c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - celery <6.0,>=5.2.7
+    - django >=3.2.25
+
+tests:
+  - python:
+      imports:
+        - t
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/celery/django-celery-results
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Celery result backends for Django.
+  description: |
+    Celery result backends for Django.
+  repository: https://github.com/celery/django-celery-results
+  documentation: https://django-celery-results.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - MichelML
+    - hadim
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-celery-results
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-celery-results
+  cfe-purls:
+    - pkg:conda/django-celery-results@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-celery-results@${{ version }}
+  cfe-upstream-repo: https://github.com/celery/django-celery-results
+  cfe-upstream-homepage: https://github.com/celery/django-celery-results
+  cfe-import-names: [t]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-celery-results-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:49:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:49:08Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:16:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['t']
+####

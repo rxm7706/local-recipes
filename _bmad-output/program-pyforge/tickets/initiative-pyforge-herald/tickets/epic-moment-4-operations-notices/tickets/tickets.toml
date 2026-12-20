@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 10.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Notice Data Model & Archive Storage"
+description = "Notice Data Model & Archive Storage"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-notice-data-model-archive-storage"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Notice Authoring Workflow (CLI)"
+description = "Notice Authoring Workflow (CLI)"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-2-notice-authoring-workflow-cli"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Notice Archive & Redirects"
+description = "Notice Archive & Redirects"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-18", "HERALD-REQ-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-3-notice-archive-redirects"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Notice CLI"
+description = "Notice CLI"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-21"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-4-notice-cli"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Operations Web Tab"
+description = "Operations Web Tab"
+verify = "see the plan's criteria"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-5-operations-web-tab"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Notice Lifecycle"
+description = "Notice Lifecycle"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-19"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-6-notice-lifecycle"

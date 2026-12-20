@@ -1,0 +1,132 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling>=1.32.4"]
+
+[project]
+name = "pyforge-doctor"
+version = "0.1.0"
+description = "Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + cf_atlas signals into one schema-validated DoctorReport."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "rxm7706" }]
+# Lean, targeted dependency set (mirrors pyforge-warden's own doctrine):
+# jsonschema validates the packaged DoctorReport envelope against
+# data/report-schema.json. mcp is Story 2.1's primary atlas Watch-axis
+# transport (sources/atlas.py, the sole sanctioned import site); pixi.toml's
+# in-repo conda pin holds the tighter floor in use repo-wide. PyYAML is Story 6.6's sources/chain.py frontmatter parser --
+# the epic's own explicit departure from 6.4/6.5's hand-rolled-parser
+# precedent, matching scripts/dream_chain_check.py's own `import yaml`
+# (floor mirrors pixi.toml's own pyyaml>=6.0 in-repo conda pin). pyforge-core
+# is Story 14.3's CAP-3/CAP-4 dependency -- verdict.py's Lattice and
+# __main__.py's compose(BASE_ENVELOPE_SCHEMA, ...) call (mirrors
+# pyforge-warden's identical pyforge-core run-dependency, Story 14.2).
+dependencies = [
+    "jsonschema",
+    "mcp>=1.28.1",
+    "PyYAML>=6.0",
+    "pyforge-core",
+]
+
+[project.optional-dependencies]
+# AD-1 (architecture spine): the ONLY cross-package code edge -- doctor ->
+# warden (a library call into pyforge.warden.engines.run_doctor_checks, a
+# later story). Declared here now (scaffold stage, Story 1.1) per AD-1;
+# not yet wired into the root pixi.toml's [feature.pyforge-doctor.*] block
+# since no code imports pyforge.warden yet (that lands with Story 1.2,
+# which also wires this extra into the in-repo pixi env, mirroring
+# pyforge-atlas's identical [gate] extra). This is an in-repo path
+# dependency only -- pyforge-warden is not published to PyPI, so `pip
+# install pyforge-doctor[gate]` only resolves inside this monorepo. No
+# reverse warden -> doctor import may ever exist.
+gate = ["pyforge-warden"]
+
+[project.scripts]
+doctor = "pyforge.doctor.__main__:main"
+
+[project.entry-points."pyforge.core.hooks"]
+doctor-gather = "pyforge.doctor.hooks:DefaultGatherPlugin"
+doctor-prescribe = "pyforge.doctor.hooks:DefaultPrescribePlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyforge"]
+
+# Story 66.1 (STEWRD-CAP-153, 2026-09-20): the lint gate `pixi run -e pyforge-guild ruff`
+# / `ruff-format` reads THIS block (run from inside the package). Line width is ruff format's job;
+# E501 is off because 290 legacy long strings/comments predate the gate -- format keeps code at 120.
+[tool.pytest.ini_options]
+# Story 117.4 (STEWRD-CAP-175): a module that reads the live tree outside this package carries
+# `pytestmark = pytest.mark.live_tree`; pyforge-doctor-test collects the rest, pyforge-doctor-live-test these.
+markers = [
+    "live_tree: the module reads the repository outside its own package (planning artifacts, docs, pixi.toml, the workflows, other stations); it runs in the station's live-tree half and fires on what it reads",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+extend-exclude = ["*/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]   # re-exports
+"**/tests/**" = ["E402"]    # test modules that bootstrap sys.path before importing the package
+
+# Story 66.1 (STEWRD-CAP-153, 2026-09-20): the type gate `pixi run -e pyforge-guild mypy`
+# reads THIS block (run from inside the package). The [[tool.mypy.overrides]] entries below are the
+# 2026-09-20 baseline: every finding the gate met on its first run, disabled PER MODULE with exactly
+# the error codes that module trips -- never `ignore_errors` -- so the gate is live for every other
+# module and every other code. Tighten or drop an entry whenever its module is touched.
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "src"
+explicit_package_bases = true   # `pyforge` is a namespace package (no src/pyforge/__init__.py)
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+# Sibling stations and bmad_loop ship no py.typed marker; their imports are checked as untyped, not refused.
+disable_error_code = ["import-untyped"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.__main__"
+disable_error_code = ["arg-type", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.checks.env_hygiene"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.atlas"
+disable_error_code = ["attr-defined", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.bmad_method"
+disable_error_code = ["assignment", "return-value"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.board"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.capability_effect"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.chain"
+disable_error_code = ["dict-item", "index", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.ledger"
+disable_error_code = ["assignment", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.marshal"
+disable_error_code = ["arg-type"]
+
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.sources.status_body_consistency"
+disable_error_code = ["arg-type", "assignment"]

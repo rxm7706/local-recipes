@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 44.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Mason's verbs take both spellings for JSON"
+description = "mason's verbs to take `--json` as well as `--format {text,json}`"
+verify = "each such verb also takes `--json` with the same result, and `contract.md` lists it, as one more row of the global options table"
+covers = ["STEWRD-CAP-185"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "44-1-mason-s-verbs-take-both-spellings-for-json"

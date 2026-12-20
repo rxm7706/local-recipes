@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mtcnn
+  version: "0.1.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: d0957274584be62cb83d4a089041f8ee3cf3b1893e45f01ed3356f94a381302b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6
+  run:
+    - keras
+    - opencv
+    - python >=3.6
+    - h5py
+    - numpy
+    - scipy
+    - pyyaml
+    - six
+
+tests:
+  - python:
+      imports:
+        - mtcnn
+        - mtcnn.exceptions
+        - mtcnn.network
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Multi-task Cascaded Convolutional Neural Networks for Face Detection, based on TensorFlow
+  homepage: http://github.com/ipazc/mtcnn
+  repository: http://github.com/ipazc/mtcnn
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - Tata17
+    - oblute
+    - benhuff
+    - rluria14
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mtcnn
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mtcnn
+  cfe-purls:
+    - pkg:conda/mtcnn@${{ version }}?channel=conda-forge
+    - pkg:pypi/mtcnn@${{ version }}
+  cfe-upstream-repo: http://github.com/ipazc/mtcnn
+  cfe-upstream-homepage: http://github.com/ipazc/mtcnn
+  cfe-import-names: [mtcnn, mtcnn.exceptions, mtcnn.network]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

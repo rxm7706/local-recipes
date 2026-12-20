@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.5.0"
+
+package:
+  name: zxcvbn
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/z/zxcvbn/zxcvbn-${{ version }}.tar.gz
+  sha256: 70392c0fff39459d7f55d0211151401e79e76fcc6e2c22b61add62900359c7c1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - zxcvbn
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/dwolfhub/zxcvbn-python
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Python implementation of zxcvbn password-strength estimator
+  description: |
+    Python port of Dropbox's zxcvbn password-strength estimator.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zxcvbn
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: zxcvbn
+  cfe-purls:
+    - pkg:conda/zxcvbn@${{ version }}?channel=conda-forge
+    - pkg:pypi/zxcvbn@${{ version }}
+  cfe-upstream-repo: https://github.com/dwolfhub/zxcvbn-python
+  cfe-upstream-homepage: https://github.com/dwolfhub/zxcvbn-python
+  cfe-import-names: [zxcvbn]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/zxcvbn-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:43:39Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

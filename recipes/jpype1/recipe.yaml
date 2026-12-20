@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.8.1"
+  name: JPype1
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | lower }}-${{ version }}.tar.gz
+  sha256: d3b49ba73868eb16045d2870f23d50326caefad7782bb754a82a40738ca369ca
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+    - openjdk 11.*
+    - ant
+    - cmake
+    - if: win
+      then: ninja
+    - if: not win
+      then: make
+  host:
+    - python
+    - pip
+    - scikit-build-core
+  run:
+    - python
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - jpype
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - openjdk
+    script:
+      - python -c "import jpype; jpype.startJVM(); print(jpype.java.lang.String('hi there'));"
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A Python to Java bridge.
+  description: A Python to Java bridge.
+  homepage: https://github.com/jpype-project/jpype
+  documentation: http://jpype.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - caspervdw
+    - marscher
+    - mariusvniekerk
+    - Thrameos
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jpype1
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jpype1
+  cfe-purls:
+    - pkg:conda/jpype1@${{ version }}?channel=conda-forge
+    - pkg:pypi/jpype1@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jpype-project/jpype
+  cfe-import-names: [jpype]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jpype1-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:33:31Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

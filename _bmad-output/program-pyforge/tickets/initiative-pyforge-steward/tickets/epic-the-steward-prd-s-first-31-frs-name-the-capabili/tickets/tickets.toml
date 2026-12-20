@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 110.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every steward PRD FR arrow names the Spec capability that realizes it"
+description = "every `FR-n` heading to carry an arrow naming the capability the Spec carries"
+verify = "each of the 31 headings carries the arrow in the spec-pyforge-steward memlog's 2026-10-25 table, and every cited CAP exists"
+covers = ["STEWRD-REQ-1", "STEWRD-REQ-10", "STEWRD-REQ-12", "STEWRD-REQ-13", "STEWRD-REQ-14", "STEWRD-REQ-15", "STEWRD-REQ-16", "STEWRD-REQ-17", "STEWRD-REQ-18", "STEWRD-REQ-2", "STEWRD-REQ-4", "STEWRD-REQ-5", "STEWRD-REQ-6", "STEWRD-REQ-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "110-1-every-steward-prd-fr-arrow-names-the-spec-capability-that-realizes-it"

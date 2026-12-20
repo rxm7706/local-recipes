@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Recall withholds sources committed after compile"
+description = "`answer()` skips that node"
+verify = "`answer()` skips that node"
+covers = []
+after = ["8.4"]
+hitl = false
+risk = "low"
+v6_key = "11-1-recall-withholds-sources-committed-after-compile"

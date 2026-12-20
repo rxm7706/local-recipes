@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.11.11"
+  expected_codecs:
+    - BLOSC
+    - BLOSC2
+    - ZSTD
+    - LZ4
+    - ZLIB
+    - ZLIBNG
+    - LZMA
+    - JPEGXL
+    - HTJ2K
+
+package:
+  name: imagecodecs
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/i/imagecodecs/imagecodecs-${{ version }}.tar.gz
+  sha256: f3d0762f3676a2e7caca7d50825b06ec5865c00f18c2b367bb02797aec4e10d8
+
+build:
+  number: 0
+  skip: match(python, "<3.12")
+  script:
+    - if: unix
+      then: export OPENJPEG=2.5
+    - if: win
+      then: set OPENJPEG=2.5
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - if: build_platform != target_platform
+      then: numpy
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - pkg-config
+  host:
+    - python
+    - pip
+    - setuptools
+    - numpy
+    - cython
+    - zlib
+    - zlib-ng
+    - bzip2
+    - liblzma-devel
+    - zstd
+    - lz4-c
+    - libpng
+    - libwebp
+    - jxrlib
+    - libjpeg-turbo
+    - giflib
+    - openjpeg
+    - libjxl
+    - blosc
+    - c-blosc2
+    - lcms2
+    - libaec
+    - brotli
+    - libzopfli
+    - charls
+    - snappy >=1.3
+    - libtiff
+    - libavif
+    - lerc
+    - zfp
+    - libdeflate
+    - openjph
+    - if: not win
+      then: brunsli
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - imagecodecs
+        - imagecodecs._imagecodecs
+      pip_check: false
+
+about:
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE
+    - 3rdparty/liblzf/LICENSE
+    - 3rdparty/bitshuffle/LICENSE
+    - 3rdparty/openjpeg/LICENSE
+  summary: Image transformation, compression, and decompression codecs
+  description: |
+    Imagecodecs is a Python library that provides block-oriented, in-memory buffer
+    transformation, compression, and decompression functions for use in tifffile,
+    liffile, czifile, zarr, and other scientific image input/output packages.
+
+    Decode and/or encode functions are implemented for
+    Zlib (DEFLATE), GZIP, LZMA, ZStandard (ZSTD), Blosc, Brotli, Snappy,
+    BZ2, LZ4, LZ4F, LZ4HC, LZ4H5, LZW, LZO, LZF, LZFSE, LZHAM,
+    PGLZ (PostgreSQL LZ), RCOMP (Rice), ZFP, SZ3, Meshopt, Pcodec, SPERR,
+    AEC, SZIP, LERC, EER, NPY, BCn, DDS, BMP, PNG, APNG, GIF, TIFF, WebP,
+    JPEG (2 to 16-bit), Lossless JPEG (LJPEG, LJ92, JPEGLL), JPEG 2000 (JP2, J2K),
+    High-throughput JPEG 2000 (HTJ2K, JPH), JPEG LS, JPEG XL, JPEG XS,
+    JPEG XR (WDP, HD Photo), Ultra HDR (JPEG_R), MOZJPEG, AVIF, HEIF,
+    QOI, RGBE (HDR), PixarLog, Jetraw, DICOM RLE, CCITT (RLE, T.4 and T.6),
+    PackBits, Packed Integers (TIFF, MONO p and packed), Delta, XOR Delta,
+    Floating Point Predictor, Bitorder reversal, Byteshuffle, Bitshuffle,
+    Float24 (24-bit floating point), Bfloat16 (brain floating point),
+    Quantize (Scale, BitGroom, BitRound, GranularBR), and
+    CMS (color space transformations).
+    Checksum functions are implemented for CRC-32, Adler-32, Fletcher-32, and
+    Jenkins lookup3.
+
+  homepage: https://www.cgohlke.com
+  repository: https://github.com/cgohlke/imagecodecs
+
+extra:
+  recipe-maintainers:
+    - csachs
+    - hmaarrfk
+    - sdvillal
+    - traversaro
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: imagecodecs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: imagecodecs
+  cfe-purls:
+    - pkg:conda/imagecodecs@${{ version }}?channel=conda-forge
+    - pkg:pypi/imagecodecs@${{ version }}
+  cfe-upstream-repo: https://github.com/cgohlke/imagecodecs
+  cfe-upstream-homepage: https://www.cgohlke.com
+  cfe-import-names: [imagecodecs, imagecodecs._imagecodecs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/imagecodecs-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:27:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

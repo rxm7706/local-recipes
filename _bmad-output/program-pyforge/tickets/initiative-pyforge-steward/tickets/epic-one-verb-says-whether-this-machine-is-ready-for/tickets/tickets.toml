@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 135.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward init reads its checks from a tracked file and reports the desktop profile"
+description = "one read-only command to tell me whether the machine can clone, resolve its environments, run the station CLIs and run the full preflight, with the exact remedy for each thing that is missing and who may run it"
+verify = "`steward init` exits 0 when every required desktop row is ok and 1 otherwise, each row that is not ok printing `remedy (agent|operator): <command>`; `--list` prints the profiles and rows and probes nothing; an unknown profile or class exits 2; a missing or schema-invalid data file exits 3; and `--json` carries `ok`, `platform`, `profiles[]`, `checks[]` with `status`, `detail` and `remedy.who`, and"
+covers = ["STEWRD-CAP-5", "STEWRD-CAP-167", "STEWRD-CAP-175", "STEWRD-CAP-183", "STEWRD-REQ-56"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "135-1-steward-init-reads-its-checks-from-a-tracked-file-and-reports-the-desktop-profile"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The container, pod, ocp and nkp profiles say what each needs"
+description = "`steward init --profile container`, `pod`, `ocp` or `nkp` to tell me what that kind of work needs on this machine"
+verify = "`steward init --profile container` exits 1 with an operator remedy when neither docker nor podman is on `PATH` and names the engine it found and the `--engine` value for `platform-ci-local` when one is; a profile is ready only when every required row of it and of the profiles it requires is ok; `--profile nkp` exits 1 and reports `unsupported` off linux-64; and a deep row reports `skipped` without"
+covers = ["STEWRD-CAP-175", "STEWRD-CAP-176", "STEWRD-CAP-183", "STEWRD-REQ-56"]
+after = ["135.1"]
+hitl = false
+risk = "low"
+v6_key = "135-2-the-container-pod-ocp-and-nkp-profiles-say-what-each-needs"
+
+[[entry]]
+id = 3
+type = "story"
+title = "One onboarding tutorial takes a bare machine to a ready verdict per profile"
+description = "one page that takes me from a bare machine to a ready verdict for the kind of work I will do"
+verify = "the tutorial's `sources:` name the files it describes and its `verified:` is the date its commands were run, a profile this laptop cannot reach shows its real NOT READY report and says so, and the bootstrap how-to no longer shows a podman failure as normal"
+covers = ["STEWRD-CAP-183", "DOCTOR-CAP-84", "STEWRD-REQ-56"]
+after = ["135.2"]
+hitl = false
+risk = "low"
+v6_key = "135-3-one-onboarding-tutorial-takes-a-bare-machine-to-a-ready-verdict-per-profile"

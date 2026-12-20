@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.8.0"
+
+package:
+  name: pynndescent
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/9c/a8/33322cd7e8515db5b170139fbffe40fb648f9bc1bcbbf8d89e991e50d60c/pynndescent-0.8.0.tar.gz
+  sha256: 1b14a80c4c02b4d737cf72bcd08a518d474d870507230af6cfa875589ac1970f
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.2
+  run:
+    - numpy
+    - setuptools
+    - python >=${{ python_min }}
+    - scikit-learn >=0.18
+    - scipy >=1.0
+    - numba >=0.55.0
+    - llvmlite >=0.38
+    - joblib >=0.11
+
+tests:
+  - python:
+      imports:
+        - pynndescent
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://github.com/lmcinnes/pynndescent
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: Nearest Neighbor Descent
+  description: |
+    Nearest Neighbor Descent
+
+extra:
+  recipe-maintainers:
+    - lmcinnes
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pynndescent
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pynndescent
+  cfe-purls:
+    - pkg:conda/pynndescent@${{ version }}?channel=conda-forge
+    - pkg:pypi/pynndescent@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/lmcinnes/pynndescent
+  cfe-import-names: [pynndescent]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pynndescent-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.6.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:30:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:51:50Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:28:34Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +numpy +setuptools -joblib)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run +numpy +setuptools -joblib)
+####

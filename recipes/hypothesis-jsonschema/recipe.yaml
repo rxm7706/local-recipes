@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.23.1"
+
+package:
+  name: hypothesis-jsonschema
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/h/hypothesis-jsonschema/hypothesis-jsonschema-${{ version }}.tar.gz
+  sha256: f4ac032024342a4149a10253984f5a5736b82b3fe2afb0888f3834a31153f215
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - hypothesis >=6.84.3
+    - jsonschema >=4.18.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - hypothesis_jsonschema
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: Tools to generate test data from JSON schemata with Hypothesis
+  homepage: https://pypi.org/project/hypothesis-jsonschema/
+  repository: https://github.com/python-jsonschema/hypothesis-jsonschema
+
+extra:
+  recipe-maintainers:
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: hypothesis-jsonschema
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: hypothesis-jsonschema
+  cfe-purls:
+    - pkg:conda/hypothesis-jsonschema@${{ version }}?channel=conda-forge
+    - pkg:pypi/hypothesis-jsonschema@${{ version }}
+  cfe-upstream-repo: https://github.com/python-jsonschema/hypothesis-jsonschema
+  cfe-upstream-homepage: https://pypi.org/project/hypothesis-jsonschema/
+  cfe-import-names: [hypothesis_jsonschema]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:28Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:28Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

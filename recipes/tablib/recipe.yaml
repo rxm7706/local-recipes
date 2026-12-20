@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "3.10.0"
+
+package:
+  name: tablib
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/tablib/tablib-${{ version }}.tar.gz
+  sha256: 781cfa9a42de8f33c52aff857fd0a04e483de4fd1c53eaaa9a6aeac62bad11de
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=58
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - tablib
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://tablib.readthedocs.io
+  license: MIT
+  license_file: LICENSE
+  summary: Format agnostic tabular data library (XLS, JSON, YAML, CSV, etc.)
+  description: |
+    Format agnostic tabular data library (XLS, JSON, YAML, CSV, etc.)
+  documentation: https://tablib.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: tablib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: tablib
+  cfe-purls:
+    - pkg:conda/tablib@${{ version }}?channel=conda-forge
+    - pkg:pypi/tablib@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://tablib.readthedocs.io
+  cfe-import-names: [tablib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/tablib-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.10.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:19:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:19:28Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:32:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

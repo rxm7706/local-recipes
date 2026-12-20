@@ -1,0 +1,48 @@
+{% set name = "elastic-transport" %}
+{% set version = "9.6.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 94a2896b4447d5e54867854441d35d19ee927e6979404980d631dd8151d201a6
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - pip
+    - setuptools
+    - python {{ python_min }}
+  run:
+    - python >={{ python_min }}
+    - urllib3 >=1.26.2,<3
+    - certifi
+    - sniffio
+
+test:
+  imports:
+    - elastic_transport
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/elastic/elastic-transport-python
+  summary: Transport classes and utilities shared among Python Elastic client libraries
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - ezimuel
+    - joshmock
+    - pquentin
+    - miguelgrinberg

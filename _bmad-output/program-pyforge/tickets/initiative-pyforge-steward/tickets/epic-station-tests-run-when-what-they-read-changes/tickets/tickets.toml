@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 98.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Station tests run when what they read changes"
+description = "each station suite to run in CI and in `pr-preflight` whenever a file its tests read changes"
+verify = "that suite's job runs: `on.pull_request.paths` fires for the path and the `changes` job sets the job's output `true`. `scripts/lint_types.py`, `scripts/target_version_check.py`, `.github/workflows/lint-types.yml` and every `src/shared/packages/django-*` package fire `steward`; each `django-<station>` package fires its station; `pr-preflight` selects the same lanes, a django-herald-only diff select"
+covers = ["STEWRD-CAP-159", "CORE-CAP-8", "TEST-CAP-3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "98-1-station-tests-run-when-what-they-read-changes"

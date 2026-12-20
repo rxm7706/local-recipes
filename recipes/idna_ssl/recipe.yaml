@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: idna_ssl
+  version: "1.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/idna-ssl-${{ version }}.tar.gz
+  sha256: a933e3bb13da54383f9e8f35dc4f9cb9eb9b3b78c6b36f311254d6d0d92c6c7c
+
+build:
+  number: 1002
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+    - idna >=2.0
+
+tests:
+  - python:
+      imports:
+        - idna_ssl
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Patch ssl.match_hostname for Unicode(idna) domains support
+  homepage: https://github.com/aio-libs/idna-ssl
+  repository: https://github.com/aio-libs/idna-ssl
+
+extra:
+  recipe-maintainers:
+    - sodre
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: idna_ssl
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: idna-ssl
+  cfe-purls:
+    - pkg:conda/idna_ssl@${{ version }}?channel=conda-forge
+    - pkg:pypi/idna-ssl@${{ version }}
+  cfe-upstream-repo: https://github.com/aio-libs/idna-ssl
+  cfe-upstream-homepage: https://github.com/aio-libs/idna-ssl
+  cfe-import-names: [idna_ssl]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

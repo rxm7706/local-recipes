@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.038"
+
+package:
+  name: font-ttf-source-code-pro
+  version: ${{ version }}
+
+source:
+  url: https://github.com/adobe-fonts/source-code-pro/archive/refs/tags/${{ version }}R-ro/1.058R-it/1.018R-VAR.tar.gz
+  sha256: d8f879fefd66ecb7291ea2d73984b9c0a97fb499424e58290ba6b81787d0c725
+
+build:
+  number: 0
+  noarch: generic
+  script: build.sh
+
+tests:
+  - requirements:
+      run:
+        - bzip2
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Black.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-BlackIt.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Bold.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-BoldIt.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-ExtraLight.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-ExtraLightIt.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-It.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Light.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-LightIt.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Medium.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-MediumIt.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Regular.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-Semibold.ttf
+      - if: unix
+        then: test -f ${PREFIX}/fonts/SourceCodePro-SemiboldIt.ttf
+
+about:
+  summary: A set of fonts that have been designed to work well in UI environments
+  license: OFL-1.1
+  license_file: LICENSE.md
+  homepage: https://adobe-fonts.github.io/source-code-pro/
+
+extra:
+  recipe-maintainers:
+    - dbast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: font-ttf-source-code-pro
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: font-ttf-source-code-pro
+  cfe-purls:
+    - pkg:conda/font-ttf-source-code-pro@${{ version }}?channel=conda-forge
+    - pkg:pypi/font-ttf-source-code-pro@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://adobe-fonts.github.io/source-code-pro/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/font-ttf-source-code-pro-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T08:33:57Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T08:33:57Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:28:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # generate failed rc=1: nfo for font-ttf-source-code-pro...
+#    Error: Failed to fetch PyPI metadata for 'font-ttf-source-code-pro' from any of 1 source(s); last error: 404 at https://pypi.org/pypi/font-ttf-source-code-pro/json
+####

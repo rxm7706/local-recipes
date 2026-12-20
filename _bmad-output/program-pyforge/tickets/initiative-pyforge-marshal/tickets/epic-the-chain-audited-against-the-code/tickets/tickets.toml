@@ -1,0 +1,73 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Phase 0 — mechanical debt to zero before any semantic audit"
+description = "every detector green and every `[drift-presumed]` warn closed before the audit reads a single story premise"
+verify = "six detectors plus the meta-suite are green and zero"
+covers = ["MARSHL-CAP-25"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "37-1-phase-0-mechanical-debt-to-zero-before-any-semantic-audit"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Phase 1 — every remaining story gets a cited verdict"
+description = "all 68 remaining stories given one of five verdicts with `file:line` or command-output evidence, plus a coverage map and both-directions repair"
+verify = "68/68 verdict rows exist (STILL-VALID / ALREADY-DONE / CONTRADICTED /"
+covers = ["MARSHL-CAP-26", "MARSHL-CAP-28", "MARSHL-CAP-29"]
+after = ["37.1"]
+hitl = false
+risk = "low"
+v6_key = "37-2-phase-1-every-remaining-story-gets-a-cited-verdict"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Phase 2 — the five completed stations audited at equal rigor"
+description = "atlas, doctor, herald, scribe and warden audited as hard as the unfinished stations"
+verify = "each has a gate report, every chain column is verified or carries a"
+covers = ["MARSHL-CAP-27"]
+after = ["37.2"]
+hitl = false
+risk = "low"
+v6_key = "37-3-phase-2-the-five-completed-stations-audited-at-equal-rigor"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Phase 2b — all 61 Dreams dispositioned"
+description = "every Dream in `docs/dreams/` given a verdict row covering status truth, chain completeness, satellite-consolidation correctness and stranded artifacts"
+verify = "61/61 are dispositioned in an"
+covers = ["MARSHL-CAP-32"]
+after = ["37.2"]
+hitl = false
+risk = "low"
+v6_key = "37-4-phase-2b-all-61-dreams-dispositioned"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Phase 3 — decomposition only behind a landed gate report"
+description = "each queued decomposition chain to start only after its own station's audit gate report has landed"
+verify = "every decomposition PR cites the landed gate report it builds on"
+covers = ["MARSHL-CAP-30"]
+after = ["37.3"]
+hitl = false
+risk = "low"
+v6_key = "37-5-phase-3-decomposition-only-behind-a-landed-gate-report"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Phase 4 — the operator resumes on measured artifacts"
+description = "a final baseline re-stamp, a regenerated board and a per-station go/no-go sheet"
+verify = "the baseline is stamped,"
+covers = ["MARSHL-CAP-31"]
+after = ["37.5"]
+hitl = false
+risk = "low"
+v6_key = "37-6-phase-4-the-operator-resumes-on-measured-artifacts"

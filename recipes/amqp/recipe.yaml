@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.4.2"
+
+package:
+  name: amqp
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/4b/46/64c69cdd9705a5b312920cf76c3cb7c2c4718ffeafbfbcf87a842890765e/amqp-5.4.2.tar.gz
+  sha256: 9362660c4a31150cf18e78cae2ce8aa1e929fc6c6739e69f6dd5dbea9c3edc82
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - vine >=5.0.0,<6.0.0
+
+tests:
+  - python:
+      imports:
+        - t
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://github.com/celery/py-amqp
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Low-level AMQP client for Python (fork of amqplib).
+  description: |
+    Low-level AMQP client for Python (fork of amqplib).
+
+extra:
+  recipe-maintainers:
+    - anguslees
+    - kwilcox
+    - wseaton
+    - frol
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: amqp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: amqp
+  cfe-purls:
+    - pkg:conda/amqp@${{ version }}?channel=conda-forge
+    - pkg:pypi/amqp@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/celery/py-amqp
+  cfe-import-names: [t]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/amqp-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.3.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T19:57:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T05:51:21Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:57:49Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['t']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin vine (vine <6.0.0,>=5.0.0 vs vine >=5.0.0,<6.0.0))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin vine (vine <6.0.0,>=5.0.0 vs vine >=5.0.0,<6.0.0))
+####

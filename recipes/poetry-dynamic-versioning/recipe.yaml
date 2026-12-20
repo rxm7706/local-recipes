@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: poetry-dynamic-versioning
+  version: "1.10.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 52bf9ed57f2d60f4250a1dfe43db7b8144541df2f3ae6e712d12b43ecda71f47
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - poetry-dynamic-versioning = poetry_dynamic_versioning.__main__:main
+
+requirements:
+  host:
+    - pip
+    - poetry-core >=1.0.0
+    - python ${{ python_min }}.*
+  run:
+    - dunamai >=1.26.0,<2.0.0
+    - jinja2 >=2.11.1,<4
+    - python >=${{ python_min }}
+    - tomlkit >=0.4
+  run_constraints:
+    - poetry >=1.2.0,<2
+
+tests:
+  - python:
+      imports:
+        - poetry_dynamic_versioning
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - poetry-dynamic-versioning --help
+
+about:
+  summary: Plugin for Poetry to enable dynamic versioning based on VCS tags
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/mtkennerly/poetry-dynamic-versioning
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: poetry-dynamic-versioning
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: poetry-dynamic-versioning
+  cfe-purls:
+    - pkg:conda/poetry-dynamic-versioning@${{ version }}?channel=conda-forge
+    - pkg:pypi/poetry-dynamic-versioning@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/mtkennerly/poetry-dynamic-versioning
+  cfe-import-names: [poetry_dynamic_versioning]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

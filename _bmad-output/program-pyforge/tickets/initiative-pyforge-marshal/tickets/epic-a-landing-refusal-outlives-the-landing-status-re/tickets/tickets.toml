@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 56.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A refused landing whose story has since landed reads as superseded"
+description = "`marshal status` to mark a dispatch landing refusal whose story has since landed on `main`, and `fleet-picture` to list that refusal as not waiting on me"
+verify = "both rows keep `dispatch_landing_findings` unchanged and carry `dispatch_landing_superseded: true`, and `fleet-picture`"
+covers = ["MARSHL-CAP-266", "MARSHL-REQ-212"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "56-1-a-refused-landing-whose-story-has-since-landed-reads-as-superseded"

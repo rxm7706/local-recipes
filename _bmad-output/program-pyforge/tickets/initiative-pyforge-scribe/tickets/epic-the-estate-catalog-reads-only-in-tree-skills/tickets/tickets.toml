@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The estate catalog skips skill directories git ignores"
+description = "the estate catalog to count only the skill directories that are part of the tree"
+verify = "a directory under `.claude/skills/` counts, as a skill or as a no-`SKILL.md` directory, only when git lists at least one file in it that it does not ignore (tracked, or untracked and not ignored); an ignored directory and a directory holding only ignored files are skipped; a new, not-yet-added skill still counts; when the root is not a work tree or git is unavailable, the disk walk is today's"
+covers = ["SCRIBE-CAP-32"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-the-estate-catalog-skips-skill-directories-git-ignores"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The estate catalog writes and checks byte-stably"
+description = "a write that moves no source to leave the file untouched, and a check that reads the same with or without `--pipeline-truth`"
+verify = "`digests()` skips `pipeline-truth` (the section still renders, with no digest line), so a write with `--pipeline-truth` then a bare check exits 0 and a bare write then `--check --pipeline-truth` exits 0; `write()` takes `today: date | None = None`, parses the committed `Generated:` date, renders with it and leaves the file untouched when the bytes are identical, else renders with `today`, so two w"
+covers = ["SCRIBE-CAP-32"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-2-the-estate-catalog-writes-and-checks-byte-stably"

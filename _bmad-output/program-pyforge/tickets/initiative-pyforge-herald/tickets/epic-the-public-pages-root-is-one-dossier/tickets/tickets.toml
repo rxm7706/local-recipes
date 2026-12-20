@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dossier is the source and Pages is a render"
+description = "`pixi run -e site site-check` is green, `pixi project export conda-environment -e build` leaves `environment.yaml` unchanged, Kedro-Viz remains at `/kedro-viz/`, and `dashboard.yml` is still the only `deploy-pages` caller"
+verify = "`pixi run -e site site-check` is green, `pixi project export conda-environment -e build` leaves `environment.yaml` unchanged, Kedro-Viz remains at `/kedro-viz/`, and `dashboard.yml` is still the only `deploy-pages` caller"
+covers = ["HERALD-CAP-43", "HERALD-CAP-44", "HERALD-CAP-45", "HERALD-CAP-46", "HERALD-CAP-47"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "22-1-the-dossier-is-the-source-and-pages-is-a-render"

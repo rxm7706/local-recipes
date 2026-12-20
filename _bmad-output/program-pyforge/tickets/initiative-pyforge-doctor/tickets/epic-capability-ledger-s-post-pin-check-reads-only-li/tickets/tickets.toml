@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "capability-ledger's post-PIN check reads only live Specs"
+description = "it reports nothing for that Spec"
+verify = "it reports nothing for that Spec"
+covers = ["DOCTOR-CAP-87", "DOCTOR-REQ-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-capability-ledger-s-post-pin-check-reads-only-live-specs"

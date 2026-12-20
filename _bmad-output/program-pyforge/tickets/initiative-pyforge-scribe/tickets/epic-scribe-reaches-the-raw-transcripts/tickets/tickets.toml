@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 3.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The scanner surfaces what sessions said but memory missed"
+description = "promotion"
+verify = "promotion"
+covers = ["SCRIBE-CAP-17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-the-scanner-surfaces-what-sessions-said-but-memory-missed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Transcripts join the compile sources"
+description = "raw transcripts register"
+verify = "raw transcripts register"
+covers = ["SCRIBE-CAP-18"]
+after = ["3.1"]
+hitl = false
+risk = "low"
+v6_key = "3-2-transcripts-join-the-compile-sources"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The nightly compile gets a schedule and a cost ceiling"
+description = "the scan is bounded as a precondition of unattended scheduling: a file-count cap"
+verify = "the scan is bounded as a precondition of unattended scheduling: a file-count cap"
+covers = []
+after = ["3.2"]
+hitl = false
+risk = "low"
+v6_key = "3-3-the-nightly-compile-gets-a-schedule-and-a-cost-ceiling"

@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.11.0"
+
+package:
+  name: pygithub
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/0c/05/8a1fdca6d82153ef578f615248d31fb0d723af9a1a35c0ec9c5a93e26a8d/pygithub-2.11.0.tar.gz
+  sha256: 84b8c0d7adcf3097d314f6bd1859621c24f1950199574840705fdb957ad9ca10
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools-scm >=7
+  run:
+    - cryptography
+    - deprecated
+    - python-dateutil
+    - python >=${{ python_min }}
+    - pynacl >=1.4.0
+    - requests >=2.14.0
+    - pyjwt >=2.4.0
+    - typing_extensions >=4.5.0
+    - urllib3 >=1.26.0
+
+    - typing-extensions >=4.5.0
+tests:
+  - python:
+      imports:
+        - github
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/PyGithub/
+  license: LGPL-3.0-only
+  license_file: LICENSE
+  summary: Use the full Github API v3
+  description: |
+    Use the full Github API v3
+  repository: https://github.com/pygithub/pygithub
+  documentation: https://pygithub.readthedocs.io/en/stable/
+
+extra:
+  recipe-maintainers:
+    - jakirkham
+    - pelson
+    - xmnlab
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pygithub
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pygithub
+  cfe-purls:
+    - pkg:conda/pygithub@${{ version }}?channel=conda-forge
+    - pkg:pypi/pygithub@${{ version }}
+  cfe-upstream-repo: https://github.com/pygithub/pygithub
+  cfe-upstream-homepage: https://pypi.org/project/PyGithub/
+  cfe-import-names: [github]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pygithub-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.9.1
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T23:29:46Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:41:04Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:06:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license-mapped:LGPL-3.0->LGPL-3.0-only
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -setuptools; run +cryptography +deprecated +python-dateutil)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -setuptools; run +cryptography +deprecated +python-dateutil)
+####

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Marshal-durability source, independent by construction"
+description = "Doctor to tell me when a tracked ledger has lost a completion"
+verify = "a `FAIL` Finding names the project, the count and the keys, with a"
+covers = ["DOCTOR-REQ-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-1-marshal-durability-source-independent-by-construction"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Render the verdict through a `doctor` verb"
+description = "`doctor` to actually show me the Marshal-durability verdict"
+verify = "the `marshal-durability` Findings appear in both human and `--json` output"
+covers = ["DOCTOR-REQ-14"]
+after = ["5.1", "6.1"]
+hitl = false
+risk = "low"
+v6_key = "5-2-render-the-verdict-through-a-doctor-verb"

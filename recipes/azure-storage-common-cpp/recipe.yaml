@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# https://github.com/Azure/azure-sdk-for-cpp/blob/main/sdk/storage/azure-storage-common/vcpkg/vcpkg.json
+schema_version: 1
+
+context:
+  version: 12.15.0
+  sha256: 23a10c84418f6d8c07858277f3b8e7c7344008f1ab9eacabdc485fb0744903e5
+
+package:
+  name: azure-storage-common-cpp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/Azure/azure-sdk-for-cpp/archive/refs/tags/azure-storage-common_${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  patches:
+    - 0001-remove-private-deps-from-exported-config.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{ compiler("cxx") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    # azure-core-cpp is pinned in conda-forge-pinning-feedstock
+    - azure-core-cpp
+    - if: not win
+      then: libxml2-devel
+    - if: not win
+      then: openssl
+  run_exports:
+    - ${{ pin_subpackage("azure-storage-common-cpp", upper_bound="x.x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - CMakeLists.txt
+    requirements:
+      run:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+    script:
+      - if: unix
+        then: test -f ${PREFIX}/lib/libazure-storage-common${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_BIN%\azure-storage-common.dll exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\azure-storage-common.lib exit 1
+      - if: unix
+        then: test -f ${PREFIX}/include/azure/storage/common/access_conditions.hpp
+      - if: win
+        then: if not exist %LIBRARY_INC%\azure\storage\common\access_conditions.hpp exit 1
+      - if: unix
+        then: test -f ${PREFIX}/share/azure-storage-common-cpp/azure-storage-common-cppTargets.cmake
+      - if: win
+        then: if not exist %LIBRARY_PREFIX%\share\azure-storage-common-cpp\azure-storage-common-cppTargets.cmake exit 1
+      - if: unix
+        then: cmake $CMAKE_ARGS -G Ninja -S $RECIPE_DIR -B test-find-package
+      - if: win
+        then: cmake %CMAKE_ARGS% -G Ninja -S %RECIPE_DIR% -B test-find-package
+
+about:
+  summary: Azure Storage Common Client Library for C++
+  description: >-
+    Azure Storage is a Microsoft-managed service providing cloud storage that is highly available, secure, durable, scalable, and redundant. Azure Storage includes Azure Blobs (objects), Azure Data Lake Storage Gen2, Azure Files, and Azure Queues. The Azure Storage Common library provides infrastructure shared by the other
+    Azure Storage client libraries.
+  license: MIT
+  license_file:
+    - LICENSE.txt
+    - sdk/storage/azure-storage-common/NOTICE.txt
+  homepage: https://github.com/Azure/azure-sdk-for-cpp/
+  repository: https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-common/
+  documentation: https://azure.github.io/azure-sdk-for-cpp/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: azure-storage-common-cpp
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/azure-storage-common-cpp-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:03:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - teo-tsirpanis
+    - jdblischak
+    - Shelnutt2

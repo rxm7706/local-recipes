@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Implement Claim Data Model & Database Schema"
+description = "Implement Claim Data Model & Database Schema"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-1-implement-claim-data-model-database-schema"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Implement Auto-Extract & Operator Review Gate"
+description = "Implement Auto-Extract & Operator Review Gate"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-2-implement-auto-extract-operator-review-gate"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Implement Success CLI"
+description = "Implement Success CLI"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-3-implement-success-cli"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Implement Success Web Archive"
+description = "Implement Success Web Archive"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-4-implement-success-web-archive"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Implement Evidence Validation (Sync + Async)"
+description = "Implement Evidence Validation (Sync + Async)"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-5-implement-evidence-validation-sync-async"

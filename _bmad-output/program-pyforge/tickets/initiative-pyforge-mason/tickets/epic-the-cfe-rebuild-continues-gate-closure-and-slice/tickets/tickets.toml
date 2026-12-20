@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 12.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Landed retros are mirrored into the pilot brief"
+description = "each landed retro's CFE-surface delta is mirrored into slice 1's brief,"
+verify = "each landed retro's CFE-surface delta is mirrored into slice 1's brief,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-1-landed-retros-are-mirrored-into-the-pilot-brief"
+
+[[entry]]
+id = 2
+type = "story"
+title = "CI enforcement for the guard and the equivalence net"
+description = "either cfe-rebuild-guard-check findings block CI as a red check,"
+verify = "either cfe-rebuild-guard-check findings block CI as a red check,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-2-ci-enforcement-for-the-guard-and-the-equivalence-net"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The real audit tool backs the pilot zero-drift claim"
+description = "skf-setup has run in the worktree doing the audit,"
+verify = "skf-setup has run in the worktree doing the audit,"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The re-scope gate is machine-enforced"
+description = "`scripts/cfe_rebuild_guard_check.py` gains a clause (d): a"
+verify = "`scripts/cfe_rebuild_guard_check.py` gains a clause (d): a"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-4-the-re-scope-gate-is-machine-enforced"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The ownership decision is recorded"
+description = "the operator's decision is recorded dated in SPEC.md § Open Questions and mirrored"
+verify = "the operator's decision is recorded dated in SPEC.md § Open Questions and mirrored"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "12-5-the-ownership-decision-is-recorded"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Slice 2 brief — cross-slice dependencies re-derived first"
+description = "skf-brief-skill produces slice 2's brief"
+verify = "skf-brief-skill produces slice 2's brief"
+covers = []
+after = ["12.2", "12.3", "12.4", "12.5"]
+hitl = false
+risk = "low"
+v6_key = "12-6-slice-2-brief-cross-slice-dependencies-re-derived-first"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Slice 2 compiled and equivalence-validated"
+description = "CAP-2's bar holds for slice 2: compiled replacement; the"
+verify = "CAP-2's bar holds for slice 2: compiled replacement; the"
+covers = []
+after = ["12.6"]
+hitl = false
+risk = "low"
+v6_key = "12-7-slice-2-compiled-and-equivalence-validated"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The slice-2 re-scope checkpoint"
+description = "a second dated re-scope note in campaign state"
+verify = "a second dated re-scope note in campaign state"
+covers = []
+after = ["12.7"]
+hitl = false
+risk = "low"
+v6_key = "12-8-the-slice-2-re-scope-checkpoint"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mockito
+  version: "1.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/kaste/mockito-python/archive/${{ version }}.tar.gz
+  sha256: fe0614d07bf0f762f9b0e7b7183788e80941950315f58dfa2d405415afc9e65a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.5
+  run:
+    - python >=3.5
+
+tests:
+  - python:
+      imports:
+        - mockito
+      pip_check: true
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - pip
+        - pytest
+        - numpy
+    script:
+      - pytest tests
+
+about:
+  summary: Spying framework
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/kaste/mockito-python
+
+extra:
+  recipe-maintainers:
+    - vnlitvinov
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mockito
+  cfe-upstream-registry: github
+  cfe-upstream-name: mockito-python
+  cfe-purls:
+    - pkg:conda/mockito@${{ version }}?channel=conda-forge
+    - pkg:github/mockito-python@${{ version }}
+  cfe-upstream-repo: https://github.com/kaste/mockito-python
+  cfe-upstream-homepage: https://github.com/kaste/mockito-python
+  cfe-import-names: [mockito]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

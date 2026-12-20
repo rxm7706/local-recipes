@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "8.3"
+  readline_libs:
+    - libreadline
+    - libhistory
+
+package:
+  name: readline
+  version: ${{ version }}
+
+source:
+  url:
+    - https://ftp.gnu.org/gnu/readline/readline-${{ version }}.tar.gz
+    - https://ftpmirror.gnu.org/readline/readline-${{ version }}.tar.gz
+  sha256: fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc
+
+build:
+  number: 0
+  skip: win
+  script: build.sh
+
+requirements:
+  build:
+    - pkg-config
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - make
+    - libtool
+  host:
+    - ncurses
+  run:
+    - ncurses
+  run_exports:
+    - ${{ pin_subpackage('readline') }}
+
+tests:
+  - script:
+      - test ! -f ${PREFIX}/lib/libreadline.a
+      - test ! -f ${PREFIX}/lib/libhistory.a
+      - if: not win
+        then: test -f ${PREFIX}/lib/libreadline${SHLIB_EXT}
+      - if: not win
+        then: test -f ${PREFIX}/lib/libhistory${SHLIB_EXT}
+
+about:
+  license: GPL-3.0-only
+  license_file: COPYING
+  summary: library for editing command lines as they are typed in
+  homepage: https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
+
+extra:
+  recipe-maintainers:
+    - croth1
+    - jakirkham
+    - pelson
+    - msarahan
+    - asmeurer
+    - msarahan
+    - mingwandroid
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: readline
+  cfe-upstream-registry: generic
+  cfe-upstream-name: readline
+  cfe-purls:
+    - pkg:conda/readline@${{ version }}?channel=conda-forge
+    - pkg:generic/readline@${{ version }}
+  cfe-upstream-repo: https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
+  cfe-upstream-homepage: https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/readline-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:41:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

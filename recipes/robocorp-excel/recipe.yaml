@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robocorp-excel
+  version: "0.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robocorp-excel/robocorp_excel-${{ version }}.tar.gz
+  sha256: dfdbdf66f7dc4a5ef87efcc6403b9ed4d7c4526dfaaa585db4ae8662ca09ef52
+build:
+  number: 0
+  noarch: python
+  script:
+    - if: win
+      then: echo f | xcopy /f /y /S %RECIPE_DIR%\README.md %SRC_DIR%\README.md
+    - if: unix
+      then: cp -R ${{ RECIPE_DIR }}/README.md ${{ SRC_DIR }}/README.md
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pillow >=9.1.1
+    - xlrd >=2.0.1,<3.0.0
+    - xlwt >=1.3.0,<2.0.0
+    - xlutils >=2.0.0,<3.0.0
+    - openpyxl >=3.0.9,<4.0.0
+    - typing-extensions >=4.5.0,<5.0.0
+    - types-openpyxl >=3.1.5,<4.0.0
+
+tests:
+  - python:
+      imports:
+        - robocorp.excel
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Robocorp Excel automation library
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/robocorp/robo/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robocorp-excel
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robocorp-excel
+  cfe-purls:
+    - pkg:conda/robocorp-excel@${{ version }}?channel=conda-forge
+    - pkg:pypi/robocorp-excel@${{ version }}
+  cfe-upstream-repo: https://github.com/robocorp/robo/
+  cfe-upstream-homepage: https://github.com/robocorp/robo/
+  cfe-import-names: [robocorp.excel]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/robocorp-excel-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T18:42:00Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T12:41:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: source URL written out literally, the canonical form, so the refresh can read it.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+#    # 2026-11-05 refresh_wave A-W19-5: refreshed 0.5.0 -> 0.5.1
+####

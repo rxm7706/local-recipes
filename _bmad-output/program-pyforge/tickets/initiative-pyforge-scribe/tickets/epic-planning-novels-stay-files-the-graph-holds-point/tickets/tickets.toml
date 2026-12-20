@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 13.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Planning pointers join the compile"
+description = "each is one `kind=doc` pointer"
+verify = "each is one `kind=doc` pointer"
+covers = []
+after = ["8.4"]
+hitl = false
+risk = "low"
+v6_key = "13-1-planning-pointers-join-the-compile"

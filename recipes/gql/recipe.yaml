@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.4.0"
+
+package:
+  name: gql
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/85/95/15fdc8ef0b3a5333a019ad1ade6097b3251a599637e9d477e938da97a030/gql-4.4.0.tar.gz
+  sha256: e54fe470d51347ceb46a04fc88c5553695d2d8c86b05bef13aeee8b8f2d5f61a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+  run:
+    - graphql-core <3.3,>=3.2
+    - yarl <2.0,>=1.6
+    - anyio <5,>=3.0
+
+tests:
+  - python:
+      imports:
+        - gql
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/graphql-python/gql
+  license: MIT
+  license_file: LICENSE
+  summary: GraphQL client for Python
+  description: |
+    GraphQL client for Python
+
+extra:
+  recipe-maintainers:
+    - leszekhanusz
+    - ozagordi
+    - KingDarBoja
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gql
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: gql
+  cfe-purls:
+    - pkg:conda/gql@${{ version }}?channel=conda-forge
+    - pkg:pypi/gql@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/graphql-python/gql
+  cfe-import-names: [gql]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gql-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T21:00:26Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T09:33:42Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:29:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -anyio -backoff -graphql-core -python -yarl)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -pip -python -setuptools; run -anyio -backoff -graphql-core -python -yarl)
+####

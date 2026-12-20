@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2026.12.1"
+
+package:
+  name: aiorun
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/aiorun/aiorun-${{ version }}.tar.gz
+  sha256: dfb4608a67c5e9ffd7d1e85e05adf3fac67eb73544b4edea2359a132b61205a2
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=2,<4
+    - flit
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - aiorun
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cjrh/aiorun
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Boilerplate for asyncio applications
+  description: |
+    Boilerplate for asyncio applications
+
+extra:
+  recipe-maintainers:
+    - scopatz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aiorun
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: aiorun
+  cfe-purls:
+    - pkg:conda/aiorun@${{ version }}?channel=conda-forge
+    - pkg:pypi/aiorun@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/cjrh/aiorun
+  cfe-import-names: [aiorun]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aiorun-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2025.1.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:25:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T07:49:58Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T19:56:42Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +flit -flit-core)
+####

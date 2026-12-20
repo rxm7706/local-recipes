@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.7.0"
+
+package:
+  name: kombu
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/kombu/kombu-${{ version }}.tar.gz
+  sha256: 31e62fdfd2381caa3422f8e02b84a491d9a2180ddda74507b57f4cb1e1c2c2c9
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - amqp <6.0.0,>=5.1.1
+    - vine >=5.1.0
+    - python-tzdata >=2025.2
+    - packaging
+
+    - boto3
+    - pycurl
+    - urllib3
+tests:
+  - python:
+      imports:
+        - kombu
+        - kombu.asynchronous
+        - kombu.asynchronous.aws
+        - kombu.asynchronous.http
+        - kombu.transport
+        - kombu.transport.virtual
+        - kombu.utils
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://kombu.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Messaging library for Python.
+  description: |
+    Messaging library for Python.
+  repository: https://github.com/celery/kombu
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - anguslees
+    - kwilcox
+    - jamesmyatt
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kombu
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kombu
+  cfe-purls:
+    - pkg:conda/kombu@${{ version }}?channel=conda-forge
+    - pkg:pypi/kombu@${{ version }}
+  cfe-upstream-repo: https://github.com/celery/kombu
+  cfe-upstream-homepage: https://kombu.readthedocs.io
+  cfe-import-names: [t]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/kombu-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-5.6.2
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:07:35Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:58:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:40:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # added run deps from import test: ['t']
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -setuptools; run +boto3 +pycurl +urllib3 -packaging)
+####

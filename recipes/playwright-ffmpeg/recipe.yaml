@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1013"
+  revision: "1013"
+
+package:
+  name: playwright-ffmpeg
+  version: ${{ version }}
+
+# One archive per platform, at the revision browsers.json pins in the
+# playwright driver line the estate runs (1.64.x; steward Story 131.1).
+# Extract under src/ so the build copies ONLY upstream content -- rattler-build
+# also drops conda_build.sh / build_env.sh in the work dir.
+source:
+  - if: linux and x86_64
+    then:
+      url: https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+      sha256: ee986434d158f74fb5d9c5ff1092026ceedb63f324fe90b5be89460926b7b679
+      target_directory: src
+  - if: osx and arm64
+    then:
+      url: https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-mac-arm64.zip
+      sha256: 63e48ce8d4a6d9d496383e5ac557b26466e719fa29126bbbd5f5f7016ac9229c
+      target_directory: src
+  - if: win and x86_64
+    then:
+      url: https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-win64.zip
+      sha256: 0c4ee6c694e9bffea27128ab543ae573466c5245d7d16c054e40115d7d743874
+      target_directory: src
+
+build:
+  number: 0
+  # linux-64, osx-arm64 and win-64: the three platforms the estate drives.
+  # Each needs its own archive, above; any other subdir has none.
+  skip:
+    - not ((linux and x86_64) or (osx and arm64) or (win and x86_64))
+  dynamic_linking:
+    # MUST stay false. These are large prebuilt binaries carrying embedded
+    # resources at fixed offsets (and, on macOS, code signatures); rewriting
+    # them to patch RPATH or install names corrupts them. Nothing here needs
+    # relocating -- the binaries resolve against host system libraries,
+    # exactly as they do under `playwright install`.
+    binary_relocation: false
+  prefix_detection:
+    # Nothing in a browser build embeds the build prefix; scanning ~200 MB of
+    # binaries for it only risks a false hit rewriting a signed file.
+    ignore: true
+  script:
+    # The script runs on the BUILD host, so pick the shell by build_platform:
+    # a win-64 package built from macOS still copies with the unix branch.
+    - if: build_platform not in ["win-64", "win-arm64"]
+      then: |
+        set -ex
+        DEST="${PREFIX}/share/ms-playwright/ffmpeg-1013"
+        # rattler-build STRIPS a single top-level directory when it extracts an
+        # archive, so src/ holds that root's CONTENTS for chromium / headless
+        # shell / firefox, and the entries themselves for the multi-root webkit
+        # and ffmpeg archives. Re-creating the inner directory here makes both
+        # shapes land where Playwright looks.
+        mkdir -p "${DEST}"
+        cp -a src/. "${DEST}"/
+        # Playwright treats a browser directory WITHOUT this marker as not
+        # installed and re-downloads over it.
+        touch "${DEST}/INSTALLATION_COMPLETE"
+      else: |
+        set "DEST=%PREFIX%\share\ms-playwright\ffmpeg-1013"
+        mkdir "%DEST%"
+        xcopy /E /I /Q /Y /H "src" "%DEST%"
+        if errorlevel 1 exit /b 1
+        type nul > "%DEST%\INSTALLATION_COMPLETE"
+
+requirements:
+  run:
+    - playwright-browsers-base
+    # The binaries link the host's system libraries rather than conda's, so
+    # declare the host floor rather than pull a parallel library stack in.
+    # The linux ffmpeg build is static: it references no GLIBC symbol version (measured 2026-11-21).
+    - if: osx
+      then: __osx >=14
+  run_constraints:
+    # The revision is dictated by browsers.json INSIDE the playwright (Node)
+    # driver; playwright-python drives that same driver. A mismatched driver
+    # reports "Executable doesn't exist ... run playwright install". Verified
+    # against playwright 1.64.0 and 1.64.1, which both pin ffmpeg r1013.
+    - playwright >=1.64,<1.65
+
+tests:
+  - if: linux
+    then:
+      package_contents:
+        files:
+          - share/ms-playwright/ffmpeg-1013/INSTALLATION_COMPLETE
+          - "share/ms-playwright/ffmpeg-1013/ffmpeg-linux"
+  - if: osx
+    then:
+      package_contents:
+        files:
+          - share/ms-playwright/ffmpeg-1013/INSTALLATION_COMPLETE
+          - "share/ms-playwright/ffmpeg-1013/ffmpeg-mac"
+  - if: win
+    then:
+      package_contents:
+        files:
+          - share/ms-playwright/ffmpeg-1013/INSTALLATION_COMPLETE
+          - "share/ms-playwright/ffmpeg-1013/ffmpeg-win64.exe"
+  - if: linux
+    then:
+      script:
+        - test -x "${PREFIX}/share/ms-playwright/ffmpeg-1013/ffmpeg-linux"
+        - '"${PREFIX}/share/ms-playwright/ffmpeg-1013/ffmpeg-linux" -version'
+  - if: osx
+    then:
+      script:
+        - test -x "${PREFIX}/share/ms-playwright/ffmpeg-1013/ffmpeg-mac"
+        - '"${PREFIX}/share/ms-playwright/ffmpeg-1013/ffmpeg-mac" -version'
+
+about:
+  homepage: https://playwright.dev/docs/browsers
+  repository: https://github.com/microsoft/playwright
+  documentation: https://playwright.dev/docs/browsers#managing-browser-binaries
+  summary: Playwright's ffmpeg build for video recording (ffmpeg r1013)
+  description: |
+    The ffmpeg build Playwright shells out to when a test records video
+    (`record_video_dir`). Screenshot and trace capture do not need it.
+    Versioned by Playwright's build revision because `browsers.json`
+    carries no upstream version for this entry; the binary self-reports
+    ffmpeg n7.0.1-playwright-build-1013.
+
+    Installed under `$CONDA_PREFIX/share/ms-playwright/ffmpeg-1013/` with the
+    `INSTALLATION_COMPLETE` marker Playwright looks for, so an environment
+    carrying `playwright-browsers-base` resolves it with no network access
+    and no `playwright install` step.
+  license: LGPL-2.1-only
+  license_file:
+    - src/COPYING.LGPLv2.1
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: playwright-ffmpeg
+  cfe-upstream-registry: github
+  cfe-upstream-name: microsoft/playwright
+  cfe-purls:
+    - pkg:conda/playwright-ffmpeg@${{ version }}?channel=conda-forge
+  cfe-upstream-repo: https://github.com/microsoft/playwright
+  cfe-upstream-homepage: https://playwright.dev/docs/browsers
+  cfe-import-names: []
+  cfe-source-kind: github-release-binary
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list:
+    - "prebuilt binary with no source-build path; the licence itself is OSI-approved, so submission is a build-provenance question rather than a licensing one"
+  cfe-last-checked: 2026-09-07T00:00:00Z
+  cfe-generated-by-version: 8.86.4
+  cfe-generated-at-datetime: 2026-09-07T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-11-21T00:00:00Z
+  cfe-local-build-platform: osx-arm64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # conda-forge's `playwright` package ships ONLY the Node driver -- 178
+#    # files, all under lib/node_modules, no bin/ entry -- plus browsers.json,
+#    # which carries revision PINS and no binaries. The browsers themselves
+#    # come from a network `playwright install` into the machine-global
+#    # ~/.cache/ms-playwright, which no lock file describes and no air-gapped
+#    # host can reach. This package closes that gap for one browser.
+#    # Versioned 1013 -- the Playwright build revision -- because browsers.json
+#    # records no browserVersion for ffmpeg, unlike the four browsers.
+#    # The only entry in the set that ships its own licence (COPYING.LGPLv2.1).
+# source:
+#    # URL and sha256 are not guesses: `python -m playwright install --dry-run`
+#    # was run to get the authoritative download URL and install directory, the
+#    # archive was fetched, and the sha256 recorded from the fetched bytes.
+#    # Playwright's own CDN mirror of the Chrome-for-Testing archives was
+#    # verified byte-identical to Google's bucket (same sha256), so the Google
+#    # origin is used for the two Chrome packages as the true publisher.
+
+# build:
+#    # The install directory name is what Playwright's registry reports, taken
+#    # from --dry-run output rather than derived from the browser name.
+#    # binary_relocation: false is load-bearing here, and the reason is not
+#    # theoretical -- the same default corrupted a Bun static-PIE binary in the
+#    # ccusage recipe in this repo (4,346,528 -> 4,352,649 bytes, first
+#    # difference inside the ELF header, segfault at launch). These binaries
+#    # are far larger and carry more embedded payload.
+# requirements:
+#    # No conda library dependencies on purpose. The binaries are built against
+#    # Ubuntu's system libraries and resolve them from the host (verified: ldd
+#    # reports 0 missing on the Ubuntu 24.04 build host). Pulling conda's nss /
+#    # nspr / xorg stack in beside the system one invites version skew inside a
+#    # browser process. This mirrors Playwright's own model, which validates
+#    # host packages via `--with-deps` and ships deb.deps / rpm.deps manifests
+#    # inside the archive rather than vendoring libraries.
+#    # The cost of that choice: a minimal container without the usual X/NSS
+#    # runtime will not launch this browser. That is the same constraint
+#    # `playwright install` operates under, and it is why __glibc is declared.
+# about:
+#    # OSI-approved, unlike the two Chrome-for-Testing packages in this set:
+#    # LGPL-2.1-only. The remaining obstacle to conda-forge is provenance
+#    # (a repackaged prebuilt binary), not the licence.
+####

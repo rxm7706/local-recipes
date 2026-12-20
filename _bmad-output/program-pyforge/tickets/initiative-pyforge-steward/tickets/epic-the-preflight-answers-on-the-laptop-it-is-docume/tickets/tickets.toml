@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 125.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Steward's suite and the preflight module run on a macOS laptop"
+description = "the preflight module reads the core count without a Linux-only attribute, each test that needs a host capability probes for it, and the lock in `scripts/platform-ci-local.sh` works where `flock` is absent or the tests say the host lacks it"
+verify = "`pyforge-steward-test`, `pyforge-steward-live-test` and both `mypy` lanes exit 0 on macOS and are unchanged on Linux; no test is skipped by platform name"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "125-1-steward-s-suite-and-the-preflight-module-run-on-a-macos-laptop"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Marshal's and core's suites and the seed update run on a macOS laptop"
+description = "the seed engine compares resolved paths, core answers a process's start time on macOS as well, and the two tests state what they need of git"
+verify = "`pyforge-marshal-test`, `pyforge-marshal-live-test`, `pyforge-core-package-test` and `pyforge-core-live-test` exit 0 on macOS and are unchanged on Linux; `pyforge.core` stays mypy strict"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "125-2-marshal-s-and-core-s-suites-and-the-seed-update-run-on-a-macos-laptop"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Doctor's, mason's, scribe's and the scripts suites run on a macOS laptop"
+description = "each test sets the identity it commits under, compares resolved paths, and probes the host for what it needs"
+verify = "`pyforge-doctor-test`, `pyforge-doctor-live-test`, `pyforge-mason-test`, `pyforge-scribe-test` and `pyforge-doctor-scripts-test` exit 0 on macOS and are unchanged on Linux"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "125-3-doctor-s-mason-s-scribe-s-and-the-scripts-suites-run-on-a-macos-laptop"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The laptop preflight's local prerequisites are written down, and the preflight is green"
+description = "the preflight how-to names both prerequisites, each governing Spec's memlog names the moved paths and is stamped scoped, and the full preflight is run alone on the final head"
+verify = "`PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` exits 0 on the macOS laptop with the two prerequisites met; `spec-surface-check` and `docs-currency-check` exit 0"
+covers = ["STEWRD-CAP-175"]
+after = ["125.1", "125.2", "125.3"]
+hitl = false
+risk = "low"
+v6_key = "125-4-the-laptop-preflight-s-local-prerequisites-are-written-down-and-the-preflight-is-green"

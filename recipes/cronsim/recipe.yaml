@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.9"
+
+package:
+  name: cronsim
+  version: ${{ version }}
+
+source:
+  url: https://github.com/cuu508/cronsim/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 3fe9c441ce5d38aa2b434d7015a8a401c43fe59b21d24f27524c8bc45956d558
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cronsim
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/cronsim/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Cron expression parser and evaluator
+  description: |
+    Cron expression parser and evaluator
+  repository: https://github.com/cuu508/cronsim.git
+
+extra:
+  recipe-maintainers:
+    - apmorton
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cronsim
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cronsim
+  cfe-purls:
+    - pkg:conda/cronsim@${{ version }}?channel=conda-forge
+    - pkg:pypi/cronsim@${{ version }}
+  cfe-upstream-repo: https://github.com/cuu508/cronsim.git
+  cfe-upstream-homepage: https://pypi.org/project/cronsim/
+  cfe-import-names: [cronsim]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cronsim-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.7
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:32:09Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:32:09Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:40:05Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

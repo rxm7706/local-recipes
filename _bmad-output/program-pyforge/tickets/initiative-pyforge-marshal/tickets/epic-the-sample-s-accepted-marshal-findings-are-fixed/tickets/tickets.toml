@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 130.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The challenge prompt maps a persona's Blocker, Major and Nit to a severity"
+description = "EGM sample finding(s) S20 fixed"
+verify = "a test fails when the rendered prompt omits the map"
+covers = ["MARSHL-CAP-298"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Marshal's skill and glossary say what the challenge and the harness flag do"
+description = "EGM sample finding(s) S25, S28, S29, S30 fixed"
+verify = "the marshal skill's meta-tests pass and no compiled section moves"
+covers = ["MARSHL-CAP-298"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The dates rule and the fold rule say what the repository holds"
+description = "EGM sample finding(s) S26, S34 fixed"
+verify = "the instruction-surface parity test and governance-currency pass"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds"

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A failed wrapped tool makes mason exit 1"
+description = "Mason's exit code to be 1 when the tool it wraps failed"
+verify = "each of the seven verbs exits 1 when its wrapped tool's return code is non-zero or its ship state is `failed` and exits 0 otherwise, under an envelope whose `status` is `ok` and whose `data` carries the same return code or state as before; `not_attempted`, `pending` and `terminal` exit 0; `doctor` exits 0; and no exit code outside 0, 1, 2, 3 and 130 exists"
+covers = ["MASON-CAP-2", "MASON-CAP-5", "UNIFY-CAP-20"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-1-a-failed-wrapped-tool-makes-mason-exit-1"

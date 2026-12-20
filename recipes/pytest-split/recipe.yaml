@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.11.0"
+  python_check_max: "3.14"
+
+package:
+  name: pytest-split
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-split/pytest_split-${{ version }}.tar.gz
+  sha256: 8ebdb29cc72cc962e8eb1ec07db1eeb98ab25e215ed8e3216f6b9fc7ce0ec2b5
+  patches:
+    - 0000-pytest-9.patch
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+  python:
+    entry_points:
+      - slowest-tests = pytest_split.cli:list_slowest_tests
+
+requirements:
+  host:
+    - pip
+    - poetry-core >=1.0.0
+    - python ${{ python_min }}.*
+  run:
+    - pytest >=5.0.0,<10.0.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports: pytest_split
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - slowest-tests --help
+      - pytest --traceconfig | python -c "import sys; assert 'pytest-split-${{ version }}' in sys.stdin.read()"
+
+about:
+  homepage: https://pypi.org/project/pytest-split
+  repository: https://github.com/jerry-git/pytest-split
+  license: MIT
+  license_file: LICENSE
+  summary: pytest plugin to split tests based on execution time.
+  description: Pytest plugin which splits the test suite to equally sized sub suites based on test execution time.
+
+extra:
+  recipe-maintainers:
+    - maresb
+    - ma-sadeghi
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-split
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-split
+  cfe-purls:
+    - pkg:conda/pytest-split@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-split@${{ version }}
+  cfe-upstream-repo: https://github.com/jerry-git/pytest-split
+  cfe-upstream-homepage: https://pypi.org/project/pytest-split
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:40Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:40Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.7.3"
+
+package:
+  name: python-snappy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-snappy/python_snappy-${{ version }}.tar.gz
+  sha256: 40216c1badfb2d38ac781ecb162a1d0ec40f8ee9747e610bcfefdfa79486cee3
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - cramjam
+
+tests:
+  - python:
+      imports:
+        - snappy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: http://github.com/intake/python-snappy
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python library for the snappy compression library from Google
+  description: |
+    Python library for the snappy compression library from Google
+
+extra:
+  recipe-maintainers:
+    - mariusvniekerk
+    - martindurant
+    - djsutherland
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-snappy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-snappy
+  cfe-purls:
+    - pkg:conda/python-snappy@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-snappy@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/intake/python-snappy
+  cfe-import-names: [snappy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-snappy-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.7.3
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T04:31:40Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:31:40Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:28:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

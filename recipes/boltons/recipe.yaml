@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: boltons
+  version: "26.2.0"
+  hash: dd67de2cb54ea66367bb4bb4a8b030ce5d34c87771971dac6dd5b3982ab3d6c3
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/mahmoud/boltons/archive/${{ version }}.tar.gz
+  sha256: 28cebe26b7fc4f76221bf03b4001036843e0d538ec33f082652b084ba57b90d4
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - flit-core >=3.2,<4
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - files:
+      source:
+        - boltons
+        - tests
+        - pyproject.toml
+    requirements:
+      run:
+        - pytest
+        - python ${{ python_min }}.*
+    script:
+      - pytest --doctest-modules boltons tests
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: >
+    boltons should be builtins. Boltons is a set of over 160 BSD-licensed, pure-Python utilities in the same spirit as--and yet conspicuously missing from--the standard library.
+
+
+  homepage: https://github.com/mahmoud/boltons
+
+extra:
+  recipe-maintainers:
+    - kalefranz
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: boltons
+  cfe-upstream-registry: github
+  cfe-upstream-name: boltons
+  cfe-purls:
+    - pkg:conda/boltons@${{ version }}?channel=conda-forge
+    - pkg:github/boltons@${{ version }}
+  cfe-upstream-repo: https://github.com/mahmoud/boltons
+  cfe-upstream-homepage: https://github.com/mahmoud/boltons
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/boltons-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:07:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

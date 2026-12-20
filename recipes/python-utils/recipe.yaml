@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "5.0.0"
+
+package:
+  name: python-utils
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-utils/python_utils-${{ version }}.tar.gz
+  sha256: 0f1df037abb0683609242c621e9d9fcfe9dd65d96f52e4c2db473c90788a44cb
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.11,<0.12
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >3.10.0.2
+
+tests:
+  - python:
+      imports:
+        - python_utils
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/WoLpH/python-utils
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python Utils is a module with some convenient utilities not included with the standard Python install
+  description: |
+    Python Utils is a module with some convenient utilities not included with the standard Python install
+  repository: https://github.com/WoLpH/python-utils
+  documentation: https://python-utils.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - maartenbreddels
+    - WoLpH
+    - stuertz
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-utils
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-utils
+  cfe-purls:
+    - pkg:conda/python-utils@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-utils@${{ version }}
+  cfe-upstream-repo: https://github.com/WoLpH/python-utils
+  cfe-upstream-homepage: https://github.com/WoLpH/python-utils
+  cfe-import-names: [python_utils]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-utils-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-4.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T06:29:29Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:32:32Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T06:29:51Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 4.0.0 -> 5.0.0; maintainers added: rxm7706
+####

@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Slice map and campaign state"
+description = "CAP-1's"
+verify = "CAP-1's"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-1-slice-map-and-campaign-state"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The divergence-and-endgame guard, proven red first"
+description = "CAP-3's detector (registered in `scripts/detectors.py`)"
+verify = "CAP-3's detector (registered in `scripts/detectors.py`)"
+covers = []
+after = ["6.1"]
+hitl = false
+risk = "low"
+v6_key = "6-2-the-divergence-and-endgame-guard-proven-red-first"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pilot slice — recipe generation, built and parallel-validated"
+description = "CAP-2 end-to-end:"
+verify = "CAP-2 end-to-end:"
+covers = ["MASON-CAP-15"]
+after = ["6.2"]
+hitl = false
+risk = "low"
+v6_key = "6-3-pilot-slice-recipe-generation-built-and-parallel-validated"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The re-scope gate — measured cost, recorded decision"
+description = "a dated re-scope note in campaign state records the"
+verify = "a dated re-scope note in campaign state records the"
+covers = []
+after = ["6.3"]
+hitl = false
+risk = "low"
+v6_key = "6-4-the-re-scope-gate-measured-cost-recorded-decision"

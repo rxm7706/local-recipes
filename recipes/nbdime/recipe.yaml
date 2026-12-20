@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.0.4"
+
+package:
+  name: nbdime
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/nbdime/nbdime-${{ version }}.tar.gz
+  sha256: 8cd25ecfeeb5105d563237d7f64eb4748058fba9bba9ab3892a1ff61e177ce16
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-jupyter-builder
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5.0
+    - jupyterlab >=4.0.0,<5
+  run:
+    - python >=${{ python_min }}
+    - colorama
+    - gitpython !=2.1.4,!=2.1.5,!=2.1.6
+    - jinja2 >=2.9
+    - jupyter-server
+    - nbformat
+    - pygments
+    - requests
+    - tornado
+
+tests:
+  - python:
+      imports:
+        - nbdime
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://nbdime.readthedocs.io
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Diff and merge of Jupyter Notebooks
+  description: |
+    Diff and merge of Jupyter Notebooks
+  repository: https://github.com/jupyter/nbdime
+
+extra:
+  recipe-maintainers:
+    - kain88-de
+    - minrk
+    - ocefpaf
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nbdime
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: nbdime
+  cfe-purls:
+    - pkg:conda/nbdime@${{ version }}?channel=conda-forge
+    - pkg:pypi/nbdime@${{ version }}
+  cfe-upstream-repo: https://github.com/jupyter/nbdime
+  cfe-upstream-homepage: https://nbdime.readthedocs.io
+  cfe-import-names: [nbdime]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nbdime-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:59:08Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:59:08Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:01:16Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

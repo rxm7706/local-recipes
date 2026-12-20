@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "One resolver, derived sources, loud failures"
+description = "slug→path resolution lives in ONE function with one"
+verify = "slug→path resolution lives in ONE function with one"
+covers = ["MARSHL-CAP-82", "MARSHL-REQ-162", "MARSHL-REQ-163", "MARSHL-REQ-164", "MARSHL-REQ-165"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-one-resolver-derived-sources-loud-failures"

@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sqlglotc
+  version: 29.0.1
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/sqlglotc-${{ version }}.tar.gz
+  sha256: 2b3116880e6f44c8cee2f690ae9ac58dfa23ce2921e6f67ea1715d70873a0d51
+
+build:
+  number: 0
+  skip: match(python, "<3.9")
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+  host:
+    - python >=3.9
+    - setuptools >=61.0
+    - setuptools-scm
+    - mypy >=1.0
+    - types-python-dateutil
+    - pip
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - e1890b2472c724a62761__mypyc
+        - sqlglot
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+
+about:
+  summary: mypyc-compiled extensions for sqlglot
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sqlglotc
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sqlglotc
+  cfe-purls:
+    - pkg:conda/sqlglotc@${{ version }}?channel=conda-forge
+    - pkg:pypi/sqlglotc@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: none
+  cfe-import-names: [e1890b2472c724a62761__mypyc, sqlglot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

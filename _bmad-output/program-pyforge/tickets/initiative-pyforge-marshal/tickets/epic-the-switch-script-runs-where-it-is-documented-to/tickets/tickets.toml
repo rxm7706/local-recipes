@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 69.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The switch script runs where it is documented to run"
+description = "the script to run itself under the Guild environment when the scope primitive will not load here, or to say in one line why it cannot"
+verify = "it re-executes once through `pixi run --manifest-path <repo>/pixi.toml --frozen -e pyforge-guild python <script> <argv>`,"
+covers = ["MARSHL-CAP-278", "MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-224"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "69-1-the-switch-script-runs-where-it-is-documented-to-run"

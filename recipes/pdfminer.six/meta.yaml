@@ -1,0 +1,58 @@
+{% set version = "20260107" %}
+
+package:
+  name: pdfminer.six
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pdfminer.six/pdfminer_six-{{ version }}.tar.gz
+  sha256: 96bfd431e3577a55a0efd25676968ca4ce8fd5b53f14565f85716ff363889602
+
+build:
+  number: 1
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - pip
+    - setuptools
+    - setuptools-scm
+  run:
+    - python >={{ python_min }}
+    - cryptography >=36.0.0
+    - charset-normalizer >=2.0.0
+
+test:
+  imports:
+    - pdfminer
+  commands:
+    - pip check
+    - pdf2txt.py -h
+    - dumppdf.py -h
+    - python -c "from importlib.metadata import version; v = version('pdfminer.six'); assert v == '{{ version }}', v"
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/pdfminer/pdfminer.six
+  license_file: LICENSE
+  license: MIT
+  license_family: MIT
+  summary: PDF parser and analyzer
+  description: |
+    Pdfminer.six is a community maintained fork of the original PDFMiner. 
+    It is a tool for extracting information from PDF documents. 
+    It focuses on getting and analyzing text data. Pdfminer.six extracts 
+    the text from a page directly from the sourcecode of the PDF. 
+    It can also be used to get the exact location, font or color of the text.
+  doc_url: https://pdfminersix.readthedocs.io
+  dev_url: https://github.com/pdfminer/pdfminer.six
+
+extra:
+  recipe-maintainers:
+    - sarthakpati
+    - pvanheus
+    - estshorter

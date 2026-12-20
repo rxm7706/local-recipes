@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: git-filter-repo
+  version: 2.47.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 411b27e68a080c07a69c233cb526dbc2d848b09a72f10477f4444dd0822cf290
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - git-filter-repo = git_filter_repo:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+    - setuptools_scm
+  run:
+    - git >=2.26.0
+    - python >=${{ python_min }}
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -m pip check
+      - python -m pip show git-filter-repo
+      - git-filter-repo --version
+      - git filter-repo --version
+
+about:
+  summary: Quickly rewrite git repository history
+  license: MIT
+  license_file: COPYING.mit
+  homepage: https://github.com/newren/git-filter-repo
+  repository: https://github.com/newren/git-filter-repo
+
+extra:
+  recipe-maintainers:
+    - duncanmmacleod
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-filter-repo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: git-filter-repo
+  cfe-purls:
+    - pkg:conda/git-filter-repo@${{ version }}?channel=conda-forge
+    - pkg:pypi/git-filter-repo@${{ version }}
+  cfe-upstream-repo: https://github.com/newren/git-filter-repo
+  cfe-upstream-homepage: https://github.com/newren/git-filter-repo
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.19.0"
+  go_mod: github.com/nebari-dev/nebari-infrastructure-core
+  ldflags: "-s -w -X ${{ go_mod }}/internal/cli.version=${{ version }}"
+
+package:
+  name: nebari-infrastructure-core
+  version: ${{ version }}
+
+source:
+  url: https://github.com/nebari-dev/nebari-infrastructure-core/releases/download/v${{ version }}/nebari-infrastructure-core-${{ version }}-source.tar.gz
+  sha256: e759017ae046ba44e5b0c1b60f964199a4118ee3c6275d5d5eec97af8ca35d26
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+    content:
+      - if: unix
+        then: |
+          set -ex
+          go build -v -trimpath -ldflags "${{ ldflags }}" -o "${PREFIX}/bin/nic" ./cmd/nic
+          go-licenses save ./cmd/nic --save_path "${SRC_DIR}/library_licenses" --ignore ${{ go_mod }}
+        else: |
+          go build -v -trimpath -ldflags "${{ ldflags }}" -o "%LIBRARY_BIN%\nic.exe" .\cmd\nic || exit 1
+          go-licenses save .\cmd\nic --save_path "%SRC_DIR%\library_licenses" --ignore ${{ go_mod }} || exit 1
+
+requirements:
+  build:
+    - ${{ compiler('go-nocgo') }}
+    - go-licenses
+
+tests:
+  - script:
+      - nic --help
+      - nic version
+  - package_contents:
+      bin:
+        - nic
+
+about:
+  summary: CLI for managing Nebari cloud infrastructure using OpenTofu, ArgoCD, and GitOps
+  description: |
+    Nebari Infrastructure Core (NIC) is the `nic` command-line tool behind
+    Nebari, an opinionated Kubernetes distribution built for AI/ML workflows.
+
+    From a single configuration file it provisions and manages a
+    production-ready platform on any supported cloud, driving OpenTofu for
+    infrastructure and ArgoCD for GitOps-based application delivery.
+
+    Supported providers include AWS, Azure, GCP, Hetzner, an existing
+    Kubernetes cluster, and a local kind-based development cluster.
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - library_licenses/
+  homepage: https://nebari.dev
+  repository: https://github.com/nebari-dev/nebari-infrastructure-core
+  documentation: https://github.com/nebari-dev/nebari-infrastructure-core/blob/main/docs/README.md
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - killua156
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nebari-infrastructure-core
+  cfe-upstream-registry: golang
+  cfe-upstream-name: github.com/nebari-dev/nebari-infrastructure-core
+  cfe-purls:
+    - pkg:conda/nebari-infrastructure-core@${{ version }}?channel=conda-forge
+    - pkg:golang/github.com/nebari-dev/nebari-infrastructure-core@${{ version }}
+  cfe-upstream-repo: https://github.com/nebari-dev/nebari-infrastructure-core
+  cfe-upstream-homepage: https://nebari.dev
+  cfe-import-names: []
+  cfe-source-kind: github-release-source-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nebari-infrastructure-core-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-28T17:40:00Z
+  cfe-generated-by-version: 8.86.4
+  cfe-generated-at-datetime: 2026-09-07T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:45:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Go CLI (binary `nic`), NOT a Python package -- no PyPI distribution
+#    # exists, so none of the PyPI/npm/CRAN generator paths apply. First authored
+#    # by hand from the upstream Makefile + .goreleaser.yml (2026-09-07).
+#    # The package name mirrors the upstream project; `nic` is deliberately NOT
+#    # the conda name -- a 3-letter generic token with high collision risk
+#    # (CFEP-26). The command it installs is `nic`.
+#    # 2026-11-28: this recipe is a verbatim mirror of
+#    # conda-forge/nebari-infrastructure-core-feedstock's recipe/recipe.yaml at
+#    # 0.18.0 build 1 (feedstock PR #1, "add platforms", merged 2026-11-28), body,
+#    # maintainers and all; only this CFE block is local (G118). The feedstock
+#    # was created 2026-11-25 from staged-recipes #34747 (this recipe at 0.18.0)
+#    # and publishes linux-64, linux-aarch64, osx-64, osx-arm64, win-64 and
+#    # win-arm64. The estate pins it from conda-forge on every platform the
+#    # pyforge-steward feature solves (steward Story 151.1). Refresh it by
+#    # re-mirroring the feedstock, never by editing the body here.
+# source:
+#    # The release-asset source tarball is an UPLOADED asset (byte-stable, so
+#    # not exposed to the G61 re-gzip drift of generated archives), covered by
+#    # upstream's checksums.txt, with a sigstore attestation. 0.18.0's sha256
+#    # verified three ways on 2026-11-28 -- checksums.txt, the GitHub
+#    # release-asset digest field and a streamed download -- all report
+#    # ea8252594591990a508ab210851a5d213648e75e9787dc5115a0d43193e0f50f.
+#    # The archive has NO top-level wrapper directory: build paths are ./cmd/nic.
+# build:
+#  script:
+#    # 0.18.0's go.mod declares `go 1.26.11`; conda-forge's go-nocgo 1.26 line
+#    # stops below that, so the unpinned compiler macro must resolve the 1.27
+#    # line. Do not pin go-nocgo to 1.26.*.
+#    # Pure Go (upstream builds with CGO_ENABLED=0), so compiler("go-nocgo") and,
+#    # per the SKILL.md go-nocgo exception, no stdlib("c"). The feedstock sets
+#    # CGO_ENABLED through script.env, which reaches both platform branches.
+#    # -trimpath and -s -w mirror upstream's release flags. ldflags injects only
+#    # the version, at the internal/cli package path (pointing -X at main.version
+#    # injects nothing); commit and date stay at their in-source defaults so the
+#    # artifact stays reproducible.
+#    # The build fetches Go modules from the network (no vendor/ in the
+#    # tarball); conda-forge build jobs have network, only the test phase is
+#    # offline.
+#    # --ignore <own module> per G79: go-licenses cannot classify the project's
+#    # own packages; its LICENSE ships through about.license_file.
+# requirements:
+#    # No run requirements: the binary is statically linked. nic resolves an
+#    # OpenTofu binary from NIC_TOFU_PATH or PATH and otherwise downloads its own
+#    # pinned build, so opentofu is deliberately not a dependency.
+# tests:
+#    # `nic version` is offline-safe: it reports, rather than fails on, a missing
+#    # tofu, so it runs with no network and no tofu present.
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 95.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dispatch applies ruff to a story's files under each tree's own config"
+description = "dispatch's pre-verify pass to fix and format every story file under the ruff table of the tree it lives in: a `pyforge-*` package, a `django-*` portal package or `src/platform`"
+verify = "it takes the story's changed `.py` files that exist in the worktree, leaving out the CFE surface, and groups them by the nearest parent directory below the worktree root whose `pyproject.toml` has a `[tool.ruff]` table. It runs `ruff check --fix` and then `ruff format` once per group, from that directory, with today's tokens plus `--force-exclude` when the table declares `exclude` or `extend-exclu"
+covers = ["MARSHL-CAP-161"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "95-1-dispatch-applies-ruff-to-a-story-s-files-under-each-tree-s-own-config"

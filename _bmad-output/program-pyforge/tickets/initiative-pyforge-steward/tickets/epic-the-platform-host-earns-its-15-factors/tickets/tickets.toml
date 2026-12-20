@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Dependencies are pixi-sourced, single-authority"
+description = "pixi.toml (the existing platform"
+verify = "pixi.toml (the existing platform"
+covers = ["STEWRD-CAP-90"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-1-dependencies-are-pixi-sourced-single-authority"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Startup refuses misconfiguration, two-stage and named"
+description = "boot fails fast in a validation"
+verify = "boot fails fast in a validation"
+covers = ["STEWRD-CAP-88"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-2-startup-refuses-misconfiguration-two-stage-and-named"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every process speaks structlog + OTel"
+description = "structured logs carry request_id/"
+verify = "structured logs carry request_id/"
+covers = ["STEWRD-CAP-87"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "16-3-every-process-speaks-structlog-otel"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Policy is a test suite"
+description = "each is an"
+verify = "each is an"
+covers = ["STEWRD-CAP-89"]
+after = ["16.1"]
+hitl = false
+risk = "low"
+v6_key = "16-4-policy-is-a-test-suite"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Identity is OIDC-delegated, no local passwords"
+description = "identity keys on `idp_subject`, staff/superuser derive from"
+verify = "identity keys on `idp_subject`, staff/superuser derive from"
+covers = ["STEWRD-CAP-86"]
+after = ["16.2"]
+hitl = false
+risk = "low"
+v6_key = "16-5-identity-is-oidc-delegated-no-local-passwords"

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 16.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Recall modes join the CLI"
+description = "candidates are `doc` and `memlog` only"
+verify = "candidates are `doc` and `memlog` only"
+covers = ["SCRIBE-CAP-25"]
+after = ["8.5"]
+hitl = false
+risk = "low"
+v6_key = "16-1-recall-modes-join-the-cli"

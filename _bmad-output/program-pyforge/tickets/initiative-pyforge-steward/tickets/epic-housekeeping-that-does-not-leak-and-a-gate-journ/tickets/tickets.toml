@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 68.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A workspace archive holds the work, not the environments, and one bad record never stops the sweep"
+description = "`workspace clean` to leave `.pixi/envs`, `.pixi/solve-group-envs` and `.pixi/bld` out of every archive and to report-and-keep a record it cannot decide instead of aborting"
+verify = "the merged worktree's archive holds its files and `.pixi/config.toml` but nothing under `.pixi/envs`; the stale record is reported skipped with its git error and is still in bookkeeping afterwards"
+covers = ["STEWRD-CAP-155"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "68-1-a-workspace-archive-holds-the-work-not-the-environments-and-one-bad-record-never-stops-the-sweep"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The pre-push gate skips a push that carries nothing new, and its journal names what was pushed"
+description = "every `pre-push` skip line to name the refs and commits that were actually pushed, and the hook to add no skip it cannot prove"
+verify = "the first still runs the preflight (env and stdin forms); the second's line names the pushed ref and sha, not `main`; the `dispatch/*` and delete lines name their refs"
+covers = ["STEWRD-CAP-156"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "68-2-the-pre-push-gate-skips-a-push-that-carries-nothing-new-and-its-journal-names-what-was-pushed"

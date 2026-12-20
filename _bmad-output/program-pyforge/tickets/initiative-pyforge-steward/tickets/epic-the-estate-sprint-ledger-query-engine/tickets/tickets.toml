@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 65.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Reusable, pluggable, feature-flagged estate sprint ledger query module & BMAD skill"
+description = "`SprintLedgerQueryEngine` provides a pluggable engine with feature-flag evaluation (OpenFeature-shaped `eval_flag`: CLI `--flag` → `FLAGS_<NAME>` env → `.steward/flags.json` → default; no SDK), Work Passports PostgreSQL sync with minted UUIDs, multi-format output (markdown, summary, json, table, sync-matrix, herald-facts, atlas-dataset, static-dossier, jira-csv, github-json), HTMX dashboard view, Django Admin registration, CLI verb `pyforge steward ledger-query`, Pixi tasks `sprint-ledger-query` (`pyforge-guild`) and `sprint-ledger-postgres-sync` (`pyforge-steward`), and the `bmad-sprint-ledger-query` skill"
+verify = "`SprintLedgerQueryEngine` provides a pluggable engine with feature-flag evaluation (OpenFeature-shaped `eval_flag`: CLI `--flag` → `FLAGS_<NAME>` env → `.steward/flags.json` → default; no SDK), Work Passports PostgreSQL sync with minted UUIDs, multi-format output (markdown, summary, json, table, sync-matrix, herald-facts, atlas-dataset, static-dossier, jira-csv, github-json), HTMX dashboard view, "
+covers = ["STEWRD-CAP-146", "STEWRD-CAP-147", "STEWRD-CAP-148", "STEWRD-CAP-149"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "65-1-reusable-pluggable-feature-flagged-estate-sprint-ledger-query-module-and-bmad-skill"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The ledger query answers done / running / next in one call"
+description = "every story the query engine returns to carry a `next` field, with `--ready` / `--running` filters and per-station ready/running counts in the summary"
+verify = "the fixture query reproduces that view verbatim (doctor 29.1 running; 24.1, 30.2 ready; 24.2, 24.3, 30.3 waiting; marshal 46.7 running;"
+covers = ["STEWRD-CAP-150"]
+after = ["65.1"]
+hitl = false
+risk = "low"
+v6_key = "65-2-the-ledger-query-answers-done-running-next-in-one-call"

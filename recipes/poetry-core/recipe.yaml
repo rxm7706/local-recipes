@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: poetry-core
+  version: "2.5.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/poetry_core-${{ version }}.tar.gz
+  sha256: 81d04c9253b19d0604718268d781867c8f7b2128e5b25bbf1e84141eec6b89c4
+  patches:
+    - 0001-vcs.patch
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }},<4.0.0
+
+tests:
+  - python:
+      imports:
+        - poetry.core
+        - poetry.core._vendor
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Poetry PEP 517 Build Backend
+  license: MIT
+  license_file: LICENSE
+  homepage: https://pypi.org/project/poetry-core/
+  repository: https://github.com/python-poetry/poetry-core
+  documentation: https://github.com/python-poetry/poetry-core/blob/main/README.md
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - xylar
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: poetry-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: poetry-core
+  cfe-purls:
+    - pkg:conda/poetry-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/poetry-core@${{ version }}
+  cfe-upstream-repo: https://github.com/python-poetry/poetry-core
+  cfe-upstream-homepage: https://pypi.org/project/poetry-core/
+  cfe-import-names: [poetry.core, poetry.core._vendor]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/poetry-core-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T05:27:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:10:55Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T02:47:46Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 2.4.1 -> 2.5.0; maintainers added: rxm7706
+####

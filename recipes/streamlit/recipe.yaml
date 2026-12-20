@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.68.0"
+
+package:
+  name: streamlit
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5d/22/8cc62ee6acedc71fde1cbfcbfc63af8a56909f0a4e651b2866e242b1a202/streamlit-1.68.0.tar.gz
+  sha256: c8801d954f35dc7428bfa6caf19f341b90e0646862da6bfd12e94144f0b2ba59
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=65.5.1
+    - wheel
+  run:
+    - cachetools
+    - gitpython
+    - tornado
+    - watchdog
+    - python >=${{ python_min }}
+    - altair !=5.4.0,!=5.4.1,<7,>=5.0.0
+    - blinker <2,>=1.5.0
+    - click <9,>=7.0
+    - numpy <3,>=1.23
+    - packaging >=20
+    - pandas <4,>=1.4.0
+    - pillow <13,>=7.1.0
+    - pydeck <1,>=0.8.0b4
+    - protobuf <8,>=5.26.1
+    - pyarrow <25,>=7.0
+    - requests <3,>=2.27
+    - tenacity <10,>=8.1.0
+    - toml <2,>=0.10.1
+    - typing_extensions <5,>=4.10.0
+    - starlette <1.4.0,>=0.46.0
+    - uvicorn <1,>=0.30.0
+    - httptools <1,>=0.6.3
+    - anyio <5,>=4.0.0
+    - python-multipart <1,>=0.0.10
+    - websockets <17,>=12.0.0
+    - itsdangerous <3,>=2.1.2
+
+    - typing-extensions <5,>=4.10.0
+tests:
+  - python:
+      imports:
+        - streamlit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://streamlit.io
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A faster way to build and share data apps
+  description: |
+    A faster way to build and share data apps
+  repository: https://github.com/streamlit/streamlit
+  documentation: https://docs.streamlit.io/
+
+extra:
+  recipe-maintainers:
+    - vdonato
+    - raybellwaves
+    - kmcgrady
+    - jroes
+    - xhochy
+    - lukasmasuch
+    - mayagbarnes
+    - raethlein
+    - sfc-gh-bnisco
+    - sfc-gh-lwilby
+    - sfc-gh-nbellante
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: streamlit
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: streamlit
+  cfe-purls:
+    - pkg:conda/streamlit@${{ version }}?channel=conda-forge
+    - pkg:pypi/streamlit@${{ version }}
+  cfe-upstream-repo: https://github.com/streamlit/streamlit
+  cfe-upstream-homepage: https://streamlit.io
+  cfe-import-names: [streamlit]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/streamlit-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.61.1
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T07:24:53Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:10:00Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:18:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel; run +cachetools +gitpython +tornado +watchdog; run pin itsdangerous (itsdangerous <3,>=2.1.2 vs itsdangerous >=2.1.2,<3))
+####

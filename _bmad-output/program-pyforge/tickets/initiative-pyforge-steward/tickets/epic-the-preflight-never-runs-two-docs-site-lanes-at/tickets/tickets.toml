@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 105.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The preflight never runs two docs-site lanes at once"
+description = "the lanes that install into, read from or build in `docs-site/` never to run at the same time"
+verify = "they share one mutex, `tree:docs-site`, so no two of them run at once, while a lane outside the set still overlaps them; a lane with a service key and the docs-site key takes both, in one sorted order, without deadlock; the pool never hands a slot to a lane whose mutex an in-flight lane holds, and a lane never holds a mutex while it waits for a dependency; the docs-site lanes trade turns among the"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "105-1-the-preflight-never-runs-two-docs-site-lanes-at-once"

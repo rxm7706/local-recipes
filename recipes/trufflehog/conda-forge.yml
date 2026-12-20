@@ -1,0 +1,27 @@
+# conda-forge.yml — pre-seeds the feedstock
+conda_build_tool: rattler-build
+conda_install_tool: pixi
+conda_forge_output_validation: true
+github:
+  branch_name: main
+  tooling_branch_name: main
+build_platform:
+  linux_aarch64: linux_64
+  osx_arm64: osx_64
+provider:
+  linux_aarch64: azure
+  osx_arm64: azure
+test: native_and_emulated
+bot:
+  automerge: true
+  check_solvable: true
+  inspection: hint-all
+
+#### CFE metadata AND comments
+# CFE comments
+#    Compiled Go CLI. inspection is hint-all (not update-grayskull) and
+#    run_deps_from_wheel is omitted: there is no Python wheel. The ARM
+#    provider block is the compiled pre-seed. linux_aarch64 cross-builds on
+#    linux_64; osx_arm64 cross-builds on osx_64. This block is local-only
+#    and is stripped before a feedstock push.
+####

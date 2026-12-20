@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: regex
+  version: "2026.12.10"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/regex-${{ version }}.tar.gz
+  sha256: 85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - setuptools >77.0.3
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - regex
+      pip_check: true
+
+about:
+  license: Apache-2.0 AND CNRI-Python
+  license_file: LICENSE.txt
+  summary: Alternative regular expression module, to replace re
+  homepage: https://github.com/mrabarnett/mrab-regex
+
+extra:
+  recipe-maintainers:
+    - kwilcox
+    - ocefpaf
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: regex
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: regex
+  cfe-purls:
+    - pkg:conda/regex@${{ version }}?channel=conda-forge
+    - pkg:pypi/regex@${{ version }}
+  cfe-upstream-repo: https://github.com/mrabarnett/mrab-regex
+  cfe-upstream-homepage: https://github.com/mrabarnett/mrab-regex
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/regex-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:41:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:43:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 2026.7.19 -> 2026.12.10; maintainers added: rxm7706
+####

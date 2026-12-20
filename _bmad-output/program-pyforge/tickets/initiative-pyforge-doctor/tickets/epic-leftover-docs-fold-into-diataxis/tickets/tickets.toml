@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 23.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Entry points are indexes; one owner per fact"
+description = "no operational procedure is copied verbatim across an entry point and a"
+verify = "no operational procedure is copied verbatim across an entry point and a"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-1-entry-points-are-indexes-one-owner-per-fact"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Fold the getting-started and air-gap cluster; stub the binders"
+description = "there is one tutorial path, one air-gap how-to, and one air-gap explanation"
+verify = "there is one tutorial path, one air-gap how-to, and one air-gap explanation"
+covers = []
+after = ["23.1"]
+hitl = false
+risk = "low"
+v6_key = "23-2-fold-the-getting-started-and-air-gap-cluster-stub-the-binders"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Sunset docs/specs/ by frontmatter status"
+description = "no shipped/superseded Tier-1 spec remains the live home"
+verify = "no shipped/superseded Tier-1 spec remains the live home"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-3-sunset-docs-specs-by-frontmatter-status"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Empty the intake inbox per its own README"
+description = "nothing a specified/realized/archived Dream already absorbed remains"
+verify = "nothing a specified/realized/archived Dream already absorbed remains"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-4-empty-the-intake-inbox-per-its-own-readme"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Archive citations for the five already-moved _bmad-output/ files"
+description = "no live doc cites the old `_bmad-output/` root path for those five files"
+verify = "no live doc cites the old `_bmad-output/` root path for those five files"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-5-archive-citations-for-the-five-already-moved-_bmad-output-files"
+
+[[entry]]
+id = 6
+type = "story"
+title = "MAP names publish roots; do not mint an empty vizro/ tree"
+description = "kedro-viz is not renamed"
+verify = "kedro-viz is not renamed"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "23-6-map-names-publish-roots-do-not-mint-an-empty-vizro-tree"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A new Doctor source flags leftover-shelf occupancy"
+description = "re-adding a dated campaign note at `_bmad-output/` root, or a second"
+verify = "re-adding a dated campaign note at `_bmad-output/` root, or a second"
+covers = []
+after = ["23.6"]
+hitl = false
+risk = "low"
+v6_key = "23-7-a-new-doctor-source-flags-leftover-shelf-occupancy"

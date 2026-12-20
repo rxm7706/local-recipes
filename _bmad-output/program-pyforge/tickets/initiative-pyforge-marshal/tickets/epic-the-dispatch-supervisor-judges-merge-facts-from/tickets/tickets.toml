@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 72.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dispatch supervisor reads merge facts from origin/main"
+description = "the supervisor to judge whether a story merged from `origin/main`, the ref the landing writes"
+verify = "`story_merged_on_main` and `branch_merged` read true, no land is attempted, no stuck-land tick is counted, and"
+covers = ["MARSHL-CAP-280", "MARSHL-REQ-227"]
+after = ["67.1"]
+hitl = false
+risk = "low"
+v6_key = "72-1-the-dispatch-supervisor-reads-merge-facts-from-origin-main"

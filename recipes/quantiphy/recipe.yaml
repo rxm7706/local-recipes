@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: quantiphy
+  version: "2.22.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: e14c0806eff01dfbb0c19ca12934719a2124c64f7100e60bed019efd634e545b
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - flit-core >=2
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - quantiphy
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  summary: QuantiPhy is a Python library that offers support for physical quantities
+  description: |
+    Author - Ken Kundert
+    QuantiPhy is a Python library that offers support for physical quantities.
+    A quantity is the pairing of a number and a unit of measure that indicates
+    the amount of some measurable thing. QuantiPhy provides quantity objects
+    that keep the units with the number, making it easy to share them as single
+    object. They subclass float and so can be used anywhere a real number is
+    appropriate.
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://quantiphy.readthedocs.io/
+  repository: https://github.com/kenkundert/quantiphy
+  documentation: https://quantiphy.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - danielbrown2
+    - KenKundert
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: quantiphy
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: quantiphy
+  cfe-purls:
+    - pkg:conda/quantiphy@${{ version }}?channel=conda-forge
+    - pkg:pypi/quantiphy@${{ version }}
+  cfe-upstream-repo: https://github.com/kenkundert/quantiphy
+  cfe-upstream-homepage: https://quantiphy.readthedocs.io/
+  cfe-import-names: [quantiphy]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:42Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:42Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "11.2.0"
+
+package:
+  name: cucumber-tag-expressions
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cucumber-tag-expressions/cucumber_tag_expressions-${{ version }}.tar.gz
+  sha256: 7de37ff754acd8a09a62ce37183ba235d7d1bcbfde17ea1bdbb2de517b689273
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.12.0,<0.13.0
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cucumber_tag_expressions
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/cucumber/tag-expressions
+  license: MIT
+  license_file: LICENSE
+  summary: Provides a tag-expression parser and evaluation logic for cucumber/behave
+  description: |
+    Provides a tag-expression parser and evaluation logic for cucumber/behave
+  repository: https://github.com/cucumber/tag-expressions
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cucumber-tag-expressions
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cucumber-tag-expressions
+  cfe-purls:
+    - pkg:conda/cucumber-tag-expressions@${{ version }}?channel=conda-forge
+    - pkg:pypi/cucumber-tag-expressions@${{ version }}
+  cfe-upstream-repo: https://github.com/cucumber/tag-expressions
+  cfe-upstream-homepage: https://github.com/cucumber/tag-expressions
+  cfe-import-names: [cucumber_tag_expressions]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/cucumber-tag-expressions-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:42:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:34:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T01:43:09Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 11.0.1 -> 11.2.0; maintainers added: rxm7706
+####

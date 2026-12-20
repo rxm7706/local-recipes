@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: etelemetry
+  version: "0.3.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/sensein/${{ name }}-client/archive/v${{ version }}.tar.gz
+  sha256: 91861fc0e9593e583ad12610a99859d88a45216f59e803c96cfa8b7334f6171f
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - ci-info
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - etelemetry
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A lightweight python client to communicate with the etelemetry server
+  description: |
+    A lightweight python client to communicate with the etelemetry server
+    to provide version checks for Python developers.
+  homepage: https://github.com/sensein/etelemetry-client
+  repository: https://github.com/sensein/etelemetry-client
+
+extra:
+  recipe-maintainers:
+    - mgxd
+    - satra
+    - effigies
+    - yarikoptic
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: etelemetry
+  cfe-upstream-registry: github
+  cfe-upstream-name: etelemetry-client
+  cfe-purls:
+    - pkg:conda/etelemetry@${{ version }}?channel=conda-forge
+    - pkg:github/etelemetry-client@${{ version }}
+  cfe-upstream-repo: https://github.com/sensein/etelemetry-client
+  cfe-upstream-homepage: https://github.com/sensein/etelemetry-client
+  cfe-import-names: [etelemetry]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

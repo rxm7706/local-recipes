@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.345.4"
+
+package:
+  name: strawberry-graphql
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/97/e0/3a26ccb3e742502ab0aff05c789a4b4ce9feaaf41214647703a86eed9ace/strawberry_graphql-0.345.4.tar.gz
+  sha256: 5780a2d4202a82871736bd974b4b1471a35451495544f408fcf37e76ff803823
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - uv-build >=0.11,<0.12
+  run:
+    - python >=${{ python_min }}
+    - graphql-core <3.4.0,>=3.2.0
+    - typing_extensions >=4.14.0
+    - python-dateutil >=2.7
+    - packaging >=23
+    - cross-web >=0.6.0
+
+    - typing-extensions >=4.14.0
+tests:
+  - python:
+      imports:
+        - strawberry
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://strawberry.rocks/
+  license: MIT
+  license_file: LICENSE
+  summary: A library for creating GraphQL APIs
+  description: |
+    A library for creating GraphQL APIs
+  documentation: https://strawberry.rocks/
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - thewchan
+    - bollwyvl
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: strawberry-graphql
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: strawberry-graphql
+  cfe-purls:
+    - pkg:conda/strawberry-graphql@${{ version }}?channel=conda-forge
+    - pkg:pypi/strawberry-graphql@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://strawberry.rocks/
+  cfe-import-names: [strawberry]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/strawberry-graphql-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:24:52Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T12:22:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:20:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -uv-build; run -cross-web -graphql-core -packaging -python -python-dateutil -typing-extensions)
+####

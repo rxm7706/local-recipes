@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:local-recipes:pyforge-doctor:docs-map-schema",
+  "title": "DocsMap",
+  "description": "Story 30.2 (DOCTOR-CAP-84): docs/map.yaml's own schema -- the machine registry docs/MAP.md's generated Page registry section renders from. One entry per page under the four Diataxis quadrant directories docs/MAP.md governs. sources/generator are for kind: generated pages (Story 30.3); a generated page's derived_at/tree stamp lives in the page's own header, never in this registry (Story 30.6); an authored page's staleness signal comes from that page's OWN frontmatter sources:/verified:, never duplicated here. Story 48.1 (DOCTOR-CAP-90): optional sections list orders non-docs site mounts (herald, pipelines, …).",
+  "type": "object",
+  "required": ["schema_version", "pages"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/page" }
+    },
+    "sections": {
+      "type": "array",
+      "description": "Site sections outside the docs shelf (Story 48.1 / CAP-90): ordering and ownership for Pages mounts herald reads in Story 43.7.",
+      "items": { "$ref": "#/$defs/section" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": ["path", "quadrant", "owner", "kind"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "docs/-relative path, e.g. how-to/pixi-tasks.md."
+        },
+        "quadrant": {
+          "enum": ["tutorials", "how-to", "reference", "explanation"]
+        },
+        "owner": {
+          "type": "string",
+          "description": "Station slug (e.g. doctor) or fleet."
+        },
+        "kind": {
+          "enum": ["generated", "authored", "pointer"]
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "kind: generated only (Story 30.3) -- the inputs a generator derives the page from."
+        },
+        "generator": {
+          "type": "string",
+          "description": "kind: generated only (Story 30.3) -- repo-relative path to the script that derives this page (e.g. scripts/docs_pixi_tasks.py). docs-currency's generated-page-stale check runs it with --check and reads its exit code; the matching pixi task under guild-tasks regenerates it for real."
+        }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": ["key", "label", "href", "owner", "order"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Stable slug for this section (Story 48.1)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human menu label for this section."
+        },
+        "href": {
+          "type": "string",
+          "description": "Site-root-relative directory path (trailing slash); never absolute or parent-relative."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Station slug that publishes this section."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort key among sections; lower appears earlier in nav."
+        },
+        "entries": {
+          "type": "array",
+          "description": "Optional sub-entries within this section.",
+          "items": { "$ref": "#/$defs/section_entry" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "section_entry": {
+      "type": "object",
+      "required": ["key", "label", "href"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Stable slug for this entry within its section."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human label for this entry."
+        },
+        "href": {
+          "type": "string",
+          "description": "Site-root-relative directory path (trailing slash)."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

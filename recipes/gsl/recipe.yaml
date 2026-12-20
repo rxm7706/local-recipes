@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 2.9
+
+package:
+  name: gsl
+  version: ${{ version }}
+
+source:
+  url: http://ftp.gnu.org/gnu/gsl/gsl-${{ version }}.tar.gz
+  sha256: 9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e
+  patches:
+    # Taken from https://github.com/ampl/gsl/tree/v2.4.0
+    - if: win
+      then: patch_for_windows.diff
+
+build:
+  number: 0
+  script: build.sh
+  skip: win and vc<14
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: win
+      then: autotools_clang_conda
+    - if: unix
+      then: autoconf
+    - if: unix
+      then: automake
+    - if: unix
+      then: libtool
+    - if: unix
+      then: make
+  host:
+    - libblas
+    - libcblas
+  run:
+  run_exports:
+    - ${{ pin_subpackage("gsl", upper_bound="x.x") }}
+
+tests:
+  - files:
+      recipe:
+        - test
+    requirements:
+      run:
+        - ${{ compiler('c') }}
+        - pkg-config
+        - if: win
+          then: m2-grep
+    script:
+      - if: not win
+        then: gsl-config --prefix
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\gsl.lib       exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\gslcblas.lib  exit 1
+      - if: win
+        then: if not exist %LIBRARY_BIN%\\gsl*.dll      exit 1
+      - if: not win
+        then: ls -al $PREFIX/lib/libgsl${SHLIB_EXT}
+      - if: not win
+        then: ls -al $PREFIX/lib/libgslcblas${SHLIB_EXT}
+      - if: osx
+        then: ls -al $PREFIX/lib/libgslcblas.0.dylib
+      - if: osx
+        then: ls -al $PREFIX/lib/libgsl.*.dylib
+      - if: linux
+        then: ls -al $PREFIX/lib/libgslcblas.so.0
+      - if: linux
+        then: ls -al $PREFIX/lib/libgsl.so.*
+      - if: unix
+        then: pkg-config --cflags --libs gsl | grep $PREFIX
+
+about:
+  license: GPL-3.0-or-later
+  license_file:
+    - COPYING
+    - if: win
+      then: getopt_LICENSE.txt
+  summary: GNU Scientific Library
+  homepage: http://www.gnu.org/software/gsl/
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: gsl
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/gsl-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T06:48:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - kwilcox
+    - ocefpaf
+    - traversaro

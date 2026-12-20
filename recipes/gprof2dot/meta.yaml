@@ -1,0 +1,47 @@
+{% set name = "gprof2dot" %}
+{% set version = "2026.12.5" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/gprof2dot-{{ version }}.tar.gz
+  sha256: 905dcf9a69a7efd8ed2ee879db922eb27de20d61df7065983f1ee4111a1f6f1a
+
+build:
+  entry_points:
+    - gprof2dot = gprof2dot:main
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - setuptools
+    - pip
+  run:
+    - python >={{ python_min }}
+
+test:
+  imports:
+    - gprof2dot
+  commands:
+    - pip check
+    - gprof2dot --help
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://github.com/jrfonseca/gprof2dot
+  license: LGPL-3.0-or-later
+  license_family: LGPL
+  license_file: LICENSE.txt
+  summary: Generate a dot graph from the output of several profilers.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pmgrafe

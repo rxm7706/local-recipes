@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A new Dream or Spec folder without a declared exemption is a finding"
+description = "a remainder with no `fold-exemption:` or a value outside the"
+verify = "a remainder with no `fold-exemption:` or a value outside the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-1-a-new-dream-or-spec-folder-without-a-declared-exemption-is-a-finding"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A product requirement minted after the rule date names its source capability"
+description = "a new FR with"
+verify = "a new FR with"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-2-a-product-requirement-minted-after-the-rule-date-names-its-source-capability"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The ledger-regression verdict reads a re-key map, so a rebase moves done rows as done"
+description = "a `done` row whose key moves per the"
+verify = "a `done` row whose key moves per the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "25-3-the-ledger-regression-verdict-reads-a-re-key-map-so-a-rebase-moves-done-rows-as-done"

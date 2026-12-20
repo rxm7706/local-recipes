@@ -1,0 +1,964 @@
+# Marshal project-policy layer for pyforge-doctor.
+#
+# The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
+# invocation flags, last wins. Found by convention at
+# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# still overrides the lookup.
+#
+# WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
+# `.bmad-loop/policy.toml` a derived artifact (AD-12/AD-35) and untracked it, closing
+# the F-1 cross-project bleed. But nothing reachable RENDERED it: the writer's only
+# callers were its own tests, `marshal config` merely printed, and no pixi task called
+# either. Merging that story then DELETED the file from pyforge-marshal's own loop
+# home, leaving it with no policy at all -- the exact state 1.10's SEQUENCING (hard)
+# note forbade. A derived artifact needs a governed SOURCE; this is that source.
+#
+# Only keys that differ from Marshal's built-in defaults appear here. Deliberately
+# ABSENT:
+#   * `worktree_seed_paths` -- generated from the project slug, so restating it would
+#     create a second truth that could drift.
+#   (`model_tier_map` lives at file end — Story 33.6 / FR-51.)
+#
+# gate_mode: unattended (operator direction, 2026-07-26). This is the HUMAN approval
+# gate ONLY -- the independent reviewer still runs on every story.
+gate_mode = "none"
+
+# harness_preference (Story 22.8, FR-193 CAP-8): cursor-only while Claude Code
+# is spend-limited (2026-09-01 Epic 28 + atlas drain on composer-2.5-fast).
+# Mirrors pyforge-marshal's/-atlas's/-warden's/-steward's own override -- this
+# station never got it, so its dispatches inherited the repo-default
+# `harness_preference` (claude-first) while still resolving `model_tier_map`'s
+# composer-2.5-fast (a Cursor-only model name), a pairing Claude Code's CLI
+# refuses outright. Found live 2026-09-10 when the drain-to-zero dispatch
+# failed identically at launch.
+# 2026-09-18 (operator ruling: Cursor is out of usage for the week) -- claude-only,
+# mirroring pyforge-herald PR #1458. `--harness claude` alone cannot move a
+# station whose tier map names an inline `{ harness = "cursor", ... }` dev entry
+# (Story 28.11 leads the walk with it; spec-pyforge-marshal CAP-246 / Story 50.3
+# is the fix). Flip this line and the tier map together when Cursor returns.
+# 2026-10-03 (operator ruling): cursor-only, on composer-2.5-fast, the setup marshal (#1757) and steward (#1770)
+# run. Flip the harness line and the tier map together.
+harness_preference = ["cursor"]
+
+# merge_subject_template: no override -- the repo default
+# ("Merge {slug}/{key} into main", Story 50.4/spec-pyforge-marshal CAP-247)
+# is now station-scoped at the grammar layer, making this station's former
+# override redundant. It's removed here rather than kept-but-inert to avoid
+# a second truth that could silently drift from the default. History: this
+# override was added 2026-09-18 after herald PR #1457's finding that another
+# station's unscoped "Merge N-M into main" merge could read as this
+# station's own N.M already merged (Story 35.1's known_keys corroboration
+# only rejects a match whose key is NOT already tracked). The gate-side fix
+# -- the `{slug}` placeholder in the templated shape itself -- is what Story
+# 50.4 shipped.
+
+# verify_commands: THIS station's own suite. Every home except atlas and warden was
+# cloned from warden's and inherited `pyforge-warden-test`, so a story here would have
+# gone green on warden's tests while this station's own never ran.
+verify_commands = [
+  "pixi run --frozen -e pyforge-doctor pyforge-doctor-test",
+]
+
+
+# epic_surfaces (AD-27): station-wide default for every currently-declared
+# epic (2026-08-31, fleet-uniformity pass). Without an entry, effective_surface
+# falls back to an EMPTY tuple -- MRS-GATE-007 fires on every changed path,
+# unconditionally (see dispatch_verify.py's plain dict .get(epic, ()) lookup,
+# no wildcard/default key support). This station had no [epic_surfaces] block
+# at all until now. Same stopgap pattern as pyforge-atlas/-marshal/-scribe.
+
+
+[epic_surfaces]
+"1" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"2" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"3" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"4" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"5" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"6" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"7" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"8" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"9" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"10" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"11" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"12" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"13" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"14" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"15" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"16" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"17" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"18" = [
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+
+"20" = [  # whole-suite drift + two detectors + RCA routing (spec-bmad-suite-lifecycle doctor relays), added 2026-09-06
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  ".agents/skills/bmad-agent-doctor/**",
+  "AGENTS.md",
+]
+
+"34" = [  # every capability ships behind a flag -- the rule, the gate, the inventory (spec-feature-flag-governance
+          # CAP-1, CAP-2, CAP-4's gate clause, CAP-7), added 2026-09-28. Guild-owned Spec, Doctor as mechanism Smith
+          # (the Epic 24 relay): the gate ships outside every pyforge.<station> package (Charter section 6), so its
+          # scripts, data, tests and reference page are admitted here beside the default surface.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  # 34.1-34.5: the rule, the baseline, the gate and the inventory (scripts/), their tests, their allowlist lines;
+  # 34.6 (the shared-key fix) and 34.7 (the retirement path: the owner rule, flag-retired-still-read, the retired
+  # inventory cell, flag-owner-mismatch, added 2026-10-15) change the same gate, inventory and tests, and the
+  # block page below
+  "scripts/flag_rule.py",
+  "scripts/flag_rule_baseline.py",
+  "scripts/flag_gate_check.py",
+  "scripts/flag_inventory.py",
+  "scripts/spec_surface_allowlist.txt",
+  "tests/scripts/test_flag_rule.py",
+  "tests/scripts/test_flag_gate_check.py",
+  "tests/scripts/test_flag_inventory.py",
+  # the Guild data beside guild-roster.json, the inventory reports, the Guild Spec's memlog
+  "docs/governance/guild-roster.json",
+  "docs/governance/flag-rule-baseline.json",
+  "docs/governance/flag-inventory/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
+  # 34.1: the block's one written shape and the pointer to it
+  "docs/reference/story-spec-flag-block.md",
+  "docs/reference/station-verify-commands.md",
+  "docs/map.yaml",
+  "docs/MAP.md",
+  # 34.2: the Story 24.2 companion meta-test in the core suite
+  "src/shared/packages/pyforge-core/tests/meta/test_flag_gate_stays_outside_every_station.py",
+  # co-governor reconciles
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"35" = [  # capability-ledger's post-PIN check reads only live Specs (spec-pyforge-doctor CAP-87), added 2026-09-28 (night)
+  # 35.1: sources/capability_ledger.py and tests/unit/test_capability_ledger.py, inside the default surface
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  # co-governor reconciles (spec-pyforge-core governs every station's src)
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"42" = [  # a repeated frontmatter key in a story spec turns Detectors red (a new source under CAP-81 with CAP-86, no
+  # CAP; Story 42.1), added 2026-10-11. The default surface, restated because a declared entry replaces it outright,
+  # plus the detector registry and its tests, the pixi task's generated reference pages and their map stamps, and
+  # every Spec memlog a reconcile names (spec-pyforge-core co-governs station src/; pixi.toml has several governors).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/detectors.py",
+  "tests/scripts/**",
+  "docs/reference/detectors.md",
+  "docs/how-to/pixi-tasks.md",
+  "docs/map.yaml",
+  "docs/MAP.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"43" = [  # bmad-drift knows every file marshal dispatch writes into Tier-3 (a fix under CAP-12 with CAP-11, no CAP;
+  # Story 43.1), added 2026-10-12. The default surface, restated because a declared entry replaces it outright, plus
+  # the script that carries bmad-drift's --fix and its reference classify() copy, its tests, marshal's SYNC-RUNBOOK
+  # rows that name the rules, the ledger row it closes, and every Spec memlog a reconcile names (spec-pyforge-core
+  # co-governs station src/).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/bmad_drift_check.py",
+  "tests/scripts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"44" = [  # the doctor check speed budget holds under preflight load (a test-only fix under CAP-1 and NFR-4, no CAP;
+  # Story 44.1), added 2026-10-12. The default surface, restated because a declared entry replaces it outright, plus
+  # the tracked deferral ledger (DW-doctor-44-1) and every Spec memlog a reconcile names (spec-pyforge-core co-governs
+  # station src/).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"45" = [  # Doctor names the CI surfaces that drifted, stuck or outlived their review date (a new source under CAP-89 /
+  # FR-22, consuming spec-pyforge-steward:CAP-166; Story 45.1), added 2026-10-14. The default surface, restated because a
+  # declared entry replaces it outright, plus fleet-picture (one ATTENTION probe) and its tests, and every Spec memlog a
+  # reconcile names (spec-pyforge-core co-governs station src/; spec-pyforge-marshal names scripts/fleet_picture.py).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/fleet_picture.py",
+  "tests/scripts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  # Story 45.3 (2026-10-22) adds the conda-forge-expert meta-test that stubs every fleet-picture probe, and the CFE
+  # version carriers its Rule-2 retro edits, so a later Epic-45 dispatch that stubs a new probe there is in scope
+  # (MRS-GATE-007). The surface widens the scope check only; it does not add the CFE lane to a dispatch's verify.
+  ".agents/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py",
+  ".agents/skills/conda-forge-expert/CHANGELOG.md",
+  ".agents/skills/conda-forge-expert/SKILL.md",
+  ".agents/skills/conda-forge-expert/MANIFEST.yaml",
+  ".agents/skills/conda-forge-expert/config/skill-config.yaml",
+]
+"46" = [  # the env-hygiene scan stops growing with the test suite (a fix under CAP-1 and NFR-4, no CAP; Story 46.1,
+  # closing DW-doctor-44-1), added 2026-10-12. The default surface, restated because a declared entry replaces it outright,
+  # plus the tracked deferral ledger and every Spec memlog a reconcile names (spec-pyforge-core co-governs station src/).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"47" = [  # the Detectors scripts lane finishes inside its timeout (a fix under CAP-42 and CAP-43, no CAP; Story 47.1),
+  # added 2026-10-14. The default surface, restated because a declared entry replaces it outright, plus the one test file
+  # and the one workflow the story changes, and every Spec memlog a reconcile names.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "tests/scripts/test_detectors_doctor_sources.py",
+  ".github/workflows/detectors.yml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"48" = [  # one registry orders the whole Pages site, and a stale site tells on itself (CAP-90 / FR-23 and CAP-91 /
+  # FR-24; Stories 48.1 and 48.2), added 2026-10-14. The default surface, restated because a declared entry replaces it
+  # outright, plus the registry and its render (docs/map.yaml, docs/MAP.md outside the markers; the docs-map schema sits
+  # under the package), fleet-picture (one ATTENTION probe) and its tests, and every Spec memlog a reconcile names
+  # (spec-pyforge-core co-governs station src/; spec-pyforge-marshal names scripts/fleet_picture.py). Nothing under
+  # docsite/ or docs-site/: the renderer is herald's (AD-14).
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "docs/map.yaml",
+  "docs/MAP.md",
+  "scripts/fleet_picture.py",
+  "tests/scripts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"49" = [  # the detector registry finds each detector's task by its path (a fix under FR-15, the registry Doctor owns, no
+  # CAP; Story 49.1), added 2026-10-17. The default surface, restated because a declared entry replaces it outright, plus
+  # the registry, the new test and steward's library-task test it corrects, the ledger rows it closes (DW-doctor-103-3-1,
+  # and DW-doctor-47-1-1 at review), steward's ledger for the DW-steward-49-1-1 row its review opened, and every Spec
+  # memlog a reconcile names.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/detectors.py",
+  "tests/scripts/test_detectors_task_match.py",
+  "tests/scripts/test_pyforge_ci_is_stdlib_only.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"41" = [  # Phases 4 and 5 of the deferral burn-down: doctor's medium and low deferrals (fix stories, no new CAP), added 2026-10-03
+  # The default surface, restated because a declared entry replaces it outright, plus what the four stories touch
+  # outside the package: the spec-surface, verdict-writer and baseline scripts and their tests (41.1), the detectors
+  # registry and fleet_scan.py (41.1-41.4), doctor's epics Status lines, SPEC re-derive and allowlist (41.2), the
+  # flag-inventory re-run (41.2), the 34 glued Dream openers and the docs pages (41.3), the doctor persona, the
+  # hatchling pins and the CFE fleet-picture and spec-surface meta-tests (41.1, 41.4), the ledger rows each closes,
+  # and every Spec memlog a reconcile names.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/spec_surface_check.py",
+  "scripts/spec_surface_allowlist.txt",
+  "scripts/apply_verification_verdicts.py",
+  "scripts/deferred_work_baseline.py",
+  "scripts/.deferred-work-baseline.json",
+  "scripts/detectors.py",
+  "scripts/fleet_scan.py",
+  "tests/scripts/**",
+  ".github/workflows/detectors.yml",
+  "docs/dreams/*.md",
+  "docs/how-to/github-actions-recipe-ci.md",
+  "docs/explanation/pyforge-estate-overview.md",
+  "docs/_STYLE_GUIDE.md",
+  "docs/reference/**",
+  "docs/map.yaml",
+  "docs/MAP.md",
+  "docs/governance/flag-inventory/**",
+  ".agents/skills/bmad-agent-doctor/**",
+  ".agents/skills/conda-forge-expert/tests/meta/**",
+  ".agents/skills/conda-forge-expert/CHANGELOG.md",
+  ".agents/skills/conda-forge-expert/SKILL.md",
+  # co-governor reconciles (spec-pyforge-core governs every station's src; genesis, marshal, steward and
+  # spec-surface-drift-reconciliation govern files named above)
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"40" = [  # Phase 2 of the deferral burn-down: doctor's high deferrals (a fix story, no new CAP), added 2026-10-02
+  # 40.1 touches only sources/board.py, sources/factory.py, sources/ledger.py, score.py and their tests, inside the
+  # default surface; restated here with the ledger rows it closes and every Spec memlog.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  # co-governor reconciles (spec-pyforge-core governs every station's src)
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"39" = [  # pr-preflight runs every step of the Detectors scripts lane (CAP-42, CAP-43), added 2026-10-01
+  # 39.1 adds a pixi task and a pr-preflight leg and renames a detectors.yml step; the meta-test is in the default surface.
+  "src/shared/packages/pyforge-doctor/**",
+  "tests/scripts/test_detectors_doctor_sources.py",
+  "docs/how-to/pixi-tasks.md",
+  "docs/map.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  ".github/workflows/detectors.yml",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  # co-governor reconciles (spec-pyforge-core governs every station's src)
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"38" = [  # Doctor stops letting deferrals and dead checks pile up (CAP-29, CAP-88, CAP-42, CAP-1), added 2026-10-01
+  # 38.3 adds a pixi task and a detectors.py row; the rest is inside the default surface.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/detectors.py",
+  "tests/scripts/test_detectors_doctor_sources.py",
+  ".github/workflows/detectors.yml",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  # co-governor reconciles (spec-pyforge-core governs every station's src)
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"51" = [  # the inventory and the gate measure the CAP-7 retrofit as ruled (a fix under CAP-20; spec-feature-flag-governance CAP-7), added 2026-10-26.
+  "scripts/flag_inventory.py",
+  "scripts/flag_gate_check.py",
+  "src/shared/packages/pyforge-doctor/**",
+  "tests/scripts/**",
+  "docs/governance/guild-roster.json",
+  "docs/governance/flag-inventory/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/**",
+  "docs/dreams/pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/archive-v6/specs/spec-feature-flag-governance/**",
+]
+
+"55" = [  # the repo-scope detectors and the doctor suite answer in seconds (fixes under CAP-20 / CAP-42; relay of spec-pyforge-steward CAP-175), added 2026-10-27.
+  "src/shared/packages/pyforge-doctor/**",
+  "scripts/chain_currency_sweep_check.py",
+  "tests/scripts/**",
+  "pixi.toml",
+  ".github/workflows/pyforge-station-tests.yml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/**",
+  "docs/dreams/pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"56" = [  # the cutover's detectors read the real ledger and the writer lock, and a source that measured nothing is never a pass (CAP-93, CAP-94, CAP-95, CAP-100), added 2026-11-10.
+  "src/shared/packages/pyforge-doctor/**",
+  "scripts/detectors.py",
+  "tests/scripts/test_detectors_doctor_sources.py",
+  "docs/reference/judgement-vocabulary.md",
+  "docs/how-to/run-and-understand-detectors.md",
+  "docs/reference/detectors.md",
+  "docs/map.yaml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/**",
+  "docs/dreams/pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"57" = [  # the doctor Spec says what the code does, and its public contract is written once (CAP-96..CAP-99; decisions D1 and D4), added 2026-11-10.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/**",
+  "docs/dreams/pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+
+"58" = [  # the package-local half is the rebuild oracle, and the branch's baselines name only live Specs (CAP-97, CAP-59), added 2026-11-10.
+  "src/shared/packages/pyforge-doctor/**",
+  "scripts/spec_surface_check.py",
+  "scripts/memlog_fidelity_check.py",
+  "tests/scripts/test_spec_surface_prune.py",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/spec_surface_allowlist.txt",
+  "docs/governance/fr-baseline.json",
+  "docs/governance/flag-inventory/**",
+  "docs-site/src/content/ci-status.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/**",
+  "docs/dreams/pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+]
+"59" = [  # every registered page is read, and the documentation currency checks fail (CAP-84 amended), added 2026-11-17.
+  "README.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "docs-site/README.md",
+  "docs/MAP.md",
+  "docs/dashboard/README.md",
+  "docs/explanation/**",
+  "docs/explanation/README.md",
+  "docs/how-to/**",
+  "docs/how-to/README.md",
+  "docs/how-to/github-actions-recipe-ci.md",
+  "docs/how-to/pixi-tasks.md",
+  "docs/index.md",
+  "docs/intake/README.md",
+  "docs/map.yaml",
+  "docs/reference/**",
+  "docs/reference/README.md",
+  "docs/reference/agent-memory-lifecycle.md",
+  "docs/reference/bmad-estate-llms-full.md",
+  "docs/reference/detectors.md",
+  "docs/reference/environments.md",
+  "docs/reference/github-workflows.md",
+  "docs/reference/skills-catalog.md",
+  "docs/reference/station-cheat-sheet.md",
+  "docs/tutorials/**",
+  "docs/tutorials/README.md",
+  "docs/tutorials/local-platform-development.md",
+  "pixi.toml",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/docs_github_workflows.py",
+  "src/platform/README.md",
+  "src/shared/packages/pyforge-*/README.md",
+  "src/shared/packages/pyforge-doctor/docs/**",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py",
+  "src/shared/packages/pyforge-doctor/tests/meta/**",
+  "src/shared/packages/pyforge-doctor/tests/unit/**",
+  "src/shared/packages/pyforge-herald/docs/**",
+  "src/shared/packages/pyforge-marshal/docs/**",
+  "src/shared/packages/pyforge-scribe/docs/**",
+  "src/shared/packages/pyforge-steward/docs/**",
+  "tests/scripts/test_docs_github_workflows.py",
+]
+"60" = [  # The documentation refresh's deferred rows close (spec-pyforge-doctor CAP-84, CAP-2, CAP-3), added 2026-11-18.
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "docs/MAP.md",
+  "docs/explanation/**",
+  "docs/how-to/**",
+  "docs/map.yaml",
+  "docs/reference/**",
+  "docs/tutorials/**",
+  "scripts/_docs_gen_common.py",
+  "scripts/docs_*.py",
+  "scripts/mirror-channels.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/atlas.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/warden.py",
+  "src/shared/packages/pyforge-doctor/tests/**",
+  "tests/scripts/test_docs_*.py",
+]
+"61" = [  # The documentation says what the tree does (spec-pyforge-doctor CAP-84), added 2026-11-24
+  ".agents/memory/README.md",
+  ".agents/skills/bmad-agent-*/SKILL.md",
+  ".github/pull_request_template.md",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "docs-site/src/content/dossier/dossier.yml",
+  "docs/MAP.md",
+  "docs/_STYLE_GUIDE.md",
+  "docs/dreams/README.md",
+  "docs/explanation/**",
+  "docs/foundry/**",
+  "docs/governance/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/deferred-work-ledger.md",
+  "docs/how-to/**",
+  "docs/map.yaml",
+  "docs/reference/**",
+  "docs/tutorials/**",
+  "scripts/.spec-surface-baseline.json",
+  "src/platform/**/README.md",
+  "src/shared/packages/*/README.md",
+  "src/shared/packages/pyforge-atlas/**/*.md",
+  "src/shared/packages/pyforge-herald/web/README.md",
+  "src/shared/packages/pyforge-marshal/tests/integration/README.md",
+]
+"62" = [  # The kill switch writes the flag tree whole and reports its reason (spec-pyforge-doctor CAP-96), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/actuators/flag_kill_switch.py",
+  "src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py",
+]
+"63" = [  # Doctor's verdict takes its exit codes from the declaration (spec-pyforge-steward:CAP-184), added 2026-11-25
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "docs/dreams/pyforge-doctor.md",
+  "scripts/.spec-surface-baseline.json",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py",
+  "src/shared/packages/pyforge-doctor/tests/meta/test_verdict_reads_the_exit_declaration.py",
+]
+"74" = [  # Doctor judges whether herald's outputs are current (spec-pyforge-doctor CAP-101; CAP-84 amended), added 2026-11-28; the union of both stories' surfaces, since the gate intersects literal globs
+  ".agents/skills/conda-forge-expert/CHANGELOG.md",
+  ".agents/skills/conda-forge-expert/SKILL.md",
+  ".agents/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-whether-herald-s-outputs-are-curre/tickets/story-doctor-judges-whether-herald-outputs-are-current-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-whether-herald-s-outputs-are-curre/tickets/story-docs-currency-covers-the-herald-pages-and-the-ro-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",
+  "docs/MAP.md",
+  "docs/dreams/pyforge-doctor.md",
+  "docs/explanation/herald-four-moments.md",
+  "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md",
+  "docs/how-to/presentation-deck.md",
+  "docs/how-to/record-progress-claims-and-notices-with-herald.md",
+  "docs/how-to/run-herald-live-backend-locally.md",
+  "docs/how-to/troubleshoot-herald-moments.md",
+  "docs/map.yaml",
+  "docs/reference/herald-web-dashboard.md",
+  "docs/reference/herald-webhook-endpoint.md",
+  "scripts/.spec-surface-baseline.json",
+  "scripts/fleet_picture.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py",
+  "src/shared/packages/pyforge-doctor/tests/meta/**",
+  "src/shared/packages/pyforge-doctor/tests/unit/**",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py",
+  "src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py",
+  "tests/scripts/scripts-lib-test.txt",
+  "tests/scripts/test_fleet_picture_deck_currency.py",
+]
+
+# dispatch (Story 102.1 / spec-pyforge-marshal CAP-161), added 2026-10-15: a re-landing reuses this station's own
+# verified verdict when only merges of main and planning-only commits moved the branch since the head it judged,
+# after a narrow re-check, and still waits for CI (operator rulings 2026-10-15; the Pages stations' speed ask). The
+# block's other keys keep their defaults: each is read at the consumer when a block omits it.
+
+[dispatch]
+landing_reverify = "on-code-change"
+
+# model_tier_map (FR-51, Story 33.6): difficulty class -> {stage: model}.
+# Must stay LAST in this file (TOML table scoping).
+# context (Story 28.34, token-economy CAP-3): this station declares NO
+# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (spin reference
+# wiring) both landed 2026-09-10/20, so the two layers this file used to
+# hold declared-off (wire, structure-graph) are no longer blocked. Per
+# policy-defaults.toml's own composition rule (declaring ANY part of
+# [context] here wholesale-replaces the 5-layer default for this station),
+# the fix is to declare nothing and inherit the clean repo-wide default:
+# all 4 harness-agnostic layers on, wire auto-resolved per harness.
+
+# 2026-09-18: back on Claude Code (see harness_preference above) -- the same
+# sonnet-dev / opus-review pairing the plain [adapter]/[adapter.review]
+# baseline uses, kept as explicit {harness, model} tables in the fails-safe
+# shape Story 33.15 established (spec-cursor-native-tier-map CAP-1). The
+# 2026-09-13 Cursor Ultra ladder (composer-2.5-fast / grok-4.6 / composer-2.5)
+# is in git history for the week Cursor usage returns.
+# 2026-10-03 (operator ruling, see harness_preference above): Cursor on composer-2.5-fast for dev and review in the
+# heavy and medium tiers (an undeclared difficulty resolves to medium on dispatch); easy keeps composer-2.5.
+[model_tier_map.heavy]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.medium]
+dev = { harness = "cursor", model = "composer-2.5-fast" }
+review = { harness = "cursor", model = "composer-2.5-fast" }
+
+[model_tier_map.easy]
+dev = { harness = "cursor", model = "composer-2.5" }

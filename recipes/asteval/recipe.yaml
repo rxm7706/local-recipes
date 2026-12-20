@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.10"
+
+package:
+  name: asteval
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/asteval/asteval-${{ version }}.tar.gz
+  sha256: 46a4ed13cc2e4a29a21418f89dedd57db70d98eb96db0fb4c441d4edb2f5afed
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=45
+    - setuptools-scm >=6.2
+  run:
+    - python >=${{ python_min }}
+
+    - numpy
+    - pip
+    - setuptools
+    - setuptools-scm
+tests:
+  - python:
+      imports:
+        - asteval
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/lmfit/asteval
+  license: MIT
+  license_file: LICENSE
+  summary: Safe, minimalistic evaluator of python expression using ast module
+  description: |
+    Safe, minimalistic evaluator of python expression using ast module
+  documentation: https://lmfit.github.io/asteval/
+
+extra:
+  recipe-maintainers:
+    - souravsingh
+    - newville
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: asteval
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: asteval
+  cfe-purls:
+    - pkg:conda/asteval@${{ version }}?channel=conda-forge
+    - pkg:pypi/asteval@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/lmfit/asteval
+  cfe-import-names: [asteval]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/asteval-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.0.9
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T00:39:20Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:04:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:02:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +numpy +pip +setuptools +setuptools-scm)
+####

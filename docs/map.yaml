@@ -1,0 +1,478 @@
+schema_version: 1
+pages:
+  - path: tutorials/README.md
+    quadrant: tutorials
+    owner: fleet
+    kind: pointer
+  - path: tutorials/getting-started.md
+    quadrant: tutorials
+    owner: fleet
+    kind: authored
+  - path: tutorials/onboard-a-machine.md
+    quadrant: tutorials
+    owner: steward
+    kind: authored
+  - path: tutorials/local-platform-development.md
+    quadrant: tutorials
+    owner: fleet
+    kind: authored
+  - path: how-to/README.md
+    quadrant: how-to
+    owner: fleet
+    kind: pointer
+  - path: how-to/ai-engine-operations.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/air-gapped-mirror-setup.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/antigravity-developer-startup.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/configure-your-coding-agent.md
+    quadrant: how-to
+    owner: scribe
+    kind: authored
+  - path: how-to/detect-concurrent-agent-activity.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/disaster-recovery.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/deploy-the-docs-site-to-github-enterprise-pages.md
+    quadrant: how-to
+    owner: herald
+    kind: authored
+  - path: how-to/driving-a-pyforge-station-backlog.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/feedstock-failure-remediation.md
+    quadrant: how-to
+    owner: fleet
+    kind: pointer
+  - path: how-to/feedstock-platform-expansion.md
+    quadrant: how-to
+    owner: fleet
+    kind: pointer
+  - path: how-to/github-actions-recipe-ci.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/host-nebari.md
+    quadrant: how-to
+    owner: pyforge-steward
+    kind: authored
+  - path: how-to/launch-a-cost-saving-interactive-session.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/manage-worktrees-with-bmad.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/manticore-studio.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/monitor-the-fleet.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/ocp-cluster-bringup.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/one-chain-station-ops.md
+    quadrant: how-to
+    owner: doctor
+    kind: authored
+  - path: how-to/pixi-tasks.md
+    quadrant: how-to
+    owner: steward
+    kind: generated
+    generator: scripts/docs_pixi_tasks.py
+    sources:
+      - pixi.toml
+  - path: how-to/pause-ci.md
+    quadrant: how-to
+    owner: pyforge-steward
+    kind: authored
+  - path: how-to/presentation-deck.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/run-herald-live-backend-locally.md
+    quadrant: how-to
+    owner: herald
+    kind: authored
+  - path: how-to/purge-preserved-refs.md
+    quadrant: how-to
+    owner: marshal
+    kind: authored
+  - path: how-to/reach-a-station-mcp-endpoint.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/recipe-testing-and-builds.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/reconcile-spec-surface.md
+    quadrant: how-to
+    owner: doctor
+    kind: authored
+  - path: how-to/refresh-the-estate.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/restore-operations.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/run-and-understand-detectors.md
+    quadrant: how-to
+    owner: doctor
+    kind: authored
+  - path: how-to/station-cli-operations.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/track-upstream-todos.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/troubleshoot-bmad-agent-loops.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/troubleshooting-recipe-builds.md
+    quadrant: how-to
+    owner: fleet
+    kind: authored
+  - path: how-to/adopt-the-operating-model-with-marshal-seed.md
+    quadrant: how-to
+    owner: marshal
+    kind: authored
+  - path: how-to/bootstrap-a-machine-with-steward.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/build-a-story-on-the-bmad-v7-execution-branch.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/cut-over-to-bmad-v7.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/diagnose-with-doctor.md
+    quadrant: how-to
+    owner: doctor
+    kind: authored
+  - path: how-to/move-vendor-extracts-through-the-corridor.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/read-steward-registers.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/record-progress-claims-and-notices-with-herald.md
+    quadrant: how-to
+    owner: herald
+    kind: authored
+  - path: how-to/rotate-platform-secrets.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/run-and-read-pr-preflight.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/run-a-deferral-burn-down.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/run-atlas-pipelines-and-read-datasets.md
+    quadrant: how-to
+    owner: atlas
+    kind: authored
+  - path: how-to/scan-for-compliance-with-warden.md
+    quadrant: how-to
+    owner: warden
+    kind: authored
+  - path: how-to/schedule-the-scribe-nightly-compile.md
+    quadrant: how-to
+    owner: scribe
+    kind: authored
+  - path: how-to/troubleshoot-herald-moments.md
+    quadrant: how-to
+    owner: herald
+    kind: authored
+  - path: how-to/upgrade-bmad-core.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/use-marshal-in-an-air-gapped-site.md
+    quadrant: how-to
+    owner: marshal
+    kind: authored
+  - path: how-to/use-steward-duties-that-need-operator-consent.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: how-to/work-from-a-fresh-clone.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
+  - path: reference/README.md
+    quadrant: reference
+    owner: fleet
+    kind: pointer
+  - path: reference/agent-brief-template.md
+    quadrant: reference
+    owner: steward
+    kind: authored
+  - path: reference/agent-instruction-notes.md
+    quadrant: reference
+    owner: scribe
+    kind: authored
+  - path: reference/agent-memory-lifecycle.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/agents-md-on-trigger.md
+    quadrant: reference
+    owner: scribe
+    kind: authored
+  - path: reference/antigravity-developer-startup.md
+    quadrant: reference
+    owner: fleet
+    kind: pointer
+  - path: reference/conda-forge-packaging-inventory-operations_prompt.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/conda-forge-packaging-inventory-operations_replay.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/container-base-layer-convention.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/detectors.md
+    quadrant: reference
+    owner: doctor
+    kind: generated
+    generator: scripts/docs_detectors.py
+    sources:
+      - scripts/detectors.py
+      - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
+  - path: reference/developer-guide.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/environments.md
+    quadrant: reference
+    owner: steward
+    kind: generated
+    generator: scripts/docs_environments.py
+    sources:
+      - pixi.toml
+  - path: reference/github-workflows.md
+    quadrant: reference
+    owner: fleet
+    kind: generated
+    generator: scripts/docs_github_workflows.py
+    sources:
+      - .github/workflows
+  - path: reference/judgement-vocabulary.md
+    quadrant: reference
+    owner: doctor
+    kind: authored
+  - path: reference/station-state.md
+    quadrant: reference
+    owner: steward
+    kind: authored
+  - path: reference/bmad-estate-llms-full.md
+    quadrant: reference
+    owner: scribe
+    kind: generated
+    generator: scripts/docs_bmad_estate.py
+  - path: reference/library-llms-full.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/manticore-studio.md
+    quadrant: reference
+    owner: fleet
+    kind: pointer
+  - path: reference/mcp-server-architecture.md
+    quadrant: reference
+    owner: fleet
+    kind: pointer
+  - path: reference/roadmap.md
+    quadrant: reference
+    owner: herald
+    kind: generated
+    generator: scripts/docs_roadmap.py
+    sources:
+      - _bmad-output/program-pyforge
+      - docs/foundry/capability-id-map.yaml
+      - docs/governance/guild-roster.json
+  - path: reference/skills-catalog.md
+    quadrant: reference
+    owner: steward
+    kind: generated
+    generator: scripts/docs_skills_catalog.py
+    sources:
+      - .agents/skills
+  - path: reference/station-cheat-sheet.md
+    quadrant: reference
+    owner: fleet
+    kind: generated
+    generator: scripts/docs_station_cli.py
+    sources:
+      - pixi.toml
+      - src/shared/packages
+  - path: reference/station-verify-commands.md
+    quadrant: reference
+    owner: fleet
+    kind: generated
+    generator: scripts/docs_station_verify.py
+    sources:
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml
+      - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/marshal-policy.toml
+  - path: reference/story-spec-flag-block.md
+    quadrant: reference
+    owner: doctor
+    kind: authored
+  - path: reference/sync-jira-github-workflow-templates/README.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/test-charter.md
+    quadrant: reference
+    owner: fleet
+    kind: authored
+  - path: reference/herald-web-dashboard.md
+    quadrant: reference
+    owner: herald
+    kind: authored
+  - path: reference/herald-webhook-endpoint.md
+    quadrant: reference
+    owner: herald
+    kind: authored
+  - path: reference/marshal-seed-findings.md
+    quadrant: reference
+    owner: marshal
+    kind: authored
+  - path: reference/marshal-seed-managed-regions.md
+    quadrant: reference
+    owner: marshal
+    kind: authored
+  - path: explanation/README.md
+    quadrant: explanation
+    owner: fleet
+    kind: pointer
+  - path: explanation/airgap-distribution-contract.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/enterprise-deployment.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/mcp-server-architecture.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/one-chain-lock-and-mop.md
+    quadrant: explanation
+    owner: doctor
+    kind: authored
+  - path: explanation/platform-deployment-architecture.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/platform-requirements.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/pyforge-ecosystem-architecture.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/pyforge-estate-overview.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/the-detector-framework.md
+    quadrant: explanation
+    owner: doctor
+    kind: authored
+  - path: explanation/the-tier-model-and-data-flow.md
+    quadrant: explanation
+    owner: fleet
+    kind: authored
+  - path: explanation/herald-four-moments.md
+    quadrant: explanation
+    owner: herald
+    kind: authored
+sections:
+  - key: herald
+    label: Herald
+    href: herald/
+    owner: herald
+    order: 10
+    entries:
+      - key: overview
+        label: Overview
+        href: herald/
+      - key: dossier
+        label: Dossier
+        href: herald/dossier/
+      - key: infographics
+        label: Infographics
+        href: herald/infographics/
+      - key: decks
+        label: Decks
+        href: herald/decks/
+  - key: status
+    label: Status
+    href: status/
+    owner: herald
+    order: 20
+  - key: pipelines
+    label: Kedro-Viz
+    href: dashboard/kedro-viz/
+    owner: atlas
+    order: 30
+  - key: dashboards
+    label: Dashboards
+    href: dashboard/vizro/
+    owner: atlas
+    order: 40
+  - key: marketplace
+    label: Marketplace
+    href: marketplace/
+    owner: steward
+    order: 45
+  - key: changes
+    label: Changes
+    href: changes/
+    owner: herald
+    order: 50

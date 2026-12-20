@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 132.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "cutover flip reads bmad-loop's own run state"
+description = "the flip refused whenever a bmad-loop run under the loop home, or in the checkout's own `.bmad-loop/runs/`, is not finished, stopped or crashed"
+verify = "an unfinished or paused run refuses the flip with \"flip refused: a Marshal loop is running\" and the state file's path, a finished, stopped or crashed run does not, and a state serialised from the installed `bmad_loop.model.RunState` reads running until it is finished"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "132-1-cutover-flip-reads-bmad-loop-s-own-run-state"

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.13.0"
+
+package:
+  name: adbc-driver-manager
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/a/adbc-driver-manager/adbc_driver_manager-${{ version }}.tar.gz
+  sha256: 72d616e43d03b735e4000b653307531a2d1820f1f7e0ce949656f0ab939bd53e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - cython >=3.1.0
+    - setuptools >=77.0.0
+  run:
+    - python >=${{ python_min }}
+    - adbc-driver-manager
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - adbc_driver_manager
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+
+about:
+  homepage: https://arrow.apache.org/adbc/
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: A generic entrypoint for ADBC drivers.
+  description: |
+    A generic entrypoint for ADBC drivers.
+
+extra:
+  recipe-maintainers:
+    - lidavidm
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: arrow-adbc-split
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: adbc-driver-manager
+  cfe-purls:
+    - pkg:conda/arrow-adbc-split@${{ version }}?channel=conda-forge
+    - pkg:pypi/adbc-driver-manager@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://arrow.apache.org/adbc/
+  cfe-import-names: [adbc_driver_manager]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/arrow-adbc-split-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.12.0
+    - dependency-fix
+
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T00:37:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:02:23Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:36:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # added run deps from import test: ['adbc-driver-manager']
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -cython -pip -python -setuptools; run -adbc-driver-manager -python -typing-extensions)
+####

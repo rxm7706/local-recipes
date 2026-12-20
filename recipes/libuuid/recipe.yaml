@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.42.4"
+
+package:
+  name: libuuid
+  version: ${{ version }}
+
+source:
+  # use github mirror to make it easier for bot to scrape for new versions
+  url: https://github.com/util-linux/util-linux/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: e1d38037dab761a2d39114d88a6744ffd5a4576efa29fe41e1dfbd8453891fe7
+  patches:
+    - darwin_libtoolize.patch
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - if: unix
+      then:
+        - python 3.12.*
+        - autoconf
+        - automake
+        - bison
+        - flex
+        - gettext-tools
+        - libiconv
+        - libtool
+        - gnuconfig
+        - make
+
+  run_exports:
+    - ${{ pin_subpackage('libuuid') }}
+
+tests:
+  - package_contents:
+      files:
+        - if: unix
+          then: lib/libuuid.a
+      lib:
+        - uuid
+
+about:
+  license: BSD-3-Clause
+  license_file: COPYING
+  summary: Portable uuid C library.
+  homepage: http://sourceforge.net/projects/libuuid/
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - ocefpaf
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libuuid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libuuid
+  cfe-purls:
+    - pkg:conda/libuuid@${{ version }}?channel=conda-forge
+    - pkg:pypi/libuuid@${{ version }}
+  cfe-upstream-repo: http://sourceforge.net/projects/libuuid/
+  cfe-upstream-homepage: http://sourceforge.net/projects/libuuid/
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libuuid-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T04:23:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt-retry: refreshed 2.42.2 -> 2.42.4; maintainers added: rxm7706
+####

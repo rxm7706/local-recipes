@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A per-Dream acknowledgement silences exactly one sibling hash, and the sibling coordinates are current"
+description = "a local Dream to carry `sibling-acknowledged: <sibling content_hash>` so that the drift check stays silent for that Dream while the sibling's hash equals it and re-fires the moment it does not, and I want the check to name the sibling's current repository"
+verify = "a live run (`GH_TOKEN` set) reports zero findings for the six; a fixture whose acknowledged hash differs from"
+covers = ["DOCTOR-CAP-82"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "29-1-a-per-dream-acknowledgement-silences-exactly-one-sibling-hash-and-the-sibling-coordinates-are-current"

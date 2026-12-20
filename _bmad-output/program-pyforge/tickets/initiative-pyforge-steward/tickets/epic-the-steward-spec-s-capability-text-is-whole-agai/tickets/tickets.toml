@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 111.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The steward Spec's fold-cut capability text is restored, and the foundry inherits the amended rule"
+description = "every capability block in `initiative-pyforge-steward.md` to carry a real title and its full text, the `spec-foundry-regenerate-not-fold` memlog to name the amended rule as B's starting discipline, and the capability ledger to classify every CAP the one-PR effort mints"
+verify = "no steward capability line reads `from spec-`, no bullet reads 'See absorbed', the 15 verified sub-bullets are their own lines again, the foundry memlog carries the 2026-10-26 CAP-7 event, and the ledger carries the three rows as `rebuild`"
+covers = ["STEWRD-CAP-1", "CAPBLT-CAP-2", "REGEN-CAP-5", "STEWRD-CAP-100", "STEWRD-CAP-101", "STEWRD-CAP-102", "STEWRD-CAP-121", "STEWRD-CAP-122", "STEWRD-CAP-125", "STEWRD-CAP-126", "STEWRD-CAP-134", "STEWRD-CAP-144", "STEWRD-CAP-145", "STEWRD-CAP-165", "STEWRD-CAP-166", "STEWRD-CAP-25", "STEWRD-CAP-36", "STEWRD-CAP-47", "STEWRD-CAP-49", "STEWRD-CAP-50", "STEWRD-CAP-51", "STEWRD-CAP-52", "STEWRD-CAP-67", "STEWRD-CAP-68", "STEWRD-CAP-81", "STEWRD-CAP-82", "STEWRD-CAP-83", "STEWRD-CAP-84", "STEWRD-CAP-85", "STEWRD-CAP-94", "STEWRD-CAP-95", "STEWRD-CAP-97", "STEWRD-CAP-98", "STEWRD-CAP-99"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "111-1-the-steward-spec-s-fold-cut-capability-text-is-restored-and-the-foundry-inherits-the-amended-rule"

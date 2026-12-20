@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.7.1"
+
+package:
+  name: starlette-compress
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/starlette-compress/starlette_compress-${{ version }}.tar.gz
+  sha256: f4df7aa6b0029ec5c4ae960040cd5d375563a4d3f7fc134bd108ebc0ed61536c
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - brotli-python >=1
+    - starlette
+    - zstandard >=0.15
+
+tests:
+  - python:
+      python_version: ${{ python_min }}.*
+      imports:
+        - starlette_compress
+      pip_check: true
+
+about:
+  summary: Compression middleware for Starlette - supporting ZStd, Brotli, and GZip
+  license: 0BSD
+  license_file: LICENSE
+  homepage: https://https://github.com/Zaczero/pkgs/tree/main/starlette-compress
+
+extra:
+  recipe-maintainers:
+    - dennis-wey
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: starlette-compress
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: starlette-compress
+  cfe-purls:
+    - pkg:conda/starlette-compress@${{ version }}?channel=conda-forge
+    - pkg:pypi/starlette-compress@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://https://github.com/Zaczero/pkgs/tree/main/starlette-compress
+  cfe-import-names: [starlette_compress]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

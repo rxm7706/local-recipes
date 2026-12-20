@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 121.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Teardown compares tips, a bad environment is a usage error, and a required check is read on every page"
+description = "the preserve scan to compare tips and refuse on a tip it cannot resolve, a flag configuration error to exit as usage, and a required check to be read on every page"
+verify = "`teardown --force` refuses a home branch whose tip no local remote-tracking ref, `origin/main` ancestry or preserve tag holds, naming `git fetch origin` and `--force --abandon <branch>` as the remedy, and proceeds on a tip a local remote-tracking ref holds, a bad `PYFORGE_ENVIRONMENT` exits 2 with no traceback and no invocation exits outside the frozen domain, and a failed required check on a late"
+covers = ["MARSHL-CAP-210", "MARSHL-CAP-287", "MARSHL-CAP-304"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and-a-required-check-is-read-on-every-page"

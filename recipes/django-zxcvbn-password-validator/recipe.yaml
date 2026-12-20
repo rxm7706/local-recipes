@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.7.0"
+
+package:
+  name: django-zxcvbn-password-validator
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/source/d/django-zxcvbn-password-validator/django_zxcvbn_password_validator-${{ version }}.tar.gz
+    sha256: ef603ab1e0c8cd658c83519998a9bd2fda275497474cb512e8cfcff5110bf9c5
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django
+    - zxcvbn
+
+tests:
+  - python:
+      imports:
+        - django_zxcvbn_password_validator
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/django-zxcvbn-password-validator/
+  license: MIT
+  license_file: LICENSE
+  summary: A translatable password validator for django, based on zxcvbn-python.
+  description: |
+    A translatable password validator for django, based on zxcvbn-python.
+  repository: https://github.com/Pierre-Sassoulas/django-zxcvbn-password-validator
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-zxcvbn-password-validator
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-zxcvbn-password-validator
+  cfe-purls:
+    - pkg:conda/django-zxcvbn-password-validator@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-zxcvbn-password-validator@${{ version }}
+  cfe-upstream-repo: https://github.com/Pierre-Sassoulas/django-zxcvbn-password-validator
+  cfe-upstream-homepage: https://pypi.org/project/django-zxcvbn-password-validator/
+  cfe-import-names: [django_zxcvbn_password_validator]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-zxcvbn-password-validator-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:09:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "SourceContract adapters + the identity API"
+description = "each ingests through a pluggable"
+verify = "each ingests through a pluggable"
+covers = ["WARDEN-CAP-13", "WARDEN-REQ-46"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-sourcecontract-adapters-the-identity-api"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The eligibility union carries its provenance"
+description = "the"
+verify = "the"
+covers = ["WARDEN-CAP-14", "WARDEN-REQ-46"]
+after = ["7.1"]
+hitl = false
+risk = "low"
+v6_key = "7-2-the-eligibility-union-carries-its-provenance"
+
+[[entry]]
+id = 3
+type = "story"
+title = "CycloneDX out, the corpus in"
+description = "output is deterministic CycloneDX,"
+verify = "output is deterministic CycloneDX,"
+covers = ["WARDEN-CAP-15", "WARDEN-REQ-46"]
+after = ["7.2"]
+hitl = false
+risk = "low"
+v6_key = "7-3-cyclonedx-out-the-corpus-in"

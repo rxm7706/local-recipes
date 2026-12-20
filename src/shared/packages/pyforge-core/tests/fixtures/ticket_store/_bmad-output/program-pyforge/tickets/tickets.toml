@@ -1,0 +1,11 @@
+[[initiative]]
+id = 1
+slug = "initiative-pyforge-marshal"
+title = "Marshal (fixture)"
+description = "A fixture initiative for pyforge-core's reader."
+
+[[initiative]]
+id = 2
+slug = "initiative-pyforge-guild"
+title = "Guild (fixture)"
+description = "The ninth initiative, holding no epic yet."

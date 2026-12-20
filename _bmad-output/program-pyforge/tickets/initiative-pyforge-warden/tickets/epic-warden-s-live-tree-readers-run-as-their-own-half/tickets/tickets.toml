@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Warden's live-tree readers run as their own half"
+description = "every warden test that reads outside the package marked `live_tree`, and the package half to pass from an export outside this repository"
+verify = "the two halves together collect exactly what the default suite collected, the live half is not empty, and the package half passes from a `git archive` export outside this repository"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "27-1-warden-s-live-tree-readers-run-as-their-own-half"

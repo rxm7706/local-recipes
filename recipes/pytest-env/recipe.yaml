@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.11.1"
+
+package:
+  name: pytest-env
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/1a/84/70f2a1e004b5f3bb47ed3fc1185659b6c3dd515f6c81fdec54a2c134e353/pytest_env-1.11.1.tar.gz
+  sha256: 265186129e8dca177d4a0a61807431f8f838316058912dad84fa1bdc60e8bebb
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatch-fancy-pypi-readme
+    - python-sbom
+    - python ${{ python_min }}.*
+    - pip
+    - hatch-vcs >=0.5
+    - hatchling >=1.29
+  run:
+    - python >=${{ python_min }}
+    - pytest >=9.0.2
+    - python-dotenv >=1.2.2
+    - tomli >=2.4
+
+tests:
+  - python:
+      imports:
+        - pytest_env
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-env
+  license: MIT
+  license_file: LICENSE
+  summary: pytest plugin that allows you to add environment variables.
+  description: |
+    pytest plugin that allows you to add environment variables.
+  repository: https://github.com/pytest-dev/pytest-env
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-env
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-env
+  cfe-purls:
+    - pkg:conda/pytest-env@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-env@${{ version }}
+  cfe-upstream-repo: https://github.com/pytest-dev/pytest-env
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-env
+  cfe-import-names: [pytest_env]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-env-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.7.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T04:12:26Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:08:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom; run -tomli)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatch-fancy-pypi-readme +python-sbom; run -tomli)
+####

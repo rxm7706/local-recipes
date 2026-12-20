@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 7.1.1
+
+package:
+  name: watchdog
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/w/watchdog/watchdog-${{ version }}.tar.gz
+  sha256: d7dc3bf0c3417c002ee976e958479c54d8ca18cbb3532fadbe69511fa389da15
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - watchmedo = watchdog.watchmedo:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: osx
+      then: ${{ compiler('c') }}
+    - if: osx
+      then: ${{ stdlib("c") }}
+  host:
+    - pip
+    - python
+    - setuptools
+  run:
+    - python
+    - pyyaml >=3.10
+
+tests:
+  - python:
+      imports:
+        - watchdog
+        - watchdog.observers
+        - if: osx
+          then: watchdog.observers.fsevents
+        - watchdog.tricks
+        - watchdog.utils
+        - if: osx
+          then: _watchdog_fsevents
+  - requirements:
+      run:
+        - pip
+    script:
+      - python -m pip check
+      - watchmedo --help
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Filesystem events monitoring
+  homepage: http://github.com/gorakhargosh/watchdog
+  repository: http://github.com/gorakhargosh/watchdog
+  documentation: http://pythonhosted.org/watchdog
+
+extra:
+  recipe-maintainers:
+    - goanpeca
+    - rlaverde
+    - ccordoba12
+    - andfoy
+    - tschoonj
+    - xhochy
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: watchdog
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: watchdog
+  cfe-purls:
+    - pkg:conda/watchdog@${{ version }}?channel=conda-forge
+    - pkg:pypi/watchdog@${{ version }}
+  cfe-upstream-repo: http://github.com/gorakhargosh/watchdog
+  cfe-upstream-homepage: http://github.com/gorakhargosh/watchdog
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/watchdog-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-17T00:02:31Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-17T00:02:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-17 refresh_wave A-lob-unbuilt: refreshed 6.0.0 -> 7.1.1; maintainers added: rxm7706
+####

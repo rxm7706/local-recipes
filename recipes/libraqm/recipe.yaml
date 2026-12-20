@@ -1,0 +1,96 @@
+context:
+  version: "0.11.0"
+
+recipe:
+  name: libraqm
+  version: ${{ version }}
+
+source:
+  url: https://github.com/HOST-Oman/libraqm/releases/download/v${{ version }}/raqm-${{ version }}.tar.xz
+  sha256: 3d0add115f7d4a9410d3377462ed3c05e86342193ef984183e4380e3787b2d4c
+  patches:
+    - patches/0001-undef-NDEBUG-for-tests.patch
+
+build:
+  number: 1
+
+outputs:
+  - package:
+      name: libraqm
+    build:
+      script:
+        file: build
+    requirements:
+      build:
+        - ${{ stdlib('c') }}
+        - ${{ compiler('c') }}
+        - meson
+        - ninja
+        - pkgconf
+      host:
+        - freetype
+        - fribidi
+        - libharfbuzz-devel
+        # for running tests, see
+        # https://github.com/HOST-Oman/libraqm/blob/v0.10.5/tests/meson.build#L1
+        - python *
+      run_exports:
+        - ${{ pin_subpackage("libraqm", upper_bound="x.x") }}
+      ignore_run_exports:
+        from_package:
+          - python
+    tests:
+      - package_contents:
+          include:
+            - raqm.h
+          lib:
+            - if: unix
+              then: raqm
+          files:
+            # soversion breaks `lib:` pattern
+            - if: win
+              then:
+                - Library\bin\raqm-0.dll
+                - Library\lib\raqm.lib
+
+  - package:
+      name: libraqm-devel
+    requirements:
+      host:
+        - ${{ pin_subpackage("libraqm", exact=True) }}
+      run:
+        - ${{ pin_subpackage("libraqm", exact=True) }}
+        - libharfbuzz-devel
+      run_exports:
+        - ${{ pin_subpackage("libraqm", upper_bound="x.x") }}
+    tests:
+      - requirements:
+          run:
+            - pkgconf
+        script:
+          - pkg-config --print-errors --exact-version "${{ version }}" raqm
+
+about:
+  homepage: https://github.com/HOST-Oman/libraqm
+  summary: 'A library for complex text layout'
+  license: MIT
+  license_file: COPYING
+  repository: https://github.com/HOST-Oman/libraqm
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: libraqm
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libraqm-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:22Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - h-vetinari

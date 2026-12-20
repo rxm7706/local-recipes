@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: QuantLib-python
+  version: "1.44"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/lballabio/QuantLib-SWIG/releases/download/v${{ version }}/QuantLib-SWIG-${{ version }}.tar.gz
+  sha256: 2c9bcae42b560bf6798c55d6c27bd79077a889eb6c07463f539d4a6b960d96e0
+  patches:
+    - no-isolation.diff
+
+build:
+  number: 0
+  skip: win and vc<14
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then: autoconf
+    - if: unix
+      then: automake
+    - if: unix
+      then: make
+    - swig
+  host:
+    - python
+    - pip
+    - libboost-devel
+    - setuptools
+    - python-build
+    - quantlib ==${{ version }}
+    - pytest
+  run:
+    - python
+    - if: not win
+      then: quantlib
+
+tests:
+  - files:
+      source:
+        - Python/test/*
+    requirements:
+      run:
+        - pytest
+    script:
+      - pytest Python/test/
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.TXT
+  summary: The python wrapper of QuantLib.
+  description: The QuantLib project (https://www.quantlib.org) is aimed at providing a comprehensive software framework for quantitative finance. QuantLib is a free/open-source library for modeling, trading, and risk management in real-life.
+  homepage: https://github.com/lballabio/QuantLib
+  repository: https://github.com/lballabio/QuantLib
+  documentation: https://www.quantlib.org
+
+extra:
+  recipe-maintainers:
+    - timkpaine
+    - ruben-arts
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: quantlib-python
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: quantlib-python
+  cfe-purls:
+    - pkg:conda/quantlib-python@${{ version }}?channel=conda-forge
+    - pkg:pypi/quantlib-python@${{ version }}
+  cfe-upstream-repo: https://github.com/lballabio/QuantLib
+  cfe-upstream-homepage: https://github.com/lballabio/QuantLib
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/quantlib-python-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:16:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.43 -> 1.44; maintainers added: rxm7706
+####

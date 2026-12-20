@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 37.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The herald portal loads without herald and says why"
+description = "the host's Django pages to load when herald is not installed, and the herald portal to say why it is missing"
+verify = "under `platform-dev` `manage.py check` and `manage.py migrate --plan` exit 0 without `--skip-checks`. In an"
+covers = ["HERALD-REQ-41"]
+after = ["19.2"]
+hitl = false
+risk = "low"
+v6_key = "37-1-the-herald-portal-loads-without-herald-and-says-why"

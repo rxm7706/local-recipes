@@ -1,0 +1,10 @@
+# v6 path (relative to the repository root)	its home (relative to the initiative)
+docs/governance/spec-coverage-gate-independence/.memlog.md	.memlog.md
+docs/governance/spec-coverage-gate-independence/SPEC.md	archive-v6/specs/spec-coverage-gate-independence/SPEC.md
+docs/governance/spec-feature-flag-governance/.memlog.md	.memlog.md
+docs/governance/spec-feature-flag-governance/SPEC.md	archive-v6/specs/spec-feature-flag-governance/SPEC.md
+docs/governance/spec-one-chain-per-station/.memlog.md	.memlog.md
+docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md	one-chain-per-station/CHAIN-STANDARD.md
+docs/governance/spec-one-chain-per-station/SPEC.md	archive-v6/specs/spec-one-chain-per-station/SPEC.md
+docs/governance/spec-pyforge-charter/.memlog.md	.memlog.md
+docs/governance/spec-pyforge-charter/SPEC.md	archive-v6/specs/spec-pyforge-charter/SPEC.md

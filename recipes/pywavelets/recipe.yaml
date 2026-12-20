@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pywavelets
+  version: "1.10.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: f3cb8640225a8f3fdcbc3f6f3bd112c78927c9407cbfa65a5ff303990a6a3e32
+
+build:
+  number: 0
+  skip: match(python, "<3.11")
+  script:
+    - mkdir builddir
+    - if: unix
+      then: ${{ PYTHON }} -m mesonbuild.mesonmain setup $MESON_ARGS builddir
+    - if: win
+      then: ${{ PYTHON }} -m mesonbuild.mesonmain setup %MESON_ARGS% builddir
+    - ${{ PYTHON }} -m build --wheel --no-isolation --skip-dependency-check -Cbuilddir=builddir
+    - ${{ PYTHON }} -m pip install --find-links dist pywavelets
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython >=3.0.4
+    - if: build_platform != target_platform
+      then: numpy
+    - if: unix
+      then: ninja
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+  host:
+    - python
+    - python-build
+    - pip
+    - cython >=3.0.4
+    - numpy
+    - meson-python >=0.16.0
+  run:
+    - numpy >=1.25,<3
+    - python
+
+tests:
+  - python:
+      imports:
+        - pywt
+      pip_check: true
+  - requirements:
+      run:
+        - pytest
+        - pip
+    script:
+      - python -c "import sys; import pywt; sys.exit(not pywt.test(verbose=2, label=${{ label }}, tests=${{ tests }}, extra_argv=['--durations=50', '-k', 'not (test_mra_axis or test_mra2_axes or test_mra2_roundtrip or test_iswtn_mixed_dtypes or test_swt2_iswt2_integration or test_perfect_reconstruction)']))"
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Discrete Wavelet Transforms in Python
+  homepage: https://github.com/PyWavelets/pywt
+
+extra:
+  recipe-maintainers:
+    - grlee77
+    - jakirkham
+    - ocefpaf
+    - rgommers
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pywavelets
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pywavelets
+  cfe-purls:
+    - pkg:conda/pywavelets@${{ version }}?channel=conda-forge
+    - pkg:pypi/pywavelets@${{ version }}
+  cfe-upstream-repo: https://github.com/PyWavelets/pywt
+  cfe-upstream-homepage: https://github.com/PyWavelets/pywt
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pywavelets-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:13:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:10:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 1.9.0 -> 1.10.0; maintainers added: rxm7706
+####

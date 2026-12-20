@@ -1,0 +1,97 @@
+# One [[entry]] per `### Story 117.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every core test module that reads the repository carries the live_tree marker"
+description = "every core test module that reads the repository marked `live_tree`"
+verify = "the package half (`-m \"not live_tree\" --strict-markers`) and the live half each pass, both are non-empty and they add up to the whole collection; steward's derivation finds an outside read only in `tests/unit/test_flags.py`, which Story 117.7 splits"
+covers = ["STEWRD-CAP-175", "CORE-CAP-14", "CORE-CAP-8", "MARSHL-REQ-252", "MARSHL-REQ-210"]
+after = ["117.5"]
+hitl = false
+risk = "low"
+v6_key = "117-1-every-core-test-module-that-reads-the-repository-carries-the-live-tree-marker"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One function answers the root of record and the forge slug"
+description = "one function in the leaf to answer the root of record, its forge slug and where the answer came from"
+verify = "the checked-in tree answers `('local-recipes', 'rxm7706/local-recipes', 'flag-tree')`, `forge_slug_for('foundry')` answers the foundry slug, an explicit path that is not a file, a malformed tree and an unknown variant each raise `CutoverRootError`, and with no tree in reach the function answers the default root with `source='default'` (ruling 5 of the second addendum)"
+covers = ["CORE-CAP-13", "MARSHL-REQ-251"]
+after = ["117.5"]
+hitl = false
+risk = "low"
+v6_key = "117-2-one-function-answers-the-root-of-record-and-the-forge-slug"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A missing purge list keeps a preserve tag local instead of crashing the push"
+description = "a missing or unparsable purge list to keep the preserve tag local with a finding"
+verify = "a missing and an unparsable purge list each leave the tag local with a finding whose reason names the purge list, and nothing reaches the bare origin; the new tests fail on the module as it was (`rc=1`, recorded in the story spec)"
+covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-3-a-missing-purge-list-keeps-a-preserve-tag-local-instead-of-crashing-the-push"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The leaf's public surface is written down, and the suite reds what it lacks"
+description = "every module, public name, environment variable, flag key, exit code and entry point of `pyforge.core` written in one companion beside its Spec"
+verify = "the module passes on the tree and its two synthetic-input tests prove both directions; the module headings equal the source's modules; the six environment variables and the two flag keys the leaf reads are listed"
+covers = ["CORE-CAP-12", "MARSHL-REQ-250"]
+after = ["117.1", "117.2", "117.3", "117.5"]
+hitl = false
+risk = "low"
+v6_key = "117-4-the-leaf-s-public-surface-is-written-down-and-the-suite-reds-what-it-lacks"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The core Spec says what the leaf is, and carries Epic 117's capabilities"
+description = "the core Spec to say what the leaf is as built, with this epic's capabilities and amendments rendered into it"
+verify = "the Spec holds fourteen capabilities, each with a dated marker, the five with open stories (spec-pyforge-core:CAP-7, spec-pyforge-core:CAP-8, spec-pyforge-core:CAP-12, spec-pyforge-core:CAP-13, spec-pyforge-core:CAP-14) at `(ready 2026-11-10)`; `open_questions: []`, `companions` names `contract.md`, `updated: 2026-11-10`, `owner-dream` points at `docs/dreams/pyforge-marshal.md`; the stale strings "
+covers = ["CORE-CAP-1", "CORE-CAP-10", "CORE-CAP-12", "CORE-CAP-13", "CORE-CAP-14", "CORE-CAP-5", "MARSHL-REQ-250", "MARSHL-REQ-251", "MARSHL-REQ-252"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "117-5-the-core-spec-says-what-the-leaf-is-and-carries-epic-117-s-capabilities"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A station left out of a kernel guard is left out path by path, and the list only shrinks"
+description = "each station left out of a kernel sole-ownership guard left out by a pinned list of paths that only shrinks"
+verify = "a new entry fails with the guard's remedy (`root it at pyforge.core.errors.PyforgeError` or `launch it through pyforge.core.process`) and a pin with no measured entry fails with `lower the pin`; the pinned stations equal each guard's `_OUT_OF_SCOPE_STATIONS`, plus `pyforge-core` for roots, and `PyforgeError` is excluded by name"
+covers = ["CORE-CAP-7", "MARSHL-REQ-185"]
+after = ["115.1", "115.2", "115.3", "115.4", "117.1", "117.2", "117.3", "117.4", "117.5", "117.7"]
+hitl = false
+risk = "low"
+v6_key = "117-6-a-station-left-out-of-a-kernel-guard-is-left-out-path-by-path-and-the-list-only-shrinks"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The flag reader's tests run from the package alone"
+description = "the flag reader's hermetic tests in a module that reads nothing outside the package"
+verify = "every test function keeps its body (that one literal excepted), the tables stay at the path marshal's heal binds to, and marshal's heal, landing and verify-fix tests pass"
+covers = ["CORE-CAP-14", "MARSHL-REQ-252"]
+after = ["117.1"]
+hitl = false
+risk = "low"
+v6_key = "117-7-the-flag-reader-s-tests-run-from-the-package-alone"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The kernel Specs are reconciled and stamped once, after the last edit on the branch"
+description = "the core Spec and the testing charter reconciled once, after the last edit on the branch, with this change's markers flipped"
+verify = "each of the two memlogs carries exactly one such reconcile line and one `updated:` key; core's and the kit's package halves read nothing outside the package (steward's trigger-map test with `core` and `testing_kit` parametrized); no unreconciled drift row names either Spec"
+covers = ["CORE-CAP-12", "CORE-CAP-13", "CORE-CAP-14", "CORE-CAP-7", "CORE-CAP-8", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7"]
+after = ["115.1", "115.2", "115.3", "115.4", "117.1", "117.2", "117.3", "117.4", "117.5", "117.6", "117.7", "118.1", "118.2"]
+hitl = false
+risk = "low"
+v6_key = "117-8-the-kernel-specs-are-reconciled-and-stamped-once-after-the-last-edit-on-the-branch"

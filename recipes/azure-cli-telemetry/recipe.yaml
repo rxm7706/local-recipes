@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: azure-cli-telemetry
+  version: 1.1.0.post20250227030620
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 371b5249bfcaf0c133679f3a3f3a79168219dc69f03c7f6ac4b42e01b5a6db33
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - applicationinsights >=0.11.1,<0.12
+    - portalocker >=1.6,<3
+
+tests:
+  - python:
+      imports:
+        - azure
+        - azure.cli
+        - azure.cli.telemetry
+        - azure.cli.telemetry.components
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Microsoft Azure CLI Telemetry Package
+  homepage: https://github.com/Azure/azure-cli
+  repository: https://github.com/Azure/azure-cli/tree/main/src/azure-cli-telemetry
+  documentation: https://docs.microsoft.com/en-us/cli/azure
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - andreyz4k
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: azure-cli-telemetry
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: azure-cli
+  cfe-purls:
+    - pkg:conda/azure-cli-telemetry@${{ version }}?channel=conda-forge
+    - pkg:pypi/azure-cli@${{ version }}
+  cfe-upstream-repo: https://github.com/Azure/azure-cli/tree/main/src/azure-cli-telemetry
+  cfe-upstream-homepage: https://github.com/Azure/azure-cli
+  cfe-import-names: [azure, azure.cli, azure.cli.telemetry, azure.cli.telemetry.components]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:50Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 36.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Root pixi.toml and the catalog document every station's already-shipped, undocumented run-dep"
+description = "`pixi lock --check` reports the lock file already up to date (no new solve required — the version was already resolved transitively) and `pixi run -e local-recipes llms-full-check` no longer reports any of the seven as `undocumented-dep`"
+verify = "`pixi lock --check` reports the lock file already up to date (no new solve required — the version was already resolved transitively) and `pixi run -e local-recipes llms-full-check` no longer reports any of the seven as `undocumented-dep`"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "36-1-root-pixi-toml-and-the-catalog-document-every-stations-already-shipped-undocumented-run-dep"
+
+[[entry]]
+id = 2
+type = "story"
+title = "`llms-full-check` reads every station's own nested manifest, not just root pixi.toml"
+description = "a synthetic station-manifest-only entry is caught as `undocumented-dep` (`tests/scripts/test_llms_full_check.py::test_run_flags_a_station_only_dep_as_undocumented`), and once mirrored + documented the same fixture reports clean (`::test_run_stays_clean_when_station_dep_is_mirrored_and_documented`)"
+verify = "a synthetic station-manifest-only entry is caught as `undocumented-dep` (`tests/scripts/test_llms_full_check.py::test_run_flags_a_station_only_dep_as_undocumented`), and once mirrored + documented the same fixture reports clean (`::test_run_stays_clean_when_station_dep_is_mirrored_and_documented`)"
+covers = []
+after = ["36.1"]
+hitl = false
+risk = "low"
+v6_key = "36-2-llms-full-check-reads-every-stations-own-nested-manifest-not-just-root-pixi-toml"

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: kfp-pipeline-spec
+  version: "0.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  - url: https://pypi.org/packages/py3/${{ name[0] }}/${{ name }}/kfp_pipeline_spec-${{ version }}-py3-none-any.whl
+    sha256: 9e319b62eaa54c6790a96f796d34f071458c9cae9585c662629eb090688555a7
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - python -m pip install --no-deps --ignore-installed ./kfp_pipeline_spec-${{ version }}-py3-none-any.whl
+
+requirements:
+  host:
+    - python >=3.7.0
+    - pip
+  run:
+    - python >=3.7.0
+    - protobuf >=4.21.1,<5
+    - googleapis-common-protos
+
+tests:
+  - python:
+      imports:
+        - kfp.pipeline_spec.pipeline_spec_pb2
+      pip_check: true
+
+about:
+  summary: Kubeflow Pipelines pipeline spec
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/kubeflow/pipelines
+
+extra:
+  recipe-maintainers:
+    - chensun
+    - manuelwalserqc
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: kfp-pipeline-spec
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: kfp-pipeline-spec
+  cfe-purls:
+    - pkg:conda/kfp-pipeline-spec@${{ version }}?channel=conda-forge
+    - pkg:pypi/kfp-pipeline-spec@${{ version }}
+  cfe-upstream-repo: https://github.com/kubeflow/pipelines
+  cfe-upstream-homepage: https://github.com/kubeflow/pipelines
+  cfe-import-names: [kfp.pipeline_spec.pipeline_spec_pb2]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:51Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

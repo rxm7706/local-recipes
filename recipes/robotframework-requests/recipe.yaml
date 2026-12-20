@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robotframework-requests
+  version: "0.8.0"
+  sha256: 9c49eac2bb5bcf20224d099863dbd6fbc217f8c2519e3ffd4dd06f4d4813302b
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=2.7
+  run:
+    - python >=2.7
+    - requests
+    - requests_ntlm
+    - robotframework
+
+tests:
+  - python:
+      imports:
+        - RequestsLibrary
+      pip_check: false
+
+about:
+  license: MIT
+  license_file: LICENSE.md
+  summary: RequestsLibrary is a Robot Framework test library that uses the Requests HTTP client.
+  homepage: https://github.com/MarketSquare/robotframework-requests
+
+extra:
+  recipe-maintainers:
+    - daniel88ferreira
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: robotframework-requests
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: robotframework-requests
+  cfe-purls:
+    - pkg:conda/robotframework-requests@${{ version }}?channel=conda-forge
+    - pkg:pypi/robotframework-requests@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/MarketSquare/robotframework-requests
+  cfe-import-names: [RequestsLibrary]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:43Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:43Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

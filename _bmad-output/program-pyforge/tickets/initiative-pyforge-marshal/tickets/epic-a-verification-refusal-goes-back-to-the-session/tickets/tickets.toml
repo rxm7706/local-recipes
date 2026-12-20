@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 85.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A verification refusal goes back to the session that wrote the change for one fix turn"
+description = "dispatch to hand a verification refusal back to that session once before it parks the story"
+verify = "it runs one bounded fix turn in the story worktree (resuming the same session when the profile declares how,"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-1-a-verification-refusal-goes-back-to-the-session-that-wrote-the-change-for-one-fix-turn"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A fix turn that turns verification green lands, and survives a supervisor restart"
+description = "one fix turn to work end to end inside the supervisor, proved by a fake-harness test"
+verify = "it reads the failed commands through the sidecar resolver, commits the turn's edits, re-verifies once, reads the"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = ["85.1"]
+hitl = false
+risk = "low"
+v6_key = "85-2-a-fix-turn-that-turns-verification-green-lands-and-survives-a-restart"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The fix turn is safe to switch on in dev and staging"
+description = "redaction, the timeout kill, the heartbeat and resume made safe first"
+verify = "no credential reaches the journal or the prompt (never on argv), the process group is killed and reaped on the"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = ["85.2"]
+hitl = false
+risk = "low"
+v6_key = "85-3-the-fix-turn-is-safe-to-switch-on-in-dev-and-staging"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The fix turn's redaction never hangs the supervisor or hides what the fix needs"
+description = "its redaction to run in linear time and keep the location a fix needs, and its heartbeat to run at the tick rate"
+verify = "each scrub returns in under 1 s and the location is kept, while every shape the 85.3 tests pin is still redacted, along with `--password x`, `ghp_` / `github_pat_` tokens, `Authorization: token`, an empty-user URL and `Cookie:`"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = ["85.3"]
+hitl = false
+risk = "low"
+v6_key = "85-4-the-fix-turn-s-redaction-never-hangs-the-supervisor-or-hides-what-the-fix-needs"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The verify fix turn's edits get the spec-surface reconcile before re-verification"
+description = "the supervisor to reconcile the fix turn's own changed paths, the way `dispatch land` does, before it re-verifies"
+verify = "it runs `dispatch land`'s own memlog reconcile over the paths the turn changed, commits it to the story branch, and re-verification passes the surface guard"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = ["85.4"]
+hitl = false
+risk = "low"
+v6_key = "85-5-the-verify-fix-turn-s-edits-get-the-spec-surface-reconcile-before-re-verification"
+
+[[entry]]
+id = 6
+type = "story"
+title = "A fix turn re-runs only the failing commands and knows the flag checklist"
+description = "the fix-turn prompt to tell the session to re-run only the failed verify commands, exactly as given, and to carry the flag registration checklist when a flag is involved"
+verify = "the prompt tells the session to reproduce and confirm with the failed commands exactly as quoted (station tasks already deselect `slow`), never a package's raw test directory; and when the failing output or the story's spec names a feature flag (`flag:` block, `flags.json`, `test_flags.py`, `test_openfeature_file_flags.py`, `flag-gate-check`), it adds the four registration points: `src/platform/co"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-6-a-fix-turn-re-runs-only-the-failing-commands-and-knows-the-flag-checklist"
+
+[[entry]]
+id = 7
+type = "story"
+title = "A cross-surface refusal gets the same one fix turn"
+description = "a refusal at `MRS-GATE-015` to reach the fix turn the way a refusal at `MRS-GATE-001` does, within the same one-turn budget"
+verify = "the verification's `failed_commands` carries the cross-surface command with its scrubbed output tail and `gate: MRS-GATE-015`. One fix turn launches whose prompt quotes that command and its tail and mandates the exact re-run. Its `dispatch-verify-fix` INTENT carries `trigger_gate` and `failed_gates`. A green re-verification lands"
+covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "85-7-a-cross-surface-refusal-gets-the-same-one-fix-turn"

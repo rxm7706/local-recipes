@@ -1,0 +1,51 @@
+# One [[entry]] per `### Story 157.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "prove-row judges a new test in an existing test file and proves each hunk of a fix"
+description = "`prove-row` to judge a test I add to an existing test file, and to show that each hunk of my fix is pinned by a test"
+verify = "a fixture with a new test in an existing test file is proved (exit 0, origin-main `absent`); a fixture whose node exists on `origin/main` and passes there is still exit 1 (`origin-main`); a `tests/scripts` fixture node is judged in `pyforge-guild`; a fixture whose later commit rewrites the fix hunk's context still proves; a fixture whose node `HEAD` no longer has is exit 2; a fixture whose node, w"
+covers = ["STEWRD-CAP-186", "STEWRD-REQ-59"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix"
+
+[[entry]]
+id = 2
+type = "story"
+title = "a full preflight proves every fixed row the branch resolves and its receipt says so"
+description = "that preflight to prove every fixed row the branch resolves, and its receipt to require it"
+verify = "fixture repositories show `prove-rows` exit 0 on a branch with no fixed row and on one whose rows are proved, 1 when one row is not proved (a fix with a hunk no test pins among them, or a hunk that adds a name and changes behaviour whose nodes only error on the name, D45), and 2 with no `origin/main` or a row it cannot judge; a row merged in from `origin/main` is not judged; a row whose fix has an"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-186", "STEWRD-REQ-59"]
+after = ["157.1", "78.1"]
+hitl = false
+risk = "low"
+v6_key = "157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so"
+notes = ["needs: doctor:78.1"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "the receipt names its preflight run and a session can neither hand-post it nor skip the pre-push hook"
+description = "the receipt to name the run that earned it, and a session denied a hand-posted receipt and a push that skips the pre-push hook"
+verify = "the check's tests pass a status of the new shape on the head and fail, at the bound, a `success` status of the old shape, a malformed run id and another commit's SHA; the steward tests show the posted description carrying the journal's `run_id`, and `receipt post` exiting 2 and posting nothing on an old-shape record and on a forged record whose run id the journal does not show green, full and on t"
+covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "SCRIBE-CAP-27"]
+after = ["157.2"]
+hitl = false
+risk = "low"
+v6_key = "157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook"
+notes = ["needs: doctor:78.2", "v6 Deps names 78.3, which is no story of this station"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "the session hook denies an API merge and a direct push to main"
+description = "a session denied every other route that moves `main` past those checks"
+verify = "the hook's tests, in the suite and in CI's parallel form (`pyforge-doctor-scripts-test`), deny, in Claude's and Cursor's payloads and each with its roster entry's reason, the REST merge, `git push origin HEAD:main`, `git push origin +HEAD:refs/heads/main`, `git -C <repo> push origin main`, `git push 2>&1 origin main`, `git push --all origin`, `git push origin +:`, a bare `git push` with `main` che"
+covers = ["STEWRD-CAP-165", "SCRIBE-CAP-27"]
+after = ["157.3"]
+hitl = false
+risk = "low"
+v6_key = "157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: librdkafka
+  version: 2.16.0
+  sha256: e6b61de61d3282879a88e4ee3d9f634a8b05bf78a9198dfc25c4820c0c9ed231
+
+package:
+  name: ${{ name }}
+  version: ${{ version|replace("-POST",".post") }}
+
+source:
+  url: https://github.com/confluentinc/${{ name }}/archive/v${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+  file_name: ${{ name }}-${{ version }}.tar.gz
+  patches:
+    - if: win
+      then: fix-cmake.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - if: win
+      then: ninja
+    - if: win
+      then: cmake >=3.2.0
+    - make
+  host:
+    - zlib
+    - zstd
+    - openssl
+    - libcurl
+    - cyrus-sasl
+    - lz4-c
+  run:
+    - zstd
+    - openssl
+    - libcurl
+    - cyrus-sasl
+    - lz4-c
+  run_exports:
+    - ${{ pin_subpackage("librdkafka", upper_bound="x.x") }}
+
+tests:
+  - script:
+      - if: not win
+        then: test -f ${PREFIX}/lib/librdkafka${SHLIB_EXT}
+      - if: not win
+        then: test -f ${PREFIX}/lib/librdkafka++${SHLIB_EXT}
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\rdkafka.lib exit 1
+      - if: win
+        then: if not exist %LIBRARY_LIB%\\rdkafka++.lib exit 1
+
+about:
+  license: BSD-2-Clause
+  summary: The Apache Kafka C/C++ client library
+  description: |
+    librdkafka is a C library implementation of the Apache Kafka protocol,
+    containing both Producer and Consumer support. It was designed with message
+    delivery reliability and high performance in mind, current figures exceed 1
+    million msgs/second for the producer and 3 million msgs/second for the
+    consumer.
+
+
+  homepage: https://github.com/confluentinc/librdkafka
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: librdkafka
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/librdkafka-feedstock
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:23:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - kwilcox
+    - stuarteberg
+    - StephenSmith25
+    - lpsinger

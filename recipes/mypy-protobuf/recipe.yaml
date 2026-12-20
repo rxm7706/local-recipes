@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mypy-protobuf
+  version: "5.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: 8493758852a9cdc075a11dbe96c6e37ea2feba5fd5f33ef7442b9a275322a94c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - protoc-gen-mypy = mypy_protobuf.main:main
+      - protoc-gen-mypy_grpc = mypy_protobuf.main:grpc
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+  run:
+    - python >=${{ python_min }}
+    - protobuf >=6.32
+    - types-protobuf >=6.32
+
+tests:
+  - python:
+      imports:
+        - mypy_protobuf
+        - mypy_protobuf.extensions_pb2
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - cat /dev/null | protoc-gen-mypy
+      - cat /dev/null | protoc-gen-mypy_grpc
+
+about:
+  summary: Generate mypy stub files from protobuf specs
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/dropbox/mypy-protobuf
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - asford
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mypy-protobuf
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mypy-protobuf
+  cfe-purls:
+    - pkg:conda/mypy-protobuf@${{ version }}?channel=conda-forge
+    - pkg:pypi/mypy-protobuf@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/dropbox/mypy-protobuf
+  cfe-import-names: [mypy_protobuf, mypy_protobuf.extensions_pb2]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:33Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:33Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

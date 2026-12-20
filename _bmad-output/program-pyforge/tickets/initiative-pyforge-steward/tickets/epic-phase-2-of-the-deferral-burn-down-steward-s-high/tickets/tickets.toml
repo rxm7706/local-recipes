@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 83.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "`steward keys` resolves its `_http` bridge on first use and reports a missing `age` as a duty failure"
+description = "the `_http.py` bridge resolved when a verb first needs it, and a missing `age` reported as a duty failure"
+verify = "`import pyforge.steward.keys` and a fresh `import pyforge.steward.sync` succeed with no `_http.py` reachable, the"
+covers = ["STEWRD-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-1-steward-keys-resolves-its-http-bridge-on-first-use-and-reports-a-missing-age-as-a-duty-failure"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Login works on the plain-HTTP local stack, and `sync` retries rate limits and names each failed candidate"
+description = "login and CSRF-protected forms to work over the stack's plain HTTP, and sync to ride out a rate limit and name what failed"
+verify = "the compose stack's `platform` service issues session and CSRF cookies a browser keeps over plain HTTP, the"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-2-login-works-on-the-plain-http-local-stack-and-sync-retries-rate-limits-and-names-each-failed-candidate"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The platform chart and the compose stack run a Postgres image that carries pgvector"
+description = "the bundled PostgreSQL image to carry the `vector` extension"
+verify = "the chart's default `postgres.image` and the compose `postgres` service are the PostgreSQL 17 pgvector image"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "83-3-the-platform-chart-and-the-compose-stack-run-a-postgres-image-that-carries-pgvector"

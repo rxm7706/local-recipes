@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.24.0"
+
+package:
+  name: google-cloud-bigquery-datatransfer
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-bigquery-datatransfer/google_cloud_bigquery_datatransfer-${{ version }}.tar.gz
+  sha256: e57e87321457ef55ca01ae9ff78bd121170df072876568e361ca6ca1f43967df
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+    - google-api-core-grpc
+tests:
+  - python:
+      imports:
+        - google.cloud.bigquery_datatransfer
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-datatransfer
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Bigquery Datatransfer API client library
+  description: |
+    Google Cloud Bigquery Datatransfer API client library
+
+extra:
+  recipe-maintainers:
+    - parthea
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-bigquery-datatransfer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-bigquery-datatransfer
+  cfe-purls:
+    - pkg:conda/google-cloud-bigquery-datatransfer@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-bigquery-datatransfer@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-datatransfer
+  cfe-import-names: [google.cloud.bigquery_datatransfer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-bigquery-datatransfer-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:12:58Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:12:38Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:53:36Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +google-api-core-grpc -google-api-core; run pin protobuf (protobuf <8.0.0,>=4.25.8 vs protobuf >=6.33.5,<8.0.0))
+####

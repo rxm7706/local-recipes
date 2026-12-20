@@ -1,0 +1,111 @@
+# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The SBOM composes the laptop bill of materials on three platforms, with PostgreSQL 17 held"
+description = "`pyforge-foundry-full` to carry the recipe tooling beside the stations and a layer environment to carry the platform's local stack, all on PostgreSQL 17"
+verify = "`pixi lock` solves `pyforge-foundry-full` on linux-64, osx-arm64 and win-64 with the three added features; the layer environment solves on every platform its features declare; every `postgresql` pin in `pixi.toml` is `>=17.11,<18` and no feature resolves libpq 18; `pixi run -e pyforge-scribe-pg scribe-pg-up` then scribe's Postgres-backed tests pass on PG17; `pyforge-station-tests`, `llms-full-chec"
+covers = ["CUTOVR-CAP-12"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-1-the-sbom-composes-the-laptop-bill-of-materials-on-three-platforms-with-postgresql-17-held"
+
+[[entry]]
+id = 2
+type = "story"
+title = "One laptop gate proves the laptop needs nothing beyond the SBOM"
+description = "a single task that runs, from the SBOM and its layer alone, everything a developer laptop has to do"
+verify = "`pixi run -e pyforge-foundry-full sbom-laptop-gate` runs `lint-types`, every station suite, the platform bring-up smoke from the layer environment, and a channel audit (every locked package comes from the declared channels; no PyPI-only entry) and exits 0 on `main`; exit codes follow `docs/reference/judgement-vocabulary.md`"
+covers = ["CUTOVR-CAP-13"]
+after = ["67.1"]
+hitl = false
+risk = "low"
+v6_key = "67-2-one-laptop-gate-proves-the-laptop-needs-nothing-beyond-the-sbom"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Every gap and every fat-only pin has a disposition and an owner"
+description = "a tracked list, derived from `pixi.toml`, of every residual solve gap and every package pinned only in the fat `local-recipes` feature"
+verify = "`docs/foundry/sbom-gaps.md` lists every feature declared in `pixi.toml` that is in neither the SBOM nor its layer environment (the residual solve gaps — `conda-smithy` and `python-agent-platform` today) and every package declared in `[feature.local-recipes.dependencies]` and in no SBOM feature, each with a disposition — `promote`, `won't-do` or `upstream` — a one-line reason and an owner station"
+covers = ["CUTOVR-CAP-13"]
+after = ["67.1"]
+hitl = false
+risk = "low"
+v6_key = "67-3-every-gap-and-every-fat-only-pin-has-a-disposition-and-an-owner"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Upstream to-dos are tracked in the repo, and only the operator files, tracks or retires them"
+description = "every fix this estate needs from upstream listed in the repo with its evidence and a paste-ready draft, and to be the one who files, tracks and retires each"
+verify = "`docs/foundry/upstream-todos.yaml` holds one entry per item (`id`, `title`, `source`, `evidence`, `target` (the proposed tracker), `state`, `draft`, `issue_url`, `observed`, `decided_by`, `date`, and `reason` / `local_follow_up` where the state needs them), states from the closed set `proposed` → `drafted` → `filed` → `tracking` → `resolved` | `retired`. The six seeds are `drafted`, each with evid"
+covers = ["STEWRD-CAP-5", "CUTOVR-CAP-13"]
+after = ["67.3"]
+hitl = false
+risk = "low"
+v6_key = "67-4-upstream-tickets-for-the-gaps-that-need-one"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The estate points at the SBOM"
+description = "every install instruction to name `pixi install -e pyforge-foundry-full`"
+verify = "each surface names `pyforge-foundry-full` as the laptop install and `local-recipes` only for recipe-factory work at scale; `governance-currency` and scribe's parity meta-test stay green"
+covers = ["CUTOVR-CAP-12"]
+after = ["67.2"]
+hitl = false
+risk = "low"
+v6_key = "67-5-the-estate-points-at-the-sbom"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Index — herald's dossier states the cutover's control plane (herald 26.1)"
+description = "this row flips `done`"
+verify = "this row flips `done`"
+covers = ["CUTOVR-CAP-14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-6-index-herald-s-dossier-states-the-cutover-s-control-plane-herald-26-1"
+notes = ["needs: herald:26.1"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Index — scribe's instruction surface names the estate first (scribe 21.1)"
+description = "this row flips `done`"
+verify = "this row flips `done`"
+covers = ["CUTOVR-CAP-15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-7-index-scribe-s-instruction-surface-names-the-estate-first-scribe-21-1"
+notes = ["needs: scribe:21.1"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "The cutover spine drops the archive"
+description = "the spine's decisions to stop describing `local-recipes` as a read-only archive"
+verify = "no AD describes `local-recipes` as archived or read-only; fnd:AD-21's oracle is \"the archived suite at a pinned source SHA\", with no repository archive implied; the trace table maps no story to `fnd:CAP-7`"
+covers = ["CUTOVR-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-8-the-cutover-spine-drops-the-archive"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The conda-recipe-manager click notes state the cap as it stands"
+description = "every note about its click pin to say what feedstock PR #44 became and what caps click today"
+verify = "each place states those facts and points the open ask at Story 67.4's `sbom-crm-click-cap` seed; `git grep -n -i -E 'unpin PR|feedstock#44|#44 merges|feedstock bug|declares (plain|click unpinned)|click ?== ?8\\.2\\.1' -- pixi.toml docs/reference/library-llms-full.md recipes/conda-recipe-manager/recipe.yaml` prints nothing, and every `#44` left in those files and in the Dream says it closed unmerged;"
+covers = ["CUTOVR-CAP-13"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "67-9-the-conda-recipe-manager-click-notes-state-the-cap-as-it-stands"

@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pin
+  version: "0.2.2"
+
+package:
+  name: git-pkgs-pin
+  version: ${{ version }}
+
+source:
+  - url: https://github.com/git-pkgs/pin/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 0aa149b7a30b41ee6de2dc7ebfda6baad88c3c4ce1681baf6c6dc7148324c966
+    target_directory: src
+
+build:
+  number: 0
+  script:
+    env:
+      CGO_ENABLED: "0"
+      LDFLAGS_VERSION: -X github.com/git-pkgs/pin/internal/cli.version=${{ version }} -X github.com/git-pkgs/pin.ToolVersion=${{ version }}
+    content:
+      - cd src
+      # go-licenses cannot classify the short-form Apache-2.0 notices of the
+      # cyberphone and in-toto modules, and registries has no license file, so
+      # those are ignored here and their licenses are copied in by hand below.
+      - go-licenses save ./cmd/pin --save_path ../library_licenses
+        --ignore github.com/cyberphone/json-canonicalization
+        --ignore github.com/in-toto/attestation
+        --ignore github.com/in-toto/in-toto-golang
+        --ignore github.com/git-pkgs/registries
+      - if: unix
+        then:
+          - for m in github.com/cyberphone/json-canonicalization github.com/in-toto/attestation github.com/in-toto/in-toto-golang; do mkdir -p ../library_licenses/$m && cp $(go list -m -f '{{.Dir}}' $m)/LICENSE* ../library_licenses/$m/; done
+        else:
+          - setlocal EnableDelayedExpansion
+          - for %%m in (github.com/cyberphone/json-canonicalization github.com/in-toto/attestation github.com/in-toto/in-toto-golang) do for /f "usebackq delims=" %%d in (`go list -m -f "{{.Dir}}" %%m`) do (set "t=%%m" & set "t=..\library_licenses\!t:/=\!" & mkdir "!t!" & copy "%%d\LICENSE*" "!t!\")
+      - if: unix
+        then: go build -v -trimpath -o $PREFIX/bin/${{ name }} -ldflags="-s -w $LDFLAGS_VERSION" ./cmd/pin
+        else: go build -v -trimpath -o %LIBRARY_BIN%\${{ name }}.exe -ldflags="-s %LDFLAGS_VERSION%" ./cmd/pin
+      - if: unix
+        then:
+          - mkdir -p $PREFIX/share/zsh/site-functions $PREFIX/share/bash-completion/completions $PREFIX/share/fish/vendor_completions.d
+          - $PREFIX/bin/${{ name }} completion zsh > $PREFIX/share/zsh/site-functions/_${{ name }}
+          - $PREFIX/bin/${{ name }} completion bash > $PREFIX/share/bash-completion/completions/${{ name }}
+          - $PREFIX/bin/${{ name }} completion fish > $PREFIX/share/fish/vendor_completions.d/${{ name }}.fish
+          - go run ./scripts/generate-man
+          - mkdir -p $PREFIX/share/man/man1
+          - cp man/*.1 $PREFIX/share/man/man1/
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }} >=1.26.7
+    - go-licenses
+
+tests:
+  - script:
+      - ${{ name }} --help
+      - ${{ name }} --version
+  - package_contents:
+      bin:
+        - ${{ name }}
+      files:
+        - if: unix
+          then:
+            - share/bash-completion/completions/${{ name }}
+            - share/fish/vendor_completions.d/${{ name }}.fish
+            - share/zsh/site-functions/_${{ name }}
+            - share/man/man1/${{ name }}*.1
+      strict: true
+
+about:
+  homepage: https://github.com/git-pkgs/pin
+  summary: Browser asset vendoring without npm.
+  description: |
+    pin resolves, downloads, verifies and vendors browser assets (JavaScript,
+    CSS, fonts) from npm and CDNs into a project without requiring npm, with
+    a lockfile, integrity hashes, provenance verification and SBOM output.
+  license: MIT
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+  documentation: https://pkg.go.dev/github.com/git-pkgs/pin
+  repository: https://github.com/git-pkgs/pin
+
+extra:
+  recipe-maintainers:
+    - ot-ai/ft-team
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: git-pkgs-pin
+  cfe-upstream-registry: github
+  cfe-upstream-name: pin
+  cfe-purls:
+    - pkg:conda/git-pkgs-pin@${{ version }}?channel=conda-forge
+    - pkg:github/pin@${{ version }}
+  cfe-upstream-repo: https://github.com/git-pkgs/pin
+  cfe-upstream-homepage: https://github.com/git-pkgs/pin
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

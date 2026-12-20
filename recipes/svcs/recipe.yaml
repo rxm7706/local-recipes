@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "26.2.0"
+
+package:
+  name: svcs
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/svcs/svcs-${{ version }}.tar.gz
+  sha256: 129efb89586c2c52295ee00b00562af7d85d5535dad149534993e25fccbd76a6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.27.0
+    - hatch-vcs
+    - hatch-fancy-pypi-readme
+  run:
+    - python >=${{ python_min }}
+    - attrs >=21.3.0
+    - typing_extensions >=4.13.0
+
+tests:
+  - python:
+      imports:
+        - svcs
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/svcs/
+  license: MIT
+  license_file: LICENSE
+  summary: A Flexible Service Locator
+  description: |
+    A Flexible Service Locator
+  repository: https://github.com/hynek/svcs
+  documentation: https://svcs.hynek.me/
+
+extra:
+  recipe-maintainers:
+    - tdsmith
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: svcs
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: svcs
+  cfe-purls:
+    - pkg:conda/svcs@${{ version }}?channel=conda-forge
+    - pkg:pypi/svcs@${{ version }}
+  cfe-upstream-repo: https://github.com/hynek/svcs
+  cfe-upstream-homepage: https://pypi.org/project/svcs/
+  cfe-import-names: [svcs]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/svcs-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-26.1.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T07:30:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:14:42Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T07:30:56Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: refreshed 26.1.0 -> 26.2.0; maintainers added: rxm7706
+####

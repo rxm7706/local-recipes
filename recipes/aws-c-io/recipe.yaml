@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.1.4"
+
+package:
+  name: aws-c-io
+  version: ${{ version }}
+
+source:
+  url: https://github.com/awslabs/aws-c-io/archive/v${{ version }}.tar.gz
+  sha256: 61940296eab29fdfc2b3d8c8c53f78ae7fed238cc7182588964427b62adfe22f
+
+build:
+  number: 0
+  script: build.sh
+
+requirements:
+  build:
+    - cmake !=3.19.0,!=3.19.1
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ninja
+  host:
+    - aws-c-common
+    - aws-c-cal
+    - if: unix
+      then: s2n
+  run_exports:
+    - ${{ pin_subpackage("aws-c-io", upper_bound="x.x.x") }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - test -f $PREFIX/lib/libaws-c-io${SHLIB_EXT}
+          - test -f $PREFIX/include/aws/io/io.h
+      - if: win
+        then:
+          - if not exist %LIBRARY_INC%\\aws\\io\\io.h exit 1
+          - if not exist %PREFIX%\\Library\\bin\\aws-c-io.dll exit 1
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: This is a module for the AWS SDK for C. It handles all IO and TLS work for application protocols.
+  homepage: https://github.com/awslabs/aws-c-io
+  repository: https://github.com/awslabs/aws-c-io
+
+extra:
+  recipe-maintainers:
+    - xhochy
+    - conda-forge/aws-sdk-cpp
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: aws-c-io
+  cfe-upstream-registry: github
+  cfe-upstream-name: aws-c-io
+  cfe-purls:
+    - pkg:conda/aws-c-io@${{ version }}?channel=conda-forge
+    - pkg:github/aws-c-io@${{ version }}
+  cfe-upstream-repo: https://github.com/awslabs/aws-c-io
+  cfe-upstream-homepage: https://github.com/awslabs/aws-c-io
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/aws-c-io-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:51Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:51Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:02:14Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

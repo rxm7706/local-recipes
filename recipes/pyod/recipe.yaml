@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.6.9"
+
+package:
+  name: pyod
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/81/87/d0c95d31e2b515ed0f61bf61730ea065c100fceab39b44699e7d6805b42e/pyod-3.6.9.tar.gz
+  sha256: 9776cd6c9924788e5125d0829e42a9dbac58d17f795e269e50d4c96b40cf6fa7
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.0
+  run:
+    - python >=${{ python_min }}
+    - joblib >=1.5
+    - matplotlib-base
+    - numpy >=1.19
+    - numba >=0.51
+    - scipy >=1.5.1
+    - scikit-learn >=0.22.0
+
+    - matplotlib
+tests:
+  - python:
+      imports:
+        - pyod
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/yzhao062/pyod
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: A Python library for anomaly detection across tabular, time series, graph, text, image, and audio data. 61 detectors, benchmark-backed ADEngine orchestration, and an agentic workflow for AI agents.
+  description: |
+    A Python library for anomaly detection across tabular, time series, graph, text, image, and audio data. 61 detectors, benchmark-backed ADEngine orchestration, and an agentic workflow for AI agents.
+  repository: https://github.com/yzhao062/pyod
+  documentation: https://pyod.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - yzhao062
+    - apcamargo
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyod
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyod
+  cfe-purls:
+    - pkg:conda/pyod@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyod@${{ version }}
+  cfe-upstream-repo: https://github.com/yzhao062/pyod
+  cfe-upstream-homepage: https://github.com/yzhao062/pyod
+  cfe-import-names: [pyod]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyod-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.6.5
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:30:33Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T03:53:31Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:29:30Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -wheel; run -matplotlib)
+####

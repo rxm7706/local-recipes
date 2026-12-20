@@ -1,0 +1,38 @@
+# One [[entry]] per `### Story 11.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "kedro-skills audit-then-adopt (FR-61)"
+description = "every piece of generated guidance is audited against the"
+verify = "every piece of generated guidance is audited against the"
+covers = ["ATLAS-REQ-61"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-1-kedro-skills-audit-then-adopt-fr-61"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Publish the real DAG continuously (FR-62)"
+description = "CI builds Kedro-Viz from the real"
+verify = "CI builds Kedro-Viz from the real"
+covers = ["ATLAS-REQ-62"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-2-publish-the-real-dag-continuously-fr-62"
+notes = ["needs: steward:2.1"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Record the `vscode-kedro` verdict (FR-63)"
+description = "a dated adopt/defer decision exists; if deferred, an"
+verify = "a dated adopt/defer decision exists; if deferred, an"
+covers = ["ATLAS-REQ-63"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-3-record-the-vscode-kedro-verdict-fr-63"

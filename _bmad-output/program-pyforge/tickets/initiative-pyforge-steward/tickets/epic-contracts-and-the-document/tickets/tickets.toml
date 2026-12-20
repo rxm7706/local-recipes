@@ -1,0 +1,85 @@
+# One [[entry]] per `### Story 43.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Split the Dream into living and archive"
+description = "the historical topology moved to an archive file and a living Dream of at most 400 lines"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-1-split-the-dream-into-living-and-archive"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Station API contract and the /api/v1 collision"
+description = "`/stations/<name>/api/v<N>/` routes, OpenAPI per station, `pyforge.core.client`, and a kit contract test"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-2-station-api-contract-and-the-api-v1-collision"
+
+[[entry]]
+id = 3
+type = "story"
+title = "In-process station port, no self-call"
+description = "co-located portals reaching station code in-process and over HTTP only when `STATION_REMOTE=1`"
+verify = "they pass"
+covers = []
+after = ["43.2"]
+hitl = false
+risk = "low"
+v6_key = "43-3-in-process-station-port-no-self-call"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Golden Path CD by digest"
+description = "images pushed by digest, a chart that refuses `latest`, and a deploy workflow that promotes only a Warden-verdicted digest"
+verify = "they pass"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-4-golden-path-cd-by-digest"
+
+[[entry]]
+id = 5
+type = "story"
+title = "One interpreter story"
+description = "the interpreter decision recorded as an AD with a measured per-environment matrix in place of the multi-Python claim"
+verify = "it names one interpreter `3.14.*` and states that `mcp-host` isolates `mcp` 2.x from langflow's `mcp <2` pin"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "43-5-one-interpreter-story"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Platform image moves to Python 3.14"
+description = "`python-agent-platform` and `dbgpt-sidecar` on `python = \"3.14.*\"` with a re-lock, regenerated `environment.yaml`, and rebuilt images"
+verify = "both envs resolve on 3.14 and `environment.yaml` is regenerated in the same commit"
+covers = []
+after = ["43.5"]
+hitl = false
+risk = "low"
+v6_key = "43-6-platform-image-moves-to-python-3-14"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Sidecar runtime validation on Python 3.14"
+description = "the `dbgpt-sidecar` image proven on 3.14 by exercising its metadata store and a real API round-trip, not by liveness alone"
+verify = "it asserts the SQLite metadata store was really created and migrated — the database file exists at its in-container path under `$HOME/.dbgpt/workspace`, and it carries the `alembic_version` row DB-GPT's own migration writes — rather than assuming the boot sequence did it"
+covers = []
+after = ["43.6"]
+hitl = false
+risk = "low"
+v6_key = "43-7-sidecar-runtime-validation-on-python-3-14"

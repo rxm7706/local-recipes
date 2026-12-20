@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 35.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The stale guard fires on every store, and refresh, the DSN and the CLI's errors follow the contract"
+description = "the stale guard to fire on every shipped store, a refresh that sees every graphify target, a DSN that keeps its query string, and a lock or plugin error told in one line"
+verify = "a store reloaded after a compile still knows `compiled_at` and recall withholds a node whose source was committed after it, lexical and semantic, on the flat file, PostgreSQL and the plane, an edit under `src/platform/` or `scripts/` recomputes `graphify-ingest`, a DSN with `?sslmode=require` reaches `psycopg.connect` with it, and no lock or plugin error prints a traceback, on `capture` (`--type`/"
+covers = ["SCRIBE-CAP-3", "SCRIBE-CAP-4", "SCRIBE-CAP-9", "SCRIBE-CAP-33", "SCRIBE-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract"

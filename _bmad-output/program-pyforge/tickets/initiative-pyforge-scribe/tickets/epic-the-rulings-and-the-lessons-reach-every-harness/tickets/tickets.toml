@@ -1,0 +1,50 @@
+# One [[entry]] per `### Story 42.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the burn-down rules and the operator's rulings reach team memory"
+description = "the rules that would have stopped the last burn-down's failures in the team memory I read"
+verify = "`scribe recall \"merge own PRs\" --mode memory`, on a store compiled from this checkout, cites a `.claude/memory/` record that names D2, and each promoted rule has one hub line"
+covers = ["SCRIBE-CAP-1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory"
+
+[[entry]]
+id = 2
+type = "story"
+title = "the audit's minors and reopened rows are written into their stations' ledgers"
+description = "every audit finding the burn-down left open to be a tracked row in its station's ledger"
+verify = "`deferred-work-check` exits 0, the count of rows whose `origin:` names the audit of 2026-11-29 is 74, and the count of rows carrying `reopened by the audit of 2026-11-29` is 11"
+covers = ["DOCTOR-CAP-29", "DOCTOR-CAP-34"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers"
+notes = ["needs: doctor:77.1"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "AGENTS.md opens with its non-negotiable rules"
+description = "the rules I must not break to come first"
+verify = "the first 16,384 bytes of `AGENTS.md` hold the `## Policy` heading, the `## Dream-first workflow` heading and the merge-bar sentence, and a parity meta-test asserts it, with a mutation case naming each clause"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-3-agents-md-opens-with-its-non-negotiable-rules"
+
+[[entry]]
+id = 4
+type = "story"
+title = "the legacy instruction files and the export debris retire"
+description = "no tracked file telling me to read a different file first"
+verify = "`git grep` finds no live reference to a deleted file outside history (archive, memlogs, dated story specs), the parity module reds a tracked `.windsurfrules` or `.junie/guidelines.md` or a `.cursorrules` that is not a pointer, and `git check-ignore -q .claude/skills/export-skill-result-latest.json` exits 0"
+covers = ["SCRIBE-CAP-27"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "42-4-the-legacy-instruction-files-and-the-export-debris-retire"

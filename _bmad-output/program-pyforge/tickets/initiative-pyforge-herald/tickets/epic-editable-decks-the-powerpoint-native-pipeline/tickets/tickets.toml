@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Template-parse-then-fill produces a genuinely editable deck"
+description = "it parses once into a `spec.json` machine contract, an agent's"
+verify = "it parses once into a `spec.json` machine contract, an agent's"
+covers = ["HERALD-CAP-41", "HERALD-CAP-5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "15-1-template-parse-then-fill-produces-a-genuinely-editable-deck"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Dense content renders as shapes that fit"
+description = "card/metric-box/table/section-label"
+verify = "card/metric-box/table/section-label"
+covers = ["HERALD-CAP-40", "HERALD-CAP-42"]
+after = ["15.1"]
+hitl = false
+risk = "low"
+v6_key = "15-2-dense-content-renders-as-shapes-that-fit"

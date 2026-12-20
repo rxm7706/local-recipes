@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "2.32.0"
+
+package:
+  name: google-cloud-monitoring
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/g/google-cloud-monitoring/google_cloud_monitoring-${{ version }}.tar.gz
+  sha256: 507501ce1c39161c071754f7ed14cd527788b4ea44a1d052bd815c115a70ea48
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-api-core <3.0.0,>=2.17.1
+    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
+    - grpcio <2.0.0,>=1.59.0
+    - proto-plus <2.0.0,>=1.22.3
+    - protobuf <8.0.0,>=4.25.8
+
+tests:
+  - python:
+      imports:
+        - google.cloud.monitoring
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-monitoring
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google Cloud Monitoring API client library
+  description: |
+    Google Cloud Monitoring API client library
+
+extra:
+  recipe-maintainers:
+    - parthea
+    - xylar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-monitoring
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-monitoring
+  cfe-purls:
+    - pkg:conda/google-cloud-monitoring@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-monitoring@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-monitoring
+  cfe-import-names: [google.cloud.monitoring]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-monitoring-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-17T10:29:21Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:29:21Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T03:14:47Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

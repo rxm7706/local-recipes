@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 89.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A killed `platform-ci-local` run never blocks the next one"
+description = "a killed `platform-ci-local` run to free its lock when it dies, and the next run to clear what it left behind"
+verify = "the lock was held by the dead run's shell alone, so the next run takes it without waiting out the bound. No service, step or helper the script starts holds the lock's descriptor. The `stop_services` call at the top of `start_services` stays the reclaim of what a dead run left in the shared work dir: PostgreSQL through `pg_ctl ... stop`, Redis through the pid file it wrote, each only after `/proc/<"
+covers = ["STEWRD-CAP-152"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "89-1-a-killed-platform-ci-local-run-never-blocks-the-next-one"

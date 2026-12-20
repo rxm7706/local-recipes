@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: nanoid
+  version: 2.0.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 5a80cad5e9c6e9ae3a41fa2fb34ae189f7cb420b2a5d8f82bd9d23466e4efa68
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - nanoid
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - python -c "from nanoid import generate"
+
+about:
+  summary: A tiny, secure, URL-friendly, unique string ID generator for Python.
+  description: |
+    * Safe. It uses cryptographically strong random APIs and tests distribution of symbols.
+    * Compact. It uses a larger alphabet than UUID (A-Za-z0-9_-). So ID size was reduced from 36 to 21 symbols.
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/puyuan/py-nanoid
+  repository: https://github.com/puyuan/py-nanoid
+  documentation: https://github.com/puyuan/py-nanoid
+
+extra:
+  recipe-maintainers:
+    - carlodri
+    - sterlinm
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: nanoid
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: py-nanoid
+  cfe-purls:
+    - pkg:conda/nanoid@${{ version }}?channel=conda-forge
+    - pkg:pypi/py-nanoid@${{ version }}
+  cfe-upstream-repo: https://github.com/puyuan/py-nanoid
+  cfe-upstream-homepage: https://github.com/puyuan/py-nanoid
+  cfe-import-names: [nanoid]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

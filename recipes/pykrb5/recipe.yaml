@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pykrb5
+  version: "0.10.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/k/krb5/krb5-${{ version }}.tar.gz
+  sha256: 8f4711a0ab11ee43fda567371ef6d9487afdbd4f156ca093e8fb306f4cc685ae
+
+build:
+  number: 0
+  skip: win
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - krb5
+    - python
+    - cython >=0.29.32,<4.0.0
+    - setuptools >=42.0.0
+    - pip
+  run:
+    - cryptography >=1.3
+    - krb5
+    - python
+
+tests:
+  - python:
+      imports:
+        - krb5
+      pip_check: true
+
+about:
+  summary: Kerberos API bindings for Python
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jborean93/pykrb5
+
+extra:
+  recipe-maintainers:
+    - iamthebot
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pykrb5
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pykrb5
+  cfe-purls:
+    - pkg:conda/pykrb5@${{ version }}?channel=conda-forge
+    - pkg:pypi/pykrb5@${{ version }}
+  cfe-upstream-repo: https://github.com/jborean93/pykrb5
+  cfe-upstream-homepage: https://github.com/jborean93/pykrb5
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pykrb5-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T20:49:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T20:53:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 0.9.0 -> 0.10.0; maintainers added: rxm7706
+####

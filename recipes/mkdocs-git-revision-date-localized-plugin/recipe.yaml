@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: mkdocs-git-revision-date-localized-plugin
+  version: "1.2.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: df9a50873fba3a42ce9123885f8c53d589e90ef6c2443fe3280ef1e8d33c8f65
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.6
+    - pip
+  run:
+    - python >=3.6
+    - mkdocs >=1.0
+    - gitpython
+    - babel >=2.7.0
+    # - pytz
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - markupsafe
+    # - GitPython
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - GitPython
+    # - pytz
+    # - pytest-cov
+    # - pytest
+    # - mkdocs-static-i18n
+    # - mkdocs-material
+    # - mkdocs-git-authors-plugin
+    # - mkdocs-gen-files
+    # - codecov
+    # - click
+    # - GitPython
+    # - pytz
+    # - pytest-cov
+    # - pytest
+    # - mkdocs-static-i18n
+    # - mkdocs-material
+    # - mkdocs-git-authors-plugin
+    # - mkdocs-gen-files
+    # - codecov
+    # - click
+    # - GitPython
+
+tests:
+  - python:
+      imports:
+        - mkdocs_git_revision_date_localized_plugin
+      pip_check: true
+
+about:
+  summary: MkDocs plugin that enables displaying the date of the last git modification of a page.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/timvink/mkdocs-git-revision-date-localized-plugin
+
+extra:
+  recipe-maintainers:
+    - cpcloud
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mkdocs-git-revision-date-localized-plugin
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mkdocs-git-revision-date-localized-plugin
+  cfe-purls:
+    - pkg:conda/mkdocs-git-revision-date-localized-plugin@${{ version }}?channel=conda-forge
+    - pkg:pypi/mkdocs-git-revision-date-localized-plugin@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/timvink/mkdocs-git-revision-date-localized-plugin
+  cfe-import-names: [mkdocs_git_revision_date_localized_plugin]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:32Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:32Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

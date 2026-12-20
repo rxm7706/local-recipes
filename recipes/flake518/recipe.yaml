@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: flake518
+  version: "1.6.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/f/flake518/flake518-${{ version }}.tar.gz
+  sha256: e02efcacb9609e4250265600c7efd559576ae75c93b8898e019fec63128c90b5
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - flake518 = flake518.__main__:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pdm-backend
+    - pip
+  run:
+    - python >=${{ python_min }},<4
+    - tomli >=0.10.2
+    - flake8 >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - flake518
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - flake518 --help
+
+about:
+  summary: A small wrapper around flake8 to support PEP518 pyproject.toml as configuration file.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/carstencodes/flake518
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: flake518
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: flake518
+  cfe-purls:
+    - pkg:conda/flake518@${{ version }}?channel=conda-forge
+    - pkg:pypi/flake518@${{ version }}
+  cfe-upstream-repo: https://github.com/carstencodes/flake518
+  cfe-upstream-homepage: https://github.com/carstencodes/flake518
+  cfe-import-names: [flake518]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/flake518-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:35:24Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

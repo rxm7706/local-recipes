@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: javaobj-py3
+  version: "0.3.0"
+  file_ext: tar.gz
+  hash_value: a57469e4f0d0eeba7482ad9839595db6e99ca4ac6630a4c8064dda75a2182549
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.${{ file_ext }}
+  sha256: ${{ hash_value }}
+  file_name: ${{ name }}-${{ version }}.${{ file_ext }}
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
+
+requirements:
+  build:
+    - python
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - javaobj
+      pip_check: false
+
+about:
+  license: Apache Software
+  summary: Module for serializing and de-serializing Java objects.
+  description: |
+    provides functions for reading and writing (writing is WIP currently) Java objects serialized or will be
+    deserialized by ``ObjectOutputStream``. This form of object representation is a standard data interchange
+    format in Java world.
+
+
+  homepage: https://github.com/tcalmant/python-javaobj
+
+extra:
+  recipe-maintainers:
+    - msarahan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: javaobj-py3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: javaobj-py3
+  cfe-purls:
+    - pkg:conda/javaobj-py3@${{ version }}?channel=conda-forge
+    - pkg:pypi/javaobj-py3@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/tcalmant/python-javaobj
+  cfe-import-names: [javaobj]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:29Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

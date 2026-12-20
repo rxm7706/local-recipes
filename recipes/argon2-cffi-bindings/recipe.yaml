@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: argon2-cffi-bindings
+  version: "26.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: f21ab89bb9850f32b9ca038d9961424bb0d3669d579cbbbfed068cffa6fc0643
+
+build:
+  number: 0
+  script:
+    content:
+      - if: unix
+        then: ln -sf $RANLIB $BUILD_PREFIX/bin/ranlib
+      - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: match(python, "<3.14") and build_platform != target_platform
+      then: cffi >=1.0.1
+    - if: match(python, ">=3.14") and build_platform != target_platform
+      then: cffi >=2.0.0b1
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+  host:
+    - scikit-build-core
+    - python
+    - pip
+    - if: match(python, "<3.14")
+      then: cffi >=1.0.1
+    - if: match(python, ">=3.14")
+      then: cffi >=2.0.0b1
+    - setuptools >=45
+    - setuptools_scm >=6.2
+    - wheel
+  run:
+    - python
+    - if: match(python, "<3.14")
+      then: cffi >=1.0.1
+    - if: match(python, ">=3.14")
+      then: cffi >=2.0.0b1
+
+tests:
+  - python:
+      imports:
+        - _argon2_cffi_bindings
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Low-level Python CFFI Bindings for Argon2
+  description: |
+    argon2-cffi-bindings provides low-level CFFI bindings to the Argon2
+    password hashing algorithm including a vendored version of them.
+  homepage: https://github.com/hynek/argon2-cffi-bindings
+  repository: https://github.com/hynek/argon2-cffi-bindings
+  documentation: https://github.com/hynek/argon2-cffi-bindings
+
+extra:
+  recipe-maintainers:
+    - stuertz
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: argon2-cffi-bindings
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: argon2-cffi-bindings
+  cfe-purls:
+    - pkg:conda/argon2-cffi-bindings@${{ version }}?channel=conda-forge
+    - pkg:pypi/argon2-cffi-bindings@${{ version }}
+  cfe-upstream-repo: https://github.com/hynek/argon2-cffi-bindings
+  cfe-upstream-homepage: https://github.com/hynek/argon2-cffi-bindings
+  cfe-import-names: [_argon2_cffi_bindings]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/argon2-cffi-bindings-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:59:01Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

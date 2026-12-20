@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: dash-mantine-components
+  version: "2.8.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/dash_mantine_components-${{ version }}.tar.gz
+  sha256: 8891dd8042c93697f673f30df9ea34e5a4e9a0486d6f42499e16825a2a07784a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - dash >=2
+  run_constraints:
+    - dash-html-components >=2.0.0
+    - dash-core-components >=2.0.0
+    - dash_table >=5.0.0
+
+tests:
+  - python:
+      imports:
+        - dash_mantine_components
+        - dash_mantine_components.Card
+        - dash_mantine_components.Image
+        - dash_mantine_components.Center
+        - dash_mantine_components.Tooltip
+      pip_check: true
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - conda install -c conda-forge dash-html-components dash-core-components dash-table -y
+
+about:
+  summary: Custom dash components based on Mantine React Components library
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/snehilvj/dash-mantine-components
+  repository: https://github.com/snehilvj/dash-mantine-components
+  documentation: https://www.dash-mantine-components.com/
+
+extra:
+  recipe-maintainers:
+    - ludaavics
+    - snehilvj
+    - "48762"
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: dash-mantine-components
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: dash-mantine-components
+  cfe-purls:
+    - pkg:conda/dash-mantine-components@${{ version }}?channel=conda-forge
+    - pkg:pypi/dash-mantine-components@${{ version }}
+  cfe-upstream-repo: https://github.com/snehilvj/dash-mantine-components
+  cfe-upstream-homepage: https://github.com/snehilvj/dash-mantine-components
+  cfe-import-names: [dash_mantine_components, dash_mantine_components.Card, dash_mantine_components.Image, dash_mantine_components.Center, dash_mantine_components.Tooltip]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:24Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:24Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

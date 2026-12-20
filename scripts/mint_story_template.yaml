@@ -1,0 +1,39 @@
+# A Story's spec for `python scripts/mint_story.py <this file>` (marshal Story 139.30). One file per Story.
+# Every value is one line of the entry unless it says otherwise; quote a value YAML would read as a number or a
+# boolean (`expect: "139.30"` is the string, `expect: 139.30` the number 139.3). The command refuses any other key,
+# among them `status`, `blocked`, `id` and `v6_key`: it writes none of them and never marks a ticket.
+
+station: marshal                 # a station of the roster, short form or `pyforge-` form
+epic: 139                        # the epic's id in that initiative's tickets.toml, or its slug
+expect: "139.31"                 # the ref `tickets.py add` must give: the epic's id, a dot, the epic's next entry id
+title: A short title that reads as a sentence about the result
+summary: the one line the entry opens with, naming the thing that changes
+story:                           # the command writes "As ...,", "I want ...," and "So that ..." around these
+  as: the operator who pays for this today
+  want: the thing the Story gives
+  so: the cost it removes or the check it adds
+type: story                      # optional: story (default), spike or bug; the entry's own type
+kind: chore                      # optional: the `**Type:**` word, chore by default
+effort: M
+deps: none                       # optional, "none" by default; name open Stories and why they wait
+fr_ad: MARSHL-CAP-307 (what it realizes); no AD moves
+flag: none (type chore)          # optional for a chore; a feature Story gives its flag line
+surface: the files the Story will change, from the evidence
+given: the measured fact that makes the Story needed, with its path:line
+when: the change, as one sentence
+then: a check that is red first and green after (a test, a detector exit code, a baseline row count)
+also:                            # optional: one `**And**` line each, or a single string
+  - a boundary or a second check
+covers:                          # existing capability ids the epic declares; an undeclared id is refused
+  - MARSHL-CAP-307
+after: []                        # sibling ids, `<epic id>.<entry id>`, an epic's slug or `<epic id>.*`
+risk: low                        # low, medium or high
+notes:                           # `needs: <station>:<epic>.<entry>` only for a ticket that exists; a gate that is
+  - "from: the ruling or the report this Story comes from"   # no ticket starts `gated:`
+status_note: "minted on 2026-12-17 by the lead session under ruling (cd); not released: only the operator releases a Story of the move"   # optional; the default is the second half
+dream_heading: "Story 139.31 is minted: the result"   # optional; the Dream entry's heading after the date
+# `dream` is prose of any number of lines for the station's Dream entry: the gap the Story closes (its DW id and
+# path:line), why it waits on what it waits on, and any decision, labelled as the lead's and not the operator's.
+dream: |
+  The gap the Story closes, with its DW id and the path:line it was read at.
+  Why it waits on what it waits on, if it waits.

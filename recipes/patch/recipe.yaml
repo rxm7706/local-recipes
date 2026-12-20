@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.8"
+  base_build_number: 1
+  bootstrapping: ${{ env.get("CONDA_BUILD_BOOTSTRAPPING", default="") }}
+  build_number: ${{ base_build_number if bootstrapping == "yes" else base_build_number + 1002 }}
+
+package:
+  name: patch
+  version: ${{ version }}
+
+source:
+  url:
+    - https://ftpmirror.gnu.org/gnu/patch/patch-${{ version }}.tar.gz
+    - https://ftp.gnu.org/gnu/patch/patch-${{ version }}.tar.gz
+  sha256: 308a4983ff324521b9b21310bfc2398ca861798f02307c79eb99bb0e0d2bf980
+
+build:
+  number: ${{ build_number }}
+  string: h${{ hash }}_${{ build_number }}${{ "_bootstrapping" if bootstrapping == "yes" }}
+  skip: win
+  script:
+    file: build
+    env:
+      CONDA_BUILD_BOOTSTRAPPING: ${{ bootstrapping }}
+
+requirements:
+  build:
+    - if: bootstrapping != "yes"
+      then: libtool
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - make
+
+tests:
+  - script:
+      - patch --help
+  - if: bootstrapping != "yes"
+    then:
+      files:
+        recipe:
+          - testfile
+          - testfile2
+          - testfile.patch
+      script:
+        - patch -i testfile.patch
+        - cmp testfile testfile2
+
+about:
+  homepage: http://savannah.gnu.org/projects/patch/
+  license: GPL-3.0-or-later
+  license_file: COPYING
+  summary: Utility to apply diffs to files
+  description: |
+    Patch takes a patch file containing a difference listing produced by the
+    diff program and applies those differences to one or more original files,
+    producing patched versions.
+  repository: http://git.savannah.gnu.org/cgit/patch.git
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - mgorny
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: patch
+  cfe-upstream-registry: generic
+  cfe-upstream-name: patch
+  cfe-purls:
+    - pkg:conda/patch@${{ version }}?channel=conda-forge
+    - pkg:generic/patch@${{ version }}
+  cfe-upstream-repo: http://git.savannah.gnu.org/cgit/patch.git
+  cfe-upstream-homepage: http://savannah.gnu.org/projects/patch/
+  cfe-import-names: []
+  cfe-source-kind: upstream-file
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:19Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:19Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

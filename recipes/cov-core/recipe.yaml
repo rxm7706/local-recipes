@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.15.0"
+
+package:
+  name: cov-core
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/cov-core/cov-core-${{ version }}.tar.gz
+  sha256: 4a14c67d520fda9d42b0da6134638578caae1d374b9bb462d8de00587dba764c
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - coverage >=3.6
+
+tests:
+  - python:
+      imports:
+        - cov_core_init
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: plugin core for use by pytest-cov, nose-cov and nose2-cov
+  homepage: https://github.com/schlamar/cov-core
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: cov-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: cov-core
+  cfe-purls:
+    - pkg:conda/cov-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/cov-core@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/schlamar/cov-core
+  cfe-import-names: [cov_core_init]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:23Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:23Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

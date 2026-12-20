@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "7.0.0"
+
+package:
+  name: django-redis
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-redis/django_redis-${{ version }}.tar.gz
+  sha256: e48491c862f4350b0747ceb1016700686fb93c4f4e0fb9c490fe6c6658ffd933
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0.3
+  run:
+    - python >=${{ python_min }}
+    - django <7.0,>=5.2
+    - redis-py >=4.0.2
+    - typing_extensions >=4.12
+
+tests:
+  - python:
+      imports:
+        - django_redis
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jazzband/django-redis
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Full featured redis cache backend for Django.
+  description: |
+    Full featured redis cache backend for Django.
+  repository: https://github.com/jazzband/django-redis
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - rxm7706
+    - millsks
+    - elanqo
+    - zaigner
+    - sannykr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: django-redis
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: django-redis
+  cfe-purls:
+    - pkg:conda/django-redis@${{ version }}?channel=conda-forge
+    - pkg:pypi/django-redis@${{ version }}
+  cfe-upstream-repo: https://github.com/jazzband/django-redis
+  cfe-upstream-homepage: https://github.com/jazzband/django-redis
+  cfe-import-names: [django_redis]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/django-redis-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-7.0.0
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T08:55:28Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T08:55:28Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T02:21:35Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

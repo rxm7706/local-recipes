@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pybtex-docutils
+  version: 1.0.3
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3a7ebdf92b593e00e8c1c538aa9a20bca5d92d84231124715acc964d51d93c6b
+
+build:
+  number: 4
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --ignore-installed --no-cache-dir -vvv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+    - docutils >=0.14
+    - pybtex >=0.16
+  run:
+    - python >=${{ python_min }}
+    - setuptools
+    - docutils >=0.14
+    - pybtex >=0.16
+
+tests:
+  - python:
+      imports:
+        - pybtex
+        - pybtex.plugin
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - pip
+    script:
+      - pip check
+      - python -c "import pybtex.plugin; pybtex.plugin.find_plugin('pybtex.backends', 'docutils')()"
+
+about:
+  license: MIT
+  license_file: LICENSE.rst
+  summary: A docutils backend for pybtex.
+  description: A docutils backend for pybtex.
+  homepage: https://github.com/mcmtroffaes/pybtex-docutils
+  repository: https://github.com/mcmtroffaes/pybtex-docutils
+  documentation: http://pybtex-docutils.readthedocs.org/
+
+extra:
+  recipe-maintainers:
+    - croth1
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pybtex-docutils
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pybtex-docutils
+  cfe-purls:
+    - pkg:conda/pybtex-docutils@${{ version }}?channel=conda-forge
+    - pkg:pypi/pybtex-docutils@${{ version }}
+  cfe-upstream-repo: https://github.com/mcmtroffaes/pybtex-docutils
+  cfe-upstream-homepage: https://github.com/mcmtroffaes/pybtex-docutils
+  cfe-import-names: [pybtex, pybtex.plugin]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:38Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:38Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

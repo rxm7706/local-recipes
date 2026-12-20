@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "5.0.1"
+
+package:
+  name: python-ipware
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ec/22/edb25e1f4f6639c76c64d07fe6e45518dcacf0390dd5083687898cc64f97/python_ipware-5.0.1.tar.gz
+  sha256: 7bfc43b90f81b2942cef586efc4491cbc5c4e8d8781e568a461e9e8342e7d683
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - hatchling
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=42
+    - wheel
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - python_ipware
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/python-ipware/
+  license: MIT
+  license_file: LICENSE
+  summary: A Python package to retrieve user's IP address
+  description: |
+    A Python package to retrieve user's IP address
+  repository: https://github.com/un33k/python-ipware
+  documentation: https://github.com/un33k/python-ipware#readme
+
+extra:
+  recipe-maintainers:
+    - swainn
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: python-ipware
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: python-ipware
+  cfe-purls:
+    - pkg:conda/python-ipware@${{ version }}?channel=conda-forge
+    - pkg:pypi/python-ipware@${{ version }}
+  cfe-upstream-repo: https://github.com/un33k/python-ipware
+  cfe-upstream-homepage: https://pypi.org/project/python-ipware/
+  cfe-import-names: [python_ipware]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/python-ipware-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-3.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:34:19Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:51:23Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:09:41Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +hatchling -setuptools -wheel)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host +hatchling -setuptools -wheel)
+####

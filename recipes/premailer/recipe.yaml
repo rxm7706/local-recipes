@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: premailer
+  version: "3.10.0"
+  sha256: d1875a8411f5dc92b53ef9f193db6c0f879dc378d618e0ad292723e388bfe4c2
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/premailer/premailer-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - lxml
+    - cssselect
+    - cssutils
+    - requests
+    - cachetools
+
+tests:
+  - python:
+      imports:
+        - premailer
+      pip_check: false
+      python_version: ${{ python_min }}.*.*
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Turns CSS blocks into style attributes
+  homepage: http://github.com/peterbe/premailer
+
+extra:
+  recipe-maintainers:
+    - vamega
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: premailer
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: premailer
+  cfe-purls:
+    - pkg:conda/premailer@${{ version }}?channel=conda-forge
+    - pkg:pypi/premailer@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: http://github.com/peterbe/premailer
+  cfe-import-names: [premailer]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:37Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:37Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 119.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A worker runs a station verb from one closed table"
+description = "a start tool to run one fixed station CLI verb through one closed table"
+verify = "the worker runs that verb with no shell, from `STATION_CLI_ROOT`, under an allowlisted environment, and records exit code and output in the run"
+covers = ["UNIFY-CAP-20"]
+after = ["21.6"]
+hitl = false
+risk = "low"
+v6_key = "119-1-a-worker-runs-a-station-verb-from-one-closed-table"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Five read faces run their verb"
+description = "`start_scan`, `start_notice`, `start_recall`, `start_duty` and `start_audit` to return their station's real output"
+verify = "each start tool on a laptop checkout ends with the CLI's real output in `get_*`, and warden's portal shows the real report"
+covers = ["UNIFY-CAP-20"]
+after = ["119.1"]
+hitl = false
+risk = "low"
+v6_key = "119-2-five-read-faces-run-their-verb"
+
+[[entry]]
+id = 3
+type = "story"
+title = "start_build builds a tracked recipe on the builds pool"
+description = "`start_build` to run `mason recipe build` on a tracked recipe in the builds pool"
+verify = "a build runs on the `builds` queue under the builds time limit and its result reaches `get_build`"
+covers = ["UNIFY-CAP-20"]
+after = ["119.1"]
+hitl = false
+risk = "low"
+v6_key = "119-3-start-build-builds-a-tracked-recipe-on-the-builds-pool"
+
+[[entry]]
+id = 4
+type = "story"
+title = "start_loop dispatches only for an admin with the flag on"
+description = "`start_loop` to run `marshal factory dispatch` only for a `pyforge:admin` caller with a flag I flip"
+verify = "a caller without `pyforge:admin` is refused before a run row exists, and with the flag off the run ends with nothing started"
+covers = ["UNIFY-CAP-20"]
+after = ["119.1"]
+hitl = false
+risk = "low"
+v6_key = "119-4-start-loop-dispatches-only-for-an-admin-with-the-flag-on"

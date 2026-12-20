@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.15.1"
+  python_min: "3.12"
+
+package:
+  name: libpysal
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/libpysal/libpysal-${{ version }}.tar.gz
+  sha256: df4d91e93b6cdf3c9d3a47ae9c0ce6efa85502b227496a36178facafd594c4d1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61.0
+    - setuptools-scm
+  run:
+    - python >=${{ python_min }}
+    - beautifulsoup4 >=4.13.0
+    - geopandas >=1.1.0
+    - jinja2
+    - numpy >=2.0.0
+    - packaging >=24.1
+    - pandas >=2.3.0
+    - platformdirs >=4.3
+    - requests >=2.32.0
+    - scikit-learn >=1.5.0
+    - scipy >=1.14.0
+    - shapely >=2.1
+
+tests:
+  - python:
+      imports:
+        - libpysal
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pysal/libpysal/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Core components of PySAL - A library of spatial analysis functions
+  description: |
+    Core components of PySAL - A library of spatial analysis functions
+  repository: https://github.com/pysal/libpysal
+
+extra:
+  recipe-maintainers:
+    - jGaboardi
+    - martinfleis
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: libpysal
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: libpysal
+  cfe-purls:
+    - pkg:conda/libpysal@${{ version }}?channel=conda-forge
+    - pkg:pypi/libpysal@${{ version }}
+  cfe-upstream-repo: https://github.com/pysal/libpysal
+  cfe-upstream-homepage: https://github.com/pysal/libpysal/
+  cfe-import-names: [libpysal]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/libpysal-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list:
+    - missing-license-file
+
+  cfe-last-checked: 2026-12-15T04:18:56Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:15:51Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:46:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # license: rattler-build did not copy a license file; recorded, retrying common names
+#    # blocker: missing-license-file
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +setuptools-scm)
+####

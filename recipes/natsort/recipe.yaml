@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "8.4.0"
+
+package:
+  name: natsort
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/n/natsort/natsort-${{ version }}.tar.gz
+  sha256: 45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - natsort
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/SethMMorton/natsort
+  license: MIT
+  license_file: LICENSE
+  summary: Simple yet flexible natural sorting in Python.
+  description: |
+    Simple yet flexible natural sorting in Python.
+
+extra:
+  recipe-maintainers:
+    - holtgrewe
+    - synapticarbors
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: natsort
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: natsort
+  cfe-purls:
+    - pkg:conda/natsort@${{ version }}?channel=conda-forge
+    - pkg:pypi/natsort@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/SethMMorton/natsort
+  cfe-import-names: [natsort]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/natsort-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T01:55:49Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:55:49Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T04:40:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: sphinx-togglebutton
+  version: "0.3.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/sphinx-togglebutton-${{ version }}.tar.gz
+  sha256: ab0c8b366427b01e4c89802d5d078472c427fa6e9d12d521c34fa0442559dc7a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python >=3.6
+  run:
+    - docutils
+    - python >=3.6
+    - sphinx
+
+tests:
+  - python:
+      imports:
+        - sphinx_togglebutton
+      pip_check: true
+
+about:
+  summary: Add a toggle button to items on a page.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/executablebooks/sphinx-togglebutton
+
+extra:
+  recipe-maintainers:
+    - anirrudh
+    - chrisjsewell
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sphinx-togglebutton
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sphinx-togglebutton
+  cfe-purls:
+    - pkg:conda/sphinx-togglebutton@${{ version }}?channel=conda-forge
+    - pkg:pypi/sphinx-togglebutton@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/executablebooks/sphinx-togglebutton
+  cfe-import-names: [sphinx_togglebutton]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:45Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:45Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

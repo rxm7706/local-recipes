@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: 1.6.1
+
+package:
+  name: xmlstarlet
+  version: ${{ version }}
+
+source:
+  url: https://sourceforge.net/projects/xmlstar/files/xmlstarlet/${{ version }}/xmlstarlet-${{ version }}.tar.gz
+  sha256: 15d838c4f3375332fd95554619179b69e4ec91418a3a5296e7c631b7ed19e7ca
+
+build:
+  number: 3
+  skip: win
+  script:
+    file: build.sh
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - autoconf
+    - automake
+    - pkg-config
+    - make
+  host:
+    - libxslt
+    - libxml2
+
+tests:
+  - script:
+      - xml --version
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: XMLStarlet Command Line XML Toolkit
+  description: |
+    XMLStarlet is a set of command line utilities (tools) which can be used to transform, query, validate,
+    and edit XML documents and files using simple set of shell commands in similar way it is done for plain text
+    files using UNIX grep, sed, awk, diff, patch, join, etc commands.
+  homepage: http://xmlstar.sourceforge.net
+
+extra:
+  recipe-maintainers:
+    - bgruening
+    - danielnachun
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: xmlstarlet
+  cfe-upstream-registry: generic
+  cfe-upstream-name: xmlstarlet
+  cfe-purls:
+    - pkg:conda/xmlstarlet@${{ version }}?channel=conda-forge
+    - pkg:generic/xmlstarlet@${{ version }}
+  cfe-upstream-repo: http://xmlstar.sourceforge.net
+  cfe-upstream-homepage: http://xmlstar.sourceforge.net
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/xmlstarlet-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:53Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:53Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:25:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

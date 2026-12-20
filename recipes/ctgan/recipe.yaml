@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.13.0"
+
+package:
+  name: ctgan
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/c/ctgan/ctgan-${{ version }}.tar.gz
+  sha256: 64ee77dd1a1ffcdb177ecb69b34900b00d42c13bb2f2bd6f5315a0c3c106e018
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+    - pytest-runner
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.21.0
+    - pandas >=1.4.0
+    - pytorch >=1.13.0
+    - tqdm >=4.29
+    - rdt >=1.14.0
+
+tests:
+  - python:
+      imports:
+        - ctgan
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/ctgan/
+  license: BUSL-1.1
+  license_file: LICENSE
+  summary: Create tabular synthetic data using a conditional GAN
+  description: |
+    Create tabular synthetic data using a conditional GAN
+  repository: https://github.com/sdv-dev/CTGAN/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/sdv
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: ctgan
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: ctgan
+  cfe-purls:
+    - pkg:conda/ctgan@${{ version }}?channel=conda-forge
+    - pkg:pypi/ctgan@${{ version }}
+  cfe-upstream-repo: https://github.com/sdv-dev/CTGAN/
+  cfe-upstream-homepage: https://pypi.org/project/ctgan/
+  cfe-import-names: [ctgan]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/ctgan-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.12.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T01:42:14Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T07:22:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T20:25:58Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +pytest-runner -wheel)
+####

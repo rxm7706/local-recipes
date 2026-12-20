@@ -1,0 +1,62 @@
+name: pyforge-mason
+version: 0.1.3
+source_type: source
+source_repo: src/shared/packages/pyforge-mason
+source_authority: internal
+language: python
+description: >
+  Mason station CLI for recipe, package, and environment crafts. Agents use
+  pyforge mason grammar rather than importing pyforge.mason internals. Recipe
+  work is consulted from conda-forge-expert; this skill documents grammar
+  only, never recipe knowledge.
+doc_urls:
+  - url: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
+    label: mason public contract (paths, variables, exit codes, envelope, ship states)
+forge_tier: Quick
+created: '2026-10-05'
+created_by: skf-create-skill
+# Station source is not a bundled skill script or asset: agents use the CLI (operator session 2026-11-18,
+# steward Story 126.5). Without these the detector copies source into the skill.
+scripts_intent: none
+assets_intent: none
+scope:
+  type: specific-modules
+  include:
+    - src/pyforge/mason/cli.py
+    - src/pyforge/mason/__init__.py
+    - src/pyforge/mason/exit_codes.py
+    - src/pyforge/mason/render.py
+    - src/pyforge/mason/models.py
+    - src/pyforge/mason/resolve.py
+    - README.md
+  exclude:
+    - tests/**
+    - '**/__pycache__/**'
+  notes: >
+    Story 19.1 compile for the mason station. Public contract is the mason CLI
+    (AD-1 recipe wraps CFE by subprocess). Persona + portal are out of scope.
+    Recompiled in place at 0.1.0 on 2026-11-12 (steward Story 29.5, EGM audit
+    2026-11-05): exit_codes.py, render.py, models.py and resolve.py join the
+    scope, and the station contract (contract.md) is a doc source. Carry: the
+    MCP face is a supervised recipe build that runs no other Mason verb, as the
+    README mason Story 37.3 corrected says (MAS-R-F2); the four ship states,
+    exit 0 does not mean shipped, data.targets[].state (MAS-R-F3); the
+    five-key JSON envelope, its status values, data.returncode, the doctor
+    report fields and the ship payload (MAS-R-F5); every exit code from
+    exit_codes.py, 130 included (MAS-R-F6); the eight MASON_ variables; the
+    factory-island build; recipe update writes by default.
+    Quick Start edited by hand 2026-11-28 (EGM sample S40). Carry: every Quick
+    Start command runs as `pixi run -e pyforge-mason pyforge mason ...`, since
+    pyforge-guild lacks CFE's import floor and its self-check lists recipe under
+    unavailable_verbs; the credentials note for ship and submit lives in the
+    preserved MANUAL:additional-notes section.
+    Updated 2026-12-16 as 0.1.3 (steward Story 165.6, which moved the station contract to the v7
+    program store): no export was added, moved or removed, and the contract is cited at its v7
+    ticket-tree path.
+  rationale:
+    recommended: specific-modules
+    chosen: specific-modules
+    accepted_recommendation: true
+    heuristic: station-package-cli
+    reason: Package __init__ exports only __version__; CLI is the authoring surface.
+    recorded: '2026-10-05'

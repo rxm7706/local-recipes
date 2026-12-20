@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: llm
+  version: "0.38"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/llm/llm-${{ version }}.tar.gz
+  sha256: cae379f24c5c6965381464c3a1be577f90a48d04c51e562b2090162bb3f893bd
+  patches:
+    # https://github.com/simonw/llm/pull/1180
+    - 0001-remove-pip-setuptools.patch
+
+build:
+  noarch: python
+  python:
+    entry_points:
+      - llm = llm.cli:cli
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - click
+    - condense-json >=0.1.3
+    - openai >3
+    - click-default-group >=1.2.3
+    - sqlite-utils >=4.0
+    - pydantic >=2.0.0
+    - pip
+    - setuptools
+    - httpx2
+    - typing_extensions
+    - pyyaml
+    - pluggy
+    - python-ulid
+    - puremagic
+    # Keep the package noarch but allow for the win only dep
+    - if: linux
+      then:
+        - __linux
+    - if: osx
+      then:
+        - __osx
+    - if: win
+      then:
+        - __win
+        - pyreadline3
+
+tests:
+  - python:
+      imports:
+        - llm
+        - llm.default_plugins
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - script:
+      - llm --help
+
+about:
+  homepage: https://github.com/simonw/llm
+  summary: A CLI utility and Python library for interacting with Large Language Models, including OpenAI, PaLM and local models installed on your own machine.
+  license: Apache-2.0
+  license_file: LICENSE
+  documentation: https://llm.datasette.io/en/stable/
+  repository: https://github.com/simonw/llm
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pavelzw
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: llm
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: llm
+  cfe-purls:
+    - pkg:conda/llm@${{ version }}?channel=conda-forge
+    - pkg:pypi/llm@${{ version }}
+  cfe-upstream-repo: https://github.com/simonw/llm
+  cfe-upstream-homepage: https://github.com/simonw/llm
+  cfe-import-names: [llm]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/llm-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-10-10T12:18:54Z
+  cfe-generated-by-version: 8.99.3
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:54:00Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.7: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-7: refreshed 0.31 -> 0.36
+####

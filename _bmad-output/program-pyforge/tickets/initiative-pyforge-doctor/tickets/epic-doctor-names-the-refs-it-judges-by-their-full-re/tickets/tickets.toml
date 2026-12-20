@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every Doctor source names the branch it reads by its full refname"
+description = "each reaches the verdict it reaches without the stray ref"
+verify = "each reaches the verdict it reaches without the stray ref"
+covers = ["DOCTOR-CAP-85", "DOCTOR-REQ-18"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "31-1-every-doctor-source-names-the-branch-it-reads-by-its-full-refname"

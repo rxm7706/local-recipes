@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.7"
+
+package:
+  name: scikit-plot
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/scikit-plot/scikit-plot-${{ version }}.tar.gz
+  sha256: 2c7948817fd2dc06879cfe3c1fdde56a8e71fa5ac626ffbe79f043650baa6242
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - matplotlib-base
+    - scikit-learn
+    - scipy
+    - joblib
+
+tests:
+  - python:
+      imports:
+        - scikitplot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/reiinakano/scikit-plot
+  license: MIT
+  license_file: LICENSE
+  summary: An intuitive library to add plotting functionality to scikit-learn objects.
+  description: |
+    An intuitive library to add plotting functionality to scikit-learn objects.
+
+extra:
+  recipe-maintainers:
+    - ericmjl
+    - reiinakano
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: scikit-plot
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: scikit-plot
+  cfe-purls:
+    - pkg:conda/scikit-plot@${{ version }}?channel=conda-forge
+    - pkg:pypi/scikit-plot@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/reiinakano/scikit-plot
+  cfe-import-names: [scikitplot]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/scikit-plot-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.3.7
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T05:14:16Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T05:14:16Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T05:15:20Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

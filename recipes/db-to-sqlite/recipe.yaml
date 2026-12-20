@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: db-to-sqlite
+  version: "1.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/db-to-sqlite-${{ version }}.tar.gz
+  sha256: 1d6ca66287ac53bddd7515197cea58480d2d4673ced8e5c8d3e05c6ec1e84be9
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - db-to-sqlite = db_to_sqlite.cli:cli
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }},<4.0
+    - sqlalchemy
+    - sqlite-utils >=2.9.1
+    - click
+
+tests:
+  - python:
+      imports:
+        - db_to_sqlite
+      python_version: ${{ python_min }}.*
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - db-to-sqlite --help
+
+about:
+  summary: CLI tool for exporting tables or queries from any SQL database to a SQLite file
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://datasette.io/tools/db-to-sqlite
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: db-to-sqlite
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: db-to-sqlite
+  cfe-purls:
+    - pkg:conda/db-to-sqlite@${{ version }}?channel=conda-forge
+    - pkg:pypi/db-to-sqlite@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://datasette.io/tools/db-to-sqlite
+  cfe-import-names: [db_to_sqlite]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/db-to-sqlite-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T08:38:52Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 91.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A corrupt `environment.yaml` never lands"
+description = "dispatch to regenerate `environment.yaml` from the exporter's stdout before it verifies, and to refuse a story whose file still differs"
+verify = "before any verify command runs, marshal regenerates `environment.yaml` from the exporter's stdout alone, commits that one path on the dispatch branch when it changed and journals a `dispatch-environment-yaml` pair; a new `environment-yaml` cross-surface rule then runs `pixi run -e pyforge-guild steward provision --verify` and, if the file still differs (an export that failed, a commit that could n"
+covers = ["MARSHL-CAP-170"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "91-1-a-corrupt-environment-yaml-never-lands"

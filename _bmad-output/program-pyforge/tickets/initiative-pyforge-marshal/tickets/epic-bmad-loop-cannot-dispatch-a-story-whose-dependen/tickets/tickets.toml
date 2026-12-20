@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 38.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Every station's epics doc is swept for forward-epic dependencies"
+description = "every story whose documented `**Deps:**` points into a later epic found by a sweep across all eight stations"
+verify = "a sweep covers all 8 stations"
+covers = ["MARSHL-CAP-53"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "38-1-every-stations-epics-doc-is-swept-for-forward-epic-dependencies"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A forward-dependent story is structurally non-actionable"
+description = "a found forward-dependent story set to a status the picker cannot select"
+verify = "the story reads `blocked` in both the Tier-3 feed and the tracked ledger, and"
+covers = ["MARSHL-CAP-54"]
+after = ["38.1"]
+hitl = false
+risk = "low"
+v6_key = "38-2-a-forward-dependent-story-is-structurally-non-actionable"
+
+[[entry]]
+id = 3
+type = "story"
+title = "A permanent detector prevents recurrence"
+description = "a later-added unmarked forward dependency caught in CI"
+verify = "the detector self-registers (`detectors.py:227` → `(\"forward-dependency\","
+covers = ["MARSHL-CAP-55"]
+after = ["38.2"]
+hitl = false
+risk = "low"
+v6_key = "38-3-a-permanent-detector-prevents-recurrence"
+
+[[entry]]
+id = 4
+type = "story"
+title = "An unparseable epics format is reported honestly, never silently clean"
+description = "a station whose epics doc the detector cannot parse reported as **not determinable** rather than clean"
+verify = "those report not-determinable, never a bare \"clean\""
+covers = ["MARSHL-CAP-56"]
+after = ["38.3"]
+hitl = false
+risk = "low"
+v6_key = "38-4-an-unparseable-epics-format-is-reported-honestly-never-silently-clean"

@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dashboard builds through Steward, not a bare pixi task the operator has to remember"
+description = "`steward deploy dashboard --build` to run the existing `dashboard-gen` pixi task"
+verify = "it invokes that exact task (subprocess, per AD-1 — no reimplemented generation logic) and `docs/dashboard/` reflects freshly generated output"
+covers = ["STEWRD-REQ-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-the-dashboard-builds-through-steward-not-a-bare-pixi-task-the-operator-has-to-remember"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Nothing happens unless something actually changed"
+description = "`steward deploy dashboard` to diff the freshly built output against the committed tree and only commit+push when there's a real difference"
+verify = "the second (and first, if nothing changed) run results in zero commits — the FR-9 zero-commit-on-no-diff property, verified by asserting `git log` has no new commit after the run"
+covers = ["STEWRD-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-nothing-happens-unless-something-actually-changed"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The operator can see what would change before it changes"
+description = "`steward deploy dashboard --dry-run` to build and diff without committing or pushing"
+verify = "the diff is printed to stdout/stderr and no commit or push occurs (verified: `git log`/`git status` unchanged after the run)"
+covers = ["STEWRD-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-the-operator-can-see-what-would-change-before-it-changes"
+
+[[entry]]
+id = 4
+type = "story"
+title = "The operator can ask \"when did the dashboard last actually deploy?\""
+description = "`steward deploy status` to report the last successful dashboard deploy (commit SHA, timestamp)"
+verify = "it prints that commit's SHA and timestamp, read from Git history (no separate state file — per FR-11's \"no separate state store\" constraint)"
+covers = ["STEWRD-REQ-11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-the-operator-can-ask-when-did-the-dashboard-last-actually-deploy"

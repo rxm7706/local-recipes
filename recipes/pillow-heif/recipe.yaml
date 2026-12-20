@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pillow-heif
+  version: "1.9.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pillow-heif/pillow_heif-${{ version }}.tar.gz
+  sha256: 8a13d15106c9dbbd66a65966edee2ee0de3950c18dc3ea42912442cda803ea4c
+  patches:
+    - patches/0001-do-not-add-host-usr-include-dirs.patch
+
+build:
+  number: 0
+  skip:
+    - match(python, "<3.10")
+  script:
+    - if: win
+      then: if not exist "%LIBRARY_LIB%\libheif.lib" copy "%LIBRARY_LIB%\heif.lib" "%LIBRARY_LIB%\libheif.lib"
+    - if: win
+      then: set "MSYS2_PREFIX=%LIBRARY_PREFIX%"
+    - python -m pip install . -vv --no-deps --no-build-isolation
+    - if: win
+      then: if exist "%LIBRARY_LIB%\libheif.lib" del "%LIBRARY_LIB%\libheif.lib"
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - python
+  host:
+    - libheif
+    - pip
+    - python
+    - setuptools >=67.8
+    - wheel
+  run:
+    - pillow >=11.1.0
+    - python
+
+tests:
+  - python:
+      imports:
+        - pillow_heif
+  - script:
+      - pip check
+      - python run_test.py
+    files:
+      recipe:
+        - run_test.py
+    requirements:
+      run:
+        - pip
+        - python
+
+about:
+  homepage: https://github.com/bigcat88/pillow_heif
+  repository: https://github.com/bigcat88/pillow_heif
+  summary: Python interface for libheif library
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+    - tests/images/heif_other/nokia/COPYRIGHT.txt
+
+extra:
+  recipe-maintainers:
+    - jeongseok-meta
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pillow-heif
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pillow-heif
+  cfe-purls:
+    - pkg:conda/pillow-heif@${{ version }}?channel=conda-forge
+    - pkg:pypi/pillow-heif@${{ version }}
+  cfe-upstream-repo: https://github.com/bigcat88/pillow_heif
+  cfe-upstream-homepage: https://github.com/bigcat88/pillow_heif
+  cfe-import-names: [pillow_heif]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "false"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pillow-heif-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T00:26:02Z
+  cfe-generated-by-version: 8.99.9
+  cfe-generated-at-datetime: 2026-10-10T00:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T06:17:48Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-10-10 Story 25.8: stamped CFE block + canonical source.url (AC 2)
+#    # 2026-10-10 refresh_wave B-25-8: refreshed 1.5.0 -> 1.8.0
+#    # 2026-11-02 refresh_wave B-S25-17: refreshed 1.8.0 -> 1.8.1
+#    # 2026-11-01 Story 25.17 BFP: setup.py's linux branch adds -I/usr/local/include -I/usr/include, so on a multiarch (Debian/Ubuntu) build host the host stdlib.h shadows the sysroot and bits/libc-header-start.h is not found. Local-only patch 0001 drops the two host include dirs (the feedstock builds in its CI image without it). run_test.py restored from the feedstock: the mirror lacked it (G94).
+####

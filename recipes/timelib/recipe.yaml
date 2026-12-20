@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: timelib
+  version: "0.3.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/t/timelib/timelib-${{ version }}.tar.gz
+  sha256: d1b22706557186e6058da88ba0f85837401b2ae9de157f59353dc978d825187a
+
+build:
+  number: 4
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+  host:
+    - python
+    - setuptools
+    - cython
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - timelib
+      pip_check: true
+
+about:
+  summary: parse english textual date descriptions
+  license: PHP-3.01
+  license_file: 3_01.txt
+  homepage: https://github.com/pediapress/timelib/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - jsmolic
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: timelib
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: timelib
+  cfe-purls:
+    - pkg:conda/timelib@${{ version }}?channel=conda-forge
+    - pkg:pypi/timelib@${{ version }}
+  cfe-upstream-repo: https://github.com/pediapress/timelib
+  cfe-upstream-homepage: https://github.com/pediapress/timelib/
+  cfe-import-names: [timelib]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/timelib-feedstock
+  cfe-forge-recipe-updates-needed: [meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T03:49:53Z
+  cfe-generated-by-version: 8.102.2
+  cfe-generated-at-datetime: 2026-11-02T03:49:53Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T13:13:44Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-01 mason Story 25.18 review round: canonical CFE block added by hand so the driver can write the
+#    # build record; build.number 2 -> 3 to match the deployed feedstock's meta.yaml.
+####

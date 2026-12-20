@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.10"
+  version_major: 2
+
+package:
+  name: lzo
+  version: ${{ version }}
+
+source:
+  url: http://www.oberhumer.com/opensource/lzo/download/lzo-${{ version }}.tar.gz
+  sha256: c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cmake <4
+    - make
+  run_exports:
+    - ${{ pin_subpackage('lzo') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f ${PREFIX}/include/lzo/lzoconf.h
+      - if: unix
+        then: test -f ${PREFIX}/lib/liblzo${{ version_major }}.a
+      - if: not win
+        then: test -f ${PREFIX}/lib/liblzo${{ version_major }}${SHLIB_EXT}
+      - if: win
+        then: if not exist %PREFIX%\\Library\\include\\lzo\\lzoconf.h exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\lib\\lzo${{ version_major }}.lib exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\lib\\lzo${{ version_major }}_dllimport.lib exit 1
+      - if: win
+        then: if not exist %PREFIX%\\Library\\bin\\lzo${{ version_major }}.dll exit 1
+
+about:
+  license: GPL-2.0-or-later
+  license_file: COPYING
+  summary: LZO is a portable lossless data compression library written in ANSI C.
+  description: |
+    LZO offers pretty fast compression and extremely fast decompression.
+    MiniLZO is a very lightweight subset of the LZO library.
+  homepage: http://www.oberhumer.com/opensource/lzo/
+
+extra:
+  recipe-maintainers:
+    - rmax
+    - ocefpaf
+    - luhenry
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lzo
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lzo
+  cfe-purls:
+    - pkg:conda/lzo@${{ version }}?channel=conda-forge
+    - pkg:pypi/lzo@${{ version }}
+  cfe-upstream-repo: http://www.oberhumer.com/opensource/lzo/
+  cfe-upstream-homepage: http://www.oberhumer.com/opensource/lzo/
+  cfe-import-names: []
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lzo-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T19:00:13Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:26:45Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 2.1 -> 2.10; maintainers added: luhenry, rxm7706
+####

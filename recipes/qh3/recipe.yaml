@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: qh3
+  version: "1.9.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/qh3-${{ version }}.tar.gz
+  sha256: bd2ea9baf19656c544a48a56a195f2ac257cd973b566f5f2998fa3b7446281a1
+
+build:
+  number: 0
+  script:
+    env:
+      OPENSSL_DIR: $PREFIX
+      AWS_LC_SYS_CMAKE_BUILDER: '1'
+    content:
+      - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - maturin >=1.2,<1.14
+        - cross-python_${{ target_platform }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ compiler('rust') }}
+    - cmake
+    - make
+    - cargo-bundle-licenses
+    - if: win
+      then: nasm
+  host:
+    - python
+    - maturin >=1.2,<1.14
+    - pip
+    - if: linux
+      then: clangdev
+    - if: osx
+      then: openssl
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - qh3
+      pip_check: true
+
+about:
+  summary: A lightway and fast implementation of QUIC and HTTP/3
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
+  homepage: https://github.com/jawah/qh3
+
+extra:
+  recipe-maintainers:
+    - thewchan
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: qh3
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: qh3
+  cfe-purls:
+    - pkg:conda/qh3@${{ version }}?channel=conda-forge
+    - pkg:pypi/qh3@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jawah/qh3
+  cfe-import-names: [qh3]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:41Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Herald cites the deck how-to, not the intake stub"
+description = "every Herald citation of the deck contract to name `docs/how-to/presentation-deck.md`"
+verify = "no herald-owned live file names `docs/how-to/presentation-deck.md`, and every cited section exists in the how-to"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "34-1-herald-cites-the-deck-how-to-not-the-intake-stub"

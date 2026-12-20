@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.4.2"
+
+package:
+  name: pptxgenjs-plus
+  version: ${{ version }}
+
+source:
+  url: https://registry.npmjs.org/pptxgenjs-plus/-/pptxgenjs-plus-${{ version }}.tgz
+  sha256: fccecb947b57f2180a25195fa1484ad1487c160408317b6a5a51ce596b5f130f
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - if: unix
+      then:
+        - set -ex
+        - pnpm install --ignore-scripts
+        - npm pack --ignore-scripts
+        - npm install --global ./pptxgenjs-plus-${{ version }}.tgz
+        - pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
+        - rm -rf "${PREFIX}/lib/node_modules/pptxgenjs-plus/node_modules/.bin"
+      else:
+        - call pnpm install --ignore-scripts
+        - if %ERRORLEVEL% neq 0 exit 1
+        - call npm pack --ignore-scripts
+        - if %ERRORLEVEL% neq 0 exit 1
+        - call npm install --global "%SRC_DIR%\pptxgenjs-plus-${{ version }}.tgz"
+        - if %ERRORLEVEL% neq 0 exit 1
+        - call pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
+        - if %ERRORLEVEL% neq 0 exit 1
+        - if exist "%PREFIX%\lib\node_modules\pptxgenjs-plus\node_modules\.bin" rmdir /s /q "%PREFIX%\lib\node_modules\pptxgenjs-plus\node_modules\.bin"
+        - if exist "%PREFIX%\node_modules\pptxgenjs-plus\node_modules\.bin" rmdir /s /q "%PREFIX%\node_modules\pptxgenjs-plus\node_modules\.bin"
+
+requirements:
+  build:
+    - nodejs >=24
+    - pnpm
+    - pnpm-licenses
+  host:
+    - nodejs >=24
+  run:
+    - nodejs
+
+tests:
+  - script:
+      - if: not win
+        then:
+          - test -f "${PREFIX}/lib/node_modules/pptxgenjs-plus/package.json"
+          - NODE_PATH="${PREFIX}/lib/node_modules" node -e "const m = require('pptxgenjs-plus'); const P = m.default || m; const p = new P(); if (!p.addSlide) throw new Error('no addSlide'); console.log('pptxgenjs-plus OK', P.version || m.version || '')"
+
+about:
+  summary: Build PowerPoint presentations with JavaScript (Node, browser, TypeScript)
+  description: |
+    pptxgenjs-plus is a maintained fork of PptxGenJS that creates PowerPoint
+    (.pptx) files from JavaScript/TypeScript. This conda package installs the
+    prebuilt npm library into the environment's global node_modules (no CLI).
+    Use ``NODE_PATH=$CONDA_PREFIX/lib/node_modules`` or a project that resolves
+    globally installed modules. Upstream ``engines.node`` is ``>=24``. The
+    sibling workspace package ``pptxgenjs-plus-jsx`` is not included.
+  homepage: https://github.com/lofcz/pptxgenjs-plus
+  repository: https://github.com/lofcz/pptxgenjs-plus
+  documentation: https://lofcz.github.io/pptxgenjs-plus/
+  license: MIT
+  license_file:
+    - LICENSE
+    - third-party-licenses.txt
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pptxgenjs-plus
+  cfe-upstream-registry: npm
+  cfe-upstream-name: pptxgenjs-plus
+  cfe-purls:
+    - pkg:conda/pptxgenjs-plus@${{ version }}?channel=conda-forge
+    - pkg:npm/pptxgenjs-plus@${{ version }}
+  cfe-upstream-repo: https://github.com/lofcz/pptxgenjs-plus
+  cfe-upstream-homepage: https://github.com/lofcz/pptxgenjs-plus
+  cfe-import-names: []
+  cfe-source-kind: npm-registry-tarball
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pptxgenjs-plus-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-02T03:34:21Z
+  cfe-generated-by-version: 8.84.0
+  cfe-generated-at-datetime: "2026-08-25T23:15:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T05:28:43Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # Local recipe for https://github.com/lofcz/pptxgenjs-plus (npm 4.2.1).
+#    # G58: no conda-forge/pptxgenjs-plus-feedstock. Shape copied from
+#    # recipes/pptxgenjs (bin-less Node library, noarch generic, G100 does
+#    # not apply). JSX helper pptxgenjs-plus-jsx is a separate npm package.
+#    # 2026-11-01 refresh_wave B-25-18-b2: refreshed 4.3.4 -> 4.3.5; maintainers added: pb01ka
+#    # 2026-11-01 mason Story 25.18 hand steps before refresh-wave: run nodejs left bare like the feedstock (G103: the host nodejs run_export carries the floor)
+#    # 2026-11-01 mason Story 25.18 review round: conda-forge/pptxgenjs-plus-feedstock verified live; on-conda-forge status and feedstock set (G78)
+# requirements:
+#    # engines.node is >=24 (npm package.json); pin nodejs accordingly.
+#    # Runtime npm deps (@node-projects/jszip, @rgrove/parse-xml, pako) are
+#    # bundled under node_modules; third-party-licenses.txt covers them.

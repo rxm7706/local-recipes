@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: djangorestframework-filters
+  version: 1.0.0.dev2
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/djangorestframework-filters/djangorestframework-filters-${{ version }}.tar.gz
+  sha256: ef84527e3427434d54228825b53a35098c8633c1e77b71d06b79597b749ea3f2
+
+build:
+  number: 3
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - django-filter >=2.0
+    - djangorestframework
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - rest_framework_filters
+        - rest_framework_filters.templatetags
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Better filtering for Django REST Framework
+  homepage: http://github.com/philipn/django-rest-framework-filters
+  repository: http://github.com/philipn/django-rest-framework-filters
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: djangorestframework-filters
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: djangorestframework-filters
+  cfe-upstream-homepage: http://github.com/philipn/django-rest-framework-filters
+  cfe-import-names: [rest_framework_filters, rest_framework_filters.templatetags]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/djangorestframework-filters-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-10T19:05:00Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-10T19:05:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T20:15:55Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    Identity fields were read from this recipe so a local build can stamp cfe-local-build-status.
+####

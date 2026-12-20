@@ -1,0 +1,44 @@
+{% set name = "decli" %}
+{% set version = "0.6.3" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/decli-{{ version }}.tar.gz
+  sha256: 87f9d39361adf7f16b9ca6e3b614badf7519da13092f2db3c80ca223c53c7656
+
+build:
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 0
+
+requirements:
+  host:
+    - python {{ python_min }}
+    - poetry-core
+    - pip
+  run:
+    - python >={{ python_min }}
+
+test:
+  imports:
+    - decli
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python_min }}
+
+about:
+  home: https://pypi.org/project/decli/
+  summary: Minimal, easy-to-use, declarative cli tool
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - dsangillo
+    - kmnhan

@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "CycloneDX SBOM emission"
+description = "an honest CycloneDX SBOM of the resolved inventory"
+verify = "a schema-valid CycloneDX 1.6 BOM is emitted via cyclonedx-python-lib as a read-only projection over the frozen inventory — source-registry-correct purls (`pkg:pypi/…` vs `pkg:conda/…?channel=`), self-declared partiality when coverage < 100% (FR27). And `len(SBOM.components) == inventory_count` (root excluded)."
+covers = ["WARDEN-REQ-27", "WARDEN-CAP-7"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-1-cyclonedx-sbom-emission"

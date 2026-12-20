@@ -1,0 +1,49 @@
+# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Implement Progress Data Model & Database Schema"
+description = "Implement Progress Data Model & Database Schema"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-7", "HERALD-CAP-2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-implement-progress-data-model-database-schema"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Implement On-Ship Webhook & Weekly Cron Automation"
+description = "Implement On-Ship Webhook & Weekly Cron Automation"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-8"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-2-implement-on-ship-webhook-weekly-cron-automation"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Implement Progress CLI (`herald progress` subcommand)"
+description = "Implement Progress CLI (`herald progress` subcommand)"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-3-implement-progress-cli-herald-progress-subcommand"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Implement Progress Web Tab"
+description = "Implement Progress Web Tab"
+verify = "see the plan's criteria"
+covers = ["HERALD-REQ-10"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-4-implement-progress-web-tab"

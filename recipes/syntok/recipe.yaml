@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.4.4"
+
+package:
+  name: syntok
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/py3/s/syntok/syntok-1.4.4-py3-none-any.whl
+  sha256: 263546bea559cb693bc23dc436307a44e17a242bb9f2a8c5e39eb86906aaf831
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - regex
+
+tests:
+  - python:
+      imports:
+        - syntok
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/syntok/
+  license: MIT
+  license_file: LICENSE
+  summary: Text tokenization and sentence segmentation (segtok v2).
+  description: |
+    Text tokenization and sentence segmentation (segtok v2).
+
+extra:
+  recipe-maintainers:
+    - BastianZim
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: syntok
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: syntok
+  cfe-purls:
+    - pkg:conda/syntok@${{ version }}?channel=conda-forge
+    - pkg:pypi/syntok@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://pypi.org/project/syntok/
+  cfe-import-names: [syntok]
+  cfe-source-kind: pypi-wheel
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/syntok-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-1.4.4
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-08-18T06:18:32Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T06:18:32Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-08-18T06:18:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

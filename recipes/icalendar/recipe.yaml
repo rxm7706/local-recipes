@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: icalendar
+  version: "7.3.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/icalendar-${{ version }}.tar.gz
+  sha256: 816a74360ad679c93d2c1db00a44d30cef490f4c3d8d62e4d0e40bd5d1cd5082
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }}
+    - python-dateutil
+    - python-tzdata
+    - typing-extensions
+
+tests:
+  - python:
+      imports:
+        - icalendar
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - icalendar --help
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE.rst
+  summary: iCalendar parser/generator
+  description: |
+    The icalendar package is a parser/generator of iCalendar files for use with
+    Python.
+  homepage: https://github.com/collective/icalendar
+  repository: https://github.com/collective/icalendar
+  documentation: http://icalendar.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - stuertz
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: icalendar
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: icalendar
+  cfe-purls:
+    - pkg:conda/icalendar@${{ version }}?channel=conda-forge
+    - pkg:pypi/icalendar@${{ version }}
+  cfe-upstream-repo: https://github.com/collective/icalendar
+  cfe-upstream-homepage: https://github.com/collective/icalendar
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/icalendar-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:16:55Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T17:16:59Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 7.2.2 -> 7.3.3; maintainers added: rxm7706
+####

@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The suite splits on live_tree and postgres, and no test skips the branch it names"
+description = "the tests that read the repository marked `live_tree`, those that need the server marked `postgres` and failing when it is absent, and every \"extra unavailable\" branch run"
+verify = "`live_tree` and `postgres` are registered markers; every module that reads outside the package carries `live_tree`; every test that needs the server carries `postgres` and fails, never skips, when nothing answers on `SCRIBE_GRAPH_DSN`; one walk-up finder replaces the parent counting; the seven tests simulate the extra's absence and run; `test_live_tree_split.py` holds a closed list of the skip sit"
+covers = ["SCRIBE-CAP-31", "STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The package's metadata and docs agree with the estate"
+description = "the package's extras, its Python floor, its README, its runbook and its docstrings to agree with what the estate pins and the code does"
+verify = "each extra's floor equals the pin the root `pixi.toml` carries in `[feature.pyforge-scribe.dependencies]`, cap included; the package `pixi.toml` floor is `>=3.14`; the docstrings name `compiled_at` and the recall-time withhold; recall.py cites station ids; the README points at the ledger; the runbook routes guild tasks through `-e pyforge-guild`"
+covers = ["SCRIBE-CAP-28"]
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-2-the-package-s-metadata-and-docs-agree-with-the-estate"

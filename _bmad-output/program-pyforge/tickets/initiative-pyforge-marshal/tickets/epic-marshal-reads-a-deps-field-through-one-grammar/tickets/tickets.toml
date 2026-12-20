@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 138.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "marshal reads a Deps field through one grammar"
+description = "the queue's order and the gate to read a Deps field the same way"
+verify = "a live-tree test holds that the two parsers agree on every Story of every station's epics files, Epic 159's Deps read as the chain 159.1, 159.2, 159.3, 159.4, 159.5, 159.6, and marshal's package half, live-tree half and `lint-types` exit 0"
+covers = ["MARSHL-CAP-152", "MARSHL-CAP-187"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "138-1-marshal-reads-a-deps-field-through-one-grammar"

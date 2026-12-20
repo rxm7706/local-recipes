@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: jupyterlab-spreadsheet-editor
+  version: 0.7.2
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/jupyterlab_spreadsheet_editor-${{ version }}.tar.gz
+  sha256: ded8ca3d845dae906a7e7b323f8140a71994a8d64095de165ace217e682ad3b3
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling >=1.5.0
+    - jupyterlab >=4.0.0,<5.0.0dev0
+    - hatch-nodejs-version >=0.3.2
+    - hatch-jupyter-builder >=0.5
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - jupyterlab >=4.0.0,<5.0.0dev0
+
+tests:
+  - python:
+      imports:
+        - jupyterlab_spreadsheet_editor
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - jupyter labextension list
+      - jupyter labextension list 1>labextensions 2>&1
+      - if: unix
+        then: "cat labextensions | grep \"spreadsheet-editor.*OK\""
+
+about:
+  summary: JupyterLab spreadsheet (csv/tsv) editor
+  license: CC0-1.0 AND BSD-3-Clause
+  license_file:
+    - LICENSE
+    - style/icons/LICENSE
+  homepage: https://github.com/jupyterlab-contrib/jupyterlab-spreadsheet-editor.git
+
+extra:
+  #### CFE metadata AND comments
+  # CFE metadata
+  cfe-conda-name: jupyterlab-spreadsheet-editor
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jupyterlab-spreadsheet-editor-feedstock
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:27:23Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+  ####
+  # CFE comments
+  # Header:
+  #    Copied from conda-forge. No local recipe.yaml existed.
+  ####
+  recipe-maintainers:
+    - maresb
+    - drhagen
+    - krassowski

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: resolvelib
+  version: "1.2.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  # GitHub release contains tests/
+  url: https://github.com/sarugaku/${{ name|lower }}/archive/refs/tags/${{ version }}.tar.gz
+  sha256: 4d4c4137d7b8f8f27f298ff1af2faa767d790f271928506358d25e4252ed749a
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - resolvelib
+      pip_check: true
+      python_version: ${{ python_min }}
+  - files:
+      source:
+        - tests
+    requirements:
+      run:
+        - pip
+        - packaging
+        - pytest
+        - python ${{ python_min }}.*
+    script:
+      - pytest
+
+about:
+  license: ISC
+  license_file: LICENSE
+  summary: Simple, fast, extensible JSON encoder/decoder for Python
+  description: |
+    ResolveLib at the highest level provides a Resolver class that
+    includes dependency resolution logic. You give it some things, and a
+    little information on how it should interact with them, and it will
+    spit out a resolution result.
+  homepage: https://github.com/sarugaku/resolvelib
+  repository: https://github.com/sarugaku/resolvelib
+  documentation: https://github.com/sarugaku/resolvelib/blob/master/README.rst
+
+extra:
+  recipe-maintainers:
+    - etcet
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: resolvelib
+  cfe-upstream-registry: github
+  cfe-upstream-name: resolvelib
+  cfe-purls:
+    - pkg:conda/resolvelib@${{ version }}?channel=conda-forge
+    - pkg:github/resolvelib@${{ version }}
+  cfe-upstream-repo: https://github.com/sarugaku/resolvelib
+  cfe-upstream-homepage: https://github.com/sarugaku/resolvelib
+  cfe-import-names: [resolvelib]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

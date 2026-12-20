@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 1.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Generate legacy contextual skill"
+description = "the legacy `conda_forge_atlas.py` orchestrator converted into an `agentskills.io`-compliant skill via Skill Forge"
+verify = "it outputs a structured skill repository modeling the legacy logic"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-generate-legacy-contextual-skill"

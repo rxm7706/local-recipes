@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+# Note: This is a Rust-Python hybrid package using maturin/pyo3
+# License assumed MIT (same as main Textual project by same author)
+
+context:
+  name: textual-speedups
+  version: "0.2.1"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/textual-speedups/textual_speedups-${{ version }}.tar.gz
+  sha256: 72cf0f7bdeede015367b59b70bcf724ba2c3080a8641ebc5eb94b36ad1536824
+
+build:
+  number: 2
+  script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("rust") }}
+    - cargo-bundle-licenses
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1.8,<2.0
+  host:
+    - python
+    - pip
+    - maturin >=1.8,<2.0
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - textual_speedups
+      pip_check: true
+
+about:
+  summary: Rust speedups for Textual terminal UI framework
+  description: |
+    textual-speedups provides optional Rust implementations of performance-critical
+    classes used by Textual. Currently includes Rust implementations of geometry
+    classes (Offset, Size, Region, Spacing) that are heavily used in layout updates.
+    Install alongside Textual and set TEXTUAL_SPEEDUPS=1 to enable.
+  homepage: https://github.com/willmcgugan/textual-speedups
+  repository: https://github.com/willmcgugan/textual-speedups
+  license: MIT
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: textual-speedups
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: textual-speedups
+  cfe-purls:
+    - pkg:conda/textual-speedups@${{ version }}?channel=conda-forge
+    - pkg:pypi/textual-speedups@${{ version }}
+  cfe-upstream-repo: https://github.com/willmcgugan/textual-speedups
+  cfe-upstream-homepage: https://github.com/willmcgugan/textual-speedups
+  cfe-import-names: [textual_speedups]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/textual-speedups-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T13:12:13Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

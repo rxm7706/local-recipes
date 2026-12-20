@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bert_score
+  version: "0.3.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.io/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 43ed028ff38a41ca0ba77fe0b05f796d5d58898a2209abeb0df58687c5f75611
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - bert-score=bert_score_cli.score:main
+      - bert-score-show=bert_score_cli.visualize:main
+
+requirements:
+  host:
+    - pip
+    - python
+  run:
+    - matplotlib-base
+    - numpy
+    - pandas >=1.0.1
+    - python
+    - requests
+    - pytorch >=1.0.0
+    - tqdm >=4.31.1
+    - transformers
+    - dataclasses
+
+tests:
+  - python:
+      imports:
+        - bert_score
+        - bert_score_cli
+      pip_check: false
+  - requirements:
+      run:
+        - pytest
+    script:
+      - bert-score --help
+      - bert-score-show --help
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: PyTorch implementation of BERT score
+  homepage: https://github.com/Tiiiger/bert_score
+  repository: https://github.com/Tiiiger/bert_score
+  documentation: https://pypi.org/project/bert-score/
+
+extra:
+  recipe-maintainers:
+    - rluria14
+    - oblute
+    - ndmaxar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bert_score
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: bert_score
+  cfe-purls:
+    - pkg:conda/bert_score@${{ version }}?channel=conda-forge
+    - pkg:pypi/bert-score@${{ version }}
+  cfe-upstream-repo: https://github.com/Tiiiger/bert_score
+  cfe-upstream-homepage: https://github.com/Tiiiger/bert_score
+  cfe-import-names: [bert_score, bert_score_cli]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.3.0"
+
+package:
+  name: mcp
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/m/mcp/mcp-${{ version }}.tar.gz
+  sha256: 8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - uv-dynamic-versioning
+  run:
+    - python >=${{ python_min }}
+    - anyio >=4.9
+    - httpx2 >=2.5.0
+    - jsonschema >=4.20.0
+    - mcp-types >=2.0.0
+    - opentelemetry-api >=1.28.0
+    - pydantic >=2.12.0
+    - pyjwt >=2.10.1
+    - python-multipart >=0.0.9
+    - sse-starlette >=3.0.0
+    - starlette >=0.27
+    - typing_extensions >=4.13.0
+    - typing-inspection >=0.4.1
+    - if: win
+      then:
+        - pywin32
+
+    - cryptography
+    - python-dotenv
+    - pywin32-on-windows
+    - rich
+    - typer
+    - uvicorn
+tests:
+  - python:
+      imports:
+        - mcp
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://modelcontextprotocol.io
+  license: MIT
+  license_file: LICENSE
+  summary: Model Context Protocol SDK
+  description: |
+    Model Context Protocol SDK
+  repository: https://github.com/modelcontextprotocol/python-sdk
+  documentation: https://py.sdk.modelcontextprotocol.io/
+
+extra:
+  recipe-maintainers:
+    - dbast
+    - pb01ka
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mcp
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: mcp
+  cfe-purls:
+    - pkg:conda/mcp@${{ version }}?channel=conda-forge
+    - pkg:pypi/mcp@${{ version }}
+  cfe-upstream-repo: https://github.com/modelcontextprotocol/python-sdk
+  cfe-upstream-homepage: https://modelcontextprotocol.io
+  cfe-import-names: [mcp]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mcp-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-2.0.0
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T04:26:22Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T01:32:34Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-15T21:50:06Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host +uv-dynamic-versioning; run +cryptography +python-dotenv +pywin32-on-windows +rich +typer +uvicorn -pywin32)
+####

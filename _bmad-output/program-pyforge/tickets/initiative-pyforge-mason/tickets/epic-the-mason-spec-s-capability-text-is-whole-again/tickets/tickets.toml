@@ -1,0 +1,25 @@
+# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The mason Spec's fold-cut capability text is restored"
+description = "every capability block in `initiative-pyforge-mason.md` to carry the full intent and success the 2026-09-17 fold cut"
+verify = "every intent and success is the source's full text, and no capability block lacks its intent or success"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "33-1-the-mason-spec-s-fold-cut-capability-text-is-restored"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Every mason NFR names the capabilities it bounds"
+description = "each of the 16 NFR lines (`NFR-1`..`NFR-16`) to cite the capability or capabilities whose success it bounds"
+verify = "every NFR line carries `← CAP-m`, each cited CAP is a definition line in `initiative-pyforge-mason.md`, and the independent review reads each arrow"
+covers = []
+after = ["33.1"]
+hitl = false
+risk = "low"
+v6_key = "33-2-every-mason-nfr-names-the-capabilities-it-bounds"

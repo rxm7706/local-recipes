@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.12.1"
+  python_min: "3.12"
+
+package:
+  name: jax
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jax/jax-${{ version }}.tar.gz
+  sha256: 34b04d0df57f7ce81aacb3ee2c969d7a18e5b729ea5f0bf37969f5c5e010f4a8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - jaxlib <=0.11.1,>=0.11.1
+    - ml-dtypes >=0.5.0
+    - numpy >=2.1
+    - opt-einsum
+    - scipy >=1.15
+
+    - importlib-metadata
+tests:
+  - python:
+      imports:
+        - jax
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/jax-ml/jax
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Differentiate, compile, and transform Numpy code.
+  description: |
+    Differentiate, compile, and transform Numpy code.
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - ericmjl
+    - ngam
+    - ehfd
+    - conda-forge/jaxlib
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: jax
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: jax
+  cfe-purls:
+    - pkg:conda/jax@${{ version }}?channel=conda-forge
+    - pkg:pypi/jax@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/jax-ml/jax
+  cfe-import-names: [jax]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/jax-feedstock
+  cfe-forge-recipe-updates-needed:
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-0.11.1
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T03:45:43Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T00:12:55Z
+  cfe-local-build-status: build-clean-test-blocked
+  cfe-local-build-datetime: 2026-12-16T17:22:33Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +importlib-metadata)
+####

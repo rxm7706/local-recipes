@@ -1,0 +1,16 @@
+---
+description: Dream-first workflow + repo tier model for this repo
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the repo root first.
+
+- **Everything starts with a Dream in `docs/dreams/*.md`** — the raw aspiration; the station's
+  initiative ticket is the Spec (its requirement lines change only through `bmad-agent-po`), and an
+  entry of its ticket tree is the Story, whose plan's own `status` is the only status.
+- **The active spec is a BMAD artifact** in the planning store, `_bmad-output/program-pyforge/`.
+- Tiers, do not cross them: Tier-0 Dream = `docs/dreams/`; Tier-2 spec & planning =
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`; Tier-3 execution output =
+  `_bmad-output/projects/pyforge-<station>/implementation-artifacts/` (gitignored/local-only).
+- Never put a spec into a Tier-3 output dir. Write your own working output under `.cursor/`.
+- Implement in a steward worktree and land through a PR (`.cursor/rules/trunk-worktree-pr.mdc`). Do not commit on the shared checkout.

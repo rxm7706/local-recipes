@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pynrrd
+  version: "1.1.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/mhe/pynrrd/archive/v${{ version }}.tar.gz
+  sha256: 10ce743d69ecf54b41ecab56b74dc8a5f806d299c45fcc1ef07d7d8aef5949ea
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+    # it looks like numpy is imported in the setup.py via
+    # another import, but the package does not build against
+    # the numpy C API - thus I am putting it in host here
+    - numpy
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - nrrd
+      pip_check: false
+      python_version: ${{ python_min }}
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Simple pure-python module for reading and writing nrrd files.
+  homepage: https://github.com/mhe/pynrrd
+
+extra:
+  recipe-maintainers:
+    - beckermr
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pynrrd
+  cfe-upstream-registry: github
+  cfe-upstream-name: pynrrd
+  cfe-purls:
+    - pkg:conda/pynrrd@${{ version }}?channel=conda-forge
+    - pkg:github/pynrrd@${{ version }}
+  cfe-upstream-repo: https://github.com/mhe/pynrrd
+  cfe-upstream-homepage: https://github.com/mhe/pynrrd
+  cfe-import-names: [nrrd]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:39Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:39Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

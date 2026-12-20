@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyflame
+  version: "1.5.2"
+  checksum: d56f3c8a4cff5864126b9349440423027d67ec918c8b134c932a90bbc70cc923
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/uber/pyflame/archive/v${{ version }}.tar.gz
+  sha256: ${{ checksum }}
+
+build:
+  number: 1003
+  skip: match(python, ">3.6")
+
+requirements:
+  build:
+    - autoconf
+    - automake
+    - libtool
+    - pkg-config
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+  host:
+    - python
+  run:
+    - python
+
+tests:
+  - script:
+      - test -f $PREFIX/bin/pyflame
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Pyflame is a ptracing profiler for Python.
+  homepage: https://pyflame.readthedocs.io/en/latest/
+  repository: https://github.com/uber/pyflame
+
+extra:
+  recipe-maintainers:
+    - eklitzke
+    - xhochy
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyflame
+  cfe-upstream-registry: github
+  cfe-upstream-name: pyflame
+  cfe-purls:
+    - pkg:conda/pyflame@${{ version }}?channel=conda-forge
+    - pkg:github/pyflame@${{ version }}
+  cfe-upstream-repo: https://github.com/uber/pyflame
+  cfe-upstream-homepage: https://pyflame.readthedocs.io/en/latest/
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:54Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:54Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+#    # every variant was skipped on this host
+####

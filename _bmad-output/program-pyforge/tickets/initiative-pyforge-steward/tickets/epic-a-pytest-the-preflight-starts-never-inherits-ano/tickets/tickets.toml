@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 90.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A pytest the preflight starts never inherits another run's basetemp"
+description = "every pytest the preflight starts to carry only its own basetemp and cache dir"
+verify = "the child pytest carries only its own: the lane's env keeps the inherited options except any `--basetemp` and any `cache_dir` override, in every spelling pytest accepts, then adds the lane's own once; the collection run drops the same two and adds none; the reduced-lane test helper builds its env with `_lane_scratch_env`, as the pool does; the other inherited options pass through in order"
+covers = ["STEWRD-CAP-159"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "90-1-a-pytest-the-preflight-starts-never-inherits-another-run-s-basetemp"

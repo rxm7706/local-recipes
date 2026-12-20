@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: archspec
+  version: "0.2.9"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/archspec-${{ version }}.tar.gz
+  sha256: 7c04c60bcc9b1958124e23c82d118b262ab27ca3d1f07ff8cacb39b0c59e8058
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - archspec = archspec.cli:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - poetry
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - archspec
+        - archspec.cpu
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - archspec --help
+
+about:
+  summary: A library to query system architecture
+  license: MIT OR Apache-2.0
+  license_file:
+    - LICENSE-MIT
+    - LICENSE-APACHE
+  homepage: https://pypi.org/project/archspec/
+  repository: https://github.com/archspec/archspec/
+  documentation: https://archspec.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - anthchirp
+    - isuruf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: archspec
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: archspec
+  cfe-purls:
+    - pkg:conda/archspec@${{ version }}?channel=conda-forge
+    - pkg:pypi/archspec@${{ version }}
+  cfe-upstream-repo: https://github.com/archspec/archspec/
+  cfe-upstream-homepage: https://pypi.org/project/archspec/
+  cfe-import-names: [archspec, archspec.cpu]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/archspec-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:50Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:50Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T01:58:54Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

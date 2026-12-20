@@ -1,0 +1,37 @@
+# One [[entry]] per `### Story 153.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "lint-types runs ruff and ruff format over src/platform"
+description = "the lint and format slip Platform CI would catch to red my push in seconds"
+verify = "a line in `src/platform/` longer than 88 columns, or a file ruff format would rewrite, makes `pixi run -e pyforge-guild lint-types` exit non-zero, naming the file"
+covers = ["STEWRD-CAP-153"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform"
+
+[[entry]]
+id = 2
+type = "story"
+title = "pr-preflight runs a CI job's registered local twin as a lane"
+description = "`pr-preflight` to run Platform CI's local twin whenever CI would run Platform CI for my diff"
+verify = "a diff under `src/platform/` (or `src/platform/config/flags.json` alone) selects the Platform CI twin lane, and a diff inside a station tree Platform CI does not watch (marshal) does not"
+covers = ["STEWRD-CAP-159"]
+after = ["153.1"]
+hitl = false
+risk = "low"
+v6_key = "153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The platform's JWKS loader reads a file URL's decoded path"
+description = "the verifier to find that file wherever it lives"
+verify = "a JWKS file in a directory named with `@` and a space loads, and a bearer signed with its key resolves"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path"

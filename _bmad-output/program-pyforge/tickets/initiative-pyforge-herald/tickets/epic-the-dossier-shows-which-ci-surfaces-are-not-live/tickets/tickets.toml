@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 39.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The dossier tile shows every CI surface that is not live"
+description = "one tile that lists every CI surface that is paused, parked, opted out, drifted, stuck or overdue, with its switch, its dates and its owner, and says when that was captured"
+verify = "`pixi run -e site site-check` exits 0 and the built dossier (site page and artifact build) holds one tile line"
+covers = ["HERALD-CAP-59", "HERALD-REQ-44"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "39-1-the-dossier-tile-shows-every-ci-surface-that-is-not-live"

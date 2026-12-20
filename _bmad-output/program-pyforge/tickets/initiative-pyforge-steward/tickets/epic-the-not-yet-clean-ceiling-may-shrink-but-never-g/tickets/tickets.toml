@@ -1,0 +1,13 @@
+# One [[entry]] per `### Story 97.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The not-yet-clean ceiling may shrink but never grow"
+description = "steward's ceiling test to accept an entry leaving the not-yet-clean list and still refuse any package or verb coming back"
+verify = "the meta-test asserts every ceiling package is in the seed and every ceiling verb set is a subset of the seed's for that package, and every `NOT_YET_CLEAN` package is in the ceiling with its verbs a subset of the ceiling's; the seed keeps its nine entries, and main's eight-entry ceiling passes"
+covers = []
+after = []
+hitl = false
+risk = "low"
+v6_key = "97-1-the-not-yet-clean-ceiling-may-shrink-but-never-grow"

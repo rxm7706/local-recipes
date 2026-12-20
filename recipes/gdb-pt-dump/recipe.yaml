@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.0"
+  # Upstream has no releases; this is the commit pwndbg 2026.09.15 pins.
+  commit: 50227bda0b6332e94027f811a15879588de6d5cb
+
+package:
+  name: gdb-pt-dump
+  version: ${{ version }}
+
+source:
+  url: https://github.com/martinradev/gdb-pt-dump/archive/${{ commit }}.tar.gz
+  sha256: 319ab5ef8608cbafdb6561cf68d1922596abe7f86436361f851ad845e585a781
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pt
+        - pt.machine
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Examine the page tables / address space of QEMU-based VMs from gdb (Python module `pt`)
+  homepage: https://github.com/martinradev/gdb-pt-dump
+  license: MIT
+  license_file: LICENSE.md
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: gdb-pt-dump
+  cfe-upstream-registry: github
+  cfe-upstream-name: gdb-pt-dump
+  cfe-purls:
+    - pkg:conda/gdb-pt-dump@${{ version }}?channel=conda-forge
+    - pkg:github/gdb-pt-dump@${{ version }}
+  cfe-upstream-repo: https://github.com/martinradev/gdb-pt-dump
+  cfe-upstream-homepage: https://github.com/martinradev/gdb-pt-dump
+  cfe-import-names: [pt, pt.machine]
+  cfe-source-kind: github-tag
+  cfe-noarch: python
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:27Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:27Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

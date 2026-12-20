@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pyspnego
+  version: "0.12.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pyspnego-${{ version }}.tar.gz
+  sha256: acb314d6ca5c9ce87994b1eebbe2d8b687e0d564f9d650b306afb4c8f9c2ffd5
+
+build:
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+  host:
+    - python
+    - pip
+    - setuptools >=61
+  run:
+    - python
+    - cryptography
+    - ruamel.yaml
+    - if: win
+      then: sspilib >=0.3.0
+  run_constraints:
+    - if: not win
+      then: python-gssapi >=1.6.0
+    - if: not win
+      then: pykrb5 >=0.3.0
+
+tests:
+  - python:
+      imports:
+        - spnego
+        - spnego._ntlm_raw
+      pip_check: true
+
+about:
+  summary: Windows Negotiate Authentication Client and Server
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jborean93/pyspnego
+
+extra:
+  recipe-maintainers:
+    - dhirschfeld
+    - krisevans
+    - rzillman
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pyspnego
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pyspnego
+  cfe-purls:
+    - pkg:conda/pyspnego@${{ version }}?channel=conda-forge
+    - pkg:pypi/pyspnego@${{ version }}
+  cfe-upstream-repo: https://github.com/jborean93/pyspnego
+  cfe-upstream-homepage: https://github.com/jborean93/pyspnego
+  cfe-import-names: []
+  cfe-source-kind: github-tag:no-sdist-on-pypi-G54
+  cfe-noarch: none
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pyspnego-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T21:02:48Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T02:22:19Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T21:03:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-16 refresh_wave A-lob-unbuilt: refreshed 0.12.1 -> 0.12.4; maintainers added: rxm7706
+####

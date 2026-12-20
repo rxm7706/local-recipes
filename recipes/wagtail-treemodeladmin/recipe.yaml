@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-treemodeladmin
+  version: "1.12.0"
+  python_min: "3.13"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-treemodeladmin/wagtail_treemodeladmin-${{ version }}.tar.gz
+  sha256: 1a1f0449f46e3bccdd044eb0c42ce8b767113f9d970e85f731697b986d5dd8c7
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=63
+    - setuptools-scm >=8
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=6.3
+    - wagtail-modeladmin >=1.0
+
+tests:
+  - python:
+      imports:
+        - treemodeladmin
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: TreeModelAdmin for Wagtail
+  license: CC0-1.0
+  license_file: LICENSE
+  homepage: https://github.com/cfpb/wagtail-treemodeladmin
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wagtail-treemodeladmin
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: wagtail-treemodeladmin
+  cfe-purls:
+    - pkg:conda/wagtail-treemodeladmin@${{ version }}?channel=conda-forge
+    - pkg:pypi/wagtail-treemodeladmin@${{ version }}
+  cfe-upstream-repo: https://github.com/cfpb/wagtail-treemodeladmin
+  cfe-upstream-homepage: https://github.com/cfpb/wagtail-treemodeladmin
+  cfe-import-names: [treemodeladmin]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wagtail-treemodeladmin-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-14T07:17:11Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

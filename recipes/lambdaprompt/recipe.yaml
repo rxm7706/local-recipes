@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: lambdaprompt
+  version: "0.6.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/l/lambdaprompt/lambdaprompt-${{ version }}.tar.gz
+  sha256: 5571d6235e0b32940ac17f5b2e38b4f09df618ed6b48e6209d5d05a3c4351699
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=45
+    - wheel
+    - setuptools-scm >=6.2
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - requests
+    - aiohttp
+    - python-dotenv
+    - jinja2
+    - nest-asyncio
+    - pyyaml
+    - tenacity
+    - pydantic
+    - pydantic-settings
+
+tests:
+  - python:
+      imports:
+        - lambdaprompt
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A functional programming interface for building AI systems
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/approximatelabs/lambdaprompt
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: lambdaprompt
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: lambdaprompt
+  cfe-purls:
+    - pkg:conda/lambdaprompt@${{ version }}?channel=conda-forge
+    - pkg:pypi/lambdaprompt@${{ version }}
+  cfe-upstream-repo: https://github.com/approximatelabs/lambdaprompt
+  cfe-upstream-homepage: https://github.com/approximatelabs/lambdaprompt
+  cfe-import-names: [lambdaprompt]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/lambdaprompt-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-11-05T17:29:39Z
+  cfe-generated-by-version: 8.103.0
+  cfe-generated-at-datetime: 2026-11-05T17:29:39Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-13T21:45:17Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-11-05 Story 25.19: python host spec corrected; a bare version is not a valid match spec.
+#    # 2026-11-05 CFE block added by mason Story 25.19 from the recipe body and the atlas; the build record is refresh-wave's.
+####

@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: bmad-method-skills
+  version: "7.2.1"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/BMAD-METHOD/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: aaf9ed0cf7e5b132cc3ad81cc236cff67c8f5a00e2df36769db9aea15eb9f8de
+
+build:
+  number: 0
+  noarch: generic
+
+requirements:
+  run:
+    # Runs the install script, and gives `uv run` a local interpreter that
+    # meets the skills' requires-python >=3.11 so uv doesn't download one.
+    - python ${{ python_min }}.*
+    # `bmad setup` and the skills' helper scripts run through `uv run`.
+    - uv >=0.13.4
+
+tests:
+  - package_contents:
+      files:
+        - share/bmad-method-skills/skills/core-tools/bmad/SKILL.md
+        - share/bmad-method-skills/skills/core-tools/bmod-core-tools/bmod.toml
+        - share/bmad-method-skills/skills/method/bmod-method/bmod.toml
+        - share/bmad-method-skills/skills/method/bmad-agent-dev/SKILL.md
+        - share/bmad-method-skills/skills/toolsmith/bmod-toolsmith/bmod.toml
+        - share/bmad-method-skills/skills/creative/bmad-creative-agent-director/SKILL.md
+        - share/bmad-method-skills/skills/founder/bmad-founder-agent-advisor/SKILL.md
+  - script:
+      - if: not win
+        then:
+          - bmad-method-skills-install --help
+          - bmad-method-skills-install --list
+          # Default modules land flat in .claude/skills, records included.
+          - (mkdir -p proj && cd proj && bmad-method-skills-install)
+          - test -f proj/.claude/skills/bmad/SKILL.md
+          - test -f proj/.claude/skills/bmod-core-tools/bmod.toml
+          - test -f proj/.claude/skills/bmod-method/bmod.toml
+          - test -f proj/.claude/skills/bmod-toolsmith/bmod.toml
+          - test ! -e proj/.claude/skills/bmad-founder-agent-advisor
+          # Opt in modules and a custom destination.
+          - bmad-method-skills-install all-skills --modules creative,founder
+          - test -f all-skills/bmad/SKILL.md
+          - test -f all-skills/bmad-founder-agent-advisor/SKILL.md
+          - test -f all-skills/bmad-creative-agent-director/SKILL.md
+          - uv --version
+          - printf '```regex\nleverage synergy\n```\n' > uv-blacklist.md
+          - printf 'A short line to lint for the uv run smoke test.\n' > uv-outline.md
+          - uv run "all-skills/bmad-creative-agent-director/scripts/creative_lint.py" lint "uv-outline.md" --blacklist "uv-blacklist.md" --surface spoken
+      - if: win
+        then:
+          - bmad-method-skills-install.bat --help
+          - bmad-method-skills-install.bat win-skills --modules all
+          - if not exist win-skills\bmad\SKILL.md exit 1
+          - if not exist win-skills\bmod-method\bmod.toml exit 1
+          - if not exist win-skills\bmad-founder-agent-advisor\SKILL.md exit 1
+
+about:
+  homepage: https://github.com/bmad-code-org/BMAD-METHOD
+  documentation: https://docs.bmad-method.org
+  repository: https://github.com/bmad-code-org/BMAD-METHOD
+  license: MIT
+  license_file: LICENSE
+  summary: BMad Method v7 skills packaged for offline install
+  description: |
+    The BMad Method v7 modules (core-tools, method, toolsmith, creative, founder)
+    as Agent Skills: specialist agent personas and workflows for the full
+    software development lifecycle.
+
+    Upstream installs them with `npx bmad-method`, which downloads every module
+    from GitHub. This package ships them instead. Run
+    ``bmad-method-skills-install`` in your project to copy the default modules
+    into ``.claude/skills/`` (``--modules all`` for every module, ``--list`` to
+    see them), then ask your agent to run ``bmad setup``.
+
+extra:
+  recipe-maintainers:
+    - killua156
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-method-skills
+  cfe-upstream-registry: github
+  cfe-upstream-name: BMAD-METHOD
+  cfe-purls:
+    - pkg:conda/bmad-method-skills@${{ version }}?channel=conda-forge
+    - pkg:github/BMAD-METHOD@${{ version }}
+  cfe-upstream-repo: https://github.com/bmad-code-org/BMAD-METHOD
+  cfe-upstream-homepage: https://github.com/bmad-code-org/BMAD-METHOD
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: generic
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:21Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

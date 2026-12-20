@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: acres
+  version: 0.5.0
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 128b6447bf5df3b6210264feccbfa018b4ac5bd337358319aec6563f99db8f3a
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - pdm-backend
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - acres
+      python_version: ${{ python_min }}.*
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - pip check
+
+about:
+  summary: Data-loading utility for Python
+  description: |
+    acres provides simple, consistent access to package resources.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/nipreps/acres
+
+extra:
+  recipe-maintainers:
+    - effigies
+    - mgxd
+    - oesteban
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: acres
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: acres
+  cfe-purls:
+    - pkg:conda/acres@${{ version }}?channel=conda-forge
+    - pkg:pypi/acres@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/nipreps/acres
+  cfe-import-names: [acres]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:17Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:17Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

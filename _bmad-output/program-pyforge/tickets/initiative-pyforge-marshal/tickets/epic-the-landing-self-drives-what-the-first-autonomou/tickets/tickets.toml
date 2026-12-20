@@ -1,0 +1,61 @@
+# One [[entry]] per `### Story 50.M` of the archived v6 epics.md, in the order written.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A landing never re-dispatches the story it just landed"
+description = "the campaign supervisor to treat the window between a dispatch session exiting and `dispatch_land_finalize` promoting the ledger as still in flight, and to read a session's own \"already merged\" refusal as *advance*, not *blocked*"
+verify = "the campaign reports `in-flight` for that cycle and chains the next ready story on the following one,"
+covers = ["MARSHL-CAP-244"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-1-a-landing-never-re-dispatches-the-story-it-just-landed"
+
+[[entry]]
+id = 2
+type = "story"
+title = "A harness's own usage-wall wording is a transient outcome"
+description = "a session that dies on a harness quota/usage wall to classify `quota_exceeded` from the harness's *current* wording"
+verify = "the fixture classifies `QUOTA_EXCEEDED`, `classify_dispatch_block(session_log=fixture, failed_gate=None,"
+covers = ["MARSHL-CAP-245", "MARSHL-REQ-197"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-2-a-harness-s-own-usage-wall-wording-is-a-transient-outcome"
+
+[[entry]]
+id = 3
+type = "story"
+title = "`--harness` outranks a dead tier-map harness"
+description = "the explicit invocation flag to lead the harness walk over the tier map's inline-table harness for that dispatch"
+verify = "the launch journal records `harness_profile: claude`, `model: sonnet` for the fixture, and without the flag"
+covers = ["MARSHL-CAP-246", "MARSHL-CAP-78", "MARSHL-REQ-198"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-3-harness-outranks-a-dead-tier-map-harness"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Landing evidence carries the station in every shape"
+description = "no commit-subject shape to mark my story merged unless the subject names my station"
+verify = "`merged_story_keys` for `pyforge-marshal` against today's `origin/main` no longer contains 48.2/48.4 and for"
+covers = ["MARSHL-CAP-247", "MARSHL-CAP-173", "MARSHL-REQ-199"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-4-landing-evidence-carries-the-station-in-every-shape"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The promoter reads a spec through its banner"
+description = "a tracked spec that begins with an HTML comment to count as a valid, already-promoted spec"
+verify = "the fixture's tracked copy is valid, `_already_promoted_keys` includes 1.4, `_scan_promotions` yields an empty"
+covers = ["MARSHL-CAP-248", "MARSHL-REQ-200"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "50-5-the-promoter-reads-a-spec-through-its-banner"

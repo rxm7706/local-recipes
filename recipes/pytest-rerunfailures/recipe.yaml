@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "16.7"
+
+package:
+  name: pytest-rerunfailures
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/d1/b0/6b5337f9d59b26b0069ea3d5e863c31dc04b69e51bbfb1cf2ea6328fba87/pytest_rerunfailures-16.7.tar.gz
+  sha256: 6956ddfb65ca1d07e7e3d99e2c5359d82300f4cb062e6049563bd2c106f72d5c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+  run:
+    - python >=${{ python_min }}
+    - packaging >=17.1
+    - pytest !=8.2.2,>=8.2
+
+tests:
+  - python:
+      imports:
+        - pytest_rerunfailures
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/pytest-dev/pytest-rerunfailures
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: pytest plugin to re-run tests to eliminate flaky failures
+  description: |
+    pytest plugin to re-run tests to eliminate flaky failures
+
+extra:
+  recipe-maintainers:
+    - nicoddemus
+    - pg-hbk
+    - sy-hbk
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytest-rerunfailures
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: pytest-rerunfailures
+  cfe-purls:
+    - pkg:conda/pytest-rerunfailures@${{ version }}?channel=conda-forge
+    - pkg:pypi/pytest-rerunfailures@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/pytest-dev/pytest-rerunfailures
+  cfe-import-names: [pytest_rerunfailures]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/pytest-rerunfailures-feedstock
+  cfe-forge-recipe-updates-needed: 
+    - meta-yaml-to-recipe-yaml
+    - version-update-to-16.6
+    - dependency-fix
+
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T23:32:41Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-18T11:40:28Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T05:37:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run pin pytest (pytest !=8.2.2,>=8.2 vs pytest !=8.2.2,>=8.1))
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (run pin pytest (pytest !=8.2.2,>=8.2 vs pytest !=8.2.2,>=8.1))
+####

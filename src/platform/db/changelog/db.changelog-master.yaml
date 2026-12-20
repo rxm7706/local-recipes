@@ -1,0 +1,132 @@
+databaseChangeLog:
+  - include:
+      file: changes/python-agent-platform-1-schemas.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-2-app-role-grants.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-3-django-pyforge-0001-supervisor-tables.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-4-django-pyforge-0002-run-result.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-5-django-pyforge-0003-run-state-timing.sql
+      relativeToChangelogFile: true
+  # Story 42.2: run bounds (subject, celery_task_id, cancelled, bound indexes).
+  # Ordered here, straight after the table's own changesets, rather than at the
+  # end of the file -- it alters run_state, so it must follow :3-:5 and cannot
+  # wait behind the contrib/third-party catch-ups.
+  - include:
+      file: changes/python-agent-platform-20-django-pyforge-0004-run-bounds.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-21-django-pyforge-0005-run-state-tenant.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-22-warden-fabric-0002-fleet-run.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-23-warden-fabric-0003-fix-proposal.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-24-warden-fabric-0004-fleet-run-repo-counts.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-25-warden-fabric-0005-fleetrepo-active.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-15-django-contrib-auth-contenttypes.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-6-users-0001-initial.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-7-users-0002-idp-subject.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-16-wagtail-taggit.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-17-django-celery-beat.sql
+      relativeToChangelogFile: true
+  # Story 27.6: django.contrib.sites before :18 -- allauth's
+  # socialaccount_socialapp_sites has a foreign key to django_site, so on an
+  # empty database :18 fails unless :10-:13 have already run. Applied
+  # changesets are skipped by id, so existing databases are unaffected.
+  - include:
+      file: changes/python-agent-platform-10-sites-0001-initial.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-11-sites-0002-alter-domain-unique.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-12-sites-0003-set-site-domain.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-13-sites-0004-ordering.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-18-third-party-0001.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-19-wagtail-7-4-catchup.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-8-front-door-0001-homepage.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-9-front-door-0002-console-parity.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/python-agent-platform-14-warden-fabric-0001-initial.sql
+      relativeToChangelogFile: true
+  # Story 41.3: scribe owns its own distribution sequence (pyforge-scribe:N).
+  # Extension first, then schema + table, then the guarded app-role grants,
+  # then the `stale` back-fill for a table created by a pre-6.3 driver.
+  - include:
+      file: changes/pyforge-scribe-1-pgvector-extension.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-scribe-2-graph-nodes.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-scribe-3-app-role-grants.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-scribe-4-graph-nodes-stale-column.sql
+      relativeToChangelogFile: true
+  # Story 52.1: mybmad consume sidecar — schema only; Prisma owns tables.
+  - include:
+      file: changes/pyforge-mybmad-1-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-mybmad-2-app-role-grants.sql
+      relativeToChangelogFile: true
+  # Story 29.2: herald portal DeckExport projection (CAP-54 D3).
+  - include:
+      file: changes/django-herald-1-herald-portal-0001-initial.sql
+      relativeToChangelogFile: true
+  # Story 127.1: steward's corridor tables (pyforge_steward_dashboard, declared by the django-steward portal).
+  - include:
+      file: changes/pyforge-steward-1-dashboard-0001-initial.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-2-dashboard-0002-workpassport.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-3-dashboard-0003-corridorload.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-4-dashboard-0004-workpassport-vendor-id.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-5-dashboard-0005-corridorload-signer-corridorload-slice-name.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-6-dashboard-0007-auditentry-scope.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/pyforge-steward-7-dashboard-0008-quarantineshelfrow.sql
+      relativeToChangelogFile: true

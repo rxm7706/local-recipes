@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+# see github.com/conda-forge/conda-forge.github.io/issues/1059 for naming discussion
+schema_version: 1
+
+context:
+  version: "1.2.2"
+  torch_proc_type: '"cuda" if cuda_compiler_version != "None" else "cpu"'
+
+package:
+  name: pytorch_spline_conv
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/torch_spline_conv/torch_spline_conv-${{ version }}.tar.gz
+  sha256: ed45a81da29f774665dbdd4709d7e534cdf16d2e7006dbd06957f35bd09661b2
+
+build:
+  number: 16
+  string: ${{ "cuda${{ cuda_compiler_version | replace('.', '') }}py${{ CONDA_PY }}h${{ PKG_HASH }}_${{ PKG_BUILDNUM }}" if cuda_compiler_version != "None" else 'cpu_py${{ CONDA_PY }}h${{ PKG_HASH }}_${{ PKG_BUILDNUM }}' if cuda_compiler_version == "None" else '' }}
+  skip: win
+  script:
+    - if: linux64 and cuda_compiler_version != 'None'
+      then: export FORCE_CUDA="1"
+    - if: linux64 and cuda_compiler_version != 'None'
+      then: export CC="$GCC -I$PREFIX/include"
+    - if: linux64 and cuda_compiler_version != 'None'
+      then: export NVCC_FLAGS="--compiler-bindir=${CC}"
+    # needs to be set or builds fails because _get_cuda_arch_flags from
+    # https://github.com/pytorch/pytorch/blob/v2.0.0/torch/utils/cpp_extension.py#L1710
+    # will try to determine the arches based on the non-existent-in-CI CUDA drivers
+    - if: linux and (cuda_compiler_version or "").startswith("12")
+      then: export TORCH_CUDA_ARCH_LIST="5.0;6.0;7.0;7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX"
+    - if: linux and (cuda_compiler_version or "").startswith("13")
+      then: export TORCH_CUDA_ARCH_LIST="7.5;8.0;8.6;8.9;9.0;10.0;12.0+PTX"
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: pytorch
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - if: cuda_compiler_version != "None"
+      then: ${{ compiler('cuda') }}
+  host:
+    - python
+    - pytorch
+    - pytorch * ${{ torch_proc_type }}*
+    - setuptools
+    - pytest-runner
+    - pip
+    - if: cuda_compiler_version != "None"
+      then: libcublas-dev
+    - if: cuda_compiler_version != "None"
+      then: libcusolver-dev
+    - if: cuda_compiler_version != "None"
+      then: libcusparse-dev
+  run:
+    - python
+  run_constraints:
+    - pytorch * ${{ torch_proc_type }}*
+
+tests:
+  - python:
+      imports:
+        - torch_spline_conv
+      pip_check: false
+
+about:
+  summary: Implementation of the Spline-Based Convolution Operator of SplineCNN in PyTorch
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/rusty1s/pytorch_spline_conv
+
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - rluria14
+    - oblute
+    - ndmaxar
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: pytorch_spline_conv
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: torch_spline_conv
+  cfe-purls:
+    - pkg:conda/pytorch_spline_conv@${{ version }}?channel=conda-forge
+    - pkg:pypi/torch-spline-conv@${{ version }}
+  cfe-upstream-repo: none
+  cfe-upstream-homepage: https://github.com/rusty1s/pytorch_spline_conv
+  cfe-import-names: [torch_spline_conv]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-recorded
+  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:41Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:41Z
+  cfe-local-build-status: not-attempted
+  cfe-local-build-datetime: none
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

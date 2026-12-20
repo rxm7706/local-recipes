@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.2.2"
+  build_platform: "linux-64"
+  posix: ""
+
+# {% if build_platform is undefined %}
+# {% endif %}
+
+package:
+  name: mpfr
+  version: ${{ version }}
+
+source:
+  file_name: mpfr-${{ version }}.tar.bz2
+  url: http://ftp.gnu.org/gnu/mpfr/mpfr-${{ version }}.tar.gz
+  sha256: 826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42
+
+build:
+  number: 1
+  skip: true  # [win and vc<14]
+requirements:
+  run_exports:
+    - ${{ pin_subpackage("mpfr") }}
+
+  build:
+    - libtool         # [unix]
+    - m4              # [unix]
+    - gnuconfig
+    - if: unix
+      then: make
+    - if: win
+      then: m2-make
+
+    - m2-base  # [build_platform.startswith("win-")]
+
+    - m2-diffutils  # [build_platform.startswith("win-")]
+
+    - ${{ compiler('c') }}         # [unix]
+    - ${{ stdlib('c') }}           # [unix]
+    - ${{ compiler('m2w64_c') }}   # [win]
+    - ${{ stdlib('m2w64_c') }}     # [win]
+  host:
+    - gmp
+
+tests:
+#   requires:
+#     - ${{ compiler('c') }}         # [unix]
+#     - ${{ stdlib('c') }}           # [unix]
+#     - ${{ compiler('m2w64_c') }}   # [win]
+#     - ${{ stdlib('m2w64_c') }}     # [win]
+
+
+  - script:
+      - if not exist %LIBRARY_INC%\\mpfr.h exit 1                # [win]
+      - if not exist %LIBRARY_LIB%\\mpfr.lib exit 1              # [win]
+      - if not exist %LIBRARY_BIN%\\libmpfr-6.dll exit 1         # [win]
+      - test -f ${PREFIX}/lib/libmpfr${SHLIB_EXT}                # [unix]
+about:
+  homepage: http://www.mpfr.org/
+  license: LGPL-3.0-only
+  license_file: COPYING.LESSER
+  summary: The MPFR library is a C library for multiple-precision floating-point computations with correct rounding.
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - jakirkham
+    - marcelotrevisani
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: mpfr
+  cfe-upstream-registry: generic
+  cfe-upstream-name: mpfr
+  cfe-purls:
+    - pkg:conda/mpfr@${{ version }}?channel=conda-forge
+    - pkg:generic/mpfr@${{ version }}
+  cfe-upstream-repo: http://www.mpfr.org/
+  cfe-upstream-homepage: http://www.mpfr.org/
+  cfe-import-names: []
+  cfe-source-kind: upstream-tarball
+  cfe-noarch: compiled
+  cfe-pip-check: false:not-a-python-package
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/mpfr-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:46:52Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:46:52Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T04:27:17Z
+  cfe-local-build-platform: none
+  cfe-local-build-tool: none
+####
+# CFE comments
+# Header:
+####

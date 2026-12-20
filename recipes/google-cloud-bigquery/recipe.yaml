@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.47.2"
+
+package:
+  name: google-cloud-bigquery
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/5c/69/1ec0d2bc6457b5e32f8867e6858555e7f1047f6e439dac15bb3fea5ea3fb/google_cloud_bigquery-3.47.2.tar.gz
+  sha256: 5d888b9b04bb8390b78ab4ea684033900988d5b88ae297175cfad0040f223cc1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+  run:
+    - google-api-core <3.0.0,>=2.28.0
+    - google-auth <3.0.0,>=2.14.1
+    - google-cloud-core <3.0.0,>=2.4.1
+    - google-resumable-media <3.0.0,>=2.0.0
+    - packaging >=24.2.0
+    - python-dateutil <3.0.0,>=2.8.2
+    - requests <3.0.0,>=2.21.0
+
+tests:
+  - python:
+      imports:
+        - google.cloud.bigquery
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/google-cloud-bigquery/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Google BigQuery API client library
+  description: |
+    Google BigQuery API client library
+  repository: https://github.com/googleapis/python-bigquery
+
+extra:
+  recipe-maintainers:
+    - chalmerlowe
+    - xylar
+    - parthea
+    - tswast
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: google-cloud-bigquery
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: google-cloud-bigquery
+  cfe-purls:
+    - pkg:conda/google-cloud-bigquery@${{ version }}?channel=conda-forge
+    - pkg:pypi/google-cloud-bigquery@${{ version }}
+  cfe-upstream-repo: https://github.com/googleapis/python-bigquery
+  cfe-upstream-homepage: https://pypi.org/project/google-cloud-bigquery/
+  cfe-import-names: [google.cloud.bigquery]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/google-cloud-bigquery-feedstock
+  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-15T20:53:30Z
+  cfe-generated-by-version: 8.81.0
+  cfe-generated-at-datetime: 2026-08-17T10:11:25Z
+  cfe-local-build-status: failed
+  cfe-local-build-datetime: 2026-12-17T02:29:21Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (host -pip -python -setuptools; run -google-api-core -google-auth -google-cloud-core -google-resumable-media -packaging -python -python-dateutil -requests)
+#    # 2026-12-15 refresh_wave A-ot-conda-lob-stamp-2026-12-15: needs-review, dependency-fix (host -pip -python -setuptools; run -google-api-core -google-auth -google-cloud-core -google-resumable-media -packaging -python -python-dateutil -requests)
+####

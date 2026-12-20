@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "4.3.0"
+
+package:
+  name: simplejson
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/8c/c1/33e537d655a55e983c247cd794378d8206228621f1420f889f4643315adc/simplejson-4.3.0.tar.gz
+  sha256: ffe34ab51a0d37e6d1c661a5672df00d2d5e18804e38eac07abffb83fa5ec3d7
+
+build:
+  number: 0
+  skip: match(python, "<3.6")
+  script:
+    - if: not win
+      then: export REQUIRE_SPEEDUPS=1
+    - if: win
+      then: set REQUIRE_SPEEDUPS=1
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+  host:
+    - python
+    - setuptools
+    - pip
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - simplejson
+        - if: python_impl != 'pypy'
+          then: simplejson._speedups
+        - simplejson.tests
+      pip_check: true
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Simple, fast, extensible JSON encoder/decoder for Python
+  description: |
+    simplejson is a simple, fast, complete, correct and extensible
+    JSON <http://json.org> encoder and decoder for Python 2.5+ and
+    Python 3.3+. It is pure Python code with no dependencies, but includes
+    an optional C extension for a serious speed boost.
+  homepage: http://github.com/simplejson/simplejson
+  repository: https://github.com/simplejson/simplejson
+  documentation: http://simplejson.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - ainafp
+    - ocefpaf
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: simplejson
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: simplejson
+  cfe-purls:
+    - pkg:conda/simplejson@${{ version }}?channel=conda-forge
+    - pkg:pypi/simplejson@${{ version }}
+  cfe-upstream-repo: https://github.com/simplejson/simplejson
+  cfe-upstream-homepage: http://github.com/simplejson/simplejson
+  cfe-import-names: [simplejson]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: compiled
+  cfe-pip-check: true
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/simplejson-feedstock
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-16T17:42:44Z
+  cfe-generated-by-version: 8.110.0
+  cfe-generated-at-datetime: 2026-12-16T17:42:44Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-16T23:30:32Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+####

@@ -1,0 +1,272 @@
+# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
+
+[[epic]]
+id = 1
+slug = "epic-spine-pypi-engine"
+title = "Spine + PyPI engine (walking skeleton)"
+description = "Establish the contract-first spine and gate a PyPI project end-to-end."
+covers = ["WARDEN-REQ-1", "WARDEN-REQ-2", "WARDEN-REQ-4", "WARDEN-REQ-8", "WARDEN-REQ-9", "WARDEN-REQ-10", "WARDEN-REQ-14", "WARDEN-REQ-17", "WARDEN-REQ-18", "WARDEN-REQ-20", "WARDEN-REQ-21", "WARDEN-REQ-22", "WARDEN-REQ-28", "WARDEN-REQ-29", "WARDEN-REQ-31", "WARDEN-CAP-1", "WARDEN-CAP-7", "WARDEN-CAP-4"]
+
+[[epic]]
+id = 2
+slug = "epic-the-conda-pixi-source-manifest-wedge"
+title = "The conda/pixi source-manifest wedge"
+description = "Deliver the beachhead value: gate a conda/pixi source manifest that no incumbent parses."
+covers = ["WARDEN-REQ-3", "WARDEN-REQ-5", "WARDEN-REQ-6", "WARDEN-REQ-7", "WARDEN-REQ-11", "WARDEN-REQ-12", "WARDEN-REQ-13", "WARDEN-REQ-15", "WARDEN-REQ-16", "WARDEN-CAP-3", "WARDEN-CAP-4", "WARDEN-CAP-11"]
+
+[[epic]]
+id = 3
+slug = "epic-policy-control-auditable-waivers-warn-only"
+title = "Policy control + auditable waivers + warn-only"
+description = "Make E1's `Policy` interface configurable + waivable, and add the adoption on-ramp."
+covers = ["WARDEN-REQ-19", "WARDEN-REQ-23", "WARDEN-REQ-24", "WARDEN-REQ-25", "WARDEN-REQ-26", "WARDEN-REQ-30", "WARDEN-CAP-9"]
+
+[[epic]]
+id = 4
+slug = "epic-machine-contract-cyclonedx-sbom"
+title = "Machine contract + CycloneDX SBOM"
+description = "The CI pipeline / cf_atlas consumes an honest SBOM."
+covers = ["WARDEN-REQ-27", "WARDEN-CAP-7"]
+
+[[epic]]
+id = 5
+slug = "epic-fleet-readiness-adoption-on-ramp"
+title = "Fleet-readiness & adoption on-ramp"
+description = "Survive fleet deployment and make adoption stick; defend the anti-metric."
+covers = ["WARDEN-CAP-10"]
+
+[[epic]]
+id = 6
+slug = "epic-multi-axis-expansion-license-currency-kev-epss-a"
+title = "Multi-axis expansion — license, currency, KEV/EPSS & adoption (added 2026-07-15; re-baselined 2026-07-16, D12)"
+description = "The spec's four-axis v1 with its gates, delivered after E4 and before E5."
+covers = ["WARDEN-REQ-32", "WARDEN-REQ-33", "WARDEN-REQ-34", "WARDEN-REQ-35", "WARDEN-REQ-36", "WARDEN-REQ-37", "WARDEN-REQ-38", "WARDEN-REQ-39", "WARDEN-REQ-40", "WARDEN-CAP-7", "WARDEN-CAP-4", "WARDEN-CAP-11", "WARDEN-CAP-9"]
+
+[[epic]]
+id = 7
+slug = "epic-one-provenance-trail-one-eligibility-answer"
+title = "One provenance trail, one eligibility answer"
+description = "Spec binding."
+covers = ["WARDEN-CAP-13", "WARDEN-CAP-14", "WARDEN-CAP-15", "WARDEN-REQ-46"]
+
+[[epic]]
+id = 8
+slug = "epic-a-web-face-for-the-compliance-factory"
+title = "A web face for the compliance factory"
+description = "Spec binding."
+covers = ["WARDEN-REQ-47"]
+
+[[epic]]
+id = 9
+slug = "epic-pr-gate-hook-specs-scanners-are-plugins"
+title = "PR-gate hook specs; scanners are plugins"
+description = "First concrete spec-pyforge-unifying-strategy:CAP-18 retrofit."
+covers = []
+
+[[epic]]
+id = 10
+slug = "epic-warden-owns-its-skill-persona-and-one-portal-job"
+title = "Warden owns its skill, persona, and one portal job"
+description = "Existing HTMX lists on local models stay."
+covers = []
+after = [{ epic = 9, needs = "Story 9.3, which Story 10.1 waits on" }]
+
+[[epic]]
+id = 11
+slug = "epic-two-advisory-lenses-beside-the-gate"
+title = "Two advisory lenses beside the gate"
+description = "Spec binding."
+covers = ["WARDEN-CAP-23"]
+
+[[epic]]
+id = 12
+slug = "epic-a-promotion-gate-that-has-seen-what-it-ships"
+title = "A promotion gate that has seen what it ships"
+description = "Spec binding."
+covers = ["WARDEN-CAP-18", "WARDEN-CAP-19", "WARDEN-CAP-20", "WARDEN-CAP-21", "WARDEN-CAP-22", "WARDEN-REQ-48", "WARDEN-REQ-49"]
+
+[[epic]]
+id = 13
+slug = "epic-the-tea-advisory-reviews-the-diff-from-the-remot"
+title = "The TEA advisory reviews the diff from the remote-tracking ref (spec-pyforge-warden CAP-23)"
+description = "Minted 2026-09-27 (night) from the station Dream's entry of the same name, closing `DW-warden-tea-advisory-short-base-2026-09-27` (found by doctor Story 31.1's review)."
+covers = ["WARDEN-CAP-23", "WARDEN-REQ-50"]
+
+[[epic]]
+id = 14
+slug = "epic-the-fix-pr-actuator-finishes-the-fix-on-the-esta"
+title = "The fix-PR actuator finishes the fix on the estate's repos (spec-pyforge-warden CAP-24)"
+description = "Minted 2026-09-28 from the station Dream's entry *the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the enterprise fleet* (the security-scanning intake, triaged under operator rulings of that date; ruling 1: \"finish Phase 4 on the estate's own repos, `local-recipes` and `python-foundry`, as draft PRs\")."
+covers = ["WARDEN-CAP-24", "WARDEN-REQ-41"]
+
+[[epic]]
+id = 15
+slug = "epic-sast-joins-as-an-optional-plugin-opengrep-with-e"
+title = "SAST joins as an optional plugin: opengrep with estate-owned rules (spec-pyforge-warden CAP-25)"
+description = "Minted 2026-09-28 from the same Dream entry (ruling 3 and the rejections: CodeQL's CLI licence covers private code only with a GitHub Code Security licence, so opengrep, LGPL-2.1, takes the SAST slot with rules the estate owns)."
+covers = ["WARDEN-CAP-25", "WARDEN-REQ-42"]
+
+[[epic]]
+id = 16
+slug = "epic-warden-scans-the-enterprise-fleet-one-verdict-pe"
+title = "Warden scans the enterprise fleet, one verdict per repo (spec-pyforge-warden CAP-26)"
+description = "Minted 2026-09-28 from the same Dream entry (ruling 2: \"scan the enterprise fleet on GitHub Enterprise … every fleet fix is queued as a proposal, and it opens as a PR only after the operator approves it\")."
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43", "WARDEN-REQ-41"]
+after = [{ epic = 14, needs = "Stories 14.3 and 14.4, which Stories 16.3 and 16.6 wait on" }]
+
+[[epic]]
+id = 17
+slug = "epic-phase-4-5-of-the-deferral-burn-down-warden-s-ope"
+title = "Phase 4+5 of the deferral burn-down: warden's open medium and low deferrals"
+description = "Minted 2026-10-03 from the station Dream's Realization log entry of the same date: the operator's Phase 4+5 rulings on the deferral burn-down (open medium and low rows close together through fix stories; then, the same day, exactly one story per station)."
+covers = []
+
+[[epic]]
+id = 18
+slug = "epic-the-leak-guard-keeps-the-fleet-target-private-no"
+title = "The leak guard keeps the fleet target private, not the organisation's public name (fix under spec-pyforge-warden CAP-26)"
+description = "Minted 2026-10-11 from the station Dream's entry of that date (leak guard terms) and the operator's ruling \"Drop org from terms (Recommended)\"."
+covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
+after = [{ epic = 16, needs = "Story 16.5, which Story 18.1 waits on" }]
+
+[[epic]]
+id = 19
+slug = "epic-the-warden-prd-s-fr-arrows-name-the-capabilities"
+title = "The warden PRD's FR arrows name the capabilities the Spec carries"
+description = "Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR arrows were mapped by subsection, not traced), at the operator's ruling \"Do rows 1-5 in one PR\"."
+covers = []
+
+[[epic]]
+id = 20
+slug = "epic-the-warden-spec-s-capability-text-is-whole-again"
+title = "The warden Spec's capability text is whole again, and its NFRs get an owner (spec-one-chain-per-station CAP-5 amended, CAP-3)"
+description = "Minted 2026-10-26 from the station Dream's entry of the same date and the operator's rulings of 2026-10-26 on the FR-arrow re-audit."
+covers = []
+
+[[epic]]
+id = 21
+slug = "epic-warden-s-planning-artifacts-fit-the-one-chain-sh"
+title = "Warden's planning artifacts fit the one-chain shape (spec-one-chain-per-station CAP-11)"
+description = "Minted 2026-10-26 from the station Dream's Realization log entry of the same date (planning artifacts outside the one-chain shape), on the 2026-10-26 re-audit of the one-chain rule (main `97c8211773`)."
+covers = []
+
+[[epic]]
+id = 23
+slug = "epic-the-archived-warden-dreams-live-in-one-archive-h"
+title = "The archived warden Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
+covers = []
+
+[[epic]]
+id = 24
+slug = "epic-the-absorbed-warden-spec-folders-live-in-one-arc"
+title = "The absorbed warden Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
+description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
+covers = []
+
+[[epic]]
+id = 27
+slug = "epic-warden-s-live-tree-readers-run-as-their-own-half"
+title = "Warden's live-tree readers run as their own half (relay of spec-pyforge-steward:CAP-175; decision D2)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (the cutover readiness audit)."
+covers = []
+
+[[epic]]
+id = 26
+slug = "epic-warden-s-public-contract-is-one-companion-held-b"
+title = "Warden's public contract is one companion, held by a test (spec-pyforge-warden CAP-28; decision D1)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (the cutover readiness audit)."
+covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
+after = [{ epic = 27, needs = "Story 27.1, which Story 26.2 waits on" }]
+
+[[epic]]
+id = 25
+slug = "epic-the-warden-chain-says-what-the-code-does"
+title = "The warden chain says what the code does (cutover readiness 2026-11-10; spec-pyforge-warden CAP-27, CAP-29; decisions D4 and D6)"
+description = "Minted 2026-11-10 from the station Dream's entry of the same date (the cutover readiness audit) and the operator's rulings of 2026-11-10 (\"Accept all, run mint\"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, second addendum)."
+covers = ["WARDEN-CAP-27", "WARDEN-CAP-28", "WARDEN-CAP-29", "WARDEN-REQ-44"]
+after = [{ epic = 26, needs = "Stories 26.1 to 26.3, which Stories 25.2 and 25.3 wait on" }, { epic = 27, needs = "Story 27.1, which Story 25.2 waits on" }]
+
+[[epic]]
+id = 28
+slug = "epic-the-upload-and-the-job-views-answer-only-to-the"
+title = "The upload and the job views answer only to the warden role (spec-pyforge-warden CAP-16)"
+description = "Minted 2026-11-24 from the station Dream's entry of the same date on the operator rulings of 2026-11-24: \"documentation update and verification - we want to ensure all documents are up to date accurate and verfied to be current\", \"do a deep code, .md, github pages content review across the entire repo\", and, on the review's findings, \"Docs and high code\"."
+covers = ["WARDEN-CAP-16"]
+
+[[epic]]
+id = 29
+slug = "epic-the-web-face-and-the-actuator-fail-honestly-and"
+title = "The web face and the actuator fail honestly and leave nothing behind (spec-pyforge-warden CAP-12, CAP-16, CAP-17, CAP-24, CAP-29)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"can we close and complete these too - * DW-doctor-61-1-1: four governance Specs need a re-derive on your render route."
+covers = ["WARDEN-CAP-12", "WARDEN-CAP-16", "WARDEN-CAP-17", "WARDEN-CAP-24", "WARDEN-CAP-29"]
+
+[[epic]]
+id = 30
+slug = "epic-warden-s-verdict-takes-its-exit-codes-from-the-d"
+title = "Warden's verdict takes its exit codes from the declaration (spec-pyforge-steward:CAP-184)"
+description = "Minted 2026-11-25 from the station Dream's entry of the same date on the operator ruling of 2026-11-25: \"Unify for real\"."
+covers = []
+
+[[epic]]
+id = 31
+slug = "epic-a-tag-of-another-spine-is-written-qualified"
+title = "A tag of another spine is written qualified (spec-one-chain-per-station:CAP-9)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the four open convention items: \"go with your recommendations, start in the suggested order\"."
+covers = []
+
+[[epic]]
+id = 32
+slug = "epic-warden-s-verbs-take-both-spellings-for-json"
+title = "Warden's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: one way to ask for JSON, by accepting both spellings on every station)."
+covers = []
+
+[[epic]]
+id = 33
+slug = "epic-warden-s-self-check-is-not-called-doctor"
+title = "Warden's self-check is not called doctor (spec-pyforge-warden CAP-8)"
+description = "Minted 2026-11-26 from the station Dream's entry of the same date on the operator ruling of 2026-11-26 on the open convention items: \"go with your recommendations, start in the suggested order\" (the recommendation: the two self-diagnosis spellings that reuse the doctor station's name are renamed, warden's `scan --doctor` to `--self-check` and `mason doctor` to `mason self-check`, and the old spelling is accepted for one release with a notice)."
+covers = ["WARDEN-CAP-8"]
+
+[[epic]]
+id = 34
+slug = "epic-the-fix-pr-solver-s-pixi-range-follows-the-estat"
+title = "The fix-PR solver's pixi range follows the estate to 0.85 (spec-pyforge-warden CAP-12)"
+description = "Minted 2026-11-27 from the station Dream's entry of the same date on the operator ruling of 2026-11-27: \"update pixi to the latest too everywhere used pixi 0.85.0\" (steward Epic 148)."
+covers = ["WARDEN-CAP-12"]
+
+[[epic]]
+id = 35
+slug = "epic-the-sample-s-accepted-warden-findings-are-fixed"
+title = "The sample's accepted warden findings are fixed (spec-pyforge-warden CAP-29)"
+description = "Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, \"accept all 18 and fix them in a single pr\", on the EGM sample recorded in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` § Sample."
+covers = ["WARDEN-CAP-26", "WARDEN-CAP-29"]
+
+[[epic]]
+id = 36
+slug = "epic-warden-discovers-the-pypi-manifests"
+title = "Warden discovers the PyPI manifests (spec-pyforge-warden CAP-2)"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date on the operator ruling of 2026-11-29, \"Build the discovery\", on `DW-warden-cap2-2026-11-28-1` (found by herald Epic 67's review, 2026-11-28)."
+covers = ["WARDEN-CAP-2"]
+
+[[epic]]
+id = 37
+slug = "epic-the-deferral-burn-down-closes-what-is-done-and-f"
+title = "The deferral burn-down closes what is done and fixes what is small"
+description = "Minted 2026-11-29 from the station Dream's entry of the same date, \"the deferral burn-down closes what is done and fixes what is small\", on the operator ruling of 2026-11-29 (\"closures + all 327\")."
+covers = []
+
+[[epic]]
+id = 38
+slug = "epic-a-cursor-pilot-burns-down-four-small-warden-rows"
+title = "A Cursor pilot burns down four small warden rows under the new gates"
+description = "Minted 2026-11-30 from the station Dream's entry of the same date, \"a Cursor pilot burns down four small warden rows under the new gates\", on operator ruling D22 of 2026-11-29."
+covers = ["WARDEN-CAP-5", "WARDEN-CAP-6"]
+
+[[epic]]
+id = 39
+slug = "epic-warden-s-converted-history-passes-v7-s-rules"
+title = "Warden's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
+description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"warden's converted history passes v7's rules\", on the operator's rulings of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\"): (am) 'Judge everything by v7 rules', (an) 'Rewrite until clean', (au) 'After the merge; gates flip when clean (Recommended)' and (bf) 'Confirm all seven (Recommended)', which confirms as written \"The history rewrite runs station by station through the v7 dispatch, as its own Epics on main.\" The Epic realizes `spec-pyforge-steward:CAP-200` (converted history is rewritten until it passes v7's rules), which steward's lane mints in the same change."
+covers = []
