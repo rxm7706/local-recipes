@@ -29,14 +29,15 @@ import os
 import re
 import shlex
 import stat
-import subprocess
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from pyforge.core.atomic_write import atomic_write_text
+from pyforge.core.errors import PyforgeError
 from pyforge.core.flags import read_boolean
+from pyforge.core.process import PosixProcess, ProcessError
 
 FLAG_KEY = "pyforge.steward.machine_baseline"
 POLICY_RELATIVE_PATH = Path("docs/governance/machine-baseline.toml")
@@ -62,7 +63,7 @@ def baseline_enabled() -> bool:
     return read_boolean(FLAG_KEY, default=False)
 
 
-class PolicyError(ValueError):
+class PolicyError(PyforgeError, ValueError):
     """The policy file cannot be read or holds a row this module does not know."""
 
 
@@ -377,14 +378,12 @@ def _checkout_roots(root: Path) -> list[str]:
     documented rule: in a worktree it uses the main checkout's root)."""
     roots = [root, root.resolve()]
     try:
-        done = subprocess.run(
+        done = PosixProcess().run(
             ["git", "-C", str(root), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=20,
+            cwd=root,
+            timeout_s=20,
         )
-    except OSError, subprocess.TimeoutExpired:
+    except ProcessError:
         return list(dict.fromkeys(str(path) for path in roots))
     common = Path(done.stdout.strip()) if done.returncode == 0 and done.stdout.strip() else None
     if common is not None and common.name == ".git":
