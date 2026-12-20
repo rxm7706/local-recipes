@@ -392,6 +392,21 @@ def test_no_other_branch_is_unevaluable_and_a_fail_with_the_flag(
     assert "id-mint-collision-unevaluable" in out
 
 
+def test_a_fetched_origin_that_holds_no_other_branch_is_ok(tmp_path: Path) -> None:
+    # A repository whose remote holds only main and this branch (a new repository's first pull request): the remote's
+    # heads were fetched (this branch's own remote-tracking ref proves it), every one is contained in origin/main or in
+    # this branch, so no other branch exists that could hold the id with other text.
+    repo, _base = _world(tmp_path)
+    repo.branch("side-a", _with_requirement("Doctor shall read the other thing."))
+    _git(repo.path, "update-ref", "refs/remotes/origin/side-a", _git(repo.path, "rev-parse", "HEAD").strip())
+
+    finding = _only(id_mint_collision.gather(repo.path, unevaluable_fails=True))
+
+    assert finding.status is DoctorStatus.OK
+    assert finding.check == "id-mint-collision"
+    assert finding.evidence["branches_read"] == 0
+
+
 def test_an_unresolvable_origin_main_is_unevaluable(tmp_path: Path) -> None:
     repo, _base = _world(tmp_path)
     repo.branch("side-b", _with_requirement("Doctor shall read the second thing."))
@@ -633,7 +648,8 @@ def test_a_remote_tracking_branch_is_read(tmp_path: Path) -> None:
 
 def test_a_tip_this_branch_contains_is_this_branchs_own(tmp_path: Path) -> None:
     # A tip behind HEAD, on this branch's own history, holds an earlier wording of this branch's own mint: it is no
-    # other branch's, and with no other tip to read the source cannot evaluate.
+    # other branch's. The remote holds this branch (its remote-tracking ref), so the heads were fetched and no other
+    # branch exists: OK, with no branch read.
     repo, _base = _world(tmp_path)
     repo.branch("side-a", _with_requirement("Doctor shall read the first wording."))
     _git(repo.path, "branch", "-q", "side-a-behind", "HEAD")
@@ -643,8 +659,8 @@ def test_a_tip_this_branch_contains_is_this_branchs_own(tmp_path: Path) -> None:
 
     finding = _only(id_mint_collision.gather(repo.path))
 
-    assert finding.status is DoctorStatus.WARN
-    assert finding.check == "id-mint-collision-unevaluable"
+    assert finding.status is DoctorStatus.OK
+    assert finding.check == "id-mint-collision"
     assert finding.evidence["branches_read"] == 0
 
 

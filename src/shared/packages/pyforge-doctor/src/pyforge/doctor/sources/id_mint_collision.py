@@ -43,7 +43,9 @@ with ``origin/main``, a ``tickets.toml`` that does not parse) is not read, and t
 
 **Verdicts.** One FAIL ``id-mint-collision`` for each id and each other commit that holds it with other text; else one
 OK ``id-mint-collision`` row saying how many ids the branch mints and how many branches were read. Evidence carries
-``branches_read`` and ``window_days``. A branch that mints an id while no other branch could be read, an unresolvable
+``branches_read`` and ``window_days``. A remote whose fetched heads are all in ``origin/main`` or in this branch holds no
+other branch, so a mint there is OK with no branch read (2026-12-20: a new repository's first pull request). A branch that
+mints an id while no other branch could be read and no remote head was fetched, an unresolvable
 ``origin/main``, and a store file at this branch that cannot be read, are one cannot-evaluate WARN
 (``id-mint-collision-unevaluable``, evidence ``unevaluable: true``; ``spec-pyforge-doctor:AD-15``), which
 ``--fail-unevaluable`` (``gather``'s ``unevaluable_fails``) makes a FAIL: the Detectors job runs it so, after it has
@@ -374,6 +376,19 @@ def _refs_not_in(target: Path, rev: str) -> dict[str, tuple[str, int]]:
     return found
 
 
+def _fetched_other_than_main(target: Path) -> tuple[str, ...]:
+    """The remote-tracking branch refs other than ``origin/main`` (and a remote's ``HEAD``), whose presence shows the
+    remote's heads were fetched. RAISES ``_Unevaluable``."""
+    output = _git(target, "for-each-ref", "--format=%(refname)", "refs/remotes")
+    if output is None:
+        raise _Unevaluable("could not list the remote-tracking refs")
+    return tuple(
+        ref
+        for ref in output.splitlines()
+        if ref and not ref.endswith("/HEAD") and ref != "refs/remotes/" + ORIGIN_MAIN.removeprefix("refs/remotes/")
+    )
+
+
 def _tips(target: Path, head: str, window_days: int, skip: frozenset[str]) -> tuple[_Tip, ...]:
     """The tips of the other branches this source reads, de-duplicated by commit: not contained in ``origin/main`` or
     in ``head``, not a ref of ``skip`` (this branch's own upstream), and newer than the window. RAISES ``_Unevaluable``."""
@@ -493,8 +508,26 @@ def _gather(target: Path, window_days: int) -> tuple[Finding, ...]:
                 ),
             )
         tips = _tips(target, head, window_days, _own_upstreams(target, branch))
+        fetched = _fetched_other_than_main(target) if not tips else ()
     except _Unevaluable as exc:
         return (_unevaluable(str(exc), branches_read=0, **exc.evidence),)
+
+    if not tips and fetched:
+        # The remote's heads were fetched (a remote-tracking ref besides origin/main exists) and every one is contained
+        # in origin/main or in this branch: no other branch exists that could hold an id with other text. A runner that
+        # lost the heads holds no such ref and stays unevaluable below (2026-12-20, the one-repository reset).
+        return (
+            Finding(
+                source=Source.ID_MINT_COLLISION,
+                check=_CHECK,
+                status=DoctorStatus.OK,
+                message=(
+                    f"this branch ({name}) adds {len(own)} id(s) over {shown} (merge base {_short(base)}), and the "
+                    f"remote holds no other branch: its {len(fetched)} fetched head(s) are all in {shown} or in this branch"
+                ),
+                evidence={**evidence, "branches_read": 0, "remote_heads_fetched": len(fetched)},
+            ),
+        )
 
     findings: list[Finding] = []
     read = unreadable = 0
