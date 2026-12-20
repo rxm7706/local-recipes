@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-20"
-source_sha: "18624b8a1d2b238192117d4b9e163bd603998bff"
+source_sha: "db2dc76f0a3dd863a211c43af9873ce4d8ae12df"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -6560,7 +6560,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by steward Story 168.4 (done), on operator rulings (ev) to (ey); the session-hook patch landed with PR #2568 (merge a95b05b337), so modes.md rule 10 applies
+    note: "built 2026-12-19 by steward Story 168.4 (done), on operator rulings (ev) to (ey); the session-hook patch landed with PR #2568 (merge a95b05b337), so modes.md rule 10 applies"
   - id: STEWRD-CAP-206
     spec: pyforge-steward
     station: pyforge-steward
@@ -6575,6 +6575,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Story 168.6 (ready-for-dev, minted 2026-12-19 on operator rulings (ek) to (eu)) carries it (rule 7)
+  - id: STEWRD-CAP-208
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward's local gates shall catch what CI catches, a commit hook fixing ruff's fixable lint and the full preflight testing what CI tests
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Story 169.1 (minted 2026-12-20 from the steward Dream's entry of that day) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

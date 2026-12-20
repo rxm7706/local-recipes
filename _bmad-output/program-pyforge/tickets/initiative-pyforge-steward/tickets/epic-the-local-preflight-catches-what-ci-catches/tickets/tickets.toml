@@ -1,0 +1,13 @@
+# The entries of Epic 169, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "lint is fixed at commit time and the preflight tests what CI tests"
+description = "A pre-commit hook formats and lint-fixes the staged Python files with their packages' own ruff configurations and restages them, refusing lint it cannot fix at its line; `pr-preflight` always runs the lint-types lanes, gains `--fix`, posts no receipt for a head without `origin/main`, gives herald's live-tree lane CI's install and variable, and warns on refs `origin` lacks"
+verify = "each new steward test, shown red against the unchanged code, passes; a staged file with fixable lint commits fixed and one with unfixable lint is refused at its line, from a worktree; steward's two suites, `lint-types`, `spec-surface-check`, `docs-currency-check` and `capability-ledger-check` exit 0"
+covers = ["STEWRD-REQ-75", "STEWRD-CAP-208"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["the steward Dream entry of 2026-12-20: 'The local preflight catches what CI catches, and fixes what a machine can fix'", "the operator's asks of 2026-12-20: local preflights in step with CI, lint and ruff format caught and fixed by the preflight"]
