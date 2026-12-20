@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """``.pre-commit-config.yaml`` exists at the repo root, installs the
 ``pre-commit``, ``commit-msg`` and ``pre-push`` hook types by default, and carries
-the three local hooks the repo's policy relies on (steward Story 66.2,
+the four local hooks the repo's policy relies on (steward Story 66.2,
 STEWRD-CAP-154; the third added by Story 118.9, STEWRD-CAP-178, on the
-operator's ruling of 2026-11-27):
+operator's ruling of 2026-11-27; the fourth by Story 169.1, STEWRD-CAP-208):
 
 * ``commit-msg-no-attribution`` -- refuses ``Co-Authored-By:`` and AI-attribution
   trailers (the AGENTS.md policy line, enforced instead of stated)
@@ -13,6 +13,9 @@ operator's ruling of 2026-11-27):
 * ``nic-config-secret-scan`` -- refuses a secret-shaped value in a tracked NIC
   config under ``src/platform/deploy/nic/`` (the ``steward keys audit --secrets``
   pattern table)
+* ``ruff-fix-staged`` -- runs ``ruff check --fix`` and ``ruff format`` on the staged
+  Python files ``lint-types`` lints, each with its own package's config, stages
+  the fixes and refuses lint ruff cannot fix (steward Story 169.1, STEWRD-CAP-208)
 
 ``steward setup`` / ``initrepo`` install the file through their existing
 hooks step; this check is what keeps the file from silently disappearing.
@@ -36,6 +39,7 @@ REQUIRED_HOOKS = {
     "commit-msg-no-attribution": ("commit-msg", "scripts/commit_msg_hook.py"),
     "pre-push-preflight": ("pre-push", "scripts/pre_push_preflight.sh"),
     "nic-config-secret-scan": ("pre-commit", "scripts/nic_config_secret_scan.py"),
+    "ruff-fix-staged": ("pre-commit", "scripts/precommit_ruff_fix.py"),
 }
 
 
