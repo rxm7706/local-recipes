@@ -167,7 +167,8 @@ CI_LANE_SETUP: dict[tuple[str, str], CiLaneSetup] = {
     ),
 }
 
-#: Story 169.1: the commit hook's script, which `--fix` runs on the branch's changed Python files with `--no-stage`.
+#: Story 169.1: the commit hook's script, which `--fix` runs on the branch's changed Python files (the hook stages
+#: nothing, operator ruling (fe), so a changed file is only named).
 RUFF_FIX_SCRIPT = Path("scripts") / "precommit_ruff_fix.py"
 _PYTHON_SUFFIXES = (".py", ".pyi")
 PART_WHOLE = "whole"
@@ -1062,7 +1063,7 @@ def branch_python_files(repo_root: Path, base: str) -> list[str]:
 
 
 def run_fix(repo_root: Path) -> int:
-    """``--fix`` (Story 169.1): run the commit hook's fixes (:data:`RUFF_FIX_SCRIPT`, ``--no-stage``) on the branch's
+    """``--fix`` (Story 169.1): run the commit hook's fixes (:data:`RUFF_FIX_SCRIPT`, which stages nothing) on the branch's
     changed Python files, and stop. A commit that exists cannot be fixed in place, so a file the fixes changed is
     named and the exit is 1, for the author to review and commit; 0 when nothing changed; 2 when it cannot run. No
     lane starts and nothing is staged."""
@@ -1087,7 +1088,7 @@ def run_fix(repo_root: Path) -> int:
             f"preflight --fix: nothing to fix: the branch changes no Python file against origin/{base}", file=sys.stderr
         )
         return EXIT_OK
-    argv = [sys.executable, str(repo_root / RUFF_FIX_SCRIPT), "--no-stage", "--root", str(repo_root), *files]
+    argv = [sys.executable, str(repo_root / RUFF_FIX_SCRIPT), "--root", str(repo_root), *files]
     done = subprocess.run(argv, cwd=repo_root, capture_output=True, text=True, check=False)
     sys.stdout.write(done.stdout)
     sys.stderr.write(done.stderr)
