@@ -3,10 +3,12 @@
 # a reworded bullet moves its row with it. A row names its enforcers, or says in `prose_only` that none exists;
 # `gap` notes what the bullet says that the enforcers do not cover.
 #   hook      { kind = "hook", id = "<id>" }          a `session_denials` row of guild-roster.json
-#   detector  { kind = "detector", name = "<name>" }  a source scripts/detectors.py runs, or a scripts/*_check.py stem
+#   detector  { kind = "detector", name = "<name>" }  a repo-scope detector detectors-ci runs: a source scripts/detectors.py
+#                                                       runs that is not advisory, or a scripts/*_check.py stem declaring scope repo
 #   test      { kind = "test", node = "<file>::<function>" }
 # The doctor source `policy-enforcers` (a repo-scope row of detectors-ci) fails a bullet with no row, a row whose
-# bullet is gone and an enforcer that does not exist.
+# bullet is gone, an enforcer that does not exist and a detector that does not run at the merge bar (a runtime-scope
+# detector or an advisory source). AGENTS.md with no `- ` bullet under `## Policy` fails too.
 
 # Hook: chain-write-off-the-writer refuses an Edit or Write to a chain path off the root of record (guild-roster.json session_denials). Detector: writer-lock judges the branch at the merge bar, for every harness.
 [[policy]]
@@ -17,13 +19,10 @@ enforcers = [
 ]
 gap = "the write half; the 'B reads A at a pinned SHA' half is B's reader, and no row of this repository checks it"
 
-# Detector: capability-ledger reads each ledger row against its Spec and its mode (capability_ledger.py, mode and bad-mode findings).
+# Traced 2026-12-19, no enforcer: capability_ledger.py (the capability-ledger source) checks that each ledger row carries a mode of the mode table (mode and bad-mode findings, capability_ledger.py:502-516) and nothing reads a crossing to B.
 [[policy]]
 bullet = "A capability crosses to B by its mode in the mode table, `docs/foundry/capability-ledger.yaml`."
-enforcers = [
-  { kind = "detector", name = "capability-ledger" },
-]
-gap = "judges that each ledger row carries a valid mode, not that a capability's crossing to B follows it"
+prose_only = "no hook, detector or test follows a capability's crossing to B by its mode; the nearest check, the capability-ledger source, reads that each ledger row of docs/foundry/capability-ledger.yaml carries a valid mode, never that a crossing follows it"
 
 # Traced 2026-12-19, no enforcer: build-locally.py never reads the recipe format; recipe_optimizer.py analyze_format_mixing (STD-002) judges one recipe folder that holds both files, not a build run that mixes recipes.
 [[policy]]
@@ -43,13 +42,14 @@ gap = "an Edit or Write tool call only; a shell write to a container ticket pass
 bullet = "Never write `done` on a plan by hand; a ticket's mark goes through `_bmad/method/scripts/tickets.py`."
 prose_only = "no hook, detector or test reads who wrote a plan's done; _bmad/method/scripts/tickets.py mark is the sanctioned writer, and the other checks read a plan's coverage, shape and body, never its status's author"
 
-# Hook: direct-write-governed-path refuses an Edit or Write of a tracked path under implementation-artifacts/ (pre-shell.py). Detector: bmad-drift's check_tier_alignment (factory.py) fails a git-tracked file there at the merge bar, as tracked-impl-artifact.
+# Hook: direct-write-governed-path refuses an Edit or Write of a tracked path under implementation-artifacts/ (pre-shell.py). Detector: bmad-drift's check_tier_alignment (factory.py) fails a git-tracked file under the marshal station's implementation-artifacts/ at the merge bar, as tracked-impl-artifact.
 [[policy]]
 bullet = "Never track anything under `implementation-artifacts/`."
 enforcers = [
   { kind = "hook", id = "direct-write-governed-path" },
   { kind = "detector", name = "bmad-drift" },
 ]
+gap = "the merge bar judges one folder: check_tier_alignment lists git-tracked files under _bmad-output/projects/pyforge-marshal/implementation-artifacts/ only (factory.py _STATION and IMPL_REL), so a file added with git add -f under any other station's implementation-artifacts/ passes it; the hook refuses an Edit or Write of an already-tracked path, never the git add that tracks it; only .gitignore keeps a plain git add out"
 
 # Hook: spec-surface-bare-write-baseline denies spec_surface_check.py --write-baseline without --spec.
 [[policy]]
@@ -71,12 +71,13 @@ gap = "judges imports against a closed allowlist; it does not judge that station
 bullet = "A PR outside `recipes/` gets the `maintenance` label; a `pixi.toml` change regenerates `environment.yaml` in the same PR."
 prose_only = "no hook, detector or test fails a PR outside recipes/ that lacks the maintenance label, or a pixi.toml change whose environment.yaml was not regenerated; marshal's landing labels only the PRs it lands, and steward provision --verify is run by hand"
 
-# Detector: pin_policy_check holds docs/governance/pin-policy.yaml, where postgresql, libpq, psycopg2 and pgvector are never-move or capped under CUTOVR-CAP-12; check_diff (pin_policy_lib.py) reds a changed never-move expression, and check_static reds a declaration whose upper bound exceeds its row's cap (cap-mismatch).
+# Detector: pin_policy_check holds docs/governance/pin-policy.yaml, where postgresql, libpq, psycopg2 and pgvector are never-move or capped under CUTOVR-CAP-12. The merge bar runs its static check (the pin-policy-check task, --check): check_static reds a declaration whose upper bound is not its row's cap (cap-mismatch). check_diff (pin_policy_lib.py, --diff), which reds a changed never-move expression, runs under steward estate refresh only (estate.py).
 [[policy]]
 bullet = "Never raise a `postgresql`/`libpq` pin to 18 to clear a solve (CUTOVR-CAP-12)."
 enforcers = [
   { kind = "detector", name = "pin_policy_check" },
 ]
+gap = "the merge bar runs pin_policy_check --check: it reds a raised upper bound (<19 against a <18 cap) and passes a declaration with no upper bound (>=18) or an exact one (18.*), measured on a scratch copy of pixi.toml (2026-12-20); the never-move diff that reds those (--diff) runs under steward estate refresh only, never at the merge bar"
 
 # Hooks: gh-pr-merge-squash and gh-pr-merge-admin deny those two merge forms; gh-pr-create-missing-repo denies gh pr create without --repo rxm7706/local-recipes.
 [[policy]]
@@ -88,11 +89,12 @@ enforcers = [
 ]
 gap = "--rebase is not denied; the roster rows deny --squash and --admin only"
 
-# Hook: git-commit-guardrail denies a commit with a Co-Authored-By or AI-attribution line, on main and in the primary checkout.
+# Hook: git-commit-guardrail denies a commit with a Co-Authored-By or AI-attribution line, on main and in the primary checkout (the session mirror). The authoritative enforcer is the git commit-msg hook commit-msg-no-attribution (.pre-commit-config.yaml, scripts/commit_msg_hook.py), which binds every harness; the schema has no kind for a git hook, so its test is named.
 [[policy]]
 bullet = "Commit messages carry no `Co-Authored-By` line and no AI attribution."
 enforcers = [
   { kind = "hook", id = "git-commit-guardrail" },
+  { kind = "test", node = "tests/scripts/test_commit_msg_hook.py::test_main_still_refuses_co_authored_by" },
 ]
 
 # Hooks: outward-package-submission, outward-mcp-submission and outward-github-write deny the submission and write forms that open a feedstock, staged-recipes or upstream PR.
@@ -115,7 +117,7 @@ enforcers = [
 ]
 gap = "the rows deny another model or harness session and a write to another repository or remote; any other outside service that receives repository text is not named by a row"
 
-# Hooks deny the outward dispatch forms (outward-package-submission, outward-mcp-submission, outward-github-write). Traced 2026-12-19: nothing denies or detects a flipped ledger blocked key.
+# Hooks deny the outward dispatch forms (outward-package-submission, outward-mcp-submission, outward-github-write). Traced 2026-12-19: nothing denies or detects a flipped ledger blocked key. scripts/promote_sprint_status.py (STICKY_STATUSES) keeps a stale feed from overwriting a blocked story on a sync of the v6 sprint-status twins, which are archived (archive-v6/).
 [[policy]]
 bullet = "Never flip a ledger `blocked` key, and never dispatch outward work without operator confirmation."
 enforcers = [
@@ -123,7 +125,7 @@ enforcers = [
   { kind = "hook", id = "outward-mcp-submission" },
   { kind = "hook", id = "outward-github-write" },
 ]
-gap = "the dispatch half; no hook, detector or test denies flipping a ledger blocked key"
+gap = "the dispatch half; no hook, detector or test denies flipping a ledger blocked key by hand; the one guard that ever held it, promote_sprint_status.py STICKY_STATUSES, stops a stale feed overwriting a blocked story on a sync of the v6 sprint-status twins, which are archived, so it reads no current ledger"
 
 # Traced 2026-12-19, no enforcer: docs/foundry/frames/pyforge.frame.md states the target tree (docs/foundry/, src/packages/, factory/) and no hook, detector or test judges a new path or a new package under src/shared/packages/.
 [[policy]]
