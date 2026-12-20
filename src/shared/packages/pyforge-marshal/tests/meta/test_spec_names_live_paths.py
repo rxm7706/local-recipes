@@ -253,6 +253,12 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
         "tests/scripts/test_bmad_switch_hard_fail.py",
         "a test module removed with the launcher by marshal Story 139.17: amend through the memlog",
     ),
+    # -- the team-memory folder moved from `.claude/memory/` to `.agents/memory/` (2026-12-20 reset)
+    (
+        "MARSHL-CAP-49",
+        ".claude/memory/MEMORY.md",
+        "the team-memory index's former path in the folded text; it is `.agents/memory/MEMORY.md` since the 2026-12-20 move",
+    ),
 )
 
 

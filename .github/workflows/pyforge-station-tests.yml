@@ -408,6 +408,7 @@ jobs:
           )
           marshal_live_paths=(
             src/shared/packages/pyforge-marshal
+            .agents/memory
             .agents/skills
             .claude
             .cursor
