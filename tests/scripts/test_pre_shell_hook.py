@@ -1450,9 +1450,9 @@ def test_outward_github_write_allows_patch_local_recipes(fake_repo: Path) -> Non
         "pixi run -ecfe submit-pr x",
         "pixi run submit-pr x",
         "FOO=1 pixi run -e cfe submit-pr x",
-        "pixi run -e cfe python .claude/scripts/conda-forge-expert/submit_pr.py x",
-        "python .claude/scripts/conda-forge-expert/submit_pr.py x",
-        "python .claude/scripts/conda-forge-expert/prepare_pr.py x",
+        "pixi run -e cfe python .agents/scripts/conda-forge-expert/submit_pr.py x",
+        "python .agents/scripts/conda-forge-expert/submit_pr.py x",
+        "python .agents/scripts/conda-forge-expert/prepare_pr.py x",
         "bash scripts/submit_pr.sh x",
         # the review of steward Epic 159: a flag that takes a value, the `r` alias, a commented-out --dry-run,
         # a pixi option before the subcommand, a prefix command, and the script run directly
@@ -1463,8 +1463,8 @@ def test_outward_github_write_allows_patch_local_recipes(fake_repo: Path) -> Non
         "pixi run -e cfe submit-pr x # --dry-run",
         "pixi -v run -e cfe submit-pr x",
         "env pixi run -e cfe submit-pr x",
-        "pixi run -e cfe bash .claude/scripts/conda-forge-expert/submit_pr.sh x",
-        "./.claude/scripts/conda-forge-expert/submit_pr.sh x",
+        "pixi run -e cfe bash .agents/scripts/conda-forge-expert/submit_pr.sh x",
+        "./.agents/scripts/conda-forge-expert/submit_pr.sh x",
         "feedrattler x-feedstock someone",
         # steward Story 168.1 (review H1): the shell MCP client reaches conda_forge_server without the hook seeing an MCP
         # call, so a Bash command that runs it with a submission tool is held to the same rule
@@ -1506,7 +1506,7 @@ def test_outward_package_submission_denied(fake_repo: Path, command: str) -> Non
         "pytest .claude/skills/conda-forge-expert/tests/unit/test_submit_pr.py",
         # the review of steward Epic 159: reading, linting or diffing the scripts never runs them
         "pixi run -e pyforge-guild ruff check .claude/skills/conda-forge-expert/scripts/submit_pr.py",
-        "cat .claude/scripts/conda-forge-expert/submit_pr.sh",
+        "cat .agents/scripts/conda-forge-expert/submit_pr.sh",
         "grep -n token .claude/skills/conda-forge-expert/scripts/prepare_pr.py",
         "pixi run -p linux-64 -e cfe submit-pr x --dry-run",
         "pixi r -e cfe prepare-pr x --dry-run",
