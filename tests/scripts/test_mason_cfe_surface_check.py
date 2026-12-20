@@ -412,23 +412,35 @@ def test_landed_44_7_waiver_is_that_sha_and_native_build_only(
     assert findings[0]["kind"] == "unsanctioned-cfe-touch"
 
 
-def test_root_commit_touching_cfe_surface_is_detected(tmp_path: Path) -> None:
+def test_a_root_commit_touching_the_cfe_surface_is_not_judged_as_an_edit(tmp_path: Path) -> None:
     """The very first commit in history (no parent) touches both mason and
-    the CFE surface -- exercises the `--root` flag on plain `diff-tree`,
-    which every other fixture sidesteps by inserting an innocuous baseline
-    commit first."""
+    the CFE surface. It is a snapshot, not an edit: a history reset to one
+    orphan commit puts the whole tree in it, and a root commit carries no change
+    date to judge. It is not a finding; the next commit that does the same is."""
     _init_repo(tmp_path)
     _write(tmp_path, f"{MASON_PATH}/foo.py", "one")
     _write(tmp_path, CFE_SKILL_MD, "one")
-    sha = _commit_all(tmp_path, "feat: first-ever commit, already sneaky")
+    root_sha = _commit_all(tmp_path, "feat: the snapshot commit, every path at once")
 
     shas = m.mason_commits(tmp_path)
-    assert shas == [sha]
-    findings = m.scan(tmp_path, shas)
+    assert shas == [root_sha]
+    assert m.authored_cfe_touches(tmp_path, root_sha) == ([], [])
+    assert m.scan(tmp_path, shas) == []
 
-    assert len(findings) == 1
-    assert findings[0]["kind"] == "unsanctioned-cfe-touch"
-    assert findings[0]["ref"] == sha[:10]
+
+def test_a_commit_after_a_root_snapshot_is_still_judged(tmp_path: Path) -> None:
+    """Skipping the root commit does not blind the check to what follows it."""
+    _init_repo(tmp_path)
+    _write(tmp_path, f"{MASON_PATH}/foo.py", "one")
+    _write(tmp_path, CFE_SKILL_MD, "one")
+    _commit_all(tmp_path, "feat: the snapshot commit, every path at once")
+
+    _write(tmp_path, f"{MASON_PATH}/foo.py", "two")
+    _write(tmp_path, CFE_SKILL_MD, "two")
+    sha = _commit_all(tmp_path, "feat: sneaky mason+cfe change after the snapshot")
+
+    findings = m.scan(tmp_path, m.mason_commits(tmp_path) or [])
+    assert [(f["kind"], f["ref"]) for f in findings] == [("unsanctioned-cfe-touch", sha[:10])]
 
 
 def test_mason_commits_returns_none_when_git_log_cannot_run(tmp_path: Path) -> None:

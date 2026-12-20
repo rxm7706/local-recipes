@@ -36,6 +36,9 @@ commit. Importing or 3-way-merging CFE files that already exist on a parent
 is not Mason authoring CFE. A merge authors CFE only when it *adds* a CFE
 path that no parent has (the "slipped in during conflict resolution" case).
 
+Root commits: a commit with no parent is a snapshot of the whole tree (a history reset
+puts every path in one), not an edit Mason authored; it is never judged.
+
 Commit range is derived, never a hardcoded baseline SHA: `git log -- <mason
 path>` is self-bounding to the mason-CLI effort already (starts at Story
 1.1's commit).
@@ -170,6 +173,10 @@ def authored_cfe_touches(
     (needed for CHANGELOG A/M on a resolving merge).
     """
     parents = commit_parents(root, sha)
+    if not parents:
+        # A root commit has no parent to diff against: it is a snapshot of the whole tree (a history reset
+        # puts every path in one), not an edit Mason authored, so it is not judged.
+        return [], []
     if len(parents) >= 2:
         seen: set[str] = set()
         status_lines: list[tuple[str, str]] = []
