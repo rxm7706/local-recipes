@@ -475,12 +475,21 @@ def _attribution_is_off(guard: Guard, reads: list[_Read]) -> bool:
 
 
 def _git_hooks_item(root: Path) -> _GuardItem | None:
+    """The git hooks guard when the hook set is not installed. Setup installs it (its ``hooks`` step, ``pre-commit
+    install``) when the checkout holds the hook config, so then it is an ``install`` item and a dry run, which says it
+    would run that step, does not list it again as a guard setup does not install."""
+    from .bootstrap import _PRE_COMMIT_CONFIG_RELATIVE_PATH  # noqa: PLC0415 -- bootstrap imports this module lazily
     from .session import _git_hooks_finding  # noqa: PLC0415 -- session imports this module for its rows
 
     finding = _git_hooks_finding(root)
     if finding.ok:
         return None
-    return _GuardItem("git-hooks", "git", f"git hooks: {finding.detail} -- run `{finding.remedy}`")
+    return _GuardItem(
+        "git-hooks",
+        "git",
+        f"git hooks: {finding.detail} -- run `{finding.remedy}`",
+        install=(root / _PRE_COMMIT_CONFIG_RELATIVE_PATH).is_file(),
+    )
 
 
 def _guard_items(policy: Policy, reads: list[_Read], root: Path, home: Path, unreadable: list[str]) -> list[_GuardItem]:
