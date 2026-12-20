@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 5afcf9b7078ecf76
-story_count: 671
-test_file_count: 207
+source_fingerprint: 2fbb0ede49d07b6f
+story_count: 672
+test_file_count: 214
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 671
-- **Epics parsed:** 168
-- **Test files inventoried:** 207 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 672
+- **Epics parsed:** 169
+- **Test files inventoried:** 214 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `5afcf9b7078ecf76`
+- **Source fingerprint:** `2fbb0ede49d07b6f`
 
 ## Risk Assessment
 
@@ -191,6 +191,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 166: Steward's converted history, and the guild initiative's, pass v7's rules (spec-pyforge-steward STEWRD-CAP-200)
 - Epic 167: The fold script writes a new capability's id-map row (STEWRD-CAP-201)
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
+- Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
 
 ### Low-risk epics
 
@@ -236,6 +237,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_mypy_cache_per_environment.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_machine_baseline_policy.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py` | meta | 135.1, 135.2, 155.2, 158.6, 159.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_marp_in_guild_env_story_63_8.py` | meta | 63.8 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_mcp_placement.py` | meta | 143.2 |
@@ -248,6 +250,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py` | meta | 117.30 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` | meta | 117.54 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py` | meta | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py` | meta | 124.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py` | meta | 122.2, 165.5, 166.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py` | meta | 117.48 |
@@ -270,6 +273,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` | unit | 164.4, 164.10, 167.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py` | unit | 164.10 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_mcp_config.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_remedies.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py` | unit | 168.2 |
@@ -325,6 +329,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_loop_home_root_follows_the_resolver.py` | unit | 100.14 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_machine.py` | unit | 135.1, 135.2, 155.2, 158.6, 159.1 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_machine_baseline.py` | unit | 168.2 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_flag_env.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_listing.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_manifests.py` | unit | none observed |
@@ -345,11 +350,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` | unit | 117.20 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py` | unit | 117.20, 156.4 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py` | unit | 124.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py` | unit | 117.30 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_base.py` | unit | 71.15 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_budget.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci.py` | unit | 124.2 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py` | unit | 117.57 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_critical_path.py` | unit | 117.15, 117.22 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py` | unit | 117.57 |
@@ -359,7 +366,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | 117.52, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row_plants.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | 71.15, 117.49 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py` | unit | 117.19 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch_root.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` | unit | 71.15, 117.30, 117.48, 124.2, 164.11 |
@@ -382,6 +389,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_retrofit_flags.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_revoke_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_session.py` | unit | 123.3, 155.3, 165.3, 165.8, 166.5, 168.2 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` | unit | 164.7, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py` | unit | 164.13 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py` | unit | 164.13, 165.1, 165.3, 166.5 |
@@ -1088,11 +1096,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 166.5 | steward's open deferral rows from the move's Epics are triaged | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_deferral_flatten.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py`, `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py` |
 | 167.1 | a capability minted after the fold gets its id-map row | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` |
 | 168.1 | one MCP manifest renders every harness's configuration | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` |
-| 168.2 | a machine's harness settings are checked against the repo's policy, and setup... | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py` |
+| 168.2 | a machine's harness settings are checked against the repo's policy, and setup... | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_machine_baseline.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py` |
 | 168.3 | every session and subagent brief follows one checked-in template | `src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py` |
 | 168.4 | the session hook reads every MCP call and denies what binds at that moment, a... | none observed |
 | 168.5 | the session guard and the cross-tool scripts leave the Claude folder for neut... | none observed |
 | 168.6 | a live run per installed harness proves what it loads | none observed |
+| 169.1 | lint is fixed at commit time and the preflight tests what CI tests | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` |
 
 ## Quality Gates
 
