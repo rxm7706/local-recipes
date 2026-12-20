@@ -169,20 +169,69 @@ def base_resolves(repo_root: Path, branch: str, *, process: PosixProcess | None 
     return probe.returncode == 0
 
 
-def head_contains_base(repo_root: Path, branch: str, *, process: PosixProcess | None = None) -> bool | None:
-    """Whether ``HEAD`` contains ``refs/remotes/origin/<branch>`` (``git merge-base --is-ancestor``), or ``None`` when
-    git cannot tell (the ref does not resolve). CI tests a pull request's merge into its base, so a head without the
-    base's tip is not what CI tests (steward Story 169.1, STEWRD-CAP-208)."""
-    probe = _git(
-        process or PosixProcess(), repo_root, ["merge-base", "--is-ancestor", base_ref(branch), "HEAD"], _git_env()
-    )
-    if probe.returncode in (0, 1):
-        return probe.returncode == 0
-    return None
-
-
-#: Story 169.1: how long ``git ls-remote origin`` may take before the local-only refs warning gives up, silently.
+#: Story 169.1: how long ``git ls-remote origin`` may take before the base-containment verdict falls back to the local
+#: ref, and the local-only refs warning gives up, silently.
 _LS_REMOTE_TIMEOUT_S = 30.0
+
+#: Where a containment verdict read the base's tip: ``origin`` itself (``git ls-remote``), or, when ``origin`` cannot be
+#: read, the local ``refs/remotes/origin/<base>``, which a fetch may not have moved.
+SOURCE_ORIGIN = "origin"
+SOURCE_LOCAL = "local"
+
+
+@dataclass(frozen=True)
+class Containment:
+    """Whether ``HEAD`` holds the base's tip, and where that tip was read: ``contained`` is ``None`` when git cannot
+    tell; ``tip`` the commit compared against, when known; ``why`` a detail for a verdict that is ``None``."""
+
+    contained: bool | None
+    source: str
+    tip: str = ""
+    why: str = ""
+
+    def note(self, branch: str) -> str | None:
+        """What a verdict read from the local ref must say, so nobody reads it as ``origin``'s word; ``None`` when
+        origin was read, or when the local ref judged nothing (``contained`` is ``None``: ``why`` says so)."""
+        if self.source != SOURCE_LOCAL or self.contained is None:
+            return None
+        return (
+            f"origin could not be read, so this was judged against the local {base_ref(branch)}, which may be stale "
+            f"(git fetch origin {branch} when online)"
+        )
+
+
+def head_contains_base(repo_root: Path, branch: str, *, process: PosixProcess | None = None) -> Containment:
+    """Whether ``HEAD`` contains the tip of ``origin/<branch>`` (``git merge-base --is-ancestor``), judged against the
+    tip ``origin`` serves now (``git ls-remote origin refs/heads/<branch>``): CI tests a pull request's merge into
+    the base as the base stands, and the local ``refs/remotes/origin/<branch>`` is only as new as the last fetch (steward
+    Story 169.1, STEWRD-CAP-208). A tip that is not in this repository is one ``HEAD`` cannot hold.
+
+    Only when ``origin`` cannot be read (offline, no such remote, a timeout) does the local ref stand in, and the
+    result says so (:attr:`Containment.source`, :meth:`Containment.note`). ``contained`` is ``None`` when git cannot
+    tell: the base has no branch on ``origin``, or no usable local ref in the offline case.
+    """
+    proc = process or PosixProcess()
+    env = {**_git_env(), "GIT_TERMINAL_PROMPT": "0"}
+    wanted = f"refs/heads/{branch}"
+    remote = _run(proc, ["git", "ls-remote", "origin", wanted], repo_root, env, _LS_REMOTE_TIMEOUT_S)
+    if remote.returncode == 0:
+        tip = next((line.split("\t", 1)[0] for line in remote.stdout.splitlines() if line.endswith(f"\t{wanted}")), "")
+        if not tip:
+            return Containment(None, SOURCE_ORIGIN, why=f"origin has no branch {branch}")
+        if _git(proc, repo_root, ["cat-file", "-e", f"{tip}^{{commit}}"], env).returncode != 0:
+            return Containment(False, SOURCE_ORIGIN, tip)  # origin's tip was never fetched, so HEAD cannot hold it
+        return _is_ancestor(proc, repo_root, tip, env, SOURCE_ORIGIN)
+    local = _git(proc, repo_root, ["rev-parse", "--verify", "--quiet", f"{base_ref(branch)}^{{commit}}"], env)
+    if local.returncode != 0:
+        return Containment(None, SOURCE_LOCAL, why=f"origin could not be read and {base_ref(branch)} does not resolve")
+    return _is_ancestor(proc, repo_root, local.stdout.strip(), env, SOURCE_LOCAL)
+
+
+def _is_ancestor(proc: PosixProcess, repo_root: Path, tip: str, env: Mapping[str, str], source: str) -> Containment:
+    probe = _git(proc, repo_root, ["merge-base", "--is-ancestor", tip, "HEAD"], env)
+    if probe.returncode in (0, 1):
+        return Containment(probe.returncode == 0, source, tip)
+    return Containment(None, source, tip, why=f"git merge-base exited {probe.returncode}: {probe.stderr.strip()}")
 
 
 def local_only_refs(repo_root: Path, *, process: PosixProcess | None = None) -> tuple[str, ...] | None:

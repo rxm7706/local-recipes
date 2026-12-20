@@ -52,18 +52,22 @@ ran (the steward Dream entry of 2026-12-20). Four gaps let that happen:
   `django-*` package's `src/` or `tests/`, read from inside the package; a listed `_bmad/scripts/` file with
   `pyforge-marshal`'s config; `src/platform/` from inside it) and leaves every other file alone, as `lint-types`
   does. Per group it runs `ruff check --fix`, `ruff format`, then `ruff check --output-format json`, all with
-  `--force-exclude` so an explicit path keeps its config's excludes; it writes the fixes to the working tree, stages
-  nothing and exits 1 naming each file it changed (operator ruling 2026-12-20 (fe)), and on lint ruff cannot fix
+  `--force-exclude` so an explicit path keeps its config's excludes; it fixes the files in the working tree and stages
+  nothing, naming each file it changed and exiting 1 ("files were modified: add them and commit again"), the way
+  pre-commit's own fixers do (operator ruling (fe), 2026-12-20: a `git add` from the hook breaks pre-commit's restore
+  of its stash of unstaged changes, and the first reading, which re-staged, is replaced); on lint ruff cannot fix it
   prints `path:line:col: CODE message` and exits 1. ruff comes from the checkout's
   `.pixi/envs/pyforge-guild/bin/ruff`, else the primary checkout's (the parent of `git rev-parse --git-common-dir`,
   so a worktree with no environments of its own works), else `PATH`; the hook never starts pixi.
   `precommit-config-check` holds the hook as a fourth policy hook.
 - (b) `pyforge.steward.preflight`: the `lint-types` closure's lanes are never skipped by path (a full run selects
   them whatever the workflow's `changes` job says, a touched run keeps them); a CI pause still applies. `--fix` runs
-  the hook's script with `--no-stage` on the branch's changed Python files (the diff against `origin/<base>` plus
+  the hook's script on the branch's changed Python files (the diff against `origin/<base>` plus
   the working tree) and exits 1 naming each file it changed, 0 when nothing changed, 2 when it cannot run.
 - (c) `preflight_receipt.after_run`: a full green run on a head that does not contain `origin/<base>`
-  (`git merge-base --is-ancestor`) posts no receipt and names `git merge origin/<base>`; a run warns of it at its
+  (`git merge-base --is-ancestor` against the tip `git ls-remote origin refs/heads/<base>` serves, never the local
+  `refs/remotes/origin/<base>`, which is only as new as the last fetch; the local ref stands in only when origin cannot
+  be read, and the output says so) posts no receipt and names `git merge origin/<base>`; a run warns of it at its
   start. The run's exit code stays the preflight's own.
 - (d) `preflight.CI_LANE_SETUP`: `pyforge-herald-live-test@pyforge-herald` takes `docs-site-install@site` into the run
   as a dependency and `HERALD_DOCS_SITE_REQUIRED=1` into its environment, as its CI job does; a steward meta-test
@@ -97,15 +101,18 @@ and STEWRD-CAP-159 (`pr-preflight` runs the lanes CI selects).
 ## Acceptance Criteria
 
 1. Given a staged file with fixable lint or bad formatting in a package, when `git commit` runs the hook (from the
-   primary checkout or a worktree), then the hook fixes the file in the working tree, stages nothing, and stops the
-   commit naming the file (operator ruling 2026-12-20 (fe), 'Unstaged, stop commit'); an unstaged edit of that file
-   stays in the working tree, and the next commit, after `git add`, holds the fixed file.
+   primary checkout or a worktree), then the hook fixes the file in the working tree, stages nothing, names the file
+   and exits 1 ("files were modified: add them and commit again"), and adding the file and committing again commits
+   the fixed file (operator ruling (fe), 2026-12-20; it replaces "the commit holds the fixed file and the hook exits 0").
+   A modified-but-unstaged file, and the unstaged hunk of a partly staged one, stay unstaged and intact.
 2. Given a staged file with lint ruff cannot fix, when the hook runs, then it prints `path:line:col: CODE message`
    and exits 1, and the commit is refused.
 3. Given a file `lint-types` does not lint (`scripts/x.py`), the hook leaves it as staged.
 4. Given a diff no lint path touches, a full run selects and a touched run keeps every `lint-types` lane.
 5. `pr-preflight --fix` exits 1 naming each file it changed, 0 when nothing changes, 2 when ruff cannot be found.
-6. A green full run on a head that does not contain `origin/main` posts no receipt, and says to merge `origin/main`.
+6. A green full run on a head that does not contain the tip `origin` serves for `main` posts no receipt, and says
+   to merge `origin/main`; a local `refs/remotes/origin/main` that a fetch has not moved never stands in for it, except
+   when origin cannot be read, and then the output says so.
 7. Herald's live-tree lane runs after `docs-site-install` with `HERALD_DOCS_SITE_REQUIRED=1`; the meta-test holds the
    table to the workflows.
 8. A run whose repository holds branches or tags `origin` lacks prints one WARN line naming their count.
@@ -141,10 +148,11 @@ nine-line row) and the ledger row (`pyforge steward cutover plan --append`, exit
 rule-7 note, as STEWRD-CAP-206 and -207 are). The append's YAML round trip exposed STEWRD-CAP-205's unquoted note, whose
 text after ` #2568` YAML read as a comment; the note is quoted now, its text whole.
 
-**(a) The commit hook** (`05e638db67`). `scripts/precommit_ruff_fix.py:87` (`owner_of`) takes each owner from
-`scripts/lint_types.py` (loaded from beside it); `:122` (`find_ruff`) looks in the checkout's, then the primary
-checkout's, `pyforge-guild` environment, then `PATH`; `:169` (`fix`) runs `check --fix`, `format`, then `check
---output-format json`, all `--force-exclude`; `:224` stages what changed. `.pre-commit-config.yaml:32` declares
+**(a) The commit hook** (`05e638db67`). `scripts/precommit_ruff_fix.py:94` (`owner_of`) takes each owner from
+`scripts/lint_types.py` (loaded from beside it); `:129` (`find_ruff`) looks in the checkout's, then the primary
+checkout's, `pyforge-guild` environment, then `PATH`; `:176` (`fix`) runs `check --fix`, `format`, then `check
+--output-format json`, all `--force-exclude`; as built, `main` staged what changed (`git add`), which the review fix
+below removes. `.pre-commit-config.yaml:32` declares
 `ruff-fix-staged` (`language: script`, `require_serial`, `files: '\.pyi?$'`); `scripts/precommit_config_check.py:42`
 holds it as the fourth policy hook. Test first: `pixi run --frozen -e pyforge-steward python -m pytest
 src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py -q` exited 1, `16 failed` (no script, no
@@ -153,25 +161,26 @@ commit of `import sys\nimport os\nx=1` in a steward module committed `x = 1`, th
 `print(undefined_name)` exited 1 at the hook, `..._e2e_ruff_probe.py:2:7: F821 Undefined name`; the probe commit was
 then dropped. The hook also formatted its own test file on the commit that added it.
 
-**(b) The lint lanes and `--fix`** (`20c392d3f0`). `preflight.py:970` (`never_skipped_by_path`), applied at `:2090`;
-the touched cut keeps them at `:1178` (`LINT_ALWAYS_REASON`, `:146`); a CI pause still removes one (the pause filter
-runs after `:2090`). `--fix` (`:2764`, dispatched at `:2781`) is `run_fix` (`:1064`) over `branch_python_files`
-(`:1044`), which runs the hook's script with `--no-stage` (`RUFF_FIX_SCRIPT`, `:171`). Dogfooded on this branch:
+**(b) The lint lanes and `--fix`** (`20c392d3f0`). `preflight.py:972` (`never_skipped_by_path`), applied at `:2100`;
+the touched cut keeps them at `:1188` (`LINT_ALWAYS_REASON`, `:147`); a CI pause still removes one (the pause filter
+runs after `:2090`). `--fix` (`:2774`, dispatched at `:2792`) is `run_fix` (`:1074`) over `branch_python_files`
+(`:1054`), which runs the hook's script (`RUFF_FIX_SCRIPT`, `:173`; the script stages nothing, so the `--no-stage` flag is gone). Dogfooded on this branch:
 `pixi run --frozen -e pyforge-guild python -m pyforge.steward.preflight --fix` exited 1 naming the four files it
 reformatted, staged nothing; `lint-types` then exited 0.
 
-**(c) The receipt** (`20c392d3f0`). `preflight_ci.py:172` (`head_contains_base`, `git merge-base --is-ancestor`);
-`preflight_receipt.py:374` posts nothing and names `git merge origin/<base>` for a head without the base's tip (or a base
-ref that does not resolve); `preflight.py:1022` (`_print_parity_warnings`, called at `:2170`) warns at the start of a
+**(c) The receipt** (`20c392d3f0`). `preflight_ci.py:202` (`head_contains_base`, which returns a `Containment`: `git ls-remote origin refs/heads/<base>`,
+then `git merge-base --is-ancestor`; the local ref only when origin cannot be read, with `Containment.note` saying so);
+`preflight_receipt.py:375` posts nothing and names `git merge origin/<base>` for a head without the base's tip (or a
+base that cannot be told); `preflight.py:1025` (`_print_parity_warnings`, called at `:2180`) warns at the start of a
 full run. The receipt tests' fixture (`test_preflight_receipt.py`, `_git_repo`) now sets each base's remote-tracking
 ref to its seed commit, since the rule makes a receipt without one untrue.
 
-**(d) What a CI job installs and sets** (`20c392d3f0`). `preflight.py:163` (`CI_LANE_SETUP`): herald's live-tree lane
-needs `docs-site-install@site` and gets `HERALD_DOCS_SITE_REQUIRED=1`; `with_ci_lane_setup` (`:988`, applied at `:2148`)
-adds the install as a dependency, and the lane's environment takes the variable at `:1962`.
+**(d) What a CI job installs and sets** (`20c392d3f0`). `preflight.py:164` (`CI_LANE_SETUP`): herald's live-tree lane
+needs `docs-site-install@site` and gets `HERALD_DOCS_SITE_REQUIRED=1`; `with_ci_lane_setup` (`:991`, applied at `:2158`)
+adds the install as a dependency, and the lane's environment takes the variable at `:1970`.
 `tests/meta/test_preflight_ci_job_setup.py` derives the table from the workflows: with the table emptied it exited 1,
-`2 failed, 1 passed`; restored, 0, `3 passed`. The refs warning is `preflight_ci.py:188` (`local_only_refs`), printed
-once with a count at `preflight.py:1022`.
+`2 failed, 1 passed`; restored, 0, `3 passed`. The refs warning is `preflight_ci.py:236` (`local_only_refs`), printed
+once with a count by `_print_parity_warnings` (`preflight.py:1025`).
 
 Test first for (b) to (d): `pixi run --frozen -e pyforge-steward python -m pytest
 src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py -q` exited 1, `18 failed`, against the
@@ -181,6 +190,30 @@ What the live gates asked for: `test_station_tests_trigger_map.py` wanted the ho
 `scripts/precommit_ruff_fix.py` on steward's live-tree path filter (`.github/workflows/pyforge-station-tests.yml:633`);
 `test_oracle_map.py` the STEWRD-CAP-208 row; `tea_playwright_check` the test architecture regenerated;
 `docs-currency-check` the eleven pages whose sources moved re-verified (`4b4a186e06`).
+
+**Review fix, 2026-12-20** (the independent review of this Story; operator ruling (fe), recorded at the end of
+`docs/dreams/pyforge-steward.md`). *The hook stages nothing.* Reproduced first under real pre-commit 4.7.0 and real ruff
+0.17.6 in a scratch repo: a partly staged file whose unstaged hunk sat beside the fixed line failed the commit with
+`Stashed changes conflicted with hook auto-fixes` then `CalledProcessError: git apply` (exit 1), and the unstaged edit
+survived only in `~/.cache/pre-commit/patch*`. Tests first: `test_precommit_ruff_fix.py` `8 failed` (exit 1) against the
+unchanged hook, then `20 passed` (exit 0). `scripts/precommit_ruff_fix.py` now fixes in the working tree, stages
+nothing, prints `fixed <path>` for each file it changed and `files were modified: N file(s) fixed in the working
+tree, none staged; review them, add them and commit again`, and exits 1 (also on lint ruff cannot fix, naming
+`path:line:col`); 0 only when nothing changed. `--no-stage` is gone (`pr-preflight --fix` runs the same script). The same scratch repro, rerun with the new hook
+(real ruff, real pre-commit): the commit is refused cleanly (exit 1, no traceback) and both unstaged edits are still in the
+working tree. The new cases: a second modified-but-unstaged file stays unstaged (the index tree is identical before and after); every changed
+file is named; and, driving the real `pre-commit` (skipped where it is not installed: `pyforge-guild` carries it,
+`pyforge-steward` does not), a commit with the unstaged hunk far from the fix stops with both the fix and the edit in the
+working tree and commits the fix after `git add`, one with the hunk beside the fix stops with the unstaged edit intact,
+and `pre-commit run --files` never stages. *The containment check reads origin.* `preflight_ci.head_contains_base`
+compares `HEAD` with `git ls-remote origin refs/heads/<base>` and no longer trusts a local `refs/remotes/origin/<base>`
+that a fetch has not moved (the reviewed form let a head missing main's newest commits earn a receipt); the local ref is
+the fallback only when origin cannot be read, and the output then says "origin could not be read ... may be stale".
+Tests first: `test_preflight_ci_parity.py -k "without_origin_main or contains_base or origin_cannot"`, `4 failed`, exit 1
+(the stale-local-ref receipt case went on to the prove-rows read instead of refusing; the other three need
+`Containment`), then `test_preflight_ci_parity.py` with `test_preflight_receipt.py`, `64 passed`, exit 0.
+The reason a lint lane is never skipped by path now says what is true: the workflow reports on every pull request, its
+`changes` job can still skip the job, and the local run is stricter by design (reviewer nit 6).
 
 **Exit codes on the final tree** (from the worktree root, `--frozen`):
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """``pre-commit`` hook: a commit carries no lint ruff can fix (steward Story 169.1, STEWRD-CAP-208).
 
-Runs ``ruff check --fix``, ``ruff format`` and then ``ruff check`` on each staged ``.py`` or ``.pyi`` file that CI's
-``lint-types`` lints, with the configuration ``lint-types`` reads it with. The owners are ``scripts/lint_types.py``'s,
-loaded from beside this file, so they are declared once:
+Runs ``ruff check --fix``, ``ruff format`` and then ``ruff check`` on each ``.py`` or ``.pyi`` file it is given (the
+staged ones, under ``pre-commit``) that CI's ``lint-types`` lints, with the configuration ``lint-types`` reads it with.
+The owners are ``scripts/lint_types.py``'s, loaded from beside this file, so they are declared once:
 
 * a file under ``src/`` or ``tests/`` of a ``pyforge-*`` or ``django-*`` package in ``src/shared/packages/`` runs from
   inside that package, so ruff reads the package's own ``[tool.ruff]``;
@@ -11,23 +11,30 @@ loaded from beside this file, so they are declared once:
   ``--config`` naming ``pyforge-marshal``'s ``pyproject.toml``;
 * a file under ``src/platform/`` runs from inside it, with that tree's own ``[tool.ruff]``.
 
-Any other file is left as staged, since ``lint-types`` does not lint it either. Every call passes ``--force-exclude``,
+Any other file is left as it is, since ``lint-types`` does not lint it either. Every call passes ``--force-exclude``,
 so a file its owner's configuration excludes stays excluded when it is named, as it is when ``lint-types`` names the
-tree. A file the fixes changed is staged again (``git add``, which writes the index the commit uses), and the hook
-passes; lint ruff cannot fix is printed as ``path:line:col: CODE message`` and refuses the commit.
+tree.
+
+The hook fixes the files in the working tree and STAGES NOTHING (operator ruling (fe), 2026-12-20): the way
+``pre-commit``'s own fixers work. A file it changed is printed as ``fixed <path>``, and the hook exits 1 with "files
+were modified: add them and commit again", which stops the commit; lint ruff cannot fix is printed as
+``path:line:col: CODE message`` and stops it too. A ``git add`` here wrote the index the commit uses while ``pre-commit``
+had unstaged changes stashed, so a partly staged file whose unstaged hunk sat beside a fixed line made ``pre-commit``
+fail restoring its stash (``Stashed changes conflicted with hook auto-fixes``), and ``pre-commit run --files``, which
+stashes nothing, staged unstaged edits. With nothing staged by the hook, neither can happen. When the stash cannot be
+restored over a fix, ``pre-commit`` rolls the fix back and the unstaged edit is in the working tree as it was: run
+``pr-preflight --fix`` (or ``git add`` the whole file) and commit again.
 
 ruff is the one in the ``pyforge-guild`` environment, where ``lint-types`` runs: ``<checkout>/.pixi/envs/pyforge-guild/
 bin/ruff``, else the primary checkout's (the folder holding ``git rev-parse --git-common-dir``, so a worktree with no
 environment of its own works), else ``ruff`` on ``PATH``. The hook never starts pixi: pre-commit stashes unstaged
-changes while a hook runs (``.pre-commit-config.yaml`` says why). Standard library only.
+changes while a hook runs (``.pre-commit-config.yaml`` says why). Standard library only. ``pr-preflight --fix`` runs
+this script on the files the branch changes.
 
-``--no-stage`` (``pr-preflight --fix``) fixes the files and stages nothing: a file it changed is then a finding, since
-a commit that already exists cannot be fixed in place.
+    python scripts/precommit_ruff_fix.py [--root <checkout>] [--ruff <path>] <file> ...
 
-    python scripts/precommit_ruff_fix.py [--no-stage] [--root <checkout>] [--ruff <path>] <file> ...
-
-EXIT  0 clean (each file the hook fixed is staged again) · 1 lint ruff cannot fix, or with ``--no-stage`` a file it
-      changed · 2 could-not-run (no ruff, a ruff error, an owner that cannot be read, ``git add`` failed)
+EXIT  0 nothing changed and no lint left · 1 a file was fixed in the working tree (none staged), or lint ruff cannot
+      fix remains · 2 could-not-run (no ruff, a ruff error, an owner that cannot be read)
 """
 
 from __future__ import annotations
@@ -206,7 +213,6 @@ def fix(root: Path, files: list[str], ruff: str, lint_types: ModuleType) -> tupl
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("files", nargs="*")
-    parser.add_argument("--no-stage", action="store_true", help="fix without staging; a changed file is a finding")
     parser.add_argument("--root", type=Path, default=None, help="the checkout (default: this script's)")
     parser.add_argument("--ruff", default=None, help="the ruff to run (default: the pyforge-guild environment's)")
     args = parser.parse_args(argv)
@@ -220,23 +226,22 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_OK
         ruff = args.ruff or find_ruff(root)
         changed, findings = fix(root, wanted, ruff, lint_types)
-        if changed and not args.no_stage:
-            staged = _git(root, "add", "--", *changed)
-            if staged.returncode != 0:
-                raise CannotRun(f"git add exited {staged.returncode}: {staged.stderr.strip()}")
     except CannotRun as exc:
         print(f"{TAG} could-not-run -- {exc}", flush=True)
         return EXIT_CANNOT_RUN
     for rel in changed:
-        print(f"{TAG} fixed {rel}" + (" (not staged: commit it)" if args.no_stage else " (staged again)"), flush=True)
+        print(f"{TAG} fixed {rel}", flush=True)
     for line in findings:
         print(line, flush=True)
+    if changed:
+        print(
+            f"{TAG} files were modified: {len(changed)} file(s) fixed in the working tree, none staged; "
+            "review them, add them and commit again",
+            flush=True,
+        )
     if findings:
         print(f"{TAG} {len(findings)} finding(s) ruff cannot fix: fix each by hand, then commit again", flush=True)
-        return EXIT_FINDINGS
-    if changed and args.no_stage:
-        return EXIT_FINDINGS
-    return EXIT_OK
+    return EXIT_FINDINGS if changed or findings else EXIT_OK
 
 
 if __name__ == "__main__":
