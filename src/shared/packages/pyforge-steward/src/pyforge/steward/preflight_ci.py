@@ -169,6 +169,40 @@ def base_resolves(repo_root: Path, branch: str, *, process: PosixProcess | None 
     return probe.returncode == 0
 
 
+def head_contains_base(repo_root: Path, branch: str, *, process: PosixProcess | None = None) -> bool | None:
+    """Whether ``HEAD`` contains ``refs/remotes/origin/<branch>`` (``git merge-base --is-ancestor``), or ``None`` when
+    git cannot tell (the ref does not resolve). CI tests a pull request's merge into its base, so a head without the
+    base's tip is not what CI tests (steward Story 169.1, STEWRD-CAP-208)."""
+    probe = _git(
+        process or PosixProcess(), repo_root, ["merge-base", "--is-ancestor", base_ref(branch), "HEAD"], _git_env()
+    )
+    if probe.returncode in (0, 1):
+        return probe.returncode == 0
+    return None
+
+
+#: Story 169.1: how long ``git ls-remote origin`` may take before the local-only refs warning gives up, silently.
+_LS_REMOTE_TIMEOUT_S = 30.0
+
+
+def local_only_refs(repo_root: Path, *, process: PosixProcess | None = None) -> tuple[str, ...] | None:
+    """The local branches and tags ``origin`` lacks, by name (``git for-each-ref`` against ``git ls-remote origin``),
+    the checked-out branch excepted, since a push is about to carry it; ``None`` when either side cannot be read.
+
+    A check that reads git history sees these refs here and never in CI's two-commit checkout (Story 169.1)."""
+    proc = process or PosixProcess()
+    env = {**_git_env(), "GIT_TERMINAL_PROMPT": "0"}
+    local = _run(proc, ["git", "for-each-ref", "--format=%(refname)", "refs/heads", "refs/tags"], repo_root, env)
+    if local.returncode != 0:
+        return None
+    remote = _run(proc, ["git", "ls-remote", "--heads", "--tags", "origin"], repo_root, env, _LS_REMOTE_TIMEOUT_S)
+    if remote.returncode != 0:
+        return None
+    on_origin = {line.split("\t", 1)[1].removesuffix("^{}") for line in remote.stdout.splitlines() if "\t" in line}
+    current = _run(proc, ["git", "symbolic-ref", "--quiet", "HEAD"], repo_root, env).stdout.strip()
+    return tuple(ref for ref in local.stdout.split() if ref not in on_origin and ref != current)
+
+
 @dataclass(frozen=True)
 class LaneVerdict:
     task: str

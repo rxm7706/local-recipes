@@ -1599,7 +1599,9 @@ def test_71_15_run_preflight_runs_the_base_s_lanes_and_journals_the_base(
     )
 
     assert code == preflight.EXIT_OK
-    assert set(ran) == set(selected_lanes(select(repo)))
+    # Story 169.1 (STEWRD-CAP-208): the run is CI's selection with the lint-types lanes, which it never skips by path.
+    _lanes, pixi = lanes_and_pixi(repo)
+    assert set(ran) == set(selected_lanes(preflight.never_skipped_by_path(select(repo), pixi)))
     assert suite("marshal") not in {task for task, _environment in ran}
     record = _run_journal_record(repo)
     assert record.get("base") == EXECUTION

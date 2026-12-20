@@ -138,6 +138,38 @@ DOCS_SITE_TASKS = frozenset(
 # share the cores (a median of 5.03 s against 5.0 s at a load average of 13.7, 2026-11-27), and passes alone.
 # tests/meta/test_preflight_alone_tail_tasks.py holds each named task to a command with a serial tail.
 ALONE_TAIL_TASKS = frozenset({"pyforge-doctor-live-test"})
+
+# Story 169.1 (STEWRD-CAP-208): CI runs lint-types.yml on every pull request, so the lanes of the `lint-types` closure
+# (`preflight_ci.lint_types_tasks`), in every environment pr-preflight-lanes names one, are never skipped by path: a
+# full run selects them whatever the workflow's `changes` job says, and a touched run keeps them whatever the diff
+# touches. A CI pause still holds one.
+LINT_ALWAYS_REASON = "lint and types: never skipped by path (CI runs lint-types.yml on every pull request)"
+
+
+@dataclass(frozen=True)
+class CiLaneSetup:
+    """What a lane's CI job installs and sets before it runs the lane (Story 169.1): the lanes the run takes in as the
+    lane's dependencies, and the variables the lane's environment gets."""
+
+    needs: tuple[tuple[str, str], ...] = ()
+    env: tuple[tuple[str, str], ...] = ()
+
+
+# Story 169.1: CI's herald-live-test job runs docs-site-install in the site environment, then
+# pyforge-herald-live-test with HERALD_DOCS_SITE_REQUIRED=1, under which a built-site test whose install is missing
+# fails instead of skipping (herald Story 45.1, steward Story 124.2). Declared once, here:
+# tests/meta/test_preflight_ci_job_setup.py derives the same table from the workflows (a `*-install` step before a
+# lane's step in one job, and a step's literal `env:`) and fails when they differ.
+CI_LANE_SETUP: dict[tuple[str, str], CiLaneSetup] = {
+    ("pyforge-herald-live-test", "pyforge-herald"): CiLaneSetup(
+        needs=((DOCS_SITE_INSTALL_TASK, "site"),),
+        env=(("HERALD_DOCS_SITE_REQUIRED", "1"),),
+    ),
+}
+
+#: Story 169.1: the commit hook's script, which `--fix` runs on the branch's changed Python files with `--no-stage`.
+RUFF_FIX_SCRIPT = Path("scripts") / "precommit_ruff_fix.py"
+_PYTHON_SUFFIXES = (".py", ".pyi")
 PART_WHOLE = "whole"
 PART_HEAD = "head"
 PART_TAIL = "tail"
@@ -935,6 +967,145 @@ def stranded_lane_message(lane: Lane, missing: Sequence[LaneKey], why: str, *, k
     return lines
 
 
+def never_skipped_by_path(selection: preflight_ci.Selection, pixi_data: dict[str, Any]) -> preflight_ci.Selection:
+    """``selection`` with every lane of the ``lint-types`` closure selected (Story 169.1, STEWRD-CAP-208).
+
+    ``preflight_ci.select_lanes`` reads ``lint-types.yml`` as CI does, and that workflow's ``changes`` job runs the lint
+    job only when the diff touches its path list; CI reports the workflow on every pull request, and the merge commit it
+    tests can touch what the branch tip does not. So the run never skips a lint lane by path: an unselected one is
+    selected, its reason :data:`LINT_ALWAYS_REASON`. Every other verdict is returned as it is.
+    """
+    lint = preflight_ci.lint_types_tasks(pixi_data)
+    verdicts = tuple(
+        replace(verdict, selected=True, reason=LINT_ALWAYS_REASON, workflow="", rule="")
+        if verdict.task in lint and not verdict.selected
+        else verdict
+        for verdict in selection.verdicts
+    )
+    return replace(selection, verdicts=verdicts)
+
+
+def with_ci_lane_setup(
+    lanes: Sequence[Lane],
+    declared: Sequence[Lane],
+    setup: Mapping[LaneKey, CiLaneSetup] | None = None,
+) -> list[Lane]:
+    """``lanes`` with each lane :data:`CI_LANE_SETUP` names given what its CI job runs before it (Story 169.1).
+
+    A lane the job runs first (``needs``) joins the run, just before the lane, when the run lacks it, and becomes one of
+    the lane's dependencies, so the lane starts after it and is blocked when it fails, as the job's later step is.
+    ``declared`` is every lane ``pr-preflight-lanes`` declares. Raises :class:`PreflightConfigError` when a needed lane
+    is not one of them: nothing local could stand in for the CI step.
+    """
+    table = CI_LANE_SETUP if setup is None else setup
+    by_key = {_lane_key(lane): lane for lane in declared}
+    held = {_lane_key(lane) for lane in lanes}
+    out: list[Lane] = []
+    for lane in lanes:
+        entry = table.get(_lane_key(lane))
+        if entry is None:
+            out.append(lane)
+            continue
+        for need in entry.needs:
+            if need not in by_key:
+                raise PreflightConfigError(
+                    f"{lane_label(*_lane_key(lane))}'s CI job runs {lane_label(*need)} before it, and "
+                    f"{ROOT_AGGREGATE} declares no such lane"
+                )
+            if need not in held:
+                out.append(by_key[need])
+                held.add(need)
+        out.append(replace(lane, depends_on=tuple(dict.fromkeys([*lane.depends_on, *entry.needs]))))
+    return out
+
+
+def _print_parity_warnings(repo_root: Path, scope: str, base: str) -> None:
+    """Story 169.1: say before any lane starts what makes this run's verdict differ from CI's. A full run on a head
+    that does not contain ``origin/<base>`` earns no receipt (``preflight_receipt.after_run``), since CI tests the
+    pull request's merge; and branches or tags ``origin`` lacks are seen here by history-reading checks, never in
+    CI's checkout. Both lines are warnings: neither changes what runs or the exit code."""
+    if scope == SCOPE_FULL and preflight_ci.head_contains_base(repo_root, base) is False:
+        print(
+            f"preflight: WARN HEAD does not contain origin/{base}, and CI tests the pull request's merge into {base}: "
+            f"a green run posts no receipt; merge it first (git fetch origin {base} && git merge origin/{base})",
+            file=sys.stderr,
+        )
+    refs = preflight_ci.local_only_refs(repo_root)
+    if refs:
+        what = "local branches or tags are" if len(refs) > 1 else "local branch or tag is"
+        shown = ", ".join(refs[:3]) + (", ..." if len(refs) > 3 else "")
+        print(
+            f"preflight: WARN {len(refs)} {what} not on origin ({shown}): a check that reads git history sees them "
+            "here, never in CI's checkout",
+            file=sys.stderr,
+        )
+
+
+def branch_python_files(repo_root: Path, base: str) -> list[str]:
+    """The Python files the branch changes against ``origin/<base>`` and the working tree's, each once and on disk
+    (``--fix``, Story 169.1): the committed diff, the index, the unstaged edits and the untracked files."""
+    env = preflight_ci._git_env()  # noqa: SLF001 -- the selection's own git environment
+    found: list[str] = []
+    for args in (
+        ["diff", "--name-only", "-z", "--no-renames", "--diff-filter=d", f"{preflight_ci.base_ref(base)}...HEAD"],
+        ["diff", "--name-only", "-z", "--no-renames", "--diff-filter=d", "--cached"],
+        ["diff", "--name-only", "-z", "--no-renames", "--diff-filter=d"],
+        ["ls-files", "-z", "--others", "--exclude-standard"],
+    ):
+        done = subprocess.run(["git", *args], cwd=repo_root, env=env, capture_output=True, text=True, check=False)
+        if done.returncode != 0:
+            raise PreflightConfigError(f"git {' '.join(args[:2])} exited {done.returncode}: {done.stderr.strip()}")
+        for path in done.stdout.split("\0"):
+            if path and path.endswith(_PYTHON_SUFFIXES) and path not in found and (repo_root / path).is_file():
+                found.append(path)
+    return found
+
+
+def run_fix(repo_root: Path) -> int:
+    """``--fix`` (Story 169.1): run the commit hook's fixes (:data:`RUFF_FIX_SCRIPT`, ``--no-stage``) on the branch's
+    changed Python files, and stop. A commit that exists cannot be fixed in place, so a file the fixes changed is
+    named and the exit is 1, for the author to review and commit; 0 when nothing changed; 2 when it cannot run. No
+    lane starts and nothing is staged."""
+    try:
+        base = preflight_ci.base_branch()
+    except preflight_ci.PreflightBaseError as exc:
+        print(f"preflight --fix: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+    if not preflight_ci.base_resolves(repo_root, base):
+        print(
+            f"preflight --fix: {preflight_ci.base_ref(base)} does not resolve here: fetch it (git fetch origin {base})",
+            file=sys.stderr,
+        )
+        return EXIT_CONFIG
+    try:
+        files = branch_python_files(repo_root, base)
+    except PreflightConfigError as exc:
+        print(f"preflight --fix: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+    if not files:
+        print(
+            f"preflight --fix: nothing to fix: the branch changes no Python file against origin/{base}", file=sys.stderr
+        )
+        return EXIT_OK
+    argv = [sys.executable, str(repo_root / RUFF_FIX_SCRIPT), "--no-stage", "--root", str(repo_root), *files]
+    done = subprocess.run(argv, cwd=repo_root, capture_output=True, text=True, check=False)
+    sys.stdout.write(done.stdout)
+    sys.stderr.write(done.stderr)
+    if done.returncode == 0:
+        print(f"preflight --fix: nothing to fix in the {len(files)} Python file(s) the branch changes", file=sys.stderr)
+        return EXIT_OK
+    if done.returncode == 1:
+        changed = sum(1 for line in done.stdout.splitlines() if line.startswith("[ruff-fix] fixed "))
+        print(
+            f"preflight --fix: changed {changed} file(s), staged nothing; a commit that exists cannot be fixed in "
+            "place, so review the changes and commit them, then fix by hand any finding named above",
+            file=sys.stderr,
+        )
+        return EXIT_LANE_RED
+    print(f"preflight --fix: could not run ({RUFF_FIX_SCRIPT} exited {done.returncode})", file=sys.stderr)
+    return EXIT_CONFIG
+
+
 @dataclass(frozen=True)
 class TouchedCut:
     """What a touched run runs and what it leaves to CI (Story 103.6)."""
@@ -967,7 +1138,8 @@ def touched_cut(
 
     ``lanes`` are what a full run would run (the selection, after the CI pause filter), in run order. A lane is
     kept when ``preflight_ci.touch_verdict`` says the diff changes its station package, a path its command
-    names, or Python under ``src/`` for a lint-and-types lane; a kept lane brings the lanes it depends on, and a kept
+    names, or Python under ``src/`` for a lint-and-types lane, and a lint-and-types lane is kept whatever the diff
+    touches (Story 169.1: :data:`LINT_ALWAYS_REASON`); a kept lane brings the lanes it depends on, and a kept
     docs-site lane brings a selected ``docs-site-install``, which it reads (herald Story 45.1).
     ``detectors-ci``, unless kept itself, gives its place and its environment to the fast core. Nothing is cut
     when the selection could not read the diff. Raises :class:`PreflightConfigError` for a missing fast-core task.
@@ -1001,6 +1173,9 @@ def touched_cut(
         )
         if verdict.touched:
             reasons[_lane_key(lane)] = verdict.reason
+        elif lane.task in lint_tasks:
+            # Story 169.1: a lint lane is never skipped by path, so the cut keeps it whatever the diff touches.
+            reasons[_lane_key(lane)] = LINT_ALWAYS_REASON
     install = next((key for key in by_key if key[0] == DOCS_SITE_INSTALL_TASK), None)
     if install is not None and install not in reasons:
         reader = next((key for key in reasons if key[0] in DOCS_SITE_TASKS), None)
@@ -1781,6 +1956,10 @@ def _run_lane_in_pool(
         workers = coord.xdist_workers.get(key)
         if workers is not None:
             env["PYTEST_XDIST_AUTO_NUM_WORKERS"] = str(workers)
+        # Story 169.1: what the lane's CI job sets for it (HERALD_DOCS_SITE_REQUIRED for herald's live-tree half).
+        setup = CI_LANE_SETUP.get(key)
+        if setup is not None:
+            env.update(setup.env)
         ctx = LaneRunContext(lane=lane, scratch_dir=lane_dir, log_path=log_path, env=env, part=part)
         # Story 117.30: an alone tail appends to its head's log and prints only what it added.
         log_offset = log_path.stat().st_size if part == PART_TAIL and log_path.is_file() else 0
@@ -1907,6 +2086,9 @@ def run_preflight(
     resolution = preflight_ci.resolve_ci_vars(repo_root, flag_on=flag_on)
     var_lookup = resolution.lookup if flag_on else None
     selection = preflight_ci.select_lanes(repo_root, lanes, pixi_data, var_lookup=var_lookup, base=base)
+    # Story 169.1: the lint-types lanes are never skipped by path (a CI pause, applied below, still holds one).
+    selection = never_skipped_by_path(selection, pixi_data)
+    declared = list(lanes)
     if base != preflight_ci.BASE_BRANCH:
         print(
             f"preflight: lanes are selected against {selection.base_ref} ({preflight_ci.BASE_ENV}={base}), as CI "
@@ -1961,7 +2143,16 @@ def run_preflight(
             print(f"preflight: {exc}", file=sys.stderr)
             return EXIT_CONFIG
         lanes = list(cut.lanes)
-    deferred: tuple[Lane, ...] = cut.deferred if cut is not None else ()
+    # Story 169.1: a lane takes in what its CI job runs before it (CI_LANE_SETUP), as one of its dependencies.
+    try:
+        lanes = with_ci_lane_setup(lanes, declared)
+    except PreflightConfigError as exc:
+        print(f"preflight: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+    running = {_lane_key(lane) for lane in lanes}
+    deferred: tuple[Lane, ...] = (
+        tuple(lane for lane in cut.deferred if _lane_key(lane) not in running) if cut is not None else ()
+    )
     note = f" ({selection.all_reason})" if selection.all_reason else ""
     if cut is None:
         counted = f"running {len(lanes)} of {len(selection.verdicts)} lanes"
@@ -1976,6 +2167,7 @@ def run_preflight(
         file=sys.stderr,
     )
     _print_scope(scope, scope_source, cut)
+    _print_parity_warnings(repo_root, scope, base)
     # Story 107.1: a lane whose dependency is not in the run would never start and never be blocked, and the pool would
     # loop with nothing in flight. Nothing in CI runs such a lane with that dependency, so the run is refused, never
     # widened: before any install or lane starts, naming each lane, why it runs, what it misses and the fixes.
@@ -2568,6 +2760,14 @@ def _parse_args(argv: Sequence[str]) -> argparse.Namespace:
         action="store_true",
         help="run lanes paused in CI anyway (Story 99.5)",
     )
+    parser.add_argument(
+        "--fix",
+        action="store_true",
+        help=(
+            "run the commit hook's ruff fixes on the branch's changed Python files and stop, naming each file changed "
+            "(exit 1), staging nothing (Story 169.1)"
+        ),
+    )
     return parser.parse_args(list(argv))
 
 
@@ -2578,6 +2778,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         return preflight_budget.main(argv_list)
     args = _parse_args(argv_list)
+    if args.fix:
+        return run_fix(Path(os.environ.get("PIXI_PROJECT_ROOT", ".")).resolve())
     try:
         choice = resolve_scope()
     except PreflightScopeError as exc:

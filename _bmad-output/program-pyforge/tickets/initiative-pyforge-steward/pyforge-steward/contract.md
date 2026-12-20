@@ -223,7 +223,7 @@ name and is not listed. Names steward sets for a child and never reads: `GH_HOST
 keys exec`, after removing the ambient GitHub token variables), `KUBECONFIG` (the pack step), the names of the config's
 `.env` secrets (`steward deploy nic`; the config chooses them), `PIXI_FROZEN` (`steward session check`'s
 `bmad-drift-check` child), `COVERAGE_FILE`, `PYTEST_XDIST_AUTO_NUM_WORKERS` and the `GITHUB_*` step
-variables (the preflight's lanes and its CI-rule evaluator), and the git identity (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`)
+variables (the preflight's lanes and its CI-rule evaluator), `HERALD_DOCS_SITE_REQUIRED` (herald's live-tree lane, as its CI job sets it; `preflight.CI_LANE_SETUP`, Story 169.1), and the git identity (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`)
 with `GIT_DIR` and `GIT_WORK_TREE` of the preflight's snapshot git, `DO_NOT_TRACK` and `DISABLE_TELEMETRY`
 (`steward upgrade bmad-core --apply`'s Skills CLI child), and `GIT_TERMINAL_PROMPT` (`steward upgrade bmad-core`'s
 pre-flight fetch of a target: set to `0` for each git call, on top of the whole inherited environment). Names
@@ -299,9 +299,9 @@ One row is a `WorkspaceRecord`: `slug`, `path`, `branch`, `source`, `created_at`
 | `3` | `preflight_verify.EXIT_CANNOT_RUN` | `steward` | `steward preflight verify-deferred`: the full preflight could not run (no pixi, or its configuration error). | STEWRD-CAP-159 |
 | `70` | `cli.EXIT_INTERNAL` | `steward` | An internal error: an exception escaped a duty (EX_SOFTWARE). | STEWRD-CAP-179 (canopy:AD-8) |
 | `130` | `cli.EXIT_INTERRUPTED`, `preflight_verify.EXIT_INTERRUPTED` | `steward` | Interrupted (128 + SIGINT); `steward preflight verify-deferred` when its child was. | STEWRD-CAP-179 (canopy:AD-8), STEWRD-CAP-159 |
-| `0` | `preflight.EXIT_OK` | `python -m pyforge.steward.preflight` | Every selected lane passed. | STEWRD-CAP-159 |
-| `1` | `preflight.EXIT_LANE_RED` | `python -m pyforge.steward.preflight` | A lane failed. | STEWRD-CAP-159 |
-| `2` | `preflight.EXIT_CONFIG` | `python -m pyforge.steward.preflight` | The lane graph or the scope could not be read. | STEWRD-CAP-159 |
+| `0` | `preflight.EXIT_OK` | `python -m pyforge.steward.preflight` | Every selected lane passed; with `--fix`, nothing the branch changes needed a fix. | STEWRD-CAP-159, STEWRD-CAP-208 |
+| `1` | `preflight.EXIT_LANE_RED` | `python -m pyforge.steward.preflight` | A lane failed; with `--fix`, the commit hook's fixes (`scripts/precommit_ruff_fix.py --no-stage`) changed a file of the branch, each named and none staged, or left lint ruff cannot fix, each named at its line (Story 169.1). | STEWRD-CAP-159, STEWRD-CAP-208 |
+| `2` | `preflight.EXIT_CONFIG` | `python -m pyforge.steward.preflight` | The lane graph or the scope could not be read, or a lane's CI job runs a lane before it that `pr-preflight-lanes` does not declare (`CI_LANE_SETUP`); with `--fix`, the fixes could not run (no ruff, no base ref). | STEWRD-CAP-159, STEWRD-CAP-208 |
 | `130` | `preflight.EXIT_INTERRUPT` | `python -m pyforge.steward.preflight` | Interrupted; running lanes are stopped. | STEWRD-CAP-159 |
 | `0` | `preflight_budget.EXIT_OK` | `python -m pyforge.steward.preflight --budget` | Every lane is within 1.5 times its budget. | STEWRD-CAP-175 |
 | `1` | `preflight_budget.EXIT_OVER_BUDGET` | `python -m pyforge.steward.preflight --budget` | A lane's median is over 1.5 times its budget (a warning; never the preflight's verdict). | STEWRD-CAP-175 |

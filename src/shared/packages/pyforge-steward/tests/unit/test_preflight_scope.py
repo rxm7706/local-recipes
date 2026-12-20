@@ -1,9 +1,9 @@
 """A touched-scope preflight leaves the other lanes to CI (Story 103.6, STEWRD-CAP-159).
 
 The scope comes from ``PYFORGE_PREFLIGHT_SCOPE`` or, unset, the flag ``pyforge.steward.preflight_ci_arbitrates``.
-In the touched scope a lane runs when the diff changes its station package, a path its command names, or -- for a
-lint-and-types lane -- Python under ``src/``; the five fast-core detectors run in place of ``detectors-ci``; every
-other lane is deferred and journaled. Every test here runs the real functions on fixture repositories; none runs pixi.
+In the touched scope a lane runs when the diff changes its station package or a path its command names, and a
+lint-and-types lane runs whatever the diff touches (Story 169.1, STEWRD-CAP-208); the five fast-core detectors run in
+place of ``detectors-ci``; every other lane is deferred and journaled. Every test here runs the real functions on fixture repositories; none runs pixi.
 The hook's side (the skip comes first; the variable passes through) is tested beside the hook's other tests, in
 ``tests/scripts/test_lint_types_gate.py``.
 """
@@ -34,6 +34,9 @@ INV = "pyforge-guild"  # the invoking environment every bare depends-on lane run
 _NOOP_INSTALL = lambda _env: 0  # noqa: E731
 
 FAST_CORE = [(task, INV) for task in preflight.FAST_CORE_TASKS]
+# Story 169.1 (STEWRD-CAP-208): the lint-types lanes are never skipped by path, so a touched run keeps them whatever
+# the diff touches; they lead each cut, as pr-preflight-lanes declares lint-types first.
+LINT = [("ruff", INV), ("mypy", INV)]
 
 PIXI = """
 [feature.guild-tasks.tasks.pr-preflight-lanes]
@@ -316,32 +319,37 @@ def test_an_install_the_selection_did_not_select_is_never_added(tmp_path: Path) 
 
 def test_the_portal_package_is_the_stations_too(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), "src/shared/packages/django-a/templates/a.html")
-    assert _keys(cut.lanes) == [*FAST_CORE, ("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")]
+    assert _keys(cut.lanes) == [*LINT, *FAST_CORE, ("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")]
 
 
 def test_a_path_the_command_names_keeps_the_lane_and_what_it_needs(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), dirty=("site/check.py",))
-    assert _keys(cut.lanes) == [*FAST_CORE, ("site-build", INV), ("site-check", INV)]
+    assert _keys(cut.lanes) == [*LINT, *FAST_CORE, ("site-build", INV), ("site-check", INV)]
     assert dict(cut.reasons)[("site-build", INV)] == "site-check@pyforge-guild depends on it"
 
 
 def test_a_pytest_node_id_names_its_file(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), "tests/named/test_named.py")
-    assert _keys(cut.lanes) == [*FAST_CORE, ("named", INV)]
+    assert _keys(cut.lanes) == [*LINT, *FAST_CORE, ("named", INV)]
 
 
 def test_the_cwd_is_not_a_path_the_command_names(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), "site/index.html")
-    assert _keys(cut.lanes) == FAST_CORE
+    assert _keys(cut.lanes) == [*LINT, *FAST_CORE]
 
 
 @pytest.mark.parametrize(
-    ("changed", "lint"),
-    [("src/shared/packages/pyforge-b/README.md", False), ("src/platform/app.py", True), ("scripts/x.py", False)],
+    ("changed", "why"),
+    [
+        ("src/shared/packages/pyforge-b/README.md", preflight.LINT_ALWAYS_REASON),
+        ("src/platform/app.py", "lint and types: Python under src/ changed"),
+        ("scripts/x.py", preflight.LINT_ALWAYS_REASON),
+    ],
 )
-def test_lint_and_types_run_when_python_under_src_changed(tmp_path: Path, changed: str, lint: bool) -> None:
-    kept = _keys(_cut(_repo(tmp_path), changed).lanes)
-    assert (("ruff", INV) in kept and ("mypy", INV) in kept) is lint
+def test_lint_and_types_run_whatever_the_diff_touches(tmp_path: Path, changed: str, why: str) -> None:
+    """Story 169.1: kept on every diff; the reason still says when Python under ``src/`` changed."""
+    reasons = dict(_cut(_repo(tmp_path), changed).reasons)
+    assert reasons[("ruff", INV)].startswith(why) and reasons[("mypy", INV)].startswith(why)
 
 
 def test_a_change_to_the_lint_script_keeps_the_lint_lanes(tmp_path: Path) -> None:
@@ -349,16 +357,16 @@ def test_a_change_to_the_lint_script_keeps_the_lint_lanes(tmp_path: Path) -> Non
     assert _keys(cut.lanes) == [("ruff", INV), ("mypy", INV), *FAST_CORE]
 
 
-def test_a_diff_that_touches_nothing_keeps_only_the_fast_core(tmp_path: Path) -> None:
+def test_a_diff_that_touches_nothing_keeps_only_the_lint_lanes_and_the_fast_core(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), "docs/note.md", "pixi.toml")
-    assert _keys(cut.lanes) == FAST_CORE
-    assert _keys(cut.deferred) == ALL_LANES
+    assert _keys(cut.lanes) == [*LINT, *FAST_CORE]
+    assert _keys(cut.deferred) == [key for key in ALL_LANES if key not in LINT]
     assert _keys(cut.fast_core) == FAST_CORE
 
 
 def test_detectors_ci_kept_itself_needs_no_fast_core(tmp_path: Path) -> None:
     cut = _cut(_repo(tmp_path), "tools/detectors.py")
-    assert _keys(cut.lanes) == [("detectors-ci", INV)]
+    assert _keys(cut.lanes) == [*LINT, ("detectors-ci", INV)]
     assert cut.fast_core == ()
 
 
@@ -450,19 +458,19 @@ def test_a_touched_run_runs_the_cut_and_journals_what_it_deferred(
         scope_source="PYFORGE_PREFLIGHT_SCOPE=touched",
     )
     assert code == preflight.EXIT_OK
-    assert ran == [*FAST_CORE, ("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")]
+    assert ran == [*LINT, *FAST_CORE, ("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")]
     record = _run_record(repo)
     assert record["mode"] == "touched"
     assert record["deferred"] == [
         {"lane": task, "environment": env, "reason": "CI arbitrates"}
         for task, env in ALL_LANES
-        if (task, env) not in {("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")}
+        if (task, env) not in {*LINT, ("pyforge-a-test", "pyforge-a"), ("pyforge-a-gate", "pyforge-a")}
     ]
     assert [(e["task"], e["environment"]) for e in record["lanes"]] == ran
     assert len(record["selection"]["selected"]) == len(ALL_LANES)  # the CI selection is journaled as before
     captured = capsys.readouterr()
     assert (
-        "preflight: scope touched (PYFORGE_PREFLIGHT_SCOPE=touched): 7 lanes run, 7 deferred -- CI arbitrates"
+        "preflight: scope touched (PYFORGE_PREFLIGHT_SCOPE=touched): 9 lanes run, 5 deferred -- CI arbitrates"
         in captured.out
     )
     assert (
@@ -472,7 +480,7 @@ def test_a_touched_run_runs_the_cut_and_journals_what_it_deferred(
     for entry in record["deferred"]:
         assert f"preflight: deferred (CI arbitrates): {entry['lane']}@{entry['environment']}\n" in captured.out
     assert (
-        "running 7 lanes (2 of 9 and 5 fast-core detectors), 0 skipped by their workflow's own rules, 7 deferred to CI"
+        "running 9 lanes (4 of 9 and 5 fast-core detectors), 0 skipped by their workflow's own rules, 5 deferred to CI"
         in captured.err
     )
 
