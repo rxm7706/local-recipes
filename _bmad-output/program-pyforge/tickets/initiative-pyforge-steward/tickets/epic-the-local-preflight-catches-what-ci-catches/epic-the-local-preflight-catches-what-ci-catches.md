@@ -27,7 +27,7 @@ A commit carries no lint ruff can fix, a lint finding CI's `lint-types` would ma
 
 ## Requirements
 
-- STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint before each commit and run the lint, tests and installs CI runs. ← STEWRD-CAP-208
+- STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint in the working tree, stage nothing and stop the commit, and run what CI runs. ← STEWRD-CAP-208
 - STEWRD-CAP-208: Steward's local gates shall catch what CI catches, a commit hook fixing ruff's fixable lint and the full preflight testing what CI tests.
 
 ## Done when

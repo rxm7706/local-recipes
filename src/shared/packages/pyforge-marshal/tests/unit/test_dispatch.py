@@ -403,6 +403,78 @@ def test_surface_session_precondition_resyncs_stale_codegraph_then_clears_warn(t
     assert resync_calls == [(tmp_path, True)]
 
 
+def _advisory_rows() -> list[dict[str, object]]:
+    """The three machine-baseline rows (steward Story 168.2) as ``steward session check --json`` prints them while the
+    flag is on and a machine departs from the policy: ``ok`` false, ``advisory`` true, the exit code untouched."""
+    return [
+        {
+            "name": name,
+            "ok": False,
+            "detail": "1 departure",
+            "remedy": "fix by hand",
+            "advisory": True,
+            "items": ["Claude Code .claude/settings.local.json: Bash(pkill -f x)"],
+        }
+        for name in ("machine-allows", "machine-guards", "machine-only-denials")
+    ]
+
+
+def test_surface_session_precondition_resyncs_stale_codegraph_though_advisory_rows_are_non_ok(tmp_path: Path) -> None:
+    """Review finding (steward Story 168.2): an advisory row is ``ok`` false but never fails the check, so it must not
+    count as a second non-ok row and keep the stale-codegraph resync from firing."""
+    resync_calls: list[Path] = []
+
+    def index_builder(root: Path, *, stale: bool, process=None) -> str | None:
+        resync_calls.append(root)
+        return None
+
+    stale = json.loads(_steward_stale_codegraph_report_on_stderr().stderr)
+    stale["findings"].extend(_advisory_rows())
+    report = json.dumps(stale, indent=2)
+
+    class Proc:
+        def __init__(self) -> None:
+            self.checks = 0
+
+        def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
+            self.checks += 1
+            if self.checks == 1:
+                return ProcessResult(returncode=1, stdout="", stderr=report + "\n")
+            return ProcessResult(returncode=0, stdout="", stderr="")
+
+    proc = Proc()
+    finding = _surface_session_precondition_findings(process=proc, repo_root=tmp_path, index_builder=index_builder)
+    assert finding is None
+    assert proc.checks == 2
+    assert resync_calls == [tmp_path]
+
+
+def test_session_check_only_stale_codegraph_ignores_advisory_rows_and_needs_a_real_non_ok_row() -> None:
+    stale = json.loads(_steward_stale_codegraph_report_on_stderr().stderr)
+    assert dispatch_module._session_check_only_stale_codegraph(stale) is True
+    stale["findings"].extend(_advisory_rows())
+    assert dispatch_module._session_check_only_stale_codegraph(stale) is True
+    # An advisory row alone is no stale pair; a real third non-ok row still stops the resync.
+    assert dispatch_module._session_check_only_stale_codegraph({"findings": _advisory_rows()}) is False
+    stale["findings"].append({"name": "gh-auth", "ok": False, "detail": "not logged in"})
+    assert dispatch_module._session_check_only_stale_codegraph(stale) is False
+
+
+def test_surface_session_precondition_findings_does_not_list_advisory_rows_as_non_ok(tmp_path: Path) -> None:
+    """The MRS-DISP-049 detail names the rows that failed the check, not the advisory ones that only inform."""
+    report = json.loads(_steward_failing_report_on_stderr("gh-auth").stderr)
+    report["findings"].extend(_advisory_rows())
+
+    class Proc:
+        def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
+            return ProcessResult(returncode=1, stdout="", stderr=json.dumps(report, indent=2) + "\n")
+
+    finding = _surface_session_precondition_findings(process=Proc(), repo_root=tmp_path)
+    assert finding is not None
+    assert finding.message.endswith("non-ok findings: gh-auth")
+    assert "machine-" not in finding.message
+
+
 def test_surface_session_precondition_resync_failure_still_warns(tmp_path: Path) -> None:
     """Story 83.6 AC2: a failed resync leaves MRS-DISP-049 and never blocks."""
 

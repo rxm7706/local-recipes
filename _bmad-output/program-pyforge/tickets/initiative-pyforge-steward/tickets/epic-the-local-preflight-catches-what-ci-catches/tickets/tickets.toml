@@ -4,8 +4,8 @@
 id = 1
 type = "story"
 title = "lint is fixed at commit time and the preflight tests what CI tests"
-description = "A pre-commit hook formats and lint-fixes the staged Python files with their packages' own ruff configurations and restages them, refusing lint it cannot fix at its line; `pr-preflight` always runs the lint-types lanes, gains `--fix`, posts no receipt for a head without `origin/main`, gives herald's live-tree lane CI's install and variable, and warns on refs `origin` lacks"
-verify = "each new steward test, shown red against the unchanged code, passes; a staged file with fixable lint commits fixed and one with unfixable lint is refused at its line, from a worktree; steward's two suites, `lint-types`, `spec-surface-check`, `docs-currency-check` and `capability-ledger-check` exit 0"
+description = "A pre-commit hook formats and lint-fixes the staged Python files with their packages' own ruff configurations in the working tree, staging nothing and stopping the commit naming each file it changed, and refusing lint it cannot fix at its line; `pr-preflight` always runs the lint-types lanes, gains `--fix`, posts no receipt for a head without `origin/main`, gives herald's live-tree lane CI's install and variable, and warns on refs `origin` lacks"
+verify = "each new steward test, shown red against the unchanged code, passes; a staged file with fixable lint is fixed in the working tree with nothing staged and the commit stopped naming it, a partly staged file keeps its unstaged edit, and one with unfixable lint is refused at its line, from a worktree; steward's two suites, `lint-types`, `spec-surface-check`, `docs-currency-check` and `capability-ledger-check` exit 0"
 covers = ["STEWRD-REQ-75", "STEWRD-CAP-208"]
 after = []
 hitl = false

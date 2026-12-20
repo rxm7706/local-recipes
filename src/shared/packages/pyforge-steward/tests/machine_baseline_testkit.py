@@ -147,6 +147,34 @@ def _checkout(
     return root
 
 
+def _worktree(root: Path, parent: Path, name: str = "wt") -> Path:
+    """A real ``git worktree add`` of the fixture checkout, holding its own copy of the policy file."""
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@example.com",
+            "commit",
+            "--allow-empty",
+            "-qm",
+            "x",
+        ],
+        check=True,
+        capture_output=True,
+    )
+    worktree = parent / name
+    subprocess.run(
+        ["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(worktree)], check=True, capture_output=True
+    )
+    (worktree / "docs" / "governance").mkdir(parents=True)
+    (worktree / "docs" / "governance" / "machine-baseline.toml").write_text(_POLICY, encoding="utf-8")
+    return worktree
+
+
 def _trust(home: Path, root: Path, *, trusted: bool = True) -> None:
     _json(home / ".claude.json", {"projects": {str(root): {"hasTrustDialogAccepted": trusted}}})
 

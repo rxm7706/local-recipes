@@ -118,7 +118,7 @@ A file is tracked only when every harness that reads it has a live-verified MCP 
 
 | Row | Reports |
 | --- | --- |
-| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings, that permits a command the policy forbids: an allow of `git push origin main`, of `pkill` or of the retired `scripts/bmad-switch` |
+| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings (from a worktree also the main checkout's, where Claude Code keeps that file), that permits a command the policy forbids, whether written plainly or behind `sudo`, `git -C <dir>` or `gh api --method`: an allow of `git push origin main`, of `pkill` or of the retired `scripts/bmad-switch` |
 | `machine-guards` | each guard the machine lacks: the git hooks, a harness's folder trust for the checkout, a harness's own commit attribution switched off |
 | `machine-only-denials` | each denial the machine holds that the checked-in settings lack, as a candidate for the repository |
 
@@ -134,7 +134,7 @@ The checked-in `.claude/settings.json` switches the same attribution off for thi
 
 | Harness | What it loads | Level |
 |---|---|---|
-| Claude Code | the bare `@.agents/memory/MEMORY.md` line of `CLAUDE.md` | live-verified: every session lists the index among its project instructions |
+| Claude Code | the bare `@.agents/memory/MEMORY.md` line of `CLAUDE.md` | live-verified by hand: interactive sessions list the index among their project instructions; no probe run is recorded, so `DW-FU-19-1-3` keeps it unverified until one is |
 | Gemini CLI | the bare `@./.agents/memory/MEMORY.md` line of `GEMINI.md` | documented |
 | Antigravity | the `@[Team memory index](.agents/memory/MEMORY.md)` line of `GEMINI.md`; a bare `@path` there is only rewritten to a path reference, so it needs this include form | documented |
 | Cursor | `.cursor/rules/team-memory-index.mdc`, a rule with `alwaysApply: true` | documented |
@@ -148,7 +148,9 @@ The two rendered copies are generated, never edited. After a change to the index
 
 ## What a live run proved, per harness
 
-Until a session of a harness has been seen quoting what it loaded, its row above rests on the vendor's documentation. `python scripts/harness_live_probe.py` lists which harness binaries are installed and what a run is graded against, and starts no session. A run starts on the operator's explicit ask, one harness at a time: `python scripts/harness_live_probe.py --run <harness> --operator-ask "<the ask>"` asks one print-mode session, in a clean checkout of the branch under test, to quote before it reads any file the first and last lines of `AGENTS.md`, the team-memory index's first hub line, the invariants card's first clause and its MCP server names, then prints the record (binary version, date, each quoted line, what stays unverified); a harness without a scripted launch is run by hand and its transcript graded with `--grade`. A harness found not loading a surface is a finding to report, never something a workaround hides, and a harness profile gains a verification record only from a run that proved it.
+Until a session of a harness has been seen quoting what it loaded, its row above rests on the vendor's documentation. `python scripts/harness_live_probe.py` lists which harness binaries are installed, how each surface reaches each harness (`at start`, `after compact`, `told to read` or `n/a`) and what a run is graded against, and starts no session. A run starts on the operator's explicit ask, one harness at a time: `python scripts/harness_live_probe.py --run <harness> --operator-ask "<the ask>"` asks one print-mode session, in a clean checkout of the branch under test, to quote before it reads any file the first and last lines of `AGENTS.md`, the team-memory index's first hub line, the invariants card's first clause and the MCP server names the harness reads, then prints the record (binary version, date, the checkout's HEAD and whether its tree is clean, each quoted line with the level it earned, what stays unverified and what was not graded); a harness without a scripted launch is run by hand and its transcript graded with `--grade`.
+
+Two rules keep a grade honest. A quote counts as `shown` only when the session's structured stream (`--output-format stream-json`) holds no tool call before the answer, because a print-mode session can read a file and then quote it; Claude Code's launch also disallows its read, search, shell, edit and web tools, while Cursor's and Antigravity's launches have no flag that disables theirs, so the stream is the only check. A session that made a tool call, and a plain transcript that cannot exclude one (no structured-output reader is recorded for Codex, Gemini CLI, Copilot or Devin), grades `quoted`, which stays unverified. And a surface the harness does not load at session start is reported apart from `not shown`, which alone is a finding: the invariants card reaches Claude Code only after a compaction, which a fresh session never reaches; Codex is only told to read the index and has no card surface; and a harness reads an MCP server only when the manifest lists it for a target that harness reads and, for a per-clone file such as `.mcp.json`, that file is rendered in the clone (`python scripts/mcp_manifest.py --write-local`). A transcript with no label at all, such as a trust refusal that exits 0, makes the probe exit 2, because it says nothing about what loaded. A harness found not loading a surface is a finding to report, never something a workaround hides, and a harness profile gains a verification record only from a run that proved it.
 
 | Harness | Binary on 2026-12-19 | Level a run proved | Run date |
 |---|---|---|---|

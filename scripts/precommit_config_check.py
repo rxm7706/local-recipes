@@ -14,8 +14,9 @@ operator's ruling of 2026-11-27; the fourth by Story 169.1, STEWRD-CAP-208):
   config under ``src/platform/deploy/nic/`` (the ``steward keys audit --secrets``
   pattern table)
 * ``ruff-fix-staged`` -- runs ``ruff check --fix`` and ``ruff format`` on the staged
-  Python files ``lint-types`` lints, each with its own package's config, stages
-  the fixes and refuses lint ruff cannot fix (steward Story 169.1, STEWRD-CAP-208)
+  Python files ``lint-types`` lints, each with its own package's config, in the
+  working tree (it stages nothing: a changed file stops the commit, as does lint
+  ruff cannot fix; steward Story 169.1, STEWRD-CAP-208, operator ruling (fe))
 
 ``steward setup`` / ``initrepo`` install the file through their existing
 hooks step; this check is what keeps the file from silently disappearing.

@@ -193,6 +193,30 @@ def test_a_dry_run_runs_no_step_writes_nothing_and_says_what_it_would_do(
             == "Claude Code: would switch attribution off in ~/.claude/settings.json"
         )
         assert "attribution (Claude Code)" not in str(steps["baseline-guards"]["detail"])
+        # The git hooks are the ``hooks`` step's: the dry run says it would install them, so it must not also list
+        # them as a guard setup does not install (the 2026-12-20 review reproduced both lines).
+        assert "git hooks" not in str(steps["baseline-guards"]["detail"])
+
+
+def test_a_dry_run_lists_the_git_hooks_guard_when_there_is_no_hook_config_to_install_them_from(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    baseline_flag: Callable[[bool], None],
+    fake_steps: list[str],
+) -> None:
+    baseline_flag(True)
+    root, home = _setup_checkout(tmp_path), tmp_path / "home"
+    (root / ".pre-commit-config.yaml").unlink()
+    _dirty_home(home, root)
+    monkeypatch.setenv("HOME", str(home))
+
+    code = main(["setup", "--dest", str(root), "--dry-run", "--json"])
+    steps = _steps(json.loads(capsys.readouterr().out))
+
+    assert code == EXIT_OK and fake_steps == []
+    assert "would skip" in str(steps["hooks"]["detail"])
+    assert "git hooks: " in str(steps["baseline-guards"]["detail"])
 
 
 def test_a_dry_run_of_a_clone_that_does_not_exist_says_it_would_clone_it(

@@ -36,9 +36,23 @@ def test_every_policy_bullet_has_one_row_and_every_enforcer_exists() -> None:
     assert fails == [], "\n".join(fails)
 
 
+def _policy_bullet_count(root: Path) -> int:
+    """The ``- `` lines between ``## Policy`` and the next ``## `` heading of the live AGENTS.md, counted afresh here
+    so the source's own reading is judged against another, never against a floor typed into this test."""
+    count, inside = 0, False
+    for line in (root / "AGENTS.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == "## Policy"
+        elif inside and line.startswith("- "):
+            count += 1
+    return count
+
+
 def test_the_source_read_the_policy_section() -> None:
-    findings = policy_enforcers.gather(_require_repo_root())
+    root = _require_repo_root()
+
+    findings = policy_enforcers.gather(root)
 
     summary = [f for f in findings if f.check == "policy-enforcers"][0]
-    assert summary.evidence["bullets"] >= 16
+    assert summary.evidence["bullets"] == _policy_bullet_count(root) > 0
     assert summary.evidence["bullets"] == summary.evidence["rows"]

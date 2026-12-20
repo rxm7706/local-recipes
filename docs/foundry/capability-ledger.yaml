@@ -1271,8 +1271,9 @@ capabilities:
     station: pyforge-doctor
     heading: Doctor shall fail an AGENTS.md Policy line that its enforcer map gives no hook row, detector, test or prose-only reason
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: B-only
-    note: never built; doctor Story 86.3 (ready-for-dev, minted 2026-12-19 on operator rulings (ek) to (eu)) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: "built and reviewed 2026-12-20 by doctor Story 86.3 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
   - id: DOCTOR-CAP-113
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -4877,8 +4878,9 @@ capabilities:
     station: pyforge-scribe
     heading: Team memory shall live under a neutral path that no single harness owns, with every import, test and harness copy pointing there
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-    mode: B-only
-    note: never built; scribe Story 46.5 (ready-for-dev, minted 2026-12-19 on operator rulings (ek) to (eu)) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: "built and reviewed 2026-12-20 by scribe Story 46.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -6543,8 +6545,9 @@ capabilities:
     station: pyforge-steward
     heading: 'Steward shall compare each machine''s harness settings with the repo''s policy and install its baseline: git hooks, folder trust, attribution off'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: never built; steward Story 168.2 (ready-for-dev, minted 2026-12-19 on operator rulings (ek) to (eu)) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: "built and reviewed 2026-12-20 by steward Story 168.2 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
   - id: STEWRD-CAP-204
     spec: pyforge-steward
     station: pyforge-steward
@@ -6566,8 +6569,9 @@ capabilities:
     station: pyforge-steward
     heading: Steward shall keep the session guard, cross-tool scripts and hooks under neutral paths outside `.claude/`, every harness configuration pointing there
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: never built; steward Story 168.5 (ready-for-dev, minted 2026-12-19 on operator rulings (ek) to (eu)) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: "built and reviewed 2026-12-20 by steward Story 168.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
   - id: STEWRD-CAP-207
     spec: pyforge-steward
     station: pyforge-steward
@@ -6580,8 +6584,9 @@ capabilities:
     station: pyforge-steward
     heading: Steward's local gates shall catch what CI catches, a commit hook fixing ruff's fixable lint and the full preflight testing what CI tests
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: never built; steward Story 169.1 (minted 2026-12-20 from the steward Dream's entry of that day) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: "built and reviewed 2026-12-20 by steward Story 169.1 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

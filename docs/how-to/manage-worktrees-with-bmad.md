@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - scripts/worktree_sweep.py
   - scripts/bmad_resolve_config.py
-verified: 2026-12-18
+verified: 2026-12-20
 ---
 
 # How to Manage Worktrees with BMAD

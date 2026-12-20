@@ -127,7 +127,7 @@ host_integration:
 
 # Migration / install behavior on bootstrap.
 install_behavior:
-  - "Create .claude/scripts/conda-forge-expert/ wrapper layer (~22 thin subprocess wrappers)"
+  - "Create .agents/scripts/conda-forge-expert/ wrapper layer (one thin subprocess wrapper per canonical script)"
   - "Optionally copy .agents/mcp/conda_forge_server.py if MCP exposure requested"
   - "Optionally append pixi tasks block to host pixi.toml (idempotent — skip if already present)"
   - "Print install summary including which optional tools are missing"

@@ -139,11 +139,12 @@ DOCS_SITE_TASKS = frozenset(
 # tests/meta/test_preflight_alone_tail_tasks.py holds each named task to a command with a serial tail.
 ALONE_TAIL_TASKS = frozenset({"pyforge-doctor-live-test"})
 
-# Story 169.1 (STEWRD-CAP-208): CI runs lint-types.yml on every pull request, so the lanes of the `lint-types` closure
-# (`preflight_ci.lint_types_tasks`), in every environment pr-preflight-lanes names one, are never skipped by path: a
-# full run selects them whatever the workflow's `changes` job says, and a touched run keeps them whatever the diff
-# touches. A CI pause still holds one.
-LINT_ALWAYS_REASON = "lint and types: never skipped by path (CI runs lint-types.yml on every pull request)"
+# Story 169.1 (STEWRD-CAP-208): lint-types.yml reports on every pull request, but its `changes` job can still skip the
+# lint job when no listed path changed; the merge CI tests can touch what the branch tip does not, and ruff and mypy are
+# cheap. So the lanes of the `lint-types` closure (`preflight_ci.lint_types_tasks`), in every environment
+# pr-preflight-lanes names one, are never skipped by path: a full run selects them whatever the workflow's `changes` job
+# says, and a touched run keeps them whatever the diff touches (stricter than CI by design). A CI pause still holds one.
+LINT_ALWAYS_REASON = "lint and types: never skipped by path (stricter than CI's `changes` job, which can skip the job)"
 
 
 @dataclass(frozen=True)
@@ -167,7 +168,8 @@ CI_LANE_SETUP: dict[tuple[str, str], CiLaneSetup] = {
     ),
 }
 
-#: Story 169.1: the commit hook's script, which `--fix` runs on the branch's changed Python files with `--no-stage`.
+#: Story 169.1: the commit hook's script, which `--fix` runs on the branch's changed Python files (the hook stages
+#: nothing, operator ruling (fe), so a changed file is only named).
 RUFF_FIX_SCRIPT = Path("scripts") / "precommit_ruff_fix.py"
 _PYTHON_SUFFIXES = (".py", ".pyi")
 PART_WHOLE = "whole"
@@ -971,9 +973,10 @@ def never_skipped_by_path(selection: preflight_ci.Selection, pixi_data: dict[str
     """``selection`` with every lane of the ``lint-types`` closure selected (Story 169.1, STEWRD-CAP-208).
 
     ``preflight_ci.select_lanes`` reads ``lint-types.yml`` as CI does, and that workflow's ``changes`` job runs the lint
-    job only when the diff touches its path list; CI reports the workflow on every pull request, and the merge commit it
-    tests can touch what the branch tip does not. So the run never skips a lint lane by path: an unselected one is
-    selected, its reason :data:`LINT_ALWAYS_REASON`. Every other verdict is returned as it is.
+    job only when the diff touches its path list; the workflow reports on every pull request, but that job can be skipped,
+    and the merge commit CI tests can touch what the branch tip does not. So the run is stricter than CI by design and
+    never skips a lint lane by path: an unselected one is selected, its reason :data:`LINT_ALWAYS_REASON`. Every other
+    verdict is returned as it is.
     """
     lint = preflight_ci.lint_types_tasks(pixi_data)
     verdicts = tuple(
@@ -1021,15 +1024,22 @@ def with_ci_lane_setup(
 
 def _print_parity_warnings(repo_root: Path, scope: str, base: str) -> None:
     """Story 169.1: say before any lane starts what makes this run's verdict differ from CI's. A full run on a head
-    that does not contain ``origin/<base>`` earns no receipt (``preflight_receipt.after_run``), since CI tests the
-    pull request's merge; and branches or tags ``origin`` lacks are seen here by history-reading checks, never in
-    CI's checkout. Both lines are warnings: neither changes what runs or the exit code."""
-    if scope == SCOPE_FULL and preflight_ci.head_contains_base(repo_root, base) is False:
-        print(
-            f"preflight: WARN HEAD does not contain origin/{base}, and CI tests the pull request's merge into {base}: "
-            f"a green run posts no receipt; merge it first (git fetch origin {base} && git merge origin/{base})",
-            file=sys.stderr,
-        )
+    that does not contain ``origin/<base>`` (the tip ``origin`` serves now) earns no receipt
+    (``preflight_receipt.after_run``), since CI tests the pull request's merge; when ``origin`` cannot be read the
+    local ref stands in, and the run says so. Branches or tags ``origin`` lacks are seen here by history-reading
+    checks, never in CI's checkout. Each line is a warning: none changes what runs or the exit code."""
+    if scope == SCOPE_FULL:
+        containment = preflight_ci.head_contains_base(repo_root, base)
+        note = containment.note(base)
+        if note is not None:
+            print(f"preflight: WARN {note}", file=sys.stderr)
+        if containment.contained is False:
+            print(
+                f"preflight: WARN HEAD does not contain origin/{base}, and CI tests the pull request's merge into "
+                f"{base}: a green run posts no receipt; merge it first (git fetch origin {base} && git merge "
+                f"origin/{base})",
+                file=sys.stderr,
+            )
     refs = preflight_ci.local_only_refs(repo_root)
     if refs:
         what = "local branches or tags are" if len(refs) > 1 else "local branch or tag is"
@@ -1062,7 +1072,7 @@ def branch_python_files(repo_root: Path, base: str) -> list[str]:
 
 
 def run_fix(repo_root: Path) -> int:
-    """``--fix`` (Story 169.1): run the commit hook's fixes (:data:`RUFF_FIX_SCRIPT`, ``--no-stage``) on the branch's
+    """``--fix`` (Story 169.1): run the commit hook's fixes (:data:`RUFF_FIX_SCRIPT`, which stages nothing) on the branch's
     changed Python files, and stop. A commit that exists cannot be fixed in place, so a file the fixes changed is
     named and the exit is 1, for the author to review and commit; 0 when nothing changed; 2 when it cannot run. No
     lane starts and nothing is staged."""
@@ -1087,7 +1097,7 @@ def run_fix(repo_root: Path) -> int:
             f"preflight --fix: nothing to fix: the branch changes no Python file against origin/{base}", file=sys.stderr
         )
         return EXIT_OK
-    argv = [sys.executable, str(repo_root / RUFF_FIX_SCRIPT), "--no-stage", "--root", str(repo_root), *files]
+    argv = [sys.executable, str(repo_root / RUFF_FIX_SCRIPT), "--root", str(repo_root), *files]
     done = subprocess.run(argv, cwd=repo_root, capture_output=True, text=True, check=False)
     sys.stdout.write(done.stdout)
     sys.stderr.write(done.stderr)

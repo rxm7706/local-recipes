@@ -7,6 +7,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/id_mint_collision.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/policy_enforcers.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - docs/reference/judgement-vocabulary.md
   - docs/governance/guild-roster.json
@@ -79,10 +80,14 @@ ruling 2026-12-19 (ek), principle P2). It reads each bullet of `AGENTS.md`'s `##
 `docs/governance/policy-enforcers.toml`, which has one row per bullet keyed by the bullet's own text. A row names the
 enforcers that hold the bullet (a `hook` by its `session_denials` id in `docs/governance/guild-roster.json`, a
 `detector` by the name `scripts/detectors.py` registers, a `test` by `<file>::<function>`) or says in `prose_only`, with
-its reason, that none does; a `gap` note says what the bullet claims that the enforcers do not cover. It fails a bullet
-with no row, a row whose bullet `AGENTS.md` no longer holds (a reworded bullet moves its row with it), an enforcer that
-does not exist, and a row that breaks the schema. A tree with no Policy bullet is `policy-enforcers-unevaluable`, a
-warning. Run it through its task, `policy-enforcers-check`; it exits `2` on a failure.
+its reason, that none does; a `gap` note says what the bullet claims that the enforcers do not cover. A `detector` must
+run at the merge bar: a `scripts/*_check.py` that declares `scope: runtime`, a source whose registered scope is not
+`repo` and a source in `_ADVISORY_SOURCES` fail, because `detectors-ci` runs `repo` scope and counts an advisory
+source's FAIL without failing the run. It fails a bullet with no row, a row whose bullet `AGENTS.md` no longer holds (a
+reworded bullet moves its row with it), an enforcer that does not exist or does not hold, a row that breaks the schema,
+and an `AGENTS.md` with no `- ` bullet under `## Policy` (`policy-section-missing`: the heading renamed or the bullets
+restyled). A tree with no readable `AGENTS.md` is `policy-enforcers-unevaluable`, a warning. Run it through its task,
+`policy-enforcers-check`; it exits `2` on a failure.
 
 `--jobs N` runs up to N script detectors at once (`auto` is the logical CPU count; the default is 1). Results keep the registry's order either way.
 

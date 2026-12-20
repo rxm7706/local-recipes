@@ -446,9 +446,11 @@ def test_a_project_record_is_judged_by_its_description_alone(tmp_path: Path) -> 
     assert _findings(memory) == []
 
 
-def test_an_archived_record_is_never_read(tmp_path: Path) -> None:
+@pytest.mark.parametrize("former_home", [".claude", ".agents"])
+def test_an_archived_record_is_never_read(tmp_path: Path, former_home: str) -> None:
+    """``.claude`` is the folder before scribe Story 46.5, ``.agents`` the prune destination since."""
     memory = _plant_clean_tree(tmp_path)
-    archive = tmp_path / "archive" / ".claude" / "memory" / "feedback"
+    archive = tmp_path / "archive" / former_home / "memory" / "feedback"
     archive.mkdir(parents=True)
     (archive / "old.md").write_text(_record("feedback", "old", description="Render each SPEC.md"), encoding="utf-8")
     assert _findings(memory) == []

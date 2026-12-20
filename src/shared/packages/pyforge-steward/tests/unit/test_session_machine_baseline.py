@@ -244,3 +244,31 @@ def test_the_check_reads_the_checkout_it_is_pointed_at_not_the_one_it_runs_in(
     findings = {f.name: f for f in gather_session_findings(root=root)}
 
     assert findings["machine-guards"].ok is True
+
+
+def _real_reader() -> bool:
+    """The real flag read, past the suite's autouse stub of ``baseline_enabled`` (it defaults the flag off)."""
+    from pyforge.core.flags import read_boolean
+
+    from pyforge.steward.machine_baseline import FLAG_KEY
+
+    return read_boolean(FLAG_KEY, default=False)
+
+
+def test_a_flagd_tree_with_the_key_on_turns_the_rows_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The real reader, not the stub: ``pyforge.steward.machine_baseline`` at ``"on"`` reads on (the flag gate's
+    two-state proof for Story 168.2, with the test below)."""
+    from pyforge.testing_kit import flagd_tree
+
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, {"pyforge.steward.machine_baseline": "on"})))
+
+    assert _real_reader() is True
+
+
+def test_a_flagd_tree_with_the_key_off_turns_the_rows_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``pyforge.steward.machine_baseline`` at ``"off"`` reads off."""
+    from pyforge.testing_kit import flagd_tree
+
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, {"pyforge.steward.machine_baseline": "off"})))
+
+    assert _real_reader() is False

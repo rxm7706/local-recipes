@@ -3,7 +3,7 @@ title: "46.5: team memory moves to a neutral home"
 type: chore
 ticket: 5
 created: '2026-12-19'
-status: built
+status: done
 story: 46-5-team-memory-moves-to-a-neutral-home
 spec: spec-pyforge-scribe
 difficulty: 'hard'

@@ -132,5 +132,4 @@ scripts/cap_citation_check.py        # steward Story 165.13: the repo detector t
 scripts/bmad_v7_cutover.py           # steward Story 165.9 (STEWRD-CAP-199): the cutover's Deps check and the Tier-3 copy, verify and restore outside every checkout; a one-shot tool of the merge and the way back
 .agents/memory/**        # team memory's neutral home (scribe Story 46.5), moved from .claude/memory/ under .claude/**; the same allowlisting, at the new path
 .agents/hooks/**         # the session guard's neutral home (steward Story 168.5), moved from .claude/hooks/ under .claude/**
-.agents/scripts/**       # the conda-forge-expert command-line wrappers' neutral home (steward Story 168.5), moved from under .claude/**
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface

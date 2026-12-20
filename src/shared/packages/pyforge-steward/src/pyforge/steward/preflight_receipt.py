@@ -369,19 +369,25 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
             return None
         if last.get("tree") is None or last.get("base", preflight_ci.BASE_BRANCH) != base:
             return None
-        # Story 169.1 (STEWRD-CAP-208): CI tests the pull request's merge into its base, so a head without the base's
-        # tip earns no receipt; the run's verdict, and its exit code, stay the preflight's own.
-        contained = preflight_ci.head_contains_base(repo_root, base)
-        if contained is not True:
+        # Story 169.1 (STEWRD-CAP-208): CI tests the pull request's merge into its base as the base stands now, so a head
+        # without the tip origin serves earns no receipt (a local ref a fetch has not moved is not that tip; it stands in
+        # only when origin cannot be read, and the line says so); the run's verdict, and its exit code, stay its own.
+        containment = preflight_ci.head_contains_base(repo_root, base)
+        note = containment.note(base)
+        if containment.contained is not True:
             why = (
                 f"HEAD does not contain origin/{base}, and CI tests the pull request's merge into {base}: merge it "
                 f"first (git fetch origin {base} && git merge origin/{base}), then run the full preflight again"
-                if contained is False
-                else f"{preflight_ci.base_ref(base)} does not resolve, so whether HEAD contains it cannot be told: "
+                if containment.contained is False
+                else f"whether HEAD contains origin/{base} cannot be told ({containment.why or 'git could not say'}): "
                 f"fetch it (git fetch origin {base}), then run the full preflight again"
             )
             print(f"preflight: {context} receipt for {head[:12]}: not posted, {why}", file=sys.stderr)
+            if note is not None:
+                print(f"preflight: {note}", file=sys.stderr)
             return None
+        if note is not None:
+            print(f"preflight: {note}", file=sys.stderr)
         lanes_run = last.get("lanes") or last.get("lanes_covered") or []
         # Story 157.2 (ruling D35): no receipt unless the run proved the branch's fixed rows -- the lane green in the
         # journal, and its report, under the run's id (or the reused run's), outside the scratch.
