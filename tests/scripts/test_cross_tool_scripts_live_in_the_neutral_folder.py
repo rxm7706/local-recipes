@@ -85,11 +85,7 @@ def test_no_workflow_filters_the_old_wrapper_folder() -> None:
 
 @pytest.mark.skipif(not GUARD_MOVED, reason=GUARD_PENDING)
 def test_the_claude_folder_holds_no_guard_wrapper_or_server() -> None:
-    kept = [
-        path
-        for path in _tracked(".claude")
-        if not path.startswith((".claude/skills/", ".claude/memory/", ".claude/docs/"))
-    ]
+    kept = _tracked(".claude")
     assert OLD_GUARD not in kept
     assert [path for path in kept if path.startswith((".claude/scripts/", ".claude/tools/"))] == []
     assert [path for path in kept if path.startswith(".claude/hooks/")] == [".claude/hooks/session-start.sh"]
