@@ -1,17 +1,19 @@
 """Steward Story 168.5 (STEWRD-CAP-206): the cross-tool scripts and the session guard live in ``.agents/``, not ``.claude/``.
 
 The 64 conda-forge-expert command-line wrappers every harness calls moved from ``.claude/scripts/conda-forge-expert/`` to
-``.agents/scripts/conda-forge-expert/`` (the first half; it holds on the branch). The session guard moved from
-``.claude/hooks/pre-shell.py`` to ``.agents/hooks/pre-shell.py`` by the operator's patch, because the session hook denies any
-session edit to the guard and to the files that register it (the second half; it skips until the patch has moved the guard,
-then holds each harness's registration to the new path). Both halves read tracked paths and file text; nothing is imported or
-changed.
+``.agents/scripts/conda-forge-expert/`` (the first half), and the session guard from ``.claude/hooks/pre-shell.py`` to
+``.agents/hooks/pre-shell.py`` (the second half; the operator's patch landed it, so no case skips). The second half holds
+each harness's registration to the new path by the ``command`` of every guard hook, resolved against the folder the harness
+runs it from: a typo in one command, or in one matcher's entry, fails here, whatever else the file still names. Both halves
+read tracked paths and file text; nothing is imported or changed.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
+import shlex
 import subprocess
 import tomllib
 from pathlib import Path
@@ -23,9 +25,13 @@ WRAPPERS = ".agents/scripts/conda-forge-expert/"
 OLD_WRAPPERS = ".claude/scripts"
 GUARD = ".agents/hooks/pre-shell.py"
 OLD_GUARD = ".claude/hooks/pre-shell.py"
-GUARD_MOVED = (REPO / GUARD).is_file()
-GUARD_PENDING = "the operator's patch has not yet moved the session guard to .agents/hooks/ (Story 168.5)"
-REGISTRATIONS = (".claude/settings.json", ".cursor/hooks.json", ".agents/hooks.json")
+#: Each harness's registration: the events that run the guard, how many guard commands they hold, and the folder the
+#: harness runs a command from (Antigravity runs from ``.agents/``, hence its ``../.agents/hooks/pre-shell.py``).
+REGISTRATIONS = {
+    ".claude/settings.json": (("PreToolUse",), 3, "."),  # the Bash, Edit|Write|NotebookEdit and mcp__.* matchers
+    ".cursor/hooks.json": (("beforeShellExecution", "preToolUse"), 2, "."),
+    ".agents/hooks.json": (("PreToolUse",), 1, ".agents"),
+}
 WRAPPER_PATH = re.compile(r"\.agents/scripts/conda-forge-expert/[A-Za-z0-9_.\-]+")
 
 
@@ -83,7 +89,6 @@ def test_no_workflow_filters_the_old_wrapper_folder() -> None:
     assert offenders == []
 
 
-@pytest.mark.skipif(not GUARD_MOVED, reason=GUARD_PENDING)
 def test_the_claude_folder_holds_no_guard_wrapper_or_server() -> None:
     kept = _tracked(".claude")
     assert OLD_GUARD not in kept
@@ -91,10 +96,37 @@ def test_the_claude_folder_holds_no_guard_wrapper_or_server() -> None:
     assert [path for path in kept if path.startswith(".claude/hooks/")] == [".claude/hooks/session-start.sh"]
 
 
-@pytest.mark.skipif(not GUARD_MOVED, reason=GUARD_PENDING)
+def _commands(node: object) -> list[str]:
+    """Every ``command`` string at or under ``node``."""
+    if isinstance(node, dict):
+        found = [node["command"]] if isinstance(node.get("command"), str) else []
+        return found + [command for value in node.values() for command in _commands(value)]
+    if isinstance(node, list):
+        return [command for item in node for command in _commands(item)]
+    return []
+
+
+def _under(node: object, event: str) -> list[object]:
+    """What each ``event`` key holds, wherever it sits (Antigravity nests its events under a group name)."""
+    if isinstance(node, dict):
+        return [node[event]] if event in node else [found for value in node.values() for found in _under(value, event)]
+    return []
+
+
+def _script_of(command: str, run_from: str) -> Path:
+    """The script a ``python3 <script>`` hook command runs, resolved from the folder its harness runs it in."""
+    words = shlex.split(command.replace("$CLAUDE_PROJECT_DIR", str(REPO)))
+    assert words[0] == "python3" and len(words) == 2, command
+    return Path(os.path.normpath((REPO / run_from / words[1])))
+
+
 @pytest.mark.parametrize("registration", REGISTRATIONS)
 def test_each_harness_registers_the_guard_at_the_neutral_path(registration: str) -> None:
+    events, count, run_from = REGISTRATIONS[registration]
     text = (REPO / registration).read_text(encoding="utf-8")
-    json.loads(text)
-    assert GUARD in text
+    registered = json.loads(text)
+    commands = [command for event in events for command in _commands(_under(registered, event))]
+    assert len(commands) == count, (registration, commands)
+    assert [str(_script_of(command, run_from)) for command in commands] == [str(REPO / GUARD)] * count, commands
+    assert (REPO / GUARD).is_file()
     assert OLD_GUARD not in text
