@@ -3,7 +3,7 @@ title: "169.1: lint is fixed at commit time and the preflight tests what CI test
 type: feature
 ticket: 1
 created: '2026-12-20'
-status: built
+status: done
 story: 169-1-lint-is-fixed-at-commit-time-and-the-preflight-tests-what-ci
 spec: spec-pyforge-steward
 difficulty: 'medium'

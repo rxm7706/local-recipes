@@ -3,7 +3,7 @@ title: "168.5: the session guard and the cross-tool scripts leave the Claude fol
 type: chore
 ticket: 5
 created: '2026-12-19'
-status: built
+status: done
 story: 168-5-the-session-guard-and-the-cross-tool-scripts-leave
 spec: spec-pyforge-steward
 difficulty: 'hard'

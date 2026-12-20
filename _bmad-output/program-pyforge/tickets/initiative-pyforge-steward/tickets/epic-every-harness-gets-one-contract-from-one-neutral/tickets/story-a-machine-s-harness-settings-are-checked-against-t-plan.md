@@ -3,7 +3,7 @@ title: "168.2: a machine's harness settings are checked against the repo's polic
 type: feature
 ticket: 2
 created: '2026-12-19'
-status: in-review
+status: done
 story: 168-2-a-machine-s-harness-settings-are-checked-against-the-repo
 spec: spec-pyforge-steward
 difficulty: 'medium'

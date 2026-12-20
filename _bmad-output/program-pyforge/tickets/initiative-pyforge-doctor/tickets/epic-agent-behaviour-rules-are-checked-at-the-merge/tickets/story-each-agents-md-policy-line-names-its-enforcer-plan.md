@@ -3,7 +3,7 @@ title: "86.3: each AGENTS.md Policy line names its enforcer"
 type: feature
 ticket: 3
 created: '2026-12-19'
-status: built
+status: done
 story: 86-3-each-agents-md-policy-line-names-its-enforcer
 spec: spec-pyforge-doctor
 difficulty: 'medium'
