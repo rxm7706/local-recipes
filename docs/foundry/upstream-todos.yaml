@@ -167,7 +167,11 @@ items:
     evidence:
       - codegraph 1.6.7 package.json engines.node is ">=20.0.0 <25.0.0"
       - the codegraph feedstock recipe skips nodejs >=25 for a V8 crash (its pull request 6)
-      - https://github.com/colbymchenry/codegraph/issues/81 (the crash; closed 2026-04-12, the engines cap stays)
+      - https://github.com/colbymchenry/codegraph/issues/81 (the crash, a V8 bug; closed 2026-04-12 with no lift of the block)
+      - codegraph 1.6.7 and its main branch still exit on nodejs >=25, though each launch now avoids the crash with --liftoff-only
+      - codegraph pull requests 3236 (allow nodejs 26, keep 25 blocked) and 3197 (drop the block) are open on 2026-12-21
+      - 1.6.7 on nodejs 26.15.1 with CODEGRAPH_ALLOW_UNSAFE_NODE=1 indexed 354 TypeScript files on linux-64 without a crash (2026-12-21)
+      - after a codegraph release that allows nodejs 26, the feedstock's skip has to be lifted too
     target:
       tracker: github
       repo: colbymchenry/codegraph
