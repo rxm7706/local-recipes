@@ -6,7 +6,7 @@ sources:
   - archive/docs/specs
   - docs/reference/library-llms-full.md
   - scripts/llms_full_check.py
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 # Agent instruction notes

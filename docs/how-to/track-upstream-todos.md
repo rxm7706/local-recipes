@@ -3,7 +3,7 @@ sources:
   - docs/foundry/upstream-todos.yaml
   - scripts/upstream_todos_check.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-upstream-to-dos-are-tracked-in-the-repo-and-only-plan.md
-verified: 2026-12-19
+verified: 2026-12-21
 ---
 
 # How to Track Upstream To-Dos
@@ -15,6 +15,16 @@ PyForge records upstream work **in this repository only**. Agents may propose it
 - **Registry:** `docs/foundry/upstream-todos.yaml` — one `items[]` entry per upstream gap or session finding.
 - **Drafts:** `docs/foundry/upstream-drafts/<id>.md` — five sections (`## Title` … `## What resolution unblocks here`) ready to paste into GitHub.
 
+Every item says who has to act, in `fix_kind`:
+
+| `fix_kind` | What clears the item |
+|---|---|
+| `source` | The project itself releases a change; conda-forge then packages it |
+| `feedstock` | conda-forge rebuilds or corrects its package; the project needs no change |
+| `ours` | Our own act, such as closing a pull request the operator opened |
+
+When both would work, name the one that has to come first. A cap that conda-forge copies from the project is `source`.
+
 Run the check:
 
 ```bash
@@ -22,6 +32,14 @@ pixi run -e pyforge-guild upstream-todos-check
 ```
 
 It also runs under `detectors-ci` as repo-scope detector `upstream_todos_check`.
+
+## Never link to conda-forge
+
+GitHub shows a link back to this repository on every issue or pull request that one of ours mentions. The operator does
+not want those on conda-forge (ruling of 2026-12-21), so name a feedstock or staged-recipes item in plain words, such as
+"marp-cli feedstock, pull request 23". Never write its URL or the `owner/repo` form with a number, in the registry, a
+draft, a commit message, or a pull request or issue here. `filed` and `tracking` need an `issue_url`, so a conda-forge
+item stays `proposed` or `drafted` and its `evidence` carries its progress.
 
 ## File an item (operator)
 
@@ -35,6 +53,28 @@ It also runs under `detectors-ci` as repo-scope detector `upstream_todos_check`.
 - **Tracking:** operator sets `state: tracking` with a valid `issue_url`. Agents may refresh `observed` with read-only `gh issue view` / `gh pr view` GETs only.
 - **Resolved:** operator sets `state: resolved` with `local_follow_up` (`done: …` or a story key) after upstream fixed the problem and local follow-up landed.
 - **Retire:** operator sets `state: retired` with a `reason` when the item no longer applies.
+
+## The nodejs 26 blocker list
+
+The estate stays on nodejs 24 until the packages that hold it move. Each blocker is one registry item with
+`source: finding:nodejs-26-lts`; its `evidence` says what holds it and its `target` names who can clear it. List them:
+
+```bash
+grep -B2 'source: finding:nodejs-26-lts' docs/foundry/upstream-todos.yaml
+```
+
+Re-check the list at each [estate refresh](refresh-the-estate.md), and when an item's upstream moves:
+
+1. Copy `pixi.toml`, `pixi.lock` and the path packages under `src/` to a scratch folder outside the repository.
+2. There, set `nodejs = "26.*"` under `[feature.node.dependencies]` and run `pixi lock --dry-run` with the pixi version
+   `requires-pixi` names. Nothing is written.
+3. The solver stops at the first conflict. Match it to an item, remove that package from the scratch `pixi.toml` and
+   solve again, until it solves. What you removed is the current list.
+4. Add an item for a new blocker as `state: proposed`. When a listed one no longer blocks, tell the operator, who
+   resolves or retires it.
+
+When no item is open, move the `nodejs` line in `pixi.toml` and the exact row in `docs/governance/pin-policy.yaml`
+together, then re-lock; `target-version-check` names every other place that carries the version.
 
 ## When the check names an uncovered upstream row
 

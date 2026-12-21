@@ -14,7 +14,7 @@ import pytest
 from tests.policy import readers
 
 TOOLBAR = "django-debug-toolbar"
-TOOLBAR_SPEC = ">=8.0.0"
+TOOLBAR_SPEC = ">=9.0.0"
 DEV_FEATURE = "platform-dev"
 IMAGE_FEATURE = "python-agent-platform"
 

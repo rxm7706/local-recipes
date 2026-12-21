@@ -465,38 +465,38 @@ Station APIs live at ``/stations/<name>/api/v<N>/`` (not bare ``/api/v1``). Exam
 
 ## Pixi environment matrix (measured)
 
-<!-- pixi-env-matrix:begin lock-sha256=2c0a75e380baa69d -->
+<!-- pixi-env-matrix:begin lock-sha256=50d9ff71153ca35f -->
 
 Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate with ``python scripts/pixi_env_matrix.py --update --dream docs/dreams/pyforge-unifying-strategy.md`` after lock changes.
 
 | Environment | Python | Conda records | Platforms |
 |---|---|---:|---|
-| ``bmad-suite-full`` | ``3.14.*`` | 91 | ``linux-64`` |
+| ``bmad-suite-full`` | ``3.14.*`` | 65 | ``linux-64`` |
 | ``bmad-ui`` | ``3.14.*`` | 46 | ``linux-64`` |
 | ``build`` | ``3.14.*`` | 250 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``cfe`` | ``3.14.*`` | 488 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``cfe`` | ``3.14.*`` | 483 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``dbgpt-sidecar`` | ``3.14.*`` | 406 | ``linux-64`` |
-| ``default`` | ``3.14.*`` | 316 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``default`` | ``3.14.*`` | 310 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``detectors`` | ``3.14.*`` | 78 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``gcloud`` | ``3.14.*`` | 165 | ``linux-64``, ``osx-arm64-min`` |
 | ``grayskull`` | ``3.14.*`` | 254 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``linux`` | ``3.14.*`` | 164 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``local-recipes`` | ``3.14.*`` | 1,145 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``mcp-host`` | ``3.14.*`` | 164 | ``linux-64`` |
+| ``mcp-host`` | ``3.14.*`` | 162 | ``linux-64`` |
 | ``osx`` | ``3.14.*`` | 251 | ``osx-arm64-min`` |
-| ``platform-ci-test`` | ``3.14.*`` | 381 | ``linux-64``, ``osx-arm64-min`` |
+| ``platform-ci-test`` | ``3.14.*`` | 380 | ``linux-64``, ``osx-arm64-min`` |
 | ``platform-dev`` | ``3.14.*`` | 608 | ``linux-64``, ``osx-arm64-min`` |
 | ``platform-object-storage`` | ``3.14.*`` | 27 | ``linux-64`` |
 | ``pyforge-atlas`` | ``3.14.*`` | 481 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-ci`` | ``3.14.*`` | 112 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-container`` | ``3.14.*`` | 661 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-container`` | ``3.14.*`` | 656 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-core`` | ``3.14.*`` | 59 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-doctor`` | ``3.14.*`` | 116 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-foundry-full`` | ``3.14.*`` | 735 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-foundry-full-stack`` | ``3.14.*`` | 743 | ``linux-64`` |
-| ``pyforge-guild`` | ``3.14.*`` | 328 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-herald`` | ``3.14.*`` | 196 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-marshal`` | ``3.14.*`` | 176 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-foundry-full`` | ``3.14.*`` | 731 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-foundry-full-stack`` | ``3.14.*`` | 739 | ``linux-64`` |
+| ``pyforge-guild`` | ``3.14.*`` | 322 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-herald`` | ``3.14.*`` | 194 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-marshal`` | ``3.14.*`` | 169 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-mason`` | ``3.14.*`` | 151 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-scribe`` | ``3.14.*`` | 128 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-scribe-pg`` | ``3.14.*`` | 135 | ``linux-64``, ``osx-arm64-min`` |
@@ -505,7 +505,7 @@ Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate wit
 | ``pyforge-warden`` | ``3.14.*`` | 172 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``python-agent-platform`` | ``3.14.*`` | 584 | ``linux-64``, ``osx-arm64-min`` |
 | ``site`` | ``3.14.*`` | 124 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``vuln-db`` | ``3.14.*`` | 263 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``vuln-db`` | ``3.14.*`` | 262 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``win`` | ``3.14.*`` | 312 | ``win-64`` |
 
 <!-- pixi-env-matrix:end -->

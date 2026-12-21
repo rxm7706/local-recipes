@@ -30,8 +30,10 @@ VALID_STATES = frozenset(
 OPERATOR_STATES = frozenset({"filed", "tracking", "resolved", "retired"})
 VALID_DECIDED_BY = frozenset({"agent", "operator"})
 VALID_TARGET_KINDS = frozenset({"issue", "pr-close", "comment"})
+# Who has to change something: the project itself, its conda-forge feedstock, or us (steward Story 164.18).
+VALID_FIX_KINDS = ("feedstock", "ours", "source")
 REQUIRED_FIELDS = frozenset(
-    {"id", "source", "evidence", "target", "state", "decided_by", "date"}
+    {"id", "source", "evidence", "target", "fix_kind", "state", "decided_by", "date"}
 )
 DRAFT_SECTIONS = (
     "## Title",
@@ -71,6 +73,7 @@ def _proposed_stub(row_id: str) -> str:
         f"      repo: owner/name\n"
         f"      kind: issue\n"
         f"      verified: null\n"
+        f"    fix_kind: <source|feedstock|ours>\n"
         f"    state: proposed\n"
         f"    draft: null\n"
         f"    issue_url: null\n"
@@ -131,6 +134,11 @@ def check_registry(
         for field in REQUIRED_FIELDS:
             if field not in raw:
                 findings.append(f"{item_id}: missing required field {field!r}")
+
+        if "fix_kind" in raw and raw["fix_kind"] not in VALID_FIX_KINDS:
+            findings.append(
+                f"{item_id}: unknown fix_kind {raw['fix_kind']!r} (one of: {', '.join(VALID_FIX_KINDS)})"
+            )
 
         state = raw.get("state")
         if state not in VALID_STATES:

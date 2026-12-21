@@ -1,4 +1,6 @@
 schema_version: 1
+# Name a feedstock or staged-recipes pull request in plain words here, never as a link
+# (operator, 2026-12-21).
 items:
   - id: sbom-conda-smithy-co-solve
     title: conda-smithy CalVer 2026.x needs conda package for SBOM co-solve
@@ -13,6 +15,7 @@ items:
       repo: conda-forge/conda-smithy-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-conda-smithy-co-solve.md
     issue_url: null
@@ -27,8 +30,8 @@ items:
     evidence:
       - docs/foundry/sbom-gaps.md:12
       - pixi.toml:1233-1240
-      - https://github.com/conda-forge/conda-recipe-manager-feedstock/pull/44
-      - https://github.com/conda-forge/conda-recipe-manager-feedstock/pull/46
+      - conda-recipe-manager feedstock, pull request 44
+      - conda-recipe-manager feedstock, pull request 46
       - conda-forge/conda-recipe-manager-feedstock recipe/meta.yaml:29
       - conda-forge/click-feedstock recipe/recipe.yaml (click 8.5.0)
       - pixi.lock (click 8.4.1 in grayskull/local-recipes; 8.5.0 elsewhere)
@@ -39,6 +42,7 @@ items:
       repo: conda-forge/conda-recipe-manager-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-crm-click-cap.md
     issue_url: null
@@ -58,6 +62,7 @@ items:
       repo: conda-forge/langflow-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-python-agent-platform-co-solve.md
     issue_url: null
@@ -77,13 +82,18 @@ items:
       repo: conda-forge/staged-recipes
       kind: pr-close
       verified: 2026-10-10
-    state: drafted
+    fix_kind: ours
+    state: retired
+    reason: the operator closed both pull requests on 2026-12-21; the langflow feedstock publishes both bundles
     draft: docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md
     issue_url: null
     observed: null
-    decided_by: agent
-    date: 2026-10-10
-    history: []
+    decided_by: operator
+    date: 2026-12-21
+    history:
+      - state: drafted
+        decided_by: agent
+        date: 2026-10-10
 
   - id: crm-sentinel-type-key-leak
     title: crm 0.10.6 SentinelType repr leaked as YAML key (G121)
@@ -96,6 +106,7 @@ items:
       repo: conda/conda-recipe-manager
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/crm-sentinel-type-key-leak.md
     issue_url: null
@@ -116,10 +127,217 @@ items:
       repo: conda/conda-recipe-manager
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/crm-parse-crash-on-valid-indentation.md
     issue_url: null
     observed: null
     decided_by: agent
     date: 2026-10-10
+    history: []
+
+  # What holds the estate on nodejs 24 (`source: finding:nodejs-26-lts`). The estate moves to the 26.x LTS line
+  # once every item below is resolved or retired; how to re-check them: docs/how-to/track-upstream-todos.md
+  # § The nodejs 26 blocker list. Measured 2026-12-21 against nodejs 26.15.1 on linux-64, osx-arm64 and win-64.
+  - id: node26-marp-cli
+    title: marp-cli has no nodejs 26 build on conda-forge; every environment that carries it is held
+    source: finding:nodejs-26-lts
+    evidence:
+      - conda-forge marp-cli 4.2.3, the newest there, has builds for nodejs 22 and 24 only, on every platform
+      - Marp itself runs on nodejs 26 since 4.4.0 (https://github.com/marp-team/marp-cli/issues/737)
+      - marp-cli feedstock, pull request 23 (4.5.0; nodejs 24 and 26 builds green; open, waiting on review)
+      - marp-cli feedstock, pull request 20 (the bot's nodejs 26 rebuild; its builds fail)
+    target:
+      tracker: github
+      repo: conda-forge/marp-cli-feedstock
+      kind: comment
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-codegraph
+    title: codegraph supports nodejs 20 to 24 only; every linux-64 environment that carries it is held
+    source: finding:nodejs-26-lts
+    evidence:
+      - codegraph 1.6.7 package.json engines.node is ">=20.0.0 <25.0.0"
+      - the codegraph feedstock recipe skips nodejs >=25 for a V8 crash (its pull request 6)
+      - https://github.com/colbymchenry/codegraph/issues/81 (the crash, a V8 bug; closed 2026-04-12 with no lift of the block)
+      - codegraph 1.6.7 and its main branch still exit on nodejs >=25, though each launch now avoids the crash with --liftoff-only
+      - codegraph pull requests 3236 (allow nodejs 26, keep 25 blocked) and 3197 (drop the block) are open on 2026-12-21
+      - 1.6.7 on nodejs 26.15.1 with CODEGRAPH_ALLOW_UNSAFE_NODE=1 indexed 354 TypeScript files on linux-64 without a crash (2026-12-21)
+      - after a codegraph release that allows nodejs 26, the feedstock's skip has to be lifted too
+    target:
+      tracker: github
+      repo: colbymchenry/codegraph
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: source
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-postgresql-17
+    title: PostgreSQL 17 is not rebuilt for zstd 1.6 and icu 79; it holds nodejs 26 and Python 3.14.11
+    source: finding:nodejs-26-lts
+    evidence:
+      - every postgresql 17.x build needs zstd <1.6, and libpq 17.12 needs icu 78 (17.12 build 1, 2026-11-19)
+      - nodejs 26.15.1 needs zstd 1.6 and icu 79 on linux-64 and osx-arm64
+      - python 3.14.11 needs zstd 1.6 on every platform, and icu 79 through libsqlite 3.55 on linux-64 and osx-arm64
+      - conda-forge/postgresql-feedstock rebuilt main and v18.x for both on 2026-11-27, and has no such pull request for v17.x
+      - the estate stays on PostgreSQL 17 (CUTOVR-CAP-12), so a move to 18 is not a way out
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-dbt-protobuf
+    title: dbt-adapters and dbt-common need protobuf <7, which nodejs 26 rules out in local-recipes
+    source: finding:nodejs-26-lts
+    evidence:
+      - dbt-adapters 1.25.0 and dbt-common 1.39.0, the newest on PyPI, both require protobuf >=6.0,<7.0
+      - nodejs 26.15.1 links libabseil 20260817, and conda-forge has no protobuf 6 build for Python 3.14 that does
+      - only the local-recipes environment carries dbt, so dropping it there clears this item too
+    target:
+      tracker: github
+      repo: dbt-labs/dbt-adapters
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: source
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-bigquery-storage-pandas
+    title: conda-forge's google-cloud-bigquery-storage caps pandas <3 where the project itself allows it
+    source: finding:nodejs-26-lts
+    evidence:
+      - conda-forge/google-cloud-bigquery-storage-feedstock recipe/meta.yaml (2.44.0) requires pandas >=1.1.3,<3.0.0
+      - google-cloud-bigquery-storage 2.44.0 on PyPI allows pandas <4.0.0 and protobuf <8.0.0
+      - the older releases that take our pandas 3 need protobuf <7, which nodejs 26 rules out
+      - only the local-recipes environment is held; the trial solve met it on osx-arm64
+    target:
+      tracker: github
+      repo: conda-forge/google-cloud-bigquery-storage-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-pymupdf-macos
+    title: the mupdf builds that fit nodejs 26 need macOS 15, and the estate's minimum is macOS 14.5
+    source: finding:nodejs-26-lts
+    evidence:
+      - pymupdf needs mupdf, which needs mesalib, whose mesa-lavapipe needs __osx >=15.0 in every build that fits
+      - pixi.toml declares osx-arm64-min with macos = "14.5"
+      - only local-recipes on osx-arm64 is held (pymupdf, and ppt-master which needs it); a macOS 15 minimum clears it too
+    target:
+      tracker: github
+      repo: conda-forge/mesalib-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  # What the estate refresh of 2026-12-21 moved down (`source: finding:estate-refresh-2026-12-21-downgrades`). The
+  # operator accepted the three downgrades that day; each item says what brings the newer version back.
+  - id: refresh-graphviz-macos
+    title: graphviz falls from 14.1.2 to 12.0.0 on osx-arm64 until PostgreSQL 17 is rebuilt for icu 79
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - git 2.56.1 on osx-arm64 needs libintl 1.0, and graphviz 14 needs gtk3
+      - the gtk3 builds for libintl 1.0 need libharfbuzz 15.2, which needs icu 79; PostgreSQL 17 needs icu 78
+      - a trial solve with git held at 2.56.0 on osx-arm64 kept graphviz 14.1.2
+      - held environments are pyforge-atlas, pyforge-container and pyforge-foundry-full, on osx-arm64 only
+      - clears with node26-postgresql-17
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: refresh-conda-recipe-manager-macos
+    title: conda-recipe-manager falls from 0.5.0 to 0.2.1 on osx-arm64, following graphviz
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - conda-recipe-manager 0.3.0 to 0.5.0 need pygraphviz, whose builds need graphviz 14
+      - held environments are cfe and pyforge-foundry-full, on osx-arm64 only; the crm feature's own environments keep 0.10.6
+      - clears with refresh-graphviz-macos
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: feedstock
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: refresh-langchainhub-packaging
+    title: langchainhub falls from 0.1.21 to 0.1.18, since 0.1.19 and later cap packaging <25
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - langflow 1.14.1 brings lfx 1.14.1, which needs packaging >=26.3,<27.0
+      - langchainhub 0.1.21, the newest on PyPI (2024-08-11), requires packaging <25; 0.1.18 has no packaging pin
+      - conda-forge's langflow recipe asks for langchainhub >=0.1.15,<0.2.0; langflow 1.14.1 on PyPI does not list it
+      - held environments are python-agent-platform and platform-dev, on linux-64 and osx-arm64
+      - clears when langchainhub lifts the cap, or when the langflow recipe drops the dependency
+    target:
+      tracker: github
+      repo: conda-forge/langchainhub-feedstock
+      kind: issue
+      verified: 2026-12-21
+    fix_kind: source
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
     history: []
