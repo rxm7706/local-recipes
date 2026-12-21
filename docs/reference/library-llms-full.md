@@ -41,6 +41,7 @@ conda-forge + SelfExplainML.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-10-13). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-04). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-06). Prose stays hand-written; undocumenteds and ghosts still require a human.
+> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-21). Prose stays hand-written; undocumenteds and ghosts still require a human.
 **Staleness detector:** `pixi run -e pyforge-guild llms-full-check` (script:
 `scripts/llms_full_check.py`) exits non-zero when this catalog drifts from `pixi.toml` —
 undocumented deps, ghost entries, or version-floor drift. Detector finds; `--fix-floors` above
@@ -144,13 +145,13 @@ is in its own `spec-kit` feature, which every one of those environments composes
 - **conda** (>=26.5.0) — classic conda package manager; needed by conda-build,
   conda-smithy 2026.x, and `conda pypi`.
 - **pip** (>=26.3) — standard Python installer (prefer `uv` for speed).
-- **pnpm** (>=12.26.0) — fast, disk-efficient npm alternative (default for JS builds
+- **pnpm** (>=12.30.0) — fast, disk-efficient npm alternative (default for JS builds
   here; in .bat scripts always `call pnpm`). In the `python` feature since Story 67.1
   (moved from `local-recipes`, one declaration), so it reaches the laptop SBOM.
 - **uv** (>=0.13.9) — Rust-based, very fast pip/pip-tools replacement: `uv pip install`,
   `uv venv`, `uv pip compile` for lock-style resolution.
 - **nodejs** (24.22.3.*) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`, because marp-cli 4.2.3 requires the 24 line.
-- **gh** (>=2.106.1) — GitHub CLI: PRs, issues, releases, `gh api` for raw REST/GraphQL,
+- **gh** (>=2.108.0) — GitHub CLI: PRs, issues, releases, `gh api` for raw REST/GraphQL,
   `gh pr checks`, workflow dispatch. The repo's primary GitHub automation surface.
 - **gitpython** (>=3.2.1) — `import git`; programmatic Git (repos, diffs, commits,
   remotes) when shelling out to `git` is awkward.
@@ -160,7 +161,7 @@ is in its own `spec-kit` feature, which every one of those environments composes
 - **bmad-method** (>=7.2.1,<8) — BMAD-METHOD v7 installer CLI (`bmad-method`; 7.2.1 ships
   no `bmad` binary): installs the skills of the AI-driven agile planning/dev framework
   (agents, workflows, story lifecycle) from git. See § 12.
-- **spec-kit** (>=1.4.7) — GitHub Spec Kit (`specify` CLI) for spec-driven
+- **spec-kit** (>=1.5.1) — GitHub Spec Kit (`specify` CLI) for spec-driven
   development scaffolding (constitution → specify → plan → tasks → implement).
   In its own `spec-kit` feature (steward Story 103.3), composed right after `python`
   by every environment that composes `python` except `pyforge-ci`: through `mcp` it
@@ -252,7 +253,7 @@ Environment packaging & interop:
   environment.yml / pyproject.
 - **conda-pack** (>=0.9.2) — bundle a live conda env into a relocatable tarball
   (air-gapped deployment).
-- **conda-pypi** (>=0.13.0) — safer PyPI interop for conda envs (`conda pypi install`).
+- **conda-pypi** (>=26.12.0) — safer PyPI interop for conda envs (`conda pypi install`).
 
 Shell/CI quality:
 - **shellcheck** (>=0.10.0) — static analysis for `build.sh` and all shell scripts.
@@ -310,7 +311,7 @@ All in `local-recipes`.
 - **deptry** (>=0.25.1) — dependency-hygiene checker: finds unused, missing, and
   transitive dependencies in a Python project by comparing imports against the
   declared manifest (core of the pyforge-warden effort).
-- **osv-scanner** (>=2.7.1) — Google's OSV vulnerability scanner (Go binary): scans
+- **osv-scanner** (>=2.8.0) — Google's OSV vulnerability scanner (Go binary): scans
   lockfiles, manifests, SBOMs, and directories against the osv.dev database.
 - **opengrep** (>=1.30.2,<1.31) — `opengrep` CLI; open-source Semgrep-compatible SAST
   engine (rule-based pattern scanning of source code). `pyforge-warden` env, linux-64
@@ -345,7 +346,7 @@ All in `local-recipes`.
 - **jinja2** (>=3.1.6) — the template engine itself (also used standalone for codegen).
 - **jinja2-ospath** (>=0.3.0) — Jinja2 extension adding filesystem-path filters to
   templates.
-- **yo** (>=8.0.0) — Yeoman generator runner (e.g. VS Code extension scaffolds via
+- **yo** (>=8.1.0) — Yeoman generator runner (e.g. VS Code extension scaffolds via
   `generator-code`).
 
 ---
@@ -373,7 +374,7 @@ Core arrays/frames:
 SQL engines & tooling:
 - **duckdb** (>=1.5.5) — embedded analytical (OLAP) SQL database; reads/writes
   Parquet/CSV/Arrow natively; the default local analytics engine.
-- **dbt-core** (>=1.12.8) + **dbt-duckdb** (>=1.11.0) + **dbt-postgres** (>=1.11.0) —
+- **dbt-core** (>=1.12.8) + **dbt-duckdb** (>=1.12.0) + **dbt-postgres** (>=1.11.0) —
   SQL transformation framework + adapters. Unblocked 2026-08-30: crm 0.10.5's exact
   click pin walled the trio until crm moved to `[feature.crm.dependencies]`; local-recipes
   now resolves crm 0.10.6 through grayskull 3.1.1 with click 8.4.1 (feedstock PR #46
@@ -388,9 +389,9 @@ SQL engines & tooling:
   `query-plane-boot` task) when `PYFORGE_PLATFORM_STACK_UP` is truthy; the
   in-process library face never needs it. NOTE: the installed server hard-codes
   its listen port to 3000 (no port/host flags; one positional arg, the DB path).
-- **sqlglot** (>=30.38.0) — parse, transpile, optimize SQL across ~30 dialects;
+- **sqlglot** (>=30.41.0) — parse, transpile, optimize SQL across ~30 dialects;
   build/rewrite SQL ASTs programmatically (used for feedstock analysis).
-- **sqlfluff** (>=4.6.0) — SQL linter/formatter, dialect-aware.
+- **sqlfluff** (>=4.6.1) — SQL linter/formatter, dialect-aware.
 - **psycopg2** (>=2.9.10) — real PostgreSQL driver (DB-API).
 - **apsw** (>=3.54.1.0) — thin, full-featured SQLite bindings. **vuln-db env only**
   (backend for the AppThreat vdb).
@@ -408,7 +409,7 @@ Ibis — one dataframe API over many engines:
 Small utilities:
 - **tablib** (>=3.10.0) — one API for tabular import/export: XLSX, CSV, JSON, YAML, ODS.
 - **tabulate** (>=0.10.0) — pretty-print tables as text/markdown/grid.
-- **tomlkit** (>=0.15.2) — style-preserving TOML read/write (round-trips comments).
+- **tomlkit** (>=0.15.3) — style-preserving TOML read/write (round-trips comments).
   Resolves to 0.13.2: dagster-dg-core and pyforge-marshal both cap it below 0.13.3.
 - **structlog** (>=26.1.0) — structured (key-value/JSON) logging.
 - **ruamel.yaml** (>=0.18.17) — round-trip YAML that preserves comments and key order
@@ -433,7 +434,7 @@ All in `local-recipes`.
 - **dagster-webserver** (>=1.13.28) — the Dagster UI (`dagster dev`).
 - **dagster-pipes** (>=1.13.28) — run external-process transform logic (scripts,
   containers) with structured logging/metadata back into Dagster.
-- **kedro** (>=1.8.0) — opinionated pipeline framework: nodes, pipelines, data
+- **kedro** (>=1.9.0) — opinionated pipeline framework: nodes, pipelines, data
   catalog, config environments. (A Kedro 3.14-compat warning is suppressed via
   `PYTHONWARNINGS` in the env activation.)
 - **kedro-datasets** (>=9.6.0) — all Kedro data connectors (pandas/polars/spark
@@ -451,7 +452,7 @@ All in `local-recipes`.
   validation, data docs (used inside Kedro nodes).
 - **pandera** (>=0.32.1) — lightweight statistical dataframe validation via typed
   schemas (pandas/dask/spark).
-- **openlineage-python** (>=1.55.0) — `import openlineage.client`; emit OpenLineage
+- **openlineage-python** (>=1.56.0) — `import openlineage.client`; emit OpenLineage
   data-lineage events.
 - **opentelemetry-api / opentelemetry-sdk** (>=1.44.0) — traces/metrics/logs
   instrumentation and export (OTLP).
@@ -500,13 +501,13 @@ to read, convert, and generate documents.
 Any-format → Markdown (LLM ingestion):
 - **markitdown** (>=0.1.8) — Microsoft's converter: PDF, DOCX, XLSX, PPTX, HTML,
   images (w/ OCR), audio → clean Markdown for LLM pipelines. The loaders below back it.
-- **mammoth** (>=1.13.0) — focused, high-fidelity .docx → HTML/Markdown.
+- **mammoth** (>=1.13.1) — focused, high-fidelity .docx → HTML/Markdown.
 - **markdown** (>=3.11) — Markdown → HTML parser.
 - **markdownify** (>=1.2.4) — HTML → Markdown.
 - **beautifulsoup4** (>=4.15.0) — `from bs4 import BeautifulSoup`; forgiving HTML
   parsing/scraping.
 - **lxml** (>=6.2.1) — fast C-backed XML/HTML parsing + XPath.
-- **pandoc** (>=3.14) — `pandoc` CLI; universal document converter (md ↔ docx ↔ html
+- **pandoc** (>=3.15) — `pandoc` CLI; universal document converter (md ↔ docx ↔ html
   ↔ latex ↔ epub ↔ rst …).
 
 PDF stack (pick by need):
@@ -516,11 +517,11 @@ PDF stack (pick by need):
   geometry; best for tabular PDFs.
 - **pdfminer.six** (>=20260107) — `import pdfminer`; pure-Python low-level text
   extraction (markitdown's backend).
-- **pypdf** (>=7.2.0) — pure-Python PDF read/write/merge/split/encrypt.
+- **pypdf** (>=7.4.2) — pure-Python PDF read/write/merge/split/encrypt.
 - **pdf2image** (>=1.17.1) — PDF pages → PIL images (Poppler-backed) for vision-model
   input.
 - **poppler** (>=26.11.0) — PDF rendering binaries (`pdftoppm`, `pdftotext`, …).
-- **qpdf** (>=12.4.2) — `qpdf` CLI; PDF transforms: linearize, compress,
+- **qpdf** (>=12.4.3) — `qpdf` CLI; PDF transforms: linearize, compress,
   encrypt/decrypt, split.
 
 Office formats:
@@ -530,19 +531,19 @@ Office formats:
 - **xlrd** (>=2.0.2) — read legacy Excel .xls.
 - **odfpy** (>=1.4.1) — OpenDocument (.odt/.odp/.ods) read/write.
 - **olefile** (>=0.47) — parse legacy OLE2 files (old .doc/.xls containers).
-- **office2pdf** (>=0.11.1) — `office2pdf` CLI; DOCX/XLSX/PPTX → PDF. Pure Rust, so no
+- **office2pdf** (>=0.12.0) — `office2pdf` CLI; DOCX/XLSX/PPTX → PDF. Pure Rust, so no
   LibreOffice/headless-Office dependency. Ships on all three platforms
   (linux-64 / osx-arm64 / win-64), so it is an unconditional `local-recipes` dep.
 - **pptxgenjs** (>=4.0.1) — JavaScript (Node) library for *generating* .pptx decks
   programmatically; used by the deck workflows (`docs/how-to/presentation-deck.md`).
-- **pptxgenjs-plus** (>=4.3.10) — maintained fork of PptxGenJS (`require('pptxgenjs-plus')`).
+- **pptxgenjs-plus** (>=4.4.2) — maintained fork of PptxGenJS (`require('pptxgenjs-plus')`).
   SelfExplainML `noarch`; needs `nodejs >=24`. Set `NODE_PATH=$CONDA_PREFIX/lib/node_modules`.
   Does not include the separate `pptxgenjs-plus-jsx` package.
 
 OCR & images:
 - **tesseract** (>=5.5.4) — Google's OCR engine binary.
 - **pytesseract** (>=0.3.13) — Python wrapper for tesseract (scanned-PDF fallback).
-- **ocrmypdf** (>=17.13.0) — `ocrmypdf` CLI; adds a searchable OCR **text layer** to a
+- **ocrmypdf** (>=17.15.1) — `ocrmypdf` CLI; adds a searchable OCR **text layer** to a
   scanned PDF while keeping the original page images (tesseract-backed).
   **linux-64 ONLY here.** The package itself is `noarch`, but it hard-deps `pngquant`,
   which conda-forge ships only for linux-64/osx-64 — so it is declared under
@@ -587,9 +588,9 @@ Hugging Face stack:
   `HF_HUB_ENABLE_HF_TRANSFER=1`.
 
 Local inference runtimes:
-- **llama.cpp** (>=12418) — `llama-cli` / `llama-server` binaries; GGUF model
+- **llama.cpp** (>=12767) — `llama-cli` / `llama-server` binaries; GGUF model
   inference on CPU/GPU; `llama-server` exposes an OpenAI-compatible API.
-- **ollama** (>=0.40.21) — the Ollama server binary (Go): `ollama serve`,
+- **ollama** (>=0.40.22) — the Ollama server binary (Go): `ollama serve`,
   `ollama run <model>`; local model registry + OpenAI-compatible endpoint.
 - **ollama-python** (>=0.6.5) — `import ollama`; Python client for that server.
 - **mlx** (>=0.32.4) — Apple's array framework. **linux-64 + osx-arm64 only** (no
@@ -651,7 +652,7 @@ This is the stack for *building* agents and agent servers.
 Provider SDKs:
 - **anthropic** (>=0.76.0) — official Claude SDK: Messages API, streaming, tool use,
   prompt caching.
-- **google-genai** (>=3.7.0) — `from google import genai`; Gemini API client.
+- **google-genai** (>=3.12.0) — `from google import genai`; Gemini API client.
 - **github-copilot-sdk** (>=1.0.35) — drive GitHub Copilot programmatically from
   Python.
 - **langchain-anthropic** (>=1.3.1) — LangChain chat-model integration for Claude.
@@ -659,7 +660,7 @@ Provider SDKs:
   (chat-with-your-data on top of Panel).
 
 Agent frameworks:
-- **pydantic-ai** (>=2.78.0) — typed agent framework from the Pydantic team:
+- **pydantic-ai** (>=2.83.0) — typed agent framework from the Pydantic team:
   structured outputs, tools, dependency injection, model-agnostic.
 - **agno** (>=2.6.22) — lightweight multi-modal agent framework: any provider,
   multi-agent teams, memory, knowledge stores, structured outputs, monitoring.
@@ -667,7 +668,7 @@ Agent frameworks:
 Agentic engines (**`python-agent-platform` env only**, CAP-5, Story 10.2 — the
 "one factory-sourced environment" for running these alongside Django on
 `python 3.12`, distinct from the agent-*building* SDKs above):
-- **langflow** (>=1.13.5) — visual agent/RAG flow builder + runtime (langflow-suite
+- **langflow** (>=1.14.1) — visual agent/RAG flow builder + runtime (langflow-suite
   feedstock, `python_min` 3.11). Pulls in `slowapi` transitively via
   `langflow-base`, which resolves to a `SelfExplainML`-channel 0.1.10 build here
   (see `channel-priority` note on the feature, § "Version pins" above).
@@ -700,10 +701,10 @@ Model Context Protocol (MCP):
   local `kedro-mcp` build are all on the SDK's own `mcp.server.mcpserver.MCPServer`
   (the renamed, current-era successor to `mcp.server.fastmcp.FastMCP`) — not
   third-party fastmcp (2026-08-29).
-- **fastmcp** (>=4.2.6) — decorator-style third-party framework for building
+- **fastmcp** (>=4.2.10) — decorator-style third-party framework for building
   MCP servers fast; kedro-mcp's run-dep. From conda-forge since 4.x shipped
   there on mcp 2.x (2026-09-26); the SelfExplainML channel pin is gone.
-- **fastmcp-slim** (>=4.2.6) — fastmcp's own exact-pinned core dep.
+- **fastmcp-slim** (>=4.2.10) — fastmcp's own exact-pinned core dep.
 - **langchain-mcp-adapters** (>=0.3.1) — expose MCP tools/resources as LangChain
   tools and vice versa.
 - **django-mcp-server** (>=0.5.7) — serve MCP from a Django app.
@@ -713,7 +714,7 @@ Agent2Agent (A2A) & ACP:
 - **a2a-sdk** (>=1.1.2) — `import a2a`; official Python SDK for the Agent2Agent
   protocol (agent cards, task lifecycle, messaging).
 - **fasta2a** (>=2.1.1) — FastAPI-style A2A server implementation.
-- **claude-agent-acp** (>=0.114.0) — bridge the Claude Agent SDK to the Agent Client
+- **claude-agent-acp** (>=0.118.1) — bridge the Claude Agent SDK to the Agent Client
   Protocol (ACP) so editors/clients that speak ACP can drive Claude agents.
 
 ---
@@ -728,7 +729,7 @@ in `CLAUDE.md` and `_bmad-output/`.
   The package carries no skill sources: it installs each module's skills (agents, planning
   workflows, dev execution) from git through the Skills CLI it bundles (`skills` 1.9.1 in
   7.2.1). Capped below 8 by the pin policy (steward Story 164.5).
-- **bmad-loop** (>=0.12.0) — deterministic "ralph-loop" orchestrator with TUI; spawns
+- **bmad-loop** (>=0.13.2) — deterministic "ralph-loop" orchestrator with TUI; spawns
   coding-agent sessions in tmux (hence tmux below). From conda-forge: a `__unix`
   noarch variant (tmux) and a `__win` one (uv; no multiplexer — psmux is not on
   conda-forge) since 0.12.0 build 1.
@@ -738,7 +739,7 @@ in `CLAUDE.md` and `_bmad-output/`.
   ideation workflows).
 - **bmad-method-test-architecture-enterprise** (>=1.27.2) — TEA module: enterprise
   test-architecture workflows.
-- **bmad-eval-quality** (>=4.3.0) — `eval-quality` CLI: compile / seal / preflight /
+- **bmad-eval-quality** (>=10.3.0) — `eval-quality` CLI: compile / seal / preflight /
   score Behavioral Evaluation Contracts (twin-run grading: clean vs planted-defect). Commit-pinned
   0.2.0 line from `main` — npm/tag 0.1.0 lack `score`. Bin is `eval-quality`, not `bmad-eval-quality`.
   Pinned in the linux-64 / osx-arm64 target tables only: SelfExplainML has just the `__unix`
@@ -766,7 +767,7 @@ in `CLAUDE.md` and `_bmad-output/`.
   one-pin section.
 - **tmux** (>=3.8) — terminal multiplexer; **linux-64 + osx-arm64 only**; required by
   bmad-loop session spawning.
-- **git** (>=2.56.0) — the `git` every station suite, detector and the preflight run inside `pixi run`;
+- **git** (>=2.56.1) — the `git` every station suite, detector and the preflight run inside `pixi run`;
   carried by the `host-tools` feature in every station and Guild environment so the lock names the git under
   test (before 2026-11-18 it resolved to whatever the host had).
 - **bash** (>=5.3) — GNU bash 5; **osx-arm64 only** (`host-tools`). The workflows' `changes` steps the preflight
@@ -789,7 +790,7 @@ Django stack (LTS-pinned):
   cross-worker channel-layer backend for `channels` (`channels_redis`, needed once
   workers > 1), Story 9.5.
 - **wagtail** (>=8.1) — Django CMS.
-- **django-lasuite** (>=1.2.1) — common library for La Suite numérique Django
+- **django-lasuite** (>=1.4.0) — common library for La Suite numérique Django
   projects.
 - **bokeh-django** (>=0.2.1) — serve Bokeh apps inside Django.
 - **django-mcp-server** — (§ 11) MCP endpoint inside Django.
@@ -811,7 +812,7 @@ the Django host the § 11 agentic engines mount into, Epic 11):
 - **psycopg2** (>=2.9.10) — also present in this env (in addition to
   `local-recipes`, § 6) — the PostgreSQL client driver Django/Celery need to
   reach the "infrastructure is exactly PostgreSQL + Redis" backing service.
-- **redis-py** (>=8.2.0) — the Redis client driver for the same constraint.
+- **redis-py** (>=8.2.1) — the Redis client driver for the same constraint.
   **Imports as `redis`** (§ 17). This floor also forces the solver off
   conda-forge's `slowapi` (§ 11) onto the `SelfExplainML` build — do not relax it.
 
@@ -832,16 +833,16 @@ PROCESSES, not containers or managed services):
 - **redis-server** (>=8.10.3) — per-user local Redis server (`redis-server` binary).
   Cache + Celery broker (AD-1). **No native win-64 build** — AD-16's native-Windows
   sub-posture note: `fakeredis` + eager-Celery stand in there, or WSL2/a remote.
-- **kubernetes-helm** (>=4.3.2) — the `helm` CLI, for Epic 12 chart work.
-- **kubernetes-client** (>=1.37.2) — `kubectl`, for the same chart/deploy work.
-- **django-debug-toolbar** (>=8.0.0) — Story 56.1 / pdl:CAP-1. Required because
+- **kubernetes-helm** (>=4.3.3) — the `helm` CLI, for Epic 12 chart work.
+- **kubernetes-client** (>=1.38.0) — `kubectl`, for the same chart/deploy work.
+- **django-debug-toolbar** (>=9.0.0) — Story 56.1 / pdl:CAP-1. Required because
   `config.settings.local` always imports `debug_toolbar`. Not on the image env.
 
 Cloud / storage / identity:
 - **google-cloud-bigquery** (>=3.46.1) — `from google.cloud import bigquery`;
   BigQuery client. Used by cf_atlas Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
   ADC creds cached by the `gcloud` env.
-- **google-cloud-sdk** (>=594.0.1) — the `gcloud` CLI. **`gcloud` env only,
+- **google-cloud-sdk** (>=596.0.1) — the `gcloud` CLI. **`gcloud` env only,
   linux/macOS only.** Used once for `gcloud auth application-default login`; after
   that the BigQuery lib picks up cached ADC automatically.
 - **azure-identity** (>=1.27.1) — Azure AD/Entra credential objects for all Azure
@@ -849,8 +850,8 @@ Cloud / storage / identity:
 - **msgraph-sdk** (>=1.48.0) — Microsoft Graph API client (M365: mail, files, users).
 - **minio** (>=7.2.20) — Python client SDK for MinIO / any S3-compatible object
   store.
-- **moto** (>=5.2.6) — mock AWS services in tests (S3, EC2, …) without network.
-- **boto3** (>=1.44.18, >=1.43.75 `python-agent-platform`) — AWS
+- **moto** (>=5.2.7) — mock AWS services in tests (S3, EC2, …) without network.
+- **boto3** (>=1.45.3, >=1.43.75 `python-agent-platform`) — AWS
   SDK; `config.object_storage`'s S3 client construction against the local
   Silo/Garage/SeaweedFS backends or real StorageGRID (Story 50.3); not an AWS
   runtime dependency.
@@ -859,13 +860,13 @@ Cloud / storage / identity:
   since 2026-09-16); Story 50.1's SelfExplainML build is superseded.
 - **garage** (>=2.5.0) — alternative S3-compatible backend; `platform-object-storage`
   env only, linux-64 only (no win-64 conda-forge build).
-- **seaweedfs** (>=4.56) — alternative S3-compatible / distributed storage backend
+- **seaweedfs** (>=4.58) — alternative S3-compatible / distributed storage backend
   (files, Iceberg tables); `platform-object-storage` env only, linux-64 only.
 
 HTTP & APIs:
 - **requests** (>=2.34.2) — the classic sync HTTP client.
 - **httpx** (>=0.28.1) — modern HTTP client, sync + async, HTTP/2.
-- **httpx2** (>=2.18.0) — the httpx 2.x line under a separate package name. Declared in
+- **httpx2** (>=2.18.1) — the httpx 2.x line under a separate package name. Declared in
   `[feature.pyforge-herald.dependencies]` ONLY — a different environment from the
   `httpx` (>=0.28.1) above, which belongs to `local-recipes`. Herald's Story 6.4
   evidence-link HTTP client (also a package run-dependency); the floor mirrors `mcp`'s
@@ -873,7 +874,7 @@ HTTP & APIs:
 - **gql** (>=4.0.0) — GraphQL client (v4+ drops the websockets dep).
 
 Kubernetes hosting (steward):
-- **nebari-infrastructure-core** (>=0.19.0) — `nic` CLI: Nebari's infrastructure core
+- **nebari-infrastructure-core** (>=0.20.0) — `nic` CLI: Nebari's infrastructure core
   (validate / up / kubeconfig / outputs / down against a kind or cloud cluster). Declared in
   `[feature.pyforge-steward.dependencies]`, from conda-forge, on every platform the feature solves
   (`nebari-infrastructure-core-feedstock` publishes linux-64, linux-aarch64, osx-64, osx-arm64, win-64
@@ -889,7 +890,7 @@ Kubernetes hosting (steward):
 All in `local-recipes`.
 
 Linters & formatters:
-- **ruff** (>=0.17.6) — extremely fast Python linter + formatter (flake8/isort/black
+- **ruff** (>=0.17.8) — extremely fast Python linter + formatter (flake8/isort/black
   replacement). Default Python QA tool here.
 - **yamllint** (>=1.38.0) — YAML linting.
 - **taplo** (>=0.10.0) — TOML linter/formatter/LSP (use on pixi.toml itself).
@@ -900,15 +901,15 @@ Linters & formatters:
 Type checkers (three available — pick one per task):
 - **pyright** (>=1.1.414) — Microsoft's fast type checker (the default for quick
   checks).
-- **mypy** (>=2.4.1) — the reference type checker (plugin ecosystem).
-- **pyrefly** (>=1.5.2) — Meta's Rust-based checker (fastest on big codebases).
+- **mypy** (>=2.5.0) — the reference type checker (plugin ecosystem).
+- **pyrefly** (>=1.5.3) — Meta's Rust-based checker (fastest on big codebases).
 
 Testing:
 - **pytest** (>=9.2.0) — the test framework (repo suites live under
   `.agents/skills/conda-forge-expert/tests`).
 - **pytest-mock** (>=3.17.0) — `mocker` fixture over unittest.mock.
 - **pytest-cov** (>=7.1.0) — coverage reporting.
-- **pytest-xdist** (>=3.8.0) — parallel test execution (`-n auto`).
+- **pytest-xdist** (>=3.9.0) — parallel test execution (`-n auto`).
 - **pytest-split** (>=0.11.0) — `--splits N --group K` cuts a suite into N groups for a CI
   shard matrix (steward Story 117.10, CAP-175); reads `--durations-path` when a durations file
   exists, splits by count otherwise. In the steward, marshal, atlas, doctor and herald features.
@@ -968,25 +969,25 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **bmad-module-skill-forge** (>=12.0.0,<13) — BMAD Skill Forge module (conda-forge).
 - **cachebox** (>=5.2.3) — fast in-process cache.
 - **crispy-bootstrap5** (>=2026.9) — django-crispy-forms Bootstrap 5 template pack.
-- **cron-descriptor** (>=2.3.12) — human-readable cron strings (django-celery-beat).
-- **cryptography** (>=51.0.0) — crypto primitives (Fernet, TLS helpers).
-- **django-allauth** (>=65.23.1) — Django auth (accounts/social/MFA); `platform-ci-test` + host.
+- **cron-descriptor** (>=2.3.21) — human-readable cron strings (django-celery-beat).
+- **cryptography** (>=51.0.1) — crypto primitives (Fernet, TLS helpers).
+- **django-allauth** (>=65.23.2) — Django auth (accounts/social/MFA); `platform-ci-test` + host.
 - **django-anymail** (>=15.3) — Django transactional email backends.
 - **django-appconf** (>=1.2.0) — Django app default-settings helper (compressor).
 - **django-celery-beat** (>=2.9.0) — periodic Celery tasks in Django DB.
 - **django-compressor** (>=4.7.0) — compress JS/CSS in Django.
-- **django-crispy-forms** (>=2.6) — Django form rendering.
-- **django-debug-toolbar** (>=8.0.0) — Django debug panel (`platform-dev` / `platform-ci-test` / local). Not on `python-agent-platform` (image).
+- **django-crispy-forms** (>=2.7) — Django form rendering.
+- **django-debug-toolbar** (>=9.0.0) — Django debug panel (`platform-dev` / `platform-ci-test` / local). Not on `python-agent-platform` (image).
 - **django-environ** (>=0.14.0) — 12-factor env → Django settings.
 - **django-extensions** (>=4.1) — Django management extras.
 - **django-ipware** (>=8.0.0) — client IP from request (wraps python-ipware).
 - **django-model-utils** (>=5.0.0) — Django model mixins/utilities.
 - **django-redis** (>=7.0.0) — Django cache backend on Redis.
-- **django-structlog** (>=11.0.0) — structlog integration for Django.
-- **django-stubs** (>=6.1.2) — mypy/django-stubs types (`platform-ci-test`).
+- **django-structlog** (>=12.0.0) — structlog integration for Django.
+- **django-stubs** (>=6.1.3) — mypy/django-stubs types (`platform-ci-test`).
 - **django-timezone-field** (>=7.2.2) — timezone model field (celery-beat).
 - **django_coverage_plugin** (>=3.2.2) — coverage.py Django template plugin (conda name).
-- **djlint** (>=1.54.5) — Django/Jinja HTML linter.
+- **djlint** (>=1.54.9) — Django/Jinja HTML linter.
 - **factory_boy** (>=3.3.3) — test fixtures (conda name `factory_boy`, not factory-boy).
 - **fido2** (>=2.2.1) — WebAuthn/FIDO2 (allauth MFA extra).
 - **gunicorn** (>=27.0.1) — WSGI HTTP server.
@@ -996,12 +997,12 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **liquibase** (>=5.0.4) — DB changelog runner (`python-agent-platform`).
 - **liquibase-postgresql** (>=5.0.4,<42, `channel = "conda-forge"`) — Liquibase's PostgreSQL dialect extension (no driver). `<42` excludes SelfExplainML's retired 42.7.13 build, which was the JDBC driver under this name (Story 27.5).
 - **pgjdbc** (>=42.7.15) — the PostgreSQL JDBC driver (`postgresql.jar` in `share/liquibase/lib`, SCRAM shaded in), vendored for Liquibase. **SelfExplainML** until conda-forge publishes it (staged-recipes #34956); a lock refresh then takes conda-forge's.
-- **mcp-types** (>=2.3.0) — MCP protocol types (host/CI; no fastmcp).
+- **mcp-types** (>=2.4.0) — MCP protocol types (host/CI; no fastmcp).
 - **openfeature-flagd-api** (>=1.0.0) — OpenFeature flagd API types (conda-forge).
 - **openfeature-flagd-core** (>=2.0.0) — OpenFeature flagd core (**SelfExplainML**).
 - **openfeature-provider-flagd** (>=0.6.1) — OpenFeature flagd provider (**SelfExplainML**); 0.5.2 is protobuf 7, which langflow >=1.12.3 requires (steward 26.5).
 - **openfeature-sdk** (>=0.10.0) — OpenFeature Python SDK (conda-forge).
-- **opentelemetry-exporter-otlp-proto-http** (>=1.45.1) — OTLP HTTP exporter.
+- **opentelemetry-exporter-otlp-proto-http** (>=1.45.2) — OTLP HTTP exporter.
 - **opentelemetry-instrumentation-asgi** (>=0.66) — OTel ASGI instrumentation.
 - **opentelemetry-instrumentation-celery** (>=0.66) — OTel Celery instrumentation.
 - **opentelemetry-instrumentation-django** (>=0.66) — OTel Django instrumentation.
@@ -1009,26 +1010,26 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **opentelemetry-instrumentation-redis** (>=0.66) — OTel Redis instrumentation.
 - **opentelemetry-instrumentation-wsgi** (>=0.66) — OTel WSGI instrumentation.
 - **pre-commit** (>=4.7.0) — git hook runner (`platform-ci-test`).
-- **prometheus_client** (>=0.26.0) — Prometheus metrics client; `platform-ci-test`
+- **prometheus_client** (>=0.27.0) — Prometheus metrics client; `platform-ci-test`
   + `pyforge-doctor` envs.
 - **pyjwt** (>=2.15.0) — JSON Web Tokens.
 - **pytest-django** (>=4.14.0) — pytest plugin for Django.
 - **pytest-sugar** (>=1.1.1) — prettier pytest progress.
 - **python-crontab** (>=3.4.0) — crontab parse/edit (celery-beat).
 - **python-ipware** (>=4.1.1) — client IP extraction.
-- **python-multipart** (>=0.0.34) — multipart form parser (Starlette/FastAPI).
-- **python-slugify** (>=9.2.0) — slugify strings.
+- **python-multipart** (>=0.0.37) — multipart form parser (Starlette/FastAPI).
+- **python-slugify** (>=9.2.1) — slugify strings.
 - **pytz** (>=2026.6) — IANA tz database for `pytz.timezone(...)`; `dbgpt-sidecar` only — `dbgpt_serve` imports it and pandas 3.x no longer pulls it in.
-- **qrcode** (>=8.2) — QR codes (allauth MFA extra).
+- **qrcode** (>=8.3.1) — QR codes (allauth MFA extra).
 - **rcssmin** (>=1.2.2) — CSS minifier (django-compressor).
 - **rjsmin** (>=1.2.5) — JS minifier (django-compressor).
 - **sphinx** (>=9.2.0) — docs generator (`platform-ci-test`).
 - **sphinx-autobuild** (>=2025.8.25) — live-reload Sphinx.
-- **sse-starlette** (>=3.7.1) — Server-Sent Events for Starlette.
+- **sse-starlette** (>=4.0.1) — Server-Sent Events for Starlette.
 - **text-unidecode** (>=1.3) — ASCII transliteration (python-slugify).
-- **uvicorn** (>=0.55.0) — ASGI server.
+- **uvicorn** (>=0.58.0) — ASGI server.
 - **uvicorn-worker** (>=0.4.0) — gunicorn worker class for uvicorn.
-- **uvloop** (>=0.23.0) — fast asyncio loop (uvicorn[standard], not Windows).
+- **uvloop** (>=0.24.0) — fast asyncio loop (uvicorn[standard], not Windows).
 - **vizro-e2e-flow** (>=0.1.7) — Vizro end-to-end flow helper.
 - **watchfiles** (>=1.3.0) — file watcher (uvicorn reload).
 - **werkzeug** (>=3.1.9) — WSGI utilities (Flask/Django debug).
