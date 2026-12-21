@@ -2628,7 +2628,72 @@
       "seconds": 3.008
     }
   ],
-  "realize": {},
+  "realize": {
+    "bmad-eval-quality": {
+      "package": "bmad-eval-quality",
+      "from": "4.3.0",
+      "to": "10.3.0",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "live"
+    },
+    "bmad-loop": {
+      "package": "bmad-loop",
+      "from": "0.12.0",
+      "to": "0.13.2",
+      "platform": "linux-64",
+      "realize": "ran",
+      "probe": "live"
+    },
+    "gh": {
+      "package": "gh",
+      "from": "2.106.1",
+      "to": "2.108.0",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "stale"
+    },
+    "kubernetes-helm": {
+      "package": "kubernetes-helm",
+      "from": "4.3.2",
+      "to": "4.3.3",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "live"
+    },
+    "osv-scanner": {
+      "package": "osv-scanner",
+      "from": "2.7.1",
+      "to": "2.8.0",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "live"
+    },
+    "pyyaml": {
+      "package": "pyyaml",
+      "from": "6.0.3",
+      "to": "6.0.5",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "live"
+    },
+    "redis-server": {
+      "package": "redis-server",
+      "from": "8.12.0",
+      "to": "8.12.2",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "live"
+    },
+    "spec-kit": {
+      "package": "spec-kit",
+      "from": "1.4.7",
+      "to": "1.5.1",
+      "platform": "linux-64",
+      "realize": "none",
+      "probe": "stale"
+    }
+  },
   "reconcile": {},
   "verify": {}
 }
