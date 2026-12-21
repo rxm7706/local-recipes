@@ -185,9 +185,11 @@ def test_eval_quality_pin_lives_in_the_shared_table() -> None:
     this floor, so the two moved together. The bmad-suite advance (PR #1607,
     2026-09-26) moved it to 4.3.0 by the same rule, once the ``__win`` 4.3.0
     build was on the channel.
+    The estate refresh of 2026-12-21 moved it to 10.3.0; the lock solves that
+    version on all three platforms.
     """
     feat = _data()["feature"]["local-recipes"]
-    assert feat["dependencies"]["bmad-eval-quality"] == ">=4.3.0"
+    assert feat["dependencies"]["bmad-eval-quality"] == ">=10.3.0"
     assert "bmad-method-wds-expansion" not in feat["dependencies"]
     for plat in ("linux-64", "osx-arm64", "win-64"):
         deps = feat["target"].get(plat, {}).get("dependencies", {})

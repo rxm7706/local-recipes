@@ -6443,7 +6443,7 @@
    "src/platform/deploy/charts/platform/values.yaml": "2272735192b505b1e3fa781b901c52b5da9f32df",
    "src/platform/mcp_host/app.py": "9aa75d36aaee6e39d177a2c727d54f4ca25de0e0",
    "src/platform/mcp_host/settings.py": "585a5da2222d2b358173ed6ee9640e4cd4c9358f",
-   "src/platform/tests/policy/test_platform_dev_local_leaf.py": "b76540e680628fbc7e4cafeb41f0587916cd26dd",
+   "src/platform/tests/policy/test_platform_dev_local_leaf.py": "505da7984dea516cf33f530058a7189e1029c457",
    "src/shared/packages/django-marshal/src/django_marshal_portal/mcp_asgi.py": "7e8a69c677346b01ed624396245c5dc39806ed39",
    "src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py": "0863d1d2c847861adab93320c6aa5e4e0a0f6d3e",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/publisher_host.py": "8578c7d17f91dccb85a16c1c52cd37ee9a25ee60",
@@ -6793,7 +6793,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "4dbb489e217cb953b572297fce55bdabbb39a1b7"
+  "memlog": "04cc3bdc5c9d5d332eff9d33ee37f07db657d1cd"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
