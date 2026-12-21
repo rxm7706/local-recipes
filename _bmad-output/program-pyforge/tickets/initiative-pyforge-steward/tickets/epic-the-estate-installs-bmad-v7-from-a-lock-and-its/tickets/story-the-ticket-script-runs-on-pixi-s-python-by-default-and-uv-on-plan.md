@@ -3,12 +3,12 @@ title: "the ticket script runs on pixi's Python by default, and `uv` on request"
 type: chore
 ticket: 17
 created: '2026-12-21'
-status: in-progress
+status: done
 story: 164-17-the-ticket-script-runs-on-pixi-s-python-by-default-and-uv-on-request
 spec: spec-pyforge-steward
 difficulty: 'low'
 review_loop_iteration: 0
-followup_review_recommended: true
+followup_review_recommended: false
 declared_low_risk: false
 surface: ["src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md", "src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_mint_story.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py", "pixi.toml", "pixi.lock", "environment.yaml", ".github/workflows/pyforge-pip-install.yml", "docs/dreams/pyforge-steward.md"]
 context:
@@ -16,6 +16,27 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
 warnings: []
+deferred:
+  - summary: >-
+      The guard that finds the environments running the ticket script misses a caller that imports `ticket_tree` under
+      another name.
+    evidence: |-
+      2026-12-21. Found by the review of Story 164.17 and measured again at its close: `_refers_to_a_verb` answers
+      `False` for `import pyforge.core.ticket_tree as tt` and for `from pyforge.core import ticket_tree as tt`, each
+      followed by `tt.status()`, and `True` for the plain name. No station source imports it under another name today.
+      Closes when the guard follows an import's own name, as doctor's `test_source_independence.py` does, shown red on
+      a planted aliased caller.
+    location: src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py:53
+    severity: low
+  - summary: >-
+      On the default runner, an environment without PyYAML gets the script's bare `ModuleNotFoundError`, with no word of
+      the `uv` runner.
+    evidence: |-
+      2026-12-21. Found by the review of Story 164.17. `_run` raises `TicketTreeError` with the script's own stderr, and
+      nothing names PyYAML's place in the environment or `PYFORGE_TICKETS_RUNNER=uv`, the way out. Closes when that
+      error names both, shown red on a runner whose script cannot import `yaml`.
+    location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:398
+    severity: low
 ---
 
 <intent-contract>
@@ -58,7 +79,17 @@ These runs used a scratch Python 3.14 with the station sources on `sys.path`, no
 
 ## Result
 
-In progress: the code and tests are written; the lock re-solve and the full preflight wait on a machine with pixi. A separate session reviews the change before it is marked built.
+Landed on `main` as PR #4 (merge commit `0a09172eb0`, 2026-12-21). The reader, the guard and their tests are `572d5aaaee`;
+the re-solved lock, in which `pyforge-core` and `pyforge-testing-kit` lock PyYAML, is `727697022e`.
+
+- The runs the Verification section owed: a full `pr-preflight` on the operator's machine at `422e11882b`, the pull
+  request's head, exited 0 over 53 lanes, both halves of steward's suite among them (3084 passed and 3 skipped, then 33
+  passed; 2600 passed, then 75 passed). Its receipt is the `pyforge/preflight-full` status on that commit.
+  Two earlier runs that day were red.
+- The pull request's CI: 52 checks passed, 11 skipped, none failed.
+- The review was a separate session's. It reported no blocker and the two low findings under `deferred` above. The
+  repository holds no review record of its own; this line is the lead's report of it.
+- `DW-steward-164-16-2` is closed by this Story: the guard finds its environments from the code.
 
 ## Covers (v7 ids)
 
