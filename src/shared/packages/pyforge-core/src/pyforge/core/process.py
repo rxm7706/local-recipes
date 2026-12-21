@@ -91,7 +91,7 @@ def _darwin_start_time(kinfo_proc: bytes | None) -> float | None:
     seconds, microseconds = _DARWIN_STARTTIME.unpack_from(kinfo_proc)
     if seconds <= 0:
         return None
-    return float(seconds) + microseconds / 1_000_000
+    return float(seconds + microseconds / 1_000_000)
 
 
 @dataclass(frozen=True)
