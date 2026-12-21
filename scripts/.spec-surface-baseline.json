@@ -6309,7 +6309,7 @@
    "docs/foundry/upstream-drafts/sbom-crm-click-cap.md": "df4214382359b8326f444a27d618e8a016e8e6e8",
    "docs/foundry/upstream-drafts/sbom-python-agent-platform-co-solve.md": "259832e2881af68558eeaaf357f3e482d12b552d",
    "docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md": "13f01aad093a1d8e3ae282785f679225289cac51",
-   "docs/foundry/upstream-todos.yaml": "34a634e91edef0537f826e0f548c628fc2047380",
+   "docs/foundry/upstream-todos.yaml": "003af20fba621f88ab051bf55cbec788b12c5234",
    "docs/governance/bmad-module-set.toml": "7b81cac157146dbd7ef469652fb86457283d5e15",
    "docs/governance/ci-surfaces.schema.json": "d13ac0931af586ce79c66a4e283c9e95567536d9",
    "docs/governance/ci-surfaces.yaml": "5e2839a16974b9beee1e54e7a6cb288e19d1c915",
@@ -6793,7 +6793,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "26e249dc3b2435481ecb24501e548610907ddab3"
+  "memlog": "b102207d79a5d7794c0283f52a3b5130befc0816"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

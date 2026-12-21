@@ -83,13 +83,17 @@ items:
       kind: pr-close
       verified: 2026-10-10
     fix_kind: ours
-    state: drafted
+    state: retired
+    reason: the operator closed both pull requests on 2026-12-21; the langflow feedstock publishes both bundles
     draft: docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md
     issue_url: null
     observed: null
-    decided_by: agent
-    date: 2026-10-10
-    history: []
+    decided_by: operator
+    date: 2026-12-21
+    history:
+      - state: drafted
+        decided_by: agent
+        date: 2026-10-10
 
   - id: crm-sentinel-type-key-leak
     title: crm 0.10.6 SentinelType repr leaked as YAML key (G121)
