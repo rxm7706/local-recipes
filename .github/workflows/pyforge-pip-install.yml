@@ -107,15 +107,16 @@ jobs:
       - uses: ./.github/actions/setup-estate-python
 
       # --- venv 1: pyforge-core WITH dependencies -------------------------
-      # uv is a test tool here, not a package dependency: core's tests/unit holds the live-tree module that runs
-      # the ticket tree's script as `uv run` on the tracked store (marshal Story 139.1), and the runner carries no
-      # uv of its own (steward Story 164.16, STEWRD-CAP-151). The test step puts this venv's bin first on PATH so
-      # the venv's own uv is the one found, as a pixi environment's bin is.
-      - name: Install pyforge-core (with deps), pytest and uv
+      # PyYAML and uv are test tools here, not package dependencies: core's tests/unit holds the live-tree module
+      # that runs the ticket tree's script on the tracked store (marshal Story 139.1). The script runs on this venv's
+      # Python by default and imports PyYAML (steward Story 164.17); with PYFORGE_TICKETS_RUNNER=uv it runs as
+      # `uv run`, and the runner carries no uv of its own (steward Story 164.16, STEWRD-CAP-151). The test step puts
+      # this venv's bin first on PATH so the venv's own uv is the one found, as a pixi environment's bin is.
+      - name: Install pyforge-core (with deps), pytest, PyYAML and uv
         run: |
           python -m venv .venv-core
           .venv-core/bin/python -m pip install --quiet --upgrade pip
-          .venv-core/bin/python -m pip install --quiet pytest uv
+          .venv-core/bin/python -m pip install --quiet pytest pyyaml uv
           .venv-core/bin/python -m pip install --quiet ./src/shared/packages/pyforge-core
 
       - name: Generate parity matrix and run pyforge-core tests

@@ -10,7 +10,7 @@ difficulty: 'low'
 review_loop_iteration: 0
 followup_review_recommended: true
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md", "src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_mint_story.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py", "pixi.toml", "pixi.lock", "environment.yaml", "docs/dreams/pyforge-steward.md"]
+surface: ["src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md", "src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py", "src/shared/packages/pyforge-marshal/tests/unit/test_mint_story.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py", "pixi.toml", "pixi.lock", "environment.yaml", ".github/workflows/pyforge-pip-install.yml", "docs/dreams/pyforge-steward.md"]
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
@@ -51,6 +51,7 @@ warnings: []
 - The guard, `test_ticket_script_environments_carry_uv.py`: the planted-caller cases pass; with marshal's `uv` declaration removed it is red ("pyforge-marshal: runs the ticket tree's script but none of its features declares uv"), the mutant `DW-steward-164-16-2` names.
 - Marshal's `test_drain_reads_the_ticket_tree.py`, `test_mint_story.py`, `test_dispatch_project_root.py`: 77 passed. Steward's `test_upgrade_prove_landed_v7_tree.py`: 7 passed.
 - `pyforge-core/tests/meta/test_public_contract.py` held the contract to the new names: red until `contract.md` listed `RUNNER_ENV`, `runner_argv` and `PYFORGE_TICKETS_RUNNER`, then green. The whole core suite: 2945 passed, 2 failed; one of the two is this contract case, fixed since, and the other, `test_hooks.py::test_load_entry_points_registers_the_installed_dummy`, fails on `main` too in a scratch Python with no installed package.
+- CI's `pip-install` job (a venv, not pixi) went red on the default runner, `ModuleNotFoundError: No module named 'yaml'`; reproduced in a scratch venv (red), green once PyYAML is installed, so the job's core venv installs `pyyaml` beside `uv`.
 - Owed on the operator's machine (pixi): `pixi lock`, `environment.yaml` regenerated, the guard's `pyyaml` lock case green (red today: `pyforge-core` and `pyforge-testing-kit` lock no PyYAML), both halves of steward's suite in `pyforge-steward`, and `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`.
 
 These runs used a scratch Python 3.14 with the station sources on `sys.path`, not the pixi environments; the pixi runs above are the merge bar.
