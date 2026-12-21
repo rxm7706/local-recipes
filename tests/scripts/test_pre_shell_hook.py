@@ -32,6 +32,7 @@ import io
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -3781,7 +3782,10 @@ def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_
     assert not matcher.search("read_file")
     (handler,) = group["hooks"]
     assert handler.get("type", "command") == "command"
-    assert ".agents/hooks/pre-shell.py" in handler["command"]
+    # agy runs the command from the folder that holds hooks.json (`_agy_hook_cwd`), so its path is read from there.
+    interpreter, script = shlex.split(handler["command"])
+    assert interpreter == "python3"
+    assert Path(os.path.normpath(REPO_ROOT / ".agents" / script)) == REPO_ROOT / ".agents" / "hooks" / "pre-shell.py"
 
 
 # --------------------------------------------------------------------------

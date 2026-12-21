@@ -26,7 +26,7 @@ OLD_WRAPPERS = ".claude/scripts"
 GUARD = ".agents/hooks/pre-shell.py"
 OLD_GUARD = ".claude/hooks/pre-shell.py"
 #: Each harness's registration: the events that run the guard, how many guard commands they hold, and the folder the
-#: harness runs a command from (Antigravity runs from ``.agents/``, hence its ``../.agents/hooks/pre-shell.py``).
+#: harness runs a command from (Antigravity runs from ``.agents/``, hence its ``hooks/pre-shell.py``).
 REGISTRATIONS = {
     ".claude/settings.json": (("PreToolUse",), 3, "."),  # the Bash, Edit|Write|NotebookEdit and mcp__.* matchers
     ".cursor/hooks.json": (("beforeShellExecution", "preToolUse"), 2, "."),

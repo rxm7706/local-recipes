@@ -20,7 +20,7 @@ sources:
   - docs/governance/machine-baseline.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/machine_baseline.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
-verified: 2026-12-20
+verified: 2026-12-21
 ---
 
 # How to Configure Your Coding Agent for This Repo

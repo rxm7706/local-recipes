@@ -11211,7 +11211,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 954c0145372e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-21 — already fixed: commit 572d5aaaee5fd649140cf0d78933db8063315dd7 (steward Story 164.17) derives the environments from the station packages that refer to a script-running verb of `pyforge.core.ticket_tree` (src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py:74), and its planted-caller cases are red on an environment with neither package.
   verified: 2026-12-18 — still-open — `ENVIRONMENTS` is still the hand list of four (src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py:34, read 2026-12-18); deriving it means walking every package's callers of `pyforge.core.ticket_tree`'s script-running verbs (`status`, `next`, `find`, `trace`, `mark`), mapping each package to its environment and showing the guard red on a planted caller in an environment with no `uv`, a new analysis with its own fixtures and more than about an hour
 
 ### DW-steward-164-16-3: The re-solved lock was written by pixi 0.87.0 while CI pins 0.85.0, so it carries `__unix=0=0` and 15 purl `source=` flips that a 0.85.0 lock would not.
@@ -11566,4 +11567,26 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   fix: have `start_workspace` run `scripts/mcp_manifest.py --write-local` in the new tree, as `steward setup`'s `mcp-config` step does (`bootstrap.py`, `_mcp_config_step`), a failed render a warning and never a failed start; test the render in a fixture worktree and the warning
   owner: steward
   severity: low
+  status: open
+
+### DW-steward-164-17: The guard that finds the environments running the ticket script misses a caller that imports `ticket_tree` under another name.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-ticket-script-runs-on-pixi-s-python-by-default-and-uv-on-plan.md`
+  summary: The guard that finds the environments running the ticket script misses a caller that imports `ticket_tree` under another name.
+  evidence: 2026-12-21. Found by the review of Story 164.17 and measured again at its close: `_refers_to_a_verb` answers `False` for `import pyforge.core.ticket_tree as tt` and for `from pyforge.core import ticket_tree as tt`, each followed by `tt.status()`, and `True` for the plain name. No station source imports it under another name today. Closes when the guard follows an import's own name, as doctor's `test_source_independence.py` does, shown red on a planted aliased caller.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py:53
+  origin: spec-deferred e50b7040f412 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-21 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-164-17-2: On the default runner, an environment without PyYAML gets the script's bare `ModuleNotFoundError`, with no word of the `uv` runner.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-ticket-script-runs-on-pixi-s-python-by-default-and-uv-on-plan.md`
+  summary: On the default runner, an environment without PyYAML gets the script's bare `ModuleNotFoundError`, with no word of the `uv` runner.
+  evidence: 2026-12-21. Found by the review of Story 164.17. `_run` raises `TicketTreeError` with the script's own stderr, and nothing names PyYAML's place in the environment or `PYFORGE_TICKETS_RUNNER=uv`, the way out. Closes when that error names both, shown red on a runner whose script cannot import `yaml`.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:398
+  origin: spec-deferred a7cee1ca37a1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-21 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

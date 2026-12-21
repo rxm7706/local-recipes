@@ -17,6 +17,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import stat
 import subprocess
 import sys
@@ -448,6 +449,19 @@ def test_project_settings_custom_instructions_point_at_agents_md() -> None:
     assert len(principles) >= 8, principles
     listed = [p for p in principles if p.casefold() in sentence.casefold()]
     assert not listed, f"customInstructions restates AGENTS.md principles {listed}; point at the section instead"
+
+
+def test_project_settings_switch_claude_code_attribution_off() -> None:
+    """AGENTS.md § Policy forbids a `Co-Authored-By` line and any AI attribution in a commit message, and the commit-msg
+    hook refuses one, yet Claude Code adds its own trailer and pull-request line unless a settings file says not to. The
+    checked-in settings switch both off (operator ruling 2026-12-19 (eq), steward Story 168.2), in the object form of
+    Claude Code's documented `attribution` setting: the form `false` needs Claude Code 2.1.281, and an older release
+    skips a whole settings file that holds a value it rejects, hooks and permissions included."""
+    settings = json.loads((_repo_root() / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    attribution = settings.get("attribution")
+    assert isinstance(attribution, dict), f"`attribution` must be the object form, got {attribution!r}"
+    assert attribution.get("commit") == "" and attribution.get("pr") == "", attribution
+    assert attribution.get("sessionUrl") is False, attribution
 
 
 def _mode_check_script() -> Path:
@@ -1987,6 +2001,19 @@ HOOK_FILES: Mapping[str, tuple[str, tuple[str, ...]]] = {
     "gemini": (".gemini/settings.json", ("BeforeTool",)),
 }
 _SESSION_HOOK = ".agents/hooks/pre-shell.py"
+#: The folder a harness runs its hook commands from, where it is not the repository root: Antigravity runs them from the
+#: folder that holds its hooks file (captured with agy 1.5.22, steward Story 158.2).
+_HOOK_RUN_FROM: Mapping[str, str] = {"antigravity": ".agents"}
+
+
+def _runs_session_hook(command: str, run_from: str) -> bool:
+    """Whether a word of ``command``, read from the folder the harness runs it in, is the session hook's path."""
+    root = "$CLAUDE_PROJECT_DIR/"
+    return any(
+        os.path.normpath(word.removeprefix(root) if word.startswith(root) else os.path.join(run_from, word))
+        == _SESSION_HOOK
+        for word in shlex.split(command)
+    )
 
 
 def _event_commands(data: object, event: str) -> list[str]:
@@ -2031,7 +2058,8 @@ def hook_registration_breaks(root: Path, verified: Iterable[str]) -> list[str]:
             except OSError, ValueError:
                 pass
         if not datas or not all(
-            any(_SESSION_HOOK in c for d in datas for c in _event_commands(d, ev)) for ev in events
+            any(_runs_session_hook(c, _HOOK_RUN_FROM.get(harness, "")) for d in datas for c in _event_commands(d, ev))
+            for ev in events
         ):
             broken.append(harness)
     return broken
@@ -2334,6 +2362,16 @@ def _antigravity_file_gone(root: Path) -> None:
     (root / ".agents" / "hooks.json").unlink()
 
 
+def _antigravity_command(command: str) -> Callable[[Path], None]:
+    def mutate(root: Path) -> None:
+        hook = {"type": "command", "command": command}
+        (root / ".agents" / "hooks.json").write_text(
+            json.dumps({"guard": {"PreToolUse": [{"matcher": "run_command", "hooks": [hook]}]}}), encoding="utf-8"
+        )
+
+    return mutate
+
+
 def _claude_points_elsewhere(root: Path) -> None:
     path = root / ".claude" / "settings.json"
     path.write_text(path.read_text(encoding="utf-8").replace("pre-shell.py", "other.py"), encoding="utf-8")
@@ -2345,6 +2383,8 @@ def _claude_points_elsewhere(root: Path) -> None:
         (None, ("claude", "cursor", "antigravity"), []),
         (_cursor_drops_shell, ("claude", "cursor", "antigravity"), ["cursor"]),
         (_antigravity_file_gone, ("claude", "cursor", "antigravity"), ["antigravity"]),
+        (_antigravity_command("python3 hooks/pre-shell.py"), ("antigravity",), []),
+        (_antigravity_command("python3 .agents/hooks/pre-shell.py"), ("antigravity",), ["antigravity"]),
         (_claude_points_elsewhere, ("claude", "cursor", "antigravity"), ["claude"]),
         (None, ("claude", "a-new-harness"), ["a-new-harness"]),
         (None, ("codex",), ["codex"]),
@@ -2353,6 +2393,8 @@ def _claude_points_elsewhere(root: Path) -> None:
         "clean",
         "cursor-no-shell-event",
         "antigravity-no-file",
+        "antigravity-path-from-its-run-folder",
+        "antigravity-path-from-the-root",
         "claude-other-script",
         "no-table-row",
         "codex-no-file",
