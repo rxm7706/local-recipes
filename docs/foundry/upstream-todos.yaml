@@ -252,3 +252,69 @@ items:
     decided_by: agent
     date: 2026-12-21
     history: []
+
+  # What the estate refresh of 2026-12-21 moved down (`source: finding:estate-refresh-2026-12-21-downgrades`). The
+  # operator accepted the three downgrades that day; each item says what brings the newer version back.
+  - id: refresh-graphviz-macos
+    title: graphviz falls from 14.1.2 to 12.0.0 on osx-arm64 until PostgreSQL 17 is rebuilt for icu 79
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - git 2.56.1 on osx-arm64 needs libintl 1.0, and graphviz 14 needs gtk3
+      - the gtk3 builds for libintl 1.0 need libharfbuzz 15.2, which needs icu 79; PostgreSQL 17 needs icu 78
+      - a trial solve with git held at 2.56.0 on osx-arm64 kept graphviz 14.1.2
+      - held environments are pyforge-atlas, pyforge-container and pyforge-foundry-full, on osx-arm64 only
+      - clears with node26-postgresql-17
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: refresh-conda-recipe-manager-macos
+    title: conda-recipe-manager falls from 0.5.0 to 0.2.1 on osx-arm64, following graphviz
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - conda-recipe-manager 0.3.0 to 0.5.0 need pygraphviz, whose builds need graphviz 14
+      - held environments are cfe and pyforge-foundry-full, on osx-arm64 only; the crm feature's own environments keep 0.10.6
+      - clears with refresh-graphviz-macos
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: refresh-langchainhub-packaging
+    title: langchainhub falls from 0.1.21 to 0.1.18, since 0.1.19 and later cap packaging <25
+    source: finding:estate-refresh-2026-12-21-downgrades
+    evidence:
+      - langflow 1.14.1 brings lfx 1.14.1, which needs packaging >=26.3,<27.0
+      - langchainhub 0.1.21, the newest on PyPI (2024-08-11), requires packaging <25; 0.1.18 has no packaging pin
+      - conda-forge's langflow recipe asks for langchainhub >=0.1.15,<0.2.0; langflow 1.14.1 on PyPI does not list it
+      - held environments are python-agent-platform and platform-dev, on linux-64 and osx-arm64
+      - clears when langchainhub lifts the cap, or when the langflow recipe drops the dependency
+    target:
+      tracker: github
+      repo: conda-forge/langchainhub-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
