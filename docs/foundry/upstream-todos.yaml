@@ -1,4 +1,6 @@
 schema_version: 1
+# Name a feedstock or staged-recipes pull request in plain words in a new or edited item, never as a link
+# (operator, 2026-12-21).
 items:
   - id: sbom-conda-smithy-co-solve
     title: conda-smithy CalVer 2026.x needs conda package for SBOM co-solve
@@ -122,4 +124,131 @@ items:
     observed: null
     decided_by: agent
     date: 2026-10-10
+    history: []
+
+  # What holds the estate on nodejs 24 (`source: finding:nodejs-26-lts`). The estate moves to the 26.x LTS line
+  # once every item below is resolved or retired; how to re-check them: docs/how-to/track-upstream-todos.md
+  # § The nodejs 26 blocker list. Measured 2026-12-21 against nodejs 26.15.1 on linux-64, osx-arm64 and win-64.
+  - id: node26-marp-cli
+    title: marp-cli has no nodejs 26 build on conda-forge; every environment that carries it is held
+    source: finding:nodejs-26-lts
+    evidence:
+      - conda-forge marp-cli 4.2.3, the newest there, has builds for nodejs 22 and 24 only, on every platform
+      - Marp itself runs on nodejs 26 since 4.4.0 (https://github.com/marp-team/marp-cli/issues/737)
+      - marp-cli feedstock, pull request 23 (4.5.0; nodejs 24 and 26 builds green; open, waiting on review)
+      - marp-cli feedstock, pull request 20 (the bot's nodejs 26 rebuild; its builds fail)
+    target:
+      tracker: github
+      repo: conda-forge/marp-cli-feedstock
+      kind: comment
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-codegraph
+    title: codegraph supports nodejs 20 to 24 only; every linux-64 environment that carries it is held
+    source: finding:nodejs-26-lts
+    evidence:
+      - codegraph 1.6.7 package.json engines.node is ">=20.0.0 <25.0.0"
+      - the codegraph feedstock recipe skips nodejs >=25 for a V8 crash (its pull request 6)
+      - https://github.com/colbymchenry/codegraph/issues/81 (the crash; closed 2026-04-12, the engines cap stays)
+    target:
+      tracker: github
+      repo: colbymchenry/codegraph
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-postgresql-17
+    title: PostgreSQL 17 is not rebuilt for zstd 1.6 and icu 79; it holds nodejs 26 and Python 3.14.11
+    source: finding:nodejs-26-lts
+    evidence:
+      - every postgresql 17.x build needs zstd <1.6, and libpq 17.12 needs icu 78 (17.12 build 1, 2026-11-19)
+      - nodejs 26.15.1 needs zstd 1.6 and icu 79 on linux-64 and osx-arm64
+      - python 3.14.11 needs zstd 1.6 on every platform, and icu 79 through libsqlite 3.55 on linux-64 and osx-arm64
+      - conda-forge/postgresql-feedstock rebuilt main and v18.x for both on 2026-11-27, and has no such pull request for v17.x
+      - the estate stays on PostgreSQL 17 (CUTOVR-CAP-12), so a move to 18 is not a way out
+    target:
+      tracker: github
+      repo: conda-forge/postgresql-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-dbt-protobuf
+    title: dbt-adapters and dbt-common need protobuf <7, which nodejs 26 rules out in local-recipes
+    source: finding:nodejs-26-lts
+    evidence:
+      - dbt-adapters 1.25.0 and dbt-common 1.39.0, the newest on PyPI, both require protobuf >=6.0,<7.0
+      - nodejs 26.15.1 links libabseil 20260817, and conda-forge has no protobuf 6 build for Python 3.14 that does
+      - only the local-recipes environment carries dbt, so dropping it there clears this item too
+    target:
+      tracker: github
+      repo: dbt-labs/dbt-adapters
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-bigquery-storage-pandas
+    title: conda-forge's google-cloud-bigquery-storage caps pandas <3 where the project itself allows it
+    source: finding:nodejs-26-lts
+    evidence:
+      - conda-forge/google-cloud-bigquery-storage-feedstock recipe/meta.yaml (2.44.0) requires pandas >=1.1.3,<3.0.0
+      - google-cloud-bigquery-storage 2.44.0 on PyPI allows pandas <4.0.0 and protobuf <8.0.0
+      - the older releases that take our pandas 3 need protobuf <7, which nodejs 26 rules out
+      - only the local-recipes environment is held; the trial solve met it on osx-arm64
+    target:
+      tracker: github
+      repo: conda-forge/google-cloud-bigquery-storage-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
+    history: []
+
+  - id: node26-pymupdf-macos
+    title: the mupdf builds that fit nodejs 26 need macOS 15, and the estate's minimum is macOS 14.5
+    source: finding:nodejs-26-lts
+    evidence:
+      - pymupdf needs mupdf, which needs mesalib, whose mesa-lavapipe needs __osx >=15.0 in every build that fits
+      - pixi.toml declares osx-arm64-min with macos = "14.5"
+      - only local-recipes on osx-arm64 is held (pymupdf, and ppt-master which needs it); a macOS 15 minimum clears it too
+    target:
+      tracker: github
+      repo: conda-forge/mesalib-feedstock
+      kind: issue
+      verified: 2026-12-21
+    state: proposed
+    draft: null
+    issue_url: null
+    observed: null
+    decided_by: agent
+    date: 2026-12-21
     history: []

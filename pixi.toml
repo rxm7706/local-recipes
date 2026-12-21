@@ -41,8 +41,9 @@ platforms = [
 python = "3.14.10.*"
 
 # The estate's nodejs, declared once (steward Story 149.2): the newest 24.x LTS release. The operator's range is
-# >=24.19.0,<27.0,!=25.* (the 24.x and 26.x LTS lines, never 25.x, Node's odd non-LTS release); marp-cli 4.2.3
-# requires nodejs >=24.4.1,<25, so one version for every environment is on the 24 line.
+# >=24.19.0,<27.0,!=25.* (the 24.x and 26.x LTS lines, never 25.x, Node's odd non-LTS release). One version serves
+# every environment, and it stays on the 24 line while docs/foundry/upstream-todos.yaml holds an open item with
+# `source: finding:nodejs-26-lts`: that list says what blocks 26.x and what each blocker waits for.
 # Every environment that carries nodejs lists the `node` feature, and no other feature names nodejs, so they all
 # resolve this one version; docs-site/.nvmrc and docs-site/package.json's engines name it too, and
 # target-version-check holds all of them to this line. To move it: change this line, then re-lock.
@@ -1018,7 +1019,7 @@ pytest = ">=9.2.0"                # pyforge-station-coverage-gates' scripts/cove
 pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.9.0"          # steward Story 117.16 / mason Story 48.1 (STEWRD-CAP-175): scripts-lib-test and test-ci-meta run -n auto in the Guild environment; execnet is its one new package there
 pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2026-12-04 (operator ruling), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64; the SelfExplainML 4.2.1 channel pin it replaces existed because 4.3.4 then came only for node 26
-marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either -- nodejs 26 forces libabseil >=20260526.0, which a2a-sdk's protobuf cannot take. Bump both sites together once that ecosystem gap closes.
+marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
 bmad-module-skill-forge = ">=12.0.0,<13"  # Story 63.6 (STEWRD-CAP-152): `steward upgrade` re-applies local skill edits from the packaged skf source (release catalog `packaged_source`), and only the Guild env exists at runtime -- mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin (conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on)
@@ -2529,7 +2530,7 @@ hf-transfer = ">=0.1.9"           # 3x faster GGUF/safetensors downloads at firs
 lxml = ">=6.2.1"                  # Fast XML / HTML parser (libxml2 bindings)
 mammoth = ">=1.13.1"              # Focused .docx → Markdown converter (used in markitdown's Word loader)
 markitdown = ">=0.1.8"            # Microsoft's document → Markdown converter
-marp-cli = ">=4.2.3"              # Marp CLI for Markdown → slide-deck rendering. conda-forge's marp-cli-feedstock tops out here (nodejs 22/24 builds only). 4.5.0 built locally against nodejs 26.6.0 and published to SelfExplainML (recipes/marp-cli) -- NOT adopted as this env's floor yet: nodejs 26 forces libabseil >=20260526.0, which conflicts with a2a-sdk's protobuf (max libabseil epoch ~20260107 across its whole build matrix). Bump once that ecosystem gap closes.
+marp-cli = ">=4.2.3"              # Marp CLI for Markdown → slide-deck rendering. conda-forge's marp-cli-feedstock tops out here (nodejs 22/24 builds only). 4.5.0 built locally against nodejs 26.6.0 and published to SelfExplainML (recipes/marp-cli) -- NOT adopted as this env's floor yet: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close.
 matplotlib-base = ">=3.11.2"      # General-purpose 2D plotting library, without the Qt GUI backend: Story 67.1 holds libpq 17 in every env, and every current qt6-main (pulled by the `matplotlib` metapackage via pyside6) links libpq 18; Agg / headless plotting is unchanged
 mermaid-py= ">=0.9.0"             # Python wrapper around the Mermaid diagram renderer
 markdown = ">=3.11.4"             # Markdown parser (used in markitdown)
