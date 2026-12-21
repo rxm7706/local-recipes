@@ -35,6 +35,11 @@
       "Bash(git push -f *)"
     ]
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true,
     "egm@egm": true

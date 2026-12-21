@@ -450,6 +450,19 @@ def test_project_settings_custom_instructions_point_at_agents_md() -> None:
     assert not listed, f"customInstructions restates AGENTS.md principles {listed}; point at the section instead"
 
 
+def test_project_settings_switch_claude_code_attribution_off() -> None:
+    """AGENTS.md § Policy forbids a `Co-Authored-By` line and any AI attribution in a commit message, and the commit-msg
+    hook refuses one, yet Claude Code adds its own trailer and pull-request line unless a settings file says not to. The
+    checked-in settings switch both off (operator ruling 2026-12-19 (eq), steward Story 168.2), in the object form of
+    Claude Code's documented `attribution` setting: the form `false` needs Claude Code 2.1.281, and an older release
+    skips a whole settings file that holds a value it rejects, hooks and permissions included."""
+    settings = json.loads((_repo_root() / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    attribution = settings.get("attribution")
+    assert isinstance(attribution, dict), f"`attribution` must be the object form, got {attribution!r}"
+    assert attribution.get("commit") == "" and attribution.get("pr") == "", attribution
+    assert attribution.get("sessionUrl") is False, attribution
+
+
 def _mode_check_script() -> Path:
     return _repo_root() / "scripts" / "claude_instruction_mode_check.py"
 
