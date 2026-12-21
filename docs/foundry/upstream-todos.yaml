@@ -1,5 +1,5 @@
 schema_version: 1
-# Name a feedstock or staged-recipes pull request in plain words in a new or edited item, never as a link
+# Name a feedstock or staged-recipes pull request in plain words here, never as a link
 # (operator, 2026-12-21).
 items:
   - id: sbom-conda-smithy-co-solve
@@ -29,8 +29,8 @@ items:
     evidence:
       - docs/foundry/sbom-gaps.md:12
       - pixi.toml:1233-1240
-      - https://github.com/conda-forge/conda-recipe-manager-feedstock/pull/44
-      - https://github.com/conda-forge/conda-recipe-manager-feedstock/pull/46
+      - conda-recipe-manager feedstock, pull request 44
+      - conda-recipe-manager feedstock, pull request 46
       - conda-forge/conda-recipe-manager-feedstock recipe/meta.yaml:29
       - conda-forge/click-feedstock recipe/recipe.yaml (click 8.5.0)
       - pixi.lock (click 8.4.1 in grayskull/local-recipes; 8.5.0 elsewhere)
