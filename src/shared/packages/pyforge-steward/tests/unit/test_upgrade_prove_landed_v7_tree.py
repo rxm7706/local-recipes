@@ -76,7 +76,8 @@ DISPOSITIONS = "".join(
 
 
 class _ThisPython:
-    """``pyforge.core.process.PosixProcess`` with ``uv run <script>`` run by this interpreter, which carries PyYAML."""
+    """``pyforge.core.process.PosixProcess`` with the script run by this interpreter, which carries PyYAML: the default
+    runner's argv as given, and the ``uv`` runner's ``uv run <script>`` with ``uv run`` replaced by it."""
 
     def run(self, argv: Sequence[str], *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         command = [sys.executable, *argv[2:]] if list(argv[:2]) == ["uv", "run"] else list(argv)

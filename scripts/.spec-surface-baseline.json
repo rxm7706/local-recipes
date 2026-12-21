@@ -6271,7 +6271,7 @@
    ".dockerignore": "5cbf5ead00d340a5215cad88811540369b8e817c",
    ".github/workflows/lint-types.yml": "91837d4d3a254cede6555959fbe1fe5f44569f88",
    ".github/workflows/pages.yml": "b49800396028d2a8099538f7f66bbc2f834428ce",
-   ".github/workflows/pyforge-pip-install.yml": "7dd03c66ab5a8ab7a01d8fb98b296e641d910bc6",
+   ".github/workflows/pyforge-pip-install.yml": "e599dc277113b481fdac6dfc95d3980aa157179f",
    ".pre-commit-config.yaml": "bbf6480c30619232b0ff9bbff51af0867b0834da",
    ".steward/keys-inventory.yaml": "bf804e787eef3694f18c70b2c617c22d15e640fd",
    ".steward/repo-sets.example.yaml": "b9e117fef74982791ef0276ddf2e0c84c0f5b14e",
@@ -6335,8 +6335,8 @@
    "evals/review-catches-planted-defect/probes/mutated-probe.json": "9c3cce3d62357f08ef5fd76a625312997778f7ad",
    "evals/review-catches-planted-defect/scoring-policy.json": "18b8ff32419ccef507e68c659ed789fca0461102",
    "evals/review-catches-planted-defect/test_driver.py": "743669ea439dda0220f88a80f73edfc6b28bbac4",
-   "pixi.lock": "526fbb1fa54a5a78010d806c191c263887fc267d",
-   "pixi.toml": "3609575512f08951e95fb2349c32acbaaf4d0257",
+   "pixi.lock": "7d470a7d8494041f6405e9664c098de070f828fc",
+   "pixi.toml": "94b7dfeeaac0bb52f62669da742cad9ca58aff27",
    "recipes/bmad-eval-quality/LICENSE": "55625f964b7ddb4580e8e3612d553a6cada606f7",
    "recipes/bmad-eval-quality/build.bat": "79dcc2ecf4d78df61c2799cc5fb9be9fb988eae8",
    "recipes/bmad-eval-quality/build.sh": "aa8925aaf5b98492d41cf6a5389f9ee150dce298",
@@ -6617,7 +6617,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "e3be4ba9f7d4c4e1f14ae60de513e370c32efb93",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
-   "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py": "6987c135446ddcf4c684c28940bddd4c2d7cadd7",
+   "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py": "93b1ff2ba71b1a084e07dcf3c451c4298e2327b3",
    "src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py": "6417092cfec59e25ad29bba681a5da4728ca00e5",
    "src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py": "f474a3001aeedf59d9cb46b9b17af4a3463c88e8",
    "src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py": "983563030e135122ae3d0caa322a3bbe44a3d245",
@@ -6767,7 +6767,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py": "784d46eb7c3b7d9905cca1edab4cd48feabb0e1d",
    "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py": "b01f74b75852622d196556820b2c80a03c9cbb83",
    "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py": "aef6849d9dcdcb3a745c666383985137022c1dc6",
-   "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py": "b513b93615f00b83e34eb229ef41acb4216efd8d",
+   "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py": "601a84b0609c4643521fdcb46316b733316e3a5c",
    "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py": "d1626293cfdb200b7f3de612a64b77ab35274e71",
    "src/shared/packages/pyforge-steward/tests/unit/test_workspace.py": "0296a4e3a43e4ad1ef526f0a5f98a5ad3e2663f9",
    "src/shared/packages/pyforge-steward/tests/unit/test_workspace_clean_delete.py": "e92b12f4dda248fcb55c09a0cfde77ebedb49d94",
@@ -6793,7 +6793,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "b02e804fcf6e9e8eb84f756f7aa8f0986a76ab1f"
+  "memlog": "76e2a5bb3c4096cdb329746a6ece4804d67e0e9c"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

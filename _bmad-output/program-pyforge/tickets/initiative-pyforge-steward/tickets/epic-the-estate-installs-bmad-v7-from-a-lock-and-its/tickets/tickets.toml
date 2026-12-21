@@ -192,3 +192,15 @@ hitl = false
 risk = "low"
 v6_key = "164-16-uv-is-in-each-environment-that-runs-a-ticket-script"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3"]
+
+[[entry]]
+id = 17
+type = "story"
+title = "the ticket script runs on pixi's Python by default, and `uv` on request"
+description = "`pyforge.core.ticket_tree` runs `tickets.py` with the environment's own Python unless `PYFORGE_TICKETS_RUNNER` is `uv`, and the guard finds the environments that run it from the code.\n\nOriginal criteria (minted 2026-12-21 on the operator's rulings of that day, docs/dreams/pyforge-steward.md, the entry 'The ticket script runs on pixi's Python by default, and `uv` stays the BMAD-native way'):\nAs the operator whose packages come from conda-forge through pixi,\nI want the ticket script to run on the environment's own Python by default, with `uv` kept as a switch,\nSo that a ticket command fetches nothing from PyPI outside the lock, and the BMAD-native form still works.\n\n**Type:** chore • **Effort:** S • **Deps:** steward:S-164.16 • **FR/AD:** spec-pyforge-steward CAP-151 (a station's own environment carries what its code wields); no AD moves\n**Flag:** none (`type: chore`)\n**Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` and its unit test, the three station tests whose fakes stand in for `uv run`, `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py`, `pixi.toml`, `pixi.lock`, `environment.yaml`, `docs/dreams/pyforge-steward.md`\n**Given** `ticket_tree` runs the script only as `uv run <script>`, which resolves the script's inline PyYAML from PyPI, and the guard of Story 164.16 holds a hand list of four environments (`DW-steward-164-16-2`)\n**When** the reader runs the script as `sys.executable <script>` by default and as `uv run <script>` when `PYFORGE_TICKETS_RUNNER` is `uv`; each environment that runs the script declares `pyyaml` beside `uv`; the guard derives its environments from the station packages that refer to a script-running verb\n**Then** the reader's unit test is red on the old argv and green on the new; an unknown runner value raises before any process starts; the guard is red on a planted caller in an environment with neither package; `pixi lock` re-solved and `environment.yaml` regenerated, the guard's lock cases exit 0; both halves of steward's suite pass in `pyforge-steward`"
+verify = "the reader's unit test is red on the old argv and green on the new; an unknown runner value raises before any process starts; the guard is red on a planted caller in an environment with neither package; after `pixi lock`, the guard's lock cases exit 0; both halves of steward's suite pass in `pyforge-steward`"
+covers = ["STEWRD-CAP-151"]
+after = [16]
+hitl = true
+risk = "low"
+notes = ["hitl: the lock re-solve and the full pr-preflight run on the operator's machine, which has pixi"]

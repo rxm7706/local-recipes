@@ -51,8 +51,44 @@ class FakeRunner:
 ROOT = Path("/checkout")
 
 
+@pytest.fixture(autouse=True)
+def _default_runner(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every case starts on the default runner, whatever the session's environment sets."""
+    monkeypatch.delenv("PYFORGE_TICKETS_RUNNER", raising=False)
+
+
 def _head(root: Path = ROOT) -> list[str]:
-    return ["uv", "run", str(planning_store.tickets_script(root)), "--project-root", str(root)]
+    return [sys.executable, str(planning_store.tickets_script(root)), "--project-root", str(root)]
+
+
+# -- which runner starts the script --------------------------------------------------------------------------------
+
+
+def test_the_default_runner_is_the_environments_own_python():
+    script = planning_store.tickets_script(ROOT)
+    assert ticket_tree.runner_argv(script, {}) == [sys.executable, str(script)]
+    assert ticket_tree.runner_argv(script, {ticket_tree.RUNNER_ENV: ""}) == [sys.executable, str(script)]
+    assert ticket_tree.runner_argv(script, {ticket_tree.RUNNER_ENV: "python"}) == [sys.executable, str(script)]
+
+
+def test_the_uv_runner_runs_the_script_the_way_bmad_ships_it():
+    script = planning_store.tickets_script(ROOT)
+    assert ticket_tree.runner_argv(script, {ticket_tree.RUNNER_ENV: "uv"}) == ["uv", "run", str(script)]
+
+
+def test_the_runner_is_read_from_the_environment_at_call_time(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv(ticket_tree.RUNNER_ENV, "uv")
+    runner = FakeRunner()
+    ticket_tree.status(ROOT, "marshal", runner=runner)
+    assert runner.calls[0][0][:3] == ["uv", "run", str(planning_store.tickets_script(ROOT))]
+
+
+def test_a_runner_the_reader_does_not_know_raises_before_any_call(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv(ticket_tree.RUNNER_ENV, "pip")
+    runner = FakeRunner()
+    with pytest.raises(TicketTreeError, match="PYFORGE_TICKETS_RUNNER='pip' is not one of python, uv"):
+        ticket_tree.status(ROOT, "marshal", runner=runner)
+    assert runner.calls == []
 
 
 # -- through the script: the argv ----------------------------------------------------------------------------------
