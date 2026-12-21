@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 2fbb0ede49d07b6f
-story_count: 672
+source_fingerprint: 4169e219cce81744
+story_count: 673
 test_file_count: 214
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 672
+- **Stories parsed:** 673
 - **Epics parsed:** 169
 - **Test files inventoried:** 214 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `2fbb0ede49d07b6f`
+- **Source fingerprint:** `4169e219cce81744`
 
 ## Risk Assessment
 
@@ -260,11 +260,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py` | meta | 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py` | meta | 164.11, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py` | meta | 165.10 |
-| `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` | meta | 117.14, 117.26, 117.48, 117.49, 117.52, 124.2, 158.1, 158.2, 158.3, 158.5, 164.7, 164.9, 164.11, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` | meta | 117.14, 117.26, 117.48, 117.49, 117.52, 124.2, 158.1, 158.2, 158.3, 158.5, 164.7, 164.9, 164.11, 165.5, 169.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py` | meta | 136.4, 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` | meta | 164.16 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` | meta | 164.16, 164.17 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` | meta | 158.1, 158.2, 158.3, 158.4, 158.5, 165.11, 168.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | 124.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
@@ -365,11 +365,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_main_only.py` | unit | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | 117.52, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row_plants.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | 71.15, 117.49 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | 71.15, 117.49, 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py` | unit | 117.19 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch_root.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` | unit | 71.15, 117.30, 117.48, 124.2, 164.11 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` | unit | 71.15, 117.30, 117.48, 124.2, 164.11, 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py` | unit | 71.15, 117.58 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py` | unit | 145.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py` | unit | 117.17, 117.58 |
@@ -413,7 +413,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py` | unit | 122.3, 165.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py` | unit | 165.1, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py` | unit | 100.14, 122.3, 123.2, 165.2, 166.5 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py` | unit | 164.17 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py` | unit | 165.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_workspace.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_workspace_clean_delete.py` | unit | none observed |
@@ -1076,6 +1076,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 164.14 | a wave of Stories lands as one pull request, and the page says who merges it | none observed |
 | 164.15 | related Stories of one station share a build session and a review, and the pa... | none observed |
 | 164.16 | `uv` is in each environment that runs a ticket script | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` |
+| 164.17 | the ticket script runs on pixi's Python by default, and `uv` on request | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py` |
 | 165.1 | the upgrade duty moves BMAD by pinned refs: its pre-flight and its apply read v7 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py` |
 | 165.2 | prove-landed and estate realize judge a v7 tree, and a parked loop home is ne... | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py` |
 | 165.3 | module provisioning, the suite's pipeline-truth and the session check read th... | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_list_modules.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
@@ -1101,7 +1102,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 168.4 | the session hook reads every MCP call and denies what binds at that moment, a... | none observed |
 | 168.5 | the session guard and the cross-tool scripts leave the Claude folder for neut... | none observed |
 | 168.6 | a live run per installed harness proves what it loads | none observed |
-| 169.1 | lint is fixed at commit time and the preflight tests what CI tests | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` |
+| 169.1 | lint is fixed at commit time and the preflight tests what CI tests | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` |
 
 ## Quality Gates
 
