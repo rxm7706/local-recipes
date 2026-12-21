@@ -529,7 +529,7 @@
    "docs/how-to/scan-for-compliance-with-warden.md": "b097a0ecefa295efa38028854ad609d57d46ae52",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
    "docs/how-to/station-cli-operations.md": "f93ef06834aca4935c2407e8e856b4433a20f175",
-   "docs/how-to/track-upstream-todos.md": "4e38dd55e875ea0554db267e2c17a36ecff659e2",
+   "docs/how-to/track-upstream-todos.md": "aaac089b6425259764b96bf989161f44447d1124",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "61e8a3aa2f850a41b998b0a9e1c821571187b756",
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "c82bc9a9ac50edf3f85de4c210d0c6477a74a1d4",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "42e346254f29e9ee183945a6beb3bdb9e0080cf0"
+  "memlog": "80940b6f5c4dad6c1eb4d81f3863f02d67f9610a"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6309,7 +6309,7 @@
    "docs/foundry/upstream-drafts/sbom-crm-click-cap.md": "df4214382359b8326f444a27d618e8a016e8e6e8",
    "docs/foundry/upstream-drafts/sbom-python-agent-platform-co-solve.md": "259832e2881af68558eeaaf357f3e482d12b552d",
    "docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md": "13f01aad093a1d8e3ae282785f679225289cac51",
-   "docs/foundry/upstream-todos.yaml": "da4140ebab0c28ed6a7b13c96148ef5f4155876d",
+   "docs/foundry/upstream-todos.yaml": "34a634e91edef0537f826e0f548c628fc2047380",
    "docs/governance/bmad-module-set.toml": "7b81cac157146dbd7ef469652fb86457283d5e15",
    "docs/governance/ci-surfaces.schema.json": "d13ac0931af586ce79c66a4e283c9e95567536d9",
    "docs/governance/ci-surfaces.yaml": "5e2839a16974b9beee1e54e7a6cb288e19d1c915",
@@ -6317,7 +6317,7 @@
    "docs/governance/pin-policy.yaml": "55a6df712d7c63ebee9d87eca58189da16151643",
    "docs/governance/realization-register.schema.json": "24d9758de8984c2ce6bc39da1d71f3d449f25be1",
    "docs/governance/realization-register.yaml": "9f8694025d9ea79418ed1baf28c170eff8351cee",
-   "docs/how-to/track-upstream-todos.md": "4e38dd55e875ea0554db267e2c17a36ecff659e2",
+   "docs/how-to/track-upstream-todos.md": "aaac089b6425259764b96bf989161f44447d1124",
    "docs/reference/library-llms-full.md": "3ee1ff46ae74bac7f118eaf6be07d652f35ae944",
    "docs/reference/pixi-config-jfrog.example.toml": "34bb94c6e9fee8e788189d58507bf1b1e2f6fd94",
    "evals/review-catches-planted-defect/README.md": "a06ac8f35b80beb3ca5758bab201c84643d39aca",
@@ -6390,7 +6390,7 @@
    "scripts/skill_tree_move.py": "bdab0a92887906c0f10f71a313eed31b6027d3f4",
    "scripts/solve_group_edge_check.py": "bd2753f5cb3fcab06af7b4526585064c266a493b",
    "scripts/target_version_check.py": "4ef2e9e3e38e34c725174013fa9b80413f5c8258",
-   "scripts/upstream_todos_check.py": "f6fb32742f928c32c1503886899be0ed3d4da1c6",
+   "scripts/upstream_todos_check.py": "753eae887aa61bdededc3dc4106c2d3af70aae00",
    "skills-lock.json": "39ac86e7d350c0630dbe3b9569f4718fc7873e62",
    "src/platform/Containerfile": "3b1dda77930394ef58cc3d4f4f2d931a3bb2ecf8",
    "src/platform/compose/mcp-host/Containerfile": "b71372196817d07dbb4867f3cc6dc21b34d3edd1",
@@ -6791,9 +6791,9 @@
    "tests/scripts/test_sbom_gap_derive.py": "31adcb5a0b91fcc95d77c0e2253a357198d14991",
    "tests/scripts/test_sbom_laptop_gate.py": "4290bc8a944d61346aa3a1362d24dca07acf941b",
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
-   "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
+   "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "fd3d9a9dc50dcd3028a1d6b5a71eb961d7e76b05"
+  "memlog": "26e249dc3b2435481ecb24501e548610907ddab3"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

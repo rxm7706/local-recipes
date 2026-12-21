@@ -13113,3 +13113,10 @@ The six Stories of the shared-rules follow-up were reviewed on 2026-12-20, each 
 - **pixi is the default.** The reader runs the script with the environment's own Python, so PyYAML comes from conda-forge through `pixi.toml` and the lock, the way doctor's bridge already runs it.
 - **`uv` is one switch away.** `PYFORGE_TICKETS_RUNNER=uv` runs `uv run <script>` as BMAD ships it, and any other value is refused by name, so a typo never picks a runner silently.
 - **Each environment that runs the script carries both.** PyYAML for the default and `uv` for the switch, and the guard finds those environments by reading the code that calls the script, not from a hand list (it closes `DW-steward-164-16-2`).
+
+## 2026-12-21 — Each upstream to-do says who has to fix it
+
+The estate refresh of 2026-12-21 left nodejs on the 24 line and Python on 3.14.10, and the operator asked for a kept list of what blocks them. The list is the upstream to-do registry, `docs/foundry/upstream-todos.yaml`. Reading it, the operator wrote (2026-12-21): "would also like to know if the blocker is a source upgrade or a feedstock upgrade". The answer decides whom to ask and how long to wait, and until now a reader had to work it out from the evidence. So:
+
+- **Each item names its fix.** `fix_kind` is `source` when the project itself must release a change, `feedstock` when conda-forge must rebuild or correct its package, and `ours` when the next act is the operator's.
+- **The check holds it.** An item without the field, or with another value, fails `upstream-todos-check`, so the list never falls back to guessing.

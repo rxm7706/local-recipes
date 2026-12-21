@@ -204,3 +204,14 @@ after = [16]
 hitl = true
 risk = "low"
 notes = ["hitl: the lock re-solve and the full pr-preflight run on the operator's machine, which has pixi"]
+
+[[entry]]
+id = 18
+type = "story"
+title = "Each upstream to-do says who has to fix it"
+description = "every item of `docs/foundry/upstream-todos.yaml` says whether its fix is a release of the project itself, a change to its conda-forge feedstock, or our own act.\n\nOriginal criteria (minted 2026-12-21 on the operator's words of that day, docs/dreams/pyforge-steward.md, the entry 'Each upstream to-do says who has to fix it'):\nAs the operator waiting on packages that hold the estate's pins,\nI want each upstream to-do to say whether the source or the feedstock must change,\nSo that I know whom to ask.\n\n**Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward CAP-167 (one policy-driven path for the pins, whose nodejs hold ends on this list); the registry is Story 67.4's\n**Flag:** none (`type: chore`)"
+verify = "the registry check is red on an item with no `fix_kind` and on one with an unknown value, and green on the live registry, in which every item carries one of the three"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"

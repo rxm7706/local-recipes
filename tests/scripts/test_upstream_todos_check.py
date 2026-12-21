@@ -70,6 +70,7 @@ def _base_item(**overrides):
             "kind": "issue",
             "verified": "2026-10-10",
         },
+        "fix_kind": "source",
         "state": "proposed",
         "draft": None,
         "issue_url": None,
@@ -143,6 +144,30 @@ def test_unknown_state(tmp_path: Path) -> None:
     reg = {"schema_version": 1, "items": [_base_item(state="bogus")]}
     findings = mod.check_registry(reg, gaps_text=gaps, repo_root=tmp_path)
     assert any("unknown state" in f for f in findings)
+
+
+def test_missing_fix_kind(tmp_path: Path) -> None:
+    """Steward Story 164.18: an item that does not say who fixes it is a finding."""
+    item = _base_item(id="no-kind")
+    del item["fix_kind"]
+    reg = {"schema_version": 1, "items": [item]}
+    findings = mod.check_registry(reg, gaps_text=GAPS_DOC.read_text(encoding="utf-8"), repo_root=tmp_path)
+    assert "no-kind: missing required field 'fix_kind'" in findings
+    assert not any("unknown fix_kind" in f for f in findings)
+
+
+@pytest.mark.parametrize("value", ["upstream", "", None, ["source"]])
+def test_unknown_fix_kind(tmp_path: Path, value: object) -> None:
+    reg = {"schema_version": 1, "items": [_base_item(id="bad-kind", fix_kind=value)]}
+    findings = mod.check_registry(reg, gaps_text=GAPS_DOC.read_text(encoding="utf-8"), repo_root=tmp_path)
+    assert f"bad-kind: unknown fix_kind {value!r} (one of: feedstock, ours, source)" in findings
+
+
+@pytest.mark.parametrize("value", ["source", "feedstock", "ours"])
+def test_known_fix_kinds_pass(tmp_path: Path, value: str) -> None:
+    reg = {"schema_version": 1, "items": [_base_item(id="ok-kind", fix_kind=value)]}
+    findings = mod.check_registry(reg, gaps_text=GAPS_DOC.read_text(encoding="utf-8"), repo_root=tmp_path)
+    assert not any("ok-kind" in f for f in findings)
 
 
 def test_observed_on_drafted(tmp_path: Path) -> None:
@@ -289,6 +314,7 @@ def test_uncovered_upstream_row_prints_stub(tmp_path: Path) -> None:
     reg = {"schema_version": 1, "items": []}
     findings = mod.check_registry(reg, gaps_text=gaps, repo_root=tmp_path)
     assert any("proposed stub" in f for f in findings)
+    assert any("fix_kind: <source|feedstock|ours>" in f for f in findings)
     assert any("sbom-gaps:feature:brand-new-upstream-67-4" in f for f in findings)
 
 

@@ -15,6 +15,7 @@ items:
       repo: conda-forge/conda-smithy-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-conda-smithy-co-solve.md
     issue_url: null
@@ -41,6 +42,7 @@ items:
       repo: conda-forge/conda-recipe-manager-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-crm-click-cap.md
     issue_url: null
@@ -60,6 +62,7 @@ items:
       repo: conda-forge/langflow-feedstock
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/sbom-python-agent-platform-co-solve.md
     issue_url: null
@@ -79,6 +82,7 @@ items:
       repo: conda-forge/staged-recipes
       kind: pr-close
       verified: 2026-10-10
+    fix_kind: ours
     state: drafted
     draft: docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md
     issue_url: null
@@ -98,6 +102,7 @@ items:
       repo: conda/conda-recipe-manager
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/crm-sentinel-type-key-leak.md
     issue_url: null
@@ -118,6 +123,7 @@ items:
       repo: conda/conda-recipe-manager
       kind: issue
       verified: 2026-10-10
+    fix_kind: source
     state: drafted
     draft: docs/foundry/upstream-drafts/crm-parse-crash-on-valid-indentation.md
     issue_url: null
@@ -142,6 +148,7 @@ items:
       repo: conda-forge/marp-cli-feedstock
       kind: comment
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -162,6 +169,7 @@ items:
       repo: colbymchenry/codegraph
       kind: issue
       verified: 2026-12-21
+    fix_kind: source
     state: proposed
     draft: null
     issue_url: null
@@ -184,6 +192,7 @@ items:
       repo: conda-forge/postgresql-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -204,6 +213,7 @@ items:
       repo: dbt-labs/dbt-adapters
       kind: issue
       verified: 2026-12-21
+    fix_kind: source
     state: proposed
     draft: null
     issue_url: null
@@ -225,6 +235,7 @@ items:
       repo: conda-forge/google-cloud-bigquery-storage-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -245,6 +256,7 @@ items:
       repo: conda-forge/mesalib-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -269,6 +281,7 @@ items:
       repo: conda-forge/postgresql-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -289,6 +302,7 @@ items:
       repo: conda-forge/postgresql-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -311,6 +325,7 @@ items:
       repo: conda-forge/langchainhub-feedstock
       kind: issue
       verified: 2026-12-21
+    fix_kind: source
     state: proposed
     draft: null
     issue_url: null

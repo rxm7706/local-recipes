@@ -15,6 +15,16 @@ PyForge records upstream work **in this repository only**. Agents may propose it
 - **Registry:** `docs/foundry/upstream-todos.yaml` — one `items[]` entry per upstream gap or session finding.
 - **Drafts:** `docs/foundry/upstream-drafts/<id>.md` — five sections (`## Title` … `## What resolution unblocks here`) ready to paste into GitHub.
 
+Every item says who has to act, in `fix_kind`:
+
+| `fix_kind` | What clears the item |
+|---|---|
+| `source` | The project itself releases a change; conda-forge then packages it |
+| `feedstock` | conda-forge rebuilds or corrects its package; the project needs no change |
+| `ours` | Our own act, such as closing a pull request the operator opened |
+
+When both would work, name the one that has to come first. A cap that conda-forge copies from the project is `source`.
+
 Run the check:
 
 ```bash
