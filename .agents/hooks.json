@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ../.agents/hooks/pre-shell.py",
+            "command": "python3 hooks/pre-shell.py",
             "timeout": 30
           }
         ]
