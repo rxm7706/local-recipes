@@ -54,7 +54,8 @@ def _script() -> ModuleType:
 
 
 class ScriptProcess(PosixProcess):
-    """``PosixProcess``, except that ``uv run <tickets.py> ...`` runs the installed script with this interpreter. It keeps
+    """``PosixProcess``, except that ``uv run <tickets.py> ...`` (the ``uv`` runner of ``pyforge.core.ticket_tree``) runs
+    the installed script with this interpreter, as the default runner already does. It keeps
     every argv it was given; ``fail_add_from`` makes the ``add`` calls from that number on (1-based) exit 2."""
 
     def __init__(self, fail_add_from: int | None = None) -> None:

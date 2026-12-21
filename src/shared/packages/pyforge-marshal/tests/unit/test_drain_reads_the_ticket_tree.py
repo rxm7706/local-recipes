@@ -33,7 +33,8 @@ _SURFACE = {"surface": ["src/steward/**"], "difficulty": "low"}
 
 
 class ScriptProcess(FakeProcess):
-    """``FakeProcess``, except that a ``uv run <tickets.py> ...`` call runs the installed script for real."""
+    """``FakeProcess``, except that a call of ``tickets.py`` runs the installed script for real with this interpreter,
+    whichever runner ``pyforge.core.ticket_tree`` chose (``<python> <tickets.py> ...`` or ``uv run <tickets.py> ...``)."""
 
     def __init__(self) -> None:
         super().__init__(alive=False)
@@ -41,10 +42,11 @@ class ScriptProcess(FakeProcess):
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         argv = list(argv)
-        if argv[:2] == ["uv", "run"] and argv[2].endswith("tickets.py"):
+        script = argv[2:] if argv[:2] == ["uv", "run"] else argv[1:]
+        if script and script[0].endswith("tickets.py"):
             self.script_calls.append(argv)
             done = subprocess.run(
-                [sys.executable, *argv[2:]], cwd=cwd, capture_output=True, text=True, timeout=120, check=False
+                [sys.executable, *script], cwd=cwd, capture_output=True, text=True, timeout=120, check=False
             )
             return ProcessResult(returncode=done.returncode, stdout=done.stdout, stderr=done.stderr)
         return super().run(argv, cwd=cwd, timeout_s=timeout_s)

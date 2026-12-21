@@ -13105,3 +13105,11 @@ PR #2 on the new repository went red in CI on ten jobs after the local checks ha
 The six Stories of the shared-rules follow-up were reviewed on 2026-12-20, each by an agent that had not built it. The 169.1 review found that the commit-time ruff hook's `git add` of its own fixes breaks pre-commit's stash-and-restore of unstaged changes: a partly staged file whose unstaged hunk sits near a fixed line fails the commit, and the unstaged edit is left only in pre-commit's patch cache. The operator rules (2026-12-20):
 
 - **(fe)** 'Unstaged, stop commit': the hook fixes the files in the working tree, stages nothing, and fails the commit naming each file it changed ("files were modified: add them and commit again"). This is pre-commit's own idiom, and it can never lose an unstaged edit. Lint it cannot fix still fails the commit naming file:line. This replaces Story 169.1's "the commit holds the fixed file".
+
+## 2026-12-21 — The ticket script runs on pixi's Python by default, and `uv` stays the BMAD-native way
+
+`pyforge.core.ticket_tree` runs BMAD v7's `_bmad/method/scripts/tickets.py` as `uv run`, the way BMAD ships it. At start `uv run` reads the script's inline header and fetches PyYAML from PyPI into a cache of its own, outside `pixi.lock`. The operator's words (2026-12-21): "my primary package management tool is pixi, and instead of pypi/uv or pip install - we use pixi and install conda-forge", then "we should have both the ability to use uv (bmad-native). and pixi our default". The operator picked 'Run it with pixi's Python' over keeping `uv` alone. So:
+
+- **pixi is the default.** The reader runs the script with the environment's own Python, so PyYAML comes from conda-forge through `pixi.toml` and the lock, the way doctor's bridge already runs it.
+- **`uv` is one switch away.** `PYFORGE_TICKETS_RUNNER=uv` runs `uv run <script>` as BMAD ships it, and any other value is refused by name, so a typo never picks a runner silently.
+- **Each environment that runs the script carries both.** PyYAML for the default and `uv` for the switch, and the guard finds those environments by reading the code that calls the script, not from a hand list (it closes `DW-steward-164-16-2`).

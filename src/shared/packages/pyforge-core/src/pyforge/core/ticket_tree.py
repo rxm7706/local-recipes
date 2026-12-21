@@ -5,8 +5,11 @@ Two ways in. Without a process, ``read_statuses`` and ``v6_keys`` read an initia
 nor an installed ``pyforge-core`` (herald's page and deck scripts, in the ``site`` environment or a blobless clone)
 loads this module from the tree with ``src/shared/packages/pyforge-core/src`` on ``sys.path`` and reads statuses.
 Through the script v7 ships, ``status``, ``next_tickets``, ``find``, ``trace``, ``mark`` and ``program_status`` each run
-``_bmad/method/scripts/tickets.py`` once through the leaf's process seam, as ``uv run <script> --project-root
-<repo_root> <command> <folder> ...``, and return the one JSON object it prints. Every call passes the project root and
+``_bmad/method/scripts/tickets.py`` once through the leaf's process seam, as ``<runner> <script> --project-root
+<repo_root> <command> <folder> ...``, and return the one JSON object it prints. The runner is the running
+interpreter (``sys.executable``, the pixi environment's Python, whose PyYAML comes from conda-forge) unless
+``PYFORGE_TICKETS_RUNNER`` is ``uv``, which runs the script the way BMAD ships it, ``uv run``, with ``uv`` resolving
+the script's inline PyYAML; any other value is refused (``runner_argv``). Every call passes the project root and
 the folder, so no answer depends on the working directory, on ``core.active_initiative`` or on which ``_bmad/`` a
 linked worktree resolves.
 
@@ -15,14 +18,16 @@ never re-derived here, and the one write, ``mark``, always goes through the scri
 script's reading of a status: a plan's ``status`` where a plan joins the ticket, else the story file's own, else
 ``backlog`` when a story file exists and ``planned`` when none does. The reader does not decide who may write: a
 station calls ``mark`` only where one of its own capabilities names the write. Paths come from
-``pyforge.core.planning_store``; the leaf gains no import (``pyyaml`` is the script's own inline dependency, which
-``uv`` resolves).
+``pyforge.core.planning_store``; the leaf gains no import: ``pyyaml`` is the script's own dependency, which the
+environment declares for the default runner and ``uv`` resolves for the ``uv`` runner.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
+import sys
 import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -34,6 +39,11 @@ from pyforge.core.planning_store import initiative_dir, store_root, tickets_scri
 from pyforge.core.process import PosixProcess, ProcessError, ProcessPort
 
 _UV = "uv"
+#: The environment variable that picks how the script runs, and its two values.
+RUNNER_ENV = "PYFORGE_TICKETS_RUNNER"
+_RUNNER_PYTHON = "python"
+_RUNNER_UV = "uv"
+_RUNNERS = (_RUNNER_PYTHON, _RUNNER_UV)
 _EXIT_REFUSED = 2
 _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
@@ -363,11 +373,23 @@ def _error_text(stderr: str) -> str:
     return stderr.strip()
 
 
+def runner_argv(script: Path, environ: Mapping[str, str] | None = None) -> list[str]:
+    """The head of the argv that runs ``script``: ``[sys.executable, script]`` by default (the pixi environment's
+    Python), ``["uv", "run", script]`` when ``PYFORGE_TICKETS_RUNNER`` is ``uv`` (BMAD's own form). An empty value
+    reads as unset; any other value raises ``TicketTreeError`` naming the two it takes."""
+    chosen = (os.environ if environ is None else environ).get(RUNNER_ENV, "").strip() or _RUNNER_PYTHON
+    if chosen == _RUNNER_PYTHON:
+        return [sys.executable, str(script)]
+    if chosen == _RUNNER_UV:
+        return [_UV, "run", str(script)]
+    raise TicketTreeError(f"{RUNNER_ENV}={chosen!r} is not one of {', '.join(_RUNNERS)}")
+
+
 def _run(
     repo_root: Path, command: str, folder: Path, extra: Sequence[str], runner: ProcessPort | None
 ) -> dict[str, Any]:
     root = Path(repo_root)
-    argv = [_UV, "run", str(tickets_script(root)), "--project-root", str(root), command, str(folder), *extra]
+    argv = [*runner_argv(tickets_script(root)), "--project-root", str(root), command, str(folder), *extra]
     try:
         result = (runner if runner is not None else PosixProcess()).run(argv, cwd=root)
     except ProcessError as exc:
