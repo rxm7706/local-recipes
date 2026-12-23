@@ -18,12 +18,12 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 
 ## Outcome
 
-`git commit` and `git merge` refuse a commit whose author or committer is a fixture's identity, and the refusal names a configuration key that holds it. A wrong identity in a clone's configuration is reported at the next `git commit` or `git merge`.
+`git commit`, and a merge that makes a commit, refuse a commit whose author or committer is a fixture's identity, and the refusal says which configuration key gives the address, or that none does. A wrong identity in a clone's configuration is refused at the next `git commit` that runs its hooks, and may pass until then.
 
 ## Requirements
 
 - STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one.
-- STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses a commit for its email, the hook shall exit 1 and name a configuration key that holds the address. ← STEWRD-CAP-212
+- STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall exit 1 and say which configuration key gives the address, or none. ← STEWRD-CAP-212
 
 ## Done when
 
@@ -32,7 +32,7 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 ## Boundaries
 
 - Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it.
-- Not always seen by the hook: git runs `commit-msg` for `git commit` and `git merge`. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` can each make a commit without it, so a wrong identity is certain to be refused only at the next `git commit` or `git merge`. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
+- Not always seen by the hook: git runs a `commit-msg` hook when `git commit` makes a commit and when `git merge` makes a merge commit, unless `--no-verify` is given. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` can each make a commit without it, so a wrong identity is refused at the next `git commit` that runs its hooks, and may pass until then. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
 
 ## References
 

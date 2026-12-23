@@ -23,11 +23,12 @@ reserved for documentation, tests and local names, or in a domain of one
 label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
 ``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
 thousand commits, because nothing read a commit's author. The refusal names
-the address and a configuration key that holds it. Git runs this hook for
-``git commit`` and ``git merge``. ``cherry-pick``, ``revert``, ``rebase``,
-``am`` and ``commit-tree`` can each make a commit without it, so a wrong
-identity is certain to be caught only at the next ``git commit`` or
-``git merge``.
+the address and says which configuration key gives it, or that none does. Git
+runs this hook when ``git commit`` makes a commit and when ``git merge`` makes
+a merge commit, unless ``--no-verify`` is given. ``cherry-pick``, ``revert``,
+``rebase``, ``am`` and ``commit-tree`` can each make a commit without it, so a
+wrong identity is caught at the next ``git commit`` that runs its hooks, and
+may pass until then.
 
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
@@ -182,13 +183,15 @@ def _commit_identities() -> list[tuple[str, str]]:
 
 
 def _where_git_read(role: str, email: str) -> str:
-    """A configuration key that holds ``email``, with its file and scope. ``author.email`` or ``committer.email``
-    wins over ``user.email``, so a role's own key that holds another address ends the search; one that is unset or
-    empty does not. The environment or ``--author`` may have given the same address a key holds, and a hook cannot
-    tell: the key is named all the same. When no key holds the address, each other place it may come from is named."""
+    """Which configuration key gives ``role`` the address ``email``, with the key's file and scope, or that none
+    does. The key git reads for a role is the role's own (``author.email``, ``committer.email``) when that is set and
+    not empty, else ``user.email``. When that key's value is the address, the key is named: the environment or
+    ``--author`` may have given the same address, a hook cannot tell, and the key is named all the same. When its
+    value is another address, or neither key is set, configuration did not give the address, and the places one
+    comes from are named."""
     for key in (f"{role}.email", "user.email"):
         fields = (_git_line("config", "--show-scope", "--show-origin", "--get", key) or "").split("\t")
-        if len(fields) != 3 or not fields[2].strip(_CRUD):
+        if len(fields) != 3 or not fields[2]:
             continue
         if fields[2].strip(_CRUD) == email.strip(_CRUD):
             return f"`{key}` in {fields[1]} ({fields[0]} scope)"

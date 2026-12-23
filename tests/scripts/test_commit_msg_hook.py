@@ -436,6 +436,17 @@ def test_git_names_user_email_when_the_roles_own_key_is_empty(tmp_path: Path) ->
     assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
 
 
+def test_git_names_the_key_whose_value_is_marks_and_no_address(tmp_path: Path) -> None:
+    """``<>`` is a value, and git writes the empty address it leaves: the key that gave it is named."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "<>")
+    _config(repo, env, "user.name", "t")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: (empty), read from `user.email` in file:.git/config (local scope)" in said
+
+
 # A net, not a proof. The scan reads each line where a tracked test names one of the identity keys below, and the two
 # lines under it, for anything shaped like an address. An address handed to git any other way is not read: through a
 # constant defined away from every such line, built at run time, through a helper's own keyword, more than two lines
@@ -532,7 +543,7 @@ def test_no_address_the_scan_reads_in_the_tracked_tests_is_one_the_hook_passes(h
             continue  # listed and deleted in the working tree
         for number, address in _addresses_by_identity_keys(path.read_text(encoding="utf-8", errors="replace")):
             written.setdefault(address, []).append(f"{rel}:{number}")
-    # The scan reached every place the tree keeps tests, or it means nothing.
+    # The scan reached the three places most of the tree's tests live, or it means little.
     reached = {site.split("/", 1)[0] for sites in written.values() for site in sites}
     assert {"tests", "src", ".agents"} <= reached, f"the scan read tests under {sorted(reached)} only"
     assert len(written) >= 10, f"the scan found too few addresses to mean anything: {sorted(written)}"
