@@ -140,7 +140,7 @@ rule = "The five facts keep their key; `bad_spec` is written `bad_plan`, the fro
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.persistent_facts"
 source = "MARSHL-CAP-310"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-facts"
@@ -148,7 +148,7 @@ subject = "_bmad/custom/bmad-build.toml workflow.persistent_facts (flag governan
 rule = "The three facts keep their key; `bad_spec` is written `bad_plan` (v7's triage class), and the frontmatter rule names the plan."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.persistent_facts"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-lens-fr-arrow-quick"

@@ -190,6 +190,22 @@ def test_the_apply_removes_what_the_skills_cli_leaves_of_a_retired_skill(tmp_pat
     assert _layout_check(repo) == (0, [])
 
 
+def test_removing_a_retired_skill_takes_its_harness_links_when_the_skills_cli_left_them(tmp_path: Path) -> None:
+    """Review of Story 170.1 (2026-12-23): in the apply test above the Skills CLI takes the links itself, so that test
+    still passes with the link removal taken out of ``_remove_retired_skill``. Here the CLI removed nothing: the step
+    takes the folder, each harness link and the lock row and names all three, and a second call finds nothing left."""
+    repo = v7_repo(tmp_path / "repo")
+    links = [repo / harness / "bmad-beta" for harness in skill_tree.HARNESS_FOLDERS]
+    assert links and all(link.is_symlink() for link in links)
+
+    assert upgrade._remove_retired_skill(repo, "bmad-beta") == ("its folder", "its harness links", "its lock row")
+
+    assert not os.path.lexists(repo / skill_tree.CANONICAL / "bmad-beta")
+    assert not any(os.path.lexists(link) for link in links)
+    assert "bmad-beta" not in read_lock(repo)
+    assert upgrade._remove_retired_skill(repo, "bmad-beta") == ()
+
+
 def test_a_retired_skill_the_skills_cli_removed_whole_is_named_and_nothing_else_goes(tmp_path: Path) -> None:
     """Steward Story 170.1: a remove that took the folder, the links and the row leaves the apply nothing to take."""
     repo, _fake, report = _add_apply(tmp_path)

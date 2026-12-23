@@ -39,7 +39,6 @@ def _custom() -> Path:
 
 _BUILDER_SNIPPET = "Feature-flag governance (Builder)"
 _DEV_LENS_SNIPPET = "Feature-flag mandate:"
-_STORY96_SNIPPET = "Story spec frontmatter (Story 96.1)"
 _ARCHITECT_SNIPPET = "Feature-flag governance (Architect)"
 _TEA_SNIPPET = "Feature-flag governance (TEA)"
 

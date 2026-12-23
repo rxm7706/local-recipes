@@ -40,12 +40,12 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | Write a PRD, UX or architecture document | John (`bmad-agent-pm`), Sally (`bmad-agent-ux-designer`), Winston (`bmad-agent-architect`) |
 | Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea`, `bmad-distill` |
 | Find the next ready story | `uv run _bmad/method/scripts/tickets.py next [dir]`, or ask Sofia "what's next?" |
-| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch` or `spin` |
-| Read a build's result | The plan file's frontmatter: `status`, `blocked_reason`, `followup_review_recommended`, `deferred` |
+| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch`; `marshal factory spin` is parked and refuses with `MRS-SPIN-019` |
+| Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`) where it has no plan: `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Accept a built story | `tickets.py mark <ref> done`, or tell Sofia. The build skill never writes `done` |
 | Review code | `bmad-code-review`. Implementation and review stay separate sessions |
 | Close an epic | `bmad-retrospective` on the epic, then Sofia closes it |
-| Check requirement coverage | `tickets.py trace [dir]`; `spec_lint.py <paths>` for EARS and wording |
+| Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` (v7.3.0 ships no `spec_lint.py`) |
 | Change how a skill behaves | `bmad-customize`. It writes sparse files under `_bmad/custom/` |
 | Add or remove a module | Ask `bmad`. An upgrade of the estate goes through steward |
 

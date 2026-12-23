@@ -37,7 +37,7 @@ The apply moves the five BMAD-METHOD rows to v7.3.0, `bmad-distill` joins the co
 | generated | `bmad-estate-check`, `bmad-cursor-mdc-check`, `docs-currency-check` | exit 0 | run |
 | gate | full `pr-preflight` | exit 0 | run |
 
-Verify: steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, bmad-cursor-mdc-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0
+Verify: steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0
 
 ## References
 

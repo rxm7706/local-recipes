@@ -38,10 +38,14 @@ subjects. They left the estate in steward Story 170.5, so the pilot retires with
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| MARSHL-CAP-47 — pilot files | `scripts/bmad_cursor_mdc_check.py`, `tests/scripts/test_bmad_cursor_mdc_check.py` and the two `.cursor/rules/*.mdc` files are absent | `ls`; `grep -c bmad-cursor-mdc pixi.toml` | no such file; 0 |
+| MARSHL-CAP-47 — pilot files | `scripts/bmad_cursor_mdc_check.py`, `tests/scripts/test_bmad_cursor_mdc_check.py` and the two `.cursor/rules/*.mdc` files are absent; `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:11` `surface:` names none of the four | `ls`; `grep -c bmad-cursor-mdc pixi.toml`; `python -m pyforge.doctor.sources spec-surface` | no such file; 0; no `stale-surface` line for the four |
 | MARSHL-CAP-47 — retire marker | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:352` ends `(retired 2026-12-23)`; `docs/foundry/capability-id-map.yaml:5276` carries the marker the ledger check reads | steward `tests/meta/test_capability_ledger_live.py` in `pyforge-steward-live-test` | pass (it failed `retire-without-marker` on the first head of this branch) |
 | registry | `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md`, `tests/scripts/test_detectors_task_match.py` name no `bmad_cursor_mdc_check` | `scripts-lib-test`; `docs-currency` | exit 0; exit 0 |
 | Dream | `docs/dreams/pyforge-marshal.md`, the entry of 2026-12-23 | `dream-chain` | ok |
+| suites and detectors | both marshal halves | `pyforge-marshal-test`; `pyforge-marshal-live-test`; `pixi run --frozen -e pyforge-guild detectors-ci` | exit 0; exit 0; exit 0 |
+| full gate, before the review | head `20ea8a73`, clean tree | `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight -- --jobs 4` | exit 0, 53 of 53 lanes; the run on the final head is recorded on the pull request |
+
+The decision line of 2026-12-23 on the memlog names the pilot's Spec as `ln-interactive-routing` by a slip of the first session; it is `spec-bmad-cursor-interactive-routing` (`docs/foundry/capability-id-map.yaml`, the `provenance` of MARSHL-CAP-47). The stamp's reconcile line of this date says so.
 
 ## Review
 

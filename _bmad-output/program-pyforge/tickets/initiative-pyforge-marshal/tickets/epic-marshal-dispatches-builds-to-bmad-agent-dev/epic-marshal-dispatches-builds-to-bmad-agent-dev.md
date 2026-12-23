@@ -35,7 +35,7 @@ A dispatch launches `bmad-agent-dev` in auto mode and lands a Story as it does t
 
 - Story 141.1 is done and MARSHL-CAP-313 holds.
 - Story 141.2 is done and MARSHL-CAP-47 is retired with its pilot artifacts removed.
-- Story 141.3 is done: the park's finding names `bmad-agent-dev`, and no marshal test, policy glob or capability names a file of the two skills.
+- Story 141.3 is done: the park's finding names `bmad-agent-dev`, and no marshal test or policy glob reads a file of the two skills.
 
 ## Boundaries
 

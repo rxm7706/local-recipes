@@ -4278,7 +4278,7 @@ capabilities:
     heading: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
-    note: never built; marshal Story 141.1 (ready-for-dev) carries it (rule 7)
+    note: built 2026-12-22 by marshal Story 141.1 (in-review, not yet done); rule 7 holds until the Story is done
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -6628,7 +6628,7 @@ capabilities:
     heading: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: never built; steward Story 170.5 (ready-for-dev) carries it (rule 7)
+    note: built 2026-12-23 by steward Story 170.5 (in-review, not yet done); rule 7 holds until the Story is done
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

@@ -27,7 +27,7 @@ A session on any named harness can load the BMAD v7 operating card and boot how-
 
 ## Done when
 
-- Stories 47.1 and 47.2 are done and SCRIBE-CAP-44 holds.
+- Stories 47.1, 47.2 and 47.3 are done and SCRIBE-CAP-44 holds.
 
 ## Boundaries
 

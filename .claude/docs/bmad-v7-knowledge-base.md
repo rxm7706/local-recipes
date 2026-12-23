@@ -5,7 +5,7 @@ read-only v7 knowledge base before any migration (scribe Story 24.4).
 Verified against: BMAD-METHOD `v7.2.0` (2026-12-04), the newest release on 2026-12-05.
 Research was read-only: nothing was installed, no `bmad setup` ran, no file in the repository changed.
 Everything below comes from primary sources fetched that day unless a line says otherwise.
-Agents: start at section 12. Operators planning the move: sections 8 to 11.
+Agents: start at section 17, then section 12; where the two differ, section 17 holds. Operators planning the move: sections 8 to 11.
 Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17 is the 7.3.0 session path.
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
@@ -1390,8 +1390,19 @@ The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version sour
 
 ### 17.2 Build skill
 
-Unattended and interactive builds go through `bmad-agent-dev`. This repo's measured front door stays `marshal factory dispatch` or `spin`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`.
+Unattended and interactive builds go through `bmad-agent-dev`. This repo's measured front door is `marshal factory dispatch`; `marshal factory spin` is parked and refuses with `MRS-SPIN-019`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`. The estate carries neither `bmad-build` nor `bmad-build-auto` (steward Story 170.5).
 
 ### 17.3 Distill
 
 `bmad-distill` is installed with core-tools at v7.3.0. It replaces `bmad-ingest` for condensing sources into cited notes.
+
+### 17.4 Rows of section 12.2 this addendum replaces
+
+Section 12.2 is the 7.2.0 text and is not rewritten. Four of its rows read as follows on 2026-12-23:
+
+| You want to | Do this |
+|---|---|
+| Make one clear change | `bmad-agent-dev` with the request, an issue link or a ticket |
+| Build one story unattended | `bmad-agent-dev` in auto mode, through `marshal factory dispatch`; add `Halt after planning.` to stop at `ready-for-dev` |
+| Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`): `status`, `blocked_reason`, `review`, `baseline_revision` |
+| Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` |

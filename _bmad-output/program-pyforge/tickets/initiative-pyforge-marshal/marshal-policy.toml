@@ -23,8 +23,8 @@
 # line to the most recently opened table, so this dotted-table key must sit last or
 # it would silently swallow `verify_commands`/`gate_mode` into itself). It maps a
 # DIFFICULTY CLASS (a free-form string) to `{stage: model}`. A story declares which
-# class governs its own launch via `difficulty: <key>` in the frontmatter of its
-# story file, or of its plan where the story file declares none (MARSHL-CAP-159)
+# class governs its own launch via `difficulty: <key>` in the frontmatter the
+# dispatch reads for the story (MARSHL-CAP-159 says which file that is)
 # -- authored, never derived from
 # `epics.md`'s separate PM-time `Effort:` field. An undeclared or declared-but-unmapped
 # difficulty resolves to "no override": the flat baseline stays unchanged

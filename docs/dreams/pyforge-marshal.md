@@ -16154,10 +16154,12 @@ The operator ruled on 2026-12-23 that the estate carries no deprecated build ski
 
 So:
 
-- **The park's one finding names both causes and the release that ends it.** `MRS-SPIN-019` says that the released bmad-loop drives a build skill the estate no longer carries, and that the homes un-park after a released bmad-loop whose ticket mode drives `bmad-agent-dev` (MARSHL-CAP-309). It does not spell the old skill's name: marshal's source names that skill only as history (Story 141.1).
+- **The park's one finding names both causes and the release that ends it.** `MRS-SPIN-019` says that the released bmad-loop drives a build skill the estate no longer carries, and that the homes un-park after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev` (MARSHL-CAP-309). The first half of that condition stays word for word, because the run-watch skill, the persona and the cut-over script quote it. The finding does not spell the old skill's name: marshal's source names that skill only as history (Story 141.1).
 - **The capability text names the skill that builds.** The three lines and the requirement say `bmad-agent-dev`, or the build skill; their former text keeps its dated record in the companion.
 - **No marshal test, policy glob or capability reads a file of the two skills.** The flag-mandate tests read `_bmad/custom/bmad-agent-dev.toml`, and the policy's surfaces name no path under the two folders.
 - **The pilot retires.** MARSHL-CAP-47 is retired; its detector, its test and its two pixi tasks go (Story 141.2).
+
+`marshal adapters smoke` stays unparked, as Story 139.7 left it: it is the tool that verifies a bmad-loop release. Against bmad-loop 0.13.2 it can no longer pass, because bmad-loop's own pre-flight reports the missing build skill. That is the answer the un-park condition expects. It was not run for this entry: it starts a model session.
 
 MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name the old skill. The first is of the Cursor chat routing work; the other two are of bmad-loop's runs and the records of them. They are not changed here.
 

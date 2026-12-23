@@ -65,6 +65,17 @@ def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_relea
     assert "`bmad-agent-dev`" in remedy and "released bmad-loop" in remedy
 
 
+def test_the_parked_reason_keeps_the_condition_other_surfaces_quote():
+    """The run-watch skill, the station persona, the compiled skill and the cut-over script each quote the first
+    un-park condition word for word (``tests/meta/test_skill_follows_the_v7_store.py``,
+    ``tests/meta/test_station_persona.py``). A reword of the reason that breaks the quote would leave them describing
+    a condition the verb no longer prints, so the quote is held here, against the constant."""
+    assert (
+        "a released bmad-loop whose ticket mode marshal has verified against its harness range"
+        in status_core.PARKED_REASON
+    )
+
+
 @pytest.mark.parametrize("verb", _VERBS)
 def test_each_verb_refuses_with_the_parked_code_and_the_usage_exit(verb, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)

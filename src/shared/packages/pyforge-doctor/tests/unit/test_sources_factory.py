@@ -1970,6 +1970,25 @@ def test_an_unticketed_result_takes_the_writers_slug(tmp_path: Path, name: str) 
     assert findings[0].status is DoctorStatus.OK
 
 
+@pytest.mark.parametrize(
+    ("rel", "expected"),
+    [
+        ("tickets/epic-one/epic-one-result.md", "tracked:run-result"),
+        ("spec-fix-the-thing.md", "tracked:plan"),
+    ],
+)
+def test_the_files_a_v7_3_build_writes_outside_a_ticket_are_classified(tmp_path: Path, rel: str, expected: str) -> None:
+    """Steward Story 170.5: the writer map follows ``bmad-agent-dev``. An orchestrated epic build keeps its result
+    beside the epic's ticket (``references/build-orchestrated.md``), and a build with no ticket writes its spec beside
+    the initiative ticket (``references/factory-contract.md``); neither is a stray file."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    path = factory._plan(repo) / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("x\n", encoding="utf-8")
+    assert factory.classify(path, repo) == expected
+
+
 def test_failed_attempt_patch_is_kept_and_its_look_alikes_are_not(tmp_path: Path) -> None:
     """A failed attempt's preserved diff (``dispatch-runs/<run>/failed/<story>/changes.patch``,
     the only copy) is not a ``stray-file``; any other patch in a run record still is."""

@@ -37,8 +37,8 @@ if str(_CORE_SRC) not in sys.path:
 from pyforge.core import planning_store  # noqa: E402
 
 PROJECT_POLICY = planning_store.initiative_dir(REPO_ROOT, "steward") / "marshal-policy.toml"
-# Steward Story 170.5 (STEWRD-CAP-211): the estate carries no `bmad-build-auto`; the edge-case lens is `bmad-review`'s,
-# the one a `bmad-agent-dev` build's review runs.
+# Steward Story 170.5 (STEWRD-CAP-211): the estate carries no `bmad-build-auto`, whose review layer this eval was
+# built to measure. The edge-case lens the estate still carries is `bmad-review`'s; no twin run has measured it yet.
 EDGE_CASE_HUNTER = REPO_ROOT / ".agents" / "skills" / "bmad-review" / "references" / "lens-edge-case-hunter.md"
 # Last-resort literal, used only if BOTH the project policy AND a live `marshal config`
 # call are unavailable (e.g. pyforge-marshal itself cannot run). Documented here rather
@@ -161,7 +161,7 @@ def invoke_review(diff_path, model, budget_usd):
 
     fixture-intent.md (the fixture's own Intent + Tasks & Acceptance -- the "spec this
     change was built from", the claims file the lens's Step 4 reads) is inlined
-    after the diff, clearly labelled for Step 4 only. Confirmed empirically: without it,
+    after the diff, clearly labelled for Step 4 only. Confirmed empirically with the Build skill's prompt of that day: without it,
     the boundary check's own inclusive-vs-exclusive ambiguity reads as a plausible
     finding on the CLEAN arm too (the model cannot tell the `>=` is deliberate), a false
     positive Step 4's claims check exists precisely to rule out once it can compare the

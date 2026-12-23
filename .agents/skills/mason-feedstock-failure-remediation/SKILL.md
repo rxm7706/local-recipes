@@ -15,7 +15,7 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 > recipe edit is built + tested locally before it is pushed.
 >
 > This is a *timeless workflow* spec, parameterized per case. It rests on three
-> pillars: **BMAD** drives execution (`bmad-build` per run,
+> pillars: **BMAD** drives execution (`bmad-agent-dev` per run,
 > `bmad-retrospective` at closeout); the **`conda-forge-expert` skill** owns the
 > procedural detail (SKILL.md diagnostic chain + gotchas G10/G14/G19/G24/G26/
 > G31–G34) and is authoritative on any conflict; the **conda-forge-atlas**
@@ -24,7 +24,7 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 > prerequisite naming. This spec is the orchestration layer on top. New cases
 > append to "Worked Examples"; the body stays stable.
 >
-> Run via `bmad-build` with the failing PR(s) named in the prompt, after invoking the mason-feedstock-failure-remediation skill (this file) and conda-forge-expert.
+> Run via `bmad-agent-dev` with the failing PR(s) named in the prompt, after invoking the mason-feedstock-failure-remediation skill (this file) and conda-forge-expert.
 
 ---
 

@@ -1412,6 +1412,18 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "tracked:run-result",
         ".agents/skills/bmad-agent-dev/references/finalize.md",
     ),
+    # An orchestrated epic build's result, `epic-<slug>-result.md` beside the epic's ticket and outside its `tickets/`.
+    _tier3_run_rule(
+        r"^tickets/(epic-[a-z0-9-]+)/\1-result\.md$",
+        "tracked:run-result",
+        ".agents/skills/bmad-agent-dev/references/build-orchestrated.md",
+    ),
+    # The spec of a build that has no ticket, `spec-<slug>.md` beside the initiative ticket.
+    _tier3_run_rule(
+        r"^spec-[a-z0-9][a-z0-9._-]*\.md$",
+        "tracked:plan",
+        ".agents/skills/bmad-agent-dev/references/factory-contract.md",
+    ),
     # The companion run folders the conversion lays, each named for its document: `<name>/<name>.md`. A bmad-prd or
     # bmad-architecture run folder also keeps its memlog and its reviews.
     _tier3_run_rule(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", _CONVERT),

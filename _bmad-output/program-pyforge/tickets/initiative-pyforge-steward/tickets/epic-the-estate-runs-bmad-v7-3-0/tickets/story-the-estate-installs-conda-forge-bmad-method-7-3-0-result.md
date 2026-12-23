@@ -12,7 +12,7 @@ review: none
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| STEWRD-CAP-196 — pin | `pixi.toml:58` and `pixi.toml:2434` read `>=7.3.0,<8` | read | pass |
+| STEWRD-CAP-196 — pin | `pixi.toml:58` and `pixi.toml:2426` read `>=7.3.0,<8` | read | pass |
 | STEWRD-CAP-196 — lock | `pixi.lock` records `bmad-method-7.3.0-h1f5b060_0` and `h3ae0c29_0` | `pixi lock --check` with pixi 0.85.0 | exit 0 |
 | installed | `pyforge-guild` | `pixi list -e pyforge-guild bmad-method` | 7.3.0 `h1f5b060_0` |
 | export | `environment.yaml:13` | `pixi project export conda-environment -e build` | `bmad-method >=7.3.0,<8` |

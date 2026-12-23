@@ -220,7 +220,20 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     (
         "MARSHL-CAP-299",
         ".claude/skills/bmad-build-auto/spec-template.md",
-        "v6 skill file in the folded text; the v7 bmad-build-auto skill ships `plan-template.md` instead",
+        "v6 skill file in the folded text; no installed skill ships it, and the readiness standard is "
+        "`bmad-agent-dev`'s factory contract (`cli/challenge.py`, Story 141.1)",
+    ),
+    (
+        "MARSHL-CAP-310",
+        "_bmad/custom/bmad-build-auto.toml",
+        "the dated record of 2026-12-07 in the former text; the amendment of 2026-12-23 names the live home, "
+        "`_bmad/custom/bmad-agent-dev.toml` (Story 141.3)",
+    ),
+    (
+        "MARSHL-CAP-310",
+        ".agents/skills/bmad-build-auto/",
+        "the same dated record: the build skill's folder of that day; the amendment of 2026-12-23 names "
+        "`.agents/skills/bmad-agent-dev` (Story 141.3)",
     ),
     (
         "MARSHL-CAP-310",

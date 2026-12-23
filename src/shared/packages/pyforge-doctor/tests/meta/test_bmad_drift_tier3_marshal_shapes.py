@@ -764,7 +764,11 @@ _TREE_WRITER_TOKENS: dict[str, str] = {
     r"^\.memlog\.md$": "its memlog is the initiative's",
     r"^deferred-work-ledger\.md$": "if path.name == DEFERRED and target is not None",
     r"^deferred-work\.md$": "{{ initiative_folder }}/deferred-work.md",
-    r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$": "{{ initiative_folder }}/<slug>-result.md",
+    r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$": (
+        "or a remote URL/issue, write `{{ initiative_folder }}/<slug>-result.md`"
+    ),
+    r"^tickets/(epic-[a-z0-9-]+)/\1-result\.md$": "as `epic-<slug>-result.md`",
+    r"^spec-[a-z0-9][a-z0-9._-]*\.md$": "`{{ initiative_folder }}/spec-<slug>.md` when unticketed",
     r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": 'kind, stem = "sprint-change-proposal"',
     r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": 'kind, stem = "implementation-readiness"',
     r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": '"kind": "research"',

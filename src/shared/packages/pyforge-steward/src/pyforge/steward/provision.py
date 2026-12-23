@@ -1724,6 +1724,13 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
             documents[name] = tomllib.loads(path.read_text(encoding="utf-8"))
         except (tomllib.TOMLDecodeError, UnicodeDecodeError) as exc:
             orphans.append((name, name, f"its {_MODULE_RECORD_NAME} does not parse ({exc})"))
+    # Steward Story 170.5 (STEWRD-CAP-211): the module set is the estate's choice of a module's skills. A skill a
+    # record lists and its row leaves out is not carried here, so its missing folder is not an absent skill.
+    chosen: dict[str, set[str]] = {}
+    for row in rows:
+        row_skills = _row_skills(row)
+        for skill in row_skills:
+            chosen.setdefault(skill, set()).update(row_skills)
     records: dict[str, ModuleRecord] = {}
     for name, document in documents.items():
         bmod = document.get("bmod")
@@ -1740,7 +1747,9 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
             version=version if isinstance(version, str) else None,
             folder=name,
             skills=skills,
-            absent=tuple(skill for skill in skills if skill not in present),
+            absent=tuple(
+                skill for skill in skills if skill not in present and (name not in chosen or skill in chosen[name])
+            ),
         )
     for name, document in documents.items():
         skill = document.get("skill")

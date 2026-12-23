@@ -27,9 +27,9 @@ docs/dreams/  →  (visual) →  bmad-spec →           Atlas · Warden · Maso
 
 - **Herald** reads the Dream and renders the **decks & infographics** — the visual
   alignment assets (`presentations/<slug>/`).
-- **Marshal** solidifies the same Dream into the **spec** (`bmad-spec` →
-  `_bmad-output/projects/<slug>/planning-artifacts/`), then drives the code with the **BMAD Method** — bmad
-  skills + phases run autonomously via **bmad-loop** and **bmad-build-auto**.
+- **Marshal** solidifies the same Dream into the **spec** (the station's initiative ticket under
+  `_bmad-output/program-pyforge/`, written through `bmad-agent-po`), then drives the code with the **BMAD Method**:
+  one Story at a time through `marshal factory dispatch`, which launches `bmad-agent-dev` in auto mode.
 - **Atlas / Warden / Mason** map dependencies, guard the perimeter, and ship.
 - **Doctor** runs pre-flight diagnostics before the build and monitors fleet &
   feedstock health after it ships.
