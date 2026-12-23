@@ -1,0 +1,33 @@
+---
+title: "47.1: every harness finds current BMAD v7 knowledge"
+type: docs
+ticket: 1
+created: '2026-12-22'
+status: in-progress
+story: 47-1-every-harness-finds-current-bmad-v7-knowledge
+spec: spec-pyforge-scribe
+difficulty: easy
+flag-exempt: docs-only
+covers: [SCRIBE-CAP-44]
+---
+
+# 47.1 plan
+
+## Intent
+
+Close the BMAD v7 knowledge-reach gap named in the 2026-12-22 Dream seed.
+
+## Tasks
+
+1. Add snapshot addendum section 16; do not rewrite the 2026-12-05 body.
+2. Write `docs/reference/bmad-v7-agent-card.md` and `docs/reference/bmad-v7-field-guides.md`.
+3. Extend the coding-agent how-to with BMAD boot and retrieval routing.
+4. Point the on-trigger pitfall and notes page at the card.
+5. Register new pages in `docs/map.yaml`, render MAP.md, copy docs-site pages.
+6. Prove harness skill folders, recall, and codegraph; record Copilot/Devin probe status.
+
+## Verification
+
+- `pixi run -e pyforge-guild docs-map-hygiene-check`
+- `pixi run -e pyforge-guild skill-lock-check`
+- `pixi run -e pyforge-guild docs-currency-check`

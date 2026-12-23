@@ -255,6 +255,8 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`reference/agents-md-on-trigger.md`](reference/agents-md-on-trigger.md) | scribe | authored |
 | [`reference/antigravity-developer-startup.md`](reference/antigravity-developer-startup.md) | fleet | pointer |
 | [`reference/bmad-estate-llms-full.md`](reference/bmad-estate-llms-full.md) | scribe | generated |
+| [`reference/bmad-v7-agent-card.md`](reference/bmad-v7-agent-card.md) | scribe | authored |
+| [`reference/bmad-v7-field-guides.md`](reference/bmad-v7-field-guides.md) | scribe | authored |
 | [`reference/conda-forge-packaging-inventory-operations_prompt.md`](reference/conda-forge-packaging-inventory-operations_prompt.md) | fleet | authored |
 | [`reference/conda-forge-packaging-inventory-operations_replay.md`](reference/conda-forge-packaging-inventory-operations_replay.md) | fleet | authored |
 | [`reference/container-base-layer-convention.md`](reference/container-base-layer-convention.md) | fleet | authored |

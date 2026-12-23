@@ -1,0 +1,13 @@
+# The entries of Epic 47, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "every harness finds current BMAD v7 knowledge"
+description = "A dated snapshot addendum, a harness-neutral operating card, a field-guide index and a BMAD boot how-to let Claude, Cursor, Copilot and Devin use the installed BMAD v7 line."
+verify = "the addendum, card, field-guide index and how-to section exist; on-trigger and notes pages point at the card; map.yaml lists the new pages; no vendor retrieval skill is added; docs-map-hygiene-check and skill-lock-check exit 0"
+covers = ["SCRIBE-CAP-44"]
+after = []
+hitl = false
+risk = "low"
+refine = true

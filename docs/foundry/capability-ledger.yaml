@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-20"
-source_sha: "db2dc76f0a3dd863a211c43af9873ce4d8ae12df"
+updated: "2026-12-22"
+source_sha: "e26f79fc9cebfae476a8a54bfc4094e8f552644c"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1273,7 +1273,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: "built and reviewed 2026-12-20 by doctor Story 86.3 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
+    note: built and reviewed 2026-12-20 by doctor Story 86.3 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
   - id: DOCTOR-CAP-113
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -4880,7 +4880,15 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: rebuild
     state: planned
-    note: "built and reviewed 2026-12-20 by scribe Story 46.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
+    note: built and reviewed 2026-12-20 by scribe Story 46.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
+  - id: SCRIBE-CAP-44
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-12-22"
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -6547,7 +6555,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: "built and reviewed 2026-12-20 by steward Story 168.2 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
+    note: built and reviewed 2026-12-20 by steward Story 168.2 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
   - id: STEWRD-CAP-204
     spec: pyforge-steward
     station: pyforge-steward
@@ -6563,7 +6571,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: "built 2026-12-19 by steward Story 168.4 (done), on operator rulings (ev) to (ey); the session-hook patch landed with PR #2568 (merge a95b05b337), so modes.md rule 10 applies"
+    note: 'built 2026-12-19 by steward Story 168.4 (done), on operator rulings (ev) to (ey); the session-hook patch landed with PR #2568 (merge a95b05b337), so modes.md rule 10 applies'
   - id: STEWRD-CAP-206
     spec: pyforge-steward
     station: pyforge-steward
@@ -6571,7 +6579,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: "built and reviewed 2026-12-20 by steward Story 168.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
+    note: built and reviewed 2026-12-20 by steward Story 168.5 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
   - id: STEWRD-CAP-207
     spec: pyforge-steward
     station: pyforge-steward
@@ -6586,7 +6594,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: "built and reviewed 2026-12-20 by steward Story 169.1 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10"
+    note: built and reviewed 2026-12-20 by steward Story 169.1 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

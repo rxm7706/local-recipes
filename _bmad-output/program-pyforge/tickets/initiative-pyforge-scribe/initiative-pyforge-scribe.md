@@ -96,6 +96,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-41: A scribe check shall fail a team-memory record that cites a missing path or a retired name, or names no enforcement tier.
 - SCRIBE-CAP-42: Scribe shall render the team-memory index into each harness's always-on instruction surface, a parity test holding every copy to its source.
 - SCRIBE-CAP-43: Team memory shall live under a neutral path that no single harness owns, with every import, test and harness copy pointing there.
+- SCRIBE-CAP-44: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to.
 
 ## Constraints
 

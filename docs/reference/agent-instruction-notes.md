@@ -5,8 +5,10 @@ sources:
   - .agents/skills/conda-forge-expert/tests/meta/test_all_scripts_runnable.py
   - archive/docs/specs
   - docs/reference/library-llms-full.md
+  - docs/reference/bmad-v7-agent-card.md
+  - docs/reference/bmad-v7-field-guides.md
   - scripts/llms_full_check.py
-verified: 2026-12-21
+verified: 2026-12-22
 ---
 
 # Agent instruction notes
@@ -339,9 +341,10 @@ The BMAD Method is an AI-driven software development framework used in this proj
 
 - **Local snapshot of the 6.11-era docs**: retired on 2026-12-16 (operator ruling 2026-12-07 (ax), 'Retire both (Recommended)'); what it said that still holds for v7 is in `.claude/docs/bmad-v7-knowledge-base.md` section 15.3, the addendum of 2026-12-16. BMAD-METHOD 6.12.0 (2026-09-03) **discontinued** `llms.txt` / `llms-full.txt`.
 - **Live docs**: https://docs.bmad-method.org/ describes BMAD v7, the installed line; the 6.12 docs are on the `V6.12` branch of the upstream repository. The installed skills under `.agents/skills/bmad-*/` are the authoritative behaviour of the installed line.
-- **BMAD v7** (installed): `.claude/docs/bmad-v7-knowledge-base.md` is the snapshot of 2026-12-05 with its dated addenda; section 15, the addendum of 2026-12-16, says what is installed, by which route and at which refs.
+- **BMAD v7** (installed): `.claude/docs/bmad-v7-knowledge-base.md` is the snapshot of 2026-12-05 with its dated addenda; section 15, the addendum of 2026-12-16, says what is installed, by which route and at which refs; section 16, the addendum of 2026-12-22, points at the harness-neutral card.
+- **Harness-neutral card**: `docs/reference/bmad-v7-agent-card.md`. Field-guide index: `docs/reference/bmad-v7-field-guides.md`.
 
-Read the snapshot's section 12, the card for agents, for how v7 is used; check the installed skill first.
+Read `docs/reference/bmad-v7-agent-card.md` for how v7 is used; check the installed skill first.
 
 #### Multi-Project Pattern (this repo hosts multiple BMAD projects)
 

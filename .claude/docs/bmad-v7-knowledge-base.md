@@ -1358,3 +1358,23 @@ documentation snapshot of 2026-08-17) and `bmad-skill-customization-mechanics.md
   planning chain and `bmad-help`, the `_bmad/_config` manifests, the single-file `llms-full.txt` documentation
   (discontinued upstream at 6.12.0), and the estate's in-place edit of an installer-owned step file with its three-way
   reapply after an update (steward Story 14.8); v7 setup overwrites what that reapply restored (section 14.3).
+
+## 16. Addendum of 2026-12-22: harness-neutral card, field-guide index, 7.2.1
+
+The body above is not rewritten. Section 15 still records the 2026-12-16 install. This addendum records what a session needs on 2026-12-22.
+
+### 16.1 Installed line
+
+The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version source. BMAD-METHOD modules remain at `v7.2.1`. TEA remains at `v4.10.3`. Do not type a version into a session from this paragraph when the catalog disagrees.
+
+### 16.2 Source ranking
+
+Installed skill folders beat https://docs.bmad-method.org/. Those docs beat the field guides indexed at `docs/reference/bmad-v7-field-guides.md`. Field guides beat bmadcode.com. `bmadcode.com/method` may still describe v6.
+
+### 16.3 Harness-neutral card
+
+Agents on Cursor, Copilot and Devin open `docs/reference/bmad-v7-agent-card.md`. The snapshot under `.claude/docs/` remains the dated research record. Section 12 of this file is still the long card; the reference page is the short one every harness can find.
+
+### 16.4 Retrieval
+
+`bmad` first. `scribe recall --mode planning` for Dreams, Specs and decisions. Marshal `codegraph` for symbols. CocoIndex and graphifyy stay compile extras. Do not install cocoindex-code, `graphify install`, or a plugin-marketplace BMAD on this tree.

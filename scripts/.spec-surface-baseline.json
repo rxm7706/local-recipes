@@ -470,7 +470,7 @@
  },
  "doctor/pyforge-doctor": {
   "files": {
-   "docs/MAP.md": "d38dfcfaa144f8fd2b0a8132e6ca74c40d523e07",
+   "docs/MAP.md": "52c21f1dc6006e950d54b1193cbdbb73f2cc75f5",
    "docs/_STYLE_GUIDE.md": "7c3970c28c577acb99e81176b44525ef27d87979",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "49f56375aba989ecf09ef422272fa61272cdc0c0",
@@ -491,7 +491,7 @@
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "74df0060020a5602c577351d51eec5ab5be51abb",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "cb4dfb99d0651358005e598e457bc907bbde4e2d",
-   "docs/how-to/configure-your-coding-agent.md": "45eb17326cde9c27a3236217e9a46eb9c583433b",
+   "docs/how-to/configure-your-coding-agent.md": "5fb181d5017c051b34057e59148e17cc75f330a0",
    "docs/how-to/cut-over-to-bmad-v7.md": "7798294ecd2992e55f586794b70de16db8c2d93d",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "d209dc2458076adf30ea9f89215a90cb4790d638",
    "docs/how-to/detect-concurrent-agent-activity.md": "5cd8325b3c738f2d4a72e0338d6919593a521824",
@@ -537,7 +537,7 @@
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "d69c7907275063c5749c8799918614588061ee79",
    "docs/how-to/work-from-a-fresh-clone.md": "12176332262bd1ed5e80b3bf5589c049904a0e6c",
-   "docs/map.yaml": "4e176be23f00702381722a82fb91cc964bc6885e",
+   "docs/map.yaml": "202d3e5764c1f89262f762fe33ff0f7422a1463c",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "f44726158a93ef32766d4b849208cc64fe597628",
    "docs/tutorials/local-platform-development.md": "534d96d6b49a5a269e1c002dfe79e8e1b1aee27f",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "80940b6f5c4dad6c1eb4d81f3863f02d67f9610a"
+  "memlog": "9b6dde91e3d810e90fcb42906e22196329692800"
  },
  "guild/coverage-gate-independence": {
   "files": {

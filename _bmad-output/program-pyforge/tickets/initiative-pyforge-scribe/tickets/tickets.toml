@@ -335,3 +335,10 @@ slug = "epic-every-rule-an-agent-learns-reaches-every-harness"
 title = "Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)"
 description = "Minted 2026-12-19 from the steward Dream's entry of that day (\"Every rule an agent learns reaches every machine and every harness, and binds where it bites\"), on operator rulings (ek), (el), (em), (eo) and (ep) of that day."
 covers = ["SCRIBE-CAP-39", "SCRIBE-CAP-40", "SCRIBE-CAP-41", "SCRIBE-CAP-42", "SCRIBE-CAP-43"]
+
+[[epic]]
+id = 47
+slug = "epic-every-harness-finds-current-bmad-v7-knowledge"
+title = "Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)"
+description = "Minted 2026-12-22 from the station Dream's entry of that date, \"Agents in every named harness find current BMAD v7 knowledge without a Claude-only path\"."
+covers = ["SCRIBE-CAP-44"]
