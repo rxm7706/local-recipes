@@ -473,7 +473,7 @@
    "docs/MAP.md": "52c21f1dc6006e950d54b1193cbdbb73f2cc75f5",
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
-   "docs/explanation/airgap-distribution-contract.md": "49f56375aba989ecf09ef422272fa61272cdc0c0",
+   "docs/explanation/airgap-distribution-contract.md": "ce6d758d949cf57a6514aea82e224d1a517685d3",
    "docs/explanation/enterprise-deployment.md": "1ab1e00fe24298230d487d58f3bc6bf425502c91",
    "docs/explanation/herald-four-moments.md": "498fadda31d561e9d707ae53c594b9a287ffa651",
    "docs/explanation/mcp-server-architecture.md": "2c10c3ad9d39f6f4a43cc507ed69a6a5beb1b59e",
@@ -516,7 +516,7 @@
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "5339918f0b4c1cca93a36634c8aeec7d08b82603",
    "docs/how-to/recipe-testing-and-builds.md": "ef8fa4b42f64e6ef31b343b29e535e42c74fca77",
-   "docs/how-to/reconcile-spec-surface.md": "86bbcf868be9fd0714f3a9ea9d51fedd99da8b64",
+   "docs/how-to/reconcile-spec-surface.md": "ad7d00283124986dd3be5a5e8497f63215df14a8",
    "docs/how-to/record-progress-claims-and-notices-with-herald.md": "ad9eab5bdd921ac95f740332452e4cb9a9f7ca66",
    "docs/how-to/refresh-the-estate.md": "0bb7f6cf06b7b17f579fbe4a1caf1fcabdd95b26",
    "docs/how-to/restore-operations.md": "b7738fc956b1d4cc48561c68a5389484401d1ccd",
@@ -846,7 +846,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "454cfaf3b71f1941ffc6bfe014f48f115817ebb3"
+  "memlog": "49d53ca83e41bcf40568438e1a33ad83fc591e22"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -2697,7 +2697,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "8964aa1d7e4307407c93fb989c47de42e2d89bd1",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "1d9b9a4cf644003fc56c984b90a32516fb8c5515",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "bd571510343db1c4e7da666d22abbcd43c98c750",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "d23fcddd781984da2a4bff86d17f6824ee000a70",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "3be1e0edbed8a2e92f2a901bec029235493b985c",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "b6ff637acdce646a37e6f65cf1280ab7da14d2bf",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/revoke.py": "06b89c8d48aa4f31f430c086dd3891f9bf75111b",
@@ -2763,7 +2763,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "401712eec013662ce1cc98be580ca448fdf90098"
+  "memlog": "d83877054846c7034d1e9f4a6a410bb4451332ca"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6512,7 +6512,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "8964aa1d7e4307407c93fb989c47de42e2d89bd1",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "1d9b9a4cf644003fc56c984b90a32516fb8c5515",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "bd571510343db1c4e7da666d22abbcd43c98c750",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "d23fcddd781984da2a4bff86d17f6824ee000a70",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "3be1e0edbed8a2e92f2a901bec029235493b985c",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "b6ff637acdce646a37e6f65cf1280ab7da14d2bf",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/revoke.py": "06b89c8d48aa4f31f430c086dd3891f9bf75111b",
@@ -6769,7 +6769,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "416e76409cfeadbfd4bf666ba1876d57ebac3ebe"
+  "memlog": "63a15ea62d45a3f7f014d4e6cd445e173dd3e752"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
