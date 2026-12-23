@@ -18,12 +18,12 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 
 ## Outcome
 
-`git commit`, and a merge that makes a commit, refuse a commit whose author or committer is a fixture's identity, and the refusal says which configuration key gives the address, or that none does. A wrong identity in a clone's configuration is refused at the next `git commit` that runs its hooks, and may pass until then.
+`git commit`, and a merge that makes a commit, refuse a commit whose author or committer is a fixture's identity, and the refusal lists each configuration key that sets an email, as git reports it. A wrong identity in a clone's configuration is refused at the next `git commit` that runs its hooks, and may pass until then.
 
 ## Requirements
 
 - STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one.
-- STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall exit 1 and say which configuration key gives the address, or none. ← STEWRD-CAP-212
+- STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall list each configuration key that sets an email, as git reports it. ← STEWRD-CAP-212
 
 ## Done when
 

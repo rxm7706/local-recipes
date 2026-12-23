@@ -215,35 +215,37 @@ def test_an_address_in_any_other_domain_is_not_a_fixtures(hook, email: str) -> N
     assert not hook.is_fixture_email(email)
 
 
-def test_main_refuses_a_commit_whose_author_is_a_fixture_and_names_the_key_that_holds_it(
+def test_main_refuses_a_commit_whose_author_is_a_fixture_and_lists_the_keys_that_set_an_email(
     hook, tmp_path, monkeypatch, capsys
 ) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", "t@example.com"), ("committer", A_REAL_ADDRESS)])
-    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: f"`{role}.email` in file:.git/config (local scope)")
+    monkeypatch.setattr(hook, "_email_keys", lambda: ["local\tfile:.git/config\tuser.email t@example.com"])
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
     out = capsys.readouterr().out
     assert "commit refused" in out
-    assert "author: t@example.com" in out
-    assert "`author.email` in file:.git/config (local scope)" in out
+    assert "  author: t@example.com\n" in out
+    assert "  local\tfile:.git/config\tuser.email t@example.com\n" in out
     assert "committer:" not in out, "the committer's address is real and is not named"
 
 
 def test_main_refuses_a_commit_whose_committer_alone_is_a_fixture(hook, tmp_path, monkeypatch, capsys) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", A_REAL_ADDRESS), ("committer", "t@t")])
-    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: "no configuration key")
+    monkeypatch.setattr(hook, "_email_keys", lambda: [])
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
-    assert "committer: t@t" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "  committer: t@t\n" in out
+    assert "no configuration key sets an email" in out
 
 
-def test_main_passes_a_commit_with_no_identity_to_judge(hook, tmp_path, monkeypatch) -> None:
-    """``main`` refuses on an address and on nothing else. That git's own failure to resolve an identity reaches it
-    as no identity is the scratch-repository test's below."""
+def test_main_passes_a_clean_message_with_no_identity_to_judge(hook, tmp_path, monkeypatch) -> None:
+    """That git's own failure to resolve an identity reaches ``main`` as no identity is the scratch-repository
+    test's below."""
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [])
     msg_file = tmp_path / "COMMIT_EDITMSG"
@@ -256,12 +258,12 @@ def test_main_names_both_refusals_when_the_message_and_the_identity_both_fail(
 ) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", "t@example.com")])
-    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: "file:.git/config (local scope)")
+    monkeypatch.setattr(hook, "_email_keys", lambda: [])
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n\nCo-Authored-By: Someone <x@example.com>\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
     out = capsys.readouterr().out
-    assert "Co-Authored-By trailer" in out and "author: t@example.com" in out
+    assert "Co-Authored-By trailer" in out and "  author: t@example.com\n" in out
 
 
 # The scratch repository below is the test's own. Git hands a hook its locator variables (`GIT_DIR` names
@@ -296,15 +298,15 @@ def _commit(repo: Path, env: dict[str, str], *extra: str) -> subprocess.Complete
     )
 
 
-def test_git_refuses_a_commit_under_the_fixture_pair_and_names_the_repositorys_config(tmp_path: Path) -> None:
+def test_git_refuses_a_commit_under_the_fixture_pair_and_lists_the_repositorys_key(tmp_path: Path) -> None:
     repo, env = _scratch_repo_with_the_hook(tmp_path)
     _config(repo, env, "user.email", "t@example.com")
     _config(repo, env, "user.name", "t")
     refused = _commit(repo, env)
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
-    assert "author: t@example.com" in said and "committer: t@example.com" in said
-    assert "`user.email` in file:.git/config (local scope)" in said
+    assert "  author: t@example.com\n" in said and "  committer: t@example.com\n" in said
+    assert "  local\tfile:.git/config\tuser.email t@example.com\n" in said
     log = subprocess.run(["git", "-C", str(repo), "log", "--oneline"], capture_output=True, text=True, env=env)
     assert log.stdout == "", "no commit was made"
 
@@ -314,29 +316,51 @@ def test_git_refuses_a_commit_under_the_fixture_pair_and_names_the_repositorys_c
     assert made.returncode == 0, made.stdout + made.stderr
 
 
-def test_git_refuses_a_fixture_author_given_on_the_command_line_and_says_no_file_set_it(tmp_path: Path) -> None:
+def test_git_refuses_a_fixture_author_given_on_the_command_line_and_lists_the_key_that_did_not_set_it(
+    tmp_path: Path,
+) -> None:
     repo, env = _scratch_repo_with_the_hook(tmp_path)
     _config(repo, env, "user.email", A_REAL_ADDRESS)
     _config(repo, env, "user.name", "Someone")
     refused = _commit(repo, env, "--author", "t <t@example.com>")
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
-    assert "author: t@example.com" in said
-    assert "no configuration key: the environment, `--author`, the commit being amended or picked, or git's own" in said
+    assert "  author: t@example.com\n" in said
+    assert f"  local\tfile:.git/config\tuser.email {A_REAL_ADDRESS}\n" in said
     assert "committer:" not in said
 
 
-def test_git_names_the_roles_own_key_when_it_sets_the_address(tmp_path: Path) -> None:
-    """``author.email`` wins over ``user.email``, and the refusal names the key that set the address."""
+def test_git_lists_every_key_that_sets_an_email_with_the_scope_and_file_git_reports(tmp_path: Path) -> None:
+    """A key of the user's own file and two of the repository's: each line carries its own scope and file, so the
+    listing is git's and nothing the hook made up."""
     repo, env = _scratch_repo_with_the_hook(tmp_path)
+    own = tmp_path / "own-gitconfig"
+    own.write_text("[user]\n\tname = Someone\n\temail = someone@example.org\n", encoding="utf-8")
+    env = {**env, "GIT_CONFIG_GLOBAL": str(own)}
     _config(repo, env, "user.email", A_REAL_ADDRESS)
-    _config(repo, env, "user.name", "Someone")
     _config(repo, env, "author.email", "t@example.com")
     refused = _commit(repo, env)
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
-    assert "author: t@example.com, read from `author.email` in file:.git/config (local scope)" in said
-    assert "committer:" not in said
+    assert "  author: t@example.com\n" in said and "committer:" not in said
+    assert f"  global\tfile:{own}\tuser.email someone@example.org\n" in said
+    assert f"  local\tfile:.git/config\tuser.email {A_REAL_ADDRESS}\n" in said
+    assert "  local\tfile:.git/config\tauthor.email t@example.com\n" in said
+
+
+def test_git_says_no_key_sets_an_email_when_none_does(tmp_path: Path) -> None:
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    identity = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.com",
+        "GIT_COMMITTER_NAME": "Someone",
+        "GIT_COMMITTER_EMAIL": A_REAL_ADDRESS,
+    }
+    refused = _commit(repo, {**env, **identity})
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "  author: t@example.com\n" in said and "committer:" not in said
+    assert "no configuration key sets an email" in said
 
 
 def test_git_refuses_an_address_with_no_domain(tmp_path: Path) -> None:
@@ -346,7 +370,8 @@ def test_git_refuses_an_address_with_no_domain(tmp_path: Path) -> None:
     refused = _commit(repo, env)
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
-    assert "author: t, read from `user.email` in file:.git/config (local scope)" in said
+    assert "  author: t\n" in said
+    assert "  local\tfile:.git/config\tuser.email t\n" in said
 
 
 def _stand_in_the_scratch_repo(monkeypatch: pytest.MonkeyPatch, repo: Path, env: dict[str, str]) -> None:
@@ -381,70 +406,6 @@ def test_a_name_in_another_encoding_does_not_stop_the_hook_reading_the_address(t
         monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@example.com")
     shipped = _load("commit_msg_hook_as_shipped_latin1")
     assert shipped._commit_identities() == [("author", "t@example.com"), ("committer", "t@example.com")]
-
-
-def test_git_names_no_key_when_the_roles_own_key_holds_another_address(tmp_path: Path) -> None:
-    """``author.email`` is set and real, so ``user.email`` did not give the author's address, though it holds the
-    same fixture address the environment gave."""
-    repo, env = _scratch_repo_with_the_hook(tmp_path)
-    _config(repo, env, "user.email", "t@example.com")
-    _config(repo, env, "user.name", "t")
-    _config(repo, env, "author.email", A_REAL_ADDRESS)
-    refused = subprocess.run(
-        ["git", "-C", str(repo), "commit", "-q", "-m", "Add a file"],
-        capture_output=True,
-        text=True,
-        env={**env, "GIT_AUTHOR_EMAIL": "t@example.com"},
-    )
-    said = refused.stdout + refused.stderr
-    assert refused.returncode != 0, said
-    assert "author: t@example.com, read from no configuration key" in said
-    assert "committer: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
-
-
-def test_git_names_the_key_though_its_value_carries_marks_git_strips(tmp_path: Path) -> None:
-    repo, env = _scratch_repo_with_the_hook(tmp_path)
-    _config(repo, env, "user.email", "<t@example.com>")
-    _config(repo, env, "user.name", "t")
-    refused = _commit(repo, env)
-    said = refused.stdout + refused.stderr
-    assert refused.returncode != 0, said
-    assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
-
-
-@pytest.mark.parametrize("value", ["t@example.com.", ".t@example.com", "t@example.com,"])
-def test_git_names_the_key_whether_git_strips_the_values_marks_or_keeps_them(tmp_path: Path, value: str) -> None:
-    """Git keeps a period at either end of an address and strips a comma; the key is named in both cases."""
-    repo, env = _scratch_repo_with_the_hook(tmp_path)
-    _config(repo, env, "user.email", value)
-    _config(repo, env, "user.name", "t")
-    refused = _commit(repo, env)
-    said = refused.stdout + refused.stderr
-    assert refused.returncode != 0, said
-    assert "read from `user.email` in file:.git/config (local scope)" in said
-
-
-def test_git_names_user_email_when_the_roles_own_key_is_empty(tmp_path: Path) -> None:
-    """An empty ``author.email`` is no address, and git falls back to ``user.email``."""
-    repo, env = _scratch_repo_with_the_hook(tmp_path)
-    _config(repo, env, "user.email", "t@example.com")
-    _config(repo, env, "user.name", "t")
-    _config(repo, env, "author.email", "")
-    refused = _commit(repo, env)
-    said = refused.stdout + refused.stderr
-    assert refused.returncode != 0, said
-    assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
-
-
-def test_git_names_the_key_whose_value_is_marks_and_no_address(tmp_path: Path) -> None:
-    """``<>`` is a value, and git writes the empty address it leaves: the key that gave it is named."""
-    repo, env = _scratch_repo_with_the_hook(tmp_path)
-    _config(repo, env, "user.email", "<>")
-    _config(repo, env, "user.name", "t")
-    refused = _commit(repo, env)
-    said = refused.stdout + refused.stderr
-    assert refused.returncode != 0, said
-    assert "author: (empty), read from `user.email` in file:.git/config (local scope)" in said
 
 
 # A net, not a proof. The scan reads each line where a tracked test names one of the identity keys below, and the two

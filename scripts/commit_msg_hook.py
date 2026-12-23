@@ -23,16 +23,17 @@ reserved for documentation, tests and local names, or in a domain of one
 label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
 ``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
 thousand commits, because nothing read a commit's author. The refusal names
-the address and says which configuration key gives it, or that none does. Git
-runs this hook when ``git commit`` makes a commit and when ``git merge`` makes
-a merge commit, unless ``--no-verify`` is given. ``cherry-pick``, ``revert``,
-``rebase``, ``am`` and ``commit-tree`` can each make a commit without it, so a
-wrong identity is caught at the next ``git commit`` that runs its hooks, and
-may pass until then.
+the address and lists each configuration key that sets an email, as git
+reports it. Git runs this hook when ``git commit`` makes a commit and when
+``git merge`` makes a merge commit, unless ``--no-verify`` is given.
+``cherry-pick``, ``revert``, ``rebase``, ``am`` and ``commit-tree`` can each
+make a commit without it, so a wrong identity is caught at the next
+``git commit`` that runs its hooks, and may pass until then.
 
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
-line for the blocking check, and exits 1; a clean message exits 0.
+line for the blocking check, and exits 1; a clean message under an identity
+the hook does not refuse exits 0.
 
     python scripts/commit_msg_hook.py .git/COMMIT_EDITMSG
 """
@@ -58,9 +59,6 @@ IDENTITY_RULE = "a commit's author and committer are never a test fixture's iden
 # local link: mail reaches no address in or under one. Commits do carry `.local` addresses, where git guessed one from
 # a login and a host name; that guess is not the committer's address either, and it is refused with the rest.
 _RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost", "local")
-# The marks git strips from each end of an address before it writes it; a period is not one. A configured value and
-# the address git wrote are compared without them.
-_CRUD = " \t\n,:;<>\"\\'"
 # `git var GIT_AUTHOR_IDENT` prints `Name <email> <seconds> <zone>`.
 _IDENT_RE = re.compile(r"^.* <(?P<email>[^<>]*)> \d+ [+-]\d{4}$")
 
@@ -182,24 +180,12 @@ def _commit_identities() -> list[tuple[str, str]]:
     return out
 
 
-def _where_git_read(role: str, email: str) -> str:
-    """Which configuration key gives ``role`` the address ``email``, with the key's file and scope, or that none
-    does. The key git reads for a role is the role's own (``author.email``, ``committer.email``) when that is set and
-    not empty, else ``user.email``. When that key's value is the address, the key is named: the environment or
-    ``--author`` may have given the same address, a hook cannot tell, and the key is named all the same. When its
-    value is another address, or neither key is set, configuration did not give the address, and the places one
-    comes from are named."""
-    for key in (f"{role}.email", "user.email"):
-        fields = (_git_line("config", "--show-scope", "--show-origin", "--get", key) or "").split("\t")
-        if len(fields) != 3 or not fields[2]:
-            continue
-        if fields[2].strip(_CRUD) == email.strip(_CRUD):
-            return f"`{key}` in {fields[1]} ({fields[0]} scope)"
-        break
-    return (
-        "no configuration key: the environment, `--author`, the commit being amended or picked, or git's own guess "
-        "from the login and the host name"
-    )
+def _email_keys() -> list[str]:
+    """Each configuration key that sets an email, one line a key as git reports it: its scope, its file, then the key
+    and its value. The hook does not say which of them gave an address: git's own listing is printed, and no key
+    listed means no configuration sets one."""
+    listed = _git_line("config", "--show-scope", "--show-origin", "--get-regexp", r"^(user|author|committer)\.email$")
+    return [line for line in (listed or "").splitlines() if line]
 
 
 def fixture_identities(identities: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -229,11 +215,18 @@ def main(argv: list[str] | None = None) -> int:
     if fixtures:
         print(f"commit refused -- {IDENTITY_RULE}")
         for role, email in fixtures:
-            print(f"  {role}: {email or '(empty)'}, read from {_where_git_read(role, email)}")
+            print(f"  {role}: {email or '(empty)'}")
+        keys = _email_keys()
+        if keys:
+            print("each configuration key that sets an email (scope, file, key and value):")
+            for line in keys:
+                print(f"  {line}")
+        else:
+            print("no configuration key sets an email")
         print(
-            "correct or unset that value, or set `user.email` where git guessed one, and commit again (a clone's or "
-            "a worktree's own value wins over your global one; `--reset-author` gives an amended or picked commit "
-            "your own)"
+            "correct the identity where it is set and commit again; an address that no key above sets may come from "
+            "the environment, `--author`, the commit being amended or picked, or git's own guess from the login and "
+            "the host name"
         )
     return 1 if hits or fixtures else 0
 
