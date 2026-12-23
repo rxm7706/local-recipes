@@ -215,7 +215,7 @@ def test_an_address_in_any_other_domain_is_not_a_fixtures(hook, email: str) -> N
     assert not hook.is_fixture_email(email)
 
 
-def test_main_refuses_a_commit_whose_author_is_a_fixture_and_names_where_git_read_it(
+def test_main_refuses_a_commit_whose_author_is_a_fixture_and_names_the_key_that_holds_it(
     hook, tmp_path, monkeypatch, capsys
 ) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
@@ -412,13 +412,39 @@ def test_git_names_the_key_though_its_value_carries_marks_git_strips(tmp_path: P
     assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
 
 
-# Where a tracked test names a git identity key, the address it hands git sits on that line or just under it. The
-# scan reads those lines for anything shaped like an address. It does not see an address held in a constant that is
-# defined away from every such line, one built at run time, or one more than two lines under its key.
+@pytest.mark.parametrize("value", ["t@example.com.", ".t@example.com", "t@example.com,"])
+def test_git_names_the_key_whether_git_strips_the_values_marks_or_keeps_them(tmp_path: Path, value: str) -> None:
+    """Git keeps a period at either end of an address and strips a comma; the key is named in both cases."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", value)
+    _config(repo, env, "user.name", "t")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "read from `user.email` in file:.git/config (local scope)" in said
+
+
+def test_git_names_user_email_when_the_roles_own_key_is_empty(tmp_path: Path) -> None:
+    """An empty ``author.email`` is no address, and git falls back to ``user.email``."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "t@example.com")
+    _config(repo, env, "user.name", "t")
+    _config(repo, env, "author.email", "")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
+
+
+# A net, not a proof. The scan reads each line where a tracked test names one of the identity keys below, and the two
+# lines under it, for anything shaped like an address. An address handed to git any other way is not read: through a
+# constant defined away from every such line, built at run time, through a helper's own keyword, more than two lines
+# under its key, or in a form not listed here.
 _IDENTITY_KEY = re.compile(
     r"""user\.email|author\.email|committer\.email|GIT_AUTHOR_EMAIL|GIT_COMMITTER_EMAIL|--author\b|["']EMAIL["']"""
+    r"""|\[user\]|\b(?:author|committer) [^<>\n]{0,60}<"""
 )
-_ADDRESS = re.compile(r"[A-Za-z0-9._+\-\[\]]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*")
+_ADDRESS = re.compile(r"[A-Za-z0-9._+\-\[\]]+@[A-Za-z0-9_\-]+(?:\.[A-Za-z0-9_\-]+)*")
 _LINES_UNDER_A_KEY = 2
 
 
@@ -446,10 +472,17 @@ def _addresses_by_identity_keys(text: str) -> list[tuple[int, str]]:
         'sh("git config user.email bot@example.com")',
         'env = {"EMAIL": "bot@example.com"}',
         "git config author.email bot@example.com",
+        'config.write_text("[user]\\n\tname = Bot\\n\temail = bot@example.com\\n")',
+        "[user]\n    name = Bot\n    email = bot@example.com\n",
+        'stream = "committer Bot <bot@example.com> 0 +0000\\n"',
     ],
 )
-def test_the_scan_reads_each_way_a_test_hands_git_an_address(source: str) -> None:
+def test_the_scan_reads_these_ways_of_handing_git_an_address(source: str) -> None:
     assert [address for _, address in _addresses_by_identity_keys(source)] == ["bot@example.com"]
+
+
+def test_the_scan_reads_an_address_whole_when_a_label_holds_an_underscore() -> None:
+    assert _addresses_by_identity_keys('"user.email", "bot@ci_runner.example.com"') == [(1, "bot@ci_runner.example.com")]
 
 
 def test_the_scan_reads_no_address_away_from_an_identity_key() -> None:
@@ -464,7 +497,26 @@ def _is_a_test_file(rel: str) -> bool:
     return rel.endswith((".py", ".sh")) and not rel.startswith(("archive/", "recipes/")) and (in_tests or named)
 
 
-def test_the_addresses_tracked_tests_hand_git_are_ones_the_hook_refuses(hook) -> None:
+@pytest.mark.parametrize(
+    ("rel", "is_one"),
+    [
+        ("tests/scripts/test_commit_msg_hook.py", True),
+        ("src/shared/packages/pyforge-steward/tests/machine_baseline_testkit.py", True),
+        ("src/platform/tests/test_warden_fleet_run.py", True),
+        ("src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/cfe_surface.py", True),
+        ("scripts/tests/fixtures/make_repo.sh", True),
+        ("evals/review-catches-planted-defect/test_driver.py", True),
+        ("scripts/commit_msg_hook.py", False),
+        ("archive/tests/test_old.py", False),
+        ("recipes/a-package/tests/test_import.py", False),
+        ("tests/scripts/fixture.json", False),
+    ],
+)
+def test_the_scan_takes_test_files_and_leaves_the_rest(rel: str, is_one: bool) -> None:
+    assert _is_a_test_file(rel) is is_one
+
+
+def test_no_address_the_scan_reads_in_the_tracked_tests_is_one_the_hook_passes(hook) -> None:
     """The hook is worth what it recognises. A test that hands git an address the hook would pass is the next pair
     to sit in a clone's config unseen: write the fixture an address in a reserved domain (``@example.com``,
     ``.invalid``, ``.test``), which this scan and the hook both read as a fixture's. A real-looking address a test
@@ -480,6 +532,9 @@ def test_the_addresses_tracked_tests_hand_git_are_ones_the_hook_refuses(hook) ->
             continue  # listed and deleted in the working tree
         for number, address in _addresses_by_identity_keys(path.read_text(encoding="utf-8", errors="replace")):
             written.setdefault(address, []).append(f"{rel}:{number}")
+    # The scan reached every place the tree keeps tests, or it means nothing.
+    reached = {site.split("/", 1)[0] for sites in written.values() for site in sites}
+    assert {"tests", "src", ".agents"} <= reached, f"the scan read tests under {sorted(reached)} only"
     assert len(written) >= 10, f"the scan found too few addresses to mean anything: {sorted(written)}"
     passed = {address: sites[:3] for address, sites in written.items() if not hook.is_fixture_email(address)}
     assert not passed, f"the commit-msg hook would pass these fixture addresses: {passed}"

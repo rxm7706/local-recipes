@@ -23,11 +23,11 @@ reserved for documentation, tests and local names, or in a domain of one
 label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
 ``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
 thousand commits, because nothing read a commit's author. The refusal names
-the address and where git read it. Git runs this hook for ``git commit`` and
-``git merge``. ``cherry-pick``, ``revert``, ``rebase`` and ``am`` run it only
-where they stop for a message (a ``cherry-pick --continue`` after a conflict,
-a rebase ``reword``), and ``commit-tree`` never does, so a wrong identity is
-caught at the next ordinary commit, not always at those.
+the address and a configuration key that holds it. Git runs this hook for
+``git commit`` and ``git merge``. ``cherry-pick``, ``revert``, ``rebase``,
+``am`` and ``commit-tree`` can each make a commit without it, so a wrong
+identity is certain to be caught only at the next ``git commit`` or
+``git merge``.
 
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
@@ -57,8 +57,9 @@ IDENTITY_RULE = "a commit's author and committer are never a test fixture's iden
 # local link: mail reaches no address in or under one. Commits do carry `.local` addresses, where git guessed one from
 # a login and a host name; that guess is not the committer's address either, and it is refused with the rest.
 _RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost", "local")
-# The marks git strips from each end of a name or an address before it writes it.
-_CRUD = " \t\n.,:;<>\"\\'"
+# The marks git strips from each end of an address before it writes it; a period is not one. A configured value and
+# the address git wrote are compared without them.
+_CRUD = " \t\n,:;<>\"\\'"
 # `git var GIT_AUTHOR_IDENT` prints `Name <email> <seconds> <zone>`.
 _IDENT_RE = re.compile(r"^.* <(?P<email>[^<>]*)> \d+ [+-]\d{4}$")
 
@@ -151,7 +152,7 @@ def subject_shape_warning(subject: str, *, staged: list[str] | None) -> str | No
 
 def is_fixture_email(email: str) -> bool:
     """True when ``email`` has no domain (``t``, or nothing), or sits in a reserved domain or under one, or in a
-    domain of one label (``t@t``): an address a test fixture writes and no person holds."""
+    domain of one label (``t@t``): what a test fixture writes, or git guesses, and mail does not reach."""
     domain = email.rpartition("@")[2].strip().lower().rstrip(".") if "@" in email else ""
     return "." not in domain or any(domain == name or domain.endswith(f".{name}") for name in _RESERVED_DOMAINS)
 
@@ -181,14 +182,15 @@ def _commit_identities() -> list[tuple[str, str]]:
 
 
 def _where_git_read(role: str, email: str) -> str:
-    """The configuration key that sets ``email``, with its file and scope. ``author.email`` or ``committer.email``
-    wins over ``user.email``, so a role's own key that is set and holds another address ends the search. When no key
-    holds the address, git read it from somewhere a hook cannot tell apart, and each such place is named."""
+    """A configuration key that holds ``email``, with its file and scope. ``author.email`` or ``committer.email``
+    wins over ``user.email``, so a role's own key that holds another address ends the search; one that is unset or
+    empty does not. The environment or ``--author`` may have given the same address a key holds, and a hook cannot
+    tell: the key is named all the same. When no key holds the address, each other place it may come from is named."""
     for key in (f"{role}.email", "user.email"):
         fields = (_git_line("config", "--show-scope", "--show-origin", "--get", key) or "").split("\t")
-        if len(fields) != 3:
+        if len(fields) != 3 or not fields[2].strip(_CRUD):
             continue
-        if fields[2].strip(_CRUD) == email:
+        if fields[2].strip(_CRUD) == email.strip(_CRUD):
             return f"`{key}` in {fields[1]} ({fields[0]} scope)"
         break
     return (
