@@ -1729,8 +1729,8 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
     chosen: dict[str, set[str]] = {}
     for row in rows:
         row_skills = _row_skills(row)
-        for skill in row_skills:
-            chosen.setdefault(skill, set()).update(row_skills)
+        for carried in row_skills:
+            chosen.setdefault(carried, set()).update(row_skills)
     records: dict[str, ModuleRecord] = {}
     for name, document in documents.items():
         bmod = document.get("bmod")
