@@ -18,7 +18,7 @@ The commit-msg hook reads the author and the committer git will write, and refus
 
 ## Requirements
 
-Verify: a test gives the hook a fixture identity and fails with the check reverted; a commit in a scratch repository under t@example.com is refused with exit 1 and names the configuration key, its file and scope; an operator identity and an identity git cannot resolve pass; no tracked test hands git an address the hook would pass; tests/scripts/test_commit_msg_hook.py and both steward suites exit 0; a full pr-preflight exits 0
+Verify: a test gives the hook a fixture identity and fails with the check reverted; a commit in a scratch repository under t@example.com is refused with exit 1 and names the configuration key, its file and scope; an operator identity and an identity git cannot resolve pass; the scan of the lines where a tracked test names a git identity key finds no address the hook would pass; tests/scripts/test_commit_msg_hook.py and both steward suites exit 0; a full pr-preflight exits 0
 
 ## References
 

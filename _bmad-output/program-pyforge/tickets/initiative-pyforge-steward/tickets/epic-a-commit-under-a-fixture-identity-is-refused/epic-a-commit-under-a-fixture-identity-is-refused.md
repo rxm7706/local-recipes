@@ -14,7 +14,7 @@ refined: true
 
 ## Description
 
-Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a fixture identity is refused". A test fixture's identity sat in the clone's own git config from 2026-09-20 until 2026-12-23, and every commit made in the clone, its worktrees and its loop homes carried it. The path that wrote it closed the day it opened; nothing read a commit's author, so nobody saw what it had left.
+Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a fixture identity is refused". A test fixture's identity sat in the clone's own git config from 2026-09-20 until 2026-12-23, and more than ten thousand commits made in the clone, its worktrees and its loop homes carried it. The path that wrote it closed the day it opened; nothing read a commit's author, so nobody saw what it had left.
 
 ## Outcome
 
@@ -27,12 +27,12 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 
 ## Done when
 
-- Story 171.1 is done and STEWRD-CAP-212 holds: the hook refuses a commit under a fixture's identity, its test fails with the check reverted, and every address a tracked test hands git is one the hook refuses.
+- Story 171.1 is done and STEWRD-CAP-212 holds: the hook refuses a commit under a fixture's identity, its test fails with the check reverted, and the scan of the lines where a tracked test names a git identity key finds no address the hook would pass.
 
 ## Boundaries
 
 - Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it.
-- Not seen by the hook: git runs `commit-msg` for `git commit` and `git merge` only. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` make their commits without it, so the identity they write is refused at the next ordinary commit and not at those. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
+- Not always seen by the hook: git runs `commit-msg` for `git commit` and `git merge`. `cherry-pick`, `revert`, `rebase` and `am` run it only where they stop for a message, and `commit-tree` never does, so the identity they write is refused at the next ordinary commit and not always at those. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
 
 ## References
 

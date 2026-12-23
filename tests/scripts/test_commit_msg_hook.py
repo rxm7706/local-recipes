@@ -322,7 +322,7 @@ def test_git_refuses_a_fixture_author_given_on_the_command_line_and_says_no_file
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
     assert "author: t@example.com" in said
-    assert "no configuration key: the environment, `--author`, or the commit being amended or picked" in said
+    assert "no configuration key: the environment, `--author`, the commit being amended or picked, or git's own" in said
     assert "committer:" not in said
 
 
@@ -383,39 +383,103 @@ def test_a_name_in_another_encoding_does_not_stop_the_hook_reading_the_address(t
     assert shipped._commit_identities() == [("author", "t@example.com"), ("committer", "t@example.com")]
 
 
-# What a tracked test hands git as an address: `"user.email", "<address>"`, `user.email=<address>` after `-c`, and
-# the `GIT_AUTHOR_EMAIL` / `GIT_COMMITTER_EMAIL` a test puts in an environment. A value built at run time
-# (`{...}`, `$...`) is not a literal and is left out.
-_ADDRESS_LITERALS = (
-    re.compile(r"""(?:user|author|committer)\.email["'],\s*["']([^"']*)["']"""),
-    re.compile(r"""(?:user|author|committer)\.email=([^"'\s,)\]]*)"""),
-    re.compile(r"""GIT_(?:AUTHOR|COMMITTER)_EMAIL["']\s*[:,]\s*["']([^"']*)["']"""),
+def test_git_names_no_key_when_the_roles_own_key_holds_another_address(tmp_path: Path) -> None:
+    """``author.email`` is set and real, so ``user.email`` did not give the author's address, though it holds the
+    same fixture address the environment gave."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "t@example.com")
+    _config(repo, env, "user.name", "t")
+    _config(repo, env, "author.email", A_REAL_ADDRESS)
+    refused = subprocess.run(
+        ["git", "-C", str(repo), "commit", "-q", "-m", "Add a file"],
+        capture_output=True,
+        text=True,
+        env={**env, "GIT_AUTHOR_EMAIL": "t@example.com"},
+    )
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: t@example.com, read from no configuration key" in said
+    assert "committer: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
+
+
+def test_git_names_the_key_though_its_value_carries_marks_git_strips(tmp_path: Path) -> None:
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "<t@example.com>")
+    _config(repo, env, "user.name", "t")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: t@example.com, read from `user.email` in file:.git/config (local scope)" in said
+
+
+# Where a tracked test names a git identity key, the address it hands git sits on that line or just under it. The
+# scan reads those lines for anything shaped like an address. It does not see an address held in a constant that is
+# defined away from every such line, one built at run time, or one more than two lines under its key.
+_IDENTITY_KEY = re.compile(
+    r"""user\.email|author\.email|committer\.email|GIT_AUTHOR_EMAIL|GIT_COMMITTER_EMAIL|--author\b|["']EMAIL["']"""
 )
+_ADDRESS = re.compile(r"[A-Za-z0-9._+\-\[\]]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*")
+_LINES_UNDER_A_KEY = 2
+
+
+def _addresses_by_identity_keys(text: str) -> list[tuple[int, str]]:
+    """``(line number, address)`` for each address on a line that names an identity key or on the two lines under."""
+    lines = text.splitlines()
+    found: set[tuple[int, str]] = set()
+    for at, line in enumerate(lines):
+        if _IDENTITY_KEY.search(line):
+            for number in range(at, min(at + _LINES_UNDER_A_KEY + 1, len(lines))):
+                found.update((number + 1, address) for address in _ADDRESS.findall(lines[number]))
+    return sorted(found)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        'run("git", "config", "user.email", "bot@example.com")',
+        'run("git", "-c", "user.email=bot@example.com", "commit")',
+        'env = {"GIT_AUTHOR_EMAIL": "bot@example.com"}',
+        'run(cmd, GIT_AUTHOR_EMAIL="bot@example.com")',
+        'env["GIT_COMMITTER_EMAIL"] = "bot@example.com"',
+        'run("git", "commit", "--author", "Bot <bot@example.com>")',
+        'run(\n    "git", "config", "user.email",\n    "bot@example.com",\n)',
+        'sh("git config user.email bot@example.com")',
+        'env = {"EMAIL": "bot@example.com"}',
+        "git config author.email bot@example.com",
+    ],
+)
+def test_the_scan_reads_each_way_a_test_hands_git_an_address(source: str) -> None:
+    assert [address for _, address in _addresses_by_identity_keys(source)] == ["bot@example.com"]
+
+
+def test_the_scan_reads_no_address_away_from_an_identity_key() -> None:
+    source = 'PACKAGE = "requests@2.31.0"\nREMOTE = "git@github.com:o/r.git"\n\n\nrun("git", "config", "user.name", "t")\n'
+    assert _addresses_by_identity_keys(source) == []
 
 
 def _is_a_test_file(rel: str) -> bool:
-    name = rel.rsplit("/", 1)[-1]
-    in_tests = "tests" in rel.split("/")[:-1]
-    return rel.endswith(".py") and not rel.startswith("archive/") and (in_tests or name.startswith("test_"))
+    parts = rel.split("/")
+    in_tests = "tests" in parts[:-1] or "pyforge-testing-kit" in parts
+    named = parts[-1].startswith("test_") or parts[-1] == "conftest.py"
+    return rel.endswith((".py", ".sh")) and not rel.startswith(("archive/", "recipes/")) and (in_tests or named)
 
 
-def test_every_address_a_tracked_test_gives_git_is_one_the_hook_refuses(hook) -> None:
+def test_the_addresses_tracked_tests_hand_git_are_ones_the_hook_refuses(hook) -> None:
     """The hook is worth what it recognises. A test that hands git an address the hook would pass is the next pair
     to sit in a clone's config unseen: write the fixture an address in a reserved domain (``@example.com``,
-    ``.invalid``, ``.test``), which this test and the hook both read as a fixture's."""
+    ``.invalid``, ``.test``), which this scan and the hook both read as a fixture's. A real-looking address a test
+    needs goes through a constant defined away from the identity key, as ``A_REAL_ADDRESS`` is here."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     listed = subprocess.run(
         ["git", "-C", str(REPO_ROOT), "ls-files", "-z"], capture_output=True, text=True, check=True, env=env
     ).stdout.split("\0")
     written: dict[str, list[str]] = {}
     for rel in filter(_is_a_test_file, listed):
-        if rel == "tests/scripts/test_commit_msg_hook.py":
-            continue  # this file names real-looking addresses on purpose, as the hook's negative cases
-        for number, line in enumerate((REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), 1):
-            for pattern in _ADDRESS_LITERALS:
-                for value in pattern.findall(line):
-                    if not any(mark in value for mark in "{$"):
-                        written.setdefault(value, []).append(f"{rel}:{number}")
+        path = REPO_ROOT / rel
+        if not path.is_file():
+            continue  # listed and deleted in the working tree
+        for number, address in _addresses_by_identity_keys(path.read_text(encoding="utf-8", errors="replace")):
+            written.setdefault(address, []).append(f"{rel}:{number}")
     assert len(written) >= 10, f"the scan found too few addresses to mean anything: {sorted(written)}"
-    passed = {value: sites[:3] for value, sites in written.items() if not hook.is_fixture_email(value)}
+    passed = {address: sites[:3] for address, sites in written.items() if not hook.is_fixture_email(address)}
     assert not passed, f"the commit-msg hook would pass these fixture addresses: {passed}"

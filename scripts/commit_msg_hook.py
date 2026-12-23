@@ -24,9 +24,10 @@ label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
 ``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
 thousand commits, because nothing read a commit's author. The refusal names
 the address and where git read it. Git runs this hook for ``git commit`` and
-``git merge``; ``cherry-pick``, ``revert``, ``rebase``, ``am`` and
-``commit-tree`` run no ``commit-msg`` hook, so a wrong identity is caught at
-the next ordinary commit, not at those.
+``git merge``. ``cherry-pick``, ``revert``, ``rebase`` and ``am`` run it only
+where they stop for a message (a ``cherry-pick --continue`` after a conflict,
+a rebase ``reword``), and ``commit-tree`` never does, so a wrong identity is
+caught at the next ordinary commit, not always at those.
 
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
@@ -53,8 +54,11 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 IDENTITY_RULE = "a commit's author and committer are never a test fixture's identity (STEWRD-CAP-212)"
 # RFC 2606 and RFC 6761 reserve these names for documentation and tests, and RFC 6762 keeps `local` for names on the
-# local link, so no person's address sits in or under one.
+# local link: mail reaches no address in or under one. Commits do carry `.local` addresses, where git guessed one from
+# a login and a host name; that guess is not the committer's address either, and it is refused with the rest.
 _RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost", "local")
+# The marks git strips from each end of a name or an address before it writes it.
+_CRUD = " \t\n.,:;<>\"\\'"
 # `git var GIT_AUTHOR_IDENT` prints `Name <email> <seconds> <zone>`.
 _IDENT_RE = re.compile(r"^.* <(?P<email>[^<>]*)> \d+ [+-]\d{4}$")
 
@@ -177,14 +181,20 @@ def _commit_identities() -> list[tuple[str, str]]:
 
 
 def _where_git_read(role: str, email: str) -> str:
-    """The configuration key that sets ``email``, with its file and scope: ``author.email`` or ``committer.email``,
-    which win over ``user.email``, then ``user.email``. When none of them holds the address git read it from
-    somewhere a hook cannot tell apart, and each is named."""
+    """The configuration key that sets ``email``, with its file and scope. ``author.email`` or ``committer.email``
+    wins over ``user.email``, so a role's own key that is set and holds another address ends the search. When no key
+    holds the address, git read it from somewhere a hook cannot tell apart, and each such place is named."""
     for key in (f"{role}.email", "user.email"):
         fields = (_git_line("config", "--show-scope", "--show-origin", "--get", key) or "").split("\t")
-        if len(fields) == 3 and fields[2] == email:
+        if len(fields) != 3:
+            continue
+        if fields[2].strip(_CRUD) == email:
             return f"`{key}` in {fields[1]} ({fields[0]} scope)"
-    return "no configuration key: the environment, `--author`, or the commit being amended or picked"
+        break
+    return (
+        "no configuration key: the environment, `--author`, the commit being amended or picked, or git's own guess "
+        "from the login and the host name"
+    )
 
 
 def fixture_identities(identities: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -216,8 +226,9 @@ def main(argv: list[str] | None = None) -> int:
         for role, email in fixtures:
             print(f"  {role}: {email or '(empty)'}, read from {_where_git_read(role, email)}")
         print(
-            "correct or unset that value and commit again (a clone's or a worktree's own value wins over your "
-            "global one; `--reset-author` gives an amended or picked commit your own)"
+            "correct or unset that value, or set `user.email` where git guessed one, and commit again (a clone's or "
+            "a worktree's own value wins over your global one; `--reset-author` gives an amended or picked commit "
+            "your own)"
         )
     return 1 if hits or fixtures else 0
 
