@@ -36,7 +36,7 @@ Install what the operator ruled on 2026-12-22: BMAD-METHOD's five modules at v7.
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | STEWRD-CAP-210 — five modules at v7.3.0 | `docs/governance/bmad-module-set.toml` each `[[source]]` reads `ref = "v7.3.0"` at commit `8ab4695d` | read | pass |
-| STEWRD-CAP-210 — bmad-distill added | `docs/governance/bmad-module-set.toml:47` `"bmad-distill"` in core-tools skills | read | pass |
+| STEWRD-CAP-210 — bmad-distill added | `docs/governance/bmad-module-set.toml:49` `"bmad-distill"` in core-tools skills | read | pass |
 | STEWRD-REQ-77 — lock | `skills-lock.json` records every module `"ref": "v7.3.0"` | `pixi run -e pyforge-guild skill-lock-check` | `skill-lock-check: ok` (exit 0) |
 | catalogs | estate/skills catalogs, Cursor rules regenerated; v6 baseline pruned | merge CI `bmad-estate-check`, `llms-full-check`, `detectors` | green on `c0646287` |
 

@@ -196,9 +196,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### The planning store is per worktree
 
-<!-- governance-currency:ignore-start (a dated account of 2026-09-06/07 names the build skill of that day, which left the estate with steward Story 170.5) -->
-- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel `bmad-build-auto` dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
-<!-- governance-currency:ignore-end -->
+- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
 
 ### One full `pr-preflight` at a time per machine
 

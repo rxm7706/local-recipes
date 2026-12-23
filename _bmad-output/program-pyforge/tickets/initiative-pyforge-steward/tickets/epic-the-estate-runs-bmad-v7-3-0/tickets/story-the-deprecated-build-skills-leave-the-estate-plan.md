@@ -3,7 +3,7 @@ title: "170.5: the deprecated build skills leave the estate"
 type: chore
 ticket: 5
 created: '2026-12-23'
-status: in-progress
+status: in-review
 story: 170-5-the-deprecated-build-skills-leave-the-estate
 spec: spec-pyforge-steward
 difficulty: medium
@@ -44,3 +44,24 @@ Close the operator's 2026-12-23 ruling that no legacy skill stays: drop `bmad-bu
 - `pixi run -e pyforge-guild llms-full-check`
 - `pixi run -e pyforge-guild docs-currency-check`
 - `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`
+
+## Result
+
+Built in two sessions on 2026-12-23: the first removed the two skills, the second moved their readers and closed the chain.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| STEWRD-CAP-211 — module set | `docs/governance/bmad-module-set.toml:59` the `method` row; its `skills` list names neither Build skill | `pixi run -e pyforge-guild skill-lock-check` | `skill-lock-check: ok`, exit 0 |
+| STEWRD-REQ-78 — lock, skill folders, Cursor rules, `_bmad/custom` | `src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py:24` takes the folders from `pyforge.steward.skill_tree`; `:58` holds `.cursor/rules/` | `pytest src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py -m live_tree` | 10 passed; red first with one Cursor rule and one dangling `.devin/skills` link planted (2 failed) |
+| doctor's Tier-3 writer map | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:1381`, `:1406`, `:1413` and the same rows of `scripts/bmad_drift_check.py` | `pyforge-doctor-test`; `pyforge-doctor-live-test`; `pyforge-doctor-scripts-test` | each exit 0 |
+| override dispositions | `docs/governance/bmad-override-dispositions.toml`: nine rows name `_bmad/custom/bmad-agent-dev.toml`, each with a `note` | `python scripts/bmad_override_check.py` | `clean: 8 overrides checked, 3 rendered, 37 disposition rows` |
+| review eval | `evals/review-catches-planted-defect/driver.py:42` reads `bmad-review`'s edge-case lens | `pytest evals/review-catches-planted-defect/test_driver.py` | 9 passed; no paid twin run was made |
+| oracle map, TEA matrix, roadmap | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md:222` | `pyforge-steward-test`; `pyforge-steward-live-test` | first run: 1 failed of 2,612 (`test_skill_path_filters.py`, a waiting row whose file no longer names a harness path); row dropped, the module then 16 passed |
+| live docs and team memory | `docs/reference/agents-md-on-trigger.md`, `docs/how-to/cut-over-to-bmad-v7.md`, three records under `.agents/memory/` | `governance-currency`; `docs-currency`; scribe `test_team_memory_currency.py` | ok; exit 0; 112 passed |
+| `environment.yaml` | not changed | `pyforge steward provision --verify` | in sync with `pixi.toml` |
+
+Not run here: the paid twin run of the review eval, and scribe's 20 Postgres tests, which need the local cluster (`scribe-pg-up`).
+
+## Review
+
+Independent review is owed in another session. This build does not mark `done`.

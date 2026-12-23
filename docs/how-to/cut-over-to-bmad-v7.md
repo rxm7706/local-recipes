@@ -8,7 +8,7 @@ sources:
   - scripts/fresh_clone_proof.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # Cut over to BMAD v7, and the way back
@@ -40,7 +40,7 @@ pixi run -e pyforge-guild python scripts/bmad_v7_cutover.py deps
 
 The check reads Story 165.9's own entry in steward's ticket tree: its `after` list (steward's Stories of Epics 164 and 165) and its `needs:` notes (marshal's Epic 139, doctor's Epic 83 and scribe's Epic 44 whole, and herald's Stories 74.1 to 74.5). It exits 0 when every Story they name reads `done`, and 1 naming each that does not. Two Stories run after the merge, each as its own Story, and the check names each with its gate instead of a finding (lead decision L1 of 2026-12-18):
 
-- **marshal Story 139.24** is gated outside this repository on a released bmad-loop whose ticket mode marshal has verified against its harness range (the un-park condition (1) of marshal's `core/status.py`). Grounds: the operator's direction of 2026-12-17, "i want to complete everything not blocked and merge it in", and ruling (cu), under which doctor's Story 83.12 closed on a written exemption naming Story 139.24.
+- **marshal Story 139.24** is gated outside this repository on a released bmad-loop whose ticket mode drives `bmad-agent-dev` and that marshal has verified against its harness range (the un-park condition (1) of marshal's `core/status.py`, as marshal Story 141.3 leaves it). Grounds: the operator's direction of 2026-12-17, "i want to complete everything not blocked and merge it in", and ruling (cu), under which doctor's Story 83.12 closed on a written exemption naming Story 139.24.
 - **herald Story 74.6** is its own run after the merge (operator ruling 2026-12-07 (av): 'Own run after the merge (Recommended)'). It is no Dep of Story 165.9.
 
 On an exit 1 the merge waits. On an exit 2 the check could not read a ticket tree, or a Story the entry names is missing; read the reason it printed.
