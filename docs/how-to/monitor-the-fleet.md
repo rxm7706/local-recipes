@@ -8,7 +8,7 @@ sources:
   - .agents/memory/reference/fleet-landing-pass-liveness.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py
   - .agents/skills/bmad-sprint-ledger-query/SKILL.md
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # How to Monitor the Fleet

@@ -6,7 +6,7 @@ sources:
   - scripts/skill_lock_check.py
   - scripts/bmad_setup.py
   - scripts/bmad_override_check.py
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # How to upgrade BMAD core
@@ -49,8 +49,8 @@ Without `--apply` this is report-only and writes nothing. By default the rows th
 
 ```text
 steward upgrade bmad-core — pre-flight (report-only)
-target:  v7.2.1 (bmad-code-org/BMAD-METHOD)
-rows:    core-tools v7.2.1, method v7.2.1, toolsmith v7.2.1, creative v7.2.1, founder v7.2.1
+target:  v7.3.0 (bmad-code-org/BMAD-METHOD)
+rows:    core-tools v7.3.0, method v7.3.0, toolsmith v7.3.0, creative v7.3.0, founder v7.3.0
 
 ## Skills a target retired.toml renames or removes [0]
 (none)
@@ -151,6 +151,6 @@ The move is done when the pre-flight for the new ref reports nothing that stops 
 
 ## Tips
 
-- The v7 apply has run against fixtures only (steward Story 165.1): every program it runs was a stand-in, and no test fetches the target. The next move is its first run with the real Skills CLI, setup and network. The sample in step 1 is the pre-flight run for this page at the installed ref, `v7.2.1`, against a stand-in target built from the installed skill folders; it reported nothing.
+- The v7 apply has run against fixtures only (steward Story 165.1): every program it runs was a stand-in, and no test fetches the target. The next move is its first run with the real Skills CLI, setup and network. The sample in step 1 is the pre-flight run for this page at the installed ref, `v7.3.0`, against a stand-in target built from the installed skill folders; it reported nothing.
 - The duty never calls the BMAD project switch, and it writes no release catalog: the 6.x catalogs under `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/` are archived: no steward code reads them, and one test of the conda-forge-expert skill still checks their renames.
 - A configuration pin in `_bmad/custom/config.toml` must sit at setup's own key path. The same key at a second path makes skill rendering halt with "ambiguous config value".

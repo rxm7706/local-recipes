@@ -11,12 +11,12 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-22. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2026-12-23. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
 <!-- bmad-estate-digest: installed=b27a98f0cf8d -->
-<!-- bmad-estate-digest: skills=aa5e2b211a3d -->
+<!-- bmad-estate-digest: skills=1fb23d5354f6 -->
 <!-- bmad-estate-digest: phases=fead597bc8de -->
 <!-- bmad-estate-digest: suite=8dd469818919 -->
 <!-- bmad-estate-digest: pins=49341f8ce1e7 -->

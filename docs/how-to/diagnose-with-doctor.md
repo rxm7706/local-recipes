@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-verified: 2026-12-20
+verified: 2026-12-23
 ---
 
 # How to diagnose with doctor
