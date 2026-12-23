@@ -13,6 +13,7 @@ INSTALL_DIR="${PREFIX}/lib/node_modules/${PKG_NAME}"
 mkdir -p "${INSTALL_DIR}"
 cp -R bin src node_modules modules.yaml agents.json messages.yaml \
       package.json README.md LICENSE "${INSTALL_DIR}/"
+cp "${RECIPE_DIR}/bmad-install-all.mjs" "${INSTALL_DIR}/bin/bmad-install-all.mjs"
 
 mkdir -p "${PREFIX}/bin"
 cat > "${PREFIX}/bin/bmad-method" << 'WRAPPER'
@@ -22,6 +23,13 @@ exec node "${SCRIPT_DIR}/../lib/node_modules/bmad-method/bin/bmad-method.js" "$@
 WRAPPER
 chmod +x "${PREFIX}/bin/bmad-method"
 
+cat > "${PREFIX}/bin/bmad-install-all" << 'WRAPPER'
+#!/usr/bin/env bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec node "${SCRIPT_DIR}/../lib/node_modules/bmad-method/bin/bmad-install-all.mjs" "$@"
+WRAPPER
+chmod +x "${PREFIX}/bin/bmad-install-all"
+
 # Windows entry point, emitted from this SAME noarch build. The recipe is
 # noarch: generic and this repo builds a noarch recipe on the native platform
 # only, so without this the locally built artifact has no Windows entry point.
@@ -30,3 +38,5 @@ chmod +x "${PREFIX}/bin/bmad-method"
 mkdir -p "${PREFIX}/Scripts"
 printf '@echo off\r\nSET "DIR=%%~dp0.."\r\nnode "%%DIR%%\\lib\\node_modules\\bmad-method\\bin\\bmad-method.js" %%*\r\n' \
     > "${PREFIX}/Scripts/bmad-method.bat"
+printf '@echo off\r\nSET "DIR=%%~dp0.."\r\nnode "%%DIR%%\\lib\\node_modules\\bmad-method\\bin\\bmad-install-all.mjs" %%*\r\n' \
+    > "${PREFIX}/Scripts/bmad-install-all.bat"
