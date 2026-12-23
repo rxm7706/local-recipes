@@ -3,7 +3,7 @@ title: "47.1: every harness finds current BMAD v7 knowledge"
 type: docs
 ticket: 1
 created: '2026-12-22'
-status: in-progress
+status: in-review
 story: 47-1-every-harness-finds-current-bmad-v7-knowledge
 spec: spec-pyforge-scribe
 difficulty: easy
@@ -31,3 +31,14 @@ Close the BMAD v7 knowledge-reach gap named in the 2026-12-22 Dream seed.
 - `pixi run -e pyforge-guild docs-map-hygiene-check`
 - `pixi run -e pyforge-guild skill-lock-check`
 - `pixi run -e pyforge-guild docs-currency-check`
+
+## Result
+
+Task 6, 2026-12-22, this worktree:
+
+- `.agents/skills/bmad/SKILL.md`, `.claude/skills/bmad/SKILL.md` and `.devin/skills/bmad/SKILL.md` exist.
+- `pixi run -e pyforge-guild python scripts/harness_live_probe.py` exit 0. No session started.
+- GitHub Copilot: binary absent (`copilot`). Live probe not run. Operator ask required for `--run`.
+- Devin: binary absent (`devin`). Live probe not run. Operator ask required for `--run`.
+- Claude Code and Cursor binaries installed. Live probes not run.
+- `docs/reference/bmad-v7-agent-card.md` exists.
