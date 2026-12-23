@@ -1,4 +1,5 @@
 tests/scripts/test_ad_citation_check.py
+tests/scripts/test_bmad_agent_dev_override.py
 tests/scripts/test_bmad_drift_check_tier3_classify.py
 tests/scripts/test_bmad_estate_check.py
 tests/scripts/test_bmad_override_check.py
