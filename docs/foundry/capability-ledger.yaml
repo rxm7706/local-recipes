@@ -6629,6 +6629,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: built by steward Story 170.5 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
+  - id: STEWRD-CAP-212
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward's `commit-msg` hook shall refuse a commit whose author or committer email sits in a reserved or single-label domain
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Story 171.1 (in-progress, minted 2026-12-23 at the operator's ask) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
