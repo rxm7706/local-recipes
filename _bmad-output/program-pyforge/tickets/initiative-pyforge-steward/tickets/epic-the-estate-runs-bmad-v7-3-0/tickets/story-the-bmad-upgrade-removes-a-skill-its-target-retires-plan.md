@@ -3,7 +3,7 @@ title: "170.1: the BMAD upgrade removes a skill its target retires"
 type: chore
 ticket: 1
 created: '2026-12-22'
-status: in-review
+status: done
 story: 170-1-the-bmad-upgrade-removes-a-skill-its-target-retires
 spec: spec-pyforge-steward
 difficulty: medium
@@ -36,3 +36,7 @@ Close the gap the rehearsal of 2026-12-22 found: the v7.3.0 apply stopped at its
 - Red first: `test_the_apply_removes_what_the_skills_cli_leaves_of_a_retired_skill` stopped at `lock-check` with the rehearsal's findings before the fix; `upgrade_testkit.FakeTools(remove_takes_links_only=True)` stands in for the Skills CLI 1.9.1.
 - `oracle-map.md` carries rows for STEWRD-CAP-209 and STEWRD-CAP-210.
 - `pyforge-steward-test` exit 0 (3084 passed); `pyforge-steward-live-test` exit 0 after the oracle-map rows.
+
+## Review
+
+Reviewed on 2026-12-23 by an independent session (pull request 12): pass, with one gap closed there, a test that fails without the harness-link removal (`tests/unit/test_upgrade_apply.py`). Left as found: a retired skill with no lock row is not reached when the apply stops at its lock check. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

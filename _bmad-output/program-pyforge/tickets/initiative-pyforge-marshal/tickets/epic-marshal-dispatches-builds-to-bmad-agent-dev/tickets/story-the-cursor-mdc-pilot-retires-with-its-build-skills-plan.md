@@ -3,7 +3,7 @@ title: "141.2: the cursor mdc pilot retires with its build skills"
 type: chore
 ticket: 2
 created: '2026-12-23'
-status: in-review
+status: done
 story: 141-2-the-cursor-mdc-pilot-retires-with-its-build-skills
 spec: spec-pyforge-marshal
 difficulty: low
@@ -49,4 +49,4 @@ The decision line of 2026-12-23 on the memlog names the pilot's Spec as `ln-inte
 
 ## Review
 
-Independent review is owed in another session. This build does not mark `done`.
+Reviewed on 2026-12-23 by independent sessions with no shared context, in two passes (pull request 12). Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

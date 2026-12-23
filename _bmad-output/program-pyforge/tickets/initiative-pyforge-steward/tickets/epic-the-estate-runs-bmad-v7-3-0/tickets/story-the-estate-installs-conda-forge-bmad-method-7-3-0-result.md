@@ -1,7 +1,7 @@
 ---
 title: "170.4: the estate installs conda-forge bmad-method 7.3.0"
 ticket: 4
-status: in-review
+status: done
 interactive: false
 review: none
 ---
@@ -20,4 +20,4 @@ review: none
 
 ## Review
 
-Independent review is owed in another session. This build does not mark `done`.
+Reviewed on 2026-12-23 by independent sessions with no shared context, in two passes (pull request 12). Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

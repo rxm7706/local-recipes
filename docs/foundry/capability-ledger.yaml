@@ -1288,7 +1288,7 @@ capabilities:
     heading: Doctor shall run the specification linter from its own package
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: B-only
-    note: never built; doctor Story 87.1 (in-review) carries it (rule 7)
+    note: built by doctor Story 87.1 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -4278,7 +4278,7 @@ capabilities:
     heading: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
-    note: never built; marshal Story 141.1 (in-review) carries it (rule 7)
+    note: built by marshal Story 141.1 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -4901,7 +4901,7 @@ capabilities:
     heading: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
-    note: never built; scribe Story 47.1 (built) carries it (rule 7)
+    note: built by scribe Stories 47.1 (done 2026-12-22), 47.2 and 47.3 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -6614,21 +6614,21 @@ capabilities:
     heading: WHEN a target release retires a skill, Steward's BMAD upgrade shall remove the skill's folder, its harness links and its lock row
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: never built; steward Story 170.1 (in-review) carries it (rule 7)
+    note: built by steward Story 170.1 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: STEWRD-CAP-210
     spec: pyforge-steward
     station: pyforge-steward
     heading: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: never built; steward Stories 170.2 and 170.3 (in-review) carry it (rule 7)
+    note: built by steward Stories 170.2 and 170.3 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: STEWRD-CAP-211
     spec: pyforge-steward
     station: pyforge-steward
     heading: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: never built; steward Story 170.5 (in-review) carries it (rule 7)
+    note: built by steward Story 170.5 (done 2026-12-23); modes.md rule 10 now reads `rebuild` for it, and the row keeps `B-only` until the operator sets the mode
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

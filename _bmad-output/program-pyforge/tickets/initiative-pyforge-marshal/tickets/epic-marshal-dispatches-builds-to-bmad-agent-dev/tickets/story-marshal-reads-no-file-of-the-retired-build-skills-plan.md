@@ -3,7 +3,7 @@ title: "141.3: marshal reads no file of the retired build skills"
 type: chore
 ticket: 3
 created: '2026-12-23'
-status: in-review
+status: done
 story: 141-3-marshal-reads-no-file-of-the-retired-build-skills
 spec: spec-pyforge-marshal
 difficulty: medium
@@ -54,4 +54,4 @@ Not changed: MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155, which still name t
 
 ## Review
 
-Independent review is owed in another session. This build does not mark `done`.
+Reviewed on 2026-12-23 by independent sessions with no shared context, in two passes (pull request 12). Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

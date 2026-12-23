@@ -3,7 +3,7 @@ title: "170.2: the five BMAD-METHOD modules are installed at v7.3.0"
 type: chore
 ticket: 2
 created: '2026-12-22'
-status: in-review
+status: done
 story: 170-2-the-five-bmad-method-modules-are-installed-at-v7-3-0
 spec: spec-pyforge-steward
 difficulty: medium
@@ -42,4 +42,4 @@ Install what the operator ruled on 2026-12-22: BMAD-METHOD's five modules at v7.
 
 ## Review
 
-Independent review is owed in another session. This build does not mark `done`.
+Reviewed on 2026-12-23 by independent sessions with no shared context, in two passes (pull request 12). Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).
