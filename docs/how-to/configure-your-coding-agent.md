@@ -171,8 +171,7 @@ BMAD Method 7.2.1 is already installed. Do not run `npx bmad-method`, `npx skill
 Skill folders:
 
 - Cursor and GitHub Copilot read `.agents/skills/`.
-- Claude Code reads `.claude/skills/` links.
-- Devin reads `.devin/skills/` links.
+- Claude Code and Devin read harness link folders that point at that same real tree.
 
 In every named harness, invoke `bmad` first. Then open `docs/reference/bmad-v7-agent-card.md`. Field guides are indexed at `docs/reference/bmad-v7-field-guides.md`; official docs win.
 

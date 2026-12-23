@@ -18,8 +18,7 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 ## Where skills load
 
 - Real tree: `.agents/skills/` — Cursor, Copilot, Codex, Gemini, Antigravity
-- Links: `.claude/skills/` — Claude Code
-- Links: `.devin/skills/` — Devin
+- Claude Code and Devin read harness link folders that point at that same real tree.
 
 ## First step in a session
 
