@@ -6723,7 +6723,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py": "20a51e7b6b1b854d06cfe1dbec5231d2bf2582ce",
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py": "5e24c85fffb6cf8dc7be485daa2045ac4a6236d1",
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py": "764970d96f4048bcd72a3b6e8c604ee37b336d90",
-   "src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py": "509737b86e73db7f5aca27483ee4d463d9ac825c",
+   "src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py": "e05bd0aed8d8b3eafc379d7c999937f5c67caa01",
    "src/shared/packages/pyforge-steward/tests/unit/test_steward_names_one_skill_root.py": "d1ac580ab0194a68ff2092237730d3085e8b8f57",
    "src/shared/packages/pyforge-steward/tests/unit/test_story_52_1_consume_sidecar.py": "f020fe63e54d40eb967a1fd2f269e51905b68537",
    "src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py": "776c462c54052592a36456137b799b12a9a5a798",
@@ -6769,7 +6769,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "63a15ea62d45a3f7f014d4e6cd445e173dd3e752"
+  "memlog": "14c7b18b6f51b993558aaef2573b3281d42df2be"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
