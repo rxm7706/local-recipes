@@ -2768,7 +2768,7 @@
  "marshal/pyforge-marshal": {
   "files": {
    ".agents/mcp/conda_forge_server.py": "8915049183f92c7912383ea7e7b875ce9687415e",
-   ".agents/skills/marshal-run-watch/SKILL.md": "408451c3d50e00ad182e8f7570fcff7f5c194660",
+   ".agents/skills/marshal-run-watch/SKILL.md": "03449d5af9e06a4b59a32f237c87a555e1b814cc",
    ".bmad-loop/bmad_loop_hook.py": "1b8f23e4d53f1f20d07d806d0448c30b3e58e442",
    ".bmad-loop/operator/8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired.json": "f88416baf81eaf49e7964571f22afddeb9f0b7fe",
    ".marshal/seed-state.yml": "59dceae5a63313957d20c0b705da8f88aa0fa32a",
@@ -3326,7 +3326,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/test_layer_savings_sources.py": "a388bdbe78a34b1a72e448d3ec0ce8f01f9a678c",
    "src/shared/packages/pyforge-marshal/tests/unit/test_local_branch_refs.py": "37a3b61101e3f946e69989496655893035276dec",
    "src/shared/packages/pyforge-marshal/tests/unit/test_login.py": "f3eb224a475fbd3e055276614066f913fc64aa2e",
-   "src/shared/packages/pyforge-marshal/tests/unit/test_loop_homes_parked.py": "cfc64857cbb8ddb02d967b627e46a5430b252fcc",
+   "src/shared/packages/pyforge-marshal/tests/unit/test_loop_homes_parked.py": "66a56eaa4d8b27aeb13f0098c2e731e099b3c2eb",
    "src/shared/packages/pyforge-marshal/tests/unit/test_loop_runner_hook.py": "eab999f0f104b43c27b7453614ef0417bf087501",
    "src/shared/packages/pyforge-marshal/tests/unit/test_marshal_recall_plugin.py": "0d41102274d7e28496a7cf660f690380aeff57bb",
    "src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py": "9d00e6ef228d7489833014a8f6565be5f4a1f6a5",
@@ -3449,7 +3449,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/test_worktree_checkpoint.py": "0846aec73260e5d4967eaa8fc073de88a71c6aa5",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "aecf7c227e69bb8b89b49028ec99be91b6e4753d"
+  "memlog": "2b8a9376cac0e405383e29810f80f5f1cb82f13c"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
@@ -3949,7 +3949,7 @@
    ".agents/skills/mason-environment/SKILL.md": "57146cc1e0bd3a3fcd243e7c93dcd0fa287d349b",
    ".agents/skills/mason-feedstock-failure-remediation/SKILL.md": "399f1c42a89c1df6b2d9de6939a4ad8944c5fc85",
    ".agents/skills/mason-feedstock-failure-remediation/references/worked-examples.md": "4c5d30d21e512498cc4657281e58138c1ff1dd44",
-   ".agents/skills/mason-feedstock-platform-expansion/SKILL.md": "2f822b0173a3280b691de61c35f26345ef229073",
+   ".agents/skills/mason-feedstock-platform-expansion/SKILL.md": "22e7bb4ffd6cd5c937d93359e31ea956bf0b3d5b",
    ".agents/skills/mason-feedstock-platform-expansion/references/worked-examples.md": "1b991416775c7a326722acb79c2c41f3dbd037da",
    ".agents/skills/mason-package/SKILL.md": "8f7ce6009a5c8a2af2dc47131336a7c63fdd47ff",
    "scripts/cfe_rebuild_guard_check.py": "d9da51f2553e023940bc10d12a037d90e98e9cfb",
@@ -4044,7 +4044,7 @@
    "src/shared/packages/pyforge-mason/tests/unit/test_render.py": "67fc086a7a3683404572c85e683a50eca5b2a80c",
    "src/shared/packages/pyforge-mason/tests/unit/test_resolve.py": "da5ff879167527a9620144831765e027b8d205e8"
   },
-  "memlog": "281f4d052bf295d88fa2947336f3e996171d15f3"
+  "memlog": "208e918a6e2a8f26770534204e2f1cdd97f1e103"
  },
  "scribe/pyforge-scribe": {
   "files": {
@@ -5383,11 +5383,11 @@
    ".agents/skills/knowledge/tool-resolution.md": "46a129b7a731574eac6c4ec8e25e62b0ebc2cd6c",
    ".agents/skills/knowledge/version-paths.md": "228b2549c892d14c4a43b471cd2d150c63ccb8d1",
    ".agents/skills/knowledge/zero-hallucination.md": "7d42cae07b773f4d49228ed9403d7a91502a58e4",
-   ".agents/skills/marshal-run-watch/SKILL.md": "408451c3d50e00ad182e8f7570fcff7f5c194660",
+   ".agents/skills/marshal-run-watch/SKILL.md": "03449d5af9e06a4b59a32f237c87a555e1b814cc",
    ".agents/skills/mason-environment/SKILL.md": "57146cc1e0bd3a3fcd243e7c93dcd0fa287d349b",
    ".agents/skills/mason-feedstock-failure-remediation/SKILL.md": "399f1c42a89c1df6b2d9de6939a4ad8944c5fc85",
    ".agents/skills/mason-feedstock-failure-remediation/references/worked-examples.md": "4c5d30d21e512498cc4657281e58138c1ff1dd44",
-   ".agents/skills/mason-feedstock-platform-expansion/SKILL.md": "2f822b0173a3280b691de61c35f26345ef229073",
+   ".agents/skills/mason-feedstock-platform-expansion/SKILL.md": "22e7bb4ffd6cd5c937d93359e31ea956bf0b3d5b",
    ".agents/skills/mason-feedstock-platform-expansion/references/worked-examples.md": "1b991416775c7a326722acb79c2c41f3dbd037da",
    ".agents/skills/mason-package/SKILL.md": "8f7ce6009a5c8a2af2dc47131336a7c63fdd47ff",
    ".agents/skills/mcp-builder/LICENSE": "9ec25cfed5205eb931a8803c5b12cbeda8249e7d",
@@ -6137,7 +6137,7 @@
    "archive/docs/intake/sentinel/tokens/tokens.light.json": "742207bf2a214268be3a6340e11b7a6cc2b8e9cb",
    "archive/docs/intake/sentinel/tokens/tokens.pptx.json": "9caa4c08bcb23dcbc41a7fd0fc1774b83dbbd4c6",
    "docs/reference/agent-instruction-notes.md": "4f050d871f346e8c0e739ef6400212558fe97cfa",
-   "docs/reference/agents-md-on-trigger.md": "f495d9afe4c998f5fa697560ca22b3df0c0f1e6b",
+   "docs/reference/agents-md-on-trigger.md": "79f0d923d549b60bca82fc51c9fd804fb2e9a0d2",
    "scripts/bmad_estate_check.py": "8ed9b52aaa15dddf879eb2f8868cc49459eee778",
    "scripts/claude_instruction_mode_check.py": "3d64d49b07987e11de02da08ad5e79103be64978",
    "scripts/harness_projection.py": "eb5bedeffdbb7ecb1790616df224a0d1d0dccfa6",
@@ -6226,7 +6226,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "b8c3c8fdbb1a52cf7edeec16dbf9f8fdf2b6822d"
+  "memlog": "43fc5c6447914072f1df2f8adb82f33c4c8ff685"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
