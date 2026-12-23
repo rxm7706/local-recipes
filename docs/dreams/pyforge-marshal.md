@@ -16175,7 +16175,7 @@ So:
 
 - **The switch in code says the loop verbs cannot work.** It changes only through a Story that proves `factory spin` in one home, as operator ruling (bf) of 2026-12-07 set it.
 - **The flag says whether the operator wants a working `spin` on.** `pyforge.marshal.loop_homes` is not changed here. Turned off today it would put the generic flag-off line in place of `MRS-SPIN-019` and its reason, so it stays on.
-- **That flag has a date.** It is one of marshal's retrofit kill switches: its `cleanup_by` is 2027-01-24, and Story 110.38 retires it on that date under the flag rule. The answer the operator ruled on named the date and did not say what follows from it. After that date the estate holds the switch in code alone, unless the operator rules otherwise; a Story that un-parks `spin` ships its own flag, as the rule asks of every feature.
+- **That flag has a date.** It is one of marshal's retrofit kill switches: its `cleanup_by` is 2027-01-24, and Story 110.38 removes it on that date if it still reads on in every environment, as it does today; a key the operator has turned off in any environment stays in the tree, and its removal is a Story of its own. The answer the operator ruled on named the date and did not say what follows from it. After that date the estate holds the switch in code alone, unless the operator turns the flag off first or rules otherwise; a Story that un-parks `spin` ships its own flag, as the rule asks of every feature.
 - **No new flag is added, and no requirement line changes.**
 
 Stories 141.1, 141.2 and 141.3 are `done` (pull request 12, merged 2026-12-23).
