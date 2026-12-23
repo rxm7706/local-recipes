@@ -29,6 +29,8 @@ REPO = Path(__file__).resolve().parents[6]
 FOLD = REPO / "scripts" / "bmad_v7_fold.py"
 CHECK = REPO / "scripts" / "bmad_v7_fold_check.py"
 JUDGMENTS = REPO / "docs" / "governance" / "bmad-v7-conversion-judgments.toml"
+# The linter Doctor's package carries (doctor Story 87.1): BMAD v7.3.0 ships none under ``_bmad/method/scripts``.
+SPEC_LINT = REPO / "src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py"
 MAP = REPO / "docs" / "foundry" / "capability-id-map.yaml"
 
 PROGRAM = "_bmad-output/program-pyforge"
@@ -796,7 +798,7 @@ def test_the_req_form_gives_the_r_forms_trace_counts_and_lint_findings(folded_te
         proc = subprocess.run(
             [
                 sys.executable,
-                str(base / "_bmad/method/scripts/spec_lint.py"),
+                str(SPEC_LINT),
                 str(folder / "initiative-pyforge-steward.md"),
                 str(folder / "tickets"),
             ],

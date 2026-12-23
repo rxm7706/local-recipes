@@ -14,7 +14,7 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initi
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-converted-history-and-the-guild-initia/epic-steward-s-converted-history-and-the-guild-initia.md
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
   - docs/dreams/pyforge-steward.md
