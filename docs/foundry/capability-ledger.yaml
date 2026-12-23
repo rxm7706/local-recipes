@@ -4886,8 +4886,8 @@ capabilities:
     station: pyforge-scribe
     heading: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-    mode: rebuild
-    state: planned
+    mode: B-only
+    note: never built; scribe Story 47.1 (in-progress) carries it (rule 7)
     defaulted: "2026-12-22"
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
