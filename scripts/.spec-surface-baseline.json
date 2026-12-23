@@ -483,7 +483,7 @@
    "docs/explanation/pyforge-ecosystem-architecture.md": "bd4e7de3ebc91ea66a9b81098b12a4aa2d57936f",
    "docs/explanation/pyforge-estate-overview.md": "fa9e7480febede6eb30c196a10428e8b6378878e",
    "docs/explanation/the-detector-framework.md": "47ae47c4f2de1319b5595375b8551e88df9dc4a6",
-   "docs/explanation/the-tier-model-and-data-flow.md": "6ece1b42de31a3640f2165eca1c741a23925bcd2",
+   "docs/explanation/the-tier-model-and-data-flow.md": "3aeebe00e4dbcaeb295026ad8047b12bc1c71e25",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "42ee9dc0bb536792240f23b8912f6670b691e988",
    "docs/how-to/ai-engine-operations.md": "0d7a9fdcb97cf7012f75f1636e5739c1db48cb55",
@@ -511,7 +511,7 @@
    "docs/how-to/one-chain-station-ops.md": "d54d7ee72ef27034bbddf8c53d22957338afe7ba",
    "docs/how-to/pause-ci.md": "1e52c266e57e12f0cec2889b98037572317f3dbe",
    "docs/how-to/pixi-tasks.md": "2a000269bc619cc929f3cbd2b68747c228789ffc",
-   "docs/how-to/presentation-deck.md": "82e8387ce50fcebaba1f89e6064434d8aabe2ddd",
+   "docs/how-to/presentation-deck.md": "8674c03b0b5834e02bca615d22cbaea6ee6728e0",
    "docs/how-to/purge-preserved-refs.md": "660defef4b1fed00863a0f8a5c1db36699692aad",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "5339918f0b4c1cca93a36634c8aeec7d08b82603",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "9b6dde91e3d810e90fcb42906e22196329692800"
+  "memlog": "2e1bdc672ea71751acbb23137301e19ca4e6873e"
  },
  "guild/coverage-gate-independence": {
   "files": {
