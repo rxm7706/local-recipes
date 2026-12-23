@@ -245,7 +245,9 @@ class FakeTools:
 
     ``add`` lays each named skill from *target* (or a fresh body when the target does not ship it) under
     ``.agents/skills/``, links it, and locks it at the argv's ref with ``TARGET_SHA``; ``remove`` takes a skill's folder,
-    links and lock entry away (neither writes anything when *cli_writes* is false: a silent no-op); ``install --frozen-lockfile`` writes nothing; ``update`` moves *update_moves* to
+    links and lock entry away, or its links only when *remove_takes_links_only* is true, as the Skills CLI 1.9.1 did
+    in the v7.3.0 rehearsal of 2026-12-22 (neither writes anything when *cli_writes* is false: a silent no-op);
+    ``install --frozen-lockfile`` writes nothing; ``update`` moves *update_moves* to
     ``update_ref``. Setup moves a renamed skill's override as v7 setup does (*setup_moves*); each exit code is settable,
     an add's by its row's path (*add_exits*: such an add writes nothing).
     """
@@ -263,6 +265,7 @@ class FakeTools:
         override_exit: int = 0,
         setup_writes: Mapping[str, str] | None = None,
         add_exits: Mapping[str, int] | None = None,
+        remove_takes_links_only: bool = False,
     ) -> None:
         self.repo = repo
         self.target = target
@@ -274,6 +277,7 @@ class FakeTools:
         self.override_exit = override_exit
         self.setup_writes = dict(setup_writes or {})
         self.add_exits = dict(add_exits or {})
+        self.remove_takes_links_only = remove_takes_links_only
         self.calls: list[tuple[tuple[str, ...], dict[str, str] | None]] = []
 
     def __call__(
@@ -337,6 +341,9 @@ class FakeTools:
             return subprocess.CompletedProcess(args, 0, "", "")
         lock = read_lock(self.repo)
         for skill in self._names(args, 3):
+            if self.remove_takes_links_only:
+                _unlink(self.repo, skill)
+                continue
             folder = self.repo / skill_tree.CANONICAL / skill
             if folder.exists():
                 shutil.rmtree(folder)
