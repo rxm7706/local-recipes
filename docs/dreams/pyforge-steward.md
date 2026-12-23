@@ -13161,3 +13161,20 @@ So:
 Out of scope: TEA, bmad-loop and Skill Forge, which did not release; a feedstock or conda-forge pull request.
 
 Owner `spec-pyforge-steward` (Epic 170, Story 170.4; STEWRD-CAP-196).
+
+## 2026-12-23 — The deprecated build skills leave the estate
+
+The operator wrote (2026-12-23), of the surfaces that still named 7.2.1 or a deprecated alias: "yes we want all surfaces to be only bmad 7.3, no legacy code, docs, knowledge, surface or skills". Scribe's entry of this date kept the two installer-owned aliases, `bmad-build` and `bmad-build-auto`, because the lock listed them, and a build session the same day removed them (Story 170.5). Asked which reading holds, the operator wrote (2026-12-23): "I dont want legacy -- I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+ than introduce / keep depereciated skills and methods around".
+
+bmad-loop 0.13.2 is the one caller that needs the name: it finds its build skill on disk as `bmad-build-auto`, and with the skill gone it finds none (measured 2026-12-23 on this change's branch: `bmad_loop.install.resolve_dev_primitive` returns `None` for every harness tree). Marshal launches no bmad-loop run since the cutover to v7 (MARSHL-CAP-309), so nothing that runs today loses the skill.
+
+So:
+
+- **The estate carries neither skill.** `bmad-build` and `bmad-build-auto` leave the `method` row of the module set, `skills-lock.json`, the three harness skill folders and `_bmad/custom/`, though the v7.3.0 method module still ships them. Steward's upgrade installs the skills a row lists and no others, so it does not bring them back (STEWRD-CAP-211).
+- **Each reader of their files reads the skill that builds.** Doctor's Tier-3 writer map, the override dispositions, the review eval, the team memory and the live docs name `bmad-agent-dev` and its files. Dated history keeps the old names.
+- **This supersedes one sentence of scribe's entry of this date**, "Installer-owned 7.3.0 aliases stay in the lock", and that entry's out-of-scope clause on the two folders. The rest of the entry stands.
+- **Marshal carries the consequence** (its Dream, this date): the park names the skill bmad-loop needs, marshal's capability text names `bmad-agent-dev`, and the Cursor `.mdc` pilot retires.
+
+Out of scope: a change to bmad-loop, which is upstream's; `bmad-loop-setup`, `bmad-loop-resolve` and `bmad-loop-sweep`, which stay installed and locked while the loop homes are parked (operator ruling 2026-12-07 (z)).
+
+Owner `spec-pyforge-steward` (Epic 170, Story 170.5; STEWRD-CAP-211).

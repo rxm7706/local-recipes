@@ -27,12 +27,13 @@ The module set, the lock and the installed skills name v7.3.0, and the skill tha
 - STEWRD-CAP-210: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`.
 - STEWRD-REQ-76 (FR-77): Steward's BMAD upgrade shall remove a retired skill's folder, harness links and lock row before its lock check. ← STEWRD-CAP-209
 - STEWRD-REQ-77 (FR-78): The module set, the lock and the installed skills shall name v7.3.0, with the team's build settings in `bmad-agent-dev.toml`. ← STEWRD-CAP-210
-- STEWRD-CAP-211: Steward's estate shall carry no deprecated build skill, `bmad-build` and `bmad-build-auto` gone from the module set, the lock and every harness though v7.3.0 still ships them.
-- STEWRD-REQ-78 (FR-79): The estate shall list neither `bmad-build` nor `bmad-build-auto` in the module set, the lock or any harness, every live caller naming `bmad-agent-dev`. ← STEWRD-CAP-211
+- STEWRD-CAP-211: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships.
+- STEWRD-REQ-78 (FR-79): The module set, the lock and each harness shall list neither `bmad-build` nor `bmad-build-auto`. ← STEWRD-CAP-211
 
 ## Done when
 
 - Stories 170.1 to 170.4 are done and STEWRD-CAP-196, STEWRD-CAP-209 and STEWRD-CAP-210 hold.
+- Story 170.5 is done and STEWRD-CAP-211 holds: the estate carries neither deprecated build skill, and no live caller reads a file of either.
 
 ## Boundaries
 
@@ -41,4 +42,4 @@ The module set, the lock and the installed skills name v7.3.0, and the skill tha
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-- dream — docs/dreams/pyforge-steward.md, 2026-12-22 and 2026-12-23
+- dream — docs/dreams/pyforge-steward.md, 2026-12-22 and both entries of 2026-12-23

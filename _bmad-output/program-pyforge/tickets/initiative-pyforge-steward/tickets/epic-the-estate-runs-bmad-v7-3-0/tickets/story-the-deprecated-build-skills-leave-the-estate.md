@@ -18,7 +18,7 @@ bmad-build and bmad-build-auto leave the module set, skills-lock.json, every har
 
 ## Requirements
 
-Verify: the module set, skills-lock.json and the .agents/.claude/.devin skill dirs hold no bmad-build or bmad-build-auto; _bmad/custom holds neither override; skill-lock-check, bmad-estate-check, bmad-cursor-mdc-check, llms-full-check and docs-currency-check exit 0; a full pr-preflight exits 0
+Verify: the module set, skills-lock.json and the .agents/.claude/.devin skill dirs hold no bmad-build or bmad-build-auto; _bmad/custom holds neither override; no live caller reads a file of either skill; skill-lock-check, bmad-estate-check, bmad-override-check, llms-full-check and docs-currency-check exit 0; a full pr-preflight exits 0
 
 ## References
 

@@ -2104,7 +2104,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-211"
     cited_as: ["spec-pyforge-steward CAP-211", "spec-pyforge-steward:CAP-211", "pyforge-steward:CAP-211"]
-    handle: "Steward's estate shall carry no deprecated build skill, `bmad-build` and `bmad-build-auto` gone from the module set, the lock and every harness though v7.3.0 still ships them."
+    handle: "Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships."
     marker: "(ready 2026-12-23)"
     provenance: ""
   - id: "PLTFRM-CAP-1"
@@ -5273,7 +5273,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-47"
     cited_as: ["spec-pyforge-marshal CAP-47", "spec-pyforge-marshal:CAP-47", "pyforge-marshal:CAP-47", "spec-bmad-cursor-interactive-routing CAP-2"]
     handle: "`.mdc` routing layer"
-    marker: "(shipped 2026-09-16)"
+    marker: "(retired 2026-12-23: marshal Story 141.2; the pilot's two subject skills left the estate)"
     provenance: "spec-bmad-cursor-interactive-routing CAP-2"
   - id: "MARSHL-CAP-48"
     spec: "pyforge-marshal"

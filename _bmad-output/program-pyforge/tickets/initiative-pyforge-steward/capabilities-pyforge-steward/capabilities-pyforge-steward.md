@@ -883,6 +883,10 @@ A release that retires a skill must leave no trace of it, or the lock check that
 
 The estate follows BMAD-METHOD's release of 2026-12-22 by the operator's ruling of that day. Success: the five BMAD-METHOD rows of `docs/governance/bmad-module-set.toml` name `v7.3.0` and its commit; `bmad-distill` is listed and installed; `bmad-ingest` and `bmad-qa-generate-e2e-tests` are gone; `skill-lock-check` exits 0; the pages generated from the lock are current; `_bmad/custom/bmad-agent-dev.toml` carries the workflow settings the two Build files held, each with its row in `docs/governance/bmad-override-dispositions.toml`, and `bmad_override_check.py` exits 0.
 
+## STEWRD-CAP-211
+
+The operator ruled on 2026-12-23 that no deprecated skill stays, though BMAD-METHOD v7.3.0 still ships `bmad-build` and `bmad-build-auto`. Success: the `method` row of `docs/governance/bmad-module-set.toml` lists neither skill; `skills-lock.json` holds no row for either; `.agents/skills/`, `.claude/skills/` and `.devin/skills/` hold no folder or link for either; `_bmad/custom/` holds no override file for either; `skill-lock-check` and `bmad_override_check.py` exit 0; the pages generated from the lock are current; and no live caller reads a file of either skill, each reader naming `bmad-agent-dev` or its files.
+
 ## PLTFRM-CAP-1
 
 A cookiecutter-django service with FastAPI integration is the platform's one control plane: `env()`-split settings, health endpoints wired to K8s liveness/readiness probes, mirror endpoints (conda/pypi/registry) parameterized at render time per django-accelerator-framework's air-gap entry, vendored zero-CDN static assets. Success: The rendered host boots against PostgreSQL + Redis with no other infrastructure, passes its probes on K8s, and a render pointed at internal mirrors produces an image with zero external-network references.

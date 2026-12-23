@@ -6625,7 +6625,7 @@ capabilities:
   - id: STEWRD-CAP-211
     spec: pyforge-steward
     station: pyforge-steward
-    heading: Steward's estate shall carry no deprecated build skill, `bmad-build` and `bmad-build-auto` gone from the module set, the lock and every harness though v7.3.0 still ships them
+    heading: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Story 170.5 (ready-for-dev) carries it (rule 7)
