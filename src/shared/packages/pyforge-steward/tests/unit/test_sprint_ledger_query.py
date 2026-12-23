@@ -1405,11 +1405,15 @@ def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
         rows = tomllib.loads((folder / "tickets.toml").read_text(encoding="utf-8")).get("entry", [])
         entries += len(rows)
         ids = {str(r["id"]) for r in rows}
-        for plan in folder.glob("*-plan.md"):
+        # A BMAD v7.3.0 build writes its status to `<stem>-result.md` where the ticket has no plan, and `tickets.py`
+        # joins either file through `ticket` (steward Story 170.4's was the first). Both are read, one status a ticket.
+        by_ticket: dict[str, str] = {}
+        for plan in (*sorted(folder.glob("*-plan.md")), *sorted(folder.glob("*-result.md"))):
             head = plan.read_text(encoding="utf-8").split("\n---", 1)[0]
             fields = dict(_PLAN_FIELD.findall(head))
             if fields.get("ticket") in ids:
-                statuses[fields.get("status", "")] += 1
+                by_ticket[fields["ticket"]] = fields.get("status", "")
+        statuses.update(by_ticket.values())
     return len(epics), entries, statuses
 
 
