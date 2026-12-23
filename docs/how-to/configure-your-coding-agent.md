@@ -20,7 +20,9 @@ sources:
   - docs/governance/machine-baseline.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/machine_baseline.py
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
-verified: 2026-12-21
+  - docs/reference/bmad-v7-agent-card.md
+  - docs/reference/bmad-v7-field-guides.md
+verified: 2026-12-22
 ---
 
 # How to Configure Your Coding Agent for This Repo
@@ -161,6 +163,26 @@ Two rules keep a grade honest. A quote counts as `shown` only when the session's
 | Gemini CLI | absent | none recorded | not yet run |
 | GitHub Copilot | absent | none recorded | not yet run |
 | Devin | absent | none recorded | not yet run |
+
+## BMAD v7 boot
+
+BMAD Method 7.2.1 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
+
+Skill folders:
+
+- Cursor and GitHub Copilot read `.agents/skills/`.
+- Claude Code and Devin read harness link folders that point at that same real tree.
+
+In every named harness, invoke `bmad` first. Then open `docs/reference/bmad-v7-agent-card.md`. Field guides are indexed at `docs/reference/bmad-v7-field-guides.md`; official docs win.
+
+Retrieval:
+
+- Dream, Spec or decision: `pixi run -e pyforge-guild scribe recall "…" --mode planning`
+- Team rule: `scribe recall "…" --mode memory`
+- Symbol: marshal `codegraph` at `.codegraph/codegraph.db`
+- CocoIndex and graphifyy stay compile extras in `-e pyforge-scribe`
+
+This repository still requires a Dream, a Spec and a Story before code, except a standalone `recipes/` change.
 
 ## Why the import stays
 

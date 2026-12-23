@@ -2046,3 +2046,26 @@ done earlier; this close renders neither. Story 44.9 closes DW-scribe-44-10-2.
 
 No harness session and no `blocked` key was touched.
 Owner `spec-pyforge-scribe` (Epic 44; SCRIBE-CAP-2, SCRIBE-CAP-16, SCRIBE-CAP-28, SCRIBE-CAP-32, SCRIBE-CAP-38).
+
+## 2026-12-22 — Agents in every named harness find current BMAD v7 knowledge without a Claude-only path
+
+The operator asked that Claude, Copilot, Devin and Cursor sessions become experts at BMAD Method v7
+on this repository. BMAD 7.2.1 is already installed. The remaining gap is knowledge reach: the v7
+snapshot lives under `.claude/docs/`, its body is dated 2026-12-05 against v7.2.0, the seven field
+guides are not indexed here, and `docs/how-to/configure-your-coding-agent.md` does not yet tell a
+session how to boot BMAD. Cursor, Copilot and Devin reach the snapshot only if they follow a
+pointer.
+
+This seed binds one chain: a harness-neutral operating card, a dated snapshot addendum that does
+not rewrite the 2026-12-05 body, a field-guide index whose canonical docs win, a BMAD boot section
+on the coding-agent how-to, and session routing that keeps `bmad` first, `scribe recall --mode
+planning` for decisions, and marshal `codegraph` for symbols. CocoIndex and graphifyy stay compile
+extras. No new retrieval vendor. No plugin-marketplace double install. No dump of the docs site.
+
+Owner `spec-pyforge-scribe`.
+
+## 2026-12-22 — The field-guide index includes Field Guide 08
+
+The 2026-12-22 seed named seven field guides. The tag page at https://blog.bmadcode.com/tag/field-guide/ also lists Field Guide 08, "Inside BMad V7's Facilitation Engine and Skill Reduction", dated 2026-12-08. The index at `docs/reference/bmad-v7-field-guides.md` carries that eighth guide. Canonical docs still win.
+
+Owner `spec-pyforge-scribe`.

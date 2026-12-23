@@ -6,6 +6,7 @@ Verified against: BMAD-METHOD `v7.2.0` (2026-12-04), the newest release on 2026-
 Research was read-only: nothing was installed, no `bmad setup` ran, no file in the repository changed.
 Everything below comes from primary sources fetched that day unless a line says otherwise.
 Agents: start at section 12. Operators planning the move: sections 8 to 11.
+Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 16, the addendum of 2026-12-22, points at that card.
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
@@ -919,7 +920,7 @@ Read this section first if you are an agent that met a BMAD v7 name in this repo
 
 ### 12.1 State of this repository (2026-12-05)
 
-- **BMAD v7 is installed here since the move; section 15, the addendum of 2026-12-16, says what, by which route and at which refs. The bullets below are the state of 2026-12-05.**
+- **BMAD v7 is installed here since the move; section 15, the addendum of 2026-12-16, says what, by which route and at which refs. Section 16, the addendum of 2026-12-22, points at `docs/reference/bmad-v7-agent-card.md`. The bullets below are the state of 2026-12-05.**
 - BMAD here is **6.12.2**. v7 is **not installed**. Use the v6 skill names the repo's instructions name:
   `bmad-spec`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-build-auto`.
 - Do not run a v7 install, `bmad setup`, or `bmad migrate` in this repository or its loop homes. No `bmad` skill
@@ -1358,3 +1359,23 @@ documentation snapshot of 2026-08-17) and `bmad-skill-customization-mechanics.md
   planning chain and `bmad-help`, the `_bmad/_config` manifests, the single-file `llms-full.txt` documentation
   (discontinued upstream at 6.12.0), and the estate's in-place edit of an installer-owned step file with its three-way
   reapply after an update (steward Story 14.8); v7 setup overwrites what that reapply restored (section 14.3).
+
+## 16. Addendum of 2026-12-22: harness-neutral card, field-guide index, 7.2.1
+
+The body above is not rewritten. Section 15 still records the 2026-12-16 install. This addendum records what a session needs on 2026-12-22.
+
+### 16.1 Installed line
+
+The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version source. BMAD-METHOD modules remain at `v7.2.1`. TEA remains at `v4.10.3`. Do not type a version into a session from this paragraph when the catalog disagrees.
+
+### 16.2 Source ranking
+
+Installed skill folders beat https://docs.bmad-method.org/. Those docs beat the field guides indexed at `docs/reference/bmad-v7-field-guides.md`. Field guides beat bmadcode.com. `bmadcode.com/method` may still describe v6.
+
+### 16.3 Harness-neutral card
+
+Agents on Cursor, Copilot and Devin open `docs/reference/bmad-v7-agent-card.md`. The snapshot under `.claude/docs/` remains the dated research record. The card carries the task table, the v7 rules and the v6-to-v7 name map, so a harness that does not load `.claude/docs/` still has how v7 is used.
+
+### 16.4 Retrieval
+
+`bmad` first. `scribe recall --mode planning` for Dreams, Specs and decisions. Marshal `codegraph` for symbols. CocoIndex and graphifyy stay compile extras. Do not install cocoindex-code, `graphify install`, or a plugin-marketplace BMAD on this tree.

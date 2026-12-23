@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 31fa95b1253e287a
-story_count: 111
-test_file_count: 43
+source_fingerprint: fa18f85c221640e3
+story_count: 112
+test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 111
-- **Epics parsed:** 46
-- **Test files inventoried:** 43 under `src/shared/packages/pyforge-scribe/tests/`
+- **Stories parsed:** 112
+- **Epics parsed:** 47
+- **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `31fa95b1253e287a`
+- **Source fingerprint:** `fa18f85c221640e3`
 
 ## Risk Assessment
 
@@ -76,6 +76,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 44: The instruction surface, team memory, recall and the estate catalog follow the estate to BMAD v7 (spec-pyforge-scribe SCRIBE-CAP-38; SCRIBE-CAP-2, SCRIBE-CAP-10, SCRIBE-CAP-12, SCRIBE-CAP-13, SCRIBE-CAP-16, SCRIBE-CAP-20, SCRIBE-CAP-27, SCRIBE-CAP-28, SCRIBE-CAP-32 and SCRIBE-CAP-35 amended; CAP-1, CAP-4 and CAP-36 realized)
 - Epic 45: Scribe's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 46: Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)
+- Epic 47: Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)
 
 ### Low-risk epics
 
@@ -108,6 +109,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py` | meta | 32.3, 44.4, 44.11, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py` | meta | 33.1, 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` | meta | 46.3 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py` | meta | 32.2, 37.2, 44.11, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` | meta | 44.8, 44.9, 46.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py` | unit | 33.2, 37.3 |
@@ -248,6 +250,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 46.3 | a check holds every team-memory record to the tree, the retired names and an ... | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` |
 | 46.4 | the team-memory index reaches every harness's always-on surface | `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 46.5 | team memory moves to a neutral home | none observed |
+| 47.1 | every harness finds current BMAD v7 knowledge | none observed |
 
 ## Quality Gates
 
