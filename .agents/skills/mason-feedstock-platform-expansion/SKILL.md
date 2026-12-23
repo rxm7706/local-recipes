@@ -46,7 +46,7 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 
 1. **Fill the Parameters block below** with the feedstock-under-expansion's
    real values.
-2. **Run BMAD quick-dev**; it follows the Stories section verbatim,
+2. **Run `bmad-agent-dev`**; it follows the Stories section verbatim,
    referencing the guide for procedural detail.
 3. **Resolve the Open Questions** before opening any PR.
 4. **Append a new "Worked Example"** in

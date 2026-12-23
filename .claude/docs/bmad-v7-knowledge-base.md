@@ -1398,11 +1398,12 @@ Unattended and interactive builds go through `bmad-agent-dev`. This repo's measu
 
 ### 17.4 Rows of section 12.2 this addendum replaces
 
-Section 12.2 is the 7.2.0 text and is not rewritten. Four of its rows read as follows on 2026-12-23:
+Section 12.2 is the 7.2.0 text and is not rewritten. Five of its rows read as follows on 2026-12-23:
 
 | You want to | Do this |
 |---|---|
 | Make one clear change | `bmad-agent-dev` with the request, an issue link or a ticket |
-| Build one story unattended | `bmad-agent-dev` in auto mode, through `marshal factory dispatch`; add `Halt after planning.` to stop at `ready-for-dev` |
+| Build one story unattended | `bmad-agent-dev` in auto mode, through `marshal factory dispatch`. Run bare, the words `Halt after planning.` in the prompt stop it at `ready-for-dev`; a dispatch has no such switch |
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`): `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` |
+| Review code | `bmad-code-review` (default level `medium`; the 7.2 names `quick` and `thorough` map to `medium` and `high`) |

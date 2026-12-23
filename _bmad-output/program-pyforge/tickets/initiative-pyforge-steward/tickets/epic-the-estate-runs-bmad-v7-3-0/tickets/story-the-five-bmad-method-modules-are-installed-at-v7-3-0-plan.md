@@ -38,7 +38,7 @@ Install what the operator ruled on 2026-12-22: BMAD-METHOD's five modules at v7.
 | STEWRD-CAP-210 — five modules at v7.3.0 | `docs/governance/bmad-module-set.toml` each `[[source]]` reads `ref = "v7.3.0"` at commit `8ab4695d` | read | pass |
 | STEWRD-CAP-210 — bmad-distill added | `docs/governance/bmad-module-set.toml:49` `"bmad-distill"` in core-tools skills | read | pass |
 | STEWRD-REQ-77 — lock | `skills-lock.json` records each of the five BMAD-METHOD modules' skills at `"ref": "v7.3.0"` (28 of its 55 rows; TEA, bmad-loop and Skill Forge keep their own refs) | `pixi run -e pyforge-guild skill-lock-check` | `skill-lock-check: ok` (exit 0) |
-| catalogs | estate/skills catalogs, Cursor rules regenerated; v6 baseline pruned | merge CI `bmad-estate-check`, `llms-full-check`, `detectors` | green on `c0646287` |
+| catalogs | estate and skills catalogs regenerated; v6 baseline pruned (the Cursor rules this row once named left with marshal Story 141.2) | `pixi run --frozen -e pyforge-guild detectors-ci`, which runs `bmad-estate-check` and `llms-full-check` | exit 0 on 2026-12-23 |
 
 ## Review
 

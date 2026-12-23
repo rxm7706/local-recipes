@@ -66,9 +66,9 @@ def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_relea
 
 
 def test_the_parked_reason_keeps_the_condition_other_surfaces_quote():
-    """The run-watch skill, the station persona, the compiled skill and the cut-over script each quote the first
-    un-park condition word for word (``tests/meta/test_skill_follows_the_v7_store.py``,
-    ``tests/meta/test_station_persona.py``). A reword of the reason that breaks the quote would leave them describing
+    """The run-watch skill, the compiled skill, the cut-over script and its runbook each quote the first un-park
+    condition word for word (``tests/meta/test_station_persona.py`` holds the run-watch skill to it,
+    ``tests/meta/test_skill_follows_the_v7_store.py`` the compiled skill). A reword of the reason that breaks the quote would leave them describing
     a condition the verb no longer prints, so the quote is held here, against the constant."""
     assert (
         "a released bmad-loop whose ticket mode marshal has verified against its harness range"

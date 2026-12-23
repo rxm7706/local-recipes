@@ -44,4 +44,4 @@ The build session left no Result. These rows were read on 2026-12-23, after an i
 
 ## Review
 
-Reviewed on 2026-12-23 by an independent session: two major findings (the card and the snapshot sent a reader to `spec_lint.py`, which v7.3.0 does not ship; the card named only the plan file) and they are fixed above. This build does not mark `done`.
+Reviewed on 2026-12-23 by an independent session: one major finding (the card and the snapshot sent a reader to `spec_lint.py`, which v7.3.0 does not ship) and one minor (the card named only the plan file); both are fixed above. This build does not mark `done`.

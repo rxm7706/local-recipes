@@ -885,7 +885,7 @@ The estate follows BMAD-METHOD's release of 2026-12-22 by the operator's ruling 
 
 ## STEWRD-CAP-211
 
-The operator ruled on 2026-12-23 that no deprecated skill stays, though BMAD-METHOD v7.3.0 still ships `bmad-build` and `bmad-build-auto`. Success: the `method` row of `docs/governance/bmad-module-set.toml` lists neither skill; `skills-lock.json` holds no row for either; `.agents/skills/`, `.claude/skills/` and `.devin/skills/` hold no folder or link for either; `_bmad/custom/` holds no override file for either; `skill-lock-check` and `bmad_override_check.py` exit 0; the pages generated from the lock are current; and no live caller reads a file of either skill, each reader naming `bmad-agent-dev` or its files.
+The operator ruled on 2026-12-23 that no deprecated skill stays, though BMAD-METHOD v7.3.0 still ships `bmad-build` and `bmad-build-auto`. Success: the `method` row of `docs/governance/bmad-module-set.toml` lists neither skill; `skills-lock.json` holds no row for either; `.agents/skills/`, `.claude/skills/` and `.devin/skills/` hold no folder or link for either; `_bmad/custom/` holds no override file for either; `skill-lock-check` and `bmad_override_check.py` exit 0; the pages generated from the lock are current; `steward provision --list-modules` reads the `method` module `installed`, because a skill its record lists and its row leaves out is not a missing skill; and no live caller reads a file of either skill, each reader naming `bmad-agent-dev` or its files.
 
 ## PLTFRM-CAP-1
 

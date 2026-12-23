@@ -29,7 +29,8 @@ factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`, and `marshal
 homes` and `marshal status` give every home `home_state: "parked"`. No new
 `bmad-loop` run starts, so the `bmad-loop` pattern below reports a run started
 before the park, read-only. The park ends after (1) a released bmad-loop whose
-ticket mode marshal has verified against its harness range, and then (2) one
+ticket mode marshal has verified against its harness range and which drives
+`bmad-agent-dev`, and then (2) one
 Story that proves `factory spin` in one home. Report a parked home as parked,
 never as broken or idle.
 
