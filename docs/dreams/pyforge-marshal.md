@@ -16166,3 +16166,17 @@ MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name the old skill. The fi
 Out of scope: a change to bmad-loop; un-parking; a feature flag over the park.
 
 Owner `spec-pyforge-marshal` (Epic 141, Stories 141.2 and 141.3; MARSHL-CAP-47, MARSHL-CAP-309).
+
+## 2026-12-23 — The operator rules on the park and the flag: both, each for its own job
+
+The entry above left one choice to the operator: whether a feature flag replaces the park's switch in code. Asked what the two mean, the operator was told that neither makes `factory spin` work today (bmad-loop 0.13.2 reads a feed the ticket tree no longer writes and drives a build skill the estate no longer carries), and that the estate already holds both: the switch `LOOP_HOMES_PARKED`, and the kill switch `pyforge.marshal.loop_homes`, which gates `factory spin` and is on in every environment. The operator wrote (2026-12-23): "lets go with the recommendation - Recommend: both, each for its own job. Estate already has both."
+
+So:
+
+- **The switch in code says the loop verbs cannot work.** It changes only through a Story that proves `factory spin` in one home, as operator ruling (bf) of 2026-12-07 set it.
+- **The flag says whether the operator wants a working `spin` on.** `pyforge.marshal.loop_homes` stays as it is. Turned off today it would put the generic flag-off line in place of `MRS-SPIN-019` and its reason, so it stays on.
+- **No new flag is added, and no requirement line changes.**
+
+Stories 141.1, 141.2 and 141.3 are `done` (pull request 12, merged 2026-12-23).
+
+Owner `spec-pyforge-marshal` (Epic 141; MARSHL-CAP-309).

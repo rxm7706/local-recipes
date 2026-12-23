@@ -3,7 +3,7 @@ title: "170.3: the team's build settings reach bmad-agent-dev"
 type: chore
 ticket: 3
 created: '2026-12-22'
-status: in-review
+status: done
 story: 170-3-the-team-s-build-settings-reach-bmad-agent-dev
 spec: spec-pyforge-steward
 difficulty: medium
@@ -36,3 +36,7 @@ Give the skill that builds under v7.3.0 the settings the team wrote for the two 
 - `bmad-build.toml` and `bmad-build-auto.toml` are unchanged: the two deprecated skills still read them.
 - `docs/governance/bmad-override-dispositions.toml`: five new rows and the principles row's note.
 - Red first: `tests/scripts/test_bmad_agent_dev_override.py`, 7 of 8 cases failed before the override; 8 pass after. `bmad_override_check.py` exit 0 (10 overrides, 37 rows).
+
+## Review
+
+Reviewed on 2026-12-23 by an independent session (pull request 12): one major finding, the front-door fact said `factory spin` launches this skill while `spin` is parked; fixed there. Since steward Story 170.5 the two Build override files this Result calls unchanged are gone, and their rows of the dispositions table name `bmad-agent-dev.toml`. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

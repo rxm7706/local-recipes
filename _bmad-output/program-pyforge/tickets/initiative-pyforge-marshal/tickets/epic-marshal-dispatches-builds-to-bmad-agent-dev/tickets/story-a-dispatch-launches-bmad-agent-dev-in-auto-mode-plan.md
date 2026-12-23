@@ -3,7 +3,7 @@ title: "141.1: a dispatch launches bmad-agent-dev in auto mode"
 type: chore
 ticket: 1
 created: '2026-12-22'
-status: in-review
+status: done
 story: 141-1-a-dispatch-launches-bmad-agent-dev-in-auto-mode
 spec: spec-pyforge-marshal
 difficulty: hard
@@ -44,4 +44,4 @@ Move marshal's dispatch to the skill BMAD v7.3.0 builds with, by the operator's 
 
 ## Review
 
-Independent review is owed in another session. This build does not mark `done`.
+Reviewed on 2026-12-23 by independent sessions with no shared context, in two passes (pull request 12). Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

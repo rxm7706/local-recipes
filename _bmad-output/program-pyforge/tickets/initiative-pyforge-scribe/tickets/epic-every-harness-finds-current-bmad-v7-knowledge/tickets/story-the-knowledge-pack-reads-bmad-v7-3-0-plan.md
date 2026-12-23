@@ -3,7 +3,7 @@ title: "47.2: the knowledge pack reads BMAD v7.3.0"
 type: docs
 ticket: 2
 created: '2026-12-22'
-status: in-review
+status: done
 story: 47-2-the-knowledge-pack-reads-bmad-v7-3-0
 spec: spec-pyforge-scribe
 difficulty: easy
@@ -44,4 +44,4 @@ The build session left no Result. These rows were read on 2026-12-23, after an i
 
 ## Review
 
-Reviewed on 2026-12-23 by an independent session: one major finding (the card and the snapshot sent a reader to `spec_lint.py`, which v7.3.0 does not ship) and one minor (the card named only the plan file); both are fixed above. This build does not mark `done`.
+Reviewed on 2026-12-23 by an independent session: one major finding (the card and the snapshot sent a reader to `spec_lint.py`, which v7.3.0 does not ship) and one minor (the card named only the plan file); both are fixed above. This build did not mark `done`. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

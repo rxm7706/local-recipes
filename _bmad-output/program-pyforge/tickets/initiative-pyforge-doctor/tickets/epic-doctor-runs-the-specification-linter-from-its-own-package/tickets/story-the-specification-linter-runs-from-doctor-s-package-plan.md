@@ -3,7 +3,7 @@ title: "87.1: the specification linter runs from Doctor's package"
 type: feature
 ticket: 1
 created: '2026-12-22'
-status: in-review
+status: done
 story: 87-1-the-specification-linter-runs-from-doctor-s-package
 spec: spec-pyforge-doctor
 difficulty: medium
@@ -40,3 +40,7 @@ Keep the `spec-lint` gate judging after BMAD v7.3.0, which ships no linter and d
 - `contract.md` carries the `frontmatter` import row; `pixi.toml`'s `spec-lint-check` description and the generated `docs/how-to/pixi-tasks.md` name the packaged linter; `environment.yaml` regenerated with no change.
 - `pyforge-doctor-test` exit 0 (3507 passed); `pyforge-doctor-live-test` exit 0 (1653 passed).
 - Not done here: the linter reads a ticket's status from a `-plan.md` beside it. A v7.3.0 `-result.md` file is not read by it; marshal Story 141.1 owns where a build writes its status.
+
+## Review
+
+Reviewed on 2026-12-23 by an independent session (pull request 12): pass. Left as found: the linter still lints a Story that is `done` only in a `-result.md` file, as this Result's last line says. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).
