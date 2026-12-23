@@ -2063,3 +2063,9 @@ planning` for decisions, and marshal `codegraph` for symbols. CocoIndex and grap
 extras. No new retrieval vendor. No plugin-marketplace double install. No dump of the docs site.
 
 Owner `spec-pyforge-scribe`.
+
+## 2026-12-22 — The field-guide index includes Field Guide 08
+
+The 2026-12-22 seed named seven field guides. The tag page at https://blog.bmadcode.com/tag/field-guide/ also lists Field Guide 08, "Inside BMad V7's Facilitation Engine and Skill Reduction", dated 2026-12-08. The index at `docs/reference/bmad-v7-field-guides.md` carries that eighth guide. Canonical docs still win.
+
+Owner `spec-pyforge-scribe`.

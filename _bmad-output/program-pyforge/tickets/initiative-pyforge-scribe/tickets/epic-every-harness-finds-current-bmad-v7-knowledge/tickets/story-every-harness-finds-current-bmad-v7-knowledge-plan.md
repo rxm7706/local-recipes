@@ -9,6 +9,7 @@ spec: spec-pyforge-scribe
 difficulty: easy
 flag-exempt: docs-only
 covers: [SCRIBE-CAP-44, SCRIBE-REQ-27]
+surface: ["docs/reference/bmad-v7-agent-card.md", "docs/reference/bmad-v7-field-guides.md", "docs/how-to/configure-your-coding-agent.md", "docs/reference/agent-instruction-notes.md", "docs/reference/agents-md-on-trigger.md", ".claude/docs/bmad-v7-knowledge-base.md", ".agents/memory/**", "docs/dreams/pyforge-scribe.md", "docs/map.yaml", "docs/MAP.md", "docs/foundry/capability-ledger.yaml", "docs/foundry/capability-id-map.yaml"]
 ---
 
 # 47.1 plan
@@ -34,7 +35,7 @@ Close the BMAD v7 knowledge-reach gap named in the 2026-12-22 Dream seed.
 
 ## Result
 
-Task 6, 2026-12-22, this worktree:
+Task 6, 2026-12-22:
 
 - `.agents/skills/bmad/SKILL.md`, `.claude/skills/bmad/SKILL.md` and `.devin/skills/bmad/SKILL.md` exist.
 - `pixi run -e pyforge-guild python scripts/harness_live_probe.py` exit 0. No session started.
@@ -42,3 +43,6 @@ Task 6, 2026-12-22, this worktree:
 - Devin: binary absent (`devin`). Live probe not run. Operator ask required for `--run`.
 - Claude Code and Cursor binaries installed. Live probes not run.
 - `docs/reference/bmad-v7-agent-card.md` exists.
+- Worktree `scribe recall "BMAD v7 is installed" --mode memory` exit 0, stdout `no grounded answer found`.
+- Primary checkout `scribe recall "BMAD v7 is installed" --mode memory` exit 0, cited `.agents/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md`.
+- Worktree `pixi run -e pyforge-guild codegraph status` exit 0: index present, 20468 files, 127102 nodes.

@@ -17,5 +17,6 @@ Dated snapshots from https://blog.bmadcode.com/tag/field-guide/. Canonical docs 
 | 05 Customization, Toolsmith, and Org Modules | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-customizing-bmad-and-toolsmith/ |
 | 06 Spec-First UX and Anti-Slop Design | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-design-systems-and-anti-slop-ux/ |
 | 07 Thinking Toolbox | 2026-12-06 | https://blog.bmadcode.com/blog/field-guide-thinking-toolbox-ideation-party-mode-elicitation/ |
+| 08 Facilitation Engine and Skill Reduction | 2026-12-08 | https://blog.bmadcode.com/blog/field-guide-facilitation-engine-and-skill-reduction/ |
 
 Fetch a guide only when the installed skill, the operating card, and official docs do not answer.
