@@ -4,7 +4,7 @@
 # Marshal Story 113.4 (MARSHL-CAP-301): a retro on a marshal epic cites a
 # cold read of the epic's code against its Spec. Lives here, not in the installer-owned
 # .agents/skills/bmad-retrospective/customize.toml ("DO NOT EDIT -- overwritten on every
-# update"), the same reason bmad-build-auto's override does.
+# update"), the same reason bmad-agent-dev's override does.
 
 [workflow]
 

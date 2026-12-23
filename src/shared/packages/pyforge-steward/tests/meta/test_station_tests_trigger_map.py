@@ -1795,9 +1795,9 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "and runs it, and reads the tracked program store through ticket_tree and planning_store",
     ),
     "BUILD_SESSION_RENDER": (
-        ("_bmad/**", ".agents/skills/bmad-build-auto/**"),
-        "marshal Story 139.9: render_session runs the root's _bmad/scripts/render_skill.py over "
-        ".agents/skills/bmad-build-auto with the tracked overrides under _bmad/custom",
+        ("_bmad/**", ".agents/skills/bmad-agent-dev/**"),
+        "marshal Stories 139.9 and 141.1: render_session runs the root's _bmad/scripts/render_skill.py over "
+        ".agents/skills/bmad-agent-dev with the tracked overrides under _bmad/custom",
     ),
     "STATION_POLICIES": (
         ("_bmad-output/program-pyforge/tickets/*/marshal-policy.toml",),
@@ -2083,7 +2083,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge_live_tree.py": (
             (
                 ".agents/skills/bmad-agent-po/assets/initiative-template.md",
-                ".agents/skills/bmad-build-auto/plan-template.md",
+                ".agents/skills/bmad-agent-dev/references/factory-contract.md",
                 ".claude/settings.json",
                 "_bmad-output/policy-defaults.toml",
                 "_bmad-output/program-pyforge/**",

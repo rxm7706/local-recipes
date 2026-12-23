@@ -51,10 +51,6 @@ SKILL_PATH_LINES_OF_OTHER_STATIONS: dict[tuple[str, str], str] = {
 
 # A glob that matches no tracked file yet, with its reason. Shrinks only.
 NOT_YET_MATCHING: dict[tuple[str, str], str] = {
-    ("marshal", ".agents/skills/bmad-build-auto/compile-epic-context.md"): (
-        "the v7 build skill is installed from a pinned source and ships no compile-epic-context.md; Story 139.9 "
-        "(MARSHL-CAP-310) retired the local edit that added it"
-    ),
     ("atlas", "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**"): _TIER3,
     ("atlas", "_bmad/custom/bmad-cis-design-thinking.toml"): _GONE,
     (

@@ -1662,7 +1662,7 @@ description = "Detector: src/platform's manifest-only tests/policy subset (retro
 cmd = "python -m pyforge.doctor.sources platform-policy-suite"
 
 [feature.guild-tasks.tasks.bmad-render-config-ambiguity-check]
-description = "Detector: render_skill.py's central-config merge (_bmad/config*.toml + _bmad/custom/config*.toml) holds no bare key ambiguous across two dotted paths — the class that HALTs every rendering skill (bmad-build, bmad-build-auto, ...) with `RenderError: ambiguous config value` (live 2026-09-06, fixed by 99e595cc6a). Warn-only, never gates."
+description = "Detector: render_skill.py's central-config merge (_bmad/config*.toml + _bmad/custom/config*.toml) holds no bare key ambiguous across two dotted paths — the class that HALTs every rendering skill (bmad-agent-dev, bmad-agent-po, ...) with `RenderError: ambiguous config value` (live 2026-09-06, fixed by 99e595cc6a). Warn-only, never gates."
 cmd = "python -m pyforge.doctor.sources bmad-render-config-ambiguity"
 
 [feature.guild-tasks.tasks.frozen-path-changed-check]

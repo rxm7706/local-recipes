@@ -245,16 +245,20 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     _row(r"^tickets/(epic-[a-z0-9-]+)/\1\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic's breakdown, one `[[entry]]` table for each story.
     _row(r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
-    # A ticket's plan, `<leaf stem>-plan.md` beside its story file (bmad-build writes it).
+    # A ticket's plan, `<leaf stem>-plan.md` beside its story file: `bmad-agent-dev` writes its spec to the plan a
+    # ticket already has, and `tickets.py mark` writes its status.
     _row(
-        rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.md$", "tracked:plan", ".agents/skills/bmad-build/bmod.toml"
+        rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.md$",
+        "tracked:plan",
+        ".agents/skills/bmad-agent-dev/references/factory-contract.md",
     ),
-    # The attempted change a review saves beside the plan, named after it with `.patch` for `.md`: the only copy of
-    # that change, so it is kept (``KEPT_CLASSES``), never reported `stray-file`.
+    # The attempted change a review saved beside the plan, named after it with `.patch` for `.md`: the only copy of
+    # that change, so it is kept (``KEPT_CLASSES``), never reported `stray-file`. No installed skill writes one since
+    # steward Story 170.5 (the two Build skills left the estate); the ticket-store kit's README still lays one.
     _row(
         rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.patch$",
         "tracked:attempted-change",
-        ".agents/skills/bmad-build-auto/step-04-review.md",
+        "src/shared/packages/pyforge-testing-kit/README.md",
     ),
     # A story leaf: a ticket's story file.
     _row(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
@@ -270,12 +274,13 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     _row(r"^\.memlog\.md$", "tracked:spec", _FOLD),
     # The tracked deferred-work ledger beside the ticket, and the file v7's build and review steps append to.
     _row(r"^deferred-work-ledger\.md$", "tracked:deferred", _CONVERT),
-    _row(r"^deferred-work\.md$", "tracked:deferred", ".agents/skills/bmad-build/step-04-review.md"),
-    # A dispatched bmad-build-auto session's result when it has no plan to write to.
+    _row(r"^deferred-work\.md$", "tracked:deferred", ".agents/skills/bmad-agent-dev/references/follow-ups.md"),
+    # A `bmad-agent-dev` build's result when its input sits outside the initiative folder: `<slug>-result.md` beside
+    # the initiative ticket (BMAD v7.3.0; a ticket's own result sits beside the ticket, as its plan does).
     _row(
-        r"^bmad-build-auto-result-[A-Za-z0-9._-]+\.md$",
+        r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$",
         "tracked:run-result",
-        ".agents/skills/bmad-build-auto/workflow.md",
+        ".agents/skills/bmad-agent-dev/references/finalize.md",
     ),
     # The companion run folders the conversion lays, each named for its document: `<name>/<name>.md`. A bmad-prd or
     # bmad-architecture run folder also keeps its memlog and its reviews.

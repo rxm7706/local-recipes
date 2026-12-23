@@ -22,7 +22,7 @@
           "kind": {
             "type": "string",
             "enum": ["deletion", "claim"],
-            "description": "Present only on a Step 4 deletion finding or a Step 5 claims finding."
+            "description": "Present only on a Step 3 deletion finding or a Step 4 claims finding."
           },
           "confidence": {
             "type": "string",

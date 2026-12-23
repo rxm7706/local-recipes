@@ -56,6 +56,15 @@ def test_the_parked_code_is_registered_warn_and_names_the_reason_and_both_condit
     assert "marshal factory spin" in reason and "one home" in reason
 
 
+def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_release_must_drive():
+    """Story 141.3 (MARSHL-CAP-309 as amended 2026-12-23): the released bmad-loop drives a build skill the estate no
+    longer carries (steward Story 170.5), so the one finding names that second cause and the release that ends it."""
+    cause, separator, remedy = status_core.PARKED_REASON.partition("They un-park after")
+    assert separator
+    assert "build skill the estate no longer carries" in cause
+    assert "`bmad-agent-dev`" in remedy and "released bmad-loop" in remedy
+
+
 @pytest.mark.parametrize("verb", _VERBS)
 def test_each_verb_refuses_with_the_parked_code_and_the_usage_exit(verb, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)

@@ -18,7 +18,7 @@ The park finding names the build skill bmad-loop needs and the release that un-p
 
 ## Requirements
 
-Verify: MRS-SPIN-019 names bmad-build-auto as retired and bmad-agent-dev as the skill the un-parking release drives; no marshal test, policy glob or capability text names a path under the two skill folders or their override files; both marshal suites and detectors-ci exit 0
+Verify: MRS-SPIN-019 names the second cause, a build skill the estate no longer carries, and bmad-agent-dev as the skill the un-parking release drives; no marshal test, policy glob or capability text names a path under the two skill folders or their override files; both marshal suites and detectors-ci exit 0
 
 ## References
 

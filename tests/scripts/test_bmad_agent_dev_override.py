@@ -1,8 +1,8 @@
 """steward Story 170.3 (STEWRD-CAP-210): the team's build settings reach ``bmad-agent-dev``.
 
 BMAD v7.3.0 builds through ``bmad-agent-dev`` (Amelia); ``bmad-build`` and ``bmad-build-auto`` are deprecated aliases
-that still read their own overrides. Amelia reads none of them, so each setting the team wrote for the two Build
-skills is restated in ``_bmad/custom/bmad-agent-dev.toml`` under the key v7.3.0 declares for it: the activation steps
+that read their own overrides, and the estate carries neither since steward Story 170.5. Amelia reads none of those
+overrides, so each setting the team wrote for the two Build skills is restated in ``_bmad/custom/bmad-agent-dev.toml`` under the key v7.3.0 declares for it: the activation steps
 and the session facts under ``[agent]``, the commit behaviour and the two review lenses under ``[workflow]``.
 
 Each case renders the installed skill with this checkout's ``_bmad/scripts/render_skill.py`` and the tracked

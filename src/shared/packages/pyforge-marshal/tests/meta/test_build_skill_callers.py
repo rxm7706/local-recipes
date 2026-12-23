@@ -1,11 +1,11 @@
 """Marshal Story 141.1 (MARSHL-CAP-313): no live caller names the deprecated build skill.
 
-BMAD v7.3.0 builds through ``bmad-agent-dev`` in auto mode; ``bmad-build-auto`` is a deprecated alias that is still
-installed. A live caller is a line that launches the build skill, reads what it writes, or tells a reader what
-marshal does now: every text file of this package's ``src`` (code, data, seed templates), the run-watch skill, and
-the fleet picture's advice. History is a line that records what was so. Each line of history is listed below by its
-file and the words it holds, with the reason it stays, so history is glossed and never rewritten. A new mention fails
-here until it is rewritten or listed.
+BMAD v7.3.0 builds through ``bmad-agent-dev`` in auto mode; ``bmad-build-auto`` is a deprecated alias, and the estate
+no longer carries it (steward Story 170.5). A live caller is a line that launches the build skill, reads what it
+writes, or tells a reader what marshal does now: every text file of this package's ``src`` (code, data, seed
+templates), the run-watch skill, and the fleet picture's advice. History is a line that records what was so. Each
+line of history is listed below by its file and the words it holds, with the reason it stays, so history is glossed
+and never rewritten. A new mention fails here until it is rewritten or listed.
 
 This module reads the package's own ``src``, so it runs in the package half. The skill and the script sit outside
 the package: ``test_build_skill_callers_live.py`` reads them in the live-tree half.
@@ -64,7 +64,7 @@ HISTORY: tuple[tuple[str, str, str], ...] = (
     (
         "pyforge/marshal/core/dispatch_supervisor_finalize.py",
         '"bmad-build-auto",',
-        "the log of a run launched before the move, or of the alias run by name, still marks a build session",
+        "the log of a run launched before the move still marks a build session",
     ),
 )
 

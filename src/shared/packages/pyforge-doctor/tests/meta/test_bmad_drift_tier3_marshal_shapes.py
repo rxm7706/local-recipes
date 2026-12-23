@@ -752,16 +752,19 @@ _TREE_WRITER_TOKENS: dict[str, str] = {
     r"^tickets/tickets\.toml$": 'BREAKDOWN = "tickets.toml"',
     r"^tickets/(epic-[a-z0-9-]+)/\1\.md$": 'path = folder / f"{folder.name}.md"',
     r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$": "(tickets_dir(d) / BREAKDOWN)",
-    # BMAD v7.3.0 (steward Story 170.2): bmad-build is a deprecated alias whose record still names the plan it writes.
-    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": "*-plan.md / plan-<slug>.md",
-    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.patch$": "with `.patch` for `.md`",
+    # Steward Story 170.5: the two Build skills left the estate, so each row of theirs names the file of
+    # `bmad-agent-dev` that writes the shape, or, for the patch no skill writes now, the fixture that names it.
+    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": (
+        "to the existing `plan` path from `tickets.py find`"
+    ),
+    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.patch$": "tickets/story-read-plan.patch",
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",
     r"^archive-v6/.+$": 'moves[f] = f"{ARCHIVE}/{f}"',
     r"^\.memlog\.md$": "its memlog is the initiative's",
     r"^deferred-work-ledger\.md$": "if path.name == DEFERRED and target is not None",
     r"^deferred-work\.md$": "{{ initiative_folder }}/deferred-work.md",
-    r"^bmad-build-auto-result-[A-Za-z0-9._-]+\.md$": "bmad-build-auto-result-<slug-or-timestamp>.md",
+    r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$": "{{ initiative_folder }}/<slug>-result.md",
     r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": 'kind, stem = "sprint-change-proposal"',
     r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": 'kind, stem = "implementation-readiness"',
     r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": '"kind": "research"',

@@ -1,9 +1,10 @@
 # Team override for bmad-agent-dev (Amelia, the Developer) — local-recipes / PyForge estate.
 # Personal overrides go in bmad-agent-dev.user.toml (gitignored).
 #
-# Steward Story 170.3 (STEWRD-CAP-210): BMAD v7.3.0 builds through this skill. `bmad-build` and `bmad-build-auto` are
-# deprecated aliases that still read `bmad-build.toml` and `bmad-build-auto.toml`; this skill reads neither, so each
-# setting the team wrote for the two is restated here under the key v7.3.0 declares for it. The activation steps and
+# Steward Story 170.3 (STEWRD-CAP-210): BMAD v7.3.0 builds through this skill. It reads neither `bmad-build.toml` nor
+# `bmad-build-auto.toml`, the overrides of the two deprecated Build skills, so each setting the team wrote for the
+# two is restated here under the key v7.3.0 declares for it. Steward Story 170.5 (STEWRD-CAP-211): the estate
+# carries neither Build skill nor its override file, and this file is the one home of those settings. The activation steps and
 # the session facts are `[agent]` keys in v7.3.0 (they were `[workflow]` keys of the Build skills); the two review
 # lenses are `workflow.extra_review_lenses`, one rule each, which the two-pass and the high review both read.
 # Each key's row is in docs/governance/bmad-override-dispositions.toml.

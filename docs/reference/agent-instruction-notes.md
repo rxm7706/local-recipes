@@ -118,6 +118,10 @@ The bullet stays in `AGENTS.md` § *Team memory*; its evidence clause read:
    capability is `<PREFIX>-CAP-<n>` (`docs/foundry/capability-id-map.yaml`). The three `_bmad/custom/` layers for the
    retired v6 planning skills no longer exist; the `fr-arrow` review lens stays in `_bmad/custom/bmad-build.toml`.]
 
+   [2026-12-23, BMAD v7.3.0: the `fr-arrow` lens is one entry of `workflow.extra_review_lenses` in
+   `_bmad/custom/bmad-agent-dev.toml` (steward Story 170.3). The estate carries neither Build skill nor its override
+   file (steward Story 170.5).]
+
 ### Dream-first workflow item 5: the incident
 
 <!-- governance-currency:ignore-start (a dated incident, kept as written) -->

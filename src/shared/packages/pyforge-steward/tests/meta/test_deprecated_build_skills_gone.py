@@ -2,8 +2,8 @@
 
 The operator ruled 2026-12-23 that no legacy surface stays. ``bmad-build`` and ``bmad-build-auto``
 are dropped from the estate though the v7.3.0 method module still ships them. This module reads the
-live tree and reds while either name is still in the module set, the lock, a harness skill dir or
-``_bmad/custom``.
+live tree and reds while either name is still in the module set, the lock, a skill folder (the real tree or a
+harness folder of links, as ``pyforge.steward.skill_tree`` names them), a Cursor rule or ``_bmad/custom``.
 """
 
 from __future__ import annotations
@@ -15,10 +15,14 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.steward import skill_tree
+
 pytestmark = pytest.mark.live_tree
 
 DROPPED = ("bmad-build", "bmad-build-auto")
-HARNESS_SKILL_DIRS = (".agents/skills", ".claude/skills", ".devin/skills")
+#: The real tree and each harness folder of links, from the module that lays them (never a second list here).
+SKILL_DIRS = (skill_tree.CANONICAL, *skill_tree.HARNESS_FOLDERS)
+CURSOR_RULES = ".cursor/rules"
 
 
 @functools.cache
@@ -45,8 +49,15 @@ def test_not_in_skills_lock(name: str) -> None:
 @pytest.mark.parametrize("name", DROPPED)
 def test_no_harness_skill_dir(name: str) -> None:
     root = _repo_root()
-    present = [d for d in HARNESS_SKILL_DIRS if (root / d / name).exists()]
-    assert not present, f"{name} still has a harness skill dir: {present}"
+    assert len(SKILL_DIRS) == 3, SKILL_DIRS
+    present = [d.as_posix() for d in SKILL_DIRS if (root / d / name).exists() or (root / d / name).is_symlink()]
+    assert not present, f"{name} still has a skill folder or link: {present}"
+
+
+@pytest.mark.parametrize("name", DROPPED)
+def test_no_cursor_rule(name: str) -> None:
+    rule = _repo_root() / CURSOR_RULES / f"{name}.mdc"
+    assert not rule.exists(), f"{rule} still exists"
 
 
 @pytest.mark.parametrize("name", DROPPED)

@@ -170,7 +170,9 @@ What: `_bmad/custom/config.user.toml`, which v7's setup writes from the tracked 
 What: the render output v7's setup and its skills write under `_bmad/render/`, ignored in both trees. The v6 tree renders into the same folder when a v6 skill runs.
 
 1. Move the folder into the dated directory: `mv _bmad/render ~/pyforge-tier3-copies/<date>/displaced-render`.
+   <!-- governance-currency:ignore-start (the reverted v6 tree carries these two skills; the estate no longer does: steward Story 170.5) -->
 2. Run one v6 skill that renders, `bmad-build` or `bmad-build-auto` (v6's other skills render nothing), which renders afresh.
+   <!-- governance-currency:ignore-end -->
 3. Done when every file under `_bmad/render/` is newer than the revert.
 
 ### What is left under `.agents/skills/`, `.claude/skills/` and `.devin/skills/`
@@ -212,6 +214,8 @@ The way back is run before the merge, on a scratch branch, in real environments 
 
 <!-- trial-record:begin -- the lead session's trial of Story 165.9 fills this section -->
 
+<!-- governance-currency:ignore-start (the dated trial record names the skill it ran in the v6 and v7.2 trees) -->
+
 | What | Result |
 |---|---|
 | The tag's stand-in (the commit of `main` the trial merged into) | `d2eee843f3`, `origin/main` on 2026-12-18, tagged `pre-bmad-v7` in the trial's local bare origin and clone only |
@@ -227,5 +231,7 @@ The way back is run before the merge, on a scratch branch, in real environments 
 | The Skills CLI's state outside the repository | `list -g` before the reinstall: no global skills, no global lock to copy; nothing removed |
 | The eight loop homes | one scratch home: refreshed to the merge, exit 0; from the reverted tree 2 behind, fast-forwarded, exit 0; second run 0 behind |
 | B's re-pin | B's pin of A is `9e9f685482` (PR #1344), before the stand-in; never re-pinned, nothing to undo, nothing written to B |
+
+<!-- governance-currency:ignore-end -->
 
 <!-- trial-record:end -->

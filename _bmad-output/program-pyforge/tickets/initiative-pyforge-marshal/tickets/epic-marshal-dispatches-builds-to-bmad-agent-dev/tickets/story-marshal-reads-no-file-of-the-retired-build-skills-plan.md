@@ -21,8 +21,8 @@ and nothing of marshal's reads a file of the two skills.
 ## Tasks
 
 1. Write a test that holds the park's reason to both causes and to the release that un-parks; run it red.
-2. Name `bmad-build-auto` as retired, and `bmad-agent-dev` as the skill the un-parking release drives, in
-   `PARKED_REASON`.
+2. Name the second cause, a build skill the estate no longer carries, and `bmad-agent-dev` as the skill the
+   un-parking release drives, in `PARKED_REASON`.
 3. Point the flag-mandate tests at `_bmad/custom/bmad-agent-dev.toml`, the file that carries the builder
    mandate and the flag-mandate lens since steward Story 170.3.
 4. Drop the two skills' paths from the surfaces of `marshal-policy.toml` and from the tests that name them.
