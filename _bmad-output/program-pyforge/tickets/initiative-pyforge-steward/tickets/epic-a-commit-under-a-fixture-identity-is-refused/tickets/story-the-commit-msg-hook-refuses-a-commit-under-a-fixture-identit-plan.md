@@ -16,7 +16,7 @@ surface: ["scripts/commit_msg_hook.py", "tests/scripts/test_commit_msg_hook.py",
 ## Intent
 
 A test fixture's identity, `t` and `t@example.com`, sat in the clone's own `.git/config` from 2026-09-20 to
-2026-12-23 and authored more than ten thousand commits made in the clone, its worktrees and its loop homes.
+2026-12-23 and authored more than ten thousand commits.
 The path that wrote it closed the day it opened, and the stanza is gone. This Story adds the check that was
 missing: `git commit`, and a merge that makes a commit, refuse a commit under a fixture's identity, and the
 refusal says which configuration key gives the address, or that none does.

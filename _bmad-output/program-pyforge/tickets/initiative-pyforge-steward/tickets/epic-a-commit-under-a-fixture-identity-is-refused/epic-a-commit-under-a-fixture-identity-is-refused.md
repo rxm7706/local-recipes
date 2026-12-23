@@ -14,7 +14,7 @@ refined: true
 
 ## Description
 
-Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a fixture identity is refused". A test fixture's identity sat in the clone's own git config from 2026-09-20 until 2026-12-23, and more than ten thousand commits made in the clone, its worktrees and its loop homes carried it. The path that wrote it closed the day it opened; nothing read a commit's author, so nobody saw what it had left.
+Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a fixture identity is refused". A test fixture's identity sat in the clone's own git config from 2026-09-20 until 2026-12-23, and more than ten thousand commits carried it. The path that wrote it closed the day it opened; nothing read a commit's author, so nobody saw what it had left.
 
 ## Outcome
 
@@ -32,7 +32,7 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 ## Boundaries
 
 - Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it.
-- Not always seen by the hook: git runs a `commit-msg` hook when `git commit` makes a commit and when `git merge` makes a merge commit, unless `--no-verify` is given. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` can each make a commit without it, so a wrong identity is refused at the next `git commit` that runs its hooks, and may pass until then. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
+- Not always seen by the hook: git runs a `commit-msg` hook when `git commit` makes a commit and when `git merge` makes a merge commit, unless `--no-verify` is given. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` can each make a commit without it, so a wrong identity is refused at the next `git commit` that runs its hooks, and may pass until then. A clone with no hooks installed refuses nothing (installing them is STEWRD-CAP-154's). A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
 
 ## References
 
