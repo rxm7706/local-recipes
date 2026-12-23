@@ -64,7 +64,7 @@ def _rendered() -> dict[str, str]:
 class TestTheSessionKeepsNoEpicContextCache:
     def test_no_rendered_file_compiles_reads_or_refreshes_the_distill(self):
         rendered = _rendered()
-        assert "step-01-clarify-and-route.md" in rendered
+        assert "references/build.md" in rendered  # marshal Story 141.1: the file `bmad-agent-dev` builds from
         hits = {name: [word for word in _CACHE_WORDS if word in text] for name, text in rendered.items()}
         assert {name: words for name, words in hits.items() if words} == {}
 

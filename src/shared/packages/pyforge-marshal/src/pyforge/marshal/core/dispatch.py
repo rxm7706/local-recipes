@@ -341,7 +341,7 @@ def spec_text_at_ref(
 def relocated_spec_path(spec_path: Path, repo_root: Path, worktree: Path) -> Path:
     """Map a primary-tree spec onto the dispatch worktree copy.
 
-    Harness prompts must never receive ``repo_root`` paths: bmad-build-auto
+    Harness prompts must never receive ``repo_root`` paths: the build session
     writes status/baseline onto whatever path is named, and that leaked
     onto operator ``main`` (Story 42.5). Already-relocated paths are
     returned unchanged.

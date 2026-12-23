@@ -8,6 +8,11 @@ Restated for BMAD v7 (steward Story 164.2, green-fix g7): v7 removed `bmad-spec`
 Product Owner's persistent fact (`bmad-agent-po.toml`, `[agent]`), and `bmad-build` has lenses in place of
 `review_layers`, so the `flag-mandate` layer is one lens in each of `quick_lenses` and `thorough_lenses`
 (`docs/governance/bmad-override-dispositions.toml` records where each 6.x key went).
+
+Marshal Story 141.1 (MARSHL-CAP-313): a dispatch launches `bmad-agent-dev`, the skill BMAD v7.3.0 builds with, so
+its override carries the Builder's mandate too: the fact under `[agent]`, where v7.3.0 declares `persistent_facts`,
+and the `flag-mandate` check as one entry of `workflow.extra_review_lenses`. The two Build skills stay installed as
+deprecated aliases and keep their own tables.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ def _custom() -> Path:
 
 
 _BUILDER_SNIPPET = "Feature-flag governance (Builder)"
+_DEV_LENS_SNIPPET = "Feature-flag mandate:"
 _STORY96_SNIPPET = "Story spec frontmatter (Story 96.1)"
 _ARCHITECT_SNIPPET = "Feature-flag governance (Architect)"
 _TEA_SNIPPET = "Feature-flag governance (TEA)"
@@ -67,7 +73,7 @@ def _facts_contain(table: dict[str, Any], snippet: str) -> bool:
 
 
 def _validate_mandate_tables(
-    po: dict[str, Any], build: dict[str, Any], auto: dict[str, Any], tea: dict[str, Any]
+    po: dict[str, Any], build: dict[str, Any], auto: dict[str, Any], tea: dict[str, Any], dev: dict[str, Any]
 ) -> None:
     assert "agent" in po and _facts_contain(po["agent"], _ARCHITECT_SNIPPET)
     assert "workflow" not in po or not _facts_contain(po.get("workflow", {}), _ARCHITECT_SNIPPET)
@@ -80,6 +86,12 @@ def _validate_mandate_tables(
     assert "workflow" in auto and _facts_contain(auto["workflow"], _BUILDER_SNIPPET)
     assert "agent" in tea and _facts_contain(tea["agent"], _TEA_SNIPPET)
     assert "workflow" not in tea or not _facts_contain(tea.get("workflow", {}), _TEA_SNIPPET)
+    assert "agent" in dev and _facts_contain(dev["agent"], _BUILDER_SNIPPET), "bmad-agent-dev.toml [agent] facts"
+    assert not _facts_contain(dev.get("workflow", {}), _BUILDER_SNIPPET)
+    dev_lenses = dev.get("workflow", {}).get("extra_review_lenses")
+    assert isinstance(dev_lenses, list) and any(
+        isinstance(lens, str) and lens.startswith(_DEV_LENS_SNIPPET) for lens in dev_lenses
+    ), "bmad-agent-dev.toml must carry the flag-mandate check in workflow.extra_review_lenses"
 
 
 def _validate_no_config_collision(*override_paths: Path, config_path: Path) -> None:
@@ -104,9 +116,10 @@ def test_flag_mandates_sit_under_declared_tables_and_do_not_collide_with_config(
     build_path = _custom() / "bmad-build.toml"
     auto_path = _custom() / "bmad-build-auto.toml"
     tea_path = _custom() / "bmad-tea.toml"
+    dev_path = _custom() / "bmad-agent-dev.toml"
     config_path = _custom() / "config.toml"
 
-    for path in (po_path, build_path, auto_path, tea_path, config_path):
+    for path in (po_path, build_path, auto_path, tea_path, dev_path, config_path):
         assert path.is_file(), f"missing override layer: {path}"
 
     _validate_mandate_tables(
@@ -114,8 +127,9 @@ def test_flag_mandates_sit_under_declared_tables_and_do_not_collide_with_config(
         _load(build_path),
         _load(auto_path),
         _load(tea_path),
+        _load(dev_path),
     )
-    _validate_no_config_collision(po_path, build_path, auto_path, tea_path, config_path=config_path)
+    _validate_no_config_collision(po_path, build_path, auto_path, tea_path, dev_path, config_path=config_path)
 
 
 def test_builder_mandate_under_agent_in_bmad_build_fails_validation() -> None:
@@ -131,6 +145,7 @@ def test_builder_mandate_under_agent_in_bmad_build_fails_validation() -> None:
             mutated,
             _load(_custom() / "bmad-build-auto.toml"),
             _load(_custom() / "bmad-tea.toml"),
+            _load(_custom() / "bmad-agent-dev.toml"),
         )
 
 
@@ -145,6 +160,7 @@ def test_a_build_lens_set_without_the_flag_mandate_lens_fails_validation(lens_se
             {**build, "workflow": workflow},
             _load(_custom() / "bmad-build-auto.toml"),
             _load(_custom() / "bmad-tea.toml"),
+            _load(_custom() / "bmad-agent-dev.toml"),
         )
 
 
@@ -157,4 +173,34 @@ def test_the_architect_mandate_under_workflow_in_the_product_owner_override_fail
             _load(_custom() / "bmad-build.toml"),
             _load(_custom() / "bmad-build-auto.toml"),
             _load(_custom() / "bmad-tea.toml"),
+            _load(_custom() / "bmad-agent-dev.toml"),
+        )
+
+
+def test_the_builder_mandate_under_workflow_in_the_developer_override_fails_validation() -> None:
+    """`bmad-agent-dev` declares `persistent_facts` under `[agent]`: the same fact under `[workflow]` reaches no
+    session, so the validation refuses it."""
+    dev = _load(_custom() / "bmad-agent-dev.toml")
+    agent = dict(dev["agent"])
+    moved = {**dev, "agent": agent, "workflow": {**dev["workflow"], "persistent_facts": agent.pop("persistent_facts")}}
+    with pytest.raises(AssertionError, match="agent"):
+        _validate_mandate_tables(
+            _load(_custom() / "bmad-agent-po.toml"),
+            _load(_custom() / "bmad-build.toml"),
+            _load(_custom() / "bmad-build-auto.toml"),
+            _load(_custom() / "bmad-tea.toml"),
+            moved,
+        )
+
+
+def test_a_developer_override_without_the_flag_mandate_check_fails_validation() -> None:
+    dev = _load(_custom() / "bmad-agent-dev.toml")
+    lenses = [lens for lens in dev["workflow"]["extra_review_lenses"] if not lens.startswith(_DEV_LENS_SNIPPET)]
+    with pytest.raises(AssertionError, match="extra_review_lenses"):
+        _validate_mandate_tables(
+            _load(_custom() / "bmad-agent-po.toml"),
+            _load(_custom() / "bmad-build.toml"),
+            _load(_custom() / "bmad-build-auto.toml"),
+            _load(_custom() / "bmad-tea.toml"),
+            {**dev, "workflow": {**dev["workflow"], "extra_review_lenses": lenses}},
         )

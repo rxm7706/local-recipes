@@ -17,7 +17,7 @@ that a session reads ONE current picture of the BMAD Method this repo runs on:
   the marshal harness range  `HARNESS_VERSION_RANGE_TEXT` in `harness_bmadloop.py`, read as text
   the release cadence        the numbered step titles in `release-cadence.md`
 
-A module's record reads as bmad-method 7.2.1 reads it: its `skills` key is optional, and a
+A module's record reads as bmad-method 7.3.0 reads it: its `skills` key is optional, and a
 record with no `skills` key is a module whose one skill is the folder that holds the record
 (upstream's `member_names`). A record folder that is not one of its module's skills is the
 module's record, never a skill. A record that names no version, or a `skills` key that is not
@@ -460,7 +460,7 @@ def read_records(root: Path, folders: list[str]) -> dict[str, dict[str, object]]
 
 
 def read_installed(records: dict[str, dict[str, object]], lock: dict[str, LockEntry]) -> tuple[list[Module], list[str]]:
-    """Each record with a `[bmod]` table, read as bmad-method 7.2.1 reads it; and the records it sets aside.
+    """Each record with a `[bmod]` table, read as bmad-method 7.3.0 reads it; and the records it sets aside.
 
     `code` and `version` are required; `skills` is optional, and with no `skills` key a record
     that also holds `[skill]` is a module whose one skill is its own folder (`member_names`).
@@ -946,7 +946,7 @@ def _render_installed(estate: Estate, add: Callable[[str], None]) -> None:
     add("")
     add("A record with no `skills` key is a module whose one skill is the folder that holds the record, and a")
     add("record folder that is not one of its module's skills is the module's record, never a skill (as")
-    add("bmad-method 7.2.1 reads a record).")
+    add("bmad-method 7.3.0 reads a record).")
     add("")
     add("| Module | Version | Record | Lock ref | Update source | Skills |")
     add("|---|---|---|---|---|---|")

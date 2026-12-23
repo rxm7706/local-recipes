@@ -2069,3 +2069,25 @@ Owner `spec-pyforge-scribe`.
 The 2026-12-22 seed named seven field guides. The tag page at https://blog.bmadcode.com/tag/field-guide/ also lists Field Guide 08, "Inside BMad V7's Facilitation Engine and Skill Reduction", dated 2026-12-08. The index at `docs/reference/bmad-v7-field-guides.md` carries that eighth guide. Canonical docs still win.
 
 Owner `spec-pyforge-scribe`.
+
+## 2026-12-22 — The BMAD knowledge pack reads v7.3.0 once it is installed
+
+BMAD v7.3.0 was released on the day Story 47.1 landed a card that names 7.2.1, and the operator ruled the full move (the steward Dream, this date). SCRIBE-CAP-44 asks for a current card, so no new capability is needed: Story 47.2 updates the operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files that name the build skill, after steward Story 170.2 installs v7.3.0. The card says `bmad-agent-dev` builds, that `bmad-build` and `bmad-build-auto` are deprecated and still run, and that `bmad-distill` replaces `bmad-ingest`.
+
+Owner `spec-pyforge-scribe` (Epic 47; SCRIBE-CAP-44).
+
+## 2026-12-23 — Live BMAD surfaces read only 7.3.0
+
+The operator wrote (2026-12-23): "yes we want all surfaces to be only bmad 7.3, no legacy code, docs, knowledge, surface or skills".
+
+Story 47.2 moved the card, boot how-to and instruction front door. Live how-tos, instruction notes, the knowledge snapshot's session path, and the local `bmad-method` recipe still name 7.2.1 or the deprecated build aliases as the path to take.
+
+So:
+
+- **Live docs and knowledge name BMAD 7.3.0 and `bmad-agent-dev`.** A how-to, instruction note, flag-block page or knowledge snapshot session path does not send a reader to `bmad-build`, `bmad-build-auto`, `bmad-spec` or 7.2.1 as the current line (SCRIBE-CAP-44).
+- **The local `bmad-method` recipe names 7.3.0.** `recipes/bmad-method/recipe.yaml` matches the lock.
+- **Installer-owned 7.3.0 aliases stay in the lock.** v7.3.0 still ships `bmad-build` and `bmad-build-auto`. `skill-lock-check` holds those folders. Live surfaces do not invoke them.
+
+Out of scope: rewriting dated Dream and memlog history; deleting installer-owned 7.3.0 skill folders the lock requires.
+
+Owner `spec-pyforge-scribe` (Epic 47, Story 47.3; SCRIBE-CAP-44).

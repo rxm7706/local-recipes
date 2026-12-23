@@ -1,0 +1,13 @@
+# The entries of Epic 87, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the specification linter runs from Doctor's package"
+description = "The v7.2.1 linter moves into `pyforge.doctor` under its upstream licence; the `spec-lint` source reads that copy, and the tickets that name the old path name the new one."
+verify = "on a tree with no spec_lint.py under _bmad/ the spec-lint source measures every initiative; a planted vague qualifier fails; ticket-trace exits 0; both doctor suites exit 0"
+covers = ["DOCTOR-CAP-114", "DOCTOR-REQ-43"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

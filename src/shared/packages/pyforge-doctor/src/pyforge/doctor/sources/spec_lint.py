@@ -1,9 +1,10 @@
-"""Doctor Stories 83.11 and 84.4 (DOCTOR-CAP-106, DOCTOR-CAP-107): v7's specification linter, relayed for each
-initiative as one finding with every finding counted, and a FAIL when there is any.
+"""Doctor Stories 83.11, 84.4 and 87.1 (DOCTOR-CAP-106, DOCTOR-CAP-107, DOCTOR-CAP-114): BMAD's specification
+linter, relayed for each initiative as one finding with every finding counted, and a FAIL when there is any.
 
-v7 ships ``spec_lint.py``, an advisory linter of EARS patterns and ASD-STE100 prose in specifications and tickets. This
-source runs **Doctor's own checkout copy** of it (``store.checkout_spec_lint_script``, beside the ticket tree's
-script), never the judged tree's (Charter §5), through ``cli_bridge.run_argv`` (AD-5, AD-12), once for each initiative
+BMAD v7 shipped ``spec_lint.py``, an advisory linter of EARS patterns and ASD-STE100 prose in specifications and
+tickets, up to v7.2.1; v7.3.0 ships none. This source runs **the copy Doctor's own package carries**
+(``store.packaged_spec_lint_script``, ``pyforge/doctor/bmad_spec_lint/``: v7.2.1's, byte for byte), never the BMAD
+install's and never the judged tree's (Charter §5), through ``cli_bridge.run_argv`` (AD-5, AD-12), once for each initiative
 the store adapter lists (the nine), over the ticket files ``store.lint_tickets`` hands: the initiative ticket and every
 epic and story ticket under it, whatever its status. It never passes ``--fail-on-findings`` and filters no ticket by
 status: the linter itself skips a file whose status, or whose plan's, is ``done`` or ``dropped``, and lists it under
@@ -15,7 +16,7 @@ For each initiative: one FAIL ``spec-lint-findings`` whose message leads with th
 rule, with the count by file and the first 20 findings in its evidence; an initiative with none is one ``spec-lint``
 OK row. Doctor adds no rule and drops no finding of a file it passes, and the FAIL is Doctor's finding: the source
 still never passes the linter ``--fail-on-findings``, so the linter's own exit code is not the gate. A linter that is not
-in Doctor's checkout, a run that exits other than 0 and output that is not a report are ``spec-lint-unavailable`` with
+in Doctor's package, a run that exits other than 0 and output that is not a report are ``spec-lint-unavailable`` with
 ``unevaluable: true`` (AD-15), and an initiative the store adapter cannot list is ``spec-lint-unevaluable``; each is a
 WARN, and a FAIL with ``unevaluable_fails`` (``--fail-unevaluable``, the blocking Detectors step's option).
 
@@ -56,7 +57,7 @@ _CHECK_UNAVAILABLE = "spec-lint-unavailable"
 
 
 def gather(target: Path, *, unevaluable_fails: bool = False) -> tuple[Finding, ...]:
-    """Run Doctor's checkout copy of v7's linter over each initiative's ticket files and relay its findings: one FAIL
+    """Run the linter Doctor's package carries over each initiative's ticket files and relay its findings: one FAIL
     for each initiative with a finding, one OK row for each without.
 
     With ``unevaluable_fails`` (``--fail-unevaluable``, which the blocking Detectors step passes; doctor Story 84.4) each
@@ -81,9 +82,9 @@ def _gather(target: Path) -> tuple[Finding, ...]:
     except store.StoreUnavailable as exc:
         return (store.unevaluable(Source.SPEC_LINT, str(exc)),)
     try:
-        script = store.checkout_spec_lint_script()
+        script = store.packaged_spec_lint_script()
     except FileNotFoundError as exc:
-        return (_unavailable(None, f"the linter is not in Doctor's checkout ({exc})"),)
+        return (_unavailable(None, f"the linter is not in Doctor's package ({exc})"),)
 
     findings: list[Finding] = []
     for name in names:

@@ -400,11 +400,11 @@ def test_referenced_pins_match_the_live_environment_exactly(manifest):
     catches.
     """
     expected = {
-        "bmad-method": ">=7.2.1,<8",
+        "bmad-method": ">=7.3.0,<8",
         "bmad-loop": ">=0.11.0",
         "copier": ">=9.17,<10",
         "tmux": ">=3.7b_",
-        "bmad-installed-skills": ">=7.2.1,<8",
+        "bmad-installed-skills": ">=7.3.0,<8",
         "pixi": ">=0.76.1",
         "bmad-method-test-architecture-enterprise": ">=1.23.2",
         "bmad-skill-forge": ">=6.11.0",

@@ -11,7 +11,7 @@ sources:
   - src/platform/deploy/charts/platform/templates
   - AGENTS.md
   - .agents/skills/bmad-agent-po/SKILL.md
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # PyForge Estate Overview

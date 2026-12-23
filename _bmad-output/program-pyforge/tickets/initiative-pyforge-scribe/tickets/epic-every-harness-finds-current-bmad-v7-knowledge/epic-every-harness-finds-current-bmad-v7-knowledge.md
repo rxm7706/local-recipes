@@ -22,16 +22,16 @@ A session on any named harness can load the BMAD v7 operating card and boot how-
 
 ## Requirements
 
-- SCRIBE-CAP-44: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to.
-- SCRIBE-REQ-27 (FR-60): Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to ← SCRIBE-CAP-44
+- SCRIBE-CAP-44: Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces.
+- SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
 
 ## Done when
 
-- Story 47.1 is done and SCRIBE-CAP-44 holds.
+- Stories 47.1 and 47.2 are done and SCRIBE-CAP-44 holds.
 
 ## Boundaries
 
-- Non-goal: reinstalling BMAD, bumping past 7.2.1, dumping the docs site, adding a retrieval vendor.
+- Non-goal: installing or upgrading BMAD (steward's Epic 170 does), dumping the docs site, adding a retrieval vendor.
 
 ## References
 

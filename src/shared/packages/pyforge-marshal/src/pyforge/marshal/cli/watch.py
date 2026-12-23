@@ -42,6 +42,9 @@ _MRS_WATCH_002 = "MRS-WATCH-002"
 _MRS_WATCH_003 = "MRS-WATCH-003"
 _MRS_WATCH_004 = "MRS-WATCH-004"
 
+#: The ``pattern`` value of a one-story dispatch run: the skill the dispatch launches. It was ``bmad-build-auto``
+#: until marshal Story 141.1 (MARSHL-CAP-313); a loop run's is ``bmad-loop``.
+_DISPATCH_PATTERN = "bmad-agent-dev"
 _LIVE_STATUSES = frozenset({"running", "paused"})
 _ACTIVE_PHASES = frozenset({"dev-running", "review-running"})
 _DONE_PHASES = frozenset({"done", "completed", "landed"})
@@ -407,7 +410,7 @@ def _snapshot_dispatch(
     verdict = home.get("dispatch_completion_verdict")
     finished = _dispatch_verdict_is_terminal(verdict)
     return {
-        "pattern": "bmad-build-auto",
+        "pattern": _DISPATCH_PATTERN,
         "slug": slug,
         "run_id": run_id,
         "status": "finished" if finished else str(home.get("state") or "unknown"),
@@ -475,7 +478,7 @@ def _delta_lines(prev: Mapping[str, Any] | None, curr: Mapping[str, Any]) -> lis
         lines.append(f"origin/loop SHA {prev.get('loop_sha')} -> {curr.get('loop_sha')}")
     if prev.get("prs") != curr.get("prs"):
         lines.append("PR list changed")
-    if curr.get("pattern") == "bmad-build-auto":
+    if curr.get("pattern") == _DISPATCH_PATTERN:
         for field in ("dispatch_completion_verdict", "dispatch_verification_verdict"):
             if prev.get(field) != curr.get(field):
                 lines.append(f"{field} {prev.get(field)} -> {curr.get(field)}")
@@ -483,7 +486,7 @@ def _delta_lines(prev: Mapping[str, Any] | None, curr: Mapping[str, Any]) -> lis
 
 
 def _session_completions(curr: Mapping[str, Any], rows: Sequence[Mapping[str, Any]]) -> list[str]:
-    if curr.get("pattern") == "bmad-build-auto":
+    if curr.get("pattern") == _DISPATCH_PATTERN:
         verdict = curr.get("dispatch_completion_verdict")
         story = curr.get("current_story")
         # Story 51.13 (CAP-260): the same enum predicate as `_snapshot_dispatch`
@@ -495,7 +498,7 @@ def _session_completions(curr: Mapping[str, Any], rows: Sequence[Mapping[str, An
 
 
 def _currently_running(curr: Mapping[str, Any], rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    if curr.get("pattern") == "bmad-build-auto":
+    if curr.get("pattern") == _DISPATCH_PATTERN:
         return {
             "story": curr.get("current_story"),
             "phase": curr.get("status"),
@@ -517,8 +520,8 @@ def _up_next(
     rows: Sequence[Mapping[str, Any]],
     queue: Sequence[str],
 ) -> list[str]:
-    if curr.get("pattern") == "bmad-build-auto":
-        return ["bmad-build-auto -- no further queue unless the operator names one"]
+    if curr.get("pattern") == _DISPATCH_PATTERN:
+        return [f"{_DISPATCH_PATTERN} -- no further queue unless the operator names one"]
     done = {r["key"] for r in rows if str(r.get("phase") or "") in _DONE_PHASES}
     active = {r["key"] for r in rows if str(r.get("phase") or "") in _ACTIVE_PHASES}
     remaining = [key for key in queue if key not in done and key not in active]
@@ -935,7 +938,7 @@ def _gather_station(
                 ports.dispatch_last_fact(slug, raw_dispatch_id) if ports.dispatch_last_fact is not None else None
             )
             if _dispatch_outranks_loop(loop_last_fact=loop_last, dispatch_last_fact=dispatch_last):
-                pattern = "bmad-build-auto"
+                pattern = _DISPATCH_PATTERN
                 resolved = raw_dispatch_id
                 last_fact_at = dispatch_last
                 if str(live.get("status") or "") == "paused":
@@ -948,7 +951,7 @@ def _gather_station(
     else:
         dispatch_id = home.get("dispatch_run_id") if home else None
         if isinstance(dispatch_id, str) and dispatch_id:
-            pattern = "bmad-build-auto"
+            pattern = _DISPATCH_PATTERN
             resolved = dispatch_id
         else:
             findings.append(

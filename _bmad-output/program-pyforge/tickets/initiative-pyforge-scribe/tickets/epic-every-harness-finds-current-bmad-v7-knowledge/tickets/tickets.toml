@@ -11,3 +11,27 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the knowledge pack reads BMAD v7.3.0"
+description = "The operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files name BMAD v7.3.0 and `bmad-agent-dev`. Builds after steward Story 170.2."
+verify = "the card names 7.3.0, bmad-agent-dev and bmad-distill; the instruction files name the live build skill; docs-currency-check and docs-map-hygiene-check exit 0; detectors-ci exits 0"
+covers = ["SCRIBE-CAP-44", "SCRIBE-REQ-27"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "live BMAD surfaces read only 7.3.0"
+description = "Live how-tos, instruction notes, the knowledge snapshot session path and the local bmad-method recipe name BMAD 7.3.0 and bmad-agent-dev. Deprecated 7.3.0 aliases stay installed because the lock requires them, and live surfaces do not invoke them."
+verify = "live how-tos and instruction notes name bmad-agent-dev; recipes/bmad-method/recipe.yaml is 7.3.0; docs-currency-check and skill-lock-check exit 0"
+covers = ["SCRIBE-CAP-44", "SCRIBE-REQ-27"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true

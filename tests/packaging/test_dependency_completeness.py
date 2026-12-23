@@ -347,6 +347,9 @@ def _scan_imports(source_root: Path) -> tuple[dict[str, set[str]], dict[str, set
     """
     hard: dict[str, set[str]] = {}
     deferred: dict[str, set[str]] = {}
+    local_modules = {path.stem for path in source_root.rglob("*.py")} | {
+        path.name for path in source_root.rglob("*") if path.is_dir()
+    }
 
     for path in sorted(source_root.rglob("*.py")):
         if "__pycache__" in path.parts:
@@ -379,7 +382,11 @@ def _scan_imports(source_root: Path) -> tuple[dict[str, set[str]], dict[str, set
                     break
 
             for module in modules:
-                if module in sys.stdlib_module_names or module == NAMESPACE:
+                if (
+                    module in sys.stdlib_module_names
+                    or module == NAMESPACE
+                    or module in local_modules
+                ):
                     continue
                 bucket = deferred if is_deferred else hard
                 bucket.setdefault(module, set()).add(
@@ -563,6 +570,12 @@ def test_import_build_counts_as_the_python_build_engine():
 # --------------------------------------------------------------------------
 # 1. Completeness — the code's unconditional imports are all declared
 # --------------------------------------------------------------------------
+
+
+def test_a_sibling_module_import_is_not_a_third_party_dependency() -> None:
+    """Doctor Story 87.1: ``spec_lint.py`` imports the packaged ``frontmatter.py`` beside it."""
+    hard, _ = _scan_imports(PACKAGES_DIR / "pyforge-doctor" / "src")
+    assert "frontmatter" not in hard
 
 
 @pytest.mark.parametrize("package", PACKAGES)

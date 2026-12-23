@@ -23,7 +23,7 @@ class DispatchBlockKind(StrEnum):
 
 # Dispatch verification refusal gates (Story 83.10): after a session finished
 # its work, a refusal at independent verify must park or land-only — never a
-# fresh bmad-build-auto session or a Story 33.6 floor-raise.
+# fresh build session or a Story 33.6 floor-raise.
 _VERIFY_REFUSAL_GATES: frozenset[str] = frozenset(
     {
         "MRS-GATE-001",
@@ -125,7 +125,7 @@ def classify_dispatch_block(
     if failed_gate in _TERMINAL_FAILED_GATES:
         return DispatchBlockKind.TERMINAL
     # Story 83.10: a verify refusal after real git progress parks — never
-    # TRANSIENT (which would relaunch bmad-build-auto and feed floor-raise).
+    # TRANSIENT (which would relaunch the build session and feed floor-raise).
     if is_verify_refusal_gate(failed_gate) and changed_path_count > 0:
         return DispatchBlockKind.TERMINAL
     if failed_gate in _TRANSIENT_FAILED_GATES:

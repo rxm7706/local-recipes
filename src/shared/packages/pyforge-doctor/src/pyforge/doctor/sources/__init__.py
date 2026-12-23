@@ -627,7 +627,7 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         subject_station="fleet",
         owning_station="doctor",
     ),  # Story 83.11 (DOCTOR-CAP-106) -- sources/spec_lint.py.
-    # v7's spec_lint.py, from Doctor's checkout, over each initiative's ticket
+    # The spec_lint.py Doctor's package carries (Story 87.1), over each initiative's ticket
     # files; one FAIL per initiative with a finding (Story 84.4), counted by rule.
     # A detectors-ci row and a blocking step; not in ``doctor check``'s default
     # set.

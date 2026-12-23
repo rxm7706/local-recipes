@@ -1,0 +1,13 @@
+# The entries of Epic 141, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a dispatch launches bmad-agent-dev in auto mode"
+description = "The build harness launches `bmad-agent-dev` in auto mode for a ticket and for a story spec, and every live caller leads with the new skill id. Builds after steward Stories 170.2 and 170.3."
+verify = "the launch text names bmad-agent-dev and auto mode; a ticket whose status sits in a result file reads as built; no live caller outside history names bmad-build-auto; both marshal suites exit 0"
+covers = ["MARSHL-CAP-313", "MARSHL-REQ-266"]
+after = []
+hitl = false
+risk = "high"
+refine = true

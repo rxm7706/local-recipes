@@ -57,9 +57,10 @@ an initiative's folder is named in one place). A source that reads the ids a bra
 gets through ``requirements_in_text`` and ``breakdown_tables``, the grammar and the tables the file readers use.
 
 For a source that runs v7's own tools (doctor Story 83.11): ``lint_tickets``, the ticket files of an initiative a
-linter is handed, and ``checkout_tickets_script`` and ``checkout_spec_lint_script``, the copies of the ticket tree's
-script and of the linter beside it in the checkout Doctor itself lives in, found through the resolver. The judged tree
-supplies data, never code (Charter §5), so a source runs these and never the judged tree's copies.
+linter is handed, ``checkout_tickets_script``, the copy of the ticket tree's script in the checkout Doctor itself
+lives in, found through the resolver, and ``packaged_spec_lint_script``, the linter Doctor carries in its own package
+(doctor Story 87.1, DOCTOR-CAP-114). The judged tree supplies data, never code (Charter §5), so a source runs these
+and never the judged tree's copies.
 
 A store that cannot be read raises ``StoreUnavailable``: no program ``tickets/`` folder (a tree that is not
 converted), an initiative folder that is not there (one the program's ``tickets.toml`` lists among them), a
@@ -121,8 +122,10 @@ _TIER3_LEDGER = "deferred-work.md"
 _GUILD = "guild"
 #: A leaf ticket's ``type``; a file of another type that names a ``ticket`` is that ticket's plan.
 _LEAF_TYPES = frozenset({"story", "spike", "bug"})
-#: v7's specification linter, beside the ticket tree's script.
+#: The specification linter's file name.
 _SPEC_LINT = "spec_lint.py"
+#: The folder of Doctor's package that carries the linter and the module it imports (doctor Story 87.1).
+_SPEC_LINT_PACKAGE = "bmad_spec_lint"
 #: The level-two sections v7 reads requirement lines from (``tickets.py``'s ``SPEC_SECTIONS``).
 _REQUIREMENT_SECTIONS = frozenset({"requirements", "capabilities", "capabilities matrix"})
 #: A declared id, as ``tickets.py``'s ``DECLARED_ID_RE`` reads one (doctor Story 83.3 follows v7's tool): an upper-case
@@ -637,12 +640,13 @@ def checkout_tickets_script(start: Path | None = None) -> Path:
     raise FileNotFoundError(f"no ticket tree script in a checkout above {here}")
 
 
-def checkout_spec_lint_script(start: Path | None = None) -> Path:
-    """v7's specification linter, ``spec_lint.py``, beside the ticket tree's script of the checkout Doctor lives in
-    (doctor Story 83.11). Raises ``FileNotFoundError`` when either is not there."""
-    script = checkout_tickets_script(start).with_name(_SPEC_LINT)
+def packaged_spec_lint_script() -> Path:
+    """The specification linter Doctor carries, ``bmad_spec_lint/spec_lint.py`` in its own package (doctor Story 87.1,
+    DOCTOR-CAP-114): BMAD-METHOD v7.2.1's, the last release that ships one. It is never read from the BMAD install,
+    so a release that ships no linter leaves the gate judging. Raises ``FileNotFoundError`` when it is not there."""
+    script = Path(__file__).resolve().parents[1] / _SPEC_LINT_PACKAGE / _SPEC_LINT
     if not script.is_file():
-        raise FileNotFoundError(f"no {_SPEC_LINT} beside the ticket tree script: {script}")
+        raise FileNotFoundError(f"no {_SPEC_LINT} in Doctor's package: {script}")
     return script
 
 

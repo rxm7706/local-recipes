@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/deck_facts.py
-verified: 2026-12-21
+verified: 2026-12-23
 ---
 
 # Driving a PyForge station backlog forward
@@ -35,11 +35,10 @@ Three options, picked by story size and blast radius. Whichever you pick, the me
 
 | Mechanism | Use when |
 |---|---|
-| `bmad-build` (quick-dev) | One hand-picked, low-risk story. No external side effects, nothing you'd regret if it landed wrong. |
-| `bmad-build-auto` | One story with real external blast radius: pushes to a live third-party system, opens PRs against production content, touches something you can't easily undo. Its mandatory adversarial review earns its overhead here. |
+| `bmad-agent-dev` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
 | `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. |
 
-Defaulting to `bmad-build-auto` for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
+Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
 ## How do I dispatch a story safely?
 

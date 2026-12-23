@@ -64,7 +64,12 @@ markers = [
 [tool.ruff]
 target-version = "py314"
 line-length = 120
-extend-exclude = ["*/migrations/*.py"]
+extend-exclude = [
+    "*/migrations/*.py",
+    # BMAD-METHOD v7.2.1's linter, carried byte for byte (doctor Story 87.1): a formatter must never touch it.
+    "*/bmad_spec_lint/spec_lint.py",
+    "*/bmad_spec_lint/frontmatter.py",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
@@ -94,6 +99,11 @@ disable_error_code = ["import-untyped"]
 [[tool.mypy.overrides]]
 module = "pyforge.doctor.__main__"
 disable_error_code = ["arg-type", "union-attr"]
+
+# BMAD-METHOD v7.2.1's linter, carried byte for byte (doctor Story 87.1): the one code upstream's file trips.
+[[tool.mypy.overrides]]
+module = "pyforge.doctor.bmad_spec_lint.spec_lint"
+disable_error_code = ["union-attr"]
 
 [[tool.mypy.overrides]]
 module = "pyforge.doctor.checks.env_hygiene"

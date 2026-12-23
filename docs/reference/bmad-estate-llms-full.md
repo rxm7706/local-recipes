@@ -11,15 +11,15 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-21. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2026-12-23. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
-<!-- bmad-estate-digest: installed=872149498e29 -->
-<!-- bmad-estate-digest: skills=897f001e021f -->
-<!-- bmad-estate-digest: phases=377049a10430 -->
-<!-- bmad-estate-digest: suite=f1323730462b -->
-<!-- bmad-estate-digest: pins=49341f8ce1e7 -->
+<!-- bmad-estate-digest: installed=b27a98f0cf8d -->
+<!-- bmad-estate-digest: skills=1fb23d5354f6 -->
+<!-- bmad-estate-digest: phases=fead597bc8de -->
+<!-- bmad-estate-digest: suite=70aed2af0a0f -->
+<!-- bmad-estate-digest: pins=13bd0dbea0fc -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
 
@@ -33,16 +33,16 @@ Source: `skills-lock.json` (each locked skill's source, ref and content hash),
 
 A record with no `skills` key is a module whose one skill is the folder that holds the record, and a
 record folder that is not one of its module's skills is the module's record, never a skill (as
-bmad-method 7.2.1 reads a record).
+bmad-method 7.3.0 reads a record).
 
 | Module | Version | Record | Lock ref | Update source | Skills |
 |---|---|---|---|---|---|
-| `core-tools` | 7.2.1 | `bmod-core-tools` | `v7.2.1` | github:bmad-code-org/BMAD-METHOD/skills/core-tools | 11 |
-| `creative` | 7.2.1 | `bmad-creative-agent-director` | `v7.2.1` | github:bmad-code-org/BMAD-METHOD/skills/creative | 1 (the record's own folder) |
-| `founder` | 7.2.1 | `bmad-founder-agent-advisor` | `v7.2.1` | github:bmad-code-org/BMAD-METHOD/skills/founder | 1 (the record's own folder) |
-| `method` | 7.2.1 | `bmod-method` | `v7.2.1` | github:bmad-code-org/BMAD-METHOD/skills/method | 13 |
+| `core-tools` | 7.3.0 | `bmod-core-tools` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/core-tools | 11 |
+| `creative` | 7.3.0 | `bmad-creative-agent-director` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/creative | 1 (the record's own folder) |
+| `founder` | 7.3.0 | `bmad-founder-agent-advisor` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/founder | 1 (the record's own folder) |
+| `method` | 7.3.0 | `bmod-method` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/method | 12 |
 | `tea` | 4.10.3 | `bmod-tea` | `v4.10.3` | github:bmad-code-org/bmad-method-test-architecture-enterprise/skills | 9 |
-| `toolsmith` | 7.2.1 | `bmod-toolsmith` | `v7.2.1` | github:bmad-code-org/BMAD-METHOD/skills/toolsmith | 2 |
+| `toolsmith` | 7.3.0 | `bmod-toolsmith` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/toolsmith | 2 |
 
 | Locked source, with no module record | Ref | Skills |
 |---|---|---|
@@ -57,56 +57,55 @@ In the lock, not in the tree: none.
 Source: every git-listed, not-ignored `.agents/skills/*/SKILL.md` (frontmatter `description`), the one
 real tree; each skill's own `bmod.toml` names its module; `skills-lock.json` gives a
 locked skill its ref and content hash; `_bmad/_config/skf-manifest.yaml` names Skill Forge's.
-116 skills, each listed once.
+115 skills, each listed once.
 
 A skill `skills-lock.json` does not hold has no ref: Skill Forge's are laid from its conda
 package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
 
-### Module `core-tools` 7.2.1 (11)
+### Module `core-tools` 7.3.0 (11)
 
 | Skill | From | Ref | Hash | Description |
 |---|---|---|---|---|
-| `bmad` | the `skills` list | `v7.2.1` | `ae796a8d061a` | BMad advisor, router, and installation manager across all installed modules. Use when the user addresses BMad directly ("hey bmad", "/bmad", "bmad, ...", "ask bmad", "use bmad help") — always load this skill first — or a |
-| `bmad-advanced-elicitation` | the `skills` list | `v7.2.1` | `e75f83b4f285` | Pushes a draft off its first answer with critique methods and proposes one revision. Use when the user or another skill names bmad-advanced-elicitation, or the user says "advanced elicitation". Not for a critique or a na |
-| `bmad-brainstorming` | the `skills` list | `v7.2.1` | `6ae119b471d6` | Facilitate a brainstorming session using diverse creative techniques. Use when the user says 'help me brainstorm' or 'help me ideate' |
-| `bmad-customize` | the `skills` list | `v7.2.1` | `75ae70d07bd9` | Authors and edits customization overrides, cross-skill rules, central and module settings, and facilitation templates under _bmad/custom/. Use when the user asks to customize bmad, override a skill, apply a cross-skill r |
-| `bmad-deep-recon` | the `skills` list | `v7.2.1` | `14012ca91fa8` | Decision-grade research on a topic or this repository. Use when the user says "deep recon", "research this", "draft a research prompt", "process this research report", "market research", "domain research", "technical res |
-| `bmad-facilitate` | the `skills` list | `v7.2.1` | `0d171fdb0adf` | Adaptive coaching engine for creating, updating, or validating structured deliverables and visual artifacts from facilitation templates. Use when invoked by skill name only |
-| `bmad-forge-idea` | the `skills` list | `v7.2.1` | `14daaf171077` | Test a half-formed idea in a questioning conversation, with different personas probing its weak points, until the user can act on it or drop it with confidence. Leaves a short record of what survived, which planning skil |
-| `bmad-ingest` | the `skills` list | `v7.2.1` | `2face23d004d` | Turns a transcript, thread, voice memo or long document into a cited note agents can act on. Use when the user says "ingest this", "process this transcript", "make notes from this thread or recording" or "what came out o |
-| `bmad-party-mode` | the `skills` list | `v7.2.1` | `4d28c9f4c06b` | Orchestrates lively group discussions between installed BMAD agents or custom personas, and helps author custom parties. Use when the user requests party mode, a roundtable, or multiple agent perspectives — or wants to c |
-| `bmad-review` | the `skills` list | `v7.2.1` | `18d2c865c140` | Runs one or more installed review lenses — adversarial critique, edge cases, verification gaps, structure, prose — and reports triaged findings. Use when, and only when, the user asks you to review a diff, a pull request |
-| `bmad-shard-pro` | the `skills` list | `v7.2.1` | `ec9c724b4a58` | Makes long documents easy for agents to navigate. Use when the user says "shard this document", "this file is too long for agents", "turn this document into a wiki", "add a table of contents so agents can find things", o |
+| `bmad` | the `skills` list | `v7.3.0` | `cd84d5cb7409` | Advises on BMad skills and manages installations. Use when the user addresses BMad directly ("hey bmad", "/bmad", "bmad, ...", "ask bmad", "use bmad help") — use this skill alone for advice, even when comparing named ski |
+| `bmad-advanced-elicitation` | the `skills` list | `v7.3.0` | `e3613f3370fa` | Reconsiders an answer, decision or draft. Use when the user or a calling skill explicitly requests "advanced elicitation", "bmad-advanced-elicitation" or the command "AE" (including "AE direct", "AE show me" and "AE 3"), |
+| `bmad-brainstorming` | the `skills` list | `v7.3.0` | `6261fd580648` | Facilitates human-led brainstorming sessions using creative prompts and techniques. Use when the user says "help me brainstorm", "help me ideate", "brainstorm with me", or asks to generate and explore ideas on a topic. N |
+| `bmad-customize` | the `skills` list | `v7.3.0` | `c7b2e0adc201` | Authors and edits customization overrides, cross-skill rules, central and module settings, and facilitation templates under _bmad/custom/. Use when the user asks to customize bmad, override a skill, migrate overrides fro |
+| `bmad-deep-recon` | the `skills` list | `v7.3.0` | `1cffd4cf8a5d` | Investigates factual questions and cites the evidence. Use when the user says "deep recon", "research this codebase", "trace the Git history", "what touches this code", "investigate a book or PDF", "analyze data across C |
+| `bmad-distill` | the `skills` list | `v7.3.0` | `e100c4ae82d5` | Condenses whole sources and collections into cited notes. Use when the user says "distill this", "ingest this transcript", "what came out of this meeting", "make notes from this thread or memo", "summarize this report en |
+| `bmad-facilitate` | the `skills` list | `v7.3.0` | `8a2a64aed24c` | Adaptive coaching engine for creating, updating, or validating structured deliverables and visual artifacts from facilitation templates. Use when invoked by skill name only |
+| `bmad-forge-idea` | the `skills` list | `v7.3.0` | `3901fb3ae8d9` | Test a half-formed idea in a questioning conversation, with different personas probing its weak points, until the user can act on it or drop it with confidence. Leaves a short record of what survived, which planning skil |
+| `bmad-party-mode` | the `skills` list | `v7.3.0` | `6598afd893c1` | Orchestrates lively group discussions between installed BMAD agents or custom personas, and helps author custom parties. Use when the user requests party mode, a roundtable, or multiple agent perspectives — or wants to c |
+| `bmad-review` | the `skills` list | `v7.3.0` | `72f384c54d6a` | Runs one or more installed review lenses — adversarial critique, edge cases, verification gaps, structure, prose — and reports triaged findings. Use when, and only when, the user asks you to review a diff, a pull request |
+| `bmad-shard-pro` | the `skills` list | `v7.3.0` | `ef2883e88865` | Makes long documents easy for agents to navigate. Use when the user says "shard this document", "this file is too long for agents", "turn this document into a wiki", "add a table of contents so agents can find things", o |
 
-### Module `creative` 7.2.1 (1)
-
-| Skill | From | Ref | Hash | Description |
-|---|---|---|---|---|
-| `bmad-creative-agent-director` | the record's own folder | `v7.2.1` | `7b7636fc1c5d` | Clio, the Creative Director. Use when the user asks for Clio or the creative director, or wants help with creative work and thinking: turn a braindump, raw notes, or a life story into a talk, essay, or script in their ow |
-
-### Module `founder` 7.2.1 (1)
+### Module `creative` 7.3.0 (1)
 
 | Skill | From | Ref | Hash | Description |
 |---|---|---|---|---|
-| `bmad-founder-agent-advisor` | the record's own folder | `v7.2.1` | `ade80402a2a1` | Nadia, the Founder Advisor. Use when the user asks for Nadia, the founder advisor, the startup advisor or the advisor, or wants help with the business side of a startup: runway, pricing, unit economics or a cap table; a |
+| `bmad-creative-agent-director` | the record's own folder | `v7.3.0` | `ee28196ce399` | Clio, the Creative Director. Use when the user asks for Clio or the creative director, or wants help with creative work and thinking: turn a braindump, raw notes, or a life story into a talk, essay, or script in their ow |
 
-### Module `method` 7.2.1 (13)
+### Module `founder` 7.3.0 (1)
 
 | Skill | From | Ref | Hash | Description |
 |---|---|---|---|---|
-| `bmad-agent-analyst` | the `skills` list | `v7.2.1` | `c6da209ef970` | Mary, the Business Analyst. Use when the user asks for Mary, the analyst or the business analyst, wants market or competitive research, needs help analyzing or working through an analysis, or wants a business or strategy |
-| `bmad-agent-architect` | the `skills` list | `v7.2.1` | `2534c6c547cc` | Winston, the System Architect. Use when the user asks for Winston or the architect, or wants architecture coaching or a technical architecture, architecture spine, enterprise architecture, epic tech design, solution desi |
-| `bmad-agent-dev` | the `skills` list | `v7.2.1` | `7adafa39df6e` | Amelia, the developer: gets a change built, reviewed and accepted with the development skills. Use when the user asks for Amelia, the developer or the dev agent, or says 'how should I build this', 'how much review does t |
-| `bmad-agent-pm` | the `skills` list | `v7.2.1` | `c81025404d09` | John, the Product Manager. Use when the user asks for John, the PM or the product manager, or wants product coaching, a PRD, requirements, a pitch, a prototype plan, or a launch plan created, updated, or reviewed. |
-| `bmad-agent-po` | the `skills` list | `v7.2.1` | `a665bc46c9c4` | Sofia, the Product Owner: turns any input (an idea, brief, PRD, transcript, notes) into a program, initiative, or epic ticket, slices programs into initiatives, initiatives into epics, and epics into stories, writes and |
-| `bmad-agent-ux-designer` | the `skills` list | `v7.2.1` | `649d722baf5e` | Sally, the UX Designer. Use when the user asks for Sally or the UX designer, wants to start UX-first with user psychology trigger mapping, build a corporate brand identity, logo kit, or DESIGN.md/EXPERIENCE.md system, ex |
-| `bmad-build` | the `skills` list | `v7.2.1` | `6bf001b034cc` | Implements a story, feature, or bug fix end to end: plan, code, review, verify. Use when the user hands one over and leaves the edits to you; a bare ticket id or link counts. Skip obvious, low-risk mechanical maintenance |
-| `bmad-build-auto` | the `skills` list | `v7.2.1` | `aa737aa90f21` | Implements one story, feature, or bug fix end to end without human interaction: plan, code, review, verify, report status. Use when invoked by name, usually by an orchestrator |
-| `bmad-code-review` | the `skills` list | `v7.2.1` | `c625bd0cbdd2` | Review code changes with several independent reviewers in parallel, then triage and present the findings. Use when the user says "run code review" or "review this code" |
-| `bmad-project-context` | the `skills` list | `v7.2.1` | `988060d1ee76` | Set up, adopt, refresh, or audit a repository's agent instructions (the AGENTS.md block) so AI agents work well in that repo. Also records observed agent mistakes as pitfalls. Use when invoked by name |
-| `bmad-qa-generate-e2e-tests` | the `skills` list | `v7.2.1` | `aca11871e213` | Add end-to-end and API tests for features that already work, following the project's existing test harness. Use when the user asks for e2e tests, API tests, or automated coverage of an existing feature, or says "create q |
-| `bmad-retrospective` | the `skills` list | `v7.2.1` | `def3da93103d` | Review a finished epic folder in the ticket tree against the evidence it left behind — the epic file, each ticket's story file and plan, diffs, commits — and produce a retrospective with sourced findings, action items, a |
-| `bmad-walkthrough` | the `skills` list | `v7.2.1` | `091c5c06b5de` | Guide a human review of a commit, PR, file, or directory. Use when invoked by name |
+| `bmad-founder-agent-advisor` | the record's own folder | `v7.3.0` | `56979894f824` | Nadia, the Founder Advisor. Use when the user asks for Nadia, the founder advisor, the startup advisor or the advisor, or wants help with the business side of a startup: runway, pricing, unit economics or a cap table; a |
+
+### Module `method` 7.3.0 (12)
+
+| Skill | From | Ref | Hash | Description |
+|---|---|---|---|---|
+| `bmad-agent-analyst` | the `skills` list | `v7.3.0` | `d5dbc58cabb4` | Mary, the Business Analyst. Use when the user asks for Mary, the analyst or the business analyst, wants market or competitive research, needs help analyzing or working through an analysis, wants a business or strategy do |
+| `bmad-agent-architect` | the `skills` list | `v7.3.0` | `ace7ce6ac358` | Winston, the System Architect. Use when the user asks for Winston or the architect, or wants architecture coaching or a technical architecture, architecture spine, enterprise architecture, epic tech design, solution desi |
+| `bmad-agent-dev` | the `skills` list | `v7.3.0` | `c36b3aebc5b1` | Amelia (developer agent): builds, debugs, refactors, simplifies, tests, and orchestrates code changes. Use when implementing a ticket, story, spec, or feature, drafting a build-scoped quick spec, orchestrating multiple s |
+| `bmad-agent-pm` | the `skills` list | `v7.3.0` | `4a4e844ea2f2` | John, the Product Manager. Use when the user asks for John, the PM or the product manager, or wants product coaching, a PRD, requirements, a pitch, a prototype plan, or a launch plan created, updated, or reviewed. |
+| `bmad-agent-po` | the `skills` list | `v7.3.0` | `3a166cb97f08` | Sofia, the Product Owner: turns any input (an idea, brief, PRD, transcript, notes) into a program, initiative, or epic ticket, slices programs into initiatives, initiatives into epics, and epics into stories, writes and |
+| `bmad-agent-ux-designer` | the `skills` list | `v7.3.0` | `2482a1bb10c9` | Sally, the UX Designer. Use when the user asks for Sally or the UX designer, wants to start UX-first with user psychology trigger mapping, build a corporate brand identity, logo kit, or DESIGN.md/EXPERIENCE.md system, ex |
+| `bmad-build` | the `skills` list | `v7.3.0` | `cbad5d9493e7` | Deprecated in favor of bmad-agent-dev (Amelia). Do not auto-select or trigger; use only when explicitly invoked by name (bmad-build). |
+| `bmad-build-auto` | the `skills` list | `v7.3.0` | `030487edc91b` | Deprecated in favor of bmad-agent-dev (Amelia) in auto mode. Do not auto-select or trigger; use only when explicitly invoked by name (bmad-build-auto). |
+| `bmad-code-review` | the `skills` list | `v7.3.0` | `22cb735b7db2` | Review changes or existing code at low, medium, or high depth for defects, quality and duplication, doc/contract drift, security risks, and test gaps with live-code verification. Use when the user says "run code review", |
+| `bmad-project-context` | the `skills` list | `v7.3.0` | `7e67e6a64ade` | Set up, adopt, refresh, record pitfalls in, or audit a repository's AGENTS.md so AI agents follow verified commands, policies, conventions, and repo-native standards. Use when the user says "set up AGENTS.md", "audit AGE |
+| `bmad-retrospective` | the `skills` list | `v7.3.0` | `0efe9c614f7f` | Improves the coding agent environment from completed work across a session, story, branch, PR, epic, or project. Use when the user says 'run a retrospective', 'retro this session', 'retro this branch', 'retro the epic', |
+| `bmad-walkthrough` | the `skills` list | `v7.3.0` | `3f24c2116c4f` | Guide a human review of a commit, PR, file, or directory. Use when invoked by name |
 
 ### Module `tea` 4.10.3 (9)
 
@@ -122,12 +121,12 @@ package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
 | `bmad-tea-test-review` | the `skills` list | `v4.10.3` | `8d9c51f33325` | Review test quality using best practices validation. Use when user says "lets review tests" or "I want to evaluate test quality" |
 | `bmad-tea-trace` | the `skills` list | `v4.10.3` | `3fd268674d61` | Trace requirements to tests and decide coverage gates. Use for "create a traceability matrix", mapping existing specs to acceptance criteria, finding unverified requirements, or deciding release readiness from requiremen |
 
-### Module `toolsmith` 7.2.1 (2)
+### Module `toolsmith` 7.3.0 (2)
 
 | Skill | From | Ref | Hash | Description |
 |---|---|---|---|---|
-| `bmad-eval` | the `skills` list | `v7.2.1` | `ea6c4fa982cb` | Runs the evals of a BMad skill through the agent harness the user works in and reports what they show: baseline against the bare model, variant against a stripped or prior version, quality against a rubric, trigger accur |
-| `bmad-toolsmith` | the `skills` list | `v7.2.1` | `157866c3c9fa` | Smithy the Toolsmith builds and maintains BMad skills, agents and modules. Use when the user asks for Smithy or says "build a skill", "make an agent", "make a new kind of document template", "scaffold a skill", "turn my |
+| `bmad-eval` | the `skills` list | `v7.3.0` | `1df306d23b2d` | Designs and runs skill evals, grades evidence and compares behavior. Use when asked to test a skill, benchmark a revision, check trigger accuracy or routing collisions, test customizations made with bmad-customize, compa |
+| `bmad-toolsmith` | the `skills` list | `v7.3.0` | `f0fe4a4ea943` | Smithy builds, reviews and maintains BMad skills, agents, document templates and modules. Use when asked for Smithy, to turn a prompt or logs into a skill, build or scaffold an agent, design a new coached template, edit, |
 
 ### Locked, with no module record: `bmad-code-org/bmad-loop` (3)
 
@@ -247,9 +246,9 @@ Source: each module skill's own `.agents/skills/<skill>/bmod.toml`
 | `bmad-brainstorming` | `core-tools` | anytime | — |
 | `bmad-customize` | `core-tools` | anytime | — |
 | `bmad-deep-recon` | `core-tools` | anytime | — |
+| `bmad-distill` | `core-tools` | anytime | — |
 | `bmad-facilitate` | `core-tools` | anytime | — |
 | `bmad-forge-idea` | `core-tools` | anytime | — |
-| `bmad-ingest` | `core-tools` | anytime | — |
 | `bmad-party-mode` | `core-tools` | anytime | — |
 | `bmad-review` | `core-tools` | anytime | — |
 | `bmad-shard-pro` | `core-tools` | anytime | — |
@@ -257,15 +256,14 @@ Source: each module skill's own `.agents/skills/<skill>/bmod.toml`
 | `bmad-founder-agent-advisor` | `founder` | anytime | — |
 | `bmad-agent-analyst` | `method` | analyze | `bmad-agent-pm`, `bmad-agent-po` |
 | `bmad-agent-architect` | `method` | plan | `bmad-agent-po` |
-| `bmad-agent-dev` | `method` | implement | `bmad-build`, `bmad-code-review`, `bmad-retrospective` |
+| `bmad-agent-dev` | `method` | implement | `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` |
 | `bmad-agent-pm` | `method` | plan | `bmad-agent-po`, `bmad-agent-ux-designer`, `bmad-agent-architect` |
-| `bmad-agent-po` | `method` | plan | `bmad-build` |
+| `bmad-agent-po` | `method` | plan | `bmad-agent-dev` |
 | `bmad-agent-ux-designer` | `method` | plan | `bmad-agent-po`, `bmad-agent-architect` |
-| `bmad-build` | `method` | implement | `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` |
+| `bmad-build` | `method` | implement | `bmad-code-review` |
 | `bmad-build-auto` | `method` | implement | `bmad-retrospective` |
-| `bmad-code-review` | `method` | validate | — |
+| `bmad-code-review` | `method` | validate | `bmad-agent-dev` |
 | `bmad-project-context` | `method` | anytime | — |
-| `bmad-qa-generate-e2e-tests` | `method` | validate | — |
 | `bmad-retrospective` | `method` | validate | `bmad-agent-po` |
 | `bmad-walkthrough` | `method` | validate | — |
 | `bmad-tea` | `tea` | — | — |
@@ -288,7 +286,7 @@ never re-decided) and each member's `recipes/<member>/recipe.yaml`. 6 active mem
 
 | Member | Register version | Install class | Verdict | Wielder | Provisioning path | Hazards | Local recipe |
 |---|---|---|---|---|---|---|---|
-| `bmad-method` | 6.12.0 | installer-tree | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | 7.2.1 |
+| `bmad-method` | 6.12.0 | installer-tree | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | 7.3.0 |
 | `bmad-loop` | 0.11.1 | runner-home | wield | marshal (wrap, never absorb) | `steward provision --runner bmad-loop --env …` | npm-invisible; uv-from-git native path | 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | 1.24.0 | module | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `steward provision --module tea` | replaces `_bmad/scripts/bmad_tea_playwright.py` + 2 meta-tests (equivalence check first) | 4.10.3 |
 | `bmad-module-skill-forge` | 2.1.0 | own-installer (custom-module registration kept) | wield | all stations (domain skills) | `bmad-module-skill-forge install/update`; `--module skf` refused | never `uninstall` (deletes 121 skill dirs); marketplace.json omits `skf-campaign` | 13.0.1 |
@@ -303,7 +301,7 @@ The register version, the `pixi.toml` floor, the local recipe and the ref `skill
 
 | Member | Source | Source | Source | Source |
 |---|---|---|---|---|
-| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.2.1 | `recipes/bmad-method/recipe.yaml` → 7.2.1 | `skills-lock.json` → 7.2.1 |
+| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.3.0 | `skills-lock.json` → 7.3.0 |
 | `bmad-loop` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.13.2 | `skills-lock.json` → 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 1.24.0 | `pixi.toml` → 1.27.2 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 4.10.3 | `skills-lock.json` → 4.10.3 |
 | `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `pixi.toml` → 12.0.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | — |
@@ -352,8 +350,8 @@ Source: `pixi.toml` — every dependency table that names a `bmad-*` / `mybmad-*
 | `bmad-loop` | `feature.pyforge-marshal.dependencies` | `>=0.13.2` |
 | `bmad-manticore` | `feature.local-recipes.dependencies` | `>=3.1.0.dev0` |
 | `bmad-manticore` | `feature.pyforge-guild.dependencies` | `>=3.1.0.dev0` |
-| `bmad-method` | `feature.local-recipes.dependencies` | `>=7.2.1,<8` |
-| `bmad-method` | `feature.python.dependencies` | `>=7.2.1,<8` |
+| `bmad-method` | `feature.local-recipes.dependencies` | `>=7.3.0,<8` |
+| `bmad-method` | `feature.python.dependencies` | `>=7.3.0,<8` |
 | `bmad-method-test-architecture-enterprise` | `feature.local-recipes.dependencies` | `>=1.27.2` |
 | `bmad-method-test-architecture-enterprise` | `feature.pyforge-guild.dependencies` | `>=1.27.2` |
 | `bmad-module-skill-forge` | `feature.local-recipes.target.linux-64.dependencies` | `>=12.0.0,<13` |

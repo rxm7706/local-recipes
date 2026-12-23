@@ -38,7 +38,7 @@ harness count), not marshal's raw ``running`` count.
 UNSUPERVISED rows (no Marshal supervisor sidecar) are supervision state, not
 engine liveness — the ATTENTION block names the CAP-2 follow-up before any
 restart (`reference/fleet-landing-pass-liveness.md`). Preferred restart is
-``marshal factory dispatch`` (bmad-build-auto), not ``factory spin``. Live
+``marshal factory dispatch`` (bmad-agent-dev), not ``factory spin``. Live
 run ops belong on ``marshal watch --fleet`` / ``marshal watch --project``;
 this report stays the ticket board.
 """
@@ -1180,7 +1180,7 @@ def main() -> int:
     print(
         "LIVE OPS:     `marshal watch --fleet` "
         "(or `marshal watch --project pyforge-<slug>`); "
-        "restart prefer `marshal factory dispatch` (bmad-build-auto)"
+        "restart prefer `marshal factory dispatch` (bmad-agent-dev)"
     )
 
     # --- BY STATE: each station's count of every state the status table counts -----
@@ -1245,14 +1245,14 @@ def main() -> int:
                 f"{slug}: UNSUPERVISED with {back} story(ies) left -- "
                 f"verify engine liveness first ({UNSUPERVISED_LIVENESS_FOLLOWUP}); "
                 f"if dead, prefer `marshal factory dispatch pyforge-{slug}` "
-                f"(bmad-build-auto); `marshal factory resume {slug}` only for a "
+                f"(bmad-agent-dev); `marshal factory resume {slug}` only for a "
                 f"still-active loop home"
             )
         elif hstate == "stopped" and back:
             needs.append(
                 f"{slug}: run stopped with {back} story(ies) left -- "
                 f"prefer `marshal factory dispatch pyforge-{slug}` "
-                f"(bmad-build-auto); live ops: `marshal watch --project pyforge-{slug}`"
+                f"(bmad-agent-dev); live ops: `marshal watch --project pyforge-{slug}`"
             )
         elif hstate == "unknown":
             watch.append(f"{slug}: status unreadable (stale journal) -- cosmetic "
@@ -1272,7 +1272,7 @@ def main() -> int:
             watch.append(
                 f"{slug}: {back} story(ies) backlog — idle (not draining); "
                 f"prefer `marshal factory dispatch pyforge-{slug}` "
-                f"(bmad-build-auto) when ready"
+                f"(bmad-agent-dev) when ready"
             )
         # Marshal Story 139.18: the ticket tree has no parked-story status (the
         # v6 ledger's `awaiting-operator`; the live-run case still shows in the

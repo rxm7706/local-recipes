@@ -1197,7 +1197,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DISP-044": Verdict.ERROR,
     # Story 51.4 (MARSHL-CAP-252): the worktree spec is
     # `status: blocked` -- the pre-launch guard refuses to relaunch
-    # bmad-build-auto without an operator decision. The SAME ERROR tier as
+    # the build session without an operator decision. The SAME ERROR tier as
     # MRS-DISP-040 above (the sibling `done`-status CAP-4-only refusal).
     "MRS-DISP-045": Verdict.ERROR,
     # Story 51.11 (CAP-258): stale blocked-spec baseline mismatch --

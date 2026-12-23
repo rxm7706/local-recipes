@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: bmad-method
-  version: "7.2.1"
+  version: "7.3.0"
 
 package:
   name: ${{ name }}
@@ -13,7 +13,7 @@ source:
   # Since v7 the bmad-method npm package lives in bmad-installer; the
   # BMAD-METHOD repo now only holds the skills that this installer fetches.
   url: https://github.com/bmad-code-org/bmad-installer/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 48af64817d826658a46c20310b147d8fdd19a85297ed41564805e7e57da2aec2
+  sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
   number: 1
@@ -100,7 +100,7 @@ extra:
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-23T14:10:18Z"
+  cfe-local-build-datetime: "2026-12-23T15:31:25Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -155,8 +155,11 @@ extra:
 #    # The feedstock's build.sh ends before the Windows entry-point block this
 #    # mirror carries (one noarch artifact with both wrappers, skill rule G116);
 #    # the block now points at bin/bmad-method.js and writes bmad-method.bat only.
+#    # 2026-12-23: local mirror moved to 7.3.0 to match the estate lock. Source is
+#    # bmad-installer v7.3.0; sha256 re-hashed from the tag archive (825b6268...).
 #    # 2026-12-23: the block also writes bmad-install-all.bat, for the same reason.
 # bmad-install-all.mjs:
+#    # agents.json and modules.yaml are byte-identical at v7.2.1 and v7.3.0.
 #    # Runs bmad-method install -m <modules> -t <agent ids> -y plus the caller's
 #    # flags. Read from bmad-installer v7.2.1: agents.json is an object with
 #    # skillsVersion and an agents list of id, name, skillsDir, detect (78 ids,

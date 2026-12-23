@@ -10,7 +10,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from pyforge.core import planning_store
+from pyforge.core import planning_store, ticket_tree
 from pyforge.testing_kit import ticket_store as kit
 from test_dispatch_fleet import FakeFs, FakeProcess, FakeVcs, _seed_live_dispatch_journal
 from test_harness_bmadbuild import (  # noqa: F401 -- two of these are fixtures
@@ -249,6 +249,73 @@ def test_the_prompt_names_the_initiative_folder_and_the_reference_and_no_v6_path
     assert "planning-artifacts" not in prompt
     assert "_bmad-output/projects" not in prompt
     assert ("Plan (physical path): " in prompt) is plan_exists
+
+
+@pytest.mark.parametrize("plan_exists", [False, True])
+def test_the_prompt_launches_bmad_agent_dev_in_auto_mode(
+    tmp_path: Path,
+    bare_path: Path,  # noqa: F811
+    plan_exists: bool,
+) -> None:
+    """Marshal Story 141.1 (MARSHL-CAP-313): the ticket form names the skill BMAD v7.3.0 builds with and the setting
+    its ``SKILL.md`` gives for an unattended run, and never the deprecated alias."""
+    prompt, _ = _ticket_prompt(tmp_path, bare_path, plan_exists=plan_exists)
+    assert prompt.startswith(
+        "Run bmad-agent-dev in auto mode (--set workflow.interactive=false) for this single ticket only: ticket 7.1.\n"
+    )
+    assert "bmad-build-auto" not in prompt
+
+
+# -- a status in a result file ------------------------------------------------------------------------------------
+
+
+def _result(status: str) -> str:
+    """A result file as ``bmad-agent-dev``'s finalize step writes one (BMAD v7.3.0): no ``type`` key."""
+    lines = ["---", 'title: "One"', 'ticket: "1"', f"status: {status}", "interactive: false", 'review: "medium"']
+    lines += [f'baseline_revision: "{"a" * 40}"', "---", "", "## Verification & AC Proof", ""]
+    return "\n".join(lines)
+
+
+def _worktree_result(checkout: Path, worktree: Path, built: kit.BuiltStore) -> Path:
+    story_file = built.story_files["steward:7.1"]
+    return worktree / story_file.relative_to(checkout).with_name(f"{story_file.stem}-result.md")
+
+
+def test_a_status_in_a_result_file_reads_as_a_plan_s(tmp_path: Path) -> None:
+    """Marshal Story 141.1 (MARSHL-CAP-313): a v7.3.0 build of a ticket with no plan writes ``<stem>-result.md``
+    beside the story file. The tree's reader joins it to the ticket by its ``ticket`` key, so marshal reads ``built``
+    from it, the supervisor finds it where it finds a plan, and a commit that changes only it is a completed session."""
+    checkout, worktree, built = _checkout_and_worktree(tmp_path)
+    result = _worktree_result(checkout, worktree, built)
+    result.write_text(_result("built"), encoding="utf-8")
+    assert dispatch_core.ticket_plan_path(worktree, _STEWARD, "7.1") == result
+    rows = {row.ref: row.status for row in ticket_tree.read_statuses(worktree, _STEWARD)}
+    assert rows["7.1"] == "built"
+    assert resolve_spec_text_for_story(checkout, _STEWARD, StoryKey(7, 1), worktree=worktree) == _result("built")
+    reason = _spec_land_block_reason(
+        fs=_Fs(),
+        repo_root=checkout,
+        slug=_STEWARD,
+        story_key="7.1",
+        worktree=worktree,
+        git_facts=_facts(result.relative_to(worktree).as_posix()),
+    )
+    assert reason is None
+
+
+def test_a_session_may_write_its_result_file_under_the_default_surface() -> None:
+    """Marshal Story 141.1 (MARSHL-CAP-313): the derived policy surface admits a ticket's result file as it admits
+    its plan, and still leaves the story file and the breakdown outside."""
+    import fnmatch
+
+    from pyforge.marshal.core.gate import default_epic_surface
+
+    surface = default_epic_surface(_STEWARD)
+    tickets = (_initiative_rel("steward") / "tickets" / "epic-one" / "tickets").as_posix()
+    for name in ("story-one-result.md", "story-one-plan.md"):
+        assert any(fnmatch.fnmatch(f"{tickets}/{name}", glob) for glob in surface), name
+    for name in ("story-one.md", "tickets.toml"):
+        assert not any(fnmatch.fnmatch(f"{tickets}/{name}", glob) for glob in surface), name
 
 
 # -- the policy the supervisor and the landing compose ------------------------------------------------------------

@@ -6,7 +6,7 @@
 # probe. Startup stderr is noisy (ripgrep fallback + [STARTUP] warnings) and
 # harmless. `--yolo` auto-approves tool actions -- required for an
 # unattended story session (the -p smoke probe needed no tools; a
-# bmad-build-auto session does).
+# build session does).
 #
 # No cheap non-interactive authcheck exists in 0.56.0 (no auth-status
 # subcommand; --help probed live 2026-08-27) -- binary presence gates this

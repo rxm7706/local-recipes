@@ -77,11 +77,11 @@ def test_the_manifest_lists_no_member_that_left_the_suite(manifest):
 
 
 def test_the_manifest_floors_bmad_at_the_release_the_module_set_installs(manifest):
-    """`docs/governance/bmad-module-set.toml` installs BMAD-METHOD's modules at v7.2.1 (operator ruling 2026-12-11
-    (by)); the installer package and the skills it lays are floored there, capped below 8 like `pixi.toml`."""
+    """`docs/governance/bmad-module-set.toml` installs BMAD-METHOD's modules at v7.3.0 (operator ruling 2026-12-22);
+    the installer package is conda-forge 7.3.0 (operator 2026-12-23). Both floors match `pixi.toml`, capped below 8."""
     pins = {entry.id: entry.pin for entry in manifest.entries if entry.artifact_class is ArtifactClass.REFERENCED}
-    assert pins["bmad-method"] == ">=7.2.1,<8"
-    assert pins["bmad-installed-skills"] == ">=7.2.1,<8"
+    assert pins["bmad-method"] == ">=7.3.0,<8"
+    assert pins["bmad-installed-skills"] == ">=7.3.0,<8"
 
 
 def test_the_never_write_set_names_the_v7_store_and_keeps_tier_3(manifest):

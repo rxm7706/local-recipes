@@ -300,7 +300,7 @@ def test_dispatch_run_outranks_a_stale_paused_loop_row(tmp_path: Path, capsys):
     payload = _payload(capsys)
     assert rc == 0
     data = payload["data"]
-    assert data["pattern"] == "bmad-build-auto"  # harness
+    assert data["pattern"] == "bmad-agent-dev"  # harness
     assert data["run_id"] == _TODAY_DISPATCH_ID  # key
     assert data["sections"]["currently_running"]["story"] == "6.1"
     assert data["sections"]["currently_running"]["phase"] == "running"  # phase
@@ -411,7 +411,7 @@ def test_fleet_mode_escalated_loop_row_outranked_by_dispatch_still_sorts_first(t
     # weren't OR'd in, that alphabetical order would win instead.
     assert [p["slug"] for p in projects] == ["pyforge-herald", "aaa-station"]
     herald = next(p for p in projects if p["slug"] == "pyforge-herald")
-    assert herald["pattern"] == "bmad-build-auto"
+    assert herald["pattern"] == "bmad-agent-dev"
     assert herald["escalated"] is True
     assert _AUG_LOOP_RUN_ID in data["user_action_required"]
 
@@ -547,7 +547,7 @@ def test_station_falls_back_to_build_auto(tmp_path: Path, capsys):
     rc = _run(tmp_path, _args(project="pyforge-warden"), ports)
     payload = _payload(capsys)
     assert rc == 0
-    assert payload["data"]["pattern"] == "bmad-build-auto"
+    assert payload["data"]["pattern"] == "bmad-agent-dev"
     assert payload["data"]["run_id"] == "warden-20260915T000000000Z-abcd1234"
     assert payload["data"]["sections"]["currently_running"]["story"] == "11.1"
     assert "no further queue" in payload["data"]["sections"]["up_next"][0]
@@ -940,7 +940,7 @@ def test_filter_prs_skips_non_mappings_and_foreign_heads():
 
 def test_changed_and_delta_lines_for_a_dispatch_snapshot():
     prev = {
-        "pattern": "bmad-build-auto",
+        "pattern": "bmad-agent-dev",
         "status": "running",
         "dispatch_completion_verdict": None,
         "dispatch_verification_verdict": None,
@@ -1008,7 +1008,7 @@ def test_delta_lines_for_a_loop_snapshot_cover_every_field():
 
 def test_session_completions_and_currently_running_for_dispatch():
     snap = {
-        "pattern": "bmad-build-auto",
+        "pattern": "bmad-agent-dev",
         "dispatch_completion_verdict": "completed",
         "current_story": "11.1",
         "status": "finished",
@@ -1671,7 +1671,7 @@ def test_dispatch_pattern_escalated_and_finished_flags(tmp_path: Path, capsys):
     payload = _payload(capsys)
     assert rc == 0
     data = payload["data"]
-    assert data["pattern"] == "bmad-build-auto"
+    assert data["pattern"] == "bmad-agent-dev"
     snapshot = _cached_snapshot(tmp_path, "pyforge-warden", "warden-dispatch")
     assert snapshot["status"] == "finished"
     assert snapshot["paused_stage"] == "escalation"

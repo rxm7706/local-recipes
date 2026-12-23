@@ -412,7 +412,7 @@ class Source(StrEnum):
     # read together; each gap is a FAIL since Story 84.3 (DOCTOR-CAP-107), nothing baselined. A detectors-ci row and
     # a blocking step; not in `doctor check`. See sources/ticket_trace.py.
     TICKET_TRACE = "ticket-trace"
-    # Story 83.11 (DOCTOR-CAP-106): v7's `spec_lint.py` over each initiative's ticket files, one
+    # Stories 83.11, 87.1 (DOCTOR-CAP-106, -114): Doctor's packaged `spec_lint.py` over each initiative's tickets, one
     # FAIL per initiative with a finding since Story 84.4 (DOCTOR-CAP-107), counted by rule. A detectors-ci row and a
     # blocking step; not in `doctor check`. See sources/spec_lint.py.
     SPEC_LINT = "spec-lint"

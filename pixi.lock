@@ -84,7 +84,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
@@ -267,7 +267,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -410,7 +410,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -662,7 +662,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -1239,7 +1239,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -1473,7 +1473,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -1897,7 +1897,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyh6be1c34_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -2970,7 +2970,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -3161,7 +3161,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -3477,7 +3477,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h3ae0c29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyh6be1c34_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -4071,7 +4071,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -4167,7 +4167,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -4437,7 +4437,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -4593,7 +4593,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -4851,7 +4851,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -5163,7 +5163,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -5259,7 +5259,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -5419,7 +5419,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/archspec-0.2.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -6126,7 +6126,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-3.10.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-django-0.2.1-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
@@ -6795,7 +6795,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-3.10.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-django-0.2.1-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
@@ -7864,7 +7864,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h3ae0c29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyh6be1c34_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-3.10.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-django-0.2.1-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
@@ -9102,7 +9102,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -12762,7 +12762,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports-1.0-pyhd8ed1ab_5.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
@@ -12824,7 +12824,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports-1.0-pyhd8ed1ab_5.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/charset-normalizer-3.5.1-pyhd8ed1ab_0.conda
@@ -12927,7 +12927,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports-1.0-pyhd8ed1ab_5.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
@@ -15820,7 +15820,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boring-semantic-layer-0.2.0-pyh3cfb1c2_0.conda
@@ -16231,7 +16231,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boring-semantic-layer-0.2.0-pyh3cfb1c2_0.conda
@@ -16919,7 +16919,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h3ae0c29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyh6be1c34_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boring-semantic-layer-0.2.0-pyh3cfb1c2_0.conda
@@ -18028,7 +18028,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boring-semantic-layer-0.2.0-pyh3cfb1c2_0.conda
@@ -18557,7 +18557,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -18752,7 +18752,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -19077,7 +19077,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h3ae0c29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyh6be1c34_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boto3-1.45.3-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/botocore-1.45.3-pyhd8ed1ab_0.conda
@@ -24335,7 +24335,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/arrow-1.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -24465,7 +24465,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/arrow-1.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -24718,7 +24718,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/arrow-1.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/attrs-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boolean.py-5.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -24976,7 +24976,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.tarfile-1.2.0-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/backports.zstd-1.7.0-py314h680f03e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/beautifulsoup4-4.15.0-pyha770c72_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/boltons-26.2.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cached-property-2.0.1-pyhcf101f3_0.conda
@@ -28649,7 +28649,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=hash-mapping
+  - pkg:pypi/jiter?source=compressed-mapping
   run_exports: {}
   size: 298687
   timestamp: 1789448773440
@@ -32770,7 +32770,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1610598
   timestamp: 1789036689685
@@ -32945,7 +32945,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/markupsafe?source=hash-mapping
+  - pkg:pypi/markupsafe?source=compressed-mapping
   run_exports: {}
   size: 27795
   timestamp: 1791014827329
@@ -34221,7 +34221,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/pandas?source=hash-mapping
+  - pkg:pypi/pandas?source=compressed-mapping
   run_exports: {}
   size: 15425802
   timestamp: 1789803361338
@@ -38122,7 +38122,7 @@ packages:
   license: BSD-2-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/wrapt?source=hash-mapping
+  - pkg:pypi/wrapt?source=compressed-mapping
   run_exports: {}
   size: 157551
   timestamp: 1790502477733
@@ -40113,21 +40113,9 @@ packages:
   run_exports: {}
   size: 1494054
   timestamp: 1793046780414
-- conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-h3ae0c29_0.conda
-  sha256: 2b93bda6ee2d9026322571807738b5f67101288eba6d62e2b5a7dc8c1135ac4f
-  md5: dfe5b9971433cbbeb2692b537fe1c786
-  depends:
-  - nodejs
-  - uv >=0.13.4
-  - __win
-  license: MIT AND Apache-2.0 AND ISC AND BlueOak-1.0.0
-  purls: []
-  run_exports: {}
-  size: 671540
-  timestamp: 1796642339686
-- conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.2.1-hb68f8a3_0.conda
-  sha256: 75f5e8bbbdb6f7bf6fe225d03bc52c552e09b0e672395e907a676256346e6a69
-  md5: c7bb1ad9d3990783f0dbfb25183c85b3
+- conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h1f5b060_0.conda
+  sha256: effbe56d792780e3dd6479e639ccfd9dc9b75f5f6e21215517c5cc9a9518ffb8
+  md5: 12e5c5a6659564d2c24594a4809af17f
   depends:
   - nodejs
   - uv >=0.13.4
@@ -40135,8 +40123,20 @@ packages:
   license: MIT AND Apache-2.0 AND ISC AND BlueOak-1.0.0
   purls: []
   run_exports: {}
-  size: 673358
-  timestamp: 1796642346630
+  size: 675912
+  timestamp: 1798001664497
+- conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-h3ae0c29_0.conda
+  sha256: 28ec7dad58442f7a3746204f56de617656d3db2dedd3cbb6f058cae1c17c15da
+  md5: 7a26f28b6fab7af198319da8bc89d76d
+  depends:
+  - nodejs
+  - uv >=0.13.4
+  - __win
+  license: MIT AND Apache-2.0 AND ISC AND BlueOak-1.0.0
+  purls: []
+  run_exports: {}
+  size: 671548
+  timestamp: 1798001647767
 - conda: https://conda.anaconda.org/conda-forge/noarch/bokeh-3.10.2-pyhd8ed1ab_0.conda
   sha256: 15162b683fef49de477b51163f8e1c219e2a9343bc215d69cdcfc50ad493b994
   md5: 49e589dfaa089bba821c2ee2871e477b
@@ -52625,7 +52625,7 @@ packages:
   - python
   license: MIT
   purls:
-  - pkg:pypi/platformdirs?source=hash-mapping
+  - pkg:pypi/platformdirs?source=compressed-mapping
   run_exports: {}
   size: 34041
   timestamp: 1790451469136
@@ -60451,7 +60451,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=hash-mapping
+  - pkg:pypi/jiter?source=compressed-mapping
   run_exports: {}
   size: 274761
   timestamp: 1789448832494
@@ -63852,7 +63852,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1294022
   timestamp: 1789036629086
@@ -63992,7 +63992,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/markupsafe?source=hash-mapping
+  - pkg:pypi/markupsafe?source=compressed-mapping
   run_exports: {}
   size: 27300
   timestamp: 1791014736494
@@ -65056,7 +65056,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/pandas?source=hash-mapping
+  - pkg:pypi/pandas?source=compressed-mapping
   run_exports: {}
   size: 14475966
   timestamp: 1789803428830
@@ -73273,7 +73273,7 @@ packages:
   - vc14_runtime >=14.44.35208
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1275647
   timestamp: 1789036807920
@@ -74969,7 +74969,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/pydantic-core?source=hash-mapping
+  - pkg:pypi/pydantic-core?source=compressed-mapping
   run_exports: {}
   size: 1861810
   timestamp: 1789996123032
@@ -75039,7 +75039,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/pynacl?source=hash-mapping
+  - pkg:pypi/pynacl?source=compressed-mapping
   run_exports: {}
   size: 2330939
   timestamp: 1788957168977

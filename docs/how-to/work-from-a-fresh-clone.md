@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
-verified: 2026-12-20
+verified: 2026-12-23
 ---
 
 # Work from a fresh clone or a throwaway machine

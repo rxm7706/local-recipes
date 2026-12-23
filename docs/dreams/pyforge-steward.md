@@ -13120,3 +13120,44 @@ The estate refresh of 2026-12-21 left nodejs on the 24 line and Python on 3.14.1
 
 - **Each item names its fix.** `fix_kind` is `source` when the project itself must release a change, `feedstock` when conda-forge must rebuild or correct its package, and `ours` when the next act is the operator's.
 - **The check holds it.** An item without the field, or with another value, fails `upstream-todos-check`, so the list never falls back to guessing.
+
+## 2026-12-22 — BMAD v7.3.0 is out, and the operator rules the full move: the install, the retired skills and the build settings
+
+BMAD-METHOD released v7.3.0 on 2026-12-22, the day scribe Story 47.1 landed a card that names 7.2.1. The operator wrote (2026-12-22): "we need to make changes - while we we doing this BMAD 7.3 just got released". Asked how far the change goes, of four scopes the operator chose "Full move: upgrade, migrate Build settings to bmad-agent-dev, and move marshal dispatch off bmad-build-auto". The ruling replaces the ref of ruling (by), v7.2.1, with v7.3.0.
+
+**What 7.3.0 changes.** `bmad-build` and `bmad-build-auto` are deprecated and still run by name; `bmad-agent-dev` builds in their place and reads its own settings. `bmad-ingest` and `bmad-qa-generate-e2e-tests` retire, and `bmad-distill` is new. A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
+
+**Found, in a rehearsal the same day** on a disposable clone of `main` at `989f9e5f`:
+
+- The report-only pre-flight exits 0, names the two retired skills and notes that the module set does not list `bmad-distill`.
+- The apply stops at its lock check. The Skills CLI's remove takes the two skills' harness links; their folders under `.agents/skills/` and their lock rows stay.
+- Setup deletes `_bmad/method/scripts/spec_lint.py`. Doctor's `spec-lint` then measures nothing, and `ticket-trace` fails on ten tickets, in eight stations, whose context names the file.
+- With the two skills removed by hand, a full preflight with `--keep-going` reds five lanes on fifteen tests: the linter's, the generated BMAD pages', and four of steward's and doctor's. Marshal's suites pass: the old build skill still runs.
+
+So:
+
+- **The upgrade duty retires what its target retires.** WHEN a target release retires a skill, the apply removes the skill's folder, its harness links and its lock row, and then runs its lock check (STEWRD-CAP-209).
+- **The estate holds v7.3.0.** The module set's five BMAD-METHOD rows, the lock and the installed skills name v7.3.0, `bmad-distill` is listed, and the pages generated from them are current (STEWRD-CAP-210).
+- **The team's build settings move to `_bmad/custom/bmad-agent-dev.toml`.** What `bmad-build.toml` and `bmad-build-auto.toml` hold reaches the skill that builds; each row keeps its line in `docs/governance/bmad-override-dispositions.toml` (STEWRD-CAP-210).
+- **Three other stations follow.** Doctor carries the linter (its Dream, this date), marshal dispatches to `bmad-agent-dev` (its Dream, this date), and scribe's card reads 7.3.0 (scribe Story 47.2, under SCRIBE-CAP-44).
+- **One branch, one pull request.** The Stories build on one integration branch, as ruling D2 and the single-effort rule ask, and an independent session reviews it before the merge.
+
+Out of scope: the `bmad-method` conda package, which stays at 7.2.1 under the pin `>=7.2.1,<8` and whose Skills CLI installs the v7.3.0 skills; TEA, bmad-loop and Skill Forge, which did not release.
+
+Owner `spec-pyforge-steward` (Epic 170; STEWRD-CAP-209, STEWRD-CAP-210).
+
+## 2026-12-23 — conda-forge publishes bmad-method 7.3.0, and the operator asks the estate to install it
+
+conda-forge published `bmad-method` 7.3.0 on 2026-12-23 (build `h1f5b060_0`, timestamp 2026-12-23 04:54 UTC). The operator wrote (2026-12-23): "https://anaconda.org/channels/conda-forge/packages/bmad-method/overview  bmad-method 7.3 is available on conda-forge ti install too".
+
+The 2026-12-22 entry left the conda package at 7.2.1 because conda-forge had not yet published 7.3.0. That reason is gone. STEWRD-CAP-196 asks that a BMAD move change the module set's refs and the `bmad-method` pin in one reviewed change.
+
+So:
+
+- **The estate installs conda-forge `bmad-method` 7.3.0.** Both `pixi.toml` declarations, the pin-policy floor, `pixi.lock`, `environment.yaml` and the generated catalogs name `>=7.3.0,<8`, and every environment that composes `python` locks 7.3.0 (STEWRD-CAP-196).
+- **The module set's Skills CLI record follows the locked package.** `docs/governance/bmad-module-set.toml` names the Skills CLI the 7.3.0 package carries.
+- **The suite recipe and marshal's seed floors follow the estate floor.** `recipes/bmad-suite/recipe.yaml` and marshal's seed manifest name the same clause.
+
+Out of scope: TEA, bmad-loop and Skill Forge, which did not release; a feedstock or conda-forge pull request.
+
+Owner `spec-pyforge-steward` (Epic 170, Story 170.4; STEWRD-CAP-196).

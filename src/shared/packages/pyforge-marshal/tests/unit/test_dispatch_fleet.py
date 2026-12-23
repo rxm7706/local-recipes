@@ -4134,6 +4134,10 @@ def test_is_finalize_pending_is_self_limiting_once_the_ledger_promotes() -> None
         ("work already landed; nothing to do", True),
         ("land verdict: already_landed", True),
         ("HALT: status done, follow-up not recommended", True),
+        # Marshal Story 141.1: what `bmad-agent-dev` reports in auto mode for a ticket that is already `done`.
+        ('"status": "blocked", "blocked_reason": "ticket is already `done`"', True),
+        ("status: blocked (blocked_reason: ticket is already done)", True),
+        ("the lint step is already done; two tests still fail", False),
         ("merged as https://github.com/rxm7706/local-recipes/pull/1467", True),
         ("this PR #1467 was merged upstream", True),
         ("ALREADY MERGED (uppercase still counts)", True),

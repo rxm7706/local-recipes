@@ -9,6 +9,7 @@ a ``tickets.toml`` that does not parse), since the kit writes only what parses.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import importlib.util
 import shutil
 from pathlib import Path
@@ -941,25 +942,45 @@ def test_the_linter_of_a_tree_with_no_store_is_unavailable(tmp_path: Path) -> No
         store.lint_tickets(tmp_path, "doctor")
 
 
-def test_the_scripts_doctor_runs_are_its_own_checkout_s(tmp_path: Path) -> None:
-    """Doctor runs the ticket tree's script and the linter beside it from the checkout it lives in, found from the
-    core resolver walking up from a start (its own file), never from the judged tree."""
+def test_the_ticket_tree_script_doctor_runs_is_its_own_checkout_s(tmp_path: Path) -> None:
+    """Doctor runs the ticket tree's script from the checkout it lives in, found from the core resolver walking up
+    from a start (its own file), never from the judged tree."""
     checkout = tmp_path / "checkout"
     script = planning_store.tickets_script(checkout)
     script.parent.mkdir(parents=True)
     script.write_text("# the ticket tree's script\n", encoding="utf-8")
-    linter = script.with_name("spec_lint.py")
-    linter.write_text("# the linter\n", encoding="utf-8")
     start = checkout / "src" / "pkg" / "module.py"
 
     assert store.checkout_tickets_script(start) == script
-    assert store.checkout_spec_lint_script(start) == linter
-
-    linter.unlink()
-    with pytest.raises(FileNotFoundError, match="spec_lint.py"):
-        store.checkout_spec_lint_script(start)
     with pytest.raises(FileNotFoundError, match="ticket tree"):
         store.checkout_tickets_script(tmp_path / "elsewhere" / "module.py")
+
+
+def test_the_linter_doctor_runs_is_its_own_package_s() -> None:
+    """Doctor Story 87.1 (DOCTOR-CAP-114): the linter is a module of ``pyforge.doctor``, with the ``frontmatter``
+    module it imports and its upstream licence beside it, and no part of its path is the BMAD install."""
+    linter = store.packaged_spec_lint_script()
+    package = Path(store.__file__).resolve().parents[1]
+
+    assert linter == package / "bmad_spec_lint" / "spec_lint.py"
+    assert linter.is_file()
+    assert (linter.parent / "frontmatter.py").is_file()
+    assert "MIT License" in (linter.parent / "LICENSE").read_text(encoding="utf-8")
+    assert "_bmad" not in linter.parts
+
+
+def test_the_packaged_linter_is_upstreams_at_v7_2_1_byte_for_byte() -> None:
+    """Doctor Story 87.1: the move changes no rule. The two files are BMAD-METHOD v7.2.1's
+    ``skills/method/bmod-method/scripts/``, the last release that ships the linter; a formatter must never touch them."""
+    folder = store.packaged_spec_lint_script().parent
+    digests = {
+        name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in ("spec_lint.py", "frontmatter.py")
+    }
+
+    assert digests == {
+        "spec_lint.py": "09b89ef6cd5e51ae918cca81533bcc079d64014b1f964b9f11a9ef87a1aceac4",
+        "frontmatter.py": "8fde5bcdae46eb172a06face521b23b8cc883db1a56e71533efa5572154620ec",
+    }
 
 
 # -- doctor Story 86.1: the files that hold an id, read from a revision -------------------------------------------------

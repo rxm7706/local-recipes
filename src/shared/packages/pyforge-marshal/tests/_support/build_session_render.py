@@ -1,17 +1,20 @@
 """Marshal Story 139.9 (MARSHL-CAP-310): marshal's tests read the build session v7's ``render_skill.py``
 prints, never a file of the installed build skill.
 
-Under v7 ``bmad-build-auto`` is installed from a pinned source, so marshal edits none of its files. Each rule marshal
-adds to a build session is an entry of the tracked override ``_bmad/custom/bmad-build-auto.toml`` (``RULES`` below:
-output compression runs before the intent check, the structure graph is the first place to look for code,
-planning-graph retrieval runs before step 1, and the five facts) or a gate in marshal's own code: the one follow-up
-review of a ``built`` or ``done`` plan is the relaunch gate's alone (``core/dispatch_harness_done.py``), and the review
-weight reads the plan's ``risk`` (``core/spec_low_risk.py``).
+Marshal Story 141.1 (MARSHL-CAP-313): the build session is ``bmad-agent-dev`` in auto mode, the skill BMAD v7.3.0
+builds with and the one a dispatch launches. It is installed from a pinned source, so marshal edits none of its files.
+Each rule marshal adds to a build session is an entry of the tracked override ``_bmad/custom/bmad-agent-dev.toml``
+(``RULES`` below: output compression runs first, the structure graph is the first place to look for code,
+planning-graph retrieval runs before the session routes its request, and the five facts) or a gate in marshal's own
+code: the one follow-up review of a ``built`` or ``done`` plan is the relaunch gate's alone
+(``core/dispatch_harness_done.py``), and the review weight reads the plan's ``risk`` (``core/spec_low_risk.py``).
+Until Story 141.1 this file rendered the v7.2.1 build skill, which v7.3.0 keeps as a deprecated alias.
 
-``render_session`` runs the root's ``_bmad/scripts/render_skill.py`` on the root's ``.agents/skills/bmad-build-auto``
-with the root's overrides, the command the skill's ``SKILL.md`` gives a session (run with this interpreter: ``uv run``
-would fetch ``jinja2``), and returns the session's text in reading order: the printed workflow, then the rendered step
-file it sends the session to first. ``findings`` names each rule the text lacks by its override file and key.
+``render_session`` runs the root's ``_bmad/scripts/render_skill.py`` on the root's ``.agents/skills/bmad-agent-dev``
+with the root's overrides and ``workflow.interactive=false``, the command the skill's ``SKILL.md`` gives an unattended
+session (run with this interpreter: ``uv run`` would fetch ``jinja2``), and returns the session's text in reading
+order: the printed workflow, then the rendered file its ``BUILD`` entry sends the session to. ``findings`` names each
+rule the text lacks by its override file and key.
 
 As a script, ``python build_session_render.py --project-root <root>`` prints one ``FINDING`` line per finding and
 exits 1, exits 0 when the session holds every rule, and exits 2 (``COULD-NOT-RUN``) when the render halts or the
@@ -39,17 +42,21 @@ pytestmark = pytest.mark.live_tree
 
 MODULE_NAME = "pyforge_marshal_tests_support_build_session_render"
 
-OVERRIDE = "_bmad/custom/bmad-build-auto.toml"
-PREPEND = "workflow.activation_steps_prepend"
-FACTS = "workflow.persistent_facts"
-APPEND = "workflow.activation_steps_append"
-#: The printed workflow's activation section that shows each override key's entries, by its heading.
-SECTION_HEADINGS = {
-    PREPEND: "Execute Prepend Steps",
-    FACTS: "Load Persistent Facts",
-    APPEND: "Execute Append Steps",
+SKILL = "bmad-agent-dev"
+OVERRIDE = f"_bmad/custom/{SKILL}.toml"
+#: The setting the skill's ``SKILL.md`` gives for an unattended run, which is how a dispatch launches it.
+AUTO_MODE = "workflow.interactive=false"
+PREPEND = "agent.activation_steps_prepend"
+FACTS = "agent.persistent_facts"
+APPEND = "agent.activation_steps_append"
+#: The words that open the part of the printed workflow showing each override key's entries.
+SECTION_LEADS = {
+    PREPEND: "Run first in order:",
+    FACTS: "Session facts (",
+    APPEND: "Then run in order:",
 }
-INTENT_CHECK = "Intent check"
+#: The heading under which the printed workflow routes the session's request; every activation entry runs before it.
+DISPATCH = "Dispatch"
 FOLLOWUP_FLAG = "followup_review_recommended"
 RENDER_TIMEOUT_S = 300
 
@@ -67,19 +74,23 @@ class Rule:
 COMPRESSION = Rule("output compression", PREPEND, "Output compression (marshal Story 28.30)")
 STRUCTURE_GRAPH = Rule("structure-graph navigation", FACTS, "Structure-graph navigation (marshal Story 28.33)")
 RETRIEVAL = Rule("planning-graph retrieval", APPEND, "Planning-graph retrieval (marshal Story 28.9)")
-#: The five facts the override carried before v7, each kept under its key: ``bad_spec`` is written ``bad_plan``, the
-#: frontmatter rule names the plan and the front door is ``marshal factory dispatch``.
+#: The five facts the override carried before v7, each kept under its key. Two are reworded for this skill (steward
+#: Story 170.3): it has no ``intent_gap`` or ``bad_plan`` revert, so the preserve fact covers any revert or discard of
+#: the run; and it writes a result file for a ticket with no plan, so the frontmatter fact names both files.
 FIVE_FACTS = (
     Rule("the front door", FACTS, "Default execution path: `marshal factory dispatch`"),
     Rule("the session close", FACTS, "Session-close ritual, every harness: `scribe capture`"),
     Rule("flag governance", FACTS, "Feature-flag governance (Builder)"),
-    Rule("the preserve before a revert", FACTS, "Before any `intent_gap` or `bad_plan` revert"),
-    Rule("frontmatter keys once", FACTS, "Plan frontmatter (Story 96.1)"),
+    Rule("the preserve before a revert", FACTS, "Before you revert or discard a change of this run"),
+    Rule("frontmatter keys once", FACTS, "Result-file and plan frontmatter (Story 96.1)"),
 )
 RULES = (COMPRESSION, STRUCTURE_GRAPH, RETRIEVAL, *FIVE_FACTS)
 
-_HEADING = re.compile(r"^#{1,3} ", re.MULTILINE)
-_FIRST_STEP = re.compile(r"^## First Workflow Step\s*$.*?Read fully and follow: `([^`]+)`", re.MULTILINE | re.DOTALL)
+#: A part of the printed workflow ends at the next heading or at the words that open another part.
+_PART_END = re.compile(
+    "|".join(["^#{1,3} ", *(f"^{re.escape(lead)}" for lead in SECTION_LEADS.values())]), re.MULTILINE
+)
+_FIRST_STEP = re.compile(r"^- `BUILD`: .*Read `([^`]+/references/build\.md)` fully and follow it\.$", re.MULTILINE)
 
 
 class CouldNotRun(Exception):
@@ -88,8 +99,8 @@ class CouldNotRun(Exception):
 
 @dataclass(frozen=True)
 class Session:
-    """A rendered build session: the printed workflow, the rendered step file it sends the session to first, and the
-    snapshot folder that file sits in (every file the session may be sent to)."""
+    """A rendered build session: the printed workflow, the rendered file its ``BUILD`` entry sends the session to, and
+    the snapshot folder the session's rendered files sit in (every file the session may be sent to)."""
 
     workflow: str
     first_step: str
@@ -101,12 +112,13 @@ class Session:
         return f"{self.workflow}\n{self.first_step}"
 
     def section(self, key: str) -> str:
-        """The printed workflow's activation section that shows ``key``'s entries."""
-        heading = re.search(rf"^### Step \d+: {re.escape(SECTION_HEADINGS[key])}\s*$", self.workflow, re.MULTILINE)
-        if heading is None:
-            raise CouldNotRun(f"the printed workflow has no `### Step n: {SECTION_HEADINGS[key]}` section")
-        rest = self.workflow[heading.end() :]
-        following = _HEADING.search(rest)
+        """The part of the printed workflow that shows ``key``'s entries; empty when the key has none, since the
+        workflow then prints no such part."""
+        lead = re.search(rf"^{re.escape(SECTION_LEADS[key])}.*$", self.workflow, re.MULTILINE)
+        if lead is None:
+            return ""
+        rest = self.workflow[lead.end() :]
+        following = _PART_END.search(rest)
         return rest[: following.start()] if following else rest
 
     def rendered_markdown(self) -> dict[str, str]:
@@ -118,9 +130,10 @@ class Session:
 
 
 def render_session(root: Path) -> Session:
-    """Render ``bmad-build-auto`` at ``root`` as a session does, and read the first step file the workflow names."""
+    """Render ``bmad-agent-dev`` at ``root`` as an unattended session does, and read the file its ``BUILD`` entry
+    names."""
     script = root / "_bmad" / "scripts" / "render_skill.py"
-    skill = root / ".agents" / "skills" / "bmad-build-auto"
+    skill = root / ".agents" / "skills" / SKILL
     environment = {name: value for name, value in os.environ.items() if name != "PYTHONSAFEPATH"}
     command = [
         sys.executable,
@@ -131,6 +144,8 @@ def render_session(root: Path) -> Session:
         str(skill),
         "--require-version",
         "2",
+        "--set",
+        AUTO_MODE,
     ]
     try:
         result = subprocess.run(
@@ -143,13 +158,14 @@ def render_session(root: Path) -> Session:
         raise CouldNotRun(f"render_skill.py exited {result.returncode}: {said[-1] if said else '(no output)'}")
     found = _FIRST_STEP.search(result.stdout)
     if found is None:
-        raise CouldNotRun("the printed workflow names no first step file under `## First Workflow Step`")
+        raise CouldNotRun("the printed workflow's `BUILD` entry names no rendered `references/build.md`")
     first_step_file = Path(found.group(1))
     try:
         first_step = first_step_file.read_text(encoding="utf-8")
     except OSError as exc:
-        raise CouldNotRun(f"the first step file the workflow names cannot be read: {exc}") from exc
-    return Session(result.stdout, first_step, first_step_file.parent)
+        raise CouldNotRun(f"the file the workflow's `BUILD` entry names cannot be read: {exc}") from exc
+    # The render's snapshot folder holds the skill's `references/`, where the named file sits.
+    return Session(result.stdout, first_step, first_step_file.parent.parent)
 
 
 def _names(section: str, rule: Rule) -> bool:
@@ -163,13 +179,13 @@ def findings(session: Session) -> list[str]:
         if not _names(session.section(rule.key), rule):
             found.append(f"{OVERRIDE}: {rule.key}: {rule.name} is missing from the rendered workflow")
     text = session.text
-    intent = re.search(rf"^#+ {re.escape(INTENT_CHECK)}\b", text, re.MULTILINE)
-    if intent is None:
-        raise CouldNotRun(f"the rendered session has no `{INTENT_CHECK}` heading")
+    dispatch = re.search(rf"^## {re.escape(DISPATCH)}\s*$", text, re.MULTILINE)
+    if dispatch is None:
+        raise CouldNotRun(f"the rendered session has no `## {DISPATCH}` heading")
     compression = text.find(f"- {COMPRESSION.marker}")
-    if compression != -1 and compression > intent.start():
-        found.append(f"{OVERRIDE}: {COMPRESSION.key}: {COMPRESSION.name} does not run before `{INTENT_CHECK}`")
-    for key in SECTION_HEADINGS:
+    if compression != -1 and compression > dispatch.start():
+        found.append(f"{OVERRIDE}: {COMPRESSION.key}: {COMPRESSION.name} does not run before `## {DISPATCH}`")
+    for key in SECTION_LEADS:
         if FOLLOWUP_FLAG in session.section(key):
             found.append(
                 f"{OVERRIDE}: {key}: an entry carries the one-follow-up rule ({FOLLOWUP_FLAG}), which is marshal's "
@@ -179,7 +195,7 @@ def findings(session: Session) -> list[str]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Check a rendered bmad-build-auto session for marshal's rules.")
+    parser = argparse.ArgumentParser(description="Check a rendered bmad-agent-dev session for marshal's rules.")
     parser.add_argument("--project-root", type=Path, required=True)
     args = parser.parse_args(argv)
     try:

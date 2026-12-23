@@ -1,0 +1,49 @@
+# The entries of Epic 170, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the BMAD upgrade removes a skill its target retires"
+description = "WHEN a target release retires a skill, the upgrade's apply removes the skill's folder, its harness links and its lock row, and then runs its lock check."
+verify = "a test plants a retired skill and fails with the removal reverted; after the remove step the folder, the links and the lock row are gone and a kept skill is untouched; both steward suites exit 0"
+covers = ["STEWRD-CAP-209", "STEWRD-REQ-76"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the five BMAD-METHOD modules are installed at v7.3.0"
+description = "The apply moves the five BMAD-METHOD rows to v7.3.0, `bmad-distill` joins the core-tools row, the two retired skills go, and the pages generated from the lock are regenerated. Builds after doctor Story 87.1."
+verify = "steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, bmad-cursor-mdc-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0"
+covers = ["STEWRD-CAP-210", "STEWRD-REQ-77"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the team's build settings reach bmad-agent-dev"
+description = "The workflow settings the team keeps in the two Build override files move to `_bmad/custom/bmad-agent-dev.toml`, each with its disposition row, because v7.3.0 builds through `bmad-agent-dev`."
+verify = "bmad_override_check.py exits 0; every override of bmad-agent-dev.toml has a disposition row; the rendered bmad-agent-dev workflow carries the marshal front-door fact"
+covers = ["STEWRD-CAP-210", "STEWRD-REQ-77"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "the estate installs conda-forge bmad-method 7.3.0"
+description = "Both pixi.toml declarations, the lock, environment.yaml and the generated catalogs name conda-forge bmad-method 7.3.0, and the module set records the Skills CLI that package carries."
+verify = "pixi.lock holds bmad-method 7.3.0 in every python environment; pixi list in pyforge-guild shows 7.3.0; pin-policy-check, skill-lock-check, bmad-estate-check and llms-full-check exit 0"
+covers = ["STEWRD-CAP-196"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true

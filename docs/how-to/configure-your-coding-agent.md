@@ -22,7 +22,7 @@ sources:
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
-verified: 2026-12-22
+verified: 2026-12-23
 ---
 
 # How to Configure Your Coding Agent for This Repo
@@ -166,7 +166,7 @@ Two rules keep a grade honest. A quote counts as `shown` only when the session's
 
 ## BMAD v7 boot
 
-BMAD Method 7.2.1 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
+BMAD Method 7.3.0 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
 
 Skill folders:
 
