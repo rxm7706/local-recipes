@@ -6,7 +6,7 @@ Verified against: BMAD-METHOD `v7.2.0` (2026-12-04), the newest release on 2026-
 Research was read-only: nothing was installed, no `bmad setup` ran, no file in the repository changed.
 Everything below comes from primary sources fetched that day unless a line says otherwise.
 Agents: start at section 12. Operators planning the move: sections 8 to 11.
-Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 16, the addendum of 2026-12-22, points at that card.
+Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17, the addendum of 2026-12-23, points at that card.
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
@@ -1379,3 +1379,19 @@ Agents on Cursor, Copilot and Devin open `docs/reference/bmad-v7-agent-card.md`.
 ### 16.4 Retrieval
 
 `bmad` first. `scribe recall --mode planning` for Dreams, Specs and decisions. Marshal `codegraph` for symbols. CocoIndex and graphifyy stay compile extras. Do not install cocoindex-code, `graphify install`, or a plugin-marketplace BMAD on this tree.
+
+## 17. Addendum of 2026-12-23: v7.3.0, `bmad-agent-dev`, `bmad-distill`
+
+The body above is not rewritten. Section 16 still records the 2026-12-22 card at 7.2.1. This addendum records what a session needs on 2026-12-23.
+
+### 17.1 Installed line
+
+The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version source. BMAD-METHOD modules are at `v7.3.0`. TEA remains at `v4.10.3`. Do not type a version into a session from this paragraph when the catalog disagrees.
+
+### 17.2 Build skill
+
+Unattended and interactive builds go through `bmad-agent-dev`. `bmad-build` and `bmad-build-auto` are deprecated aliases and still run. This repo's measured front door stays `marshal factory dispatch` or `spin`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`.
+
+### 17.3 Distill
+
+`bmad-distill` is installed with core-tools at v7.3.0. It replaces `bmad-ingest` for condensing sources into cited notes.

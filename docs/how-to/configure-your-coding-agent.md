@@ -166,7 +166,7 @@ Two rules keep a grade honest. A quote counts as `shown` only when the session's
 
 ## BMAD v7 boot
 
-BMAD Method 7.2.1 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
+BMAD Method 7.3.0 is already installed. Do not run `npx bmad-method`, `npx skills add`, or a plugin marketplace install on this repository.
 
 Skill folders:
 

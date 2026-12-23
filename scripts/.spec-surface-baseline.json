@@ -481,17 +481,17 @@
    "docs/explanation/platform-deployment-architecture.md": "747465ad2f9486fbdd3c09315fd3deecf5327b49",
    "docs/explanation/platform-requirements.md": "5ba52743ac8e1bb4c54e7086eb43a47f325eb9f7",
    "docs/explanation/pyforge-ecosystem-architecture.md": "bd4e7de3ebc91ea66a9b81098b12a4aa2d57936f",
-   "docs/explanation/pyforge-estate-overview.md": "fa9e7480febede6eb30c196a10428e8b6378878e",
+   "docs/explanation/pyforge-estate-overview.md": "888fb5aac1524f7b9387b515c086bf2328a29124",
    "docs/explanation/the-detector-framework.md": "00b724ac2fb437f37a579ec4ee762845c0d81376",
-   "docs/explanation/the-tier-model-and-data-flow.md": "3aeebe00e4dbcaeb295026ad8047b12bc1c71e25",
+   "docs/explanation/the-tier-model-and-data-flow.md": "0f854725fd3900640b21c6425b88163ff5e452b5",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "42ee9dc0bb536792240f23b8912f6670b691e988",
    "docs/how-to/ai-engine-operations.md": "a730002d5467b7afe73b2fff58e7cc0b4763349f",
    "docs/how-to/air-gapped-mirror-setup.md": "0b57ac077c6f0a5000da1295ec3f53230505f861",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "74df0060020a5602c577351d51eec5ab5be51abb",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "cb4dfb99d0651358005e598e457bc907bbde4e2d",
-   "docs/how-to/configure-your-coding-agent.md": "e8ad0346266c8553ae11dfb14eeb0b28788f9e1e",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "75f8842d9bbbab5312b11e3849385b9c4f474623",
+   "docs/how-to/configure-your-coding-agent.md": "2d7f27c627c655ea0c4d62e2a333360b67a73bd4",
    "docs/how-to/cut-over-to-bmad-v7.md": "7798294ecd2992e55f586794b70de16db8c2d93d",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "8df243ffda0da298b286365c151baf7ba15c76c0",
    "docs/how-to/detect-concurrent-agent-activity.md": "6bc42673d6ee095d84e5694cc279a047ee466577",
@@ -521,7 +521,7 @@
    "docs/how-to/refresh-the-estate.md": "2712b6bd4d10920ded5e409ed7a135d61c78bf8e",
    "docs/how-to/restore-operations.md": "b7738fc956b1d4cc48561c68a5389484401d1ccd",
    "docs/how-to/rotate-platform-secrets.md": "2ca4133491cb219f167aa7a003f6329c2eeb15c2",
-   "docs/how-to/run-a-deferral-burn-down.md": "624e55968dc298b290794c4330ebcdb1181e95b3",
+   "docs/how-to/run-a-deferral-burn-down.md": "782d41e148e6db809d27cbdc047b84871ea1146d",
    "docs/how-to/run-and-read-pr-preflight.md": "30de723f747029a9b6fe45984ac5f7c9b0a88968",
    "docs/how-to/run-and-understand-detectors.md": "e130783da4edf913a4848faa3fe2a83dbfbdb7e4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "e30f905193b2a2c6b6e3bf9d9720e163f09c5550",
@@ -846,7 +846,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "1bda24513fea7d86fe782f1a319b0941282acffa"
+  "memlog": "c6b6ddbc215465f536f48cb6252976d674670d96"
  },
  "guild/coverage-gate-independence": {
   "files": {

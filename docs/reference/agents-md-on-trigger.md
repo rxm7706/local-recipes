@@ -1,7 +1,7 @@
 ---
 sources:
   - AGENTS.md
-verified: 2026-12-22
+verified: 2026-12-23
 ---
 
 # AGENTS.md, read on trigger
@@ -67,11 +67,11 @@ each section states the v7 form of the root's rule, and what the move made moot 
    (`(ready <date>)`, then `(shipped <date>)` once met; the chain standard,
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4);
    a plan moves as § *Behavioural guidelines* item 6 says.
-3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-build-auto`) can drive
+3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-agent-dev`) can drive
    a ready Story's build unattended. The default way to run
    a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
    both journal the run and benchmark it against the shared substrate/compression layers.
-   Invoking `bmad-build-auto` bare is a sanctioned but unmeasured path — it forgoes those layers,
+   Invoking `bmad-agent-dev` bare is a sanctioned but unmeasured path — it forgoes those layers,
    the journal entry, and the per-harness savings benchmark that reads it.
 4. **Gap-closure is not exempt, nor is realization work.** Closing a realization gap, realizing a
    capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
@@ -227,7 +227,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    of the ticket tree, precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
    not exempt; a standalone `recipes/` change is the one carve-out (§ *Dream-first workflow* item 5).
 6. **State over action** — when a harness drives (`marshal factory dispatch` / `spin`, `bmad-loop`,
-   `bmad-build-auto`), report progress by moving the plan's frontmatter `status` through
+   `bmad-agent-dev`), report progress by moving the plan's frontmatter `status` through
    `draft → ready-for-dev → in-progress → in-review → built`, where a build stops, and marshal marks
    `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by
    narrating in chat. That is the ladder of marshal's one status table,

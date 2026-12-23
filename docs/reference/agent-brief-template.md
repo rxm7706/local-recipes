@@ -4,7 +4,7 @@ sources:
   - docs/governance/guild-roster.json
   - .agents/memory/hubs/orchestration.md
   - src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # Agent brief template
