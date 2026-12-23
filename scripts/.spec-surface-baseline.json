@@ -851,11 +851,11 @@
  "guild/coverage-gate-independence": {
   "files": {
    "docs/governance/coverage-thresholds.toml": "554b3ead8e3d328083d68a007e14377ef68ba876",
-   "scripts/coverage_gate.py": "c8a173f3926622acdb93f97a0c653c9bfa507960",
+   "scripts/coverage_gate.py": "47f2e7a88218ac351ea09f19b6d81ba25dd16879",
    "scripts/coverage_gates_ci.py": "3aba580d657608d8d591d92fbd284640473c2a21",
    "scripts/run_station_coverage_gate.py": "786621b0d33c00ece96c4ee9444621c345fc894f"
   },
-  "memlog": "1b2d2abfd72af9f3714c374dfe6827dce6791223"
+  "memlog": "515358dd7cb143cac00bd53ed6647f9df0067f7d"
  },
  "guild/feature-flag-governance": {
   "files": {},
