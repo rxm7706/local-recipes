@@ -56,6 +56,8 @@ modified, 41 moved and none removed from the provenance map (`append_memlog` and
 it: the station's stories come from its initiative in the ticket tree, the loop homes are
 parked (`factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`), and the contract
 and the glossary sit in the initiative's ticket tree.
+Corrected in place at 0.1.5 on 2026-12-22 (marshal Story 141.1, MARSHL-CAP-313): a dispatch launches
+`bmad-agent-dev` in auto mode, the skill BMAD v7.3.0 builds with; no export or cited line moved.
 
 ## Description
 
@@ -115,7 +117,7 @@ paragraph there before you run a verb you have not run. `marshal <verb> --help` 
 | `homes` | Lists every discovered `loop/<slug>` worktree and verifies isolation, read-only [AST:src/pyforge/marshal/cli/init.py:L328] | Each home is `home_state: parked` while the loop homes are parked |
 | `check [--scope repo\|runtime\|all]` | Routes to `scripts/detectors.py`, the detector registry [AST:src/pyforge/marshal/cli/check.py:L90] | An advisory detector is one INFO note naming its count (`MRS-CHECK-006`), exit `0` |
 | `seed check\|init\|adopt\|update\|accept\|kit\|explain\|version` | Genesis scaffold, adopt, conformance check and update of a project from marshal's seed templates; `check` is the read-only report [SRC:src/pyforge/marshal/cli/seed.py:L1355] | `accept` and `kit` are dry runs without `--apply`, and `accept --apply` needs `--reason` and a clean worktree [SRC:src/pyforge/marshal/cli/seed.py:L1381]; the project comes from `--project`, then `BMAD_ACTIVE_PROJECT`, and no active-project marker is read [SRC:src/pyforge/marshal/cli/seed.py:L210-L228] |
-| `factory dispatch <slug> <story>` or `--stories K1,K2` | Launches one detached `bmad-build-auto` session on one ticket of the station's initiative, in a fresh worktree from `origin/main` [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953] | Refuses before any worktree: `MRS-DISP-005` for a reference `tickets.py find` cannot resolve, `MRS-DISP-070` for a ticket the feed does not list as startable, `MRS-DISP-032` for both or neither of `story` and `--stories`; a landing marks the plan `done` through the ticket tree and writes no feed or ledger [SRC:src/pyforge/marshal/cli/dispatch.py:L3610-L3646] |
+| `factory dispatch <slug> <story>` or `--stories K1,K2` | Launches one detached `bmad-agent-dev` session in auto mode on one ticket of the station's initiative, in a fresh worktree from `origin/main` [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953] | Refuses before any worktree: `MRS-DISP-005` for a reference `tickets.py find` cannot resolve, `MRS-DISP-070` for a ticket the feed does not list as startable, `MRS-DISP-032` for both or neither of `story` and `--stories`; a landing marks the plan `done` through the ticket tree and writes no feed or ledger [SRC:src/pyforge/marshal/cli/dispatch.py:L3610-L3646] |
 | `factory drain --mode drain_to_zero\|leave_one\|skip_on_blocked` | One story per station from each initiative's ordered backlog, detached, chained once the predecessor's landing marks its plan `done` [AST:src/pyforge/marshal/cli/dispatch.py:L4580] [AST:src/pyforge/marshal/cli/dispatch.py:L6749] | `--mode` is required and never defaulted; `--plan` launches nothing (exit `4` when a station's next story would not dispatch cleanly, `1` when a plan cannot be computed); a station with no ticket breakdown is reported and no v6 ledger is read [AST:src/pyforge/marshal/cli/dispatch.py:L5556] |
 | `factory dispatch-attach`, `dispatch-resume`, `checkpoint` | Follow a live dispatch session log, re-spawn its supervision without blocking, and commit a local-only WIP checkpoint for an in-flight session | They act on a dispatch run, never on a loop-home run |
 | `factory spin`, `attach`, `resume` | Parked: listed with help that starts `[parked]`, each refuses before any launch | One line on standard error, `MRS-SPIN-019 <reason>`, and exit `2`; the reason names the condition that ends the park (a released bmad-loop whose ticket mode marshal has verified against its harness range, then one Story that proves `factory spin` in one home) [SRC:src/pyforge/marshal/core/status.py:L426-L455] [AST:src/pyforge/marshal/cli/spin.py:L1148]; never describe spin as a launch that works today |
@@ -293,7 +295,7 @@ repository, hand-edited managed content) · `4` `NeverWriteViolation` · `5`
   [AST:src/pyforge/marshal/cli/init.py:L328].
 - **Check** — existing detector registry, not a second engine
   [SRC:src/pyforge/marshal/cli/check.py:L1-L10].
-- **Factory** — detached launches: `dispatch` (one `bmad-build-auto` ticket session) and
+- **Factory** — detached launches: `dispatch` (one `bmad-agent-dev` ticket session) and
   `drain` (a chained campaign); `spin` (bmad-loop) is parked
   [SRC:src/pyforge/marshal/cli/dispatch.py:L1-L28].
 - **MCP** — `marshal-mcp` wraps the CLI one tool per verb, no craft logic

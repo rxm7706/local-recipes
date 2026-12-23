@@ -1882,7 +1882,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-044",
         # Story 51.4 (MARSHL-CAP-252): the pre-launch guard's
         # worktree spec is `status: blocked` -- refuse to relaunch
-        # bmad-build-auto without an operator decision. The sibling of
+        # the build session without an operator decision. The sibling of
         # MRS-DISP-040's `done`-status CAP-4-only refusal above.
         "MRS-DISP-045",
         # Story 51.11 (CAP-258): a worktree spec reads status: blocked but
@@ -2025,7 +2025,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # 2026-09-10: MRS-PREFLIGHT-016 -- the Tier-3 `sprint-status.yaml`
         # `marshal factory spin`/bmad-loop reads has drifted stale against
         # the tracked `sprint-status-ledger.yaml` `marshal factory
-        # dispatch`/bmad-build-auto reads instead (an actionable story in
+        # dispatch` reads instead (an actionable story in
         # the ledger missing from the Tier-3 copy). WARN, never blocking --
         # `marshal refresh` is the fix; this is only the smoke detector for
         # the silent "0 actionable stories" failure mode it replaces.

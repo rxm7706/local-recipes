@@ -3,7 +3,7 @@ title: "141.1: a dispatch launches bmad-agent-dev in auto mode"
 type: chore
 ticket: 1
 created: '2026-12-22'
-status: ready-for-dev
+status: in-progress
 story: 141-1-a-dispatch-launches-bmad-agent-dev-in-auto-mode
 spec: spec-pyforge-marshal
 difficulty: hard

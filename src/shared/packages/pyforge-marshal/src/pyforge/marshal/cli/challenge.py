@@ -83,8 +83,8 @@ CHAIN_STANDARD_SPEC = "one-chain-per-station"
 CHAIN_STANDARD_NAME = "CHAIN-STANDARD.md"
 CHAIN_STANDARD_DREAM_RELPATH = "docs/dreams/one-chain-per-station.md"
 GLOSSARY_NAME = "glossary.md"
-# Marshal Story 139.9 (CAP-310): v7's plan template, in the build skill's real folder (the readiness standard).
-PLAN_TEMPLATE_RELPATH = ".agents/skills/bmad-build-auto/plan-template.md"
+# The readiness standard (Story 141.1, CAP-313): the build skill's factory contract; v7.3.0 ships no plan template.
+PLAN_STANDARD_RELPATH = ".agents/skills/bmad-agent-dev/references/factory-contract.md"
 # Marshal Story 139.12 (CAP-298): the initiative template the PO skill ships (mint's standard).
 INITIATIVE_TEMPLATE_RELPATH = ".agents/skills/bmad-agent-po/assets/initiative-template.md"
 # Marshal Story 139.12 (CAP-303, operator ruling 2026-12-07 (ap)): an accepted finding reaches a plan through the PO.
@@ -524,10 +524,10 @@ def artifact_dir(root: Path, slug: str, config: core.ChallengeConfig) -> Path:
 def default_standards(root: Path, slug: str, stage: str, idmap: core.IdMap | None = None) -> tuple[Path, ...]:
     """Each stage's standard when the ``[challenge]`` block names none for it (CAP-299, Story 113.12), each a file
     present after the install (Story 139.12): mint reads the initiative template the PO skill ships and the chain
-    standard, decompose the chain standard and the station's initiative ticket its epics claim, readiness v7's plan
-    template (Story 139.9), drift the initiative ticket, rules the chain standard."""
+    standard, decompose the chain standard and the station's initiative ticket its epics claim, readiness the build
+    skill's factory contract (Story 141.1), drift the initiative ticket, rules the chain standard."""
     if stage == "readiness":
-        return (root / PLAN_TEMPLATE_RELPATH,)
+        return (root / PLAN_STANDARD_RELPATH,)
     if stage == "drift":
         return (spec_path(root, slug),)  # the code is judged against the Spec
     chain = chain_standard_path(root, idmap)

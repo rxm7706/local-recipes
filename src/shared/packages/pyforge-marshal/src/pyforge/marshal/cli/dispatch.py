@@ -1,5 +1,5 @@
 """``marshal factory dispatch`` (Story 22.1, FR-193 CAP-1) -- launch exactly
-one worktree-isolated ``bmad-build-auto`` session under marshal governance.
+one worktree-isolated ``bmad-agent-dev`` session, in auto mode, under marshal governance.
 
 Story 22.7 (FR-193 CAP-7) adds ``marshal factory drain``: the fleet-wide
 campaign mode that reads every pyforge station's ordered backlog from its
@@ -272,7 +272,7 @@ def _is_safe_campaign_id(raw: str) -> bool:
 def add_factory_dispatch_subparser(factory_subparsers: argparse._SubParsersAction) -> None:
     parser = factory_subparsers.add_parser(
         "dispatch",
-        help="Launch one detached bmad-build-auto story session (Story 22.1).",
+        help="Launch one detached bmad-agent-dev story session (Story 22.1).",
         description=(
             "Provisions a fresh isolated worktree from origin/main, launches "
             "exactly one detached session harness run with BMAD_ACTIVE_PROJECT "
@@ -937,7 +937,7 @@ def _discard_worktree_index(fs: FsPort, index_dir: Path) -> None:
     measured 2026-09-29, even over a corrupt db), so the fallback that follows
     a failed sync must clear the copied index first or it would report a build
     that never ran. And a session must not open on a half-built index:
-    ``bmad-build-auto``'s step 01 prefers ``.codegraph/codegraph.db`` whenever
+    the build session prefers ``.codegraph/codegraph.db`` whenever
     it exists (Story 28.33), and a timeout can leave a partial db behind. Only
     called for a directory this run created; a re-dispatched worktree's own
     index is never touched. Never raises."""
@@ -3539,7 +3539,7 @@ def dispatch_once(
     if output_finding is not None:
         findings.append(output_finding)
     # Story 77.1 (CAP-282): give the worktree a codegraph index -- a copy of
-    # the primary checkout's base, synced -- so `bmad-build-auto`'s step 01
+    # the primary checkout's base, synced -- so the build session
     # finds `.codegraph/codegraph.db` (Story 28.33). Never blocks: every
     # failure is a named WARN and the session runs without the index.
     structure_graph = _seed_dispatch_structure_graph(
@@ -3603,7 +3603,7 @@ def dispatch_once(
         findings.append(wip_finding)
 
     # Story 29.2: worktree spec status: done (follow-up not recommended)
-    # is session-terminal. CAP-4 only — never another bmad-build-auto
+    # is session-terminal. CAP-4 only — never another build session
     # because main's ledger is still backlog.
     spec_status_rewrite: dict[str, str] | None = None
     if ticket is not None:
@@ -3767,7 +3767,7 @@ def dispatch_once(
                 severity=Severity.ERROR,
                 message=(
                     f"story {render_feed_key(story_key)!r} worktree spec is "
-                    f"status: blocked -- not relaunching bmad-build-auto without "
+                    f"status: blocked -- not relaunching bmad-agent-dev without "
                     f"an operator decision (blocking condition: "
                     f"{parse_blocking_condition(live_spec_text) or 'not stated'})"
                 ),

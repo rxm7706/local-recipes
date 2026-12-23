@@ -47,7 +47,7 @@ named finding and never blocks.
 **Factory dispatch** (`marshal factory dispatch <slug> <story>`)
 [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953]: provisions a fresh
 isolated worktree from `origin/main` and launches exactly one detached
-`bmad-build-auto` session on one ticket of the station's initiative (v7's build contract), with
+`bmad-agent-dev` session in auto mode on one ticket of the station's initiative (v7's build contract), with
 `BMAD_ACTIVE_PROJECT` set per invocation, journals the launch and returns promptly. The measured
 front door for one story. Before any worktree exists the ticket must resolve and the station's
 feed must list it as startable: a reference `tickets.py find` cannot resolve is `MRS-DISP-005`,

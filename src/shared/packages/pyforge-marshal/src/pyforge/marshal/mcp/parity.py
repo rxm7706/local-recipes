@@ -36,7 +36,7 @@ CLI_ONLY_VERBS: frozenset[str] = frozenset(
         "adapters",
         # Story 28.8: `marshal context` answers derived-planning-context
         # freshness for ONE epic of ONE station, consumed by
-        # bmad-build-auto's own routing step -- not a fleet-status read an
+        # the build session's own retrieval step -- not a fleet-status read an
         # MCP client would call. CLI-only until a consumer needs it there.
         "context",
         # Story 28.5: `marshal benchmark` builds the CAP-9 counterfactual

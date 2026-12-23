@@ -1,5 +1,5 @@
 """``BuildHarnessPort`` -- the FR-52 seam for the second engine
-(``bmad-build-auto`` / a plain background agent session), sibling to
+(``bmad-agent-dev`` in auto mode / a plain background agent session), sibling to
 ``HarnessPort``'s bmad-loop coverage (Story 22.1, spec-marshal-single-story-
 dispatch CAP-1; Story 22.8 / CAP-8 makes it adapter-plural and
 profile-driven).
@@ -156,7 +156,7 @@ class BuildHarnessPort(Protocol):
         ticket: str | None = None,
     ) -> DispatchLaunchResult:
         """Detach-launch one plain background agent session running
-        ``bmad-build-auto`` against ``spec_path`` inside ``worktree``, using
+        ``bmad-agent-dev`` against ``spec_path`` inside ``worktree``, using
         ``resolution``'s profile (Story 22.8: argv rendered from the
         profile's declarative template; the model tier translated per
         profile, omitted-with-reason rather than guessed).

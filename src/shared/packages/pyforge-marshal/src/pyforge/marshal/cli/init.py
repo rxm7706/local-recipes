@@ -1692,7 +1692,7 @@ def run_preflight(
     # `story_feed_error`/`story_feed_keys` above only prove the Tier-3
     # `sprint-status.yaml` bmad-loop reads PARSES -- they say nothing about
     # whether it still agrees with the TRACKED `sprint-status-ledger.yaml`
-    # `marshal factory dispatch`/`bmad-build-auto` read instead. Nothing
+    # `marshal factory dispatch` reads instead. Nothing
     # keeps the two in sync automatically (`marshal refresh` now
     # regenerates the Tier-3 copy, but a spin between refreshes, or a
     # ledger edited by hand, can still drift). A stale Tier-3 copy is not an

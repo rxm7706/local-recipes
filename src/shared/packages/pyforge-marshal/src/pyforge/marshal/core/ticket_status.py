@@ -85,7 +85,7 @@ class TicketStatus:
     ``kind`` is ``"plan"`` for a plan status and ``"board"`` for the state of a ticket with no plan. ``count`` is the
     total it is counted in and ``shows_as`` what a view shows. ``meets_prerequisite`` is true only for ``done``: a
     ticket waiting on this one may start. ``build_finished``: a build session ended on it, so no further
-    ``bmad-build-auto`` starts unless its plan asks for one more review (``done``; ``built``). ``land_only``: a
+    build session starts unless its plan asks for one more review (``done``; ``built``). ``land_only``: a
     re-dispatch may verify and land its work without a new session (``in-review``, ``built``, ``done``). ``final``:
     a landing leaves it as it is and never marks it ``done`` (``done``, ``blocked``, ``dropped``)."""
 

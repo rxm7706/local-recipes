@@ -1,13 +1,15 @@
 """Marshal Story 139.9 (MARSHL-CAP-310): marshal's build-session rules are overrides and gates.
 
-Under v7 ``bmad-build-auto`` is installed from a pinned source, at its real folder ``.agents/skills/bmad-build-auto``
-(operator rulings 2026-12-07 (aa): 'All seven' and (bd): 'One real tree for everything'), so each rule marshal adds to a
-build session is an entry of the tracked override ``_bmad/custom/bmad-build-auto.toml``. These tests render the skill
-with the root's own ``_bmad/scripts/render_skill.py`` and the tracked overrides, as a session's ``SKILL.md`` command
-does, and hold the printed session to every rule: output compression runs before ``Intent check``, the structure-graph
-fact, the retrieval step and each of the five facts. On a fixture copy with one override removed the same check exits 1
-naming that override. The check is ``tests/_support/build_session_render.py``; it reads the rendered workflow and never
-a file of the installed skill.
+Under v7 the build skill is installed from a pinned source, at its real folder under ``.agents/skills/`` (operator
+rulings 2026-12-07 (aa): 'All seven' and (bd): 'One real tree for everything'), so each rule marshal adds to a build
+session is an entry of a tracked override. Marshal Story 141.1 (MARSHL-CAP-313): the build skill is
+``bmad-agent-dev`` in auto mode, the one BMAD v7.3.0 builds with and a dispatch launches, and its override is
+``_bmad/custom/bmad-agent-dev.toml``. These tests render the skill with the root's own
+``_bmad/scripts/render_skill.py`` and the tracked overrides, as an unattended session's ``SKILL.md`` command does, and
+hold the printed session to every rule: output compression runs before the session routes its request, the
+structure-graph fact, the retrieval step and each of the five facts. On a fixture copy with one override removed the
+same check exits 1 naming that override. The check is ``tests/_support/build_session_render.py``; it reads the
+rendered workflow and never a file of the installed skill.
 
 The module reads the repository's ``_bmad/`` and ``.agents/skills/``, so it is ``live_tree``. The live tree's render
 snapshot lands under ``_bmad/render/``, which git ignores.
@@ -55,18 +57,20 @@ def _fixture_copy(root: Path, into: Path) -> Path:
     """The root's ``_bmad/`` (without its render snapshots) and the build skill's real folder, copied."""
     copy = into / "repo"
     shutil.copytree(root / "_bmad", copy / "_bmad", ignore=shutil.ignore_patterns("render"))
-    shutil.copytree(root / ".agents" / "skills" / "bmad-build-auto", copy / ".agents" / "skills" / "bmad-build-auto")
+    skill = _support().SKILL
+    shutil.copytree(root / ".agents" / "skills" / skill, copy / ".agents" / "skills" / skill)
     return copy
 
 
 def _remove_entry(copy: Path, key: str, marker: str) -> str:
     """Remove the one override entry of ``key`` that starts with ``marker`` from the copy; return the removed line."""
-    override = copy / "_bmad" / "custom" / "bmad-build-auto.toml"
+    override = copy / _support().OVERRIDE
     lines = override.read_text(encoding="utf-8").splitlines(keepends=True)
     hits = [line for line in lines if line.lstrip().startswith(f'"{marker}')]
     assert len(hits) == 1, f"the override holds {len(hits)} entries starting {marker!r}"
     override.write_text("".join(line for line in lines if line is not hits[0]), encoding="utf-8")
-    entries = tomllib.loads(override.read_text(encoding="utf-8"))["workflow"][key.removeprefix("workflow.")]
+    table, _, name = key.partition(".")
+    entries = tomllib.loads(override.read_text(encoding="utf-8"))[table][name]
     assert not any(entry.startswith(marker) for entry in entries)
     return hits[0]
 
@@ -82,8 +86,9 @@ def _run_check(root: Path) -> subprocess.CompletedProcess[str]:
 
 
 def test_the_rendered_session_holds_every_rule_marshal_adds() -> None:
-    """The live tree: ``.agents/skills/bmad-build-auto`` rendered with the tracked overrides holds each rule, each
-    under the activation section of the key that carries it, and the compression step before ``Intent check``."""
+    """The live tree: ``.agents/skills/bmad-agent-dev`` rendered in auto mode with the tracked overrides holds each
+    rule, each in the part of the workflow that shows its key's entries, and the compression step before the session
+    routes its request under ``## Dispatch``; the ``BUILD`` entry sends it to the rendered ``build.md``."""
     check = _support()
     session = check.render_session(_repo_root())
     assert check.findings(session) == []
@@ -91,8 +96,10 @@ def test_the_rendered_session_holds_every_rule_marshal_adds() -> None:
         section = session.section(rule.key)
         assert any(line.startswith(f"- {rule.marker}") for line in section.splitlines()), rule.name
     text = session.text
-    assert text.index(f"- {check.COMPRESSION.marker}") < text.index(f"## {check.INTENT_CHECK}")
-    assert f"## {check.INTENT_CHECK}" in session.first_step
+    assert text.index(f"- {check.COMPRESSION.marker}") < text.index(f"## {check.DISPATCH}\n")
+    assert session.first_step.startswith("# Build\n")
+    assert check.SKILL == "bmad-agent-dev" and check.AUTO_MODE == "workflow.interactive=false"
+    assert "Autonomous mode: skip greetings and interactive prompts." in session.workflow
     assert [rule.name for rule in check.FIVE_FACTS] == [
         "the front door",
         "the session close",
@@ -102,14 +109,17 @@ def test_the_rendered_session_holds_every_rule_marshal_adds() -> None:
     ]
 
 
-def test_the_five_facts_keep_their_key_with_bad_spec_written_bad_plan() -> None:
-    """The five facts are ``persistent_facts`` entries of the tracked override: the preserve fact names ``bad_plan``
-    and never ``bad_spec``, the frontmatter rule names the plan, and the front door is ``marshal factory dispatch``."""
+def test_the_five_facts_keep_their_key_in_the_words_this_skill_needs() -> None:
+    """The five facts are ``persistent_facts`` entries of the tracked override. This skill has no ``intent_gap``,
+    ``bad_plan`` or ``bad_spec`` revert, so the preserve fact covers any revert or discard of the run; the frontmatter
+    rule names the result file and the plan; and the front door is ``marshal factory dispatch``."""
     check = _support()
     facts = check.render_session(_repo_root()).section(check.FACTS)
-    assert "bad_spec" not in facts
-    assert "Before any `intent_gap` or `bad_plan` revert" in facts
-    assert "each frontmatter key of the plan file appears once" in facts
+    for retired in ("bad_spec", "bad_plan", "intent_gap"):
+        assert retired not in facts, retired
+    assert "Before you revert or discard a change of this run" in facts
+    assert "marshal preserve tag --producer build" in facts
+    assert "each frontmatter key of the result file, or of the existing plan this run updates, appears once" in facts
     assert "`marshal factory dispatch`" in facts
 
 
@@ -118,7 +128,7 @@ def test_the_one_follow_up_rule_is_no_override_entry() -> None:
     alone (``core/dispatch_harness_done.py``): no activation entry of the rendered session carries it."""
     check = _support()
     session = check.render_session(_repo_root())
-    for key in check.SECTION_HEADINGS:
+    for key in check.SECTION_LEADS:
         assert check.FOLLOWUP_FLAG not in session.section(key), key
 
 
@@ -158,9 +168,7 @@ def test_a_fixture_copy_with_one_override_removed_exits_1_naming_it(rule_name: s
 def test_a_fixture_copy_whose_render_halts_could_not_run(tmp_path: Path) -> None:
     """A render that halts is a could-not-run (exit 2), never a clean pass or a finding."""
     copy = _fixture_copy(_repo_root(), tmp_path)
-    (copy / "_bmad" / "custom" / "bmad-build-auto.toml").write_text(
-        '[workflow]\nroute = "sideways"\n', encoding="utf-8"
-    )
+    (copy / _support().OVERRIDE).write_text('[workflow]\ncommit = "sideways"\n', encoding="utf-8")
     result = _run_check(copy)
     assert result.returncode == 2, result.stdout + result.stderr
     assert result.stdout.startswith("COULD-NOT-RUN render_skill.py exited 1: HALT:")
