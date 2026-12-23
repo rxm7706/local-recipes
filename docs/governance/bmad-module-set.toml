@@ -36,8 +36,8 @@ records = ["bmad-method-7.2.1-hb68f8a3_0 (linux-64, osx-arm64)", "bmad-method-7.
 name = "core-tools"
 repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/core-tools"
-ref = "v7.2.1"
-commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+ref = "v7.3.0"
+commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
 skills = [
   "bmad",
   "bmad-advanced-elicitation",
@@ -47,7 +47,6 @@ skills = [
   "bmad-distill",
   "bmad-facilitate",
   "bmad-forge-idea",
-  "bmad-ingest",
   "bmad-party-mode",
   "bmad-review",
   "bmad-shard-pro",
@@ -58,8 +57,8 @@ skills = [
 name = "method"
 repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/method"
-ref = "v7.2.1"
-commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+ref = "v7.3.0"
+commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
 skills = [
   "bmad-agent-analyst",
   "bmad-agent-architect",
@@ -71,7 +70,6 @@ skills = [
   "bmad-build-auto",
   "bmad-code-review",
   "bmad-project-context",
-  "bmad-qa-generate-e2e-tests",
   "bmad-retrospective",
   "bmad-walkthrough",
   "bmod-method",
@@ -81,24 +79,24 @@ skills = [
 name = "toolsmith"
 repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/toolsmith"
-ref = "v7.2.1"
-commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+ref = "v7.3.0"
+commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
 skills = ["bmad-eval", "bmad-toolsmith", "bmod-toolsmith"]
 
 [[source]]
 name = "creative"
 repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/creative"
-ref = "v7.2.1"
-commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+ref = "v7.3.0"
+commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
 skills = ["bmad-creative-agent-director"]
 
 [[source]]
 name = "founder"
 repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/founder"
-ref = "v7.2.1"
-commit = "5b9138e610fb5f9d16e302b4be3f5f031f440864"
+ref = "v7.3.0"
+commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
 skills = ["bmad-founder-agent-advisor"]
 
 # TEA at v4.10.3 (CAP-191). The installer's code `tea`.
