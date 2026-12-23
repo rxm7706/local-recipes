@@ -22,7 +22,7 @@ The module set, the lock and the installed skills name v7.3.0, and the skill tha
 
 ## Requirements
 
-- STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin in one reviewed change, never by an installer choosing versions.
+- STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin (>=7.3.0,<8) in one reviewed change, never by an installer choosing versions.
 - STEWRD-CAP-209: WHEN a target release retires a skill, Steward's BMAD upgrade shall remove the skill's folder, its harness links and its lock row.
 - STEWRD-CAP-210: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`.
 - STEWRD-REQ-76 (FR-77): Steward's BMAD upgrade shall remove a retired skill's folder, harness links and lock row before its lock check. ← STEWRD-CAP-209

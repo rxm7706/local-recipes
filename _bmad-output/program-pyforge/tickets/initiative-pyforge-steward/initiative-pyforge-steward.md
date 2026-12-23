@@ -110,7 +110,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-66 (FR-67): Skill Forge shall keep its module tree and sixteen skills equal to the pinned conda package beside v7, so each station skill still validates. ← STEWRD-CAP-193
 - STEWRD-REQ-67 (FR-68): Steward shall keep every station's plan and status in one tracked program tree, `_bmad-output/program-pyforge/`, converted by a tracked script. ← STEWRD-CAP-194
 - STEWRD-REQ-68 (FR-69): Every capability shall keep an id, its Spec's prefix and number, that resolves in every form the estate cited it by before the move. ← STEWRD-CAP-195
-- STEWRD-REQ-69 (FR-70): A BMAD move on v7 shall be one reviewed change of the module set's pinned refs, judged before and after it lands. ← STEWRD-CAP-196
+- STEWRD-REQ-69 (FR-70): A BMAD move on v7 shall be one reviewed change of the module set's pinned refs and the conda-forge bmad-method pin >=7.3.0,<8, judged before and after it lands. ← STEWRD-CAP-196
 - STEWRD-REQ-70 (FR-71): No tracked workflow, task, script, config, test, skill or persona file shall name a v6 planning path outside dated records. ← STEWRD-CAP-197
 - STEWRD-REQ-71 (FR-72): The Frames, the foundry seed and the capability ledger shall name what the v7 store holds, every pointer resolving after the move. ← STEWRD-CAP-198
 - STEWRD-REQ-72 (FR-73): Steward shall give the cutover one tracked runbook that orders the merge and runs the way back before it is needed. ← STEWRD-CAP-199
@@ -314,7 +314,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-193: Skill Forge 12 shall keep working on a v7 tree, its module tree `_bmad/skf/` staying outside the lock, and each station skill still validating.
 - STEWRD-CAP-194: The estate's planning store shall be one tracked program tree, `_bmad-output/program-pyforge/`, with nine initiatives, converted by a tracked script.
 - STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
-- STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin in one reviewed change, never by an installer choosing versions.
+- STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin (>=7.3.0,<8) in one reviewed change, never by an installer choosing versions.
 - STEWRD-CAP-197: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
 - STEWRD-CAP-198: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9).
