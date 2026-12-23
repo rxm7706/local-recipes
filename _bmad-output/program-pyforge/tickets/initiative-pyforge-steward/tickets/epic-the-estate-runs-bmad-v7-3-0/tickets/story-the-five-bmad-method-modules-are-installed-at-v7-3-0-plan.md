@@ -3,7 +3,7 @@ title: "170.2: the five BMAD-METHOD modules are installed at v7.3.0"
 type: chore
 ticket: 2
 created: '2026-12-22'
-status: ready-for-dev
+status: in-progress
 story: 170-2-the-five-bmad-method-modules-are-installed-at-v7-3-0
 spec: spec-pyforge-steward
 difficulty: medium

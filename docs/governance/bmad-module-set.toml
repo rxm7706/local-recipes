@@ -26,8 +26,11 @@ version = "1.9.1"
 carried_by = "bmad-method 7.2.1"
 records = ["bmad-method-7.2.1-hb68f8a3_0 (linux-64, osx-arm64)", "bmad-method-7.2.1-h3ae0c29_0 (win-64)"]
 
-# BMAD-METHOD's five modules at v7.2.1 (operator ruling 2026-12-11 (by)), core tools first. The installer names each
-# by its code: `bmad-method install -m core-tools#v7.2.1,<code>#v7.2.1 -t <the seven> -y --no-telemetry`.
+# BMAD-METHOD's five modules at v7.3.0 (operator ruling 2026-12-22, which replaces the ref of ruling 2026-12-11 (by);
+# steward Story 170.2, STEWRD-CAP-210), core tools first. The installer names each by its code:
+# `bmad-method install -m core-tools#v7.3.0,<code>#v7.3.0 -t <the seven> -y --no-telemetry`. The `bmad-method` conda
+# package stays at 7.2.1: the Skills CLI it carries installs a skill from any pinned ref. v7.3.0 adds `bmad-distill`
+# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`.
 
 [[source]]
 name = "core-tools"
@@ -41,6 +44,7 @@ skills = [
   "bmad-brainstorming",
   "bmad-customize",
   "bmad-deep-recon",
+  "bmad-distill",
   "bmad-facilitate",
   "bmad-forge-idea",
   "bmad-ingest",
