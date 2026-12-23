@@ -808,6 +808,39 @@ def _lock_skills(repo: Path) -> dict[str, dict[str, Any]]:
     return {name: entry for name, entry in (skills or {}).items() if isinstance(entry, dict)}
 
 
+def _remove_retired_skill(repo: Path, name: str) -> tuple[str, ...]:
+    """Take away what is left of a retired skill: its folder, its harness links and its lock row (STEWRD-CAP-209).
+
+    The Skills CLI's ``remove`` can leave any of the three: 1.9.1 took only the harness links of the two skills v7.3.0
+    retires (the rehearsal of 2026-12-22), and the lock check then stopped the apply. Returns what this step removed,
+    in that order; an empty tuple when the CLI left nothing. A name that is not one folder name is never touched.
+    """
+    if not _is_plain_folder_name(name):
+        return ()
+    left: list[str] = []
+    folder = repo / skill_tree.CANONICAL / name
+    if os.path.lexists(folder):
+        _remove_path(folder)
+        left.append("its folder")
+    links = [repo / harness / name for harness in skill_tree.HARNESS_FOLDERS]
+    found = [link for link in links if os.path.lexists(link)]
+    for link in found:
+        _remove_path(link)
+    if found:
+        left.append("its harness links")
+    lock_path = repo / _LOCK_RELATIVE_PATH
+    try:
+        data = json.loads(lock_path.read_text(encoding="utf-8"))
+    except OSError, UnicodeDecodeError, ValueError:
+        data = None
+    skills = data.get("skills") if isinstance(data, dict) else None
+    if isinstance(skills, dict) and name in skills:
+        del skills[name]
+        lock_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")  # the Skills CLI's own layout
+        left.append("its lock row")
+    return tuple(left)
+
+
 def _installed_skill_names(repo: Path, rows: Sequence[ModuleSetRow]) -> set[str]:
     """Every skill the estate installs: the module set's rows, the lock, and the entries of the real tree."""
     names = {skill for row in rows for skill in row.skills} | set(_lock_skills(repo))
@@ -1450,7 +1483,8 @@ def apply_bmad_core_upgrade(
 
     - ``add`` (``--target REF``): writes each moved row's ``ref`` and skill names into the module set, runs the Skills
       CLI's ``add <repo>/<path>#<ref> -s <skills> -a <harnesses> -y`` per row and ``remove`` for each retired name the
-      estate installs, and writes each row's ``commit`` from the lock;
+      estate installs, takes away the folder, the harness links and the lock row the CLI leaves of such a name
+      (STEWRD-CAP-209), and writes each row's ``commit`` from the lock;
     - ``restore``: the frozen form, ``install --frozen-lockfile -a <harnesses>``;
     - ``update``: the update form, ``update -p -y``, which can move a skill to a ref no row names.
 
@@ -1458,9 +1492,10 @@ def apply_bmad_core_upgrade(
     stops it), lays Skill Forge's folders from the conda package, stages the skill folders, the lock and the module
     set, and runs the lock check, which stops it on a finding.
 
-    An apply whose installs change nothing is a refusal (``zero_diff``). ``_bmad/custom/**`` may change only by a
-    rename the pre-flight named; the scripts the estate's list names and ``_bmad/skf/**`` keep their bytes. The
-    checkout stays on the review branch, uncommitted.
+    An apply whose installs change nothing is a refusal (``zero_diff``): what only the apply's own removal of a
+    retired skill changed is no install's change. ``_bmad/custom/**`` may change only by a rename the pre-flight
+    named; the scripts the estate's list names and ``_bmad/skf/**`` keep their bytes. The checkout stays on the
+    review branch, uncommitted.
     """
     if form not in _APPLY_FORMS:
         raise UpgradeError(f"unknown apply form {form!r}; one of {', '.join(_APPLY_FORMS)}")
@@ -1511,6 +1546,7 @@ def apply_bmad_core_upgrade(
     steps: list[ApplyStep] = []
     notes: list[str] = []
     stopped: str | None = None
+    own_removals: set[str] = set()  # what only the apply's own removal of a retired skill changed: no install
 
     def step(name: str, argv: Sequence[str], *, tool_env: Mapping[str, str] | None) -> bool:
         nonlocal stopped
@@ -1549,6 +1585,15 @@ def apply_bmad_core_upgrade(
         retired = [item.name for item in preflight.retired if item.name in _lock_skills(repo)]
         if stopped is None and retired:
             step("skills-cli remove", [*base, "remove", *retired, "-a", *harnesses, "-y"], tool_env=env)
+        if stopped is None:
+            before_removal = set(list_changed_paths(repo))
+            for name in retired:
+                left = _remove_retired_skill(repo, name)
+                notes.append(
+                    f"retired skill {name} is removed"
+                    + (f": the Skills CLI's remove left {', '.join(left)}, which the apply took away" if left else "")
+                )
+            own_removals = set(list_changed_paths(repo)) - before_removal
         if stopped is None:
             lock = _lock_skills(repo)
             for row in moved:
@@ -1621,7 +1666,7 @@ def apply_bmad_core_upgrade(
         steps=tuple(steps),
         stopped_at=stopped,
         changed_paths=changed,
-        zero_diff=not changed,
+        zero_diff=not [path for path in changed if path not in own_removals],
         custom_changes=custom_changes,
         estate_scripts_changed=scripts_changed,
         skf_changed=skf_changed,

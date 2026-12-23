@@ -1,7 +1,7 @@
 """Harness-done relaunch gate (Story 29.2, SPEC CAP-11 marshal half).
 
 After the session harness exits ``done``, fleet drain must not start another
-``bmad-build-auto``. The next step is CAP-4 land only. Pure functions: parse
+build session. The next step is CAP-4 land only. Pure functions: parse
 the worktree spec's frontmatter facts and shape the operator message. I/O
 and landing stay in ``cli/dispatch.py`` / ``dispatch_land.py``.
 
@@ -142,7 +142,7 @@ def followup_review_recommended(text: str) -> bool:
 
 
 def blocks_harness_relaunch(status: str | None, followup: bool) -> bool:
-    """True when a further ``bmad-build-auto`` must not start: a finished build -- a v6 story spec's ``done``, or a
+    """True when a further build session must not start: a finished build -- a v6 story spec's ``done``, or a
     v7 plan's ``built`` (marshal Story 139.2, which v7's build ends at and never writes ``done`` past) -- whose
     follow-up flag does not ask for another review. Which statuses are a finished build is the status table's
     ``build_finished`` (Story 139.11); a status the table lacks is none."""
@@ -225,7 +225,7 @@ def should_take_harness_done_land_only(
     Besides a harness-done worktree spec, a latest run that journaled a refused
     or ``held-for-review`` ``dispatch-land`` outcome finished its session —
     re-dispatch verifies and lands (or holds again) without launching
-    ``bmad-build-auto`` — but only while the worktree spec still reads
+    a build session — but only while the worktree spec still reads
     ``in-progress`` or ``in-review``. A send-back to ``ready-for-dev`` or
     ``draft`` always launches a session."""
     if blocks_harness_relaunch(status, followup):

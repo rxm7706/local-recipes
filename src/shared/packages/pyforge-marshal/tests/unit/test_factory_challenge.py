@@ -197,7 +197,7 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     for slug, dream in (("pyforge-marshal", MARSHAL_DREAM), ("pyforge-atlas", ATLAS_DREAM)):
         _write(cli.dream_path(root, slug), dream)
     _write(root / cli.INITIATIVE_TEMPLATE_RELPATH)
-    _write(root / cli.PLAN_TEMPLATE_RELPATH)
+    _write(root / cli.PLAN_STANDARD_RELPATH)
     _write(root / cli.CHAIN_STANDARD_DREAM_RELPATH)
     _write(root / "AGENTS.md")
     _write(root / "src/pkg/mod.py")
@@ -569,13 +569,15 @@ def _chain(repo: Path) -> Path:
 def test_each_stage_names_its_own_default_standard(repo: Path) -> None:
     """Story 113.12 AC1-AC3 (EGM audit MAR-E2, MAR-D-R1): decompose reads the station Spec whose capability
     range its stories claim; drift and rules are unchanged. Marshal Story 139.9 (MARSHL-CAP-310): v7's
-    build skill has no story-spec template and v7 retires bmad-spec, so readiness reads v7's plan template from the
+    build skill has no story-spec template and v7 retires bmad-spec, so readiness reads its standard from the
     build skill's real folder. Marshal Story 139.12: the Spec is the station's initiative ticket, the chain standard is
     found in the guild initiative through the id map's prefix table, and mint reads the initiative template the PO
     skill ships, each under ``.agents/skills/``."""
-    chain, template = _chain(repo), repo / cli.PLAN_TEMPLATE_RELPATH
+    chain, template = _chain(repo), repo / cli.PLAN_STANDARD_RELPATH
     initiative = repo / cli.INITIATIVE_TEMPLATE_RELPATH
-    assert template == repo / ".agents/skills/bmad-build-auto/plan-template.md"
+    # Marshal Story 141.1 (MARSHL-CAP-313): `bmad-agent-dev` ships no plan template; what a ready plan holds is in
+    # its factory contract, so readiness reads that file of the skill BMAD v7.3.0 builds with.
+    assert template == repo / ".agents/skills/bmad-agent-dev/references/factory-contract.md"
     assert initiative == repo / ".agents/skills/bmad-agent-po/assets/initiative-template.md"
     ticket = cli.initiative_folder(repo, SLUG) / f"{cli.initiative_folder(repo, SLUG).name}.md"
     assert cli.spec_path(repo, SLUG) == ticket and cli.chain_standard_path(repo) == chain

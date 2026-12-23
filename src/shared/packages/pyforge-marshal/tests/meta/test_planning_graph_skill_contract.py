@@ -4,9 +4,10 @@ Story 116.1 (MARSHL-CAP-305): the module reads the repository's build skill and 
 package, so it is marked ``live_tree`` and fails, never skips, when they are absent.
 
 Marshal Story 139.9 (MARSHL-CAP-310): under v7 the build skill is installed from a pinned source and
-planning-graph retrieval is an ``activation_steps_append`` entry of the tracked override
-``_bmad/custom/bmad-build-auto.toml``, so this contract reads the workflow ``render_skill.py`` prints
-(``tests/_support/build_session_render.py``), never a file of the installed skill.
+planning-graph retrieval is an ``activation_steps_append`` entry of its tracked override, so this contract reads the
+workflow ``render_skill.py`` prints (``tests/_support/build_session_render.py``), never a file of the installed skill.
+Marshal Story 141.1 (MARSHL-CAP-313): the build skill is ``bmad-agent-dev`` in auto mode and the override is
+``_bmad/custom/bmad-agent-dev.toml``.
 """
 
 from __future__ import annotations
@@ -44,8 +45,8 @@ def _support() -> ModuleType:
 
 
 def _retrieval_step() -> str:
-    """The rendered session's append steps, which run before step 1 (the repository root is found here, never at
-    import: Story 116.2)."""
+    """The rendered session's append steps, which run before the session routes its request (the repository root is
+    found here, never at import: Story 116.2)."""
     check = _support()
     return check.render_session(Path(__file__).resolve().parents[6]).section(check.APPEND)
 

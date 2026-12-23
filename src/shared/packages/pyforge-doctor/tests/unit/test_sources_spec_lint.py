@@ -4,8 +4,8 @@ a gate).
 
 Two halves in one module. The unmarked cases build a store with the testing kit under ``tmp_path`` and put a fake in
 place of ``cli_bridge.run_argv`` that records the command and answers with a report shaped as the linter writes it, so
-they read nothing outside the package. The cases marked ``live_tree`` run Doctor's checkout copy of the linter over
-kit-built stores, so the linter itself reads each file (the Story's Then).
+they read nothing outside the package. The cases marked ``live_tree`` run Doctor's packaged linter (doctor Story 87.1,
+DOCTOR-CAP-114) over kit-built stores, so the linter itself reads each file (the Story's Then).
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ class _Linter:
 @pytest.fixture
 def linter_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     path = tmp_path / "checkout" / "spec_lint.py"
-    monkeypatch.setattr(store, "checkout_spec_lint_script", lambda start=None: path)
+    monkeypatch.setattr(store, "packaged_spec_lint_script", lambda: path)
     return path
 
 
@@ -213,15 +213,15 @@ def test_a_run_that_gives_no_report_is_a_fail_under_fail_unevaluable_and_keeps_i
     assert all(f.status is DoctorStatus.FAIL and f.evidence[UNEVALUABLE_EVIDENCE_KEY] for f in findings)
 
 
-def test_a_linter_absent_from_doctors_checkout_is_one_fail_under_fail_unevaluable(
+def test_a_linter_absent_from_doctors_package_is_one_fail_under_fail_unevaluable(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = _build(tmp_path, _atlas())
 
-    def absent(start: Path | None = None) -> Path:
-        raise FileNotFoundError("no spec_lint.py beside the ticket tree script")
+    def absent() -> Path:
+        raise FileNotFoundError("no spec_lint.py in Doctor's package")
 
-    monkeypatch.setattr(store, "checkout_spec_lint_script", absent)
+    monkeypatch.setattr(store, "packaged_spec_lint_script", absent)
 
     (finding,) = spec_lint.gather(root, unevaluable_fails=True)
 
@@ -294,15 +294,15 @@ def test_a_report_that_is_not_json_exits_2_under_fail_unevaluable_and_stays_the_
     assert [(row["check"], row["status"]) for row in bare] == [(_UNAVAILABLE, "warn")] * 2
 
 
-def test_a_linter_absent_from_doctors_checkout_is_one_unavailable_warn(
+def test_a_linter_absent_from_doctors_package_is_one_unavailable_warn(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = _build(tmp_path, _atlas())
 
-    def absent(start: Path | None = None) -> Path:
-        raise FileNotFoundError("no spec_lint.py beside the ticket tree script")
+    def absent() -> Path:
+        raise FileNotFoundError("no spec_lint.py in Doctor's package")
 
-    monkeypatch.setattr(store, "checkout_spec_lint_script", absent)
+    monkeypatch.setattr(store, "packaged_spec_lint_script", absent)
 
     (finding,) = spec_lint.gather(root)
 
@@ -315,7 +315,25 @@ def test_a_tree_with_no_store_is_one_unevaluable_warn(tmp_path: Path) -> None:
     assert (finding.source, finding.check, finding.status) == (Source.SPEC_LINT, _UNEVALUABLE, DoctorStatus.WARN)
 
 
-# -- the live-tree half: Doctor's checkout copy of the linter reads kit-built trees ----------------------------------
+# -- the live-tree half: Doctor's packaged linter reads kit-built trees ---------------------------------------------
+
+
+@pytest.mark.live_tree
+def test_a_checkout_with_no_linter_under_bmad_still_measures_each_initiative(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Doctor Story 87.1 (DOCTOR-CAP-114): BMAD v7.3.0 ships no linter and its install deletes the one under
+    ``_bmad/``. Doctor reads its own, so a checkout with no BMAD script at all still gets one row for each initiative."""
+
+    def no_bmad_script(start: Path | None = None) -> Path:
+        raise FileNotFoundError("no ticket tree script in a checkout above here")
+
+    monkeypatch.setattr(store, "checkout_tickets_script", no_bmad_script)
+    root = _build(tmp_path, _atlas(body=f"{_CLEAN_TICKET}\n## Notes\n\n{_VAGUE}\n"))
+
+    findings = spec_lint.gather(root, unevaluable_fails=True)
+
+    assert [(f.check, f.evidence["initiative"]) for f in findings] == [(_FINDINGS, "pyforge-atlas"), (_OK, "guild")]
 
 
 @pytest.mark.live_tree

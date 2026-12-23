@@ -20,7 +20,7 @@ context:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - _bmad/method/scripts/tickets.py
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
 warnings:
   - >-
     Built on lane `v7-w2-doctor-h` from `c52271d62d` (doctor 83.8, under review), beside lane `v7-w2-doctor-i`

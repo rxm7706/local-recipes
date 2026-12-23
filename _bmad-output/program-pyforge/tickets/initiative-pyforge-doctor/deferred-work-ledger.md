@@ -5051,3 +5051,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-12-19 — the review follow-up of scribe Story 46.1 (lane sr-46-1-promote)
   status: open
+
+### DW-doctor-2026-12-23-1: spec-surface hashes raw worktree bytes, so a CRLF worktree can green local preflight and red CI
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-finds-current-bmad-v7-knowledge/tickets/story-live-bmad-surfaces-read-only-7-3-0.md`
+  summary: spec-surface hashes raw worktree bytes, so a CRLF worktree can green local preflight and red CI
+  evidence: PR #10 (2026-12-23): local `test-ci-meta` passed 8358; CI `cfe-meta` failed `test_spec_surface_check_green` on `.agents/skills/bmad-brainstorming/assets/brain-methods.csv`. `git ls-files --eol` showed `i/lf w/crlf attr/text=auto`. Stamp hash `ae60d3c11ec9c9d531ad505ec075fb47b5b312fd` (CRLF); CI hash `6c95f4b34ec98edfd1ecdbdfedf658c169de0338` (LF). Hasher: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1916`.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1916
+  origin: PR #10 CI fail on cfe-meta, 2026-12-23; operator asked to record the later fix
+  fix: hash the bytes a fresh checkout writes, or the git-cleaned blob (`git hash-object --path`); add a test that plants `i/lf` + `w/crlf` on a governed text file; restamp every Spec baseline in the same change; widen the `.bat` stamp rule to any worktree/checkout eol mismatch
+  owner: doctor
+  severity: medium
+  status: open

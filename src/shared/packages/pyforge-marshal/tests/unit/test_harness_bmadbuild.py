@@ -247,7 +247,11 @@ def test_dispatch_renders_profile_argv_env_and_detaches(tmp_path: Path, bare_pat
     assert result.command[0] == str(bare_path / "fakecli")
     assert result.command[1:3] == ("--flag", str(worktree))
     assert result.command[3:5] == ("--model", "mapped-big")
-    assert "bmad-build-auto" in result.command[5]
+    # Marshal Story 141.1 (MARSHL-CAP-313): the story-spec form launches `bmad-agent-dev` in auto mode.
+    assert result.command[5].startswith(
+        "Run bmad-agent-dev in auto mode (--set workflow.interactive=false) for this single story only.\n"
+    )
+    assert "bmad-build-auto" not in result.command[5]
     for _ in range(100):
         if (tmp_path / "seen-args.txt").is_file() and log_path.is_file():
             time.sleep(0.05)

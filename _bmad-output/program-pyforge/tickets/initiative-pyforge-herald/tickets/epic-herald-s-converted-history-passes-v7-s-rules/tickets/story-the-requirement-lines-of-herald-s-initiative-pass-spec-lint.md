@@ -14,7 +14,7 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initia
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-converted-history-passes-v7-s-rules/epic-herald-s-converted-history-passes-v7-s-rules.md
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
   - docs/dreams/pyforge-steward.md

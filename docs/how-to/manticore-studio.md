@@ -5,7 +5,7 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # Herald's manticore studio
@@ -23,7 +23,7 @@ Use the lock's `bmad-method` installer and the Skills CLI it carries to set up H
 Skip it on a machine that never renders video. One other thing reads it: steward's live suite checks the adoption register's `wired` row against this install on any machine where `CI` is unset ([How to run and read the pre-push preflight](run-and-read-pr-preflight.md)). Otherwise nothing from it is provisioned into this repository's `.agents/skills/`, `_bmad/` or `_bmad-output/`.
 
 :::note[Prerequisites]
-- The `pyforge-guild` pixi environment, installed from this repository's lock. Its `bmad-method` is 7.2.1 (`pixi run -e pyforge-guild bmad-method --version`).
+- The `pyforge-guild` pixi environment, installed from this repository's lock. Its `bmad-method` is 7.3.0 (`pixi run -e pyforge-guild bmad-method --version`).
 - `uv`, `node` and `git` on `PATH` on the studio machine.
 - `ffmpeg`, for the render only. The install does not need it. `ffmpeg` is in no pixi environment and `pixi.toml` does not declare it, so install it yourself on the machine that renders.
 - Network access to GitHub: the Skills CLI fetches `bmad-code-org/bmad-manticore`, and `bmad-method install` fetches the BMad modules.
@@ -46,7 +46,7 @@ pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio"
 If you set `$PYFORGE_STUDIO_ROOT`, pass that path to `--directory` instead. Pass the ids of the coding agents you use to `--tools`; `pixi run -e pyforge-guild bmad-method install --list-tools` prints them. The command runs without prompts and exits `0`. It installs the `core-tools` module, which carries the `bmad` skill, and it does not create `_bmad/`: its closing line says to start your coding agent in the studio root and say `bmad setup`.
 
 :::caution
-Use the installer the lock carries, as shown. The Node package-runner form of the same command is an ad hoc install, and this repository's session hook denies it. The 6.x installer's `--custom-source` flag is gone from `bmad-method` 7.2.1: it stops with "--custom-source is gone. Install those with npx skills add <source>."
+Use the installer the lock carries, as shown. The Node package-runner form of the same command is an ad hoc install, and this repository's session hook denies it. The 6.x installer's `--custom-source` flag is gone from `bmad-method` 7.3.0: it stops with "--custom-source is gone. Install those with npx skills add <source>."
 :::
 
 ### 3. Add the manticore skills with the Skills CLI
@@ -105,7 +105,7 @@ The module installs from the `main` branch of its repository. Re-running the com
 
 ## What the 6.x installer wrote
 
-This section is a dated record of the 6.x command, which `bmad-method` 7.2.1 no longer takes. On the operator's macOS laptop on 2026-11-18 the install, with the lock's `bmad-method` 6.12.2, wrote 55 MB under `~/pyforge-studio`:
+This section is a dated record of the 6.x command, which `bmad-method` 7.3.0 no longer takes. On the operator's macOS laptop on 2026-11-18 the install, with the lock's `bmad-method` 6.12.2, wrote 55 MB under `~/pyforge-studio`:
 
 - `_bmad/manticore/config.yaml`, the module's own config.
 - `_bmad/config.toml`, with an `[agents.mc-agent]` section for the studio's front-door agent.
@@ -122,7 +122,7 @@ This is the record behind the command the page no longer gives. With the 6.x ins
 2. With `--yes --tools …` but no `--directory`, it stopped at the same prompt. `--yes` does not suppress it.
 3. With `--directory` added, it completed with all 48 tool integrations.
 
-`--tools` took the full id list from the installer's own `--list-tools` output, and its `--help` marked `--tools` as required for a fresh `--yes` install. The 48-id list matched `--list-tools` in bmad-method 6.12.2 on 2026-11-18. In 7.2.1, `--tools` takes the ids you want and `--directory` defaults to the current directory.
+`--tools` took the full id list from the installer's own `--list-tools` output, and its `--help` marked `--tools` as required for a fresh `--yes` install. The 48-id list matched `--list-tools` in bmad-method 6.12.2 on 2026-11-18. In 7.3.0, `--tools` takes the ids you want and `--directory` defaults to the current directory.
 
 ## Record of the first render
 

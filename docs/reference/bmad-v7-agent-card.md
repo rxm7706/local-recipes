@@ -4,7 +4,7 @@ sources:
   - docs/reference/bmad-estate-llms-full.md
   - docs/governance/bmad-module-set.toml
   - skills-lock.json
-verified: 2026-12-22
+verified: 2026-12-23
 ---
 
 # BMAD v7 operating card
@@ -13,7 +13,7 @@ Harness-neutral card for Claude, Cursor, Copilot and Devin. The dated snapshot s
 
 ## What is installed
 
-Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory. As of this card: BMAD-METHOD modules at `v7.2.1`, TEA at `v4.10.3`, bmad-loop skills at `v0.13.2`. The lock is `skills-lock.json`. The module set is `docs/governance/bmad-module-set.toml`.
+Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory. As of this card: BMAD-METHOD modules at `v7.3.0`, TEA at `v4.10.3`, bmad-loop skills at `v0.13.2`. The lock is `skills-lock.json`. The module set is `docs/governance/bmad-module-set.toml`.
 
 ## Where skills load
 
@@ -35,12 +35,12 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 |---|---|
 | Know what to do next, or anything about the install | Ask `bmad`. It answers from the installed modules |
 | Install, update, repair, check | Ask `bmad` for setup or status. Never write `_bmad/` by hand |
-| Make one clear change | `bmad-build` with the request, an issue link or a ticket |
+| Make one clear change | `bmad-agent-dev` with the request, an issue link or a ticket |
 | Plan work with several parts | Sofia (`bmad-agent-po`): she writes the initiative and epic tickets and slices stories |
 | Write a PRD, UX or architecture document | John (`bmad-agent-pm`), Sally (`bmad-agent-ux-designer`), Winston (`bmad-agent-architect`) |
-| Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea` |
+| Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea`, `bmad-distill` |
 | Find the next ready story | `uv run _bmad/method/scripts/tickets.py next [dir]`, or ask Sofia "what's next?" |
-| Build one story unattended | `bmad-build-auto`. This repo's measured front door is `marshal factory dispatch` or `spin` |
+| Build one story unattended | `bmad-agent-dev` in auto mode. This repo's measured front door is `marshal factory dispatch` or `spin` |
 | Read a build's result | The plan file's frontmatter: `status`, `blocked_reason`, `followup_review_recommended`, `deferred` |
 | Accept a built story | `tickets.py mark <ref> done`, or tell Sofia. The build skill never writes `done` |
 | Review code | `bmad-code-review`. Implementation and review stay separate sessions |
@@ -85,5 +85,5 @@ Move BMAD only through `pyforge steward upgrade bmad-core`. Never unpinned `npx 
 ## Related
 
 - Field guides: `docs/reference/bmad-v7-field-guides.md`
-- Snapshot addendum of 2026-12-22: `.claude/docs/bmad-v7-knowledge-base.md` section 16
+- Snapshot addendum of 2026-12-23: `.claude/docs/bmad-v7-knowledge-base.md` section 17
 - Boot how-to: `docs/how-to/configure-your-coding-agent.md`

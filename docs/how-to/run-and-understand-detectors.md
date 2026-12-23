@@ -14,7 +14,7 @@ sources:
   - .github/workflows/detectors.yml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-verified: 2026-12-20
+verified: 2026-12-23
 ---
 
 # How to run and understand Detectors

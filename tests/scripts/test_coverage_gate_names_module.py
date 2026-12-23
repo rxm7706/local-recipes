@@ -213,6 +213,17 @@ def test_touched_source_modules_maps_paths_to_dotted_names():
     )
 
 
+def test_the_vendored_spec_linter_is_not_a_touched_coverage_module():
+    """Doctor Story 87.1: the carried linter runs as a script, so the unit floor does not judge it."""
+    paths = [
+        "src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/__init__.py",
+        "src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py",
+        "src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/frontmatter.py",
+        "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py",
+    ]
+    assert touched_source_modules(paths) == frozenset({"pyforge.doctor.sources.spec_lint"})
+
+
 def test_evaluate_only_modules_skips_unmeasured_touched_modules():
     """Touched modules absent from this suite's report are N/A (not zero-filled)."""
     ok, msg = evaluate_coverage_payload(

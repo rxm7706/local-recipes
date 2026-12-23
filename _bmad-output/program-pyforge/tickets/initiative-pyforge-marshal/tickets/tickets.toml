@@ -991,3 +991,10 @@ title = "Marshal's converted history passes v7's rules (spec-pyforge-steward:CAP
 description = "Minted 2026-12-07 from the station Dream's entry of that date."
 covers = []
 after = [{ epic = 139, needs = "139.2, 139.6, 139.19" }]
+
+[[epic]]
+id = 141
+slug = "epic-marshal-dispatches-builds-to-bmad-agent-dev"
+title = "Marshal dispatches builds to bmad-agent-dev (MARSHL-CAP-313)"
+description = "Minted 2026-12-22 from the station Dream's entry of that date, \"Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode\"."
+covers = ["MARSHL-CAP-313", "MARSHL-REQ-266"]

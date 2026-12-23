@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-22"
-source_sha: "e26f79fc9cebfae476a8a54bfc4094e8f552644c"
+source_sha: "989f9e5f764ec814cb206834cd6220a64b3303a8"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1282,6 +1282,13 @@ capabilities:
     mode: rebuild
     state: planned
     note: built 2026-12-20 by doctor Story 59.9 (built, not yet done); the code landed with the post-reset-refs pull request before the Story was minted, so modes.md rule 10 applies
+  - id: DOCTOR-CAP-114
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall run the specification linter from its own package
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: B-only
+    note: never built; doctor Story 87.1 (ready-for-dev) carries it (rule 7)
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -4265,6 +4272,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Stories 139.11 and 139.18 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+  - id: MARSHL-CAP-313
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: B-only
+    note: never built; marshal Story 141.1 (ready-for-dev) carries it (rule 7)
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -6594,6 +6608,20 @@ capabilities:
     mode: rebuild
     state: planned
     note: built and reviewed 2026-12-20 by steward Story 169.1 (done), after an independent review whose findings landed in the same pull request; modes.md rule 10
+  - id: STEWRD-CAP-209
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: WHEN a target release retires a skill, Steward's BMAD upgrade shall remove the skill's folder, its harness links and its lock row
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Story 170.1 (ready-for-dev) carries it (rule 7)
+  - id: STEWRD-CAP-210
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Stories 170.2 and 170.3 (ready-for-dev) carry it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

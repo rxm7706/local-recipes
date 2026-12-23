@@ -3,8 +3,9 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py
   - .agents/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-17
+verified: 2026-12-23
 ---
 
 # Detecting concurrent agent activity
@@ -31,10 +32,10 @@ git worktree list
 Shows every checked-out branch, including ones set up by a background agent's isolated worktree. A branch name matching a story or task you're about to dispatch is a strong signal someone else already owns it. `pixi run -e pyforge-guild pyforge steward workspace ls` lists the scratch worktrees steward created, and `pixi run -e pyforge-guild marshal homes` lists every `loop/<slug>` loop home.
 
 ```bash
-ps aux | grep -iE '[b]mad-loop|pyforge\.marshal\.[a-z_]*supervisor|[b]mad-build-auto'
+ps aux | grep -iE '[b]mad-loop|pyforge\.marshal\.[a-z_]*supervisor|[b]mad-agent-dev|[b]mad-build-auto'
 ```
 
-Lists live orchestrator and dev-session processes: `bmad-loop` engines, marshal's three supervisor modules (`supervisor`, `dispatch_supervisor`, `dispatch_fleet_supervisor`) and `bmad-build-auto` sessions. For one run's liveness, `bmad-loop status <run_id> --json` is the primary check; the process list is the quick sweep. An empty result means nothing is currently running, but check the worktree's git log too, since a process can finish and leave a clean, committed worktree behind with no PR yet opened.
+Lists live orchestrator and dev-session processes: `bmad-loop` engines, marshal's three supervisor modules (`supervisor`, `dispatch_supervisor`, `dispatch_fleet_supervisor`) and build sessions. A dispatch launches `bmad-agent-dev` in auto mode and names it in the session's command line. For one run's liveness, `bmad-loop status <run_id> --json` is the primary check; the process list is the quick sweep. An empty result means nothing is currently running, but check the worktree's git log too, since a process can finish and leave a clean, committed worktree behind with no PR yet opened.
 
 ```bash
 gh pr list --repo rxm7706/local-recipes --search "<story-or-topic> in:title" --state all

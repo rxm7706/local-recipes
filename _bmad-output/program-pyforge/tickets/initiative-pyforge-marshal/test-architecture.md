@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 1b41526580fdaa59
-story_count: 624
+source_fingerprint: 4757f374ae428293
+story_count: 625
 test_file_count: 342
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 624
-- **Epics parsed:** 138
+- **Stories parsed:** 625
+- **Epics parsed:** 139
 - **Test files inventoried:** 342 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1b41526580fdaa59`
+- **Source fingerprint:** `4757f374ae428293`
 
 ## Risk Assessment
 
@@ -160,6 +160,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 136: Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CORE-CAP-15; spec-pyforge-marshal:MARSHL-CAP-306, MARSHL-CAP-6 and MARSHL-CAP-133 amended)
 - Epic 139: Marshal runs on the ticket tree (spec-pyforge-core:CORE-CAP-16 and spec-pyforge-core:CORE-CAP-17; spec-pyforge-marshal:MARSHL-CAP-307 to spec-pyforge-marshal:MARSHL-CAP-312, and spec-pyforge-marshal:MARSHL-CAP-6, MARSHL-CAP-8, MARSHL-CAP-39, MARSHL-CAP-60, MARSHL-CAP-104, MARSHL-CAP-159, MARSHL-CAP-169, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-201, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-278, MARSHL-CAP-298 and MARSHL-CAP-303 amended, and spec-pyforge-marshal:MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105 and MARSHL-CAP-106 retiring through Story 139.22; spec-pyforge-testing-charter:TEST-CAP-8, and spec-pyforge-testing-charter:TEST-CAP-2 amended)
 - Epic 140: Marshal's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 141: Marshal dispatches builds to bmad-agent-dev (MARSHL-CAP-313)
 
 ### Low-risk epics
 
@@ -1151,6 +1152,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 140.1 | the requirement lines of marshal's initiative pass spec_lint | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` |
 | 140.2 | the plans and entries of marshal's initiative pass the ticket trace | none observed |
 | 140.3 | marshal's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_attention_dispatch_refused.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spec_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py` |
+| 141.1 | a dispatch launches bmad-agent-dev in auto mode | none observed |
 
 ## Quality Gates
 

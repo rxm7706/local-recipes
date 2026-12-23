@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: fa18f85c221640e3
-story_count: 112
+source_fingerprint: a717d33486a3c5c8
+story_count: 114
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 112
+- **Stories parsed:** 114
 - **Epics parsed:** 47
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `fa18f85c221640e3`
+- **Source fingerprint:** `a717d33486a3c5c8`
 
 ## Risk Assessment
 
@@ -251,6 +251,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 46.4 | the team-memory index reaches every harness's always-on surface | `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 46.5 | team memory moves to a neutral home | none observed |
 | 47.1 | every harness finds current BMAD v7 knowledge | none observed |
+| 47.2 | the knowledge pack reads BMAD v7.3.0 | none observed |
+| 47.3 | live BMAD surfaces read only 7.3.0 | none observed |
 
 ## Quality Gates
 

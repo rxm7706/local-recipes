@@ -210,9 +210,10 @@ def test_a_station_policy_symlinked_inside_its_own_initiative_is_read(tmp_path, 
 
 def test_the_default_epic_surface_names_the_ticket_tree_and_the_tier3_folder():
     surface = default_epic_surface("pyforge-scribe")
-    assert surface[:3] == (
+    assert surface[:4] == (
         "src/shared/packages/pyforge-scribe/**",
         "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
+        "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
         "_bmad-output/projects/pyforge-scribe/implementation-artifacts/**",
     )
     assert not any("planning-artifacts" in glob for glob in surface)

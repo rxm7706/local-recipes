@@ -1,6 +1,6 @@
 """THE ONLY module permitted to invoke a session-harness CLI for
-``bmad-build-auto`` dispatch (Story 22.1, FR-52 second engine, AD-3
-extended) -- enforced by the same import-linter discipline as
+``bmad-agent-dev`` dispatch (Story 22.1, FR-52 second engine, AD-3
+extended; the skill is the one BMAD v7.3.0 builds with, marshal Story 141.1) -- enforced by the same import-linter discipline as
 ``harness_bmadloop.py``. Story 22.8 (FR-193 CAP-8) makes the seam
 adapter-plural: the launch is profile-driven across coding-agent CLIs
 (claude / cursor / gemini / copilot / devin / overlay-extensible), selected
@@ -97,6 +97,10 @@ _HOOK_LISTING_TIMEOUT_S = 60.0
 #: already exited (CAP-3) -- refuses it. Names the same command the guard
 #: actually runs, so a session that greps its own prompt for the command
 #: can find it.
+#: Marshal Story 141.1 (MARSHL-CAP-313): the skill BMAD v7.3.0 builds with, and the setting its ``SKILL.md`` gives
+#: for an unattended run. In auto mode it ends at ``built`` or ``blocked`` in the ticket's plan or result file.
+_BUILD_LAUNCH = "bmad-agent-dev in auto mode (--set workflow.interactive=false)"
+
 _SPEC_SURFACE_OBLIGATION = (
     "This run's own verification includes "
     f"`{_SURFACE_RECONCILE_COMMAND}` -- the same S-13.7 guard bmad-loop "
@@ -347,7 +351,7 @@ class BmadBuildHarness:
         harness_session_id: str = "",
         run_dir: Path | None = None,
     ) -> DispatchLaunchResult:
-        """Launch one fix-only or resume session (Story 85.1, not bmad-build-auto)."""
+        """Launch one fix-only or resume session (Story 85.1, not a build session)."""
         if not resolution or resolution.spec is None or resolution.binary_path is None:
             raise BuildHarnessError("cannot launch verify fix turn: no resolved profile")
         profile = resolution.spec
@@ -503,7 +507,7 @@ class BmadBuildHarness:
             prompt = _ticket_prompt(worktree, project_slug, ticket, spec_path)
         else:
             prompt = (
-                f"Run bmad-build-auto for this single story only.\n"
+                f"Run {_BUILD_LAUNCH} for this single story only.\n"
                 f"Station: {project_slug}\n"
                 f"Story: {story_key}\n"
                 f"Spec (physical path): {spec_path}\n"
@@ -594,7 +598,7 @@ def _ticket_prompt(worktree: Path, project_slug: str, ticket: str, plan: Path) -
     folder = planning_store.initiative_dir(worktree, project_slug)
     plan_line = f"Plan (physical path): {plan}\n" if plan.is_file() else ""
     return (
-        f"Run bmad-build-auto for this single ticket only: ticket {ticket}.\n"
+        f"Run {_BUILD_LAUNCH} for this single ticket only: ticket {ticket}.\n"
         f"Station: {project_slug}\n"
         f"Ticket: {ticket} (resolve it with tickets.py find {folder} {ticket})\n"
         f"Initiative (physical path): {folder}\n"

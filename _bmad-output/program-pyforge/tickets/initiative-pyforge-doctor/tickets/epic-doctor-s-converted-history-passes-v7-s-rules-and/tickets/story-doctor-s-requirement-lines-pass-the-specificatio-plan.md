@@ -9,7 +9,7 @@ spec: spec-pyforge-doctor
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/epic-doctor-s-converted-history-passes-v7-s-rules-and.md
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
   - docs/dreams/pyforge-steward.md

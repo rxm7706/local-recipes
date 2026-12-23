@@ -160,6 +160,9 @@ _MERGED_EVIDENCE_PHRASES: tuple[str, ...] = (
     "already_landed",
     # bmad-build-auto's HALT wording when it finds the spec already done.
     "follow-up not recommended",
+    # What the build session reports in auto mode for a ticket that is already `done` (marshal Story 141.1).
+    "ticket is already done",
+    "ticket is already `done`",
 )
 
 #: ``/pull/<n>`` or ``#<n>`` -- only counted on a line that also says "merged".

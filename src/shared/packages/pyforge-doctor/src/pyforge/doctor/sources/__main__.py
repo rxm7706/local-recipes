@@ -129,9 +129,9 @@ DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     # tree, judged by Doctor's checkout copy of scripts/deck_currency.py;
     # fleet-picture ATTENTION probes this name. Not in detectors-ci.
     Source.DECK_CURRENCY.value: deck_currency.gather,
-    # Story 83.11 (DOCTOR-CAP-105, DOCTOR-CAP-106) -- v7's ticket trace and specification linter over each
-    # initiative, run from Doctor's checkout; gates since Stories 84.3 and 84.4 (DOCTOR-CAP-107): a FAIL on any
-    # gap or finding, a row of detectors-ci and a blocking step.
+    # Story 83.11 (DOCTOR-CAP-105, DOCTOR-CAP-106) -- v7's ticket trace (Doctor's checkout) and the specification
+    # linter (Doctor's package, Story 87.1) over each initiative; gates since Stories 84.3 and 84.4
+    # (DOCTOR-CAP-107): a FAIL on any gap or finding, a row of detectors-ci and a blocking step.
     Source.TICKET_TRACE.value: ticket_trace.gather,
     Source.SPEC_LINT.value: spec_lint.gather,
     # Story 86.2 (DOCTOR-CAP-111) -- no tracked document cites a file in a home directory or an agent's private

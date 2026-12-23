@@ -9,7 +9,7 @@ spec: spec-pyforge-atlas
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-s-converted-history-passes-v7-s-rules/epic-atlas-s-converted-history-passes-v7-s-rules.md
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
   - docs/dreams/pyforge-steward.md

@@ -55,8 +55,8 @@ PLANNING_GRAPH_LAYER = "planning-graph"
 MODE_GRAPH = "graph"
 
 #: The degradation target: the session reads the ticket's story file and its
-#: epic file (marshal Story 139.13). The value is the name the build-auto
-#: override (``_bmad/custom/bmad-build-auto.toml``) reads, so it stays.
+#: epic file (marshal Story 139.13). The value is the name the build
+#: skill's override (``_bmad/custom/bmad-agent-dev.toml``) reads, so it stays.
 MODE_EPIC_CONTEXT_FALLBACK = "epic-context-fallback"
 
 #: Scribe's explicit miss string (``cli.py::recall_cmd``).

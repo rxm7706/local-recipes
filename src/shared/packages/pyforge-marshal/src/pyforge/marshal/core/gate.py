@@ -398,7 +398,9 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     Story 139.8: a station's planning paths follow the ticket tree, both
     answered by ``pyforge.core.planning_store`` as repo-relative paths. Its
     story specs' counterpart is the build's plan,
-    ``<initiative folder>/tickets/**/*-plan.md``; the initiative's
+    ``<initiative folder>/tickets/**/*-plan.md``, or the result file a BMAD
+    v7.3.0 build writes for a ticket with no plan, ``*-result.md`` (marshal
+    Story 141.1); the initiative's
     ``tickets.toml`` files, story files, Specs and the policy itself stay
     outside, as the governance files stayed outside before. Its Tier-3 folder
     is ``execution_dir``. A slug that names no station has neither and keeps
@@ -417,6 +419,7 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     return (
         f"src/shared/packages/{project_slug}/**",
         f"{initiative}/tickets/**/*-plan.md",
+        f"{initiative}/tickets/**/*-result.md",
         f"{tier3}/**",
         *_COMMON_BOOKKEEPING_PATHS,
     )

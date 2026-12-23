@@ -752,7 +752,8 @@ _TREE_WRITER_TOKENS: dict[str, str] = {
     r"^tickets/tickets\.toml$": 'BREAKDOWN = "tickets.toml"',
     r"^tickets/(epic-[a-z0-9-]+)/\1\.md$": 'path = folder / f"{folder.name}.md"',
     r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$": "(tickets_dir(d) / BREAKDOWN)",
-    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": "story-<slug>-plan.md",
+    # BMAD v7.3.0 (steward Story 170.2): bmad-build is a deprecated alias whose record still names the plan it writes.
+    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": "*-plan.md / plan-<slug>.md",
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.patch$": "with `.patch` for `.md`",
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",

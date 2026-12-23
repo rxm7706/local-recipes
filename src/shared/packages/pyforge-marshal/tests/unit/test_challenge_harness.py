@@ -441,7 +441,7 @@ def test_run_one_hands_the_runner_the_stage_s_ceiling(block_timeouts: dict, expe
     """AC1: the runner's timeout for a stage is the block's ``timeout_s`` value, else the per-stage default."""
     root = tmp_path / "repo"
     _ticket_tree(root)
-    for relpath in ("AGENTS.md", cli.INITIATIVE_TEMPLATE_RELPATH, cli.PLAN_TEMPLATE_RELPATH, "docs/dreams/d.md"):
+    for relpath in ("AGENTS.md", cli.INITIATIVE_TEMPLATE_RELPATH, cli.PLAN_STANDARD_RELPATH, "docs/dreams/d.md"):
         _write(root / relpath, "x\n")
     block = core.valid_challenge_block({"enabled": True, "stages": list(core.STAGES), "timeout_s": block_timeouts})
     config = core.config_from_block(block)

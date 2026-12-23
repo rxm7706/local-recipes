@@ -1,6 +1,6 @@
 ---
 name: marshal-run-watch
-description: Reusable ops-manager status check for marshal-supervised BMAD work — one pinned run, a whole station (project), or the entire fleet (all projects). Covers both the multi-story bmad-loop orchestrator pattern and the one-shot bmad-build-auto dispatch pattern. Gathers ground truth, diffs against last-known persisted state, surfaces a structured report only when something changed or a :00/:30 boundary is due, and recommends the next poll delay for /loop dynamic mode. Use when invoked by name, or via a /loop session watching a run, a station, or the fleet.
+description: Reusable ops-manager status check for marshal-supervised BMAD work — one pinned run, a whole station (project), or the entire fleet (all projects). Covers both the multi-story bmad-loop orchestrator pattern and the one-shot bmad-agent-dev dispatch pattern. Gathers ground truth, diffs against last-known persisted state, surfaces a structured report only when something changed or a :00/:30 boundary is due, and recommends the next poll delay for /loop dynamic mode. Use when invoked by name, or via a /loop session watching a run, a station, or the fleet.
 ---
 
 # Marshal Run Watch
@@ -16,9 +16,13 @@ Two run patterns exist within a station and this skill handles both:
 - **`bmad-loop`** — a multi-story orchestrator run living in
   `~/.bmad-loops/<slug>/`, driven by the `bmad-loop` CLI. Ground truth is
   `bmad-loop status <run_id> --json` + `bmad-loop list --json`.
-- **`bmad-build-auto`** — a single-story detached dispatch launched via
-  `marshal factory dispatch`. There is no separate orchestrator run; ground
-  truth is entirely `marshal status --project <slug>`'s `dispatch_*` fields.
+- **`bmad-agent-dev`** — a single-story detached dispatch launched via
+  `marshal factory dispatch`, which runs the skill in auto mode. There is no
+  separate orchestrator run; ground truth is entirely
+  `marshal status --project <slug>`'s `dispatch_*` fields. The pattern is
+  named for the skill the dispatch launches; a state file written before
+  marshal Story 141.1 carries the name of the skill it replaced, and reads
+  as this pattern.
 
 **The loop homes are parked** (marshal Story 139.7, MARSHL-CAP-309): `marshal
 factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`, and `marshal
@@ -46,10 +50,10 @@ token selects scope:
    fully pinned run when given. This is the backward-compatible form; a
    `/loop` already running this shorthand keeps working unchanged.
    - `run_id` (optional): `bmad-loop` pattern: the harness run id
-     (`YYYYMMDD-HHMMSS-xxxx`). `bmad-build-auto` pattern: the marshal-tracked
+     (`YYYYMMDD-HHMMSS-xxxx`). `bmad-agent-dev` pattern: the marshal-tracked
      dispatch run id (`<slug>-YYYYMMDDTHHMMSSmmmZ-xxxxxxxx`). Omit to
      auto-detect (Step 0).
-   - `pattern` (optional): `bmad-loop` or `bmad-build-auto`. Omit to infer.
+   - `pattern` (optional): `bmad-loop` or `bmad-agent-dev`. Omit to infer.
 
 If the first token is empty entirely (no arguments at all), stop and ask
 whether to watch `fleet`, a specific station, or a specific run — never guess.
@@ -67,13 +71,13 @@ Not applicable to `fleet` scope — see Step 1's fleet branch instead.
 If `pattern` is omitted: check whether `~/.bmad-loops/<slug>/.bmad-loop/runs/`
 exists and `cd ~/.bmad-loops/<slug> && pixi run -e pyforge-guild bmad-loop list --json`
 has any row with `status` in `running`/`paused`. If so, pattern is `bmad-loop`.
-Otherwise, pattern is `bmad-build-auto`.
+Otherwise, pattern is `bmad-agent-dev`.
 
 If `run_id` is omitted:
 - `bmad-loop` pattern: take the **last** entry in `bmad-loop list --json`'s
   `runs` array (chronologically newest) whose `status` is `running` or
   `paused`; if none, take the newest entry overall and note it is not live.
-- `bmad-build-auto` pattern: read `dispatch_run_id` from
+- `bmad-agent-dev` pattern: read `dispatch_run_id` from
   `marshal status --project <slug> --format json`'s `data.homes[0]`.
 
 State the resolved `run_id`/`pattern` explicitly in the report so the operator
@@ -99,7 +103,7 @@ pixi run -e pyforge-guild bmad-loop list --json
 (same directory) — confirms overall run state and catches a status the
 per-run call doesn't surface (e.g. `stopped`).
 
-**`bmad-build-auto` pattern:**
+**`bmad-agent-dev` pattern:**
 ```
 pixi run -e pyforge-marshal marshal status --project <slug> --format json
 ```
@@ -143,7 +147,7 @@ seen historically), so match loosely on the slug rather than one exact prefix.
 Read it if present. Compute `changed = true` when any of the following
 differs from the loaded state:
 - any story's `phase` or `commit_sha` (bmad-loop), or `dispatch_completion_verdict`
-  / `dispatch_verification_verdict` (bmad-build-auto)
+  / `dispatch_verification_verdict` (bmad-agent-dev)
 - the run/dispatch's overall `status` (e.g. `in-progress` → `paused` → `finished`)
 - a new `paused_reason`/`escalation_reason` appears
 - `origin/loop/<slug>`'s SHA advanced
@@ -192,7 +196,7 @@ phase transitions, new commits on the loop/landing branch, a new or updated
 PR, a new escalation. If this is the first check, say so instead of "none."
 
 **Currently Running:** active story key (bmad-loop) or the dispatch's current
-story (bmad-build-auto), phase/verdict, attempt number, token consumption.
+story (bmad-agent-dev), phase/verdict, attempt number, token consumption.
 
 **Up Next & Full Queue:** derive LIVE from the station's ticket tree. The
 `data.tickets` board of `marshal status --project <slug> --format json` (the
@@ -204,7 +208,7 @@ as landed only with its merge on `main`. Cross-check the order with
 (the tickets ready to build, in build order) and `... tickets.py status
 initiative-pyforge-<station>` (every ticket's state, each read from its plan)
 — never reuse a hardcoded sequence from a prior report, tickets get added or
-rescoped. For `bmad-build-auto` (single story), state
+rescoped. For `bmad-agent-dev` (single story), state
 there is no further queue unless the operator names one.
 
 **User Action Required:** explicitly check for a paused/escalated status. If
@@ -230,7 +234,7 @@ paused projects first.
 **User Action Required:** for each slug currently paused/escalated, its
 blocking condition in one line (pull from that project's own
 `bmad-loop status <run_id> --json` `paused_reason`, or `marshal status`'s
-`escalation_reason` for bmad-build-auto). "None" if nothing is paused
+`escalation_reason` for bmad-agent-dev). "None" if nothing is paused
 fleet-wide. Point to `station <slug>` (or a pinned run) for deep-dive detail
 on any one project instead of expanding it here.
 ```
@@ -241,7 +245,7 @@ State this explicitly so the enclosing `/loop` turn can act on it:
 
 **Station/pinned scope:**
 - **Run/dispatch reached a terminal state** (`finished`, or a
-  `bmad-build-auto` dispatch with a completion verdict and no further story):
+  `bmad-agent-dev` dispatch with a completion verdict and no further story):
   recommend the loop **stop** (`ScheduleWakeup(stop: true)`), not reschedule.
 - **Paused/escalated:** nothing will change faster than a human resolving it.
   Recommend `delaySeconds` = seconds until the next `:00`/`:30` boundary

@@ -141,6 +141,11 @@ scope:
     Definitions`; skf-shard-body.py (--budget 400 --word-budget 4500
     --skip-manual) moves what the budget needs to references/, each linked
     from the body.
+    Corrected in place 2026-12-22 at 0.1.5 (marshal Story 141.1,
+    MARSHL-CAP-313): no export and no cited line moved. Carry: factory
+    dispatch launches bmad-agent-dev in auto mode (--set
+    workflow.interactive=false), the skill BMAD v7.3.0 builds with;
+    bmad-build-auto is its deprecated alias.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

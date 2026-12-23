@@ -465,7 +465,7 @@ holds:
   - local-recipes
   - python
   reason: The next BMAD core major is a judged move, as the move to 7 was; no library refresh and no other solve may pull core 8 in. Every held package stays excluded from pixi upgrade, so the refresh leaves the floor alone. A move inside 7.x is one reviewed change of this floor and the pinned refs (STEWRD-CAP-196)
-  authority: "operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'; Story 164.5, which lifts the cap below 7 of Story 100.8 on the BMAD v7 execution branch, at the floor of operator ruling 2026-12-11 (by), 7.2.1"
+  authority: "operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'; Story 164.5, which lifts the cap below 7 of Story 100.8 on the BMAD v7 execution branch, at the floor of operator ruling 2026-12-11 (by), 7.2.1; Story 170.4 raises the floor to 7.3.0 after conda-forge published that package (operator 2026-12-23)"
   owner: pyforge-steward
   until: the operator rules on a move to BMAD core 8
 - package: bmad-module-skill-forge

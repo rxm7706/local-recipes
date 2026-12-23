@@ -149,6 +149,58 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
     assert "verdict:  ok" in upgrade.format_apply(report, as_json=False)
 
 
+def _skill_state(repo: Path, name: str) -> tuple[dict[str, str], list[str], dict[str, str] | None]:
+    """A skill's folder as a digest of each file, its harness links' text, and its lock row."""
+    folder = repo / skill_tree.CANONICAL / name
+    files = {
+        path.relative_to(folder).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(folder.rglob("*"))
+        if path.is_file()
+    }
+    links = [
+        os.readlink(repo / harness / name)
+        for harness in skill_tree.HARNESS_FOLDERS
+        if (repo / harness / name).is_symlink()
+    ]
+    return files, links, read_lock(repo).get(name)
+
+
+def test_the_apply_removes_what_the_skills_cli_leaves_of_a_retired_skill(tmp_path: Path) -> None:
+    """Steward Story 170.1 (STEWRD-CAP-209): the Skills CLI's remove can take a retired skill's harness links only,
+    as 1.9.1 did in the v7.3.0 rehearsal of 2026-12-22, where the apply stopped at its lock check on the folder and
+    the lock row the CLI left. The apply takes away what is left, names each skill, and keeps every other skill."""
+    repo = v7_repo(tmp_path / "repo")
+    target = target_tree(tmp_path / "target")
+    kept = _skill_state(repo, "bmad-tea")
+    fake = FakeTools(repo, target=target, setup_moves={"bmad-beta": "bmad-gamma"}, remove_takes_links_only=True)
+
+    report = upgrade.apply_bmad_core_upgrade(
+        repo=repo, target_ref=TARGET_REF, target_tree=target, runner=fake, skills_cli=Path("/fake/cli.mjs")
+    )
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    for name in ("bmad-beta", "bmad-old"):
+        assert not os.path.lexists(repo / skill_tree.CANONICAL / name)
+        assert not any(os.path.lexists(repo / harness / name) for harness in skill_tree.HARNESS_FOLDERS)
+        assert name not in read_lock(repo)
+        assert any(f"retired skill {name}" in note for note in report.notes), report.notes
+    assert [step.name for step in report.steps][-1] == "lock-check"
+    assert _skill_state(repo, "bmad-tea") == kept
+    git(repo, "add", "-A")
+    assert _layout_check(repo) == (0, [])
+
+
+def test_a_retired_skill_the_skills_cli_removed_whole_is_named_and_nothing_else_goes(tmp_path: Path) -> None:
+    """Steward Story 170.1: a remove that took the folder, the links and the row leaves the apply nothing to take."""
+    repo, _fake, report = _add_apply(tmp_path)
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    named = [note for note in report.notes if note.startswith("retired skill ")]
+    assert [note.split()[2] for note in named] == ["bmad-beta", "bmad-old"]
+    assert all("the Skills CLI's remove left" not in note for note in named)
+    assert set(read_lock(repo)) == {"bmad-help", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
+
+
 def test_the_add_apply_lays_skill_forge_from_its_conda_package(tmp_path: Path) -> None:
     repo = v7_repo(tmp_path / "repo")
     write(

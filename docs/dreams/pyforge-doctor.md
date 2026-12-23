@@ -4351,3 +4351,11 @@ The requirement line and the Story follow on doctor's initiative ticket in the s
 ## 2026-12-20 — A history reset to one commit does not make every page stale
 
 The repository was reset on 2026-12-20 to one orphan commit. `docs-currency` dates a page's sources by their last commit, so every source now dates to the reset day, and 80 authored pages read stale though none of their sources changed. A root commit has no parent and therefore carries no change date: it is the start of the history git holds. A real first commit predates every `verified:` stamp, and a reset's one commit says nothing about when a file last moved. So `docs-currency` reads a source whose last touch is a root commit as current, and dates only the commits after it. A source edited after the reset dates from that edit, as before. The operator's rulings (fc) and (fd) on the steward Dream, which govern the old SHAs and the old PR links, frame the same change.
+
+## 2026-12-22 — Doctor carries the specification linter, because BMAD v7.3.0 ships none
+
+Doctor's `spec-lint` gate (DOCTOR-CAP-106, DOCTOR-CAP-107) runs the linter that BMAD v7 installed at `_bmad/method/scripts/spec_lint.py`. BMAD v7.3.0 ships no such file, and its setup deletes the installed copy. In steward's rehearsal of the v7.3.0 apply (the steward Dream, this date) the gate reported `spec-lint-unavailable` and measured nothing, four of its tests failed, and `ticket-trace` failed on ten tickets whose context names the file.
+
+A gate that goes quiet when an installer removes a file is not a gate. So Doctor runs the linter from its own package: the v7.2.1 file moves there under its upstream licence, the source reads that copy and never the BMAD install, and the tickets that name the old path name the new one. The linter's rules do not change.
+
+Owner `spec-pyforge-doctor` (Epic 87; DOCTOR-CAP-114).

@@ -157,6 +157,8 @@ def _measure_roots(packages_root: Path, stations: Iterable[str]) -> frozenset[st
     for station in stations:
         for path in _source_files(packages_root, station):
             rel = path.relative_to(packages_root).as_posix()
+            if "/bmad_spec_lint/" in rel:
+                continue  # Doctor Story 87.1: upstream's linter, byte for byte; its LintError is not ours to re-parent
             found.update(f"{rel}::{name}" for name, _line in _root_violations(parse_module(path)))
     return frozenset(found - {_PYFORGE_ERROR})
 
@@ -205,6 +207,12 @@ def _check_subprocess_files(measured: frozenset[str], pinned: frozenset[str]) ->
 
 def test_unreparented_roots_equal_the_pins() -> None:
     _check_roots(_measure_roots(PACKAGES_ROOT, _ROOT_STATIONS), _UNREPARENTED_ROOTS)
+
+
+def test_the_vendored_spec_linter_is_not_an_unreparented_root() -> None:
+    """Doctor Story 87.1 carries BMAD-METHOD's ``spec_lint.py`` byte for byte, so its ``LintError`` stays upstream's."""
+    measured = _measure_roots(PACKAGES_ROOT, _ROOT_STATIONS)
+    assert not any("/bmad_spec_lint/" in entry for entry in measured)
 
 
 def test_subprocess_files_equal_the_pins() -> None:

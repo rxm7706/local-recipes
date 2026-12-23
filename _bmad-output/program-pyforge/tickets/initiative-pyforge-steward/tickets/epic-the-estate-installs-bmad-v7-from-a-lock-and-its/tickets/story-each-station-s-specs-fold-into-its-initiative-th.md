@@ -18,7 +18,7 @@ context:
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - .agents/skills/bmad/scripts/migrate_v6.py
   - _bmad/method/scripts/tickets.py
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
 warnings: []
 deferred:
   - summary: the conversion moved each Spec's companions one folder up without rebasing their relative paths

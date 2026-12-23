@@ -14,7 +14,7 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initia
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-converted-history-passes-v7-s-rules/epic-warden-s-converted-history-passes-v7-s-rules.md
-  - _bmad/method/scripts/spec_lint.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
   - docs/dreams/pyforge-steward.md

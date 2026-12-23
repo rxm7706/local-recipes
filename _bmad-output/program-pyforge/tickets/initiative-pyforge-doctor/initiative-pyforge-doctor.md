@@ -71,6 +71,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-REQ-40 (FR-40): Doctor's coverage-trace and specification-linter sources shall each fail a pull request once their own count is zero. ← DOCTOR-CAP-107
 - DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a paragraph under a dated `(folded from X)` heading that X's archive copy carries verbatim. ← DOCTOR-CAP-109
 - DOCTOR-REQ-42 (FR-42): Doctor's docs-currency source shall read a source touched only by a root commit as current. ← DOCTOR-CAP-113
+- DOCTOR-REQ-43 (FR-43): Doctor's spec-lint source shall read its linter from Doctor's package, never from the BMAD install. ← DOCTOR-CAP-114
 - DOCTOR-CAP-1: WHEN an operator or Marshal runs `doctor check --env --engines`, Doctor shall return a tri-state pre-flight wrapping warden's engine self-check and a credential-hygiene detector.
 - DOCTOR-CAP-2: WHEN an operator runs `doctor monitor --fleet --watch <axis>`, Doctor shall return one normalized, source-tagged view over cf_atlas's staleness, cve and abandonment signals.
 - DOCTOR-CAP-3: WHEN an operator runs `doctor diagnose --target <target> --prescribe`, Doctor shall partition every finding, drop none, and rank the actionable set, naming a root cause for each.
@@ -184,6 +185,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-111: Doctor shall fail a tracked document, skill or ticket that cites a file in a home directory or an agent's private memory.
 - DOCTOR-CAP-112: Doctor shall fail an AGENTS.md Policy line that its enforcer map gives no hook row, detector, test or prose-only reason.
 - DOCTOR-CAP-113: WHEN a source's last touch is a root commit, Doctor's docs-currency source shall read the source as current.
+- DOCTOR-CAP-114: Doctor shall run the specification linter from its own package.
 
 ## Constraints
 
