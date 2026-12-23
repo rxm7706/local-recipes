@@ -1406,7 +1406,8 @@ def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
         entries += len(rows)
         ids = {str(r["id"]) for r in rows}
         # A BMAD v7.3.0 build writes its status to `<stem>-result.md` where the ticket has no plan, and `tickets.py`
-        # joins either file through `ticket` (steward Story 170.4's was the first). Both are read, one status a ticket.
+        # joins either file through `ticket` (steward Story 170.4 and scribe Story 47.3 each have one). Both are read,
+        # one status a ticket.
         by_ticket: dict[str, str] = {}
         for plan in (*sorted(folder.glob("*-plan.md")), *sorted(folder.glob("*-result.md"))):
             head = plan.read_text(encoding="utf-8").split("\n---", 1)[0]
