@@ -96,7 +96,8 @@ STORY = ("steward", "165.9")
 AFTER_THE_MERGE: dict[tuple[str, str], str] = {
     ("marshal", "139.24"): (
         "gated outside this repository on a released bmad-loop whose ticket mode marshal has verified against its "
-        "harness range (the un-park condition (1) of marshal's core/status.py); it runs after the merge as its own "
+        "harness range and which drives bmad-agent-dev (the un-park condition (1) of marshal's core/status.py); it "
+        "runs after the merge as its own "
         "Story (lead decision L1, 2026-12-18)"
     ),
     ("herald", "74.6"): (

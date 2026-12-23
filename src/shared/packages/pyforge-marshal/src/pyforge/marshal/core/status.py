@@ -435,9 +435,9 @@ PARKED_CODE = "MRS-SPIN-019"
 #: The reason and the two conditions that end it.
 PARKED_REASON = (
     "the loop homes are parked: the released bmad-loop reads a sprint-status story feed the ticket tree no longer "
-    "writes, and its ticket mode is unreleased. They un-park after (1) a released bmad-loop whose ticket mode "
-    "marshal has verified against its harness range, and then (2) one Story that proves `marshal factory spin` in "
-    "one home."
+    "writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They "
+    "un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and "
+    "which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory spin` in one home."
 )
 
 

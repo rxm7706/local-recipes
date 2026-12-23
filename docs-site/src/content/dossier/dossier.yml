@@ -981,7 +981,7 @@ sections:
     body:
     - 'Marshal supervises the engines below, and neither wraps the other. For **bmad-loop** its job is thin: render
       the policy file whole each time (the file is ignored by git and never edited by hand), start or rejoin the
-      run, and read its journals. **bmad-build-auto** supervises nothing itself, so Marshal carries the supervision
+      run, and read its journals. **bmad-agent-dev** in auto mode supervises nothing itself, so Marshal carries the supervision
       for it: detecting completion, verifying, landing, saving unfinished work, and dispatching across the fleet.
       A **harness** is the coding-agent command line a session runs in.'
   - type: engines
@@ -990,7 +990,7 @@ sections:
       verb: '`factory spin / attach / resume / checkpoint`'
       body:
       - A separate program with its own review, retry and landing. Marshal renders its policy and reads its journals.
-    - name: bmad-build-auto
+    - name: bmad-agent-dev
       verb: '`factory dispatch / dispatch-attach / dispatch-resume / drain`'
       body:
       - 'Not a program: a workflow prompt given to a harness, chosen from the profiles for claude, cursor, copilot,

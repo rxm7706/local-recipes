@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 4757f374ae428293
-story_count: 625
-test_file_count: 342
+source_fingerprint: 4c716f3e7a582688
+story_count: 627
+test_file_count: 344
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 625
+- **Stories parsed:** 627
 - **Epics parsed:** 139
-- **Test files inventoried:** 342 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 344 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4757f374ae428293`
+- **Source fingerprint:** `4c716f3e7a582688`
 
 ## Risk Assessment
 
@@ -208,6 +208,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_ad7_verdict_sole_ownership.py` | meta | 115.3 |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_ad9_supervisor_no_control_channel.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_branch_added_text.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_build_skill_callers.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_build_skill_callers_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_cap8_compression_ladder_seam.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_cli_tool_parity.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_commit_text_is_redacted_at_every_call_site.py` | meta | none observed |
@@ -1153,6 +1155,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 140.2 | the plans and entries of marshal's initiative pass the ticket trace | none observed |
 | 140.3 | marshal's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_attention_dispatch_refused.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spec_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py` |
 | 141.1 | a dispatch launches bmad-agent-dev in auto mode | none observed |
+| 141.2 | the cursor mdc pilot retires with its build skills | none observed |
+| 141.3 | marshal reads no file of the retired build skills | none observed |
 
 ## Quality Gates
 

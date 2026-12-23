@@ -188,7 +188,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### BMAD v7 is installed; an upgrade goes through steward
 
-- BMAD v7 is installed here: what, by which route and at which refs is the snapshot's addendum of 2026-12-16, `.claude/docs/bmad-v7-knowledge-base.md` section 15, and the versions are the estate catalog's, `docs/reference/bmad-estate-llms-full.md`. An install, an update or a module change goes only through steward: the setup step from the tracked answers (`pixi run -e pyforge-guild bmad-setup`) and the Skills CLI the locked `bmad-method` package carries, never an unpinned `npx bmad-method`, a bare `bmad setup` or `bmad migrate` in a worktree or a loop home. The v6 store is archived, not live: each initiative's `archive-v6/` holds its v6 `epics.md` and Specs. What v7 is and how it is used: the harness-neutral card `docs/reference/bmad-v7-agent-card.md`, the snapshot's section 12, and section 16's addendum of 2026-12-22, with section 12.4's map from the v6 names.
+- BMAD v7 is installed here: what and by which route is the snapshot's addendum of 2026-12-16, `.claude/docs/bmad-v7-knowledge-base.md` section 15 (its refs are that day's, v7.2.1), and the versions and refs today are the estate catalog's, `docs/reference/bmad-estate-llms-full.md`. An install, an update or a module change goes only through steward: the setup step from the tracked answers (`pixi run -e pyforge-guild bmad-setup`) and the Skills CLI the locked `bmad-method` package carries, never an unpinned `npx bmad-method`, a bare `bmad setup` or `bmad migrate` in a worktree or a loop home. The v6 store is archived, not live: each initiative's `archive-v6/` holds its v6 `epics.md` and Specs. What v7 is and how it is used: the harness-neutral card `docs/reference/bmad-v7-agent-card.md`, the snapshot's section 17 (the addendum of 2026-12-23 for v7.3.0, which replaces five rows of section 12.2), then section 12 and section 16's addendum of 2026-12-22, with section 12.4's map from the v6 names.
 
 ### `DevPolicy.skill` is an adapter discriminator
 
@@ -196,7 +196,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### The planning store is per worktree
 
-- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel `bmad-build-auto` dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
+- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
 
 ### One full `pr-preflight` at a time per machine
 

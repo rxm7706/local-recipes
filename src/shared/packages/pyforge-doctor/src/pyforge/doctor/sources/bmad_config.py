@@ -6,7 +6,7 @@ different dotted paths (Story 20.2, Epic 20).
 **Why this detector exists.** ``load_central_config()`` merges three layers
 (``_bmad/config.toml``, ``_bmad/custom/config.toml``,
 ``_bmad/custom/config.user.toml``; BMAD v7, doctor Story 83.8) and every
-rendering skill (``bmad-build``, ``bmad-build-auto``, ...) resolves
+rendering skill (``bmad-agent-dev``, ``bmad-agent-po``, ...) resolves
 ``{{.key}}`` short tokens against that merged tree via
 ``_find_config_values``: if the bare key sits at more than one dotted path,
 resolution HALTs the skill mid-session with ``RenderError: ambiguous config

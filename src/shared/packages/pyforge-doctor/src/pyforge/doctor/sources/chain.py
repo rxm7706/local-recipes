@@ -3309,8 +3309,8 @@ def _consume_plain_field_block(
 
 # --- Story 8.2: mint_id_for_entry ------------------------------------------
 #
-# Ports `.agents/skills/bmad-build-auto/step-04-review.md`'s "Minting the id"
-# prose (lines ~81-98) into reusable, testable code -- that procedure has so
+# Ports the "Minting the id" prose (lines ~81-98 of the review step of `bmad-build-auto`, BMAD 6.11 to 7.2; the
+# skill left the estate with steward Story 170.5) into reusable, testable code -- that procedure has so
 # far only ever been followed BY HAND, one finding at a time, by an LLM
 # agent mid-review-pass, and has already produced three real near-miss
 # duplicate-mint incidents (Intent). Pure computation: reads `tier3_path`/

@@ -18,25 +18,28 @@
 id = "build-auto-step-01-compression"
 subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (output compression, marshal Story 28.30; 8ec6b89f7a, 5363822028)"
 rule = "Output compression runs before the intent check when the dispatch declares the output layer on."
-override = "_bmad/custom/bmad-build-auto.toml"
-key = "workflow.activation_steps_prepend"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.activation_steps_prepend"
 source = "MARSHL-CAP-310"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-compression` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-auto-step-01-structure-graph"
 subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (structure-graph navigation, marshal Story 28.33; 5363822028)"
 rule = "The structure graph (.codegraph/codegraph.db) is the first place to look for code when it exists."
-override = "_bmad/custom/bmad-build-auto.toml"
-key = "workflow.persistent_facts"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.persistent_facts"
 source = "MARSHL-CAP-310"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-auto-step-01-retrieval"
 subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (planning-graph retrieval, item 1a, marshal Story 28.9; 8ec6b89f7a)"
 rule = "Planning-graph retrieval runs before planning where its layer is on, and its graph answer replaces wholesale planning loads."
-override = "_bmad/custom/bmad-build-auto.toml"
-key = "workflow.activation_steps_append"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.activation_steps_append"
 source = "MARSHL-CAP-310"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-retrieval` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-auto-step-01-followup"
@@ -134,48 +137,50 @@ owner = "none"
 id = "build-auto-five-facts"
 subject = "_bmad/custom/bmad-build-auto.toml workflow.persistent_facts (the five 6.x facts: the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once)"
 rule = "The five facts keep their key; `bad_spec` is written `bad_plan`, the frontmatter rule names the plan, and the front door is `marshal factory dispatch`."
-override = "_bmad/custom/bmad-build-auto.toml"
-key = "workflow.persistent_facts"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.persistent_facts"
 source = "MARSHL-CAP-310"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-facts"
 subject = "_bmad/custom/bmad-build.toml workflow.persistent_facts (flag governance, the preserve before a revert, frontmatter keys once)"
 rule = "The three facts keep their key; `bad_spec` is written `bad_plan` (v7's triage class), and the frontmatter rule names the plan."
-override = "_bmad/custom/bmad-build.toml"
-key = "workflow.persistent_facts"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.persistent_facts"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-lens-fr-arrow-quick"
 subject = "_bmad/custom/bmad-build.toml workflow.review_layers fr-arrow (marshal Story 108.1)"
 rule = "A change to a PRD requirement line is reviewed for its arrow to a capability."
-override = "_bmad/custom/bmad-build.toml"
-key = "workflow.quick_lenses"
-item = "fr-arrow"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.extra_review_lenses"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-lens-fr-arrow-thorough"
 subject = "_bmad/custom/bmad-build.toml workflow.review_layers fr-arrow (marshal Story 108.1)"
 rule = "The same lens runs when the review selection is thorough."
-override = "_bmad/custom/bmad-build.toml"
-key = "workflow.thorough_lenses"
-item = "fr-arrow"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.extra_review_lenses"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-lens-flag-mandate-quick"
 subject = "_bmad/custom/bmad-build.toml workflow.review_layers flag-mandate (marshal Story 74.3)"
 rule = "A flagged story's diff is reviewed for reading its flag only through the sanctioned surfaces, with a two-state test."
-override = "_bmad/custom/bmad-build.toml"
-key = "workflow.quick_lenses"
-item = "flag-mandate"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.extra_review_lenses"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "build-lens-flag-mandate-thorough"
 subject = "_bmad/custom/bmad-build.toml workflow.review_layers flag-mandate (marshal Story 74.3)"
 rule = "The same lens runs when the review selection is thorough."
-override = "_bmad/custom/bmad-build.toml"
-key = "workflow.thorough_lenses"
-item = "flag-mandate"
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.extra_review_lenses"
+note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
 
 [[row]]
 id = "spec-flag-mandate"
@@ -225,8 +230,8 @@ key = "agent.principles"
 note = "v7's bmad-agent-dev declares the key. Since v7.3.0 the skill builds every Story, so each principle opens with `For conda-forge recipe work` (steward Story 170.3): unscoped, the third told a code build that it is done when submit_pr(dry_run=True) passes."
 
 # ---- BMAD v7.3.0: the Build skills' settings, restated for bmad-agent-dev (steward Story 170.3, STEWRD-CAP-210) ----
-# v7.3.0 builds through bmad-agent-dev; bmad-build and bmad-build-auto are deprecated aliases that still read their
-# own overrides, whose rows above stay until a release removes the two skills.
+# v7.3.0 builds through bmad-agent-dev. The estate carries neither bmad-build nor bmad-build-auto since steward
+# Story 170.5 (STEWRD-CAP-211), so each row above that named one of their override files names this skill's.
 
 [[row]]
 id = "agent-dev-compression"

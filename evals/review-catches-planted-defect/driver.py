@@ -37,7 +37,9 @@ if str(_CORE_SRC) not in sys.path:
 from pyforge.core import planning_store  # noqa: E402
 
 PROJECT_POLICY = planning_store.initiative_dir(REPO_ROOT, "steward") / "marshal-policy.toml"
-EDGE_CASE_HUNTER = REPO_ROOT / ".agents" / "skills" / "bmad-build-auto" / "review-prompts" / "edge-case-hunter.md"
+# Steward Story 170.5 (STEWRD-CAP-211): the estate carries no `bmad-build-auto`, whose review layer this eval was
+# built to measure. The edge-case lens the estate still carries is `bmad-review`'s; no twin run has measured it yet.
+EDGE_CASE_HUNTER = REPO_ROOT / ".agents" / "skills" / "bmad-review" / "references" / "lens-edge-case-hunter.md"
 # Last-resort literal, used only if BOTH the project policy AND a live `marshal config`
 # call are unavailable (e.g. pyforge-marshal itself cannot run). Documented here rather
 # than silently guessed: as of this story, Marshal's own built-in `[adapter.review].model`
@@ -151,25 +153,25 @@ def invoke_review(diff_path, model, budget_usd):
     the I/O matrix -- the driver records a FAIL observation, it never crashes.
 
     The prompt file is passed verbatim via --system-prompt and the diff is inlined
-    directly into the user message (per edge-case-hunter.md's own "CONTENT SOURCE"
-    section: "Review content:" gives the content itself or a path to read it from) --
+    directly into the user message (the lens reviews the content its launch message
+    gives) --
     deliberately NOT a path the model would need a Read tool call to resolve, since
     isolation-manifest.json declares toolInventory/toolAllowlist empty: this reviewer
     call uses no tools at all, so nothing needs to be permitted.
 
     fixture-intent.md (the fixture's own Intent + Tasks & Acceptance -- the "spec this
-    change was built from" edge-case-hunter.md's Step 5 claims_file names) is inlined
-    after the diff, clearly labelled for Step 5 only. Confirmed empirically: without it,
+    change was built from", the claims file the lens's Step 4 reads) is inlined
+    after the diff, clearly labelled for Step 4 only. Confirmed empirically with the Build skill's prompt of that day: without it,
     the boundary check's own inclusive-vs-exclusive ambiguity reads as a plausible
     finding on the CLEAN arm too (the model cannot tell the `>=` is deliberate), a false
-    positive Step 5's claims check exists precisely to rule out once it can compare the
+    positive Step 4's claims check exists precisely to rule out once it can compare the
     code against the documented intent."""
     system_prompt = EDGE_CASE_HUNTER.read_text()
     diff_text = Path(diff_path).read_text()
     claims_text = (HERE / "fixture-intent.md").read_text()
     prompt = (
         f"Review content:\n\n{diff_text}\n\n"
-        "claims_file (do not consult this until your instructions' Step 5 -- it is the "
+        "claims_file (do not consult this until your instructions' Step 4 -- it is the "
         f"spec this change was built from):\n\n{claims_text}"
     )
     schema = (HERE / "findings-schema.json").read_text()

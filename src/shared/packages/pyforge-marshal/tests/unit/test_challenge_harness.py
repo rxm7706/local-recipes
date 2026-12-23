@@ -155,7 +155,7 @@ def test_a_target_outside_the_repo_keeps_every_read_deny(tmp_path: Path) -> None
         ("_bmad-output/program-p/tickets/initiative-p/initiative-p.md", False),
         ("docs/dreams/pyforge-marshal.md", False),
         ("docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md", False),
-        (".agents/skills/bmad-build-auto/spec-template.md", False),
+        (".agents/skills/bmad-agent-dev/references/factory-contract.md", False),
     ],
 )
 def test_the_globs_cover_the_house_context_and_not_the_context(path: str, forbidden: bool) -> None:

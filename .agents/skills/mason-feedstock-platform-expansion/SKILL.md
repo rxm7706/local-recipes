@@ -14,13 +14,13 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 > `<target_platforms>` in the same PR. Both ship together so the
 > platform-add lands on a known-good recipe baseline.
 >
-> **BMAD intake document.** Written for `bmad-build` (Quick Flow
+> **BMAD intake document.** Written for `bmad-agent-dev` (Quick Flow
 > track — single-feedstock update, no PRD/architecture phase). ~13
 > stories across 3 waves. Run BMAD with this file as the intent
 > document, naming the feedstock + target platforms in the prompt:
 >
 > ```
-> invoke the mason-feedstock-platform-expansion skill (this file) via bmad-build or Quick Flow
+> invoke the mason-feedstock-platform-expansion skill (this file) via bmad-agent-dev or Quick Flow
 > for feedstock=<name>, target_platforms=<comma-separated-subdirs>
 > ```
 >
@@ -46,7 +46,7 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 
 1. **Fill the Parameters block below** with the feedstock-under-expansion's
    real values.
-2. **Run BMAD quick-dev**; it follows the Stories section verbatim,
+2. **Run `bmad-agent-dev`**; it follows the Stories section verbatim,
    referencing the guide for procedural detail.
 3. **Resolve the Open Questions** before opening any PR.
 4. **Append a new "Worked Example"** in

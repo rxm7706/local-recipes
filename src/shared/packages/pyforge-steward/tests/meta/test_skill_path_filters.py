@@ -42,7 +42,6 @@ BELOW_A_LINK = re.compile(r"(?<![\w.-])\.(?:claude|devin)/skills/[^/\s,\[\]\"'`]
 
 #: Store files that still name a path below a link, each with the Story that re-points it. Never grows.
 WAITING: dict[str, str] = {
-    f"{STORE}/initiative-pyforge-marshal/marshal-policy.toml": "marshal Story 139.21",
     f"{STORE}/initiative-pyforge-marshal/initiative-pyforge-marshal.md": "marshal Story 139.21",
     f"{STORE}/initiative-pyforge-scribe/initiative-pyforge-scribe.md": "scribe Story 44.11",
 }

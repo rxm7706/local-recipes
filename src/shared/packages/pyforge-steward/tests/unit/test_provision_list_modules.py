@@ -393,12 +393,15 @@ def test_provision_list_modules_via_cli_reports_both_cis_legacy_and_utility_new_
 # ── Story 165.3 (STEWRD-CAP-196, STEWRD-CAP-191): the v7 install record ─────────────────────────────────────────
 
 
-def _v7_record_tree(root, *, record_skills=("bmad", "bmad-help"), folders=("bmad", "bmad-help"), locked=None):
+def _v7_record_tree(
+    root, *, record_skills=("bmad", "bmad-help"), folders=("bmad", "bmad-help"), locked=None, row_skills=None
+):
     """A v7 tree: a module set row ``core-tools``, a lock, and the record ``bmod-core`` under ``.agents/skills/``.
 
     ``record_skills`` is the record's ``skills`` list, ``folders`` the skill folders laid beside it (each names
     ``bmod-core`` as its record), ``locked`` the names the lock holds at the row's source and ref (default: the
-    record and every folder)."""
+    record and every folder), ``row_skills`` the skills the module-set row lists (default: the record and every skill
+    the record lists)."""
     tree = root / ".agents" / "skills"
     (tree / "bmod-core").mkdir(parents=True)
     listed = ", ".join(f'"{name}"' for name in record_skills)
@@ -413,7 +416,8 @@ def _v7_record_tree(root, *, record_skills=("bmad", "bmad-help"), folders=("bmad
     (root / "skills-lock.json").write_text(json.dumps(lock), encoding="utf-8")
     governance = root / "docs" / "governance"
     governance.mkdir(parents=True)
-    row_skills = ", ".join(f'"{name}"' for name in ("bmod-core", *record_skills))
+    row_names = ("bmod-core", *record_skills) if row_skills is None else row_skills
+    row_skills = ", ".join(f'"{name}"' for name in row_names)
     (governance / "bmad-module-set.toml").write_text(
         'schema = 1\nharnesses = ["claude-code", "devin"]\n\n'
         f'[[source]]\nname = "core-tools"\nrepo = "acme/up"\npath = "skills"\nref = "v7.2.1"\ncommit = "{"1" * 40}"\n'
@@ -447,6 +451,24 @@ def test_v7_list_modules_names_a_record_that_lists_a_skill_no_folder_holds(tmp_p
     line = next(line for line in out.splitlines() if line.strip().startswith("core-tools"))
     assert "partial:" in line
     assert "its record (.agents/skills/bmod-core/bmod.toml) lists bmad-help, which no folder holds" in line
+
+
+def test_v7_list_modules_does_not_count_a_skill_the_module_set_leaves_out(tmp_path, monkeypatch, capsys):
+    """Steward Story 170.5 (STEWRD-CAP-211): the module set is the estate's choice of a module's skills. A skill the
+    module's record lists and its row leaves out is not carried, so its missing folder is no partial install; a skill
+    the row does list still is (the case above)."""
+    _v7_record_tree(
+        tmp_path,
+        record_skills=("bmad", "bmad-help", "bmad-build"),
+        folders=("bmad", "bmad-help"),
+        row_skills=("bmod-core", "bmad", "bmad-help"),
+    )
+    monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
+
+    rc = main(["provision", "--list-modules", "--json"])
+
+    assert rc == EXIT_OK
+    assert json.loads(capsys.readouterr().out) == {"core-tools": "installed"}
 
 
 def test_v7_list_modules_names_a_skill_whose_record_does_not_list_it(tmp_path, monkeypatch, capsys):

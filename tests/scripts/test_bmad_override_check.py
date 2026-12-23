@@ -273,5 +273,6 @@ def test_the_walk_reads_every_override_file_of_the_live_tree() -> None:
         for path in (ROOT / "_bmad" / "custom").glob("*.toml")
         if path.name.removesuffix(".toml").removesuffix(".user") not in {"config", "rules"}
     )
-    assert "bmad-tea.toml" in expected and len(expected) >= 9, expected
+    # Eight since steward Story 170.5: the two Build override files left the estate with their skills.
+    assert "bmad-tea.toml" in expected and len(expected) >= 8, expected
     assert _walked(CHECK, ROOT) == expected

@@ -261,7 +261,7 @@ class Source(StrEnum):
     # merge (`load_central_config()`'s four `_bmad/config*.toml` /
     # `_bmad/custom/config*.toml` layers) contains an AMBIGUOUS bare key --
     # the same key name occurring at two different dotted paths, which HALTs
-    # every rendering skill (bmad-build, bmad-build-auto, ...) with
+    # every rendering skill (bmad-agent-dev, bmad-agent-po, ...) with
     # `RenderError: ambiguous config value` the moment a `{{.key}}` short
     # token tries to resolve it (live 2026-09-06: `[core] user_skill_level`
     # colliding with a regenerated `[modules.bmm] user_skill_level`, fixed by

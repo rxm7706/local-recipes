@@ -1662,7 +1662,7 @@ description = "Detector: src/platform's manifest-only tests/policy subset (retro
 cmd = "python -m pyforge.doctor.sources platform-policy-suite"
 
 [feature.guild-tasks.tasks.bmad-render-config-ambiguity-check]
-description = "Detector: render_skill.py's central-config merge (_bmad/config*.toml + _bmad/custom/config*.toml) holds no bare key ambiguous across two dotted paths — the class that HALTs every rendering skill (bmad-build, bmad-build-auto, ...) with `RenderError: ambiguous config value` (live 2026-09-06, fixed by 99e595cc6a). Warn-only, never gates."
+description = "Detector: render_skill.py's central-config merge (_bmad/config*.toml + _bmad/custom/config*.toml) holds no bare key ambiguous across two dotted paths — the class that HALTs every rendering skill (bmad-agent-dev, bmad-agent-po, ...) with `RenderError: ambiguous config value` (live 2026-09-06, fixed by 99e595cc6a). Warn-only, never gates."
 cmd = "python -m pyforge.doctor.sources bmad-render-config-ambiguity"
 
 [feature.guild-tasks.tasks.frozen-path-changed-check]
@@ -1768,14 +1768,6 @@ cmd = "python -m pyforge.doctor.sources ledger-regression"
 [feature.guild-tasks.tasks.ad-citation-check]
 description = "Detector: every architecture-decision citation resolves to exactly one spine. FAILs on an `AD-n` that names no AD anywhere in the fleet; reports (advisory) any project whose several spines share an id range, which makes a bare `AD-n` there unresolvable without reading the citing file. Measured 2026-09-08 at first run: 11,198 citations across 935 files, ZERO broken, 172 legitimately cross-project, and steward the one project with overlapping spines. The graph being healthy is exactly why a bulk renumber is dangerous -- it can only subtract correctness."
 cmd = "python scripts/ad_citation_check.py"
-
-[feature.guild-tasks.tasks.bmad-cursor-mdc-check]
-description = "Detector: generated Cursor .mdc rules for the bmad-build / bmad-build-auto pilot match their SKILL.md sources (Marshal Stories 45.1–45.2 / spec-bmad-cursor-interactive-routing CAP-2 OQ-3). scope=repo. Exit 0 clean / 1 findings / 2 could-not-run. -- --write regenerates the two files."
-cmd = "python scripts/bmad_cursor_mdc_check.py"
-
-[feature.guild-tasks.tasks.bmad-cursor-mdc-generate]
-description = "Regenerate .cursor/rules/bmad-build.mdc and bmad-build-auto.mdc from the pilot SKILL.md files (Marshal Story 45.1)."
-cmd = "python scripts/bmad_cursor_mdc_check.py --write"
 
 [feature.guild-tasks.tasks.memlog-fidelity-check]
 description = "Harness: the foundry seed is whole (steward Story 165.7, operator ruling 2026-12-07 (as)): for each of the nine initiatives the ticket, its .memlog.md beside it and the Dreams its owner-dream names exist, and each dated architecture spine keeps its .memlog.md; optionally diff scratch copies against the live files (--compare SCRATCH). A capability changes by its memlog decision, then its requirement line through bmad-agent-po (see --invoke-hints). Contract: story 44.13 memlog fidelity / CUTOVR-AD-20."

@@ -1,0 +1,14 @@
+---
+name: "operator-ruling-2026-12-23-on-whether-the-two-build-skills-b"
+description: "No deprecated BMAD skill stays in the estate; bmad-loop verbs stay off until bmad-loop supports BMAD 7.3+"
+metadata:
+  type: project
+---
+
+Operator ruling, 2026-12-23, on whether the two build skills BMAD v7.3.0 deprecates and still ships (bmad-build, bmad-build-auto) stay installed for bmad-loop's sake: 'I dont want legacy -- I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+ than introduce / keep depereciated skills and methods around - we have a feature flag capability that we can use for this..'. Built as steward Story 170.5 (STEWRD-CAP-211) and marshal Stories 141.2 and 141.3: both skills are gone from the module set, the lock, the skill folders, the Cursor rules and _bmad/custom, and the park's finding MRS-SPIN-019 names the missing build skill.
+
+**Why:** the operator wants one line of BMAD in the estate, 7.3, with no legacy code, docs, knowledge, surface or skills.
+
+**How to apply:** do not reinstall either skill to make bmad-loop run. The Story that un-parks the loop homes needs a bmad-loop release that drives bmad-agent-dev. Open on 2026-12-23, for the operator: whether a feature flag replaces the park's switch in code (operator ruling (bf) of 2026-12-07 made it a switch, 'never a flag'), and whether marshal factory dispatch, which runs no bmad-loop, stays on (it does today).
+
+Enforcement: detector — src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py

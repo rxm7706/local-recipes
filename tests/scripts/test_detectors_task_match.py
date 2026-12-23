@@ -32,7 +32,6 @@ FLAG_GATE = "scripts/flag_gate_check.py"
 #: detector retired from the tree drops its row here.
 LIVE_TASKS = {
     "ad_citation_check": "ad-citation-check",
-    "bmad_cursor_mdc_check": "bmad-cursor-mdc-check",
     "bmad_estate_check": "bmad-estate-check",
     "bmad_loop_baseline_drift_check": "baseline-drift-check",
     "cfe_rebuild_guard_check": "cfe-rebuild-guard-check",

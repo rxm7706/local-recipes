@@ -23,9 +23,9 @@
 # line to the most recently opened table, so this dotted-table key must sit last or
 # it would silently swallow `verify_commands`/`gate_mode` into itself). It maps a
 # DIFFICULTY CLASS (a free-form string) to `{stage: model}`. A story declares which
-# class governs its own launch via `difficulty: <key>` in its own Tier-3 spec
-# frontmatter (`.claude/skills/bmad-build-auto/spec-template.md` /
-# `.claude/skills/bmad-build/spec-template.md`) -- authored, never derived from
+# class governs its own launch via `difficulty: <key>` in the frontmatter the
+# dispatch reads for the story (MARSHL-CAP-159 says which file that is)
+# -- authored, never derived from
 # `epics.md`'s separate PM-time `Effort:` field. An undeclared or declared-but-unmapped
 # difficulty resolves to "no override": the flat baseline stays unchanged
 # (`[adapter] model = "sonnet"`, `[adapter.review] model = "opus"`). Only the stages
@@ -222,13 +222,6 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/tests/unit/test_status.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py",
-  # Story 28.8 (CAP-5): the derived-context layer's freshness CONSUMERS are
-  # the repo-level bmad-build-auto skill's own two files -- the spec's own
-  # `warnings:` block names them as this story's surface, and no
-  # station-package path can stand in for them. Scoped to those two files,
-  # not the whole skill tree.
-  ".agents/skills/bmad-build-auto/step-01-clarify-and-route.md",
-  ".agents/skills/bmad-build-auto/compile-epic-context.md",
   # Story 28.8: derived-context layer + scribe_cli seam + context CLI.
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/scribe_cli.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/context.py",
@@ -250,7 +243,7 @@ verify_commands = [
   "pixi.lock",
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
-  ".agents/skills/bmad-build-auto/**",
+  ".agents/skills/bmad-agent-dev/**",
 ]
 
 "30" = [  # BMAD 6.12 era round (spec-bmad-611-era-alignment CAP-8..12); entry added 2026-09-06 — was missing
@@ -431,8 +424,7 @@ verify_commands = [
   "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py",
   # 74.3: the mandate, carried as overrides (never an installer-owned SKILL.md)
   "_bmad/custom/bmad-spec.toml",
-  "_bmad/custom/bmad-build.toml",
-  "_bmad/custom/bmad-build-auto.toml",
+  "_bmad/custom/bmad-agent-dev.toml",
   "_bmad/custom/bmad-tea.toml",
   # co-governor reconciles (spec-pyforge-testing-charter governs the kit)
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
@@ -656,8 +648,7 @@ verify_commands = [
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/tickets/**/story-*-plan.md",
-  "_bmad/custom/bmad-build-auto.toml",
-  "_bmad/custom/bmad-build.toml",
+  "_bmad/custom/bmad-agent-dev.toml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
@@ -939,8 +930,7 @@ verify_commands = [
   "tests/scripts/**",
   "src/platform/config/flags.json",
   "src/platform/config/flag-overlays.json",
-  "_bmad/custom/bmad-build.toml",
-  "_bmad/custom/bmad-build-auto.toml",
+  "_bmad/custom/bmad-agent-dev.toml",
   "docs/how-to/**",
   "docs/MAP.md",
   "docs/governance/preserve-purge-list.json",

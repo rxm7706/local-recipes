@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 11d89efe5723d077
-story_count: 678
-test_file_count: 214
+source_fingerprint: bcdf362932853ca6
+story_count: 679
+test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 678
+- **Stories parsed:** 679
 - **Epics parsed:** 170
-- **Test files inventoried:** 214 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `11d89efe5723d077`
+- **Source fingerprint:** `bcdf362932853ca6`
 
 ## Risk Assessment
 
@@ -192,7 +192,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 167: The fold script writes a new capability's id-map row (STEWRD-CAP-201)
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
-- Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-209, STEWRD-CAP-210)
+- Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
 
 ### Low-risk epics
 
@@ -225,6 +225,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | 164.11 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | 120.5, 165.7 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 142.1 |
@@ -1109,6 +1110,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 170.2 | the five BMAD-METHOD modules are installed at v7.3.0 | none observed |
 | 170.3 | the team's build settings reach bmad-agent-dev | none observed |
 | 170.4 | the estate installs conda-forge bmad-method 7.3.0 | none observed |
+| 170.5 | the deprecated build skills leave the estate | none observed |
 
 ## Quality Gates
 

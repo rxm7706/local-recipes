@@ -17,7 +17,7 @@ id = 2
 type = "story"
 title = "the five BMAD-METHOD modules are installed at v7.3.0"
 description = "The apply moves the five BMAD-METHOD rows to v7.3.0, `bmad-distill` joins the core-tools row, the two retired skills go, and the pages generated from the lock are regenerated. Builds after doctor Story 87.1."
-verify = "steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, bmad-cursor-mdc-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0"
+verify = "steward upgrade bmad-core --target v7.3.0 --apply ends ok; skill-lock-check, bmad-estate-check, v6-planning-path-check and docs-currency-check exit 0; a full pr-preflight exits 0"
 covers = ["STEWRD-CAP-210", "STEWRD-REQ-77"]
 after = [1]
 hitl = false
@@ -43,6 +43,18 @@ title = "the estate installs conda-forge bmad-method 7.3.0"
 description = "Both pixi.toml declarations, the lock, environment.yaml and the generated catalogs name conda-forge bmad-method 7.3.0, and the module set records the Skills CLI that package carries."
 verify = "pixi.lock holds bmad-method 7.3.0 in every python environment; pixi list in pyforge-guild shows 7.3.0; pin-policy-check, skill-lock-check, bmad-estate-check and llms-full-check exit 0"
 covers = ["STEWRD-CAP-196"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "the deprecated build skills leave the estate"
+description = "bmad-build and bmad-build-auto leave the module set, skills-lock.json, every harness skill dir and _bmad/custom, though the v7.3.0 method module still ships them; the lock-derived pages regenerate and every live caller names bmad-agent-dev."
+verify = "the module set, skills-lock.json and the .agents/.claude/.devin skill dirs hold no bmad-build or bmad-build-auto; _bmad/custom holds neither override; no live caller reads a file of either skill; skill-lock-check, bmad-estate-check, bmad-override-check, llms-full-check and docs-currency-check exit 0; a full pr-preflight exits 0"
+covers = ["STEWRD-CAP-211", "STEWRD-REQ-78"]
 after = [2]
 hitl = false
 risk = "medium"

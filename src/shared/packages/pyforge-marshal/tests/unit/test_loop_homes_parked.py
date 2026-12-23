@@ -56,6 +56,26 @@ def test_the_parked_code_is_registered_warn_and_names_the_reason_and_both_condit
     assert "marshal factory spin" in reason and "one home" in reason
 
 
+def test_the_parked_reason_names_the_missing_build_skill_and_the_skill_the_release_must_drive():
+    """Story 141.3 (MARSHL-CAP-309 as amended 2026-12-23): the released bmad-loop drives a build skill the estate no
+    longer carries (steward Story 170.5), so the one finding names that second cause and the release that ends it."""
+    cause, separator, remedy = status_core.PARKED_REASON.partition("They un-park after")
+    assert separator
+    assert "build skill the estate no longer carries" in cause
+    assert "`bmad-agent-dev`" in remedy and "released bmad-loop" in remedy
+
+
+def test_the_parked_reason_keeps_the_condition_other_surfaces_quote():
+    """The run-watch skill, the compiled skill, the cut-over script and its runbook each quote the first un-park
+    condition word for word (``tests/meta/test_station_persona.py`` holds the run-watch skill to it,
+    ``tests/meta/test_skill_follows_the_v7_store.py`` the compiled skill). A reword of the reason that breaks the quote would leave them describing
+    a condition the verb no longer prints, so the quote is held here, against the constant."""
+    assert (
+        "a released bmad-loop whose ticket mode marshal has verified against its harness range"
+        in status_core.PARKED_REASON
+    )
+
+
 @pytest.mark.parametrize("verb", _VERBS)
 def test_each_verb_refuses_with_the_parked_code_and_the_usage_exit(verb, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)

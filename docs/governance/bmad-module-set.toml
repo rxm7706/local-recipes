@@ -30,7 +30,9 @@ records = ["bmad-method-7.3.0-h1f5b060_0 (linux-64, osx-arm64)", "bmad-method-7.
 # steward Story 170.2, STEWRD-CAP-210), core tools first. The installer names each by its code:
 # `bmad-method install -m core-tools#v7.3.0,<code>#v7.3.0 -t <the seven> -y --no-telemetry`. The `bmad-method` conda
 # package is 7.3.0 (operator 2026-12-23, Story 170.4); its Skills CLI is still 1.9.1. v7.3.0 adds `bmad-distill`
-# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`.
+# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`. The estate also drops `bmad-build` and
+# `bmad-build-auto` though v7.3.0 still ships them (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): the
+# build runs through `bmad-agent-dev`.
 
 [[source]]
 name = "core-tools"
@@ -66,8 +68,6 @@ skills = [
   "bmad-agent-pm",
   "bmad-agent-po",
   "bmad-agent-ux-designer",
-  "bmad-build",
-  "bmad-build-auto",
   "bmad-code-review",
   "bmad-project-context",
   "bmad-retrospective",

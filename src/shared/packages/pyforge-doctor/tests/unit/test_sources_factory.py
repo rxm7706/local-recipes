@@ -1952,13 +1952,14 @@ def test_every_marshal_dispatch_tier3_shape_in_intent_table(tmp_path: Path) -> N
 @pytest.mark.parametrize(
     "name",
     [
-        "bmad-build-auto-result-2026-10-12T103206Z.md",
-        "bmad-build-auto-result-97.2-Some_Story.md",
+        "issue-2567-result.md",
+        "97.2-Some_Story-result.md",
     ],
 )
-def test_bmad_build_auto_result_takes_the_writers_slug_or_timestamp(tmp_path: Path, name: str) -> None:
-    """Doctor Story 83.8: v7's bmad-build-auto writes its result beside the initiative ticket
-    (``{{ initiative_folder }}/bmad-build-auto-result-<slug-or-timestamp>.md``), no longer in Tier 3."""
+def test_an_unticketed_result_takes_the_writers_slug(tmp_path: Path, name: str) -> None:
+    """Doctor Story 83.8, as steward Story 170.5 leaves it: BMAD v7.3.0's ``bmad-agent-dev`` writes the result of a
+    build whose input sits outside the initiative folder beside the initiative ticket
+    (``{{ initiative_folder }}/<slug>-result.md``), never in Tier 3."""
     repo = tmp_path / "repo"
     _bootstrap(repo)
     path = factory._plan(repo) / name
@@ -1967,6 +1968,25 @@ def test_bmad_build_auto_result_takes_the_writers_slug_or_timestamp(tmp_path: Pa
     findings = factory.gather(repo)
     assert len(findings) == 1
     assert findings[0].status is DoctorStatus.OK
+
+
+@pytest.mark.parametrize(
+    ("rel", "expected"),
+    [
+        ("tickets/epic-one/epic-one-result.md", "tracked:run-result"),
+        ("spec-fix-the-thing.md", "tracked:plan"),
+    ],
+)
+def test_the_files_a_v7_3_build_writes_outside_a_ticket_are_classified(tmp_path: Path, rel: str, expected: str) -> None:
+    """Steward Story 170.5: the writer map follows ``bmad-agent-dev``. An orchestrated epic build keeps its result
+    beside the epic's ticket (``references/build-orchestrated.md``), and a build with no ticket writes its spec beside
+    the initiative ticket (``references/factory-contract.md``); neither is a stray file."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    path = factory._plan(repo) / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("x\n", encoding="utf-8")
+    assert factory.classify(path, repo) == expected
 
 
 def test_failed_attempt_patch_is_kept_and_its_look_alikes_are_not(tmp_path: Path) -> None:
