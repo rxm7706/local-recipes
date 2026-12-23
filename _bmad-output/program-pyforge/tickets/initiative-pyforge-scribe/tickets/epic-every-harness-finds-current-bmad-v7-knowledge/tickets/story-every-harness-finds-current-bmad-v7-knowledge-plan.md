@@ -3,7 +3,7 @@ title: "47.1: every harness finds current BMAD v7 knowledge"
 type: docs
 ticket: 1
 created: '2026-12-22'
-status: in-review
+status: built
 story: 47-1-every-harness-finds-current-bmad-v7-knowledge
 spec: spec-pyforge-scribe
 difficulty: easy
