@@ -399,6 +399,8 @@ def touched_source_modules(paths: Iterable[str]) -> frozenset[str]:
         if slug not in STATIONS:
             continue
         rel = match.group(2)  # pyforge/<slug>/...
+        if "/bmad_spec_lint/" in f"/{rel}/" or rel.endswith("/bmad_spec_lint"):
+            continue  # Doctor Story 87.1: upstream's linter, run as a script, not a covered module
         if rel.endswith("/__init__"):
             rel = rel[: -len("/__init__")]
         found.add(rel.replace("/", "."))
