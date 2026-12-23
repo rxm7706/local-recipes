@@ -219,10 +219,56 @@ owner = "none"
 [[row]]
 id = "agent-dev-principles"
 subject = "_bmad/custom/bmad-agent-dev.toml agent.principles"
-rule = "The developer's three estate principles."
+rule = "The developer's three estate principles, each for conda-forge recipe work."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.principles"
-note = "v7's bmad-agent-dev declares the key; kept as it is."
+note = "v7's bmad-agent-dev declares the key. Since v7.3.0 the skill builds every Story, so each principle opens with `For conda-forge recipe work` (steward Story 170.3): unscoped, the third told a code build that it is done when submit_pr(dry_run=True) passes."
+
+# ---- BMAD v7.3.0: the Build skills' settings, restated for bmad-agent-dev (steward Story 170.3, STEWRD-CAP-210) ----
+# v7.3.0 builds through bmad-agent-dev; bmad-build and bmad-build-auto are deprecated aliases that still read their
+# own overrides, whose rows above stay until a release removes the two skills.
+
+[[row]]
+id = "agent-dev-compression"
+subject = "_bmad/custom/bmad-build-auto.toml workflow.activation_steps_prepend (output compression, marshal Story 28.30)"
+rule = "Output compression runs first in a build session when the dispatch declares the output layer on."
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.activation_steps_prepend"
+source = "MARSHL-CAP-313"
+note = "v7.3.0's bmad-agent-dev declares the key under [agent]; its carve-out also names the result file and the closing machine summary."
+
+[[row]]
+id = "agent-dev-retrieval"
+subject = "_bmad/custom/bmad-build-auto.toml workflow.activation_steps_append (planning-graph retrieval, marshal Story 28.9)"
+rule = "Planning-graph retrieval runs before the session picks a capability where its layer is on, and its graph answer replaces wholesale planning loads."
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.activation_steps_append"
+source = "MARSHL-CAP-313"
+
+[[row]]
+id = "agent-dev-facts"
+subject = "_bmad/custom/bmad-build-auto.toml workflow.persistent_facts (the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once, the structure graph)"
+rule = "The six facts of a build session: the front door is `marshal factory dispatch`, which launches this skill in auto mode; the preserve covers any revert or discard of the run; the frontmatter rule names the result file and the plan."
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "agent.persistent_facts"
+source = "MARSHL-CAP-313"
+note = "bmad-agent-dev has no `intent_gap` or `bad_plan` class and keeps its edits on a blocked stop, so the preserve fact no longer names them."
+
+[[row]]
+id = "agent-dev-commit"
+subject = "bmad-build-auto's review step under v7.2.1 (commit the reviewed change in the worktree, never push)"
+rule = "A build session commits its verified change locally and never pushes."
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.commit"
+note = "`local` is v7.3.0's default; it is stated so that a later default cannot change what a dispatch's landing reads."
+
+[[row]]
+id = "agent-dev-lenses"
+subject = "_bmad/custom/bmad-build.toml workflow.quick_lenses and workflow.thorough_lenses (fr-arrow, marshal Story 108.1; flag-mandate, marshal Story 74.3)"
+rule = "A change to a PRD requirement line is reviewed for its arrow to a capability, and a flagged story's diff for reading its flag only through the sanctioned surfaces, with a two-state test."
+override = "_bmad/custom/bmad-agent-dev.toml"
+key = "workflow.extra_review_lenses"
+note = "v7.3.0's bmad-agent-dev has no lens table: `extra_review_lenses` is a list of project checks its two-pass and high reviews read, so each lens is one rule and launches no subagent of its own."
 
 [[row]]
 id = "agent-pm-principles"
