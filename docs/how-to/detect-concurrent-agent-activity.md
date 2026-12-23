@@ -35,7 +35,7 @@ Shows every checked-out branch, including ones set up by a background agent's is
 ps aux | grep -iE '[b]mad-loop|pyforge\.marshal\.[a-z_]*supervisor|[b]mad-agent-dev|[b]mad-build-auto'
 ```
 
-Lists live orchestrator and dev-session processes: `bmad-loop` engines, marshal's three supervisor modules (`supervisor`, `dispatch_supervisor`, `dispatch_fleet_supervisor`) and build sessions. A dispatch launches `bmad-agent-dev` in auto mode and names it in the session's command line; `bmad-build-auto` is the deprecated alias, which a session started by hand may still name. For one run's liveness, `bmad-loop status <run_id> --json` is the primary check; the process list is the quick sweep. An empty result means nothing is currently running, but check the worktree's git log too, since a process can finish and leave a clean, committed worktree behind with no PR yet opened.
+Lists live orchestrator and dev-session processes: `bmad-loop` engines, marshal's three supervisor modules (`supervisor`, `dispatch_supervisor`, `dispatch_fleet_supervisor`) and build sessions. A dispatch launches `bmad-agent-dev` in auto mode and names it in the session's command line. For one run's liveness, `bmad-loop status <run_id> --json` is the primary check; the process list is the quick sweep. An empty result means nothing is currently running, but check the worktree's git log too, since a process can finish and leave a clean, committed worktree behind with no PR yet opened.
 
 ```bash
 gh pr list --repo rxm7706/local-recipes --search "<story-or-topic> in:title" --state all

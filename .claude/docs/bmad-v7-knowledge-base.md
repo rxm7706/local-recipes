@@ -1,4 +1,4 @@
-# BMAD Method v7 knowledge base (v7.0.0 to v7.2.0)
+# BMAD Method v7 knowledge base (v7.0.0 to v7.3.0)
 
 Captured 2026-12-05 from upstream's primary sources (section 0.1 lists each), on the operator's request for a
 read-only v7 knowledge base before any migration (scribe Story 24.4).
@@ -6,7 +6,7 @@ Verified against: BMAD-METHOD `v7.2.0` (2026-12-04), the newest release on 2026-
 Research was read-only: nothing was installed, no `bmad setup` ran, no file in the repository changed.
 Everything below comes from primary sources fetched that day unless a line says otherwise.
 Agents: start at section 12. Operators planning the move: sections 8 to 11.
-Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17, the addendum of 2026-12-23, points at that card.
+Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17 is the 7.3.0 session path.
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
@@ -1390,7 +1390,7 @@ The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version sour
 
 ### 17.2 Build skill
 
-Unattended and interactive builds go through `bmad-agent-dev`. `bmad-build` and `bmad-build-auto` are deprecated aliases and still run. This repo's measured front door stays `marshal factory dispatch` or `spin`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`.
+Unattended and interactive builds go through `bmad-agent-dev`. This repo's measured front door stays `marshal factory dispatch` or `spin`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`.
 
 ### 17.3 Distill
 

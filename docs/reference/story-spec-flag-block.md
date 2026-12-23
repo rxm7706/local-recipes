@@ -7,9 +7,8 @@ sources:
   - docs/governance/flag-rule-baseline.json
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
-  - _bmad/custom/bmad-build.toml
-  - _bmad/custom/bmad-build-auto.toml
-verified: 2026-12-19
+  - _bmad/custom/bmad-agent-dev.toml
+verified: 2026-12-23
 ---
 
 # The story-spec flag block
@@ -21,7 +20,7 @@ say so (FTFLAG-CAP-1 on the guild initiative's ticket,
 capability's full text, with its `Success:` clause, is in the guild's capabilities companion,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md`. This page writes the one shape a story uses to say so,
 in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file while it has no plan.
-A story author copies it; `bmad-build` and Marshal read the same shape. The Qn numbers below (Q1,
+A story author copies it; `bmad-agent-dev` and Marshal read the same shape. The Qn numbers below (Q1,
 Q3, Q4, Q5) are the operator rulings that the initiative's v6 Spec listed; that Spec is kept byte for
 byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` folder.
 
@@ -205,5 +204,5 @@ roster, baseline, tree or planning store cannot be read). `python scripts/flag_g
 one story (its plan, or its story file) and prints one JSON object: `verdict` (`pass`, `warn` or `red`), `findings` and
 `rule_date`, exiting 0, 0 or 1 (2 when it cannot judge).
 
-`bmad-build` does not carry its own copy of the shape: marshal Story 74.3 added a persistent fact
-under `_bmad/custom/` (in `bmad-agent-po.toml`, `bmad-build.toml` and `bmad-build-auto.toml`) that points here.
+`bmad-agent-dev` does not carry its own copy of the shape: marshal Story 74.3 added a persistent fact
+under `_bmad/custom/` (in `bmad-agent-po.toml` and `bmad-agent-dev.toml`) that points here.

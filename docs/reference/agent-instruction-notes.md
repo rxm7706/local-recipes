@@ -459,8 +459,8 @@ The documents in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marsha
 | `mason-feedstock-platform-expansion` | Mason campaign: refresh feedstock + widen build matrix in one PR (parameterized spec; CFE guide owns timeless procedure) | Platform expansion on a named feedstock; invoke conda-forge-expert first |
 | `mason-feedstock-failure-remediation` | Mason campaign: triage failing feedstock PRs (FLAKE / REAL_FIX / BLOCKED) to merge, push, or defer | Red autotick or maintainer PR remediation; invoke conda-forge-expert first |
 <!-- governance-currency:ignore-start (removed/renamed skills named BECAUSE they were removed) -->
-| `bmad-agent-dev` (`bmad-build` and `bmad-build-auto` are deprecated aliases that still run) | Implement story / feature / fix from a spec. Default front door is `marshal factory dispatch` (one story) / `marshal factory spin` (many): journaled, benchmarked, running the substrate/compression layers. Invoking `bmad-agent-dev` bare is sanctioned but unmeasured — no journal entry, no per-harness savings rollup. | Direct implementation requests when the story spec exists |
-| `bmad-prd` / `bmad-architecture` / `bmad-create-epics-and-stories` | BMAD planning chain (deprecated forwarders — `bmad-create-prd` / `bmad-create-architecture` / `bmad-create-story` / `bmad-dev-story` — removed in v7) | Starting a new product or feature in `_bmad-output/projects/<slug>/` |
+| `bmad-agent-dev` | Implement story / feature / fix from a spec. Default front door is `marshal factory dispatch` (one story) / `marshal factory spin` (many): journaled, benchmarked, running the substrate/compression layers. Invoking `bmad-agent-dev` bare is sanctioned but unmeasured — no journal entry, no per-harness savings rollup. | Direct implementation requests when the story spec exists |
+| `bmad-agent-po` / `bmad-agent-pm` / `bmad-agent-architect` | BMAD planning chain on v7.3.0 | Starting a new product or feature in `_bmad-output/program-pyforge/` |
 | `bmad-project-context` | Verified agent-instructions block in `AGENTS.md`, or a subtree-scoped "child" `AGENTS.md` (own Children rule, all five conditions: subtree-exclusive, substantial, materially reduces the parent block, loading verified for every harness in use, user-approved — e.g. `src/shared/packages/pyforge-atlas/AGENTS.md`) (6.11 replacement for `bmad-document-project` + `bmad-generate-project-context`; does NOT produce brownfield docs) | "Set up / refresh / audit agent instructions"; record observed agent mistakes |
 <!-- governance-currency:ignore-end -->
 | `bmad-agent-*` (analyst/architect/dev/pm/ux-designer; tech-writer retired in 6.11) | Persona-led workflows | "Talk to John/Mary/Winston/…" requests |
@@ -469,7 +469,7 @@ The documents in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marsha
 
 ### BMAD ↔ conda-forge-expert integration
 
-These three rules govern any BMAD-driven effort that touches conda-forge work in this repo. Rules 1–2 apply to every BMAD skill (`bmad-build`, `bmad-agent-dev`, persona agents, planning agents, code-review agents — everything); Rule 3 is narrower, applying only to the planning skills that scope conda-forge stories (`bmad-agent-po`, `bmad-build`/persona planning; the v6 text named the PRD and epics-and-stories skills, which v7 retired). All three are **always-on** within their stated scope; no opt-in.
+These three rules govern any BMAD-driven effort that touches conda-forge work in this repo. Rules 1–2 apply to every BMAD skill (`bmad-agent-dev`, persona agents, planning agents, code-review agents — everything); Rule 3 is narrower, applying only to the planning skills that scope conda-forge stories (`bmad-agent-po` and persona planning). All three are **always-on** within their stated scope; no opt-in.
 
 #### Rule 1 — BMAD must invoke `conda-forge-expert` for any conda-forge work
 
@@ -509,7 +509,7 @@ If the effort produced no novel findings (rare — almost every effort surfaces 
 
 #### Rule 3 — Planner constraints for conda-forge stories
 
-These rules reshape **story scope** for `bmad-agent-po` and `bmad-build`/persona planning whenever the work being scoped is conda-forge recipe work (recovered 2026-09-06 from the retired `pyforge-marshal/project-context.md` rulebook, Story 30.2):
+These rules reshape **story scope** for `bmad-agent-po` and persona planning whenever the work being scoped is conda-forge recipe work (recovered 2026-09-06 from the retired `pyforge-marshal/project-context.md` rulebook, Story 30.2):
 
 - **`noarch: python` recipes have no per-platform test matrix.** A story that splits test coverage by OS for a noarch package is invalid. Either commit to per-platform builds (drop `noarch:`) or write a single test matrix.
 - **The submission-ready gate is non-negotiable.** A story that targets "submit PR" cannot complete until `validate_recipe` + `optimize_recipe` + `scan_for_vulnerabilities` + a green linux-64 build are all green. Plan the four checks as explicit acceptance criteria, not implicit "tests pass."
@@ -543,7 +543,7 @@ One table row per spec; the **spec file itself is the source of truth** (frontma
 `## Current State` block where present) — long-form status detail is deliberately not duplicated here.
 A spec's live status is its own frontmatter `status:` field. Unless a row says
 <!-- governance-currency:ignore-start (removed/renamed skills named BECAUSE they were removed) -->
-otherwise, run a spec via `bmad-build` (6.11 name of `bmad-quick-dev`) with the spec path + parameters named in the prompt.
+otherwise, run a spec via `bmad-agent-dev` with the spec path + parameters named in the prompt.
 <!-- governance-currency:ignore-end -->
 
 **Active (`in-progress`):**
@@ -566,9 +566,9 @@ their corrected entries.
 
 | Spec | What it is |
 |---|---|
-| `docs/how-to/feedstock-platform-expansion.md` | Dual-goal per-feedstock workflow: refresh `recipes/<feedstock>/` to the latest CFE shape at the latest upstream version AND widen the build matrix (osx-arm64 / linux-aarch64) in the same PR. The procedural core both refresh specs delegate to; deep detail in `.agents/skills/conda-forge-expert/guides/feedstock-platform-expansion.md`. **Body relocated to `docs/how-to/feedstock-platform-expansion.md`** (Story 23.3); invoke `bmad-build` with that path — this stub carries `status: workflow` for indexing. |
-| `docs/how-to/feedstock-failure-remediation.md` | Red feedstock-PR remediation loop: triage FLAKE / REAL_FIX / BLOCKED (G32 signature catalog), execute-locally-first, maintainer-edit push to the bot fork, rerender-after-push. Worked example: the 2026-06-17/18 12-PR batch (G31–G34). **Body relocated to `docs/how-to/feedstock-failure-remediation.md`** (Story 23.3); invoke `bmad-build` with that path — this stub carries `status: workflow` for indexing. |
-| `docs/how-to/presentation-deck.md` | Reusable React+Vite slide-deck workflow: turn a Claude Design 1920×1080 `.dc.html` prototype into a self-contained deck via mechanical slide extraction → a small deck engine (fit-to-viewport, keyboard nav, URL-hash routing, overview grid, presenter view w/ notes+timer), a static offline-safe Vite bundle, and Marp + PPTX exports. Parameterized by topic (non-conda-forge). Worked Example 1 = the 45-slide *Agentic AI across the SDLC* / BMAD deck (`presentations/agentic-sdlc/`, PR #50). **Body relocated to `docs/how-to/presentation-deck.md`** (Story 23.3); invoke `bmad-build` with that path — this stub carries `status: workflow` for indexing. |
+| `docs/how-to/feedstock-platform-expansion.md` | Dual-goal per-feedstock workflow: refresh `recipes/<feedstock>/` to the latest CFE shape at the latest upstream version AND widen the build matrix (osx-arm64 / linux-aarch64) in the same PR. The procedural core both refresh specs delegate to; deep detail in `.agents/skills/conda-forge-expert/guides/feedstock-platform-expansion.md`. **Body relocated to `docs/how-to/feedstock-platform-expansion.md`** (Story 23.3); invoke `bmad-agent-dev` with that path — this stub carries `status: workflow` for indexing. |
+| `docs/how-to/feedstock-failure-remediation.md` | Red feedstock-PR remediation loop: triage FLAKE / REAL_FIX / BLOCKED (G32 signature catalog), execute-locally-first, maintainer-edit push to the bot fork, rerender-after-push. Worked example: the 2026-06-17/18 12-PR batch (G31–G34). **Body relocated to `docs/how-to/feedstock-failure-remediation.md`** (Story 23.3); invoke `bmad-agent-dev` with that path — this stub carries `status: workflow` for indexing. |
+| `docs/how-to/presentation-deck.md` | Reusable React+Vite slide-deck workflow: turn a Claude Design 1920×1080 `.dc.html` prototype into a self-contained deck via mechanical slide extraction → a small deck engine (fit-to-viewport, keyboard nav, URL-hash routing, overview grid, presenter view w/ notes+timer), a static offline-safe Vite bundle, and Marp + PPTX exports. Parameterized by topic (non-conda-forge). Worked Example 1 = the 45-slide *Agentic AI across the SDLC* / BMAD deck (`presentations/agentic-sdlc/`, PR #50). **Body relocated to `docs/how-to/presentation-deck.md`** (Story 23.3); invoke `bmad-agent-dev` with that path — this stub carries `status: workflow` for indexing. |
 
 <!-- governance-currency:ignore-start (a historical record, kept as written) -->
 **Shipped (historical record — evidence in each spec's `shipped_ref`):**

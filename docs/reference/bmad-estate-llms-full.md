@@ -18,7 +18,7 @@
 <!-- bmad-estate-digest: installed=b27a98f0cf8d -->
 <!-- bmad-estate-digest: skills=1fb23d5354f6 -->
 <!-- bmad-estate-digest: phases=fead597bc8de -->
-<!-- bmad-estate-digest: suite=3df1975ae39d -->
+<!-- bmad-estate-digest: suite=70aed2af0a0f -->
 <!-- bmad-estate-digest: pins=13bd0dbea0fc -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
@@ -33,7 +33,7 @@ Source: `skills-lock.json` (each locked skill's source, ref and content hash),
 
 A record with no `skills` key is a module whose one skill is the folder that holds the record, and a
 record folder that is not one of its module's skills is the module's record, never a skill (as
-bmad-method 7.2.1 reads a record).
+bmad-method 7.3.0 reads a record).
 
 | Module | Version | Record | Lock ref | Update source | Skills |
 |---|---|---|---|---|---|
@@ -286,7 +286,7 @@ never re-decided) and each member's `recipes/<member>/recipe.yaml`. 6 active mem
 
 | Member | Register version | Install class | Verdict | Wielder | Provisioning path | Hazards | Local recipe |
 |---|---|---|---|---|---|---|---|
-| `bmad-method` | 6.12.0 | installer-tree | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | 7.2.1 |
+| `bmad-method` | 6.12.0 | installer-tree | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | 7.3.0 |
 | `bmad-loop` | 0.11.1 | runner-home | wield | marshal (wrap, never absorb) | `steward provision --runner bmad-loop --env …` | npm-invisible; uv-from-git native path | 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | 1.24.0 | module | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `steward provision --module tea` | replaces `_bmad/scripts/bmad_tea_playwright.py` + 2 meta-tests (equivalence check first) | 4.10.3 |
 | `bmad-module-skill-forge` | 2.1.0 | own-installer (custom-module registration kept) | wield | all stations (domain skills) | `bmad-module-skill-forge install/update`; `--module skf` refused | never `uninstall` (deletes 121 skill dirs); marketplace.json omits `skf-campaign` | 13.0.1 |
@@ -301,7 +301,7 @@ The register version, the `pixi.toml` floor, the local recipe and the ref `skill
 
 | Member | Source | Source | Source | Source |
 |---|---|---|---|---|
-| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.2.1 | `skills-lock.json` → 7.3.0 |
+| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.3.0 | `skills-lock.json` → 7.3.0 |
 | `bmad-loop` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.13.2 | `skills-lock.json` → 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 1.24.0 | `pixi.toml` → 1.27.2 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 4.10.3 | `skills-lock.json` → 4.10.3 |
 | `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `pixi.toml` → 12.0.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | — |

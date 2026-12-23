@@ -24,7 +24,7 @@
 # suite`, `bmad-dashboard`, `bmad-labs-skills` and `bmad-utility-skills` leave
 # the suite (operator rulings 2026-12-07 (aq) and (ar)), as does
 # `bmad-module-template` (ruled 2026-12-06, the text under ruling (h)), and
-# the BMAD installer and its skills are floored at the 7.2.1 module set.
+# the BMAD installer and its skills are floored at the 7.3.0 module set.
 #
 # Story 97.1 (operator ruling 2026-10-12) moves `detector-registry`,
 # `dreams-readme` and `detectors-ci-workflow` from copied-managed to
