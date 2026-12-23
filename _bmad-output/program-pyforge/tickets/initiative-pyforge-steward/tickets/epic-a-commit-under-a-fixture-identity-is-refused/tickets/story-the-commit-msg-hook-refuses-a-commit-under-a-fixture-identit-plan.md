@@ -3,7 +3,7 @@ title: "171.1: the commit-msg hook refuses a commit under a fixture identity"
 type: bugfix
 ticket: 1
 created: '2026-12-23'
-status: in-progress
+status: in-review
 story: 171-1-the-commit-msg-hook-refuses-a-commit-under-a-fixture-identity
 spec: spec-pyforge-steward
 difficulty: low
@@ -45,4 +45,17 @@ under a fixture's identity is refused when it is made, and the refusal says wher
 
 ## Result
 
-Not built yet.
+Status: built, in review.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| STEWRD-CAP-212 — the rule | `scripts/commit_msg_hook.py:53` the reserved names; `:144` `is_fixture_email`: a reserved domain, a name under one, or a domain of one label | `pytest tests/scripts/test_commit_msg_hook.py` (`:187`, eleven addresses; `:201`, five that are not) | 39 passed |
+| STEWRD-CAP-212 — the refusal | `scripts/commit_msg_hook.py:162` `_commit_identities` reads the author and the committer with `git var`; `:206` `main` judges them; `:215` exit 1 on either refusal | `tests/scripts/test_commit_msg_hook.py:205`, `:221`, `:240`; `:231` an identity git cannot resolve passes | passed |
+| STEWRD-REQ-79 — where git read it | `scripts/commit_msg_hook.py:174` `_where_git_read`: the file and scope of `user.email` when it is the address, else the environment or the command line | `tests/scripts/test_commit_msg_hook.py:284` git refuses a commit in a scratch repository under the pair and names `.git/config (local scope)`; `:302` under `--author` | passed |
+| red first | the check reverted in `main` (`fixtures = []`) | `pytest tests/scripts/test_commit_msg_hook.py` | 5 failed, 34 passed; 39 passed with the check back |
+| the installed hook | `.pre-commit-config.yaml:21`, hook `commit-msg-no-attribution` | in this worktree: `git commit --allow-empty -m "Probe the identity refusal" --author "t <t@example.com>"` | exit 1, "author: t@example.com, read from the environment or the command line", `HEAD` unchanged; the commit `5bd314fc` under the operator's identity passed the same hook |
+| the cause, measured | `scripts/pre_push_preflight.sh:145` unsets git's locator variables | a scratch repository with a pre-push hook, a linked worktree and a fixture of its own | pushed from the linked worktree, the hook's environment held `GIT_DIR=<clone>/.git/worktrees/linked` and the fixture's `git -C <fixture> config user.email` landed in the clone's `.git/config`; pushed from the plain checkout, it landed in the fixture |
+| the cause, dated | the history before the 2026-12-20 reset | `git log --all --author=t@example.com` on the reset's mirror | the first commit the pair authored, 2026-09-20 09:13:02, is the commit that added `scripts/pre_push_preflight.sh`; the last local commit before it, 06:35:50, carries the operator's identity |
+| the clone today | the clone's `.git/config` holds no `[user]` stanza | `git config --show-origin --show-scope --get-all user.name`, after a full `pr-preflight` and after a push through the hook | one line, global scope |
+| oracle map, ledger, id map | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md:223`; `docs/foundry/capability-ledger.yaml:6632`; `docs/foundry/capability-id-map.yaml:2110` | `pytest` on steward's `meta/test_oracle_map.py`, `meta/test_cap_citations.py`, `meta/test_station_tests_trigger_map.py`, `meta/test_public_contract.py` | 138 passed |
+| detectors, lint and types | staged tree | `pixi run -e pyforge-guild detectors-ci`; `pixi run -e pyforge-guild lint-types` | exit 0; exit 0 |

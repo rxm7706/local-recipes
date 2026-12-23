@@ -6247,7 +6247,7 @@
    ".github/workflows/lint-types.yml": "91837d4d3a254cede6555959fbe1fe5f44569f88",
    ".github/workflows/pages.yml": "b49800396028d2a8099538f7f66bbc2f834428ce",
    ".github/workflows/pyforge-pip-install.yml": "e599dc277113b481fdac6dfc95d3980aa157179f",
-   ".pre-commit-config.yaml": "bbf6480c30619232b0ff9bbff51af0867b0834da",
+   ".pre-commit-config.yaml": "195a92eb99a4438030fff3c7c219a725aaf82411",
    ".steward/keys-inventory.yaml": "bf804e787eef3694f18c70b2c617c22d15e640fd",
    ".steward/repo-sets.example.yaml": "b9e117fef74982791ef0276ddf2e0c84c0f5b14e",
    ".steward/sync-config.example.yaml": "0b53f4ee4a631ed12e479931c2bd53a53d6582b7",
@@ -6769,7 +6769,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "e77bf5aa9320917bc562facceeecd945e6507f4b"
+  "memlog": "d9639a1d8f5e5f46b8428e4010350329f604f274"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
