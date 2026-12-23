@@ -1221,3 +1221,10 @@ slug = "epic-the-local-preflight-catches-what-ci-catches"
 title = "The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)"
 description = "Minted 2026-12-20 from the steward Dream's entry of that day (\"The local preflight catches what CI catches, and fixes what a machine can fix\"), after PR #2 went red in CI on ten jobs that the local checks had passed."
 covers = ["STEWRD-REQ-75", "STEWRD-CAP-208"]
+
+[[epic]]
+id = 170
+slug = "epic-the-estate-runs-bmad-v7-3-0"
+title = "The estate runs BMAD v7.3.0 (STEWRD-CAP-209, STEWRD-CAP-210)"
+description = "Minted 2026-12-22 from the station Dream's entry of that date, \"BMAD v7.3.0 is out, and the operator rules the full move: the install, the retired skills and the build settings\"."
+covers = ["STEWRD-CAP-209", "STEWRD-CAP-210", "STEWRD-REQ-76", "STEWRD-REQ-77"]

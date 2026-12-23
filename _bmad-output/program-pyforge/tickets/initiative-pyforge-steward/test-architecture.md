@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 80be5303990b791a
-story_count: 674
+source_fingerprint: 7e883714171f046b
+story_count: 677
 test_file_count: 214
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 674
-- **Epics parsed:** 169
+- **Stories parsed:** 677
+- **Epics parsed:** 170
 - **Test files inventoried:** 214 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `80be5303990b791a`
+- **Source fingerprint:** `7e883714171f046b`
 
 ## Risk Assessment
 
@@ -192,6 +192,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 167: The fold script writes a new capability's id-map row (STEWRD-CAP-201)
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
+- Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-209, STEWRD-CAP-210)
 
 ### Low-risk epics
 
@@ -1104,6 +1105,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 168.5 | the session guard and the cross-tool scripts leave the Claude folder for neut... | none observed |
 | 168.6 | a live run per installed harness proves what it loads | none observed |
 | 169.1 | lint is fixed at commit time and the preflight tests what CI tests | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci_parity.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` |
+| 170.1 | the BMAD upgrade removes a skill its target retires | none observed |
+| 170.2 | the five BMAD-METHOD modules are installed at v7.3.0 | none observed |
+| 170.3 | the team's build settings reach bmad-agent-dev | none observed |
 
 ## Quality Gates
 

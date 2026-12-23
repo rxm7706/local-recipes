@@ -2069,3 +2069,9 @@ Owner `spec-pyforge-scribe`.
 The 2026-12-22 seed named seven field guides. The tag page at https://blog.bmadcode.com/tag/field-guide/ also lists Field Guide 08, "Inside BMad V7's Facilitation Engine and Skill Reduction", dated 2026-12-08. The index at `docs/reference/bmad-v7-field-guides.md` carries that eighth guide. Canonical docs still win.
 
 Owner `spec-pyforge-scribe`.
+
+## 2026-12-22 — The BMAD knowledge pack reads v7.3.0 once it is installed
+
+BMAD v7.3.0 was released on the day Story 47.1 landed a card that names 7.2.1, and the operator ruled the full move (the steward Dream, this date). SCRIBE-CAP-44 asks for a current card, so no new capability is needed: Story 47.2 updates the operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files that name the build skill, after steward Story 170.2 installs v7.3.0. The card says `bmad-agent-dev` builds, that `bmad-build` and `bmad-build-auto` are deprecated and still run, and that `bmad-distill` replaces `bmad-ingest`.
+
+Owner `spec-pyforge-scribe` (Epic 47; SCRIBE-CAP-44).

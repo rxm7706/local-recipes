@@ -27,11 +27,11 @@ A session on any named harness can load the BMAD v7 operating card and boot how-
 
 ## Done when
 
-- Story 47.1 is done and SCRIBE-CAP-44 holds.
+- Stories 47.1 and 47.2 are done and SCRIBE-CAP-44 holds.
 
 ## Boundaries
 
-- Non-goal: reinstalling BMAD, bumping past 7.2.1, dumping the docs site, adding a retrieval vendor.
+- Non-goal: installing or upgrading BMAD (steward's Epic 170 does), dumping the docs site, adding a retrieval vendor.
 
 ## References
 

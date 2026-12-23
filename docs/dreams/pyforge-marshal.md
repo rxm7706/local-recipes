@@ -16129,3 +16129,15 @@ The Story closes DW-marshal-139-7-5, DW-marshal-139-12, DW-marshal-139-13-4 and 
 
 No harness session and no `blocked` key was touched.
 Owner `spec-pyforge-marshal` (Epic 139; MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-CAP-229, MARSHL-CAP-307, MARSHL-CAP-309, MARSHL-CAP-312).
+
+## 2026-12-22 — Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode
+
+BMAD v7.3.0 deprecates `bmad-build` and `bmad-build-auto`. Both still run by name; upstream plans to turn them into shims and then remove them. The operator ruled the full move on 2026-12-22 (the steward Dream, this date), marshal's dispatch included.
+
+Marshal names the old skill where it launches a build (`adapters/harness_bmadbuild.py`), where it reads the plan template (`cli/challenge.py`), where it names the team override it retrieves for (`core/planning_graph.py`) and where `marshal watch` labels a dispatch. `bmad-agent-dev` in auto mode has a factory contract marshal can hold: it writes `ready-for-dev`, `built` or `blocked` to the Story's existing plan, or to a result file beside a ticket that has none, and closes with one machine summary. Marshal's reader already joins any file that names its ticket, so a result file reads as a plan does.
+
+So marshal launches `bmad-agent-dev` in auto mode, reads the status from the plan or the result file, and leads every live caller with the new skill id, as MARSHL-CAP-44 asks of a live id. History keeps the old name. In the rehearsal marshal's suites passed on a v7.3.0 tree, so this Story follows steward Story 170.2 and does not block it.
+
+No harness session starts in this Story without the operator's ask: the launch text is proved by tests, and a live dispatch is the operator's to run.
+
+Owner `spec-pyforge-marshal` (Epic 141; MARSHL-CAP-313).

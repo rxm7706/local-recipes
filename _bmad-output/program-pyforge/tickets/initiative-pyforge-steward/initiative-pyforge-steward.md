@@ -117,6 +117,8 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-73 (FR-74): Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline. ← STEWRD-CAP-200
 - STEWRD-REQ-74 (FR-75): The PRD shall hold FR-75 as the next free functional-requirement id.
 - STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint in the working tree, stage nothing and stop the commit, and run what CI runs. ← STEWRD-CAP-208
+- STEWRD-REQ-76 (FR-77): Steward's BMAD upgrade shall remove a retired skill's folder, harness links and lock row before its lock check. ← STEWRD-CAP-209
+- STEWRD-REQ-77 (FR-78): The module set, the lock and the installed skills shall name v7.3.0, with the team's build settings in `bmad-agent-dev.toml`. ← STEWRD-CAP-210
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -325,6 +327,8 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-206: Steward shall keep the session guard, cross-tool scripts and hooks under neutral paths outside `.claude/`, every harness configuration pointing there.
 - STEWRD-CAP-207: Steward shall record, for each harness whose binary is installed, a live run proving what it loads, naming what stays unverified.
 - STEWRD-CAP-208: Steward's local gates shall catch what CI catches, a commit hook fixing ruff's fixable lint and the full preflight testing what CI tests.
+- STEWRD-CAP-209: WHEN a target release retires a skill, Steward's BMAD upgrade shall remove the skill's folder, its harness links and its lock row.
+- STEWRD-CAP-210: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.

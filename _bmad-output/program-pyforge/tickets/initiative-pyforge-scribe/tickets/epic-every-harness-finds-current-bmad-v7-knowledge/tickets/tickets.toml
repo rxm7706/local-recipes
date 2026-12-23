@@ -11,3 +11,15 @@ after = []
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the knowledge pack reads BMAD v7.3.0"
+description = "The operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files name BMAD v7.3.0 and `bmad-agent-dev`. Builds after steward Story 170.2."
+verify = "the card names 7.3.0, bmad-agent-dev and bmad-distill; the instruction files name the live build skill; docs-currency-check and docs-map-hygiene-check exit 0; detectors-ci exits 0"
+covers = ["SCRIBE-CAP-44", "SCRIBE-REQ-27"]
+after = []
+hitl = false
+risk = "low"
+refine = true
