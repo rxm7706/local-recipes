@@ -6632,7 +6632,7 @@ capabilities:
   - id: STEWRD-CAP-212
     spec: pyforge-steward
     station: pyforge-steward
-    heading: Steward's `commit-msg` hook shall refuse a commit whose author or committer email sits in a reserved or single-label domain
+    heading: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Story 171.1 (in-progress, minted 2026-12-23 at the operator's ask) carries it (rule 7)

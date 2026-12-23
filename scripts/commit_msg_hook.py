@@ -18,12 +18,15 @@ deliberately internal, never-pushed commit shape (``worktree_checkpoint.py``)
 that would otherwise warn on every idle checkpoint, drowning the signal.
 
 Also refuses a commit whose author or committer is a test fixture's identity
-(steward Story 171.1, STEWRD-CAP-212): an email in a domain reserved for
-documentation and tests, or in a domain of one label. A fixture's pair,
-``t`` and ``t@example.com``, sat in the clone's own ``.git/config`` from
-2026-09-20 to 2026-12-23 and authored more than ten thousand commits, because
-nothing read a commit's author. The refusal names the address and where git
-read it.
+(steward Story 171.1, STEWRD-CAP-212): an email with no domain, or in a domain
+reserved for documentation, tests and local names, or in a domain of one
+label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
+``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
+thousand commits, because nothing read a commit's author. The refusal names
+the address and where git read it. Git runs this hook for ``git commit`` and
+``git merge``; ``cherry-pick``, ``revert``, ``rebase``, ``am`` and
+``commit-tree`` run no ``commit-msg`` hook, so a wrong identity is caught at
+the next ordinary commit, not at those.
 
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
@@ -49,8 +52,9 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 IDENTITY_RULE = "a commit's author and committer are never a test fixture's identity (STEWRD-CAP-212)"
-# RFC 2606 and RFC 6761 reserve these names for documentation and tests, so no person's address sits in or under one.
-_RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost")
+# RFC 2606 and RFC 6761 reserve these names for documentation and tests, and RFC 6762 keeps `local` for names on the
+# local link, so no person's address sits in or under one.
+_RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost", "local")
 # `git var GIT_AUTHOR_IDENT` prints `Name <email> <seconds> <zone>`.
 _IDENT_RE = re.compile(r"^.* <(?P<email>[^<>]*)> \d+ [+-]\d{4}$")
 
@@ -142,18 +146,19 @@ def subject_shape_warning(subject: str, *, staged: list[str] | None) -> str | No
 
 
 def is_fixture_email(email: str) -> bool:
-    """True when ``email`` sits in a reserved domain, or under one, or in a domain of one label (``t@t``): an
-    address a test fixture writes and no person holds. An address with no domain at all is not this rule's."""
+    """True when ``email`` has no domain (``t``, or nothing), or sits in a reserved domain or under one, or in a
+    domain of one label (``t@t``): an address a test fixture writes and no person holds."""
     domain = email.rpartition("@")[2].strip().lower().rstrip(".") if "@" in email else ""
-    if not domain:
-        return False
     return "." not in domain or any(domain == name or domain.endswith(f".{name}") for name in _RESERVED_DOMAINS)
 
 
 def _git_line(*args: str) -> str | None:
-    """One git command's output, or ``None`` when git is unavailable or the command fails."""
+    """One git command's output, or ``None`` when git is unavailable or the command fails. A name git holds in
+    another encoding is read with its odd bytes replaced: the address is what this hook judges."""
     try:
-        result = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
+        result = subprocess.run(
+            ["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False
+        )
     except OSError:
         return None
     return result.stdout.rstrip("\n") if result.returncode == 0 else None
@@ -171,13 +176,15 @@ def _commit_identities() -> list[tuple[str, str]]:
     return out
 
 
-def _where_git_read(email: str) -> str:
-    """The configuration file that sets ``email`` and its scope, when ``user.email`` is where git read it; a commit
-    hook cannot tell the environment from ``--author``, so any other source is named as both."""
-    fields = (_git_line("config", "--show-scope", "--show-origin", "--get", "user.email") or "").split("\t")
-    if len(fields) == 3 and fields[2] == email:
-        return f"{fields[1]} ({fields[0]} scope)"
-    return "the environment or the command line, not `user.email`"
+def _where_git_read(role: str, email: str) -> str:
+    """The configuration key that sets ``email``, with its file and scope: ``author.email`` or ``committer.email``,
+    which win over ``user.email``, then ``user.email``. When none of them holds the address git read it from
+    somewhere a hook cannot tell apart, and each is named."""
+    for key in (f"{role}.email", "user.email"):
+        fields = (_git_line("config", "--show-scope", "--show-origin", "--get", key) or "").split("\t")
+        if len(fields) == 3 and fields[2] == email:
+            return f"`{key}` in {fields[1]} ({fields[0]} scope)"
+    return "no configuration key: the environment, `--author`, or the commit being amended or picked"
 
 
 def fixture_identities(identities: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -207,10 +214,10 @@ def main(argv: list[str] | None = None) -> int:
     if fixtures:
         print(f"commit refused -- {IDENTITY_RULE}")
         for role, email in fixtures:
-            print(f"  {role}: {email}, read from {_where_git_read(email)}")
+            print(f"  {role}: {email or '(empty)'}, read from {_where_git_read(role, email)}")
         print(
-            "correct the identity and commit again; where a clone's config sets it, `git config --local --unset "
-            "user.email` and `--unset user.name` give your global identity back"
+            "correct or unset that value and commit again (a clone's or a worktree's own value wins over your "
+            "global one; `--reset-author` gives an amended or picked commit your own)"
         )
     return 1 if hits or fixtures else 0
 

@@ -2113,7 +2113,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-212"
     cited_as: ["spec-pyforge-steward CAP-212", "spec-pyforge-steward:CAP-212", "pyforge-steward:CAP-212"]
-    handle: "Steward's `commit-msg` hook shall refuse a commit whose author or committer email sits in a reserved or single-label domain."
+    handle: "Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one."
     marker: "(ready 2026-12-23)"
     provenance: ""
   - id: "PLTFRM-CAP-1"

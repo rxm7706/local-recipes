@@ -18,20 +18,21 @@ Minted 2026-12-23 from the station Dream's entry of that date, "A commit under a
 
 ## Outcome
 
-A commit whose author or committer is a fixture's identity does not get made, and the refusal says where git read that identity.
+`git commit` and `git merge` refuse a commit whose author or committer is a fixture's identity, and the refusal says where git read that identity. A wrong identity in a clone's configuration is reported at the first ordinary commit.
 
 ## Requirements
 
-- STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email sits in a reserved or single-label domain.
-- STEWRD-REQ-79 (FR-80): WHEN a commit's email sits in a reserved or single-label domain, the `commit-msg` hook shall exit 1 and name where git read it. ← STEWRD-CAP-212
+- STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one.
+- STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses a commit for its email, the hook shall exit 1 and name where git read the address. ← STEWRD-CAP-212
 
 ## Done when
 
-- Story 171.1 is done and STEWRD-CAP-212 holds: the hook refuses a commit under a fixture's identity, and its test fails with the check reverted.
+- Story 171.1 is done and STEWRD-CAP-212 holds: the hook refuses a commit under a fixture's identity, its test fails with the check reverted, and every address a tracked test hands git is one the hook refuses.
 
 ## Boundaries
 
-- Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it; a commit made with `git commit-tree`, which runs no hook.
+- Non-goal: rewriting published history; the fixtures, each of which writes into its own repository when no hook variable reaches it.
+- Not seen by the hook: git runs `commit-msg` for `git commit` and `git merge` only. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` make their commits without it, so the identity they write is refused at the next ordinary commit and not at those. A check of the commits a push sends was weighed and left out (the epic's memlog, 2026-12-23).
 
 ## References
 

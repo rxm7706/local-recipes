@@ -13182,21 +13182,23 @@ Owner `spec-pyforge-steward` (Epic 170, Story 170.5; STEWRD-CAP-211).
 
 ## 2026-12-23 — A commit under a fixture identity is refused
 
-The operator wrote (2026-12-23), of three commits on a pull request that named their author as "t": "I think i just want rxm7706 instead of t -- where is it getting the t from ? some git config is wrong on this machine or harness".
+The operator wrote (2026-12-23), of three commits on a pull request that named their author as "t": "I think i just want rxm7706 instead of t -- where is it getting the t from ? some git config is wrong on this machine or harness". The session proposed a task, "Find and stop the fixture git-identity leak", and the operator took it up the same day ("Do this task here"). That the stop is a hook that refuses is this entry's design; the operator's words ask for the cause and for their own name.
 
 Measured the same day:
 
 - **Where the name came from.** The clone's own `.git/config` held a `[user]` stanza, `email = t@example.com` and `name = t`. A clone's stanza wins over the operator's global one, and every linked worktree and loop home reads the clone's.
-- **How it got there.** Git hands a hook its own locator variables, and from a linked worktree `GIT_DIR` names `.git/worktrees/<name>`. With that variable set, `git -C <fixture> config user.email …` writes the shared config of the repository `GIT_DIR` names and leaves the fixture's alone (shown on a scratch repository with a pre-push hook, a linked worktree and a fixture of its own). The pre-push hook's first live run (2026-09-20) ran the suites that way, and two tests of the conda-forge-expert suite wrote the pair, in that order, into the clone.
+- **How it got there.** Git hands a hook its own locator variables, and from a linked worktree `GIT_DIR` names `.git/worktrees/<name>`. With that variable set, `git -C <fixture> config user.email …` writes the shared config of the repository `GIT_DIR` names and leaves the fixture's alone (shown on a scratch repository with a pre-push hook, a linked worktree and a fixture of its own). The pre-push hook's first live run (2026-09-20) ran the suites that way. The hook's own comment names the conda-forge-expert suite, and the only two tests of that suite that wrote that pair then, email first, were `test_fleet_picture_loop_home_staleness.py` and `test_unpushed_work_check.py`.
 - **Why it stopped being written.** The commit that added the hook also unsets git's locator variables before `pr-preflight` (`scripts/pre_push_preflight.sh`). A full gate outside a hook and a push through the hook both left the clone's identity alone on 2026-12-23.
-- **Why nobody saw it.** The stanza the first run wrote stayed. The first commit it authored is the one that added the hook; more than ten thousand commits before the 2026-12-20 reset and 156 after it carry it. Nothing reads a commit's author.
+- **Why nobody saw it.** The stanza the first run wrote stayed. The first commit it authored, 2026-09-20 09:13:02, is the one that added the hook; the last local commit before it, 08:40:36, carries the operator's identity. More than ten thousand commits before the 2026-12-20 reset and 156 after it carry the pair. Nothing reads a commit's author.
 
 So:
 
 - **The stanza is gone.** It was removed on 2026-12-23 at the operator's ask, and the clone reads the operator's global identity again.
 - **History that is already published stays.** Nothing is rewritten.
-- **A commit under a fixture identity is refused.** The `commit-msg` hook refuses a commit whose author or committer email sits in a domain reserved for documentation and tests (`example.com`, `example.net`, `example.org`, and the `.example`, `.invalid`, `.test` and `.localhost` names) or in a domain of one label, and it names the configuration file git read the address from (STEWRD-CAP-212).
+- **`git commit` and `git merge` refuse a fixture's identity.** The `commit-msg` hook refuses a commit whose author or committer email has no domain, sits in a domain reserved for documentation, tests and local names (`example.com`, `example.net`, `example.org`, and the `.example`, `.invalid`, `.test`, `.localhost` and `.local` names), or sits in a domain of one label. It names the configuration key, file and scope git read the address from, or says that no key holds it (STEWRD-CAP-212).
+- **The hook is worth what it recognises.** One test scans the tracked tests for every address they hand git and fails on one the hook would pass. Three of the platform's tests write `fleet@test.local`, which is why `.local` is on the list.
+- **What the hook does not see.** Git runs a `commit-msg` hook for `git commit` and `git merge` only. `cherry-pick`, `revert`, `rebase`, `am` and `commit-tree` make their commits without it (the preflight's snapshot commit is a `commit-tree`). A wrong identity in a clone's configuration is therefore refused at the next ordinary commit, and not at those. A check of the commits a push sends was weighed and left out: the first ordinary commit already reports the configuration.
 
-Out of scope: the fixtures, each of which writes into its own repository when no hook variable reaches it; a second place that unsets the variables; a commit made with `git commit-tree`, which runs no hook (the preflight's snapshot commit is one).
+Out of scope: the fixtures, each of which writes into its own repository when no hook variable reaches it; a second place that unsets the variables.
 
 Owner `spec-pyforge-steward` (Epic 171, Story 171.1; STEWRD-CAP-212).

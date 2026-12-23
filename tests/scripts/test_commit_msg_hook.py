@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,14 +24,18 @@ SCRIPT = REPO_ROOT / "scripts" / "commit_msg_hook.py"
 KIT_CFE_SURFACE = REPO_ROOT / "src" / "shared" / "packages" / "pyforge-testing-kit" / "src" / "pyforge" / "testing_kit" / "cfe_surface.py"
 
 
-@pytest.fixture(scope="module")
-def hook():
-    spec = importlib.util.spec_from_file_location("commit_msg_hook_under_test", SCRIPT)
+def _load(name: str):
+    spec = importlib.util.spec_from_file_location(name, SCRIPT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
+
+
+@pytest.fixture(scope="module")
+def hook():
+    return _load("commit_msg_hook_under_test")
 
 
 # An address no reserved name covers: what a real committer's looks like.
@@ -39,8 +44,9 @@ A_REAL_ADDRESS = "1+someone@users.noreply.github.com"
 
 @pytest.fixture(autouse=True)
 def _the_test_decides_the_identity(hook, monkeypatch) -> None:
-    """``main()`` reads the identity git will write. Each test below decides it; the machine the suite runs on,
-    whose identity may be anything or nothing, never does."""
+    """``main()`` reads the identity git will write. A test that calls ``hook.main`` gets this one unless it sets
+    its own, so the machine the suite runs on, whose identity may be anything or nothing, decides no verdict. A test
+    that loads the script afresh patches its copy or runs it in a scratch repository."""
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", A_REAL_ADDRESS), ("committer", A_REAL_ADDRESS)])
 
 
@@ -130,6 +136,7 @@ def test_without_the_kit_beside_it_the_attribution_rule_still_refuses(tmp_path, 
     staged = [".agents/skills/conda-forge-expert/CHANGELOG.md"]
     assert alone.subject_shape_warning("retro(cfe): note a gotcha", staged=staged) is not None
     monkeypatch.setattr(alone, "_staged_paths", lambda: [])
+    monkeypatch.setattr(alone, "_commit_identities", lambda: [("author", A_REAL_ADDRESS)])
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n\nCo-Authored-By: Someone <x@example.com>\n", encoding="utf-8")
     assert alone.main([str(msg_file)]) == 1
@@ -182,9 +189,13 @@ def test_main_still_refuses_co_authored_by(hook, tmp_path, monkeypatch) -> None:
         "svc@db.localhost",
         "t@t",
         "eval@local",
+        "fleet@test.local",  # three of the platform's own tests write it; RFC 6762 keeps `.local` off the internet
+        "t@example.com.",  # the root's trailing dot
+        "t",  # no domain: git writes `<t>`
+        "",  # nothing: git writes `<>`
     ],
 )
-def test_an_address_in_a_reserved_or_single_label_domain_is_a_fixtures(hook, email: str) -> None:
+def test_an_address_with_no_domain_or_in_a_reserved_or_single_label_one_is_a_fixtures(hook, email: str) -> None:
     assert hook.is_fixture_email(email)
 
 
@@ -196,6 +207,8 @@ def test_an_address_in_a_reserved_or_single_label_domain_is_a_fixtures(hook, ema
         "dev@myexample.com",  # not `example.com` and not under it
         "dev@example.co",
         "dev@localhost.dev",
+        "dev@local.dev",
+        "github-actions[bot]@users.noreply.github.com",
     ],
 )
 def test_an_address_in_any_other_domain_is_not_a_fixtures(hook, email: str) -> None:
@@ -207,29 +220,30 @@ def test_main_refuses_a_commit_whose_author_is_a_fixture_and_names_where_git_rea
 ) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", "t@example.com"), ("committer", A_REAL_ADDRESS)])
-    monkeypatch.setattr(hook, "_where_git_read", lambda email: "file:.git/config (local scope)")
+    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: f"`{role}.email` in file:.git/config (local scope)")
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
     out = capsys.readouterr().out
     assert "commit refused" in out
     assert "author: t@example.com" in out
-    assert "file:.git/config (local scope)" in out
+    assert "`author.email` in file:.git/config (local scope)" in out
     assert "committer:" not in out, "the committer's address is real and is not named"
 
 
 def test_main_refuses_a_commit_whose_committer_alone_is_a_fixture(hook, tmp_path, monkeypatch, capsys) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", A_REAL_ADDRESS), ("committer", "t@t")])
-    monkeypatch.setattr(hook, "_where_git_read", lambda email: "the environment or the command line")
+    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: "no configuration key")
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
     assert "committer: t@t" in capsys.readouterr().out
 
 
-def test_main_passes_a_commit_whose_identity_git_cannot_resolve(hook, tmp_path, monkeypatch) -> None:
-    """Git refuses that commit itself; the hook names no address it did not read."""
+def test_main_passes_a_commit_with_no_identity_to_judge(hook, tmp_path, monkeypatch) -> None:
+    """``main`` refuses on an address and on nothing else. That git's own failure to resolve an identity reaches it
+    as no identity is the scratch-repository test's below."""
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [])
     msg_file = tmp_path / "COMMIT_EDITMSG"
@@ -242,7 +256,7 @@ def test_main_names_both_refusals_when_the_message_and_the_identity_both_fail(
 ) -> None:
     monkeypatch.setattr(hook, "_staged_paths", lambda: [])
     monkeypatch.setattr(hook, "_commit_identities", lambda: [("author", "t@example.com")])
-    monkeypatch.setattr(hook, "_where_git_read", lambda email: "file:.git/config (local scope)")
+    monkeypatch.setattr(hook, "_where_git_read", lambda role, email: "file:.git/config (local scope)")
     msg_file = tmp_path / "COMMIT_EDITMSG"
     msg_file.write_text("Fix the widget\n\nCo-Authored-By: Someone <x@example.com>\n", encoding="utf-8")
     assert hook.main([str(msg_file)]) == 1
@@ -255,7 +269,8 @@ def test_main_names_both_refusals_when_the_message_and_the_identity_both_fail(
 # the shared config of the repository it names: that is how a fixture's pair reached the clone on 2026-09-20. So
 # every git call here runs without them, and reads no configuration but the scratch repository's.
 def _scratch_git_env(home: Path) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    # `EMAIL` too: git takes it as an address someone gave.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k != "EMAIL"}
     return {**env, "HOME": str(home), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
 
@@ -289,7 +304,7 @@ def test_git_refuses_a_commit_under_the_fixture_pair_and_names_the_repositorys_c
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
     assert "author: t@example.com" in said and "committer: t@example.com" in said
-    assert ".git/config (local scope)" in said
+    assert "`user.email` in file:.git/config (local scope)" in said
     log = subprocess.run(["git", "-C", str(repo), "log", "--oneline"], capture_output=True, text=True, env=env)
     assert log.stdout == "", "no commit was made"
 
@@ -307,5 +322,100 @@ def test_git_refuses_a_fixture_author_given_on_the_command_line_and_says_no_file
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
     assert "author: t@example.com" in said
-    assert "the environment or the command line" in said
+    assert "no configuration key: the environment, `--author`, or the commit being amended or picked" in said
     assert "committer:" not in said
+
+
+def test_git_names_the_roles_own_key_when_it_sets_the_address(tmp_path: Path) -> None:
+    """``author.email`` wins over ``user.email``, and the refusal names the key that set the address."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", A_REAL_ADDRESS)
+    _config(repo, env, "user.name", "Someone")
+    _config(repo, env, "author.email", "t@example.com")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: t@example.com, read from `author.email` in file:.git/config (local scope)" in said
+    assert "committer:" not in said
+
+
+def test_git_refuses_an_address_with_no_domain(tmp_path: Path) -> None:
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "t")
+    _config(repo, env, "user.name", "t")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "author: t, read from `user.email` in file:.git/config (local scope)" in said
+
+
+def _stand_in_the_scratch_repo(monkeypatch: pytest.MonkeyPatch, repo: Path, env: dict[str, str]) -> None:
+    """Make this process's own git calls the scratch repository's: its directory, and the scratch environment."""
+    for name in [k for k in os.environ if k.startswith("GIT_") or k == "EMAIL"]:
+        monkeypatch.delenv(name)
+    for name in ("HOME", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"):
+        monkeypatch.setenv(name, env[name])
+    monkeypatch.chdir(repo)
+
+
+def test_an_identity_git_cannot_resolve_reaches_the_hook_as_none_and_passes(tmp_path: Path, monkeypatch) -> None:
+    """Git refuses that commit itself. The script as shipped, in a repository that gives git no identity and
+    forbids guessing one, reads no role and refuses nothing."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.useConfigOnly", "true")
+    _stand_in_the_scratch_repo(monkeypatch, repo, env)
+    shipped = _load("commit_msg_hook_as_shipped_no_identity")
+    assert shipped._commit_identities() == []
+    monkeypatch.setattr(shipped, "_staged_paths", lambda: [])
+    msg_file = tmp_path / "COMMIT_EDITMSG"
+    msg_file.write_text("Fix the widget\n", encoding="utf-8")
+    assert shipped.main([str(msg_file)]) == 0
+
+
+def test_a_name_in_another_encoding_does_not_stop_the_hook_reading_the_address(tmp_path: Path, monkeypatch) -> None:
+    """A name git holds as Latin-1 bytes is not UTF-8. The hook judges the address, and reads it all the same."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _stand_in_the_scratch_repo(monkeypatch, repo, env)
+    for role in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{role}_NAME", "J\udcf6rg")  # the one byte 0xF6
+        monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@example.com")
+    shipped = _load("commit_msg_hook_as_shipped_latin1")
+    assert shipped._commit_identities() == [("author", "t@example.com"), ("committer", "t@example.com")]
+
+
+# What a tracked test hands git as an address: `"user.email", "<address>"`, `user.email=<address>` after `-c`, and
+# the `GIT_AUTHOR_EMAIL` / `GIT_COMMITTER_EMAIL` a test puts in an environment. A value built at run time
+# (`{...}`, `$...`) is not a literal and is left out.
+_ADDRESS_LITERALS = (
+    re.compile(r"""(?:user|author|committer)\.email["'],\s*["']([^"']*)["']"""),
+    re.compile(r"""(?:user|author|committer)\.email=([^"'\s,)\]]*)"""),
+    re.compile(r"""GIT_(?:AUTHOR|COMMITTER)_EMAIL["']\s*[:,]\s*["']([^"']*)["']"""),
+)
+
+
+def _is_a_test_file(rel: str) -> bool:
+    name = rel.rsplit("/", 1)[-1]
+    in_tests = "tests" in rel.split("/")[:-1]
+    return rel.endswith(".py") and not rel.startswith("archive/") and (in_tests or name.startswith("test_"))
+
+
+def test_every_address_a_tracked_test_gives_git_is_one_the_hook_refuses(hook) -> None:
+    """The hook is worth what it recognises. A test that hands git an address the hook would pass is the next pair
+    to sit in a clone's config unseen: write the fixture an address in a reserved domain (``@example.com``,
+    ``.invalid``, ``.test``), which this test and the hook both read as a fixture's."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    listed = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "ls-files", "-z"], capture_output=True, text=True, check=True, env=env
+    ).stdout.split("\0")
+    written: dict[str, list[str]] = {}
+    for rel in filter(_is_a_test_file, listed):
+        if rel == "tests/scripts/test_commit_msg_hook.py":
+            continue  # this file names real-looking addresses on purpose, as the hook's negative cases
+        for number, line in enumerate((REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), 1):
+            for pattern in _ADDRESS_LITERALS:
+                for value in pattern.findall(line):
+                    if not any(mark in value for mark in "{$"):
+                        written.setdefault(value, []).append(f"{rel}:{number}")
+    assert len(written) >= 10, f"the scan found too few addresses to mean anything: {sorted(written)}"
+    passed = {value: sites[:3] for value, sites in written.items() if not hook.is_fixture_email(value)}
+    assert not passed, f"the commit-msg hook would pass these fixture addresses: {passed}"
