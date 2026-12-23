@@ -42,6 +42,7 @@ conda-forge + SelfExplainML.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-04). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-06). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-21). Prose stays hand-written; undocumenteds and ghosts still require a human.
+> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-23). Prose stays hand-written; undocumenteds and ghosts still require a human.
 **Staleness detector:** `pixi run -e pyforge-guild llms-full-check` (script:
 `scripts/llms_full_check.py`) exits non-zero when this catalog drifts from `pixi.toml` —
 undocumented deps, ghost entries, or version-floor drift. Detector finds; `--fix-floors` above
@@ -158,7 +159,7 @@ is in its own `spec-kit` feature, which every one of those environments composes
 - **truststore** (>=0.10.5) — `import truststore; truststore.inject_into_ssl()`; makes
   Python TLS use the OS trust store (corporate CAs, JFrog). Set `TRUSTSTORE=1` pattern
   used by the vuln-db tasks.
-- **bmad-method** (>=7.2.1,<8) — BMAD-METHOD v7 installer CLI (`bmad-method`; 7.2.1 ships
+- **bmad-method** (>=7.3.0, <8) — BMAD-METHOD v7 installer CLI (`bmad-method`; 7.3.0 ships
   no `bmad` binary): installs the skills of the AI-driven agile planning/dev framework
   (agents, workflows, story lifecycle) from git. See § 12.
 - **spec-kit** (>=1.5.1) — GitHub Spec Kit (`specify` CLI) for spec-driven
@@ -725,10 +726,10 @@ All in `local-recipes` unless noted (bmad-method also in the base `python` featu
 `mybmad-dashboard` is `bmad-ui`-only). These power the planning/dev workflow documented
 in `CLAUDE.md` and `_bmad-output/`.
 
-- **bmad-method** (>=7.2.1,<8) — the v7 installer/CLI (`bmad-method install|update|status`).
+- **bmad-method** (>=7.3.0, <8) — the v7 installer/CLI (`bmad-method install|update|status`).
   The package carries no skill sources: it installs each module's skills (agents, planning
   workflows, dev execution) from git through the Skills CLI it bundles (`skills` 1.9.1 in
-  7.2.1). Capped below 8 by the pin policy (steward Story 164.5).
+  7.3.0). Capped below 8 by the pin policy (steward Story 164.5; floor 7.3.0, Story 170.4).
 - **bmad-loop** (>=0.13.2) — deterministic "ralph-loop" orchestrator with TUI; spawns
   coding-agent sessions in tmux (hence tmux below). From conda-forge: a `__unix`
   noarch variant (tmux) and a `__win` one (uv; no multiplexer — psmux is not on

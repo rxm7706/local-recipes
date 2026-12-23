@@ -13145,3 +13145,19 @@ So:
 Out of scope: the `bmad-method` conda package, which stays at 7.2.1 under the pin `>=7.2.1,<8` and whose Skills CLI installs the v7.3.0 skills; TEA, bmad-loop and Skill Forge, which did not release.
 
 Owner `spec-pyforge-steward` (Epic 170; STEWRD-CAP-209, STEWRD-CAP-210).
+
+## 2026-12-23 — conda-forge publishes bmad-method 7.3.0, and the operator asks the estate to install it
+
+conda-forge published `bmad-method` 7.3.0 on 2026-12-23 (build `h1f5b060_0`, timestamp 2026-12-23 04:54 UTC). The operator wrote (2026-12-23): "https://anaconda.org/channels/conda-forge/packages/bmad-method/overview  bmad-method 7.3 is available on conda-forge ti install too".
+
+The 2026-12-22 entry left the conda package at 7.2.1 because conda-forge had not yet published 7.3.0. That reason is gone. STEWRD-CAP-196 asks that a BMAD move change the module set's refs and the `bmad-method` pin in one reviewed change.
+
+So:
+
+- **The estate installs conda-forge `bmad-method` 7.3.0.** Both `pixi.toml` declarations, the pin-policy floor, `pixi.lock`, `environment.yaml` and the generated catalogs name `>=7.3.0,<8`, and every environment that composes `python` locks 7.3.0 (STEWRD-CAP-196).
+- **The module set's Skills CLI record follows the locked package.** `docs/governance/bmad-module-set.toml` names the Skills CLI the 7.3.0 package carries.
+- **The suite recipe and marshal's seed floors follow the estate floor.** `recipes/bmad-suite/recipe.yaml` and marshal's seed manifest name the same clause.
+
+Out of scope: TEA, bmad-loop and Skill Forge, which did not release; a feedstock or conda-forge pull request.
+
+Owner `spec-pyforge-steward` (Epic 170, Story 170.4; STEWRD-CAP-196).

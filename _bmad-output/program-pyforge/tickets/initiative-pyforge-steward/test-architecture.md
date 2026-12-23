@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 7e883714171f046b
-story_count: 677
+source_fingerprint: 11d89efe5723d077
+story_count: 678
 test_file_count: 214
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 677
+- **Stories parsed:** 678
 - **Epics parsed:** 170
 - **Test files inventoried:** 214 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7e883714171f046b`
+- **Source fingerprint:** `11d89efe5723d077`
 
 ## Risk Assessment
 
@@ -1108,6 +1108,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 170.1 | the BMAD upgrade removes a skill its target retires | none observed |
 | 170.2 | the five BMAD-METHOD modules are installed at v7.3.0 | none observed |
 | 170.3 | the team's build settings reach bmad-agent-dev | none observed |
+| 170.4 | the estate installs conda-forge bmad-method 7.3.0 | none observed |
 
 ## Quality Gates
 

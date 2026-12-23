@@ -445,8 +445,8 @@ def test_on_a_v7_tree_bmad_method_and_its_skills_read_the_method_module_record(t
     """DW-marshal-139-17-5: a v7 tree holds no ``_bmad/_config/manifest.yaml``; the method module's record
     ``.agents/skills/bmod-method/bmod.toml`` carries the installed version."""
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
-    _v7_module_record(tmp_path, "7.2.1")
-    manifest = _manifest(_referenced("bmad-method", ">=7.2.1,<8"), _referenced("bmad-installed-skills", ">=7.2.1,<8"))
+    _v7_module_record(tmp_path, "7.3.0")
+    manifest = _manifest(_referenced("bmad-method", ">=7.3.0,<8"), _referenced("bmad-installed-skills", ">=7.3.0,<8"))
 
     assert referenced_dep_findings(manifest, tmp_path) == ()
 
@@ -455,7 +455,7 @@ def test_on_a_v7_tree_a_method_record_below_the_floor_is_drift(tmp_path: Path, m
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
     _v7_module_record(tmp_path, "7.1.0")
 
-    (finding,) = referenced_dep_findings(_manifest(_referenced("bmad-method", ">=7.2.1,<8")), tmp_path)
+    (finding,) = referenced_dep_findings(_manifest(_referenced("bmad-method", ">=7.3.0,<8")), tmp_path)
 
     assert finding.path == "bmad-method" and "not installed" not in finding.message, finding
 

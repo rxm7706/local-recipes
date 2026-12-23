@@ -55,7 +55,7 @@ pixi = ">=0.85.0"                 # Pixi package & environment manager
 gh = ">=2.108.0"                  # GitHub CLI for PR / issue / repo automation
 gitpython = ">=3.2.1"            # Pythonic Git wrapper for complex repo interactions
 pnpm = ">=12.30.0"                 # Fast disk-efficient Node package manager (moved here from `local-recipes`, Story 67.1: one declaration, reaching the laptop SBOM)
-bmad-method = ">=7.2.1,<8"        # BMAD v7 installer (the `bmad-method` CLI; 7.2.1 ships no `bmad` binary). The package carries no skill sources: it installs skills from git through the Skills CLI it bundles. Capped below 8: the next major moves by the operator's ruling (pin-policy.yaml, Story 164.5)
+bmad-method = ">=7.3.0,<8"        # BMAD v7 installer (the `bmad-method` CLI; 7.3.0 ships no `bmad` binary). The package carries no skill sources: it installs skills from git through the Skills CLI it bundles. Capped below 8: the next major moves by the operator's ruling (pin-policy.yaml, Story 164.5; floor 7.3.0, Story 170.4)
 truststore = ">=0.10.5"           # OS trust store for corporate CA / JFrog TLS
 # Estate pin holds: docs/governance/pin-policy.yaml — render upgrade: python scripts/pin_policy_check.py --render-command
 
@@ -2431,7 +2431,7 @@ py-rattler-build = ">=0.81.0"     # Python bindings for rattler-build
 nebi-cli = ">=0.16"               # Local-first workspace management for Pixi
 #nebi-desktop = ">=0.11"           # Nebi desktop application - local-first workspace management for Pixi #NOTE webkit2gtk4.1 2.48.5 would require __glibc >=2.34,<3.0.a0, for which no candidates were found
 ## BMAD Method + loop orchestration (docs/specs/bmad-loop-adoption.md)
-bmad-method = ">=7.2.1,<8"        # BMAD Method v7 installer/CLI; the same clause as the `python` feature's declaration, and the two move together (pin-policy.yaml, Story 164.5)
+bmad-method = ">=7.3.0,<8"        # BMAD Method v7 installer/CLI; the same clause as the `python` feature's declaration, and the two move together (pin-policy.yaml, Story 164.5; floor 7.3.0, Story 170.4)
 # tmux lives in the linux-64/osx-arm64 target tables (no win-64 build; bmad-loop is Linux/macOS — Windows via WSL)
 # BMAD-METHOD: Agentic AI‑SDLC: AI Driven Agile Development
 bmad-builder = ">=2.2.2"          # BMAD module builder (2.2.x: uv-run resolver + bmad-eval-runner skill) # PR #33123 # https://github.com/bmad-code-org/bmad-builder

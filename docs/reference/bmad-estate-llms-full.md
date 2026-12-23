@@ -18,8 +18,8 @@
 <!-- bmad-estate-digest: installed=b27a98f0cf8d -->
 <!-- bmad-estate-digest: skills=1fb23d5354f6 -->
 <!-- bmad-estate-digest: phases=fead597bc8de -->
-<!-- bmad-estate-digest: suite=8dd469818919 -->
-<!-- bmad-estate-digest: pins=49341f8ce1e7 -->
+<!-- bmad-estate-digest: suite=3df1975ae39d -->
+<!-- bmad-estate-digest: pins=13bd0dbea0fc -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
 
@@ -301,7 +301,7 @@ The register version, the `pixi.toml` floor, the local recipe and the ref `skill
 
 | Member | Source | Source | Source | Source |
 |---|---|---|---|---|
-| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.2.1 | `recipes/bmad-method/recipe.yaml` → 7.2.1 | `skills-lock.json` → 7.3.0 |
+| `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.2.1 | `skills-lock.json` → 7.3.0 |
 | `bmad-loop` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.13.2 | `skills-lock.json` → 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 1.24.0 | `pixi.toml` → 1.27.2 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 4.10.3 | `skills-lock.json` → 4.10.3 |
 | `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `pixi.toml` → 12.0.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | — |
@@ -350,8 +350,8 @@ Source: `pixi.toml` — every dependency table that names a `bmad-*` / `mybmad-*
 | `bmad-loop` | `feature.pyforge-marshal.dependencies` | `>=0.13.2` |
 | `bmad-manticore` | `feature.local-recipes.dependencies` | `>=3.1.0.dev0` |
 | `bmad-manticore` | `feature.pyforge-guild.dependencies` | `>=3.1.0.dev0` |
-| `bmad-method` | `feature.local-recipes.dependencies` | `>=7.2.1,<8` |
-| `bmad-method` | `feature.python.dependencies` | `>=7.2.1,<8` |
+| `bmad-method` | `feature.local-recipes.dependencies` | `>=7.3.0,<8` |
+| `bmad-method` | `feature.python.dependencies` | `>=7.3.0,<8` |
 | `bmad-method-test-architecture-enterprise` | `feature.local-recipes.dependencies` | `>=1.27.2` |
 | `bmad-method-test-architecture-enterprise` | `feature.pyforge-guild.dependencies` | `>=1.27.2` |
 | `bmad-module-skill-forge` | `feature.local-recipes.target.linux-64.dependencies` | `>=12.0.0,<13` |

@@ -3,7 +3,8 @@
 The move to BMAD v7 lifts the cap below 7 that Story 100.8 set. ``pixi.toml`` declares the package at two sites, the
 ``python`` feature and the ``local-recipes`` feature; the pin policy holds it in those two features; and the lock
 gives every environment that composes ``python`` one version. The operator ruled a ceiling below 8 after the lift
-(2026-12-07 (ac), 'Yes, cap below 8 (Recommended)') and 7.2.1 as the move's target (2026-12-11 (by)).
+(2026-12-07 (ac), 'Yes, cap below 8 (Recommended)'), 7.2.1 as the move's target (2026-12-11 (by)), and conda-forge
+``bmad-method`` 7.3.0 as the installer to lock (2026-12-23).
 
 ``pin_policy_check.py`` asks only that a capped declaration has a policy row. This module holds what it does not:
 
@@ -31,8 +32,8 @@ import yaml
 pytestmark = pytest.mark.live_tree
 
 PACKAGE = "bmad-method"
-#: Operator ruling 2026-12-11 (by): the move targets 7.2.1. A floor never lowers (the policy's own default).
-STORY_FLOOR = (7, 2, 1)
+#: Operator 2026-12-23: conda-forge bmad-method 7.3.0 is the installer to lock. A floor never lowers.
+STORY_FLOOR = (7, 3, 0)
 #: Operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'.
 CEILING = "<8"
 DECLARING_FEATURES = ("local-recipes", "python")
@@ -111,7 +112,7 @@ def test_the_package_is_declared_at_two_sites_with_one_v7_clause() -> None:
     assert sites == [("feature", feature, "dependencies") for feature in DECLARING_FEATURES], sites
     floor, ceiling = _declared_clause()
     assert ceiling == CEILING, f"the declarations' ceiling is {ceiling}, not {CEILING} (operator ruling (ac))"
-    assert floor >= STORY_FLOOR, f"the declared floor {floor} is below 7.2.1 (operator ruling (by))"
+    assert floor >= STORY_FLOOR, f"the declared floor {floor} is below 7.3.0 (operator 2026-12-23)"
 
 
 def test_the_policy_row_is_a_cap_below_8_with_this_story_as_its_authority() -> None:
@@ -154,7 +155,7 @@ def test_every_environment_that_composes_python_locks_one_version_inside_the_ran
     }
     assert len(everywhere) == 1, f"the lock holds more than one {PACKAGE} version: {everywhere}"
     version = _version(next(iter(everywhere)))
-    assert version >= STORY_FLOOR, f"the locked {PACKAGE} {version} is below 7.2.1 (operator ruling (by))"
+    assert version >= STORY_FLOOR, f"the locked {PACKAGE} {version} is below 7.3.0 (operator 2026-12-23)"
     assert floor <= version < (int(CEILING.removeprefix("<")),), (
         f"the locked {PACKAGE} {version} is outside the declared range >={floor},{CEILING}"
     )

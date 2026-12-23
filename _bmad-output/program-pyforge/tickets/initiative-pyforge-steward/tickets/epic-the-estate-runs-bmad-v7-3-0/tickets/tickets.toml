@@ -35,3 +35,15 @@ after = [2]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "the estate installs conda-forge bmad-method 7.3.0"
+description = "Both pixi.toml declarations, the lock, environment.yaml and the generated catalogs name conda-forge bmad-method 7.3.0, and the module set records the Skills CLI that package carries."
+verify = "pixi.lock holds bmad-method 7.3.0 in every python environment; pixi list in pyforge-guild shows 7.3.0; pin-policy-check, skill-lock-check, bmad-estate-check and llms-full-check exit 0"
+covers = ["STEWRD-CAP-196"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
