@@ -2408,8 +2408,8 @@ capabilities:
     station: pyforge-marshal
     heading: '`.mdc` routing layer'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
+    note: retired 2026-12-23 (marshal Story 141.2); its pilot subjects bmad-build and bmad-build-auto left the estate in steward Story 170.5, so the .cursor .mdc generator-detector is removed
   - id: MARSHL-CAP-48
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -6622,6 +6622,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Stories 170.2 and 170.3 (ready-for-dev) carry it (rule 7)
+  - id: STEWRD-CAP-211
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward's estate shall carry no deprecated build skill, `bmad-build` and `bmad-build-auto` gone from the module set, the lock and every harness though v7.3.0 still ships them
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Story 170.5 (ready-for-dev) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

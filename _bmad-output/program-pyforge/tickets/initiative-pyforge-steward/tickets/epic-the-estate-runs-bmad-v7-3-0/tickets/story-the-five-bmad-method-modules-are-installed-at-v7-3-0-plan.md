@@ -3,7 +3,7 @@ title: "170.2: the five BMAD-METHOD modules are installed at v7.3.0"
 type: chore
 ticket: 2
 created: '2026-12-22'
-status: in-progress
+status: in-review
 story: 170-2-the-five-bmad-method-modules-are-installed-at-v7-3-0
 spec: spec-pyforge-steward
 difficulty: medium
@@ -30,3 +30,16 @@ Install what the operator ruled on 2026-12-22: BMAD-METHOD's five modules at v7.
 - `pixi run -e pyforge-guild skill-lock-check`
 - `pixi run -e pyforge-guild detectors-ci`
 - `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`
+
+## Result
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| STEWRD-CAP-210 — five modules at v7.3.0 | `docs/governance/bmad-module-set.toml` each `[[source]]` reads `ref = "v7.3.0"` at commit `8ab4695d` | read | pass |
+| STEWRD-CAP-210 — bmad-distill added | `docs/governance/bmad-module-set.toml:47` `"bmad-distill"` in core-tools skills | read | pass |
+| STEWRD-REQ-77 — lock | `skills-lock.json` records every module `"ref": "v7.3.0"` | `pixi run -e pyforge-guild skill-lock-check` | `skill-lock-check: ok` (exit 0) |
+| catalogs | estate/skills catalogs, Cursor rules regenerated; v6 baseline pruned | merge CI `bmad-estate-check`, `llms-full-check`, `detectors` | green on `c0646287` |
+
+## Review
+
+Independent review is owed in another session. This build does not mark `done`.

@@ -47,3 +47,15 @@ after = [2]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "the deprecated build skills leave the estate"
+description = "bmad-build and bmad-build-auto leave the module set, skills-lock.json, every harness skill dir and _bmad/custom, though the v7.3.0 method module still ships them; the lock-derived pages regenerate and every live caller names bmad-agent-dev."
+verify = "the module set, skills-lock.json and the .agents/.claude/.devin skill dirs hold no bmad-build or bmad-build-auto; _bmad/custom holds neither override; skill-lock-check, bmad-estate-check, bmad-cursor-mdc-check, llms-full-check and docs-currency-check exit 0; a full pr-preflight exits 0"
+covers = ["STEWRD-CAP-211", "STEWRD-REQ-78"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true

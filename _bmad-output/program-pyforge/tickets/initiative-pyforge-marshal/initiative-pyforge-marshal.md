@@ -349,7 +349,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-44: Every live caller shall lead with the live skill id, `bmad-build-auto`, with history glossed and never rewritten
 - MARSHL-CAP-45: TEA's `bmad-testarch-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check
 - MARSHL-CAP-46: Marshal shall settle empirically whether Cursor's interactive IDE chat can invoke a context-free subagent and get a synchronous result in the same turn
-- MARSHL-CAP-47: Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md`
+- MARSHL-CAP-47: (retired 2026-12-23, Story 170.5/141.2) Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md`
 - MARSHL-CAP-48: `bmad-build-auto`'s workflow shall HALT `blocked` or `no subagents` as designed, never silently skipping the review it depends on
 - MARSHL-CAP-49: Marshal shall make `.claude/memory/` content reachable from Cursor chat through a mechanism that Cursor resolves at load time, verified and not assumed
 - MARSHL-CAP-50: A Marshal-side detector at the adapter seam shall read only the feeds `bmad_loop` itself writes, and never import or edit the package

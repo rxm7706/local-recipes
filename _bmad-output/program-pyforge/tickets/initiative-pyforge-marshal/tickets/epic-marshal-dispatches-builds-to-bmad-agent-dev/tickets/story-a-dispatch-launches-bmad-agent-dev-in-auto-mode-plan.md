@@ -3,7 +3,7 @@ title: "141.1: a dispatch launches bmad-agent-dev in auto mode"
 type: chore
 ticket: 1
 created: '2026-12-22'
-status: in-progress
+status: in-review
 story: 141-1-a-dispatch-launches-bmad-agent-dev-in-auto-mode
 spec: spec-pyforge-marshal
 difficulty: hard
@@ -28,3 +28,16 @@ Move marshal's dispatch to the skill BMAD v7.3.0 builds with, by the operator's 
 
 - `pixi run -e pyforge-marshal pyforge-marshal-test`
 - `pixi run -e pyforge-marshal pyforge-marshal-live-test`
+
+## Result
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| MARSHL-CAP-313 — launch text | `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py:102` `_BUILD_LAUNCH = "bmad-agent-dev in auto mode (--set workflow.interactive=false)"` | read | pass |
+| MARSHL-CAP-313 — ticket + story dispatch | `harness_bmadbuild.py` emits `_BUILD_LAUNCH` for both a story spec and a ticket | `pyforge-marshal-test` | 14055 passed |
+| MARSHL-REQ-266 — live callers | `cli/dispatch.py:2,275,3770`, `cli/watch.py:47` `_DISPATCH_PATTERN = "bmad-agent-dev"` | `rg bmad-build-auto src` → only history gloss + `_HARNESS_DONE_MARKERS` recognition (`core/dispatch_supervisor_finalize.py:29`) | pass |
+| suites | both marshal halves | `pyforge-marshal-test`; `pyforge-marshal-live-test` | exit 0 (14055 passed, 17 skipped; 722 passed) |
+
+## Review
+
+Independent review is owed in another session. This build does not mark `done`.

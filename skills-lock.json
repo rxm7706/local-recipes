@@ -73,22 +73,6 @@
       "skillPath": "skills/core-tools/bmad-brainstorming/SKILL.md",
       "computedHash": "6261fd580648dcb5b0f824a31b2d2e9673ba831af0eb8ef305b0e5c7f866c4cb"
     },
-    "bmad-build": {
-      "source": "bmad-code-org/BMAD-METHOD",
-      "ref": "v7.3.0",
-      "commit": "8ab4695d53138a554fb473030fd11cfb47c6dafc",
-      "sourceType": "github",
-      "skillPath": "skills/method/bmad-build/SKILL.md",
-      "computedHash": "cbad5d9493e78047408e5cd37f4ecab39a4f819a4d8176b760fbca1471529d0d"
-    },
-    "bmad-build-auto": {
-      "source": "bmad-code-org/BMAD-METHOD",
-      "ref": "v7.3.0",
-      "commit": "8ab4695d53138a554fb473030fd11cfb47c6dafc",
-      "sourceType": "github",
-      "skillPath": "skills/method/bmad-build-auto/SKILL.md",
-      "computedHash": "030487edc91b0f1f730972756a4a6f415c8a6f7ba3bd191beec76b6412d00b41"
-    },
     "bmad-code-review": {
       "source": "bmad-code-org/BMAD-METHOD",
       "ref": "v7.3.0",
