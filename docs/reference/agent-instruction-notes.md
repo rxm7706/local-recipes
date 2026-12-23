@@ -8,7 +8,7 @@ sources:
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
   - scripts/llms_full_check.py
-verified: 2026-12-22
+verified: 2026-12-23
 ---
 
 # Agent instruction notes

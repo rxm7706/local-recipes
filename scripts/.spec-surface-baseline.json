@@ -491,7 +491,7 @@
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "74df0060020a5602c577351d51eec5ab5be51abb",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "cb4dfb99d0651358005e598e457bc907bbde4e2d",
-   "docs/how-to/configure-your-coding-agent.md": "37b38c5660b7d6ee79acde550d6ed3b1bc79877f",
+   "docs/how-to/configure-your-coding-agent.md": "e8ad0346266c8553ae11dfb14eeb0b28788f9e1e",
    "docs/how-to/cut-over-to-bmad-v7.md": "7798294ecd2992e55f586794b70de16db8c2d93d",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "8df243ffda0da298b286365c151baf7ba15c76c0",
    "docs/how-to/detect-concurrent-agent-activity.md": "6bc42673d6ee095d84e5694cc279a047ee466577",
@@ -846,7 +846,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "2ba73071e81105998969a9f66b44e97934079427"
+  "memlog": "1bda24513fea7d86fe782f1a319b0941282acffa"
  },
  "guild/coverage-gate-independence": {
   "files": {
