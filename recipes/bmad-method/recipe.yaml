@@ -16,7 +16,7 @@ source:
   sha256: 48af64817d826658a46c20310b147d8fdd19a85297ed41564805e7e57da2aec2
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
@@ -36,13 +36,24 @@ requirements:
 
 tests:
   - script:
-      - bmad-method --help
-      - bmad-method --version
+      - if: unix
+        then:
+          - bmad-method --help
+          - bmad-method --version
+          - bmad-install-all --help
+          - bmad-install-all --dry-run
+        else:
+          - call bmad-method --help
+          - call bmad-method --version
+          - call bmad-install-all --help
+          - call bmad-install-all --dry-run
       - uv --version
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
+        - lib/node_modules/bmad-method/bin/bmad-install-all.mjs
         - lib/node_modules/bmad-method/modules.yaml
+        - lib/node_modules/bmad-method/agents.json
         - lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs
 
 about:
@@ -83,13 +94,13 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: none
+  cfe-forge-recipe-updates-needed: [bmad-install-all-wrapper]
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-last-checked: "2026-12-23T00:00:00Z"
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T08:22:37Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-12T03:51:45Z"
+  cfe-local-build-datetime: "2026-12-23T14:10:18Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
@@ -121,7 +132,19 @@ extra:
 #    # node_modules/skills). The feedstock's run `nodejs` carries no engines floor
 #    # (G103 would mirror >=22); the mirror keeps the feedstock's line.
 # build:
-#    # number 0, as the feedstock: the version moved (G113).
+#    # number 1 (2026-12-23): same version, new content, the bmad-install-all
+#    # wrapper (G113). The feedstock does not carry the wrapper yet; it is to be
+#    # raised there through the rxm7706 fork. Feedstock main is 7.3.0 build 0,
+#    # whose agents.json and modules.yaml are byte-identical to 7.2.1's.
+# tests:
+#    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
+#    # from the installed package and exit 0 without a network call; zero agent
+#    # ids exits 1, so a package that lost agents.json fails the test.
+#    # The win branch calls each wrapper: a .bat run without call from the test
+#    # script ends that script. Feedstock run 51250995535 (7.3.0 build 0), job
+#    # win_64_nodejs24: the test ran bmad-method --help and stopped, so
+#    # bmad-method --version and uv --version never ran there, while the linux
+#    # job ran all three. The win branch has not run on this host (G114).
 # run:
 #    # uv >=0.13.4: the installer runs the Python scripts the skills call through
 #    # `uv run`; the floor keeps an unpinned solve from an old uv (feedstock text).
@@ -132,5 +155,17 @@ extra:
 #    # The feedstock's build.sh ends before the Windows entry-point block this
 #    # mirror carries (one noarch artifact with both wrappers, skill rule G116);
 #    # the block now points at bin/bmad-method.js and writes bmad-method.bat only.
+#    # 2026-12-23: the block also writes bmad-install-all.bat, for the same reason.
+# bmad-install-all.mjs:
+#    # Runs bmad-method install -m <modules> -t <agent ids> -y plus the caller's
+#    # flags. Read from bmad-installer v7.2.1: agents.json is an object with
+#    # skillsVersion and an agents list of id, name, skillsDir, detect (78 ids,
+#    # universal among them; src/agents.js loadAgents). modules.yaml is a modules
+#    # list keyed by code (src/modules.js loadModules); core-tools is always: true
+#    # and the six others are the -m list. The wrapper takes every code that is
+#    # neither always nor deprecated, so a module upstream adds is picked up, and
+#    # falls back to the six when modules.yaml is unreadable. The CLI parses with
+#    # node:util parseArgs, so a later -m or -t from the caller replaces ours.
+#    # Nothing runs at build or install time: the wrapper is a file in the prefix.
 
 ####

@@ -20,6 +20,8 @@ for %%F in (modules.yaml agents.json messages.yaml package.json README.md LICENS
   copy /Y "%%F" "%INSTALL_DIR%\" >nul
   if errorlevel 1 exit /b 1
 )
+copy /Y "%RECIPE_DIR%\bmad-install-all.mjs" "%INSTALL_DIR%\bin\bmad-install-all.mjs" >nul
+if errorlevel 1 exit /b 1
 
 if not exist "%PREFIX%\Scripts" mkdir "%PREFIX%\Scripts"
 (
@@ -27,4 +29,9 @@ if not exist "%PREFIX%\Scripts" mkdir "%PREFIX%\Scripts"
   echo SET "DIR=%%~dp0.."
   echo node "%%DIR%%\lib\node_modules\bmad-method\bin\bmad-method.js" %%*
 ) > "%PREFIX%\Scripts\bmad-method.bat"
+(
+  echo @echo off
+  echo SET "DIR=%%~dp0.."
+  echo node "%%DIR%%\lib\node_modules\bmad-method\bin\bmad-install-all.mjs" %%*
+) > "%PREFIX%\Scripts\bmad-install-all.bat"
 exit /b 0
