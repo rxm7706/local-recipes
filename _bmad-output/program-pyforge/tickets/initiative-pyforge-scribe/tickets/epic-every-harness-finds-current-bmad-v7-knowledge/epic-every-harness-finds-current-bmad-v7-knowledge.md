@@ -2,7 +2,7 @@
 type: epic
 title: "Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)"
 parent: initiative-pyforge-scribe
-covers: [SCRIBE-CAP-44]
+covers: [SCRIBE-CAP-44, SCRIBE-REQ-27]
 sources: [docs/dreams/pyforge-scribe.md]
 companions: []
 after: []
@@ -23,6 +23,7 @@ A session on any named harness can load the BMAD v7 operating card and boot how-
 ## Requirements
 
 - SCRIBE-CAP-44: Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to.
+- SCRIBE-REQ-27 (FR-60): Scribe shall give every harness a current BMAD v7 operating card, field-guide index, and boot how-to ← SCRIBE-CAP-44
 
 ## Done when
 

@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "every harness finds current BMAD v7 knowledge"
 parent: epic-every-harness-finds-current-bmad-v7-knowledge
-covers: [SCRIBE-CAP-44]
+covers: [SCRIBE-CAP-44, SCRIBE-REQ-27]
 after: []
 refined: true
 hitl: false

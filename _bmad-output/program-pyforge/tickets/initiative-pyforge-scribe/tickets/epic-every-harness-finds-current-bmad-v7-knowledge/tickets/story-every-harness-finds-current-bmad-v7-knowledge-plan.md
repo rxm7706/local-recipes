@@ -8,7 +8,7 @@ story: 47-1-every-harness-finds-current-bmad-v7-knowledge
 spec: spec-pyforge-scribe
 difficulty: easy
 flag-exempt: docs-only
-covers: [SCRIBE-CAP-44]
+covers: [SCRIBE-CAP-44, SCRIBE-REQ-27]
 ---
 
 # 47.1 plan
