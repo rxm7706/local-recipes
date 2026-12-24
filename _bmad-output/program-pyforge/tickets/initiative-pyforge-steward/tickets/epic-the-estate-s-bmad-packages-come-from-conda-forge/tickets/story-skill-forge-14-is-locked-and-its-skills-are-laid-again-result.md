@@ -1,7 +1,7 @@
 ---
 title: "Skill Forge 14 is locked, and its skills are laid again"
 ticket: 1
-status: in-review
+status: done
 ---
 
 ## Outcome
@@ -217,3 +217,31 @@ The build stopped on 2026-12-24 without moving Skill Forge. The conda package `b
 | Each of the eight station skills passes its check | None | Skill Forge 12.0.0's three validators over the eight, from `_bmad/skf/shared/scripts` and from `.agents/skills/shared/scripts` | Exit 0 for both, before the move only; there is no moved tree to run them on |
 
 Not run: `skill-lock-check` against a moved tree, and the station suites, since no station code changed.
+
+## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `38578800`: FAIL. It found what was laid equal to the tag and the lock's change as claimed. Its major finding: doctor no longer knew which Skill Forge the tree holds, so its comparison with upstream was skipped and nothing tested it. Among its minor findings: the 159 scripts laid under `_bmad/skf/scripts/` were held by no check, and a default spot check of `prove-landed` downloaded and ran a package the lock no longer holds.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `e45c2092`: FAIL. It found the three code fixes to hold and the record wrong on when a session is offered Skill Forge's migration: BMAD's setup, update and repair each offer it, it applied because the kept folder of two version 12 files existed, and a yes would have fetched a package and moved both files.
+
+Verdict: FAIL
+
+Third independent review, 2026-12-24, by another session, read-only, on `f269b792`: FAIL, on one sentence. The operator had ruled during the round that the two version 12 files be dropped ("Drop them"), and the review found the drop exact and the new checks to fail when they should; the record said one validation rule was lost with the files, which was short.
+
+Verdict: FAIL
+
+Fourth independent review, 2026-12-24, by another session, read-only, on `4f8f3dbc`: FAIL. The lead's correction said the estate's rules on five fields of an amendment hold nowhere under Skill Forge 14; the review showed that version 14's `amend` command checks four of them and the date.
+
+Verdict: FAIL
+
+Fifth independent review, 2026-12-24, by another session, read-only, on the commit that followed, since replaced by `1871d810`: FAIL, on wording. It found the substance to hold and two sentences false, with five minor points, among them that the `write` command makes no such check.
+
+Verdict: FAIL
+
+Sixth independent review, 2026-12-24, by another session, read-only, on `1871d810`: PASS, with four minor phrases and one nit, corrected in `2b910d93`. It found each of the fifth review's seven findings answered.
+
+The last three rounds were corrections of one passage of this file by the lead; no code changed in them.
+
+Verdict: PASS
