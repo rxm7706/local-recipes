@@ -29,7 +29,7 @@ each section states the v7 form of the root's rule, and what the move made moot 
 | Meeting a BMAD v7 name or command, or installing, updating or upgrading BMAD | § Known pitfalls, BMAD v7 is installed; an upgrade goes through steward |
 | Checking a claim about rattler-build, pixi, conda-smithy or conda-forge policy, or moving one of their pins | § Known pitfalls, conda-forge upstream facts have a dated snapshot and a card |
 | Meeting the retired 6.x dev-skill name in a loop policy | § Known pitfalls, `DevPolicy.skill` is an adapter discriminator |
-| Writing a plan's status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
+| Writing a status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
 | A scribe lane reds while another preflight runs | § Known pitfalls, One full `pr-preflight` at a time per machine |
 | Applying a behavioural principle: its full text and rulings | § Behavioural guidelines |
 | Capturing, recalling or promoting a team record; the entries every PR author hits | § Team memory |
@@ -203,7 +203,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### The planning store is per worktree
 
-- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
+- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
 
 ### One full `pr-preflight` at a time per machine
 
@@ -514,8 +514,8 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
    - A hand-landed story merges with `--subject "Merge <slug>/<key> into main"` so
      `landing_evidence` can read the key.
    - One PR may carry stories from several stations (#2240, #2319): each story still lives in its own
-     station's ticket tree with its own plan; the merge subject names one key; marshal marks each
-     landed plan `done`.
+     station's ticket tree with its own plan or result file; the merge subject names one key; marshal
+     marks each landed Story `done`.
 8. **New Dreams — Dream Registry & Doctor Hygiene Tests**:
    - When creating a new Tier-0 Dream in `docs/dreams/<slug>.md`, add its table row to `docs/dreams/README.md`.
    - Run `pixi run -e pyforge-doctor pyforge-doctor-test` to ensure `test_live_tree_dream_readme_missing_count` and `dreams-hygiene` pass.
