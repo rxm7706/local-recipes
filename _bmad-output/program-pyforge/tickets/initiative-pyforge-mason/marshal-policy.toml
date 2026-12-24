@@ -301,7 +301,7 @@ verify_commands = [
   "tests/scripts/**",
   "tests/packaging/**",
   "docs/reference/container-base-layer-convention.md",
-  "_bmad/skf/shared/scripts/skf-structural-diff.py",
+  "_bmad/skf/scripts/skf-structural-diff.py",
   "_bmad/skf/shared/scripts/skf-provenance-gap-dispatch.py",
   "_bmad/skf/shared/scripts/schemas/skill-brief.v1.json",
   ".agents/skills/conda-forge-expert/**",
