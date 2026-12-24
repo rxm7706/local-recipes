@@ -1410,11 +1410,11 @@ def generate_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
     Aligned with conda-forge.org/docs/maintainer/example_recipes/pure-python/
     (May 2026). Notable choices:
 
-    - ``python_min`` is emitted in ``context:`` only when > 3.10. At the
-      conda-forge floor the default from ``conda-forge-pinning`` is used,
+    - ``python_min`` is emitted in ``context:`` only above the conda-forge
+      floor. At the floor the default from ``conda-forge-pinning`` is used,
       so an explicit declaration is no-op churn.
-    - ``tests[].python.python_version`` uses the CFEP-25 dual-version
-      ``[${{ python_min }}.*, "*"]`` list (staged-recipes#32857 r3039190932)
+    - ``tests[].python.python_version`` is the CFEP-25 two-entry list,
+      ``${{ python_min }}.*`` and ``"*"`` (staged-recipes#32857 r3039190932),
       so both the floor and the top of the build matrix are exercised.
     - ``about:`` emits ``description``, ``repository``, ``documentation``
       when the PyPI metadata exposes them via project_urls.
@@ -1428,10 +1428,9 @@ def generate_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
         return _generate_maturin_recipe_yaml(info, output_dir)
 
     # Parse python_min from python_requires, then clamp to the conda-forge
-    # floor (3.10) — Python 3.9 was dropped from the build matrix in Aug 2025
-    # so any upstream-declared floor below 3.10 is moot for conda-forge.
+    # floor: an upstream floor below it is moot for conda-forge.
     python_min = info.python_min or _resolve_python_min(info.python_requires)
-    # CFEP-25 floor: only declare in context when overriding the default 3.10.
+    # CFEP-25 floor: only declare in context when overriding the default.
     context_python_min_line = f'  python_min: "{python_min}"\n' if python_min != _CONDA_FORGE_PYTHON_FLOOR else ""
 
     # Canonical 2026 shape: ``context:`` only carries ``version`` (+ optional
@@ -1481,11 +1480,20 @@ requirements:
         recipe += f"    - {dep}\n"
 
     # v8.9.0: emit OS-conditional run deps when requires_dist had sys_platform markers.
+    # Each branch carries its virtual-package guard and every platform falls in one:
+    # without the guards the solver cannot tell the noarch builds apart, and without
+    # `noarch_platforms` below conda-forge's lint refuses the `if:` (G111).
+    noarch_platforms: list[str] = []
     if info.sys_platform_deps:
-        # Insert virtual-package selector block before the closing of run section.
-        for platform, deps in info.sys_platform_deps.items():
+        if set(info.sys_platform_deps) == {"win"}:
+            branches = {"unix": "__unix", "win": "__win"}
+            noarch_platforms = ["linux_64", "win_64"]
+        else:
+            branches = {"linux": "__linux", "osx": "__osx", "win": "__win"}
+            noarch_platforms = ["linux_64", "osx_64", "win_64"]
+        for platform, guard in branches.items():
             recipe += f"    - if: {platform}\n      then:\n"
-            for dep in deps:
+            for dep in [guard, *info.sys_platform_deps.get(platform, [])]:
                 recipe += f"        - {dep}\n"
 
     # v8.9.0: prefer extracted import_name from sdist (G7 fix); fall back to heuristic.
@@ -1531,6 +1539,7 @@ extra:
     (output_dir / "conda-forge.yml").write_text(
         render_conda_forge_yml(
             compiled=False, noarch_python=True, python_wheel=True,
+            noarch_platforms=noarch_platforms,
         ),
         encoding="utf-8",
     )
@@ -1548,12 +1557,15 @@ def _generate_maturin_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
     - Host deps: ``maturin >=1.7,<2.0``, ``pip``, ``python``.
     - Script: 2-liner (``cargo-bundle-licenses`` + ``pip install``).
     - ``THIRDPARTY.yml`` added to ``about.license_file``.
-    - ``build.python.version_independent: true`` emitted ONLY when sdist's
-      Cargo.toml declares the abi3 feature (info.has_abi3 = True).
+    - Only when the sdist's Cargo.toml declares the abi3 feature
+      (info.has_abi3 = True): ``build.python.version_independent``, the skip
+      that keeps the floor's variant alone, ``python-abi3`` in host, the floor
+      in host and run, and the CFEP-25 dual-version test
+      (reference/abi3-matrix-collapse.md, Variant B).
     - No Windows CARGO_HOME block (0/25 CLI Rust adoption + 1/27 PyO3
       adoption with package-specific cause; not canonical).
-    - No CFEP-25 dual-version test matrix (1/27 PyO3 adoption; the build
-      matrix already exercises each Python version).
+    - Without abi3, no CFEP-25 dual-version test matrix (1/27 PyO3 adoption;
+      the build matrix already exercises each Python version).
     """
     python_min = info.python_min or _resolve_python_min(info.python_requires)
     context_python_min_line = f'  python_min: "{python_min}"\n' if python_min != _CONDA_FORGE_PYTHON_FLOOR else ""
@@ -1572,17 +1584,31 @@ def _generate_maturin_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
     # version_independent block: gated on Cargo.toml abi3 feature (v8.9.0 G3.c).
     # Includes the trailing blank line that separates the `build:` section
     # from `requirements:` in the assembled f-string when this block is emitted.
-    version_independent_block = ""
+    skip_line = ""
+    version_independent_block = "\n"
+    host_python = "    - python\n"
+    run_python = "python"
+    test_python_version = ""
     if info.has_abi3:
+        # One build per platform, on the floor: the binary works on every later Python.
+        skip_line = '  skip: not (match(python, python_min ~ ".*") and is_abi3)\n'
         version_independent_block = (
             "  python:\n"
             "    # Cargo.toml declares pyo3 abi3 feature — wheel is\n"
             "    # CPython-stable-ABI and works across Python versions.\n"
-            "    version_independent: true\n"
+            "    version_independent: ${{ is_abi3 }}\n"
             "\n"
         )
-    else:
-        version_independent_block = "\n"
+        host_python = (
+            "    - python ${{ python_min }}.*\n"
+            "    - python-abi3 ${{ python_min }}.*\n"
+        )
+        run_python = "python >=${{ python_min }}"
+        test_python_version = (
+            "      python_version:\n"
+            "        - ${{ python_min }}.*\n"
+            '        - "*"\n'
+        )
 
     recipe = f'''# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 # Generated from python-maturin path; PyO3/maturin detected via sdist
@@ -1605,7 +1631,7 @@ source:
 
 build:
   number: 0
-  script:
+{skip_line}  script:
     env:
       # Per conda-forge.org/docs/maintainer/example_recipes/rust/ — applies to
       # any Rust build (CLI binary OR maturin/PyO3 cdylib). maturin invokes
@@ -1628,15 +1654,14 @@ build:
     - ${{{{ compiler("rust") }}}}
     - cargo-bundle-licenses
   host:
-    - python
-    - pip
+{host_python}    - pip
     - maturin >=1.7,<2.0
   run:
-    - python
+    - {run_python}
 '''
 
     # Add runtime dependencies (skip optional/extra markers).
-    for dep in info.dependencies[:10]:
+    for dep in info.dependencies:
         recipe += f"    - {dep}\n"
 
     # Prefer sdist-extracted import_name (G4 fix). For maturin packages this is
@@ -1649,7 +1674,7 @@ tests:
       imports:
         - {import_name}
       pip_check: true
-
+{test_python_version}
 about:
   homepage: {info.homepage or "REPLACE_HOMEPAGE"}
   license: {info.license or "REPLACE_LICENSE"}
@@ -1676,6 +1701,12 @@ extra:
     recipe_path = output_dir / "recipe.yaml"
     recipe_path.write_text(recipe)
 
+    if info.has_abi3 and python_min != _CONDA_FORGE_PYTHON_FLOOR:
+        # The raised floor goes in the variant file too (abi3-matrix-collapse.md, Variant B).
+        (output_dir / "conda_build_config.yaml").write_text(
+            f'python_min:\n  - "{python_min}"\n', encoding="utf-8"
+        )
+
     # Universal conda-forge.yml pre-seed (G83): maturin/PyO3 is a compiled,
     # per-platform Python wheel → ARM block + bot.inspection: hint
     # (the bot must not rewrite hand-tuned host pins) + run_deps_from_wheel.
@@ -1692,17 +1723,17 @@ def generate_meta_yaml(info: PackageInfo, output_dir: Path) -> Path:
     """Generate meta.yaml (legacy v0 format).
 
     Mirrors the v1 ``generate_recipe_yaml`` patterns where v0 syntax supports
-    them: emits ``{% set python_min %}`` only when above the 3.10 floor,
+    them: emits ``{% set python_min %}`` only when above the conda-forge floor,
     includes ``description``/``dev_url``/``doc_url`` from project_urls, and
     uses the CFEP-25 dual-version test stanza via the conda-build ``test.requires``
     machinery (``python ={python_min}`` for the floor build).
     """
     python_min = info.python_min or _resolve_python_min(info.python_requires)
-    # Only declare ``python_min`` jinja var when overriding the 3.10 default.
+    # Only declare ``python_min`` jinja var when overriding the floor.
     set_python_min_line = (
         f'{{% set python_min = "{python_min}" %}}\n' if python_min != _CONDA_FORGE_PYTHON_FLOOR else ""
     )
-    # In v0 the python_min jinja variable defaults to 3.10 from conda-forge-pinning
+    # In v0 the python_min jinja variable defaults to the floor in conda-forge-pinning
     # via the recipe's CBC; when omitted from the recipe, fall through to using
     # the literal floor in the run requirement so the recipe remains valid even
     # without a CBC override.
@@ -1743,7 +1774,7 @@ requirements:
     - python >={py_run}
 '''
 
-    for dep in info.dependencies[:10]:
+    for dep in info.dependencies:
         recipe += f"    - {dep}\n"
 
     recipe += f'''
@@ -2855,7 +2886,20 @@ Examples:
     )
     cran_parser.add_argument(
         "--tree", "-t", action="store_true",
-        help="Generate recipes for the whole dependency tree",
+        help="Also generate recipes for the dependencies conda-forge does not have",
+    )
+    cran_parser.add_argument(
+        "--all", action="store_true", dest="all_deps",
+        help="With --tree, generate recipes for every dependency",
+    )
+    cran_parser.add_argument(
+        "--staged-recipes", action="store_true", dest="staged_recipes",
+        help="Shape the recipe for a conda-forge submission (it then needs the "
+             "conda-forge pinning to render)",
+    )
+    cran_parser.add_argument(
+        "--maintainer", "-m", action="append", default=[],
+        help="GitHub handle to list as a maintainer (repeatable)",
     )
     cran_parser.add_argument(
         "--output", "-o", type=Path, default=None,
@@ -2870,10 +2914,6 @@ Examples:
     cpan_parser.add_argument(
         "--version", default=None,
         help="Specific version (default: latest)",
-    )
-    cpan_parser.add_argument(
-        "--tree", "-t", action="store_true",
-        help="Generate recipes for the whole dependency tree",
     )
     cpan_parser.add_argument(
         "--output", "-o", type=Path, default=None,
@@ -3023,6 +3063,12 @@ Examples:
                 extra += ["--universe", args.universe]
             if args.tree:
                 extra += ["--tree"]
+            if args.all_deps:
+                extra += ["--all"]
+            if args.staged_recipes:
+                extra += ["--staged-recipes"]
+            for handle in args.maintainer:
+                extra += ["--maintainer", handle]
             extra += [args.package]
             output_dir = args.output or Path("recipes")
             for path in _run_rattler_generate("cran", extra, output_dir):
@@ -3032,8 +3078,6 @@ Examples:
             extra = ["-w"]
             if args.version:
                 extra += ["--version", args.version]
-            if args.tree:
-                extra += ["--tree"]
             extra += [args.package]
             output_dir = args.output or Path("recipes")
             for path in _run_rattler_generate("cpan", extra, output_dir):

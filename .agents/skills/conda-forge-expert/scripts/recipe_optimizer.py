@@ -11,10 +11,10 @@ Check codes (17 total):
               Editors lose live schema validation against prefix-dev/recipe-format
               and `schema_version: 1` may be implicit-only. Always include both.
   DEP-001  Dev dependency in run requirements
-  DEP-002  noarch:python Python upper bound in run (should be run_constrained)
+  DEP-002  noarch:python Python upper bound in run (a cap belongs in run_constraints)
   PIN-001  Exact version pin in run requirements
   ABT-001  Missing license_file in about section
-  ABT-002  v0/meta.yaml about-field names used in v1 recipe.yaml (silently ignored)
+  ABT-002  v0/meta.yaml about-field names used in v1 recipe.yaml (rattler-build refuses the recipe)
   LIC-001  Pattern-(3) secondary-source LICENSE detected; canonical placement is
            pattern (2) — ship LICENSE in the recipe directory and flatten source.
   FMT-001  YAML list items under a mapping key indented at the SAME depth as the
@@ -55,6 +55,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 from _paths import get_pinning_config  # noqa: E402
+from validate_recipe import flatten_sources  # noqa: E402
 
 try:
     from ruamel.yaml import YAML
@@ -127,7 +128,8 @@ def analyze_noarch_python_constraints(data: Dict) -> List[OptimizationSuggestion
 
     reqs = data.get("requirements", {}) or {}
     flat_run = _flatten_reqs(reqs.get("run", []))
-    flat_constrained = _flatten_reqs(reqs.get("run_constrained", []))
+    # recipe.yaml spells the key run_constraints, meta.yaml run_constrained.
+    flat_constrained = _flatten_reqs(reqs.get("run_constraints") or reqs.get("run_constrained") or [])
 
     # Detect Python entry in run that carries an upper bound.
     python_run_with_upper: str | None = None
@@ -138,14 +140,14 @@ def analyze_noarch_python_constraints(data: Dict) -> List[OptimizationSuggestion
         spec = " ".join(parts[1:])
         # <4.0 / <4.0.0 is the grayskull/poetry caret default, not an
         # upstream maximum. Drop it; do not suggest moving it to
-        # run_constrained.
+        # run_constraints.
         if re.fullmatch(r"<4\.0(?:\.0)?", spec.strip().split(",")[-1].strip()):
             continue
         if len(parts) > 1 and "<" in spec:
             python_run_with_upper = req
             break
 
-    # Check whether Python already appears in run_constrained.
+    # Check whether Python already appears in run_constraints.
     python_in_constrained = any(
         c.strip().split()[0].lower() == "python"
         for c in flat_constrained
@@ -157,9 +159,9 @@ def analyze_noarch_python_constraints(data: Dict) -> List[OptimizationSuggestion
             code="DEP-002",
             message=f"noarch:python recipe pins Python upper bound in run: '{python_run_with_upper}'.",
             suggestion=(
-                "Move the upper bound to run_constrained (e.g. 'python <X') and keep only "
-                "the lower bound in run. Hard upper bounds in run block installation with "
-                "newer Python; run_constrained is a softer constraint that warns without blocking."
+                "Move the upper bound to run_constraints (meta.yaml: run_constrained), e.g. "
+                "'python <X', and keep only the lower bound in run. A run_constraints entry still "
+                "applies wherever python is installed, so keep a cap only when upstream declares one."
             ),
             confidence=0.85,
         ))
@@ -207,7 +209,6 @@ _V0_TO_V1_ABOUT_FIELDS = {
     "dev_url": "repository",
     "doc_url": "documentation",
     "doc_source_url": "documentation",
-    "license_family": None,  # removed in v1; not replaced
 }
 
 
@@ -263,7 +264,7 @@ def _read_conda_forge_python_floor() -> str:
     the running environment's `conda_build_config.yaml` (`_paths.get_pinning_config`,
     steward Story 159.2)'s `python_min:` list (the materialised conda-forge-pinning
     value). Falls back to the literal
-    default (`3.10`) when the file is missing or unparseable — never blocks
+    default when the file is missing or unparseable — never blocks
     the optimizer path. The floor moves over time; the fallback is a
     snapshot, not a contract.
     """
@@ -284,8 +285,8 @@ def analyze_about_section(data: Dict) -> List[OptimizationSuggestion]:
 
     ABT-001  Missing license_file
     ABT-002  v0 (meta.yaml) about-field names used in v1 recipe.yaml — rattler-build
-             silently accepts unknown keys, so these become a data-loss bug rather than
-             a validation error. Verified against prefix-dev/recipe-format $defs.About.
+             refuses the recipe with "unknown field". Verified against
+             prefix-dev/recipe-format $defs.About.
     ABT-003  Placeholder-shaped about-field — grayskull echoes upstream pyproject's
              placeholder defaults (`summary: "Add your description here"`) directly,
              plus its own `license_file: PLEASE_ADD_LICENSE_FILE` and empty `license:`
@@ -368,23 +369,14 @@ def analyze_about_section(data: Dict) -> List[OptimizationSuggestion]:
     if data.get("schema_version") == 1:
         for v0_name, v1_name in _V0_TO_V1_ABOUT_FIELDS.items():
             if v0_name in about:
-                if v1_name is None:
-                    msg = (
-                        f"'about.{v0_name}' is a v0 (meta.yaml) field with no v1 equivalent — "
-                        "rattler-build silently ignores it."
-                    )
-                    sug = f"Remove 'about.{v0_name}'."
-                else:
-                    msg = (
-                        f"'about.{v0_name}' is the v0 (meta.yaml) field name; "
-                        f"v1 recipe.yaml expects '{v1_name}'. rattler-build silently ignores "
-                        "unknown keys, so the value is lost in the built package."
-                    )
-                    sug = f"Rename 'about.{v0_name}' → 'about.{v1_name}'."
                 suggestions.append(OptimizationSuggestion(
                     code="ABT-002",
-                    message=msg,
-                    suggestion=sug,
+                    message=(
+                        f"'about.{v0_name}' is the v0 (meta.yaml) field name; "
+                        f"v1 recipe.yaml expects '{v1_name}'. rattler-build refuses the "
+                        "recipe (unknown field)."
+                    ),
+                    suggestion=f"Rename 'about.{v0_name}' → 'about.{v1_name}'.",
                     confidence=1.0,
                 ))
 
@@ -528,8 +520,8 @@ def analyze_selectors(data: Dict, recipe_path: Path | None = None) -> List[Optim
                 code="SEL-002",
                 message="noarch: python recipe does not use 'python_min' context variable (CFEP-25).",
                 suggestion=(
-                    "Add 'python_min: \"3.10\"' to context (current conda-forge floor), then use "
-                    "'python >=${{ python_min }}' in run requirements."
+                    "Use 'python >=${{ python_min }}' in run and 'python ${{ python_min }}.*' in host. "
+                    "Declare no 'python_min' in context at the conda-forge floor: pinning supplies it."
                 ),
                 confidence=0.9,
             ))
@@ -539,7 +531,7 @@ def analyze_selectors(data: Dict, recipe_path: Path | None = None) -> List[Optim
             if not has_python_min_host:
                 missing.append("host (python ${{ python_min }}.*)")
             if not has_python_version_test and not has_cfep25_justification:
-                missing.append("tests python block (python_version: ${{ python_min }}.*)")
+                missing.append('tests python block (python_version: ${{ python_min }}.* and "*")')
             if missing:
                 suggestions.append(OptimizationSuggestion(
                     code="SEL-002",
@@ -548,11 +540,18 @@ def analyze_selectors(data: Dict, recipe_path: Path | None = None) -> List[Optim
                         f"missing from {', '.join(missing)}."
                     ),
                     suggestion=(
-                        "Full CFEP-25 triad: "
-                        "(1) context: python_min: '3.10', "
-                        "(2) host: python ${{ python_min }}.*, "
-                        "(3) run: python >=${{ python_min }}, "
-                        "(4) tests python block: python_version: ${{ python_min }}.*"
+                        "Write the full CFEP-25 triad, and set context.python_min only for "
+                        "a floor above conda-forge's:\n"
+                        "requirements:\n"
+                        "  host:\n"
+                        "    - python ${{ python_min }}.*\n"
+                        "  run:\n"
+                        "    - python >=${{ python_min }}\n"
+                        "tests:\n"
+                        "  - python:\n"
+                        "      python_version:\n"
+                        "        - ${{ python_min }}.*\n"
+                        '        - "*"'
                     ),
                     confidence=0.75,
                 ))
@@ -668,13 +667,9 @@ def analyze_source_security(data: Dict) -> List[OptimizationSuggestion]:
     if sources is None:
         return suggestions
 
-    sources_list: list = [sources] if isinstance(sources, dict) else (
-        sources if isinstance(sources, list) else []
-    )
+    sources_list = list(flatten_sources(sources))
 
     for i, src in enumerate(sources_list):
-        if not isinstance(src, dict):
-            continue
         if not src.get("url"):
             continue  # git or local path sources don't require sha256
         sha256 = str(src.get("sha256", "")).strip()
@@ -727,7 +722,7 @@ def analyze_noarch_python_test_matrix(data: Dict) -> List[OptimizationSuggestion
     """TEST-002: noarch:python tests should run against both python_min and "*".
 
     A noarch:python package builds once but is dispatched across the entire
-    Python build matrix (3.10 -> 3.14 today). A test that pins ``python_version``
+    Python build matrix. A test that pins ``python_version``
     to ``${{ python_min }}.*`` only exercises the floor — Python-version-specific
     breakage at the top of the matrix (removed stdlib modules in 3.13/3.14, dict
     ordering, pkg_resources deprecation, etc.) sails through review and surfaces
@@ -766,8 +761,8 @@ def analyze_noarch_python_test_matrix(data: Dict) -> List[OptimizationSuggestion
 
         py_ver = python_block["python_version"]
         if isinstance(py_ver, list):
-            has_star = any(str(v).strip() == "*" for v in py_ver)
-            if has_star:
+            # "*" or conda-forge's own capped form (`${{ python_check_max }}.*`).
+            if any(str(v).strip() == "*" or "python_check_max" in str(v) for v in py_ver):
                 continue
             issue = "list form is missing the \"*\" entry"
         elif isinstance(py_ver, str):

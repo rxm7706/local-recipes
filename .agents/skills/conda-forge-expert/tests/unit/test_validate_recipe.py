@@ -1,6 +1,9 @@
 """Unit tests for validate_recipe.py."""
 from __future__ import annotations
 
+import subprocess
+from pathlib import Path
+
 import pytest
 
 
@@ -186,3 +189,110 @@ class TestValidateRecipeBadKeys:
         errors = mod._find_bad_keys(tree)
         assert any("Non-string mapping key True" in e for e in errors)
         assert any("Non-string mapping key None" in e for e in errors)
+
+
+class TestV1SourceAndTestChecks:
+    """The validator's own checks, with the external lint pass turned off."""
+
+    _HEAD = (
+        "schema_version: 1\n"
+        "context:\n  version: 1.0.0\n"
+    )
+    _ABOUT = (
+        "about:\n  license: MIT\n  license_file: LICENSE\n  summary: A demo package\n"
+        "extra:\n  recipe-maintainers:\n    - someone\n"
+    )
+
+    def _validate(self, load_module, monkeypatch, tmp_path, body):
+        mod = load_module("validate_recipe.py")
+        monkeypatch.setattr(mod, "run_external_lint", lambda path: ([], [], False))
+        recipe = tmp_path / "recipe.yaml"
+        recipe.write_text(self._HEAD + body + self._ABOUT, encoding="utf-8")
+        return mod.validate_recipe_yaml(recipe)
+
+    def test_sha1_is_not_a_recipe_yaml_checksum(self, load_module, monkeypatch, tmp_path):
+        """rattler-build refuses the key: `unknown field 'sha1'`."""
+        result = self._validate(
+            load_module, monkeypatch, tmp_path,
+            "package:\n  name: demo\n  version: 1.0.0\n"
+            "source:\n  url: https://example.com/d.tar.gz\n  sha1: abc\n"
+            "tests:\n  - script: [demo]\n",
+        )
+        assert any("sha1 is not a recipe.yaml key" in e for e in result.errors)
+        assert any("Missing checksum" in e for e in result.errors)
+
+    def test_a_conditional_source_needs_a_checksum(self, load_module, monkeypatch, tmp_path):
+        result = self._validate(
+            load_module, monkeypatch, tmp_path,
+            "package:\n  name: demo\n  version: 1.0.0\n"
+            "source:\n"
+            "  - if: win\n    then:\n      - url: https://example.com/w.zip\n"
+            "    else:\n      url: https://example.com/u.tar.gz\n"
+            "tests:\n  - script: [demo]\n",
+        )
+        assert sum("Missing checksum" in e for e in result.errors) == 2
+
+    def test_per_output_tests_are_tests(self, load_module, monkeypatch, tmp_path):
+        result = self._validate(
+            load_module, monkeypatch, tmp_path,
+            "recipe:\n  name: demo\n  version: 1.0.0\n"
+            "outputs:\n"
+            "  - package:\n      name: demo-lib\n    tests:\n      - script: [demo]\n",
+        )
+        assert not any("No tests section" in w for w in result.warnings)
+        assert "1 test(s) defined" in result.info
+
+    def test_no_tests_anywhere_still_warns(self, load_module, monkeypatch, tmp_path):
+        result = self._validate(
+            load_module, monkeypatch, tmp_path,
+            "recipe:\n  name: demo\n  version: 1.0.0\n"
+            "outputs:\n  - package:\n      name: demo-lib\n",
+        )
+        assert any("No tests section" in w for w in result.warnings)
+
+
+class TestExternalLintOfADualFormatFolder:
+    """conda-smithy stops at "contains both `meta.yaml` and `recipe.yaml`" and reports nothing else."""
+
+    @pytest.mark.parametrize(
+        ("linted", "other"), [("recipe.yaml", "meta.yaml"), ("meta.yaml", "recipe.yaml")]
+    )
+    def test_the_other_format_is_not_in_the_linted_folder(
+        self, load_module, monkeypatch, tmp_path, linted, other
+    ):
+        mod = load_module("validate_recipe.py")
+        folder = tmp_path / "demo"
+        folder.mkdir()
+        for name in (linted, other, "build.sh"):
+            (folder / name).write_text("x: 1\n", encoding="utf-8")
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            lint_dir = Path(cmd[-1])
+            seen["name"] = lint_dir.name
+            seen["files"] = sorted(p.name for p in lint_dir.iterdir())
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        monkeypatch.setenv(mod.SMITHY_SPEC_ENV, "conda-smithy==0")
+        monkeypatch.setattr(mod.shutil, "which", lambda name: "/bin/pixi")
+        monkeypatch.setattr(mod.subprocess, "run", fake_run)
+        assert mod.run_external_lint(folder / linted) == ([], [], True)
+        assert seen == {"name": "demo", "files": sorted([linted, "build.sh"])}
+        assert sorted(p.name for p in folder.iterdir()) == sorted([linted, other, "build.sh"])
+
+    def test_a_single_format_folder_is_linted_in_place(self, load_module, monkeypatch, tmp_path):
+        mod = load_module("validate_recipe.py")
+        folder = tmp_path / "demo"
+        folder.mkdir()
+        (folder / "recipe.yaml").write_text("x: 1\n", encoding="utf-8")
+        seen = []
+
+        def fake_run(cmd, **kwargs):
+            seen.append(cmd[-1])
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        monkeypatch.setenv(mod.SMITHY_SPEC_ENV, "conda-smithy==0")
+        monkeypatch.setattr(mod.shutil, "which", lambda name: "/bin/pixi")
+        monkeypatch.setattr(mod.subprocess, "run", fake_run)
+        mod.run_external_lint(folder / "recipe.yaml")
+        assert seen == [str(folder)]

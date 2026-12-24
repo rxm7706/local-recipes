@@ -87,10 +87,10 @@ else
 fi
 RECIPE_CBC="${RECIPE_DIR}/conda_build_config.yaml"
 
-# Honor the recipe's own conda_build_config.yaml when present. Passing explicit
-# --variant-config flags disables rattler-build's auto-discovery, so without
-# this line keys like c_stdlib_version / MACOSX_SDK_VERSION / channel_sources
-# from the recipe would be silently dropped (see the getdaft rust_dev case).
+# Pass the recipe's own conda_build_config.yaml last. rattler-build loads it
+# without this line too, but ranks it below every --variant-config, so the
+# pinning would override its c_stdlib_version / MACOSX_SDK_VERSION /
+# channel_sources (see the getdaft rust_dev case).
 if [[ -f "${RECIPE_CBC}" ]]; then
   CMD+=(--variant-config "${RECIPE_CBC}")
   echo "→ recipe-level variant config: ${RECIPE_CBC}" >&2

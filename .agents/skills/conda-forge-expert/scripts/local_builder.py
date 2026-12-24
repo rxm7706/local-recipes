@@ -10,10 +10,10 @@ build + test.
 
 Pattern source — the user's working invocations:
     rattler-build build -r <recipe> -c conda-forge
-    rattler-build build -r <recipe> -c conda-forge --target-platform linux-aarch64 --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform osx-64    --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform osx-arm64 --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform win-64    --no-test --allow-symlinks-on-windows
+    rattler-build build -r <recipe> -c conda-forge --target-platform linux-aarch64 --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform osx-64    --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform osx-arm64 --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform win-64    --test skip --allow-symlinks-on-windows
 
 Usage:
     python local_builder.py recipes/<name>                     # native linux-64
@@ -41,7 +41,7 @@ from typing import Any
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
-from _paths import rattler_no_config_args  # noqa: E402
+from _paths import get_pinning_config, rattler_no_config_args  # noqa: E402
 
 try:
     import yaml
@@ -315,14 +315,15 @@ def _build_command(
 ) -> list[str]:
     """Construct the rattler-build invocation for this platform.
 
-    ``--no-test`` is added for cross-platform targets (the produced
+    ``--test skip`` is added for cross-platform targets (the produced
     binaries can't run on the host).
     ``--allow-symlinks-on-windows`` is added for win-64 cross-builds —
     rattler-build needs it to materialise packages that use symlinks
     when targeting a filesystem that doesn't natively support them.
-    ``-m <variant.yaml>`` is added when a per-platform variant config is
-    available — required for any recipe that uses the ``stdlib('c')`` /
-    ``compiler('c')`` macros.
+    ``-m <variant.yaml>`` is added for each variant file there is: the
+    per-platform one (the ``stdlib('c')`` / ``compiler('c')`` macros need
+    it), the conda-forge pinning (``python_min`` and the compiler versions)
+    and the recipe's own ``conda_build_config.yaml``.
     """
     cmd = [
         "rattler-build", "build",
@@ -332,24 +333,33 @@ def _build_command(
     if variant_config is None:
         variant_config = _resolve_variant_config(target_platform)
 
-    # When the variant config provides ``channel_sources:`` (the project's
-    # ``.ci_support/*.yaml`` files all do), passing ``-c`` again would
-    # duplicate channel input and rattler-build refuses with
+    # Later files win: the platform file, then the pinning, then the recipe's
+    # own conda_build_config.yaml (the order native-build.sh uses).
+    variant_files = [
+        path
+        for path in (
+            variant_config,
+            get_pinning_config(),
+            recipe_path.parent / "conda_build_config.yaml",
+        )
+        if path is not None and path.is_file()
+    ]
+
+    # When a variant file provides ``channel_sources:`` (the project's
+    # ``.ci_support/*.yaml`` files and the pinning all do), passing ``-c``
+    # again would duplicate channel input and rattler-build refuses with
     # ``channel_sources and channels cannot both be set``. Skip the
     # ``-c`` flags in that case.
-    skip_channel_cli = (
-        variant_config is not None and _variant_has_channel_sources(variant_config)
-    )
-    if not skip_channel_cli:
+    if not any(_variant_has_channel_sources(path) for path in variant_files):
         for ch in channels:
             cmd += ["-c", ch]
 
     cmd += ["--target-platform", target_platform]
-    if variant_config is not None:
-        cmd += ["-m", str(variant_config)]
+    for path in variant_files:
+        cmd += ["-m", str(path)]
 
     if not is_native:
-        cmd.append("--no-test")
+        cmd += ["--test", "skip"]
         # rattler-build's default --env-isolation=strict scrubs the env,
         # which strips SDKROOT and the CONDA_OVERRIDE_* vars that cross-
         # builds rely on. ``conda-build`` mode forwards a small allow-list
@@ -408,6 +418,23 @@ def build_one_platform(
         is_native=is_native, channels=channels, output_dir=output_dir,
     )
 
+    if (
+        target_platform == "win-64"
+        and platform.system() != "Windows"
+        and (recipe_path.parent / "build.bat").is_file()
+        and not (recipe_path.parent / "build.sh").is_file()
+        and not re.search(r"(?m)^\s+script:", recipe_path.read_text(encoding="utf-8"))
+    ):
+        return {
+            "platform": target_platform,
+            "success": False,
+            "error": (
+                "the recipe has only build.bat, and on a Unix host rattler-build never runs it: "
+                "the package would be empty. Add a build.sh that handles win-64, or build on Windows."
+            ),
+            "command": cmd,
+        }
+
     if dry_run:
         return {
             "platform": target_platform,
@@ -431,6 +458,8 @@ def build_one_platform(
     #  * CONDA_OVERRIDE_OSX — supplies the ``__osx`` virtual-package version
     #    so recipes with ``c_stdlib_version: 11.0`` solve correctly on Linux
     #  * CONDA_OVERRIDE_GLIBC — same idea for linux-aarch64 cross-builds
+    #  * RATTLER_BUILD_BUILTIN_CODESIGN — off a Mac there is no ``codesign``
+    #    for rattler-build to re-sign relinked binaries with
     #
     # Existing user-set values take precedence (we never overwrite).
     env = os.environ.copy()
@@ -449,6 +478,8 @@ def build_one_platform(
                 env.setdefault("SDKROOT", str(sdk_subdir))
         env.setdefault("CONDA_OVERRIDE_OSX", DEFAULT_OSX_SDK_VERSION)
         env.setdefault("MACOSX_DEPLOYMENT_TARGET", DEFAULT_OSX_SDK_VERSION)
+        if platform.system() != "Darwin":
+            env.setdefault("RATTLER_BUILD_BUILTIN_CODESIGN", "1")
         # Prepend the cross-shim dir so rattler-build's post-build
         # relink step finds an ``install_name_tool`` to call. The shim
         # re-dispatches to ``<triple>-install_name_tool`` from
@@ -574,21 +605,21 @@ def diagnose_environment(
             note = "native — full build + test"
         elif plat == "win-64":
             note = (
-                "cross-build with --no-test --allow-symlinks-on-windows; "
+                "cross-build with --test skip --allow-symlinks-on-windows; "
                 "MSVC-required packages may fail (use GitHub Actions for "
                 "those)"
             )
         elif plat in ("osx-64", "osx-arm64"):
             if detected_sdk:
-                note = f"cross-build with --no-test (SDK at {detected_sdk} ✓)"
+                note = f"cross-build with --test skip (SDK at {detected_sdk} ✓)"
             else:
                 note = (
-                    "cross-build with --no-test (NO macOS SDK found — run "
-                    "`pixi run build-local-setup-sdk --accept-apple-sdk-license` "
+                    "cross-build with --test skip (NO macOS SDK found — run "
+                    "`pixi run -e cfe build-local-setup-sdk --accept-apple-sdk-license` "
                     "to download MacOSX SDK to <repo>/SDKs/)"
                 )
         else:
-            note = "cross-build with --no-test"
+            note = "cross-build with --test skip"
         findings["platform_support"][plat] = note
     return findings
 

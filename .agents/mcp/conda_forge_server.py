@@ -32,7 +32,7 @@ from _path_guard import (  # noqa: E402
 
 # The one resolver of the data directory (.claude/data/conda-forge-expert, which did not move with this server from
 # .claude/tools/ to .agents/mcp/): never count parents from this file for it.
-from _paths import data_dir_or_cwd  # noqa: E402
+from _paths import data_dir_or_cwd, rattler_no_config_args  # noqa: E402
 VALIDATE_SCRIPT = SCRIPTS_DIR / "validate_recipe.py"
 CHECKER_SCRIPT = SCRIPTS_DIR / "dependency-checker.py"
 GENERATOR_SCRIPT = SCRIPTS_DIR / "recipe-generator.py"
@@ -728,7 +728,7 @@ def generate_recipe_from_pypi(package_name: str, version: str | None = None) -> 
     conda-forge conventions that grayskull does not emit. Currently (v8.12.0):
 
     - ``tests[].python.python_version`` is rewritten from the single-value form
-      to the canonical two-entry list form ``[${{ python_min }}.*, "*"]`` with
+      to the canonical two-entry list, ``${{ python_min }}.*`` and ``"*"``, with
       list items indented 2 spaces deeper than the parent key (FMT-001).
       Per ocefpaf, staged-recipes#32857 r3039190932.
     - The ``# yaml-language-server: $schema=...`` directive is prepended so
@@ -987,7 +987,13 @@ async def trigger_build(
         ]
         if pinning_overlay.exists():
             cmd.extend(["--variant-config", str(pinning_overlay)])
+        # The recipe's own file goes last: rattler-build finds it by itself but
+        # ranks it below every --variant-config, so the pinning would win.
+        recipe_cbc = recipe_path.parent / "conda_build_config.yaml"
+        if recipe_cbc.is_file():
+            cmd.extend(["--variant-config", str(recipe_cbc)])
         cmd.extend(["--output-dir", str(repo_root / "build_artifacts" / config)])
+        cmd.extend(rattler_no_config_args())
 
         _active_build = subprocess.Popen(cmd, cwd=str(repo_root))
         invocation_label = f"native rattler-build (config={config}, recipe={recipe_path.parent.name})"
@@ -1163,9 +1169,9 @@ def get_conda_name(pypi_name: str) -> str:
 def analyze_build_failure(error_log: str, first_only: bool = False) -> str:
     """Analyze a build failure log and return structured fix suggestions.
 
-    Scans the log against 41 known error patterns across 13 categories:
-    COMPILER, BUILD_TOOLS, LINKER, PYTHON, RATTLER_SCHEMA, RUST, NODE, SOURCE, SYSTEM,
-    TEST_FAILURE, ENV_ISOLATION, MSVC, MACOS_SDK.
+    Scans the log against the known error patterns of failure_analyzer.py, by category:
+    COMPILER, BUILD_TOOLS, BUILD_SCRIPT, LINKER, PACKAGING, MISSING_DEPENDENCY, PYTHON,
+    RATTLER_SCHEMA, RUST, NODE, SOURCE, SYSTEM, TEST_FAILURE, ENV_ISOLATION, MSVC, MACOS_SDK.
 
     Returns all matches ordered by first appearance in the log. The top-level
     'error_class', 'diagnosis', 'matched_text', and 'suggestion' fields always
@@ -1192,11 +1198,11 @@ def optimize_recipe(recipe_path: str) -> str:
 
     Check codes:
       DEP-001  Dev dependency (pytest, ruff, etc.) found in run requirements.
-      DEP-002  noarch:python recipe with Python upper-bound in run instead of run_constrained.
+      DEP-002  noarch:python recipe with Python upper-bound in run instead of run_constraints.
       PIN-001  Exact-version (==) pin in run requirements — blocks security updates.
       ABT-001  Missing license_file in about section.
-      ABT-002  v0/meta.yaml about-field names (dev_url/doc_url/home/license_family) used in v1
-               recipe — rattler-build silently ignores them; suggests v1 names.
+      ABT-002  v0/meta.yaml about-field names (dev_url/doc_url/home) used in v1
+               recipe — rattler-build refuses the recipe; suggests v1 names.
       SCRIPT-001  'sudo' used in build.sh — builds must not require root.
       SCRIPT-002  'pip install --upgrade' in build.sh — breaks reproducibility.
       SEL-001  Recipe restricted to one platform; redundant if/then conditions may be removable.

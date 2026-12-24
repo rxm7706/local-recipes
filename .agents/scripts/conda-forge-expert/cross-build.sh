@@ -25,9 +25,9 @@
 #      it to the plain name rattler-build's Mach-O relinker searches for.
 #      The mutation happens in a temp recipe copy; your source recipe is
 #      not touched.
-#   4. For win-64 cross builds: overrides `build.script` in recipe.yaml
-#      to force rattler-build to use build.sh (cmd.exe can't run on a
-#      unix host). The recipe's build.sh MUST handle `target_platform ==
+#   4. For win-64 cross builds: requires a build.sh. rattler-build picks
+#      the script by the build host, so on a Unix host it runs build.sh
+#      and never build.bat. The recipe's build.sh MUST handle `target_platform ==
 #      "win-64"` itself — typically by writing to `${PREFIX}/Library/bin`
 #      and adding `.exe` suffixes. This wrapper can't auto-translate
 #      build.bat; if the recipe ships only build.bat, the wrapper errors.
@@ -66,7 +66,7 @@ fi
 
 # Map target-platform → .ci_support config name + CONDA_OVERRIDE_* + cross-tool arch
 NEEDS_MACH_O_SHIM=0
-NEEDS_WIN_SCRIPT_OVERRIDE=0
+NEEDS_BUILD_SH=0
 CROSS_TOOLS_ARCH=""
 CONDA_OVERRIDE_KEY=""
 CONDA_OVERRIDE_DEFAULT=""
@@ -98,7 +98,7 @@ case "${TARGET_PLATFORM}" in
     ;;
   win-64)
     CONFIG=win64
-    NEEDS_WIN_SCRIPT_OVERRIDE=1
+    NEEDS_BUILD_SH=1
     ;;
   *)
     echo "Unsupported target-platform: ${TARGET_PLATFORM}" >&2
@@ -195,7 +195,7 @@ SHIM
   fi
 fi
 
-if [[ "${NEEDS_WIN_SCRIPT_OVERRIDE}" == "1" ]]; then
+if [[ "${NEEDS_BUILD_SH}" == "1" ]]; then
   if [[ ! -f "${WORK}/build.sh" ]]; then
     echo "Error: win-64 cross-build requires a target_platform-aware build.sh in the recipe." >&2
     echo "       The recipe at ${RECIPE_DIR} ships only build.bat which cannot run on a unix host." >&2
@@ -203,27 +203,11 @@ if [[ "${NEEDS_WIN_SCRIPT_OVERRIDE}" == "1" ]]; then
     echo "       \${PREFIX}/Library/bin and append .exe suffixes) and try again." >&2
     exit 1
   fi
-  # Force rattler-build to use build.sh even on win target. Without this it
-  # auto-picks build.bat on `target_platform: win-*` and cmd.exe is absent.
-  python3 - "${WORK}/recipe.yaml" <<'PY'
-import re, sys
-path = sys.argv[1]
-text = open(path).read()
-if re.search(r"(?m)^build:\n(?:[ \t]+.*\n)*?[ \t]+script:", text):
-    print("→ build.script already set; leaving it alone", file=sys.stderr)
-    sys.exit(0)
-new = re.sub(
-    r"(?m)^(build:\n  number:[^\n]*\n)",
-    r"\1  script: bash ./build.sh\n",
-    text,
-    count=1,
-)
-if new == text:
-    print("WARN: could not patch build: block to override build.script", file=sys.stderr)
-    sys.exit(0)
-open(path, "w").write(new)
-print("→ overrode build.script -> bash ./build.sh (win-64 cross)", file=sys.stderr)
-PY
+fi
+
+# Off a Mac there is no `codesign` for rattler-build to re-sign relinked binaries with.
+if [[ "${NEEDS_MACH_O_SHIM}" == "1" && "$(uname -s)" != "Darwin" ]]; then
+  export RATTLER_BUILD_BUILTIN_CODESIGN="${RATTLER_BUILD_BUILTIN_CODESIGN:-1}"
 fi
 
 # Apply CONDA_OVERRIDE_* so host virtual-package solve succeeds on a cross host

@@ -4,10 +4,10 @@
 # (e.g. `arm64-apple-darwin20.0.0-install_name_tool`).
 #
 # Why this exists:
-#   When rattler-build runs the post-build relink step on a Linux host
-#   targeting osx-*, it shells out to `install_name_tool` by its plain
-#   name. The cross-toolchain only ships the prefixed binary, so the
-#   lookup fails:
+#   rattler-build relinks Mach-O itself and calls `install_name_tool`, by
+#   its plain name, only if that fails. On a Linux host targeting osx-*
+#   the cross-toolchain only ships the prefixed binary, so the lookup
+#   fails:
 #     "failed to find `install_name_tool` (cannot find binary path)"
 #
 #   Worse: rattler-build's relink subprocess inherits no build-context

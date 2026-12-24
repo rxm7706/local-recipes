@@ -1,0 +1,42 @@
+"""`gen_yml_reference.py` reads the shape the recipe-format schema has today."""
+from __future__ import annotations
+
+import pytest
+
+# The recipe schema keeps its top-level keys in two branches: a single-output and a
+# multi-output recipe. A plain `properties` table is conda-forge.yml's shape.
+_RECIPE_SCHEMA = {
+    "oneOf": [{"$ref": "#/$defs/ComplexRecipe"}, {"$ref": "#/$defs/SimpleRecipe"}],
+    "$defs": {
+        "SimpleRecipe": {"properties": {"package": {"type": "object"}, "build": {"type": "object"}}},
+        "ComplexRecipe": {"properties": {"outputs": {"type": "array"}, "build": {"type": "object"}}},
+    },
+}
+
+
+@pytest.fixture
+def generator(load_module):
+    return load_module("gen_yml_reference.py")
+
+
+def test_the_keys_of_every_branch_are_top_level_keys(generator):
+    keys = [name for name, _ in generator.collect_top_level_keys(_RECIPE_SCHEMA)]
+
+    assert keys == ["build", "outputs", "package"]
+    doc = generator.render_doc("recipe", _RECIPE_SCHEMA)
+    assert "## Top-level keys (3)" in doc
+    assert "### `outputs`" in doc
+
+
+def test_a_schema_with_plain_properties_reads_as_before(generator):
+    schema = {"properties": {"provider": {"type": "object"}, "bot": {"type": "object"}}}
+
+    assert [name for name, _ in generator.collect_top_level_keys(schema)] == ["bot", "provider"]
+
+
+def test_the_recipe_reference_names_the_default_the_schema_has_wrong(generator):
+    """The schema says `error`; rattler-build's default is `ignore`."""
+    doc = generator.render_doc("recipe", _RECIPE_SCHEMA)
+
+    assert "`overlinking_behavior`" in doc
+    assert "`ignore`" in doc

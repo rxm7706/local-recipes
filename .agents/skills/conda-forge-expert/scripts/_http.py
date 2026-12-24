@@ -708,31 +708,80 @@ def _merge_pixi_layer(merged: dict, layer: dict) -> None:
             merged[key] = value
 
 
+# The spellings pixi reads as true in a boolean env var.
+_PIXI_TRUE: frozenset[str] = frozenset({"y", "yes", "t", "true", "on", "1"})
+
+
+def _pixi_config_layers(root: Path, platform: str = sys.platform) -> list[tuple[Path, bool]]:
+    """`(path, shared)` for each config file pixi reads, lowest priority first.
+
+    pixi 0.87.0, `config_search_locations` in `crates/pixi_config/src/lib.rs`;
+    the Linux files were traced on the binary, the macOS and Windows ones read
+    from that source. `shared` marks a `rattler` file, which pixi shares with
+    rattler-build and where it honours only the keys both know.
+    `PIXI_NO_CONFIG` leaves the project file; `PIXI_CONFIG_FILE` stands for
+    every system and user file.
+
+    One deliberate difference: an empty `PIXI_HOME` makes pixi read
+    `./config.toml`. No file is read for it here, so a checkout cannot add a
+    host to the JFrog allowlist (see `_configured_enterprise_hosts`).
+    """
+    project = (root / ".pixi" / "config.toml", False)
+    if os.environ.get("PIXI_NO_CONFIG", "").lower() in _PIXI_TRUE:
+        return [project]
+    only = os.environ.get("PIXI_CONFIG_FILE")
+    if only:
+        return [(Path(only), False), project]
+
+    home = Path.home()
+    xdg = os.environ.get("XDG_CONFIG_HOME", "")
+    if platform == "darwin":
+        folders = [home / "Library" / "Application Support"]
+        if xdg:
+            folders.insert(0, Path(xdg))
+    elif platform == "win32":
+        folders = [Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming")]
+    else:  # an empty or relative XDG_CONFIG_HOME is ignored
+        folders = [Path(xdg) if os.path.isabs(xdg) else home / ".config"]
+    shared = [folder / "rattler" / "config.toml" for folder in folders]
+    own = [folder / "pixi" / "config.toml" for folder in folders]
+    if os.environ.get("RATTLER_HOME"):
+        shared.append(Path(os.environ["RATTLER_HOME"]) / "config.toml")
+    pixi_home = os.environ.get("PIXI_HOME")
+    if pixi_home is None:
+        own.append(home / ".pixi" / "config.toml")
+    elif pixi_home:
+        own.append(Path(pixi_home) / "config.toml")
+
+    return [
+        (_PIXI_SYSTEM_CONFIG.parent.parent / "rattler" / "config.toml", True),
+        (_PIXI_SYSTEM_CONFIG, False),
+        *((path, True) for path in shared if path not in own),
+        *((path, False) for path in own),
+        project,
+    ]
+
+
 def read_pixi_config() -> dict:
     """Read pixi config — every layer that exists, merged the way pixi merges.
 
-    Layers, lowest priority first: system `/etc/pixi/config.toml`
-    (`C:\\ProgramData\\pixi\\config.toml` on Windows), user
-    `~/.pixi/config.toml`, project `<repo>/.pixi/config.toml` (the repository
-    root, or the working directory when that root cannot be found). A later layer wins per key, as `pixi config list`
-    reports its own merged view (probed on pixi 0.84.2):
+    Layers, lowest priority first: `_pixi_config_layers`. The project layer is
+    `<repo>/.pixi/config.toml` (the repository root, or the working directory
+    when that root cannot be found). For the keys the scripts read, as
+    `pixi config list` reports its own merged view (0.87.0):
 
-    * a top-level key — a scalar, a list such as `default-channels`, or any
-      table not named below — takes the latest layer's value whole;
+    * a non-empty `default-channels` replaces the lower list whole; an empty
+      one is unset, and `default_channels` is another spelling of the key;
     * `mirrors` is a union over its source-URL keys; a source named in two
       layers takes the later layer's target list whole;
     * `pypi-config` merges per key (`index-url`: the latest layer that sets
       one), except `extra-index-urls`, which concatenates, earlier layer
-      first.
+      first. pixi drops the table from a shared `rattler` file.
 
     Merging rather than "first file found" is load-bearing in this
     repository: it tracks a project `.pixi/config.toml` holding one unrelated
     key, so stopping at the first file hid every mirror an operator set in
     `~/.pixi/config.toml` from the resolvers and from the JFrog host gate.
-
-    Only these three paths are read; pixi's further user-level locations
-    (`$PIXI_HOME`, `$XDG_CONFIG_HOME/pixi`, the platform config directory)
-    are not.
 
     Silent-on-error: a malformed layer is logged and skipped, the other
     layers still apply, and with nothing readable we return {} and let the
@@ -748,13 +797,8 @@ def read_pixi_config() -> dict:
         root = get_repo_root() or Path.cwd()
     except ImportError:
         root = Path.cwd()
-    layers = [
-        _PIXI_SYSTEM_CONFIG,
-        Path.home() / ".pixi" / "config.toml",
-        root / ".pixi" / "config.toml",
-    ]
     merged: dict = {}
-    for p in layers:
+    for p, shared in _pixi_config_layers(root):
         try:
             if not p.is_file():
                 continue
@@ -763,6 +807,13 @@ def read_pixi_config() -> dict:
         except Exception as e:
             _log(f"_http: skipping malformed pixi config at {p}: {e}")
             continue
+        if shared:
+            layer.pop("pypi-config", None)
+        alias = layer.pop("default_channels", None)
+        if alias is not None:
+            layer.setdefault("default-channels", alias)
+        if layer.get("default-channels") == []:
+            del layer["default-channels"]
         _merge_pixi_layer(merged, layer)
     return merged
 
@@ -781,13 +832,38 @@ def _dedup_strip(urls: Iterable[str | None]) -> list[str]:
     return out
 
 
+def _mirrored_urls(mirrors: dict, url: str) -> list[str]:
+    """Where pixi sends a request for `url`: the targets of the longest `mirrors`
+    key that is a folder of it, each with the rest of the path appended.
+
+    `oci://` and `s3://` targets are left out: urllib cannot fetch them.
+    """
+    wanted = url.rstrip("/") + "/"
+    folders = {
+        key.rstrip("/") + "/": targets
+        for key, targets in mirrors.items()
+        if isinstance(key, str) and isinstance(targets, list)
+    }
+    matching = [folder for folder in folders if wanted.startswith(folder)]
+    if not matching:
+        return []
+    folder = max(matching, key=len)
+    return [
+        f"{target.rstrip('/')}/{wanted[len(folder):]}"
+        for target in folders[folder]
+        if isinstance(target, str) and not target.startswith(("oci://", "s3://"))
+    ]
+
+
 def resolve_conda_forge_urls(config: dict | None = None) -> list[str]:
     """Ordered chain for the conda-forge channel.
 
     Priority:
       1. CONDA_FORGE_BASE_URL env var
-      2. Pixi `mirrors["https://conda.anaconda.org/conda-forge"][*]`
-      3. Pixi `default-channels` entries containing "conda-forge"
+      2. Pixi `mirrors` of https://conda.anaconda.org/conda-forge, or of a
+         folder above it such as the whole host
+      3. Pixi `default-channels` entries containing "conda-forge" that are URLs
+         (a bare channel name is not)
       4. https://repo.prefix.dev/conda-forge      (public CDN mirror)
       5. https://conda.anaconda.org/conda-forge   (last resort)
 
@@ -799,18 +875,12 @@ def resolve_conda_forge_urls(config: dict | None = None) -> list[str]:
 
     mirrors = cfg.get("mirrors") if isinstance(cfg, dict) else None
     if isinstance(mirrors, dict):
-        for src, targets in mirrors.items():
-            if not isinstance(src, str) or not isinstance(targets, list):
-                continue
-            if src.rstrip("/").endswith("conda.anaconda.org/conda-forge"):
-                for t in targets:
-                    if isinstance(t, str):
-                        candidates.append(t)
+        candidates.extend(_mirrored_urls(mirrors, "https://conda.anaconda.org/conda-forge"))
 
     chans = cfg.get("default-channels") if isinstance(cfg, dict) else None
     if isinstance(chans, list):
         for c in chans:
-            if isinstance(c, str) and "conda-forge" in c:
+            if isinstance(c, str) and "://" in c and "conda-forge" in c:
                 candidates.append(c)
 
     candidates.extend(_DEFAULT_CONDA_FORGE_FALLBACKS)

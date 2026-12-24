@@ -53,6 +53,14 @@ about:
 """
 
 
+def _skips_tests(cmd: list[str]) -> bool:
+    return "--no-test" not in cmd and cmd[cmd.index("--test") + 1] == "skip"
+
+
+def _variant_files(cmd: list[str]) -> list[str]:
+    return [cmd[i + 1] for i, arg in enumerate(cmd) if arg == "-m"]
+
+
 class TestLocalBuilder:
     def test_help(self, script_runner):
         rc, out, _ = script_runner("local_builder.py", "--help")
@@ -80,7 +88,7 @@ class TestLocalBuilder:
         assert native in mod.ALL_PLATFORMS
 
     def test_build_command_native_linux64(self, load_module, tmp_path):
-        """Native linux-64 build runs WITH tests (no --no-test)."""
+        """Native linux-64 build runs WITH tests (no `--test skip`)."""
         mod = load_module("local_builder.py")
         recipe = tmp_path / "recipe.yaml"
         recipe.write_text(COMPILED_RECIPE_YAML)
@@ -93,18 +101,18 @@ class TestLocalBuilder:
         # variant config's channel_sources field. The project's
         # .ci_support/linux64.yaml has channel_sources, so -m wins.
         assert ("-c" in cmd and "conda-forge" in cmd) or "-m" in cmd
-        # Native → no --no-test, no --env-isolation override
-        assert "--no-test" not in cmd
+        # Native → no `--test skip`, no --env-isolation override
+        assert "--test" not in cmd
         assert "--env-isolation" not in cmd
 
     def test_build_command_cross_aarch64(self, load_module, tmp_path):
-        """linux-aarch64 cross-build adds --no-test."""
+        """linux-aarch64 cross-build adds `--test skip` (`--no-test` is deprecated)."""
         mod = load_module("local_builder.py")
         recipe = tmp_path / "recipe.yaml"
         recipe.write_text(COMPILED_RECIPE_YAML)
         cmd = mod._build_command(recipe, "linux-aarch64", is_native=False)
         assert "--target-platform" in cmd and "linux-aarch64" in cmd
-        assert "--no-test" in cmd
+        assert _skips_tests(cmd)
         assert "--allow-symlinks-on-windows" not in cmd
 
     def test_build_command_cross_osx_arm64(self, load_module, tmp_path):
@@ -113,7 +121,7 @@ class TestLocalBuilder:
         recipe.write_text(COMPILED_RECIPE_YAML)
         cmd = mod._build_command(recipe, "osx-arm64", is_native=False)
         assert "osx-arm64" in cmd
-        assert "--no-test" in cmd
+        assert _skips_tests(cmd)
         # osx-* should NOT have the windows symlink flag
         assert "--allow-symlinks-on-windows" not in cmd
 
@@ -126,7 +134,7 @@ class TestLocalBuilder:
         recipe.write_text(COMPILED_RECIPE_YAML)
         cmd = mod._build_command(recipe, "win-64", is_native=False)
         assert "--target-platform" in cmd and "win-64" in cmd
-        assert "--no-test" in cmd
+        assert _skips_tests(cmd)
         assert "--allow-symlinks-on-windows" in cmd
 
     def test_build_command_multiple_channels(self, load_module, tmp_path):
@@ -139,7 +147,8 @@ class TestLocalBuilder:
         recipe.write_text(COMPILED_RECIPE_YAML)
         # Mock out variant-config auto-detection to force the no-variant
         # code path (where -c flags are emitted by us).
-        with _mock.patch.object(mod, "_resolve_variant_config", return_value=None):
+        with _mock.patch.object(mod, "_resolve_variant_config", return_value=None), \
+             _mock.patch.object(mod, "get_pinning_config", return_value=tmp_path / "absent.yaml"):
             cmd = mod._build_command(
                 recipe, "linux-64", is_native=True,
                 channels=("conda-forge", "bioconda"),
@@ -178,7 +187,7 @@ class TestLocalBuilder:
         called_cmd = fake_run.call_args[0][0]
         assert "--target-platform" in called_cmd
         assert "linux-aarch64" in called_cmd
-        assert "--no-test" in called_cmd
+        assert _skips_tests(called_cmd)
 
     def test_missing_rattler_build_returns_clear_error(
         self, load_module, tmp_path,
@@ -566,3 +575,91 @@ class TestLocalBuilder:
         env = fake_run.call_args.kwargs["env"]
         # Resolved (absolute) form, matching how local_builder.py computes it
         assert env["LOCAL_BUILDER_OUTPUT_DIR"] == str(out.resolve())
+
+
+class TestVariantFiles:
+    """Later `-m` files win: the platform file, the conda-forge pinning, the recipe's own file."""
+
+    @staticmethod
+    def _setup(load_module, monkeypatch, tmp_path, platform_text="c_stdlib:\n  - sysroot\n"):
+        mod = load_module("local_builder.py")
+        platform_file = tmp_path / "platform.yaml"
+        platform_file.write_text(platform_text, encoding="utf-8")
+        pinning = tmp_path / "pinning.yaml"
+        pinning.write_text("python_min:\n  - '3.11'\n", encoding="utf-8")
+        monkeypatch.setattr(mod, "_resolve_variant_config", lambda target: platform_file)
+        monkeypatch.setattr(mod, "get_pinning_config", lambda: pinning, raising=False)
+        recipe = tmp_path / "widget" / "recipe.yaml"
+        recipe.parent.mkdir()
+        recipe.write_text(COMPILED_RECIPE_YAML, encoding="utf-8")
+        return mod, recipe, platform_file, pinning
+
+    def test_the_pinning_follows_the_platform_file(self, load_module, monkeypatch, tmp_path):
+        mod, recipe, platform_file, pinning = self._setup(load_module, monkeypatch, tmp_path)
+        cmd = mod._build_command(recipe, "linux-64", is_native=True)
+        assert _variant_files(cmd) == [str(platform_file), str(pinning)]
+
+    def test_the_recipes_own_file_comes_last(self, load_module, monkeypatch, tmp_path):
+        mod, recipe, platform_file, pinning = self._setup(load_module, monkeypatch, tmp_path)
+        own = recipe.parent / "conda_build_config.yaml"
+        own.write_text("python_min:\n  - '3.12'\n", encoding="utf-8")
+        cmd = mod._build_command(recipe, "linux-64", is_native=True)
+        assert _variant_files(cmd) == [str(platform_file), str(pinning), str(own)]
+
+    def test_channel_sources_in_any_file_leaves_the_channel_flag_out(
+        self, load_module, monkeypatch, tmp_path
+    ):
+        """rattler-build refuses both: `channel_sources and channels cannot both be set`."""
+        mod, recipe, _, pinning = self._setup(load_module, monkeypatch, tmp_path)
+        assert "-c" in mod._build_command(recipe, "linux-64", is_native=True)
+        pinning.write_text("channel_sources:\n  - conda-forge\n", encoding="utf-8")
+        assert "-c" not in mod._build_command(recipe, "linux-64", is_native=True)
+
+
+class TestCrossBuildsOnAUnixHost:
+    @staticmethod
+    def _bat_only(tmp_path, text):
+        recipe = tmp_path / "recipe.yaml"
+        recipe.write_text(text, encoding="utf-8")
+        (tmp_path / "build.bat").write_text("echo hi\n", encoding="utf-8")
+        return recipe
+
+    def test_a_recipe_with_only_build_bat_is_refused_for_win_64(
+        self, load_module, monkeypatch, tmp_path
+    ):
+        """rattler-build picks the script by the build host, so the package would be empty."""
+        mod = load_module("local_builder.py")
+        monkeypatch.setattr(mod.platform, "system", lambda: "Linux")
+        recipe = self._bat_only(
+            tmp_path, COMPILED_RECIPE_YAML.replace("  script: cargo build --release\n", "")
+        )
+        finished = mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch.object(mod.subprocess, "run", return_value=finished) as fake_run:
+            result = mod.build_one_platform(recipe, "win-64")
+        assert fake_run.call_count == 0
+        assert result["success"] is False
+        assert "build.bat" in result["error"]
+        (tmp_path / "build.sh").write_text("echo hi\n", encoding="utf-8")
+        assert mod.build_one_platform(recipe, "win-64", dry_run=True)["success"] is True
+
+    def test_a_recipe_with_its_own_script_is_not_refused(self, load_module, monkeypatch, tmp_path):
+        mod = load_module("local_builder.py")
+        monkeypatch.setattr(mod.platform, "system", lambda: "Linux")
+        recipe = self._bat_only(tmp_path, COMPILED_RECIPE_YAML)
+        assert mod.build_one_platform(recipe, "win-64", dry_run=True)["success"] is True
+
+    def test_osx_builds_off_a_mac_use_the_built_in_signer(self, load_module, monkeypatch, tmp_path):
+        """Without it rattler-build runs `codesign`, which a Linux host does not have."""
+        mod = load_module("local_builder.py")
+        monkeypatch.delenv("RATTLER_BUILD_BUILTIN_CODESIGN", raising=False)
+        recipe = tmp_path / "recipe.yaml"
+        recipe.write_text(COMPILED_RECIPE_YAML, encoding="utf-8")
+        finished = mock.Mock(returncode=0, stdout="", stderr="")
+        seen = {}
+        for system in ("Linux", "Darwin"):
+            monkeypatch.setattr(mod.platform, "system", lambda system=system: system)
+            with mock.patch.object(mod.shutil, "which", return_value="/fake/rattler-build"), \
+                 mock.patch.object(mod.subprocess, "run", return_value=finished) as fake_run:
+                mod.build_one_platform(recipe, "osx-arm64")
+            seen[system] = fake_run.call_args.kwargs["env"].get("RATTLER_BUILD_BUILTIN_CODESIGN")
+        assert seen == {"Linux": "1", "Darwin": None}

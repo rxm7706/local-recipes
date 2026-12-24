@@ -56,6 +56,9 @@ def render_source_url(url: str, context: Any) -> str:
     env = ImmutableSandboxedEnvironment(
         variable_start_string="${{", variable_end_string="}}", undefined=jinja2.StrictUndefined,
     )
+    # The filters rattler-build adds to Jinja's own.
+    env.filters["split"] = lambda value, sep=None: str(value).split(sep)
+    env.filters["version_to_buildstring"] = lambda value: "".join(str(value).split()[0].split(".")[:2])
 
     def render(text: str) -> str:
         try:
@@ -169,8 +172,12 @@ def execute_actions(recipe_path: Path, actions: List[Dict[str, Any]]) -> Dict[st
                 if not isinstance(source_block, dict) or "url" not in source_block:
                     raise ValueError(f"Invalid source block at path: {path}")
 
+                # A list holds mirrors of one file: the first stands for all.
+                first = source_block["url"]
+                if isinstance(first, list):
+                    first = first[0] if first else ""
                 # Resolve rattler-build context expressions before downloading
-                url = render_source_url(str(source_block["url"]), data.get("context", {}))
+                url = render_source_url(str(first), data.get("context", {}))
                 if "${{" in url:
                     raise ValueError(f"source url does not render from context: {url}")
 

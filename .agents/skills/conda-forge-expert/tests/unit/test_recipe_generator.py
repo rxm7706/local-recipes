@@ -401,7 +401,7 @@ class TestRecipeGenerator:
         self, load_module, tmp_path,
     ):
         """maturin/PyO3 compiled recipe → universal pre-seed + the full ARM
-        platform block (build_platform + provider + test), inspection: hint
+        platform block (build_platform + test), inspection: hint
         (the bot must not rewrite hand-tuned host pins), run_deps_from_wheel."""
         mod = load_module("recipe-generator.py")
         info = mod.PackageInfo(
@@ -414,7 +414,8 @@ class TestRecipeGenerator:
         assert "build_platform:" in cfy
         assert "linux_aarch64: linux_64" in cfy
         assert "osx_arm64: osx_64" in cfy
-        assert "provider:" in cfy
+        # conda-smithy keys `provider` by the BUILD platform, so an ARM entry is dead.
+        assert "provider:" not in cfy
         assert "test: native_and_emulated" in cfy
         assert "workflow_settings" not in cfy
         assert "error_overlinking" not in cfy
@@ -959,6 +960,138 @@ def _write_sdist(tmp_path, dist_name: str, version: str, members: dict[str, str]
             ti.size = len(data)
             tar.addfile(ti, io.BytesIO(data))
     return tar_path
+
+
+class TestNoarchPlatformGuards:
+    """A noarch recipe with an `if:` in run needs a guard per branch and `noarch_platforms` (G111)."""
+
+    @pytest.fixture(scope="class")
+    def rg(self, load_module):
+        return load_module("recipe-generator.py")
+
+    @staticmethod
+    def _generate(rg, tmp_path, platform_deps):
+        info = rg.PackageInfo(name="demo", version="1.0", license="MIT",
+                              dependencies=["click"], sys_platform_deps=platform_deps)
+        path = rg.generate_recipe_yaml(info, tmp_path)
+        run = yaml.safe_load(path.read_text(encoding="utf-8"))["requirements"]["run"]
+        branches = {item["if"]: item["then"] for item in run if isinstance(item, dict)}
+        cfy = yaml.safe_load((tmp_path / "conda-forge.yml").read_text(encoding="utf-8"))
+        return branches, cfy
+
+    def test_windows_only_deps(self, rg, tmp_path):
+        branches, cfy = self._generate(rg, tmp_path, {"win": ["colorama"]})
+        assert branches == {"unix": ["__unix"], "win": ["__win", "colorama"]}
+        assert cfy["noarch_platforms"] == ["linux_64", "win_64"]
+
+    def test_deps_that_split_the_unixes(self, rg, tmp_path):
+        branches, cfy = self._generate(
+            rg, tmp_path, {"osx": ["pyobjc-core"], "win": ["pywin32"]}
+        )
+        assert branches == {
+            "linux": ["__linux"], "osx": ["__osx", "pyobjc-core"], "win": ["__win", "pywin32"],
+        }
+        assert cfy["noarch_platforms"] == ["linux_64", "osx_64", "win_64"]
+
+    def test_a_recipe_with_no_platform_dep_carries_neither(self, rg, tmp_path):
+        branches, cfy = self._generate(rg, tmp_path, {})
+        assert branches == {}
+        assert "noarch_platforms" not in cfy
+
+
+class TestMaturinAbi3Collapse:
+    """An abi3 wheel is built once per platform and declares its Python floor."""
+
+    @pytest.fixture(scope="class")
+    def rg(self, load_module):
+        return load_module("recipe-generator.py")
+
+    @staticmethod
+    def _generate(rg, tmp_path, **kw):
+        info = rg.PackageInfo(name="demo", version="1.0", license="MIT",
+                              build_backend="maturin", dependencies=["click"], **kw)
+        return yaml.safe_load(rg.generate_recipe_yaml(info, tmp_path).read_text(encoding="utf-8"))
+
+    def test_abi3_shape(self, rg, tmp_path):
+        recipe = self._generate(rg, tmp_path, has_abi3=True)
+        assert recipe["build"]["skip"] == 'not (match(python, python_min ~ ".*") and is_abi3)'
+        assert recipe["build"]["python"]["version_independent"] == "${{ is_abi3 }}"
+        host = recipe["requirements"]["host"]
+        assert "python ${{ python_min }}.*" in host
+        assert "python-abi3 ${{ python_min }}.*" in host
+        assert "python" not in host
+        assert recipe["requirements"]["run"] == ["python >=${{ python_min }}", "click"]
+        assert recipe["tests"][0]["python"]["python_version"] == ["${{ python_min }}.*", "*"]
+
+    def test_at_the_floor_no_variant_file_is_written(self, rg, tmp_path):
+        recipe = self._generate(rg, tmp_path, has_abi3=True)
+        assert "python_min" not in recipe["context"]
+        assert not (tmp_path / "conda_build_config.yaml").exists()
+
+    def test_above_the_floor_the_variant_file_carries_the_floor(self, rg, tmp_path):
+        major, minor = rg._CONDA_FORGE_PYTHON_FLOOR.split(".")
+        above = f"{major}.{int(minor) + 1}"
+        recipe = self._generate(rg, tmp_path, has_abi3=True, python_requires=f">={above}")
+        assert recipe["context"]["python_min"] == above
+        cbc = yaml.safe_load((tmp_path / "conda_build_config.yaml").read_text(encoding="utf-8"))
+        assert cbc == {"python_min": [above]}
+
+    def test_without_abi3_the_recipe_builds_every_python(self, rg, tmp_path):
+        recipe = self._generate(rg, tmp_path)
+        assert "skip" not in recipe["build"]
+        assert "python" not in recipe["build"]
+        assert "python" in recipe["requirements"]["host"]
+        assert recipe["requirements"]["run"] == ["python", "click"]
+
+
+class TestCranAndCpanOptions:
+    """The wrappers pass on what `rattler-build generate-recipe` 0.81.0 offers."""
+
+    @staticmethod
+    def _argv(load_module, monkeypatch, tmp_path, *cli):
+        mod = load_module("recipe-generator.py")
+        calls = []
+        monkeypatch.setattr(
+            mod, "_run_rattler_generate", lambda ecosystem, args, out: calls.append((ecosystem, args)) or []
+        )
+        monkeypatch.setattr(mod.sys, "argv", ["recipe-generator.py", *cli, "--output", str(tmp_path)])
+        mod.main()
+        return calls
+
+    def test_cran_forwards_its_options(self, load_module, monkeypatch, tmp_path):
+        calls = self._argv(
+            load_module, monkeypatch, tmp_path,
+            "cran", "glue", "--tree", "--all", "--staged-recipes", "-m", "one", "--maintainer", "two",
+        )
+        assert calls == [("cran", [
+            "-w", "--tree", "--all", "--staged-recipes", "--maintainer", "one", "--maintainer", "two", "glue",
+        ])]
+
+    def test_cran_passes_none_of_them_unasked(self, load_module, monkeypatch, tmp_path):
+        assert self._argv(load_module, monkeypatch, tmp_path, "cran", "glue") == [("cran", ["-w", "glue"])]
+
+    def test_the_tree_help_says_what_the_tool_does(self, script_runner):
+        rc, cran_help, _ = script_runner("recipe-generator.py", "cran", "--help")
+        assert rc == 0
+        assert "whole dependency tree" not in cran_help
+        rc, cpan_help, _ = script_runner("recipe-generator.py", "cpan", "--help")
+        assert rc == 0
+        assert "--tree" not in cpan_help  # "Warning: --tree option not yet implemented"
+
+
+class TestRunDepsAreNeverCut:
+    @pytest.fixture(scope="class")
+    def rg(self, load_module):
+        return load_module("recipe-generator.py")
+
+    def test_maturin_and_meta_yaml(self, rg, tmp_path):
+        deps = [f"dep{i}" for i in range(14)]
+        info = rg.PackageInfo(name="demo", version="1.0", license="MIT",
+                              build_backend="maturin", dependencies=deps)
+        maturin = yaml.safe_load(rg.generate_recipe_yaml(info, tmp_path).read_text(encoding="utf-8"))
+        assert [d for d in maturin["requirements"]["run"] if d in deps] == deps
+        meta = rg.generate_meta_yaml(info, tmp_path).read_text(encoding="utf-8")
+        assert [d for d in deps if f"    - {d}\n" in meta] == deps
 
 
 class TestRecipeGeneratorDecisions:
