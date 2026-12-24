@@ -32,7 +32,7 @@ Every environment that carries `bmad-method` locks 7.3.0 at build 1, and a test 
 
 - Stories 172.1 to 172.3 are done.
 - `pixi.lock` holds no `bmad-method` record below 7.3.0 build 1, and the module set's Skills CLI table names each record the lock holds; the test that says so fails on the lock as it stood.
-- Each Skills CLI call that names agents (the BMAD apply's add, remove and restore steps, and module provisioning) carries the module set's install ids after `-a` and no other id; the add form, the restore form and module provisioning refuse a module set whose `install_ids` is missing, empty or holds anything but plain ids; the tests that say so fail with the change reverted.
+- Each Skills CLI call that names agents (the BMAD apply's add, remove and restore steps, and module provisioning) carries the module set's install ids after `-a` and no other id; the add form, the restore form and module provisioning refuse a module set whose `install_ids` is missing, empty, no list, or holds an entry that is no id (an id is lower-case letters, digits and hyphens, a letter or a digit first); what only lists or reports reads on; the tests that say so fail with the change reverted.
 - A restore from the lock on a scratch clone, with the three ids, changes no tracked file.
 - `upstream-todos-check` exits 0 with the bmad-loop item in the list.
 

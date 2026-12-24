@@ -320,7 +320,8 @@ def test_an_update_that_moves_a_skill_to_a_ref_no_row_names_stops_at_the_lock_ch
 
 
 def test_no_skills_cli_call_of_an_add_apply_carries_a_harness_name_that_is_no_install_id(tmp_path: Path) -> None:
-    """Story 172.2 (STEWRD-REQ-81): the ids after ``-a`` are the module set's install ids, never its harness names."""
+    """Story 172.2 (STEWRD-REQ-81): the ids after ``-a`` are the module set's install ids and no other id, so no
+    name of a harness that is not an install id too."""
     _repo, fake, _report = _add_apply(tmp_path)
 
     served_only = set(SEVEN) - set(THREE)
@@ -332,14 +333,19 @@ def test_no_skills_cli_call_of_an_add_apply_carries_a_harness_name_that_is_no_in
         assert not served_only.intersection(agents), args
 
 
-#: What may stand where the module set's ``install_ids`` line stands, none of it a list of plain ids.
+#: What may stand where the module set's ``install_ids`` line stands, none of it a list of ids. The string is one
+#: with no hyphen, so that a reader that walked its letters would take each for an id.
 _NO_USABLE_INSTALL_IDS = {
     "no key": "",
     "an empty list": "install_ids = []\n",
-    "a string": 'install_ids = "claude-code"\n',
+    "a string": 'install_ids = "universal"\n',
     "a list with a number": 'install_ids = ["claude-code", 5]\n',
     "an empty id": 'install_ids = ["claude-code", ""]\n',
     "an id that starts with a dash": 'install_ids = ["--global", "devin", "universal"]\n',
+    "a blank id": 'install_ids = [" "]\n',
+    "a star": "install_ids = ['*']\n",
+    "a dash after a space": 'install_ids = ["claude-code", " --global"]\n',
+    "two ids in one entry": 'install_ids = ["claude-code devin"]\n',
 }
 
 
@@ -360,8 +366,8 @@ def test_an_apply_on_a_module_set_with_no_usable_install_ids_is_refused_before_a
     tmp_path: Path, form: str, line: str
 ) -> None:
     """Story 172.2 (STEWRD-REQ-81): the add and restore forms name the key and run nothing when ``install_ids`` is
-    missing, empty or holds anything but plain ids. They do not fall back to the harness names, and they do not go
-    on with the entries that are left."""
+    missing, empty, no list, or holds an entry that is no id (``skill_tree.is_install_id``). They do not fall back to
+    the harness names, and they do not go on with the entries that are left."""
     repo = v7_repo(tmp_path / "repo")
     _replace_install_ids(repo, line)
     fake = FakeTools(repo, target=target_tree(tmp_path / "target"))

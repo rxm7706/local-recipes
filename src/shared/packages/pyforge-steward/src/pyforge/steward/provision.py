@@ -1659,7 +1659,8 @@ class InstallRecord:
     modules: tuple[ModuleRecord, ...]
     rows: tuple[dict[str, object], ...]
     harnesses: tuple[str, ...]  # the harnesses the estate serves, by name; the Skills CLI is given `install_ids`
-    install_ids: tuple[str, ...]  # the ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213)
+    install_ids: tuple[str, ...]  # the ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213); none if one is bad
+    bad_install_ids: tuple[str, ...]  # each entry of `install_ids` that is no id, as `repr` writes it
     lock: dict[str, dict[str, object]]
     orphans: tuple[tuple[str, str, str], ...]  # (skill, the record folder it names, why)
 
@@ -1669,10 +1670,10 @@ _TOML_KINDS = {bool: "a boolean", int: "an integer", float: "a float", str: "a s
 
 
 def _read_module_set(root: Path) -> dict[str, Any]:
-    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, when ``source``,
+    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, and when ``source``,
     ``harnesses`` or ``install_ids`` is there and is not an array, which the readers below would iterate
-    (DW-steward-165-3-11), and when ``install_ids`` holds an entry that is no id (a non-string or an empty string),
-    so no reader drops it and goes on with the rest (Story 172.2's review)."""
+    (DW-steward-165-3-11). An entry of ``install_ids`` that is no id is not this reader's to refuse: what only lists
+    or reports reads on, and what installs refuses it (``provision_row``, the BMAD apply)."""
     path = root / skill_tree.MODULE_SET
     if not path.is_file():
         return {}
@@ -1686,9 +1687,6 @@ def _read_module_set(root: Path) -> dict[str, Any]:
         if not isinstance(value, list):
             kind = _TOML_KINDS.get(type(value), type(value).__name__)
             raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()}: `{key}` is not an array (it is {kind})")
-    for item in document.get("install_ids", []):
-        if not isinstance(item, str) or not item:
-            raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()}: `install_ids` holds {item!r}, which is no id")
     return document
 
 
@@ -1716,7 +1714,9 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
     module_set = _read_module_set(root)
     rows = tuple(row for row in module_set.get("source", ()) or () if isinstance(row, dict))
     harnesses = tuple(h for h in module_set.get("harnesses", ()) or () if isinstance(h, str))
-    install_ids = tuple(i for i in module_set.get("install_ids", ()) or () if isinstance(i, str))
+    listed = module_set.get("install_ids", ()) or ()
+    bad_install_ids = tuple(repr(i) for i in listed if not skill_tree.is_install_id(i))
+    install_ids = () if bad_install_ids else tuple(listed)
     lock = _read_lock_skills(root)
     tree = root / skill_tree.CANONICAL
     folders = sorted(p.name for p in tree.iterdir() if p.is_dir()) if tree.is_dir() else []
@@ -1773,6 +1773,7 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
         rows=rows,
         harnesses=harnesses,
         install_ids=install_ids,
+        bad_install_ids=bad_install_ids,
         lock=lock,
         orphans=tuple(orphans),
     )
@@ -1871,11 +1872,12 @@ _SKILLS_CLI_TIMEOUT_S = 600
 
 def skills_cli_command(source: str, *, cwd: str | Path) -> str:
     """The Skills CLI the locked bmad-method carries, as a command to paste at the checkout's root: ``add <source>`` for
-    the module set's install ids (none named when the tree has no module set)."""
+    the module set's install ids (none named when the tree has no module set, or when an entry of them is no id)."""
     try:
-        install_ids = [i for i in _read_module_set(Path(cwd)).get("install_ids", ()) or () if isinstance(i, str)]
+        listed = _read_module_set(Path(cwd)).get("install_ids", ()) or ()
     except RuntimeError:
-        install_ids = []
+        listed = ()
+    install_ids = list(listed) if all(skill_tree.is_install_id(i) for i in listed) else []
     agents = f" -a {' '.join(install_ids)}" if install_ids else ""
     cli = (_GUILD_ENV_RELATIVE_PATH / _SKILLS_CLI_RELATIVE_PATH).as_posix()
     return f"pixi run -e pyforge-guild node {cli} add {source}{agents} -y"
@@ -2169,18 +2171,21 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
     wanted = only if only is not None else row_skills
     if not wanted:
         raise RuntimeError(f"the row {name!r} of {skill_tree.MODULE_SET.as_posix()} names no skill")
+    if record.bad_install_ids:
+        # No partial list is passed, and no entry the CLI would read as an option, as every agent or as two ids.
+        raise RuntimeError(
+            f"{skill_tree.MODULE_SET.as_posix()}: `install_ids` holds {record.bad_install_ids[0]}, which is no id "
+            "(an id is lower-case letters, digits and hyphens), so nothing is run"
+        )
     if not record.install_ids:
         # STEWRD-REQ-81: the harness names the module set still holds are not passed in their place.
         raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()} names no install id (`install_ids`)")
     # The CLI reads a token that starts with a dash as an option (DW-steward-165-3-9); row and skill names are held to
-    # that by `is_one_folder_name`, the install ids and the row's source here.
-    dashed = [f"the install id {i!r} starts with a dash" for i in record.install_ids if i.startswith("-")]
+    # that by `is_one_folder_name`, the install ids by `is_install_id` above, and the row's source here.
     if _row_source(row).startswith("-"):
-        dashed.append(f"the source {_row_source(row)!r} starts with a dash")
-    if dashed:
         raise RuntimeError(
-            f"{skill_tree.MODULE_SET.as_posix()}: {'; '.join(dashed)}, which the Skills CLI would read as an option, "
-            "so nothing is run"
+            f"{skill_tree.MODULE_SET.as_posix()}: the source {_row_source(row)!r} starts with a dash, which the "
+            "Skills CLI would read as an option, so nothing is run"
         )
     if name == _TEA_ROW:  # an answer the line edit cannot hold refuses here, before anything runs or is written
         _module_key_held_text(

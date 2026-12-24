@@ -18,7 +18,7 @@ The module set gains `install_ids`, the three ids the Skills CLI is given (`clau
 
 ## Requirements
 
-Verify: tests of the apply's add, remove and restore steps and of module provisioning fail with the change reverted and pass with it: each of those Skills CLI calls carries the install ids after `-a` and no other id, and the add form, the restore form and module provisioning refuse, before anything runs, a module set whose `install_ids` is missing, empty or holds anything but plain ids; a test holds the live module set's ids to the folders the locked installer lays for them, which are the estate's three skill folders; a restore from the lock on a scratch clone, with the three ids, changes no tracked file; both steward suites and `skill-lock-check` exit 0
+Verify: tests of the apply's add, remove and restore steps and of module provisioning fail with the change reverted and pass with it: each of those Skills CLI calls carries the install ids after `-a` and no other id, and the add form, the restore form and module provisioning refuse, before anything runs, a module set whose `install_ids` is missing, empty, no list, or holds an entry that is no id (lower-case letters, digits and hyphens, a letter or a digit first), while what only lists or reports reads on; a test holds the live module set's ids to the folders the locked installer lays for them, which are the estate's three skill folders; a restore from the lock on a scratch clone, with the three ids, changes no tracked file; both steward suites and `skill-lock-check` exit 0
 
 ## References
 

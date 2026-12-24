@@ -1725,14 +1725,18 @@ def test_v7_a_module_set_that_names_no_install_id_is_refused(tmp_path, monkeypat
     [
         ('install_ids = ["claude-code", 5]\n', "`install_ids` holds 5, which is no id"),
         ('install_ids = ["claude-code", ""]\n', "`install_ids` holds '', which is no id"),
+        ('install_ids = ["--global", "devin", "universal"]\n', "`install_ids` holds '--global', which is no id"),
+        ('install_ids = [" "]\n', "`install_ids` holds ' ', which is no id"),
+        ("install_ids = ['*']\n", "`install_ids` holds '*', which is no id"),
+        ('install_ids = ["claude-code", " --global"]\n', "`install_ids` holds ' --global', which is no id"),
     ],
-    ids=["a number", "an empty id"],
+    ids=["a number", "an empty id", "a leading dash", "a blank id", "a star", "a dash after a space"],
 )
 def test_v7_an_install_id_that_is_no_id_is_refused_and_no_partial_list_is_passed(
     tmp_path, monkeypatch, capsys, line, said
 ):
-    """Story 172.2's review: an entry of ``install_ids`` that is not a plain id was dropped and the rest passed on; it
-    is named now, and nothing runs."""
+    """Story 172.2's reviews: an entry of ``install_ids`` that is no id (``skill_tree.is_install_id``) was dropped and
+    the rest passed on, or passed to the CLI as it stood; it is named now, and nothing runs."""
     root = _v7_tree(tmp_path, monkeypatch)
     module_set = root / "docs/governance/bmad-module-set.toml"
     text = module_set.read_text(encoding="utf-8")
@@ -1746,6 +1750,28 @@ def test_v7_an_install_id_that_is_no_id_is_refused_and_no_partial_list_is_passed
     assert rc == EXIT_FAILED
     assert f"docs/governance/bmad-module-set.toml: {said}" in capsys.readouterr().err
     assert calls == []
+
+
+def test_v7_an_install_id_that_is_no_id_does_not_stop_what_only_reads_the_module_set(tmp_path, monkeypatch, capsys):
+    """Story 172.2's second review: the refusal belongs to what installs. A reader that lists or reports names no
+    agent, so an entry that is no id leaves it as it was: the record is read, the list prints, the hint for a module
+    stands, and the command steward prints names no agent."""
+    from pyforge.steward import provision
+
+    root = _v7_tree(tmp_path, monkeypatch)
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    module_set.write_text(
+        re.sub(r"(?m)^install_ids = .*\n", 'install_ids = ["claude-code", 5]\n', text), encoding="utf-8"
+    )
+
+    record = provision.read_install_record(cwd=root)
+    assert record is not None and record.install_ids == () and record.bad_install_ids == ("5",)
+    assert provision.module_provision_hint("tea", cwd=root) == "steward provision --module tea"
+    assert provision.skills_cli_command("/some/catalog", cwd=root) == (
+        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
+    )
+    assert main(["provision", "--list-modules"]) == EXIT_OK, capsys.readouterr().err
 
 
 def test_v7_a_provisioned_row_with_a_real_harness_folder_refuses_before_any_link(tmp_path, monkeypatch, capsys):
@@ -1970,13 +1996,10 @@ def test_v7_a_tea_config_the_line_edit_cannot_keep_refuses_before_the_cli_runs(t
 
 @pytest.mark.parametrize(
     ("old", "new", "said"),
-    [
-        ('"claude-code", "devin", "universal"', '"--global", "devin", "universal"', "the install id '--global'"),
-        ('repo = "acme/tea"', 'repo = "-acme/tea"', "the source '-acme/tea/skills#v2.0.0'"),
-    ],
-    ids=["install id", "repository"],
+    [('repo = "acme/tea"', 'repo = "-acme/tea"', "the source '-acme/tea/skills#v2.0.0'")],
+    ids=["repository"],
 )
-def test_v7_an_install_id_or_repository_that_starts_with_a_dash_refuses_before_the_cli_runs(
+def test_v7_a_repository_that_starts_with_a_dash_refuses_before_the_cli_runs(
     tmp_path, monkeypatch, capsys, old, new, said
 ):
     """DW-steward-165-3-9: the Skills CLI reads a token that starts with a dash as an option, not as what the row names."""
