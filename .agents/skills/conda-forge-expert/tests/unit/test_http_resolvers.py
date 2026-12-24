@@ -1196,3 +1196,29 @@ def test_project_pixi_config_follows_the_repo_root_not_the_cwd(tmp_path: Path, m
     fake.get_repo_root = lambda: root
     monkeypatch.setitem(sys.modules, "_paths", fake)
     assert _http.read_pixi_config().get("detached") == "from-root"
+
+
+class TestPixiSystemConfigPath:
+    """The system layer is the file pixi itself reads on that operating system.
+
+    pixi 0.87.0 (`config_path_system`) reads `C:\\ProgramData\\pixi\\config.toml` on
+    Windows and `/etc/pixi/config.toml` elsewhere. `/etc/pixi/config.toml` on Windows
+    is `\\etc\\pixi\\config.toml` on the current drive, a folder an ordinary user may
+    be able to create, and a layer read from there can name a host that then receives
+    the JFrog credential.
+    """
+
+    def test_it_is_programdata_on_windows(self):
+        from pathlib import PureWindowsPath
+
+        path = _http._pixi_system_config_path("win32")
+
+        assert PureWindowsPath(str(path)) == PureWindowsPath(r"C:\ProgramData\pixi\config.toml")
+        assert "etc" not in PureWindowsPath(str(path)).parts
+
+    @pytest.mark.parametrize("platform", ["linux", "darwin"])
+    def test_it_is_etc_elsewhere(self, platform):
+        assert _http._pixi_system_config_path(platform) == Path("/etc/pixi/config.toml")
+
+    def test_the_module_reads_the_path_of_the_platform_it_runs_on(self):
+        assert _http._PIXI_SYSTEM_CONFIG == _http._pixi_system_config_path(sys.platform)

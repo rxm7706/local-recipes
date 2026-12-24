@@ -144,6 +144,8 @@ python build-locally.py --filter "win*"
 ```bash
 # Native host platform — fast, no Docker
 pixi run -e cfe recipe-build recipes/<name>
+# Same build with no system or user pixi / rattler-build configuration (no mirror):
+CFE_RATTLER_NO_CONFIG=1 pixi run -e cfe recipe-build recipes/<name>
 
 # Cross-platform (downloadable artifact for staged-recipes platforms the
 # Azure matrix doesn't build at PR time, e.g. osx-arm64 / linux-aarch64).

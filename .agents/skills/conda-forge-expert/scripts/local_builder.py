@@ -28,12 +28,20 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Any
+
+# Sibling helper. Guarded so a re-import in a long-lived process does not
+# front-load this directory once per import.
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from _paths import rattler_no_config_args  # noqa: E402
 
 try:
     import yaml
@@ -355,7 +363,28 @@ def _build_command(
         cmd.append("--allow-symlinks-on-windows")
     if output_dir is not None:
         cmd += ["--output-dir", str(output_dir)]
+    cmd += rattler_no_config_args()
     return cmd
+
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+_LOADED_CONFIG_RE = re.compile(r"Loaded configuration from: (.+)")
+
+
+def loaded_rattler_config(output: str) -> str | None:
+    """The configuration rattler-build said it loaded: its paths, ``"none"``, or None.
+
+    rattler-build prints one of two lines when it starts: ``Loaded configuration
+    from: <paths>`` or ``No configuration file loaded`` (0.81.0). None means the
+    output holds neither, as with a version that says nothing about it.
+    """
+    text = _ANSI_RE.sub("", output)
+    match = _LOADED_CONFIG_RE.search(text)
+    if match:
+        return match.group(1).strip()
+    if "No configuration file loaded" in text:
+        return "none"
+    return None
 
 
 def build_one_platform(
@@ -457,6 +486,8 @@ def build_one_platform(
         "returncode": proc.returncode,
         "duration_s": round(duration, 1),
         "command": cmd,
+        # What the build resolved against is part of what it verified.
+        "rattler_config": loaded_rattler_config((proc.stdout or "") + "\n" + (proc.stderr or "")),
         # Tails only — full logs are noisy
         "stdout_tail": "\n".join((proc.stdout or "").splitlines()[-20:]),
         "stderr_tail": "\n".join((proc.stderr or "").splitlines()[-20:]),

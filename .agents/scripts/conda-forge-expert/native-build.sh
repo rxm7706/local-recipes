@@ -160,6 +160,15 @@ PY
   fi
 fi
 
+# CFE_RATTLER_NO_CONFIG=1: build without the system and user pixi / rattler-build
+# configuration, so a mirror or a default channel there cannot change what the
+# build resolves against. Off by default: behind a firewall that mirror is the
+# only route to conda-forge (operator decision of 2026-12-23).
+if [[ "${CFE_RATTLER_NO_CONFIG:-}" == "1" ]]; then
+  CMD+=(--no-config)
+  echo "→ --no-config (CFE_RATTLER_NO_CONFIG=1): no pixi or rattler-build configuration is loaded" >&2
+fi
+
 # Pass through any extra args after the recipe path straight to rattler-build
 # (e.g. `--test skip`, `--target-platform`, `--keep-build`).
 CMD+=("${@:2}")

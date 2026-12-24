@@ -663,7 +663,22 @@ _S3_PARQUET_KEY_RE = _re.compile(
 _S3_MONTH_RE = _re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 
-_PIXI_SYSTEM_CONFIG = Path("/etc/pixi/config.toml")
+def _pixi_system_config_path(platform: str = sys.platform) -> Path:
+    """pixi's system config file on this operating system.
+
+    pixi reads ``C:\\ProgramData\\pixi\\config.toml`` on Windows and
+    ``/etc/pixi/config.toml`` elsewhere (``config_path_system``, pixi 0.87.0,
+    which hardcodes the Windows base). On Windows ``/etc/pixi/config.toml`` is
+    ``\\etc\\pixi\\config.toml`` on the current drive, a folder an ordinary user
+    may be able to create; a layer read from there could name a host that then
+    receives the JFrog credential (see ``_configured_enterprise_hosts``).
+    """
+    if platform == "win32":
+        return Path("C:\\ProgramData") / "pixi" / "config.toml"
+    return Path("/etc/pixi/config.toml")
+
+
+_PIXI_SYSTEM_CONFIG = _pixi_system_config_path()
 
 # Tables pixi merges key by key instead of replacing whole (see
 # `read_pixi_config`). These are the two tables this module's resolvers and
@@ -696,7 +711,8 @@ def _merge_pixi_layer(merged: dict, layer: dict) -> None:
 def read_pixi_config() -> dict:
     """Read pixi config — every layer that exists, merged the way pixi merges.
 
-    Layers, lowest priority first: system `/etc/pixi/config.toml`, user
+    Layers, lowest priority first: system `/etc/pixi/config.toml`
+    (`C:\\ProgramData\\pixi\\config.toml` on Windows), user
     `~/.pixi/config.toml`, project `<repo>/.pixi/config.toml` (the repository
     root, or the working directory when that root cannot be found). A later layer wins per key, as `pixi config list`
     reports its own merged view (probed on pixi 0.84.2):

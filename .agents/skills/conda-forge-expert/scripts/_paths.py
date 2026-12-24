@@ -17,6 +17,7 @@ through the real path, and it fails on a planted script that counts parents.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -116,3 +117,20 @@ def get_pinning_config() -> Path:
     environment without the package); every caller keeps its documented fallback for that case.
     """
     return Path(sys.prefix) / "conda_build_config.yaml"
+
+
+#: Set to ``1`` to make every rattler-build build of the skill pass ``--no-config``.
+RATTLER_NO_CONFIG_ENV = "CFE_RATTLER_NO_CONFIG"
+
+
+def rattler_no_config_args() -> list[str]:
+    """``["--no-config"]`` when ``CFE_RATTLER_NO_CONFIG`` is ``1``, else ``[]``.
+
+    rattler-build loads the system and user pixi configuration and its own unless it is told not to, so a
+    mirror or a default channel there changes what a build resolves against. That is wanted behind a
+    firewall, where the mirror is the only route to conda-forge, so the switch is off by default (operator
+    decision of 2026-12-23). A build that has to match conda-forge, such as the one before a submission, sets
+    it. ``local_builder.py`` and ``refresh_wave.py`` call this; the shell wrappers ``native-build.sh`` and
+    ``cross-build.sh`` read the same variable themselves.
+    """
+    return ["--no-config"] if os.environ.get(RATTLER_NO_CONFIG_ENV) == "1" else []
