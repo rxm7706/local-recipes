@@ -18,7 +18,7 @@ The review of Story 164.18 passed with three minor findings. The check raises `T
 
 ## Requirements
 
-Verify: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood; each of the three untested findings has a test that fails with the finding removed; the how-to says which `fix_kind` an item takes when either fix would clear it, and the item the review named that read `source` follows the rule; `upstream-todos-check` exits 0
+Verify: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood; each of the three untested findings has a test that fails with the finding removed; the how-to states the rule the operator chose on 2026-12-24 for an item whose cap or dependency either fix would clear, and says that it gives no rule for a code fault a recipe could patch round; the item the review named that read `source` follows the rule; `upstream-todos-check` exits 0
 
 ## References
 
