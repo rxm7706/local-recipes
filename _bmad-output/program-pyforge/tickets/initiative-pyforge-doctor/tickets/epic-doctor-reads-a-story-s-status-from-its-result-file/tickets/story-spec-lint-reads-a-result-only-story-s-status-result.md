@@ -61,7 +61,7 @@ These answer minor findings 2 and 4 of the review in Story 88.1's result file, w
 
 ## Checks
 
-Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line that does not name a commit was run with the files of `6033b648` outside this one; the commits after it change this file alone. The red ones are first.
+Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line that does not name a commit was run with the files of `6033b648` outside this one. The red ones are first.
 
 - `detectors-ci` (`pixi run --frozen -e pyforge-guild detectors-ci`): exit 1 on `bd294d2a`. The failing row is `docs-currency`, with the 14 findings listed below; 57 rows passed and `platform-policy-suite` was unmeasured, its environment not being installed here. The `ticket-trace` row passed while carrying a `ticket-trace-unavailable` WARN for the guild initiative, `timed out waiting for ticket store`. Run alone on that commit with `--fail-unevaluable`, as the blocking step runs it, `ticket-trace` exited 0 with an OK row for each of the nine initiatives.
 - `docs-currency` alone (`python -m pyforge.doctor.sources docs-currency --json` in `pyforge-guild`): exit 2, 14 findings, listed below.
@@ -99,7 +99,7 @@ And one generated page that this Story makes stale by its own status:
 
 ## Review
 
-First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `32017cd4`: FAIL. It found the code sound (the `verify` line met; reverting the change and mutating it fail tests; the linter's copy unchanged and its digest test passing; both fixes for Story 88.1's review holding) and the record not: this file left out that the Story turns `docs-currency` red, said the copy skips on two grounds where it skips on more, and claimed an observation of the ticket-store lock that the builder's own sample contradicts.
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `32017cd4`: FAIL. It found the code sound (the `verify` line met; reverting the change and mutating it fail tests; the linter's copy unchanged and its digest test passing; both fixes for Story 88.1's review holding) and, in its words, "the record and one gate" not: this file left out that the Story turns `docs-currency` red, said the copy skips on two grounds where it skips on more, and claimed an observation of the ticket-store lock that the builder's own sample contradicts.
 
 Verdict: FAIL
 
@@ -108,4 +108,10 @@ Second independent review, 2026-12-24, by another session, read-only, on `850c51
 Verdict: FAIL
 
 The lead corrected the three in the commit that adds these lines: the sentence on the roadmap, the docstring at `test_sources_spec_lint.py:149`, and the line number. A third review reads that commit.
+
+Third independent review, 2026-12-24, by another session, read-only, on `75b6db51`: FAIL, on one sentence. It found no behaviour changed and the three corrections true. The sentence: the Checks section said the commits after `6033b648` change this file alone, and the commit under review also changed a docstring in `test_sources_spec_lint.py`. Two minor findings: the line above gave the first review's verdict in fewer words than the review used, and the corrected docstring's first line was 167 characters long.
+
+Verdict: FAIL
+
+The sentence is removed, the first review's words are quoted, and the docstring is wrapped, in the commit that adds these lines. A fourth review reads that commit.
 
