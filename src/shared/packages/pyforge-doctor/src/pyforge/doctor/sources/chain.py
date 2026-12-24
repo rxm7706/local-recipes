@@ -107,9 +107,12 @@ __all__ = (
 # owner-dream, INV-1 every Dream has a Spec, INV-2 the chain follows the owner,
 # INV-3 the 6.10 sharded planning tree).
 
-#: Fallback when ``guild-roster.json`` is unreadable -- today's single-entry
-#: roster value, not a parallel source of truth (Story 21.4).
-_CONSTITUTIVE_FALLBACK: frozenset[str] = frozenset({"pyforge-charter"})
+#: Fallback when ``guild-roster.json`` is unreadable -- the roster's
+#: ``guild_dreams``, not a parallel source of truth (Story 21.4); held to it by
+#: ``tests/meta/test_no_unheld_copy_of_a_roster_list.py`` (Story 89.1).
+_CONSTITUTIVE_FALLBACK: frozenset[str] = frozenset(
+    {"pyforge-charter", "coverage-gate-independence", "one-chain-per-station", "feature-flag-governance"}
+)
 
 #: The `project` of a Spec the guild's initiative holds, where guild-owned Dreams belong (doctor Story 83.3; the
 #: four governance Specs fold into the ninth initiative, operator rulings 2026-12-07 (ah) and (ai)).
