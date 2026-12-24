@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-24"
-source_sha: "24e3dfccad30c80037fe96dde42335cfc0c3d7b9"
+source_sha: "2bf1467ea2853e5c8cac57de402ee600cf269e20"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -2487,8 +2487,8 @@ capabilities:
     station: pyforge-marshal
     heading: gated story loops
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
+    note: retired 2026-12-24 on the lead's reading (modes.md rule 1); bmad-build-auto, the skill these loops drive, left the estate in steward Story 170.5, and marshal launches no bmad-loop run (MARSHL-CAP-309)
   - id: MARSHL-CAP-58
     spec: pyforge-marshal
     station: pyforge-marshal
