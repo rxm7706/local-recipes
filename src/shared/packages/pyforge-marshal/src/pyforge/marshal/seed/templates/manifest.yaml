@@ -149,9 +149,11 @@ artifacts:
     path: "n/a"
     applies_to: both
     rationale: >-
-      barely exercised; keep/wrap/remove is an open operator triage call
-      (archive/docs/dreams/one-front-door.md). Classified referenced
-      provisionally so coverage can pass honestly rather than by omission.
+      deprecated upstream and retired from the suite's metapackage on
+      2026-09-05; the roster `recipes/bmad-suite/suite-members.yaml` marks it
+      `deprecated: true` and keeps its recipe. No environment of this workspace
+      installs it, so `marshal seed check` reports it as not installed. The row
+      stays referenced, as marshal Story 139.17 left it.
     pin: ">=0.4.3"
 
   # --- COPIED-MANAGED (1): materialized, tool-owned, regenerated wholesale.
