@@ -22,6 +22,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from pyforge.steward.cutover_ledger_check import check as cutover_check
+
 # The cases copy upstream's scripts and run this repository's scripts: they read outside the package.
 pytestmark = pytest.mark.live_tree
 
@@ -1884,3 +1886,213 @@ def test_append_row_with_another_mode_is_a_usage_error(folded, other: str) -> No
     proc = run(FOLD, root, "--append-row", "WARDEN-CAP-2", other, *extra)
     assert proc.returncode == 2 and "--append-row: not allowed with" in proc.stderr, proc.stderr
     assert tree(root) == held
+
+
+# --------------------------------------------------------------- a capability's marker moves to shipped (Story 179.1)
+
+
+def set_marker(root: Path, rid: str, marker: str) -> None:
+    """The marker of the map's row `rid`, written by hand; no other byte moves."""
+    held = text(root, ID_MAP)
+    block = row_block(held, rid)
+    write(root, ID_MAP, held.replace(block, re.sub(r"(?m)^    marker: .*$", f"    marker: {F.q(marker)}", block)))
+
+
+def marker_of(root: Path, rid: str) -> str:
+    return {r["id"]: r["marker"] for r in yaml.safe_load(text(root, ID_MAP))["capabilities"]}[rid]
+
+
+def set_status(root: Path, initiative: str, status: str) -> None:
+    """The status of the one plan of the initiative's one epic, which reads `done` as the fixture writes it."""
+    (path,) = (root / initiative / "tickets").rglob("*-plan.md")
+    held = path.read_text(encoding="utf-8")
+    assert held.count("\nstatus: ") == 1
+    path.write_text(re.sub(r"(?m)^status: .*$", f"status: {status}", held), encoding="utf-8")
+
+
+def today() -> str:
+    return datetime.date.today().isoformat()
+
+
+def test_ship_writes_the_shipped_marker_with_the_text_after_the_date_and_no_other_byte(folded) -> None:
+    # STEWRD-CAP-1 is covered by steward's one entry and by warden's, WARDEN-CAP-1 by warden's; each reads done
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01; amended 2026-10-02 (Story 1.1); superseded by CAP-2)")
+    set_marker(root, "WARDEN-CAP-1", "(ready 2026-08-01)")
+    held = text(root, ID_MAP)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1", "--ship", "WARDEN-CAP-1")
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(proc.stdout) == {"shipped": ["STEWRD-CAP-1", "WARDEN-CAP-1"]}
+    assert (
+        marker_of(root, "STEWRD-CAP-1") == f"(shipped {today()}; amended 2026-10-02 (Story 1.1); superseded by CAP-2)"
+    )
+    assert marker_of(root, "WARDEN-CAP-1") == f"(shipped {today()})"
+    # the map differs from before by the two marker lines alone
+    want = held.replace("(ready 2026-09-01; amended", f"(shipped {today()}; amended")
+    assert text(root, ID_MAP) == want.replace("(ready 2026-08-01)", f"(shipped {today()})")
+
+
+@pytest.mark.parametrize(
+    ("rid", "marker", "why"),
+    [
+        ("WARDEN-CAP-9", None, "has no row"),
+        ("WARDEN-CAP-2", "(ready 2026-08-02)", "no Story of the live ticket tree covers it"),
+        ("WARDEN-CAP-1", "(shipped 2026-08-01)", "reads shipped"),
+        ("WARDEN-CAP-1", "(retired 2026-12-23: gone)", "reads retired"),
+        ("WARDEN-CAP-1", "", "carries no marker"),
+        ("WARDEN-CAP-1", "(ready 2026-08-01; not met: a clause, DW-warden-1)", "not met"),
+        ("WARDEN-CAP-1", "(ready 2026-08-01; operator act open, DW-warden-1)", "operator act open"),
+    ],
+    ids=["no-row", "no-story", "shipped", "retired", "no-marker", "not-met", "operator-act"],
+)
+def test_ship_refuses_and_leaves_the_tree_as_it_was(folded, rid: str, marker: str | None, why: str) -> None:
+    _before, root = folded
+    if marker is not None:
+        set_marker(root, rid, marker)
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", rid)
+    assert proc.returncode == 1 and f"{rid}: " in proc.stderr and why in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+@pytest.mark.parametrize("status", ["built", "in-review", "blocked", "dropped"])
+def test_ship_refuses_a_capability_with_a_covering_story_that_does_not_read_done(folded, status: str) -> None:
+    _before, root = folded
+    set_marker(root, "WARDEN-CAP-1", "(ready 2026-08-01)")
+    set_status(root, WARDEN, status)
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", "WARDEN-CAP-1")
+    assert proc.returncode == 1 and f"WARDEN-CAP-1: covering Story not done: warden 1.1 ({status})" in proc.stderr
+    assert tree(root) == held
+
+
+def test_ship_reads_a_covering_story_of_another_initiative(folded) -> None:
+    # steward's own entry reads done, and warden's, which covers STEWRD-CAP-1 too, does not
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    set_status(root, WARDEN, "in-progress")
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
+    assert proc.returncode == 1 and "warden 1.1 (in-progress)" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+@pytest.mark.parametrize("order", [1, -1], ids=["refused-last", "refused-first"])
+def test_one_refused_id_ships_none_of_the_others_and_every_refusal_is_named(folded, order: int) -> None:
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    set_marker(root, "WARDEN-CAP-2", "(ready 2026-08-02)")
+    held = tree(root)
+    ids = ["STEWRD-CAP-1", "WARDEN-CAP-2", "WARDEN-CAP-9"][::order]
+    proc = run(FOLD, root, *sum((["--ship", rid] for rid in ids), []))
+    assert proc.returncode == 1 and proc.stdout == ""
+    assert "WARDEN-CAP-2: " in proc.stderr and "WARDEN-CAP-9: " in proc.stderr and "STEWRD-CAP-1" not in proc.stderr
+    assert tree(root) == held
+
+
+def test_ship_refuses_an_id_named_twice(folded) -> None:
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1", "--ship", "STEWRD-CAP-1")
+    assert proc.returncode == 1 and "STEWRD-CAP-1: named twice" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+def test_ship_refuses_a_ticket_tree_it_cannot_read(folded) -> None:
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    write(root, f"{WARDEN}/tickets/tickets.toml", "[[epic]\n")
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
+    assert proc.returncode == 1 and proc.stderr.startswith("refused: ") and "TOML" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+@pytest.mark.parametrize("other", ["--repair", "--check", "--append-row", "--station"])
+def test_ship_with_another_mode_is_a_usage_error(folded, other: str) -> None:
+    before, root = folded
+    held = tree(root)
+    extra = {"--check": ["--before", str(before)], "--append-row": ["WARDEN-CAP-3"], "--station": ["warden"]}
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1", other, *extra.get(other, []))
+    assert proc.returncode == 2 and "--ship: not allowed with" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+@pytest.mark.parametrize("status", ["done", "in-review"])
+@pytest.mark.parametrize(
+    ("marker", "moves"),
+    [
+        ("(ready 2026-08-01)", True),
+        ("(ready 2026-08-01; amended 2026-09-01)", True),
+        ("(ready 2026-08-01; not met: a clause, DW-warden-1)", False),
+        ("(ready 2026-08-01; operator act open, DW-warden-1)", False),
+        ("(shipped 2026-08-01)", False),
+        ("(retired 2026-08-01: gone)", False),
+        ("", False),
+    ],
+)
+def test_ship_moves_the_markers_the_cutover_check_reports_and_refuses_the_rest(
+    folded, marker: str, moves: bool, status: str
+) -> None:
+    """One rule in two places: the finding `stale-ready-marker` of `steward cutover plan --check` and the option."""
+    _before, root = folded
+    set_marker(root, "WARDEN-CAP-1", marker)
+    set_status(root, WARDEN, status)
+    reported = {item for code, item, _ in cutover_check(root).findings if code == "stale-ready-marker"}
+    assert ("WARDEN-CAP-1" in reported) is (moves and status == "done"), reported
+    proc = run(FOLD, root, "--ship", "WARDEN-CAP-1")
+    assert (proc.returncode == 0) is ("WARDEN-CAP-1" in reported), (reported, proc.stderr)
+    assert "WARDEN-CAP-1" not in {i for code, i, _ in cutover_check(root).findings if code == "stale-ready-marker"}
+
+
+# the markers a step of the tool must leave: a retired one, one the option moved, and one whose qualifier was written
+# after the fold; the archived Spec marks WARDEN-CAP-1 `(shipped 2026-08-01)`
+LATER = [
+    "(retired 2026-12-23: marshal Story 141.2; the subject left the estate)",
+    "(shipped 2026-12-24)",
+    "(ready 2026-12-24; not met: a clause, DW-warden-1)",
+]
+
+
+@pytest.mark.parametrize("marker", LATER, ids=["retired", "moved", "qualified"])
+def test_the_repair_leaves_a_dated_marker_written_after_the_fold(folded, marker: str) -> None:
+    _before, root = folded
+    set_marker(root, "WARDEN-CAP-1", marker)
+    held = tree(root)
+    proc = run(FOLD, root, "--repair")
+    assert proc.returncode == 0 and json.loads(proc.stdout)["changed"] == 0, proc.stdout
+    assert tree(root) == held
+
+
+def test_the_repair_does_not_turn_back_a_marker_the_option_moved(folded) -> None:
+    # the archived Spec marks the capability ready, as it does the folded ones the option moves on the tree
+    _before, root = folded
+    spec = f"{WARDEN}/archive-v6/specs/spec-pyforge-warden/SPEC.md"
+    write(root, spec, text(root, spec).replace("(shipped 2026-08-01)", "(ready 2026-08-01)"))
+    set_marker(root, "WARDEN-CAP-1", "(ready 2026-08-01)")
+    assert run(FOLD, root, "--ship", "WARDEN-CAP-1").returncode == 0
+    held = tree(root)
+    proc = run(FOLD, root, "--repair")
+    assert proc.returncode == 0 and tree(root) == held, proc.stdout
+
+
+@pytest.mark.parametrize("marker", LATER, ids=["retired", "moved", "qualified"])
+def test_a_fold_of_a_spec_put_back_leaves_a_dated_marker_the_map_holds(folded, marker: str) -> None:
+    _before, root = folded
+    set_marker(root, "WARDEN-CAP-1", marker)
+    shutil.copytree(root / WARDEN / "archive-v6/specs/spec-pyforge-warden", root / WARDEN / "spec-pyforge-warden")
+    proc = run(FOLD, root)
+    assert proc.returncode == 0 and json.loads(proc.stdout)["folded"] == ["warden"], proc.stderr
+    assert marker_of(root, "WARDEN-CAP-1") == marker
+
+
+def test_write_map_leaves_a_dated_marker_the_map_holds_whoever_calls_it(folded) -> None:
+    """The guild's fold (`bmad_v7_fold_guild.py`) writes the map through the same `write_map`."""
+    _before, root = folded
+    rows = yaml.safe_load(text(root, ID_MAP))["capabilities"]
+    set_marker(root, "WARDEN-CAP-1", LATER[0])
+    set_marker(root, "WARDEN-CAP-2", "(amended 2026-11-10: a later remark)")
+    F.write_map(root, rows)
+    assert marker_of(root, "WARDEN-CAP-1") == LATER[0]
+    assert marker_of(root, "WARDEN-CAP-2") == "(shipped 2026-08-02)"

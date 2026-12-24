@@ -39,17 +39,19 @@ itself (a named exemption of marshal's guard on `program-pyforge`, `initiative-p
     python scripts/bmad_v7_fold.py --root . --check --before <revision or folder> [--station <name> ...]
     python scripts/bmad_v7_fold.py --root . --repair [--station <name> ...]
     python scripts/bmad_v7_fold.py --root . --append-row <PREFIX>-CAP-<n> [--append-row <PREFIX>-CAP-<n> ...]
+    python scripts/bmad_v7_fold.py --root . --ship <PREFIX>-CAP-<n> [--ship <PREFIX>-CAP-<n> ...]
 
 `--repair` reads only the tree, the map's `cited_as` forms and the homes records under `migration-v6-v7/`: a
 qualified or continued v6-form citation the map lists takes its prefixed id, a bare one only in a plan (judgment
 F17), a path to a folded Spec's file or folder names its new home (judgment F18), and a relative path the conversion
-kept as written in a file it moved is read from where the file stood in v6 (judgment F19). It also writes back each
-station capability's map `marker` as the archived v6 Spec (`archive-v6/specs/`) marks it first, the marker's one
-line and no other, and each archived Spec's `fold-exemption` as an entry of the initiative ticket's `fold-exemption`
-mapping where the ticket holds none for that Spec (the first fold dropped the key; `REPAIRED_FRONTMATTER`). Archive
-copies, memlogs, the records, frontmatter and `.toml` ids, a deferral ledger's ids and
-`location:` lines, and sealed text are left as they are; what it changed and what it left, with the reason, are
-printed.
+kept as written in a file it moved is read from where the file stood in v6 (judgment F19). It also writes a station
+capability's map `marker` as the archived v6 Spec (`archive-v6/specs/`) marks it first, where the row holds no dated
+status marker (`STATUS_MARKER`): a marker that opens `(ready <date>`, `(shipped <date>` or `(retired <date>` was
+written by the fold or after it, so it stays (steward Story 179.1). And it writes each archived Spec's
+`fold-exemption` as an entry of the initiative ticket's `fold-exemption` mapping where the ticket holds none for that
+Spec (the first fold dropped the key; `REPAIRED_FRONTMATTER`). Archive copies, memlogs, the records, frontmatter and
+`.toml` ids, a deferral ledger's ids and `location:` lines, and sealed text are left as they are; what it changed and
+what it left, with the reason, are printed.
 
 `--append-row` (steward Story 167.1, STEWRD-CAP-201; operator ruling 2026-12-19 (ej)) writes the map row of a
 capability minted after the fold, which no Spec folder carries: it reads the capability's line, `- <PREFIX>-CAP-<n>:
@@ -59,8 +61,16 @@ capability minted after the fold, which no Spec folder carries: it reads the cap
 row, an id its ticket holds no line for, an id not of the form `<PREFIX>-CAP-<n>` and a prefix the table lacks are
 each refused, and nothing is written.
 
-Exit 0 folded, nothing to fold, (with --check) no finding, or (with --append-row) every row appended; 1 refused or a
-finding (each on stderr); 2 bad usage.
+`--ship` (steward Story 179.1, STEWRD-REQ-86) moves a capability's marker in its map row from `(ready <date>` to
+`(shipped <today>`, the text after the date kept, and writes the marker's line alone. The rule is steward's
+(`pyforge.steward.cutover_ledger_check`: `covering_stories` and `why_not_shipped`), the one by which
+`steward cutover plan --check` reports a `stale-ready-marker`: the marker reads ready, it says neither `not met` nor
+`operator act open`, at least one entry of the live ticket tree names the capability in its `covers`, and each entry
+that does reads `done`. Every id named is judged before the map is written: an id with no row, an id named twice and an
+id the rule does not move are each refused with the reason, and nothing is written.
+
+Exit 0 folded, nothing to fold, (with --check) no finding, (with --append-row) every row appended, or (with --ship)
+every marker moved; 1 refused or a finding (each on stderr); 2 bad usage.
 """
 
 from __future__ import annotations
@@ -68,6 +78,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
+import importlib
 import importlib.util
 import json
 import os
@@ -1206,8 +1217,11 @@ def map_rows(station: str, specs: dict, order: list[str], table: list[dict]) -> 
 
 
 def write_map(root: Path, all_rows: list[dict]) -> None:
+    """The map with its rows as `all_rows` gives them, its head kept. A row whose dated status marker the map already
+    holds keeps that marker: the Spec's is the marker of the day it was written, and a retired or moved one is later."""
     path = root / MAP
     text = read(path)
+    held = {str(r["id"]): str(r.get("marker") or "") for r in (yaml.safe_load(text) or {}).get("capabilities") or []}
     head = text.split("\ncapabilities:", 1)[0].rstrip("\n")
     out = [head, "", "capabilities:"]
     for r in all_rows:
@@ -1215,9 +1229,25 @@ def write_map(root: Path, all_rows: list[dict]) -> None:
         for key in ("spec", "n", "initiative", "ledger"):
             out.append(f"    {key}: {q(r[key])}")
         out.append("    cited_as: [" + ", ".join(q(c) for c in r["cited_as"]) + "]")
+        marker = held.get(r["id"], "")
         for key in ("handle", "marker", "provenance"):
-            out.append(f"    {key}: {q(r[key])}")
+            out.append(f"    {key}: {q(marker if key == 'marker' and STATUS_MARKER.match(marker) else r[key])}")
     write(path, "\n".join(out) + "\n")
+
+
+def rewrite_markers(text: str, new: dict[str, str]) -> tuple[str, list[tuple[int, str, str]]]:
+    """`text`, the map, with the marker line of each row `new` names holding the marker it gives, and what changed:
+    the line's number, the row's id and the marker as it was, quoted. The other lines are copied."""
+    lines = text.split("\n")
+    changed: list[tuple[int, str, str]] = []
+    rid = ""
+    for i, line in enumerate(lines):
+        if m := re.match(r'^  - id: "(.+)"$', line):
+            rid = m.group(1)
+        elif rid in new and line.startswith("    marker: ") and line != (want := f"    marker: {q(new[rid])}"):
+            lines[i] = want
+            changed.append((i + 1, rid, line.split(": ", 1)[1]))
+    return "\n".join(lines), changed
 
 
 # a capability id `--append-row` takes: a prefix of the table's form, then its Spec's number
@@ -1278,6 +1308,49 @@ def append_rows(root: Path, ids: list[str], today: str | None = None) -> list[st
         rows.insert(at + 1, row)
     write_map(root, rows)
     return [row["id"] for row in new]
+
+
+def cutover_check() -> ModuleType:
+    """Steward's cutover check, which holds the rule `--ship` moves a marker by: from the packages of the checkout this
+    script is in, or, where it is in none, as the environment installs them."""
+    packages = Path(__file__).resolve().parents[1] / "src" / "shared" / "packages"
+    for name in ("pyforge-core", "pyforge-steward"):
+        source = packages / name / "src"
+        if source.is_dir() and str(source) not in sys.path:
+            sys.path.insert(0, str(source))
+    try:
+        return importlib.import_module("pyforge.steward.cutover_ledger_check")
+    except ImportError as exc:
+        raise Refusal(f"--ship reads its rule from steward's cutover check, which does not import: {exc}") from exc
+
+
+def ship_markers(root: Path, ids: list[str], today: str | None = None) -> list[str]:
+    """Each capability's map marker moved from ready to `(shipped <today>`, the text after its date kept, by the rule
+    of `cutover_check`. Every id is judged before the map is written, and a refusal names each id it refuses."""
+    rule = cutover_check()
+    try:
+        rows, covering = rule.id_map(root), rule.covering_stories(root)
+    except rule.CutoverLedgerError as exc:
+        raise Refusal(str(exc)) from exc
+    day = today or datetime.date.today().isoformat()
+    new: dict[str, str] = {}
+    refused: list[str] = []
+    for rid in ids:
+        if rid in new:
+            refused.append(f"{rid}: named twice")
+        elif rid not in rows:
+            refused.append(f"{rid}: has no row in {MAP}")
+        elif (why := rule.why_not_shipped(rows[rid].marker, covering.get(rid, ()))) is not None:
+            refused.append(f"{rid}: {why}")
+        else:
+            new[rid] = re.sub(r"\(ready \d{4}-\d{2}-\d{2}", f"(shipped {day}", rows[rid].marker, count=1)
+    if refused:
+        raise Refusal("; ".join(refused))
+    text, changed = rewrite_markers(read(root / MAP), new)
+    if missed := sorted(set(new) - {rid for _n, rid, _old in changed}):
+        raise Refusal(f"{MAP}: no marker line as `write_map` writes one for {', '.join(missed)}")
+    write(root / MAP, text)
+    return list(new)
 
 
 def collect_foreign(root: Path, station: str, table: list[dict], ctx: Context) -> None:
@@ -1650,14 +1723,17 @@ def repair_frontmatter(root: Path, stations: list[str], fm: ModuleType, changed:
 
 
 def repair_markers(root: Path, stations: list[str], changed: list) -> None:
-    """Each station capability's map `marker` written back as its archived v6 Spec marks it first (`STATUS_MARKER`,
-    `status_marker`): only the marker line of a row that differs changes, so a rerun changes nothing. The guild's rows
-    are left: the guild fold reads a marker by its own rule (judgment G11)."""
+    """Each station capability's map `marker` as its archived v6 Spec marks it first (`status_marker`), where the row
+    holds no dated status marker of its own (`STATUS_MARKER`): one that is there was written by the fold or after it
+    (retired, moved by `ship_markers`, or given a qualifier), so it stays. The guild's rows are left: the guild fold
+    reads a marker by its own rule (judgment G11)."""
     path = root / MAP
     if not path.is_file():
         return
     text = read(path)
-    table = (yaml.safe_load(text) or {}).get("prefixes") or []
+    data = yaml.safe_load(text) or {}
+    table = data.get("prefixes") or []
+    dated = {str(r["id"]) for r in data.get("capabilities") or [] if STATUS_MARKER.match(str(r.get("marker") or ""))}
     want: dict[str, str] = {}
     for st in [s for s in INITIATIVES if s in stations]:
         specs = root / PROGRAM_TICKETS / f"{INITIATIVE_PREFIX}{st}" / ARCHIVE / "specs"
@@ -1665,18 +1741,12 @@ def repair_markers(root: Path, stations: list[str], changed: list) -> None:
             slug = spec.parent.name.removeprefix("spec-")
             for cap in inventory(read(spec), slug)["caps"]:
                 row = next((r for r in table if r["spec"] == slug and r.get("space", "CAP") == cap["space"]), None)
-                if row is not None:
-                    want[f"{row['prefix']}-CAP-{cap['n']}"] = cap["marker"]
-    lines = text.split("\n")
-    rid = None
-    for i, line in enumerate(lines):
-        if m := re.match(r'^  - id: "(.+)"$', line):
-            rid = m.group(1)
-        elif rid in want and line.startswith("    marker: ") and line != f"    marker: {q(want[rid])}":
-            lines[i] = f"    marker: {q(want[rid])}"
-            changed.append((MAP, i + 1, "marker", f"{rid} {line.split(': ', 1)[1]}", q(want[rid])))
-    if "\n".join(lines) != text:
-        write(path, "\n".join(lines))
+                if row is not None and (rid := f"{row['prefix']}-CAP-{cap['n']}") not in dated:
+                    want[rid] = cap["marker"]
+    new, moved = rewrite_markers(text, want)
+    changed.extend((MAP, n, "marker", f"{rid} {old}", q(want[rid])) for n, rid, old in moved)
+    if moved:
+        write(path, new)
 
 
 # ----------------------------------------------------------------------------------------------------- main
@@ -1770,13 +1840,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--before", help="with --check: the store before the fold, a git revision or a folder")
     parser.add_argument("--repair", action="store_true",
                         help="in a folded tree, rewrite the v6-form citations and the paths to folded Specs' files "
-                             "written since the fold, each map marker as its archived Spec marks it first, and each "
+                             "written since the fold, each map marker that holds no dated status as its archived Spec "
+                             "marks it first, and each "
                              "archived Spec's `fold-exemption` the ticket lacks; a rerun changes nothing")
     parser.add_argument("--append-row", action="append", metavar="<PREFIX>-CAP-<n>",
                         help="append the id-map row of a capability minted after the fold, read from its line on the "
                              "initiative ticket its prefix names (Story 167.1); repeatable; an id that has a row, has no "
                              "line or whose prefix the table lacks is refused, and nothing is written")
+    parser.add_argument("--ship", action="append", metavar="<PREFIX>-CAP-<n>",
+                        help="move a capability's map marker from ready to shipped, today's date, once each Story whose "
+                             "`covers` names it is done (Story 179.1); repeatable; an id with no row, with no such "
+                             "Story, with one that is not done, or whose marker is not ready or says `not met` or "
+                             "`operator act open` is refused, and nothing is written")
     args = parser.parse_args(argv)
+    if args.ship and (args.check or args.repair or args.station or args.append_row):
+        parser.error("argument --ship: not allowed with --check, --repair, --station or --append-row")
     if args.append_row and (args.check or args.repair or args.station):
         parser.error("argument --append-row: not allowed with --check, --repair or --station")
     if args.check and not args.before:
@@ -1792,6 +1870,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.append_row:
             print(json.dumps({"appended": append_rows(root, args.append_row)}, indent=1, sort_keys=True))
+            return 0
+        if args.ship:
+            print(json.dumps({"shipped": ship_markers(root, args.ship)}, indent=1, sort_keys=True))
             return 0
         summary = run(root, [s for s in stations if s != "guild"], args.id_form)
         if "guild" in stations:
