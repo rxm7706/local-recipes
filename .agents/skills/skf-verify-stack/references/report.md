@@ -6,22 +6,12 @@
 # place that writes {outputFileLatest}: once the report passes its check.
 outputFile: '{outputFolderPath}/feasibility-report-{project_slug}-{timestamp}.md'
 outputFileLatest: '{outputFolderPath}/feasibility-report-{project_slug}-latest.md'
-feasibilitySchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/references/feasibility-report-schema.md'
-  - '{project-root}/src/shared/references/feasibility-report-schema.md'
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
-validateFeasibilityReportProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-feasibility-report.py'
-  - '{project-root}/src/shared/scripts/skf-validate-feasibility-report.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+feasibilitySchemaHelper: '{project-root}/_bmad/skf/scripts/shared/references/feasibility-report-schema.md'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
+validateFeasibilityReportHelper: '{project-root}/_bmad/skf/scripts/skf-validate-feasibility-report.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 nextStepFile: 'health-check.md'
 ---
-
-<!-- Config: communicate in {communication_language}. Render the user-facing summary in {document_output_language}. -->
 
 # Step 6: Present Report
 
@@ -31,26 +21,26 @@ Present the complete feasibility report to the user. Display the overall verdict
 
 ## Rules
 
-- Focus only on presenting the completed report — no new analysis or changes to verdicts
-- Chains to the local health-check step via `{nextStepFile}` after completion — the user-facing report is not the terminal step
+- Focus only on presenting the completed report: no new analysis or changes to verdicts
+- Chains to the local health-check step via `{nextStepFile}` after completion: the user-facing report is not the terminal step
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-verify-stack --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 ### 1. Load Complete Report
 
 Read the entire `{outputFile}` to have all data available for presentation.
 
-**Resolve `{feasibilitySchemaRef}`** from `{feasibilitySchemaProbeOrder}`; first existing path wins (installed SKF module path first, dev-checkout `src/` fallback).
+`{feasibilitySchemaRef}` is `{feasibilitySchemaHelper}`, the module root's `shared/references/feasibility-report-schema.md`.
 
-**Validate the report (deterministic gate).** Resolve `{validateFeasibilityReportHelper}` from `{validateFeasibilityReportProbeOrder}`; first existing path wins (installed SKF module path first, dev-checkout `src/` fallback). If no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `report:check`. Then run:
+**Validate the report (deterministic gate).** `{validateFeasibilityReportHelper}` is SKF's `skf-validate-feasibility-report.py` helper under the module root. If it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `report:check`. Then run:
 
 ```bash
 uv run {validateFeasibilityReportHelper} "{outputFile}" -o "{run_dir}/report-check.json"
@@ -64,10 +54,10 @@ On any non-zero exit, HALT (exit code 5, `halt_reason: "schema-violation"`) at p
 - a schemaVersion mismatch: "Report frontmatter schemaVersion `{schemaVersionFound}` does not match producer schema `1.0`: report was corrupted between steps. Re-run [VS]." (The producer never proceeds past a schema mismatch.)
 - any other detail the JSON carries, such as a missing or doubled canonical verdict table or an unknown verdict token.
 
-**Publish the checked report.** With the gate passed, resolve `{atomicWriteHelper}` from `{atomicWriteProbeOrder}` (first existing path wins; if no candidate exists: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `report:publish`) and copy the report over its stable `-latest` copy, which consumers such as campaign, create-stack-skill and refine-architecture read:
+**Publish the checked report.** With the gate passed, use `{atomicWriteHelper}` (SKF's `skf-atomic-write.py` helper under the module root; if it is missing: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `report:publish`) and copy the report over its stable `-latest` copy, which consumers such as campaign, create-stack-skill and refine-architecture read:
 
 ```bash
-python3 {atomicWriteHelper} write --target "{outputFileLatest}" < "{outputFile}"
+uv run {atomicWriteHelper} write --target "{outputFileLatest}" < "{outputFile}"
 ```
 
 It is a copy, not a symlink (per the shared schema). This is the run's only write of `{outputFileLatest}`: every stage before this one wrote only `{outputFile}`, so a run that halted earlier left the previous finished report at the stable path. On a non-zero exit: HALT (exit code 4, `halt_reason: "write-failed"`) at phase `report:publish`, with `"path": "{outputFileLatest}"`; the atomic write leaves the previous copy intact.
@@ -76,7 +66,7 @@ With the deterministic gate passed, **extract metrics from `{outputFile}` frontm
 
 ### 2. Present Summary
 
-"**Verify Stack — Feasibility Report**
+"**Verify Stack: Feasibility Report**
 
 ---
 
@@ -115,7 +105,7 @@ Then walk the list under `### Prioritized Recommendations` in its order, which e
 
 ### 4b. Result Contract
 
-The shared emitter writes the result contract (per `shared/references/output-contract-schema.md`, which resolves relative to the SKF module root: `{project-root}/_bmad/skf/` when installed, `{project-root}/src/` during development) and prints the envelope; this step stages their content, every count from a file a helper wrote. Write `{run_dir}/result-context.json`:
+The shared emitter writes the result contract (per `shared/references/output-contract-schema.md`, which resolves relative to the SKF module root: {project-root}/_bmad/skf/scripts/) and prints the envelope; this step stages their content, every count from a file a helper wrote. Write `{run_dir}/result-context.json`:
 
 ```json
 {
@@ -134,6 +124,8 @@ The shared emitter writes the result contract (per `shared/references/output-con
 }
 ```
 
+**On-complete disclosure.** When `{workflow.on_complete}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 `<overallVerdict>` and `<coveragePercentage>` are the `overallVerdict` (a case-sensitive schema token: `FEASIBLE`, `CONDITIONALLY_FEASIBLE` or `NOT_FEASIBLE`) and `coveragePercentage` §1's check read into `{run_dir}/report-check.json`; `<recommendationCount>` is the report frontmatter's `recommendationCount`, the count synthesize took from its verdict rollup. Then run, in every mode (the emitter writes result files only into a folder that exists):
 
 ```bash
@@ -151,4 +143,4 @@ When `{headless_mode}` is false, display:
 
 Re-run **[VS] Verify Stack** anytime after making changes to your skills or architecture document."
 
-Delete the run folder, whose inventory, summaries and payloads the run no longer needs: `rm -rf "{run_dir}"`. If `{workflow.on_complete}` is non-empty, carry out that instruction now (e.g. route the verdict onward or trigger a downstream step); in headless, display one line naming what it did. When it fails, display `on_complete failed: {reason}` on a line of its own and continue: the hook never fails the run, whose report and result files are written. When `{headless_mode}` is true, then bind `{result_envelope_line}` ← `{verify_stack_result_line}`: a headless workflow the instruction started binds its own result line to `{result_envelope_line}`, so binding it only now keeps this run's line the one the health check displays last. Then load, read the full file, and execute `{nextStepFile}`, even when the instruction started another workflow: the health-check step is the true terminal step of this workflow.
+Delete the run folder, whose inventory, summaries and payloads the run no longer needs: `rm -rf "{run_dir}"`. If `{workflow.on_complete}` is non-empty, carry out that instruction now (e.g. route the verdict onward or trigger a downstream step) and display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives; in headless, display one line naming what it did. When it fails, display `on_complete failed: {reason}` on a line of its own and continue: the hook never fails the run, whose report and result files are written. When `{headless_mode}` is true, then bind `{result_envelope_line}` ← `{verify_stack_result_line}`: a headless workflow the instruction started binds its own result line to `{result_envelope_line}`, so binding it only now keeps this run's line the one the health check displays last. Then load, read the full file, and execute `{nextStepFile}`, even when the instruction started another workflow: the health-check step is the true terminal step of this workflow.

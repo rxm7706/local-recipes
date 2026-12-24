@@ -1,18 +1,10 @@
 ---
 nextStepFile: 'rank-and-confirm.md'
-scanManifestsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-manifests.py'
-  - '{project-root}/src/shared/scripts/skf-scan-manifests.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+scanManifestsHelper: '{project-root}/_bmad/skf/scripts/skf-scan-manifests.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 runFile: '{run_dir}/run.json'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 2: Detect Manifests
 
@@ -34,7 +26,7 @@ Take the dependency manifests of `{scan_root}` (the folder step 1 chose) from th
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
 ### 1. Check for Explicit Dependency List
 
@@ -50,7 +42,7 @@ Store the explicit list as `raw_dependencies` and skip to [Display Detection Sum
 
 ### 2. Scan and Parse Manifests
 
-Step 1 §3 ran the deterministic manifest scanner on `{scan_root}` and kept its JSON as `{manifest_scan}`: use it. Run the scanner again only on a folder the user names below. **Resolve `{scanManifestsHelper}`** from `{scanManifestsProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-manifests:scan`) with "**Cannot proceed.** `skf-scan-manifests.py` is missing, so no manifest can be read. Re-install SKF, then re-run."
+Step 1 §3 ran the deterministic manifest scanner on `{scan_root}` and kept its JSON as `{manifest_scan}`: use it. Run the scanner again only on a folder the user names below. `{scanManifestsHelper}` is SKF's `skf-scan-manifests.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `detect-manifests:scan`) with "**Cannot proceed.** `skf-scan-manifests.py` is missing, so no manifest can be read. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 ```bash
 uv run {scanManifestsHelper} scan {scan_root} --include-dev
@@ -99,7 +91,7 @@ STOP and wait for the user's response. Option 1 binds `explicit_deps` to the nam
 uv run {atomicWriteHelper} write --target "{runFile}" < "{run_dir}/run-bindings.json"
 ```
 
-resolving `{atomicWriteHelper}` from `{atomicWriteProbeOrder}` if it is not bound (step 1 §5 found it). If it exits non-zero, HALT (exit 4, `halt_reason: "write-failure"`, phase `detect-manifests:run-state`) with "**Cannot proceed.** The new `explicit_deps` could not be saved to `{runFile}`: {the first stderr line}.", naming `scan_root` in place of `explicit_deps` after option 2.
+reading `{atomicWriteHelper}` from the frontmatter if it is not bound (step 1 §5 found it). If it exits non-zero, HALT (exit 4, `halt_reason: "write-failure"`, phase `detect-manifests:run-state`) with "**Cannot proceed.** The new `explicit_deps` could not be saved to `{runFile}`: {the first stderr line}.", naming `scan_root` in place of `explicit_deps` after option 2.
 
 When `manifests` is not empty, `raw_dependencies` is `{manifest_scan}` as it stands (the scanner already deduplicates, and step 3 pipes it to the import counter). Surface any `warnings[]` to the user as parse-quality notes. When `folders[]` lists more than one folder, the detection summary says so and names `{scan_root}`, the folder step 1 §3 chose (the whole project unless `project_path` or the user's answer named one package): to stack one package, re-run with `project_path` set to its folder.
 

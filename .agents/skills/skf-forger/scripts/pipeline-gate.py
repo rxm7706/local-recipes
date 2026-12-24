@@ -15,7 +15,7 @@ to TS as `--threshold=N`, and TS settles its own verdict, caps and 80% floor
 fallback included.
 
 The rules mirror the Circuit Breakers table in
-`src/shared/references/pipeline-contracts.md`:
+`skills/bmod-skf/scripts/shared/references/pipeline-contracts.md`:
 
   TS  continue only on the settled verdict PASS, which TS routes to export
       (`next_workflow` is `export-skill`). FAIL, INCONCLUSIVE and

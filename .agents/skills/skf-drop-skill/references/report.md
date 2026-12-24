@@ -3,29 +3,23 @@ nextStepFile: 'health-check.md'
 # {dropRosterHelper}: the §1 remaining versions.
 dropRosterHelper: 'scripts/drop-roster.py'
 # {emitEnvelopeHelper}: the §2 result contract.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 # {resolveCustomizationHelper}: the §2 post-drop hook's `on_complete` value.
-resolveCustomizationProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-customization.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-customization.py'
+resolveCustomizationHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-customization.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Render the report block in {document_output_language}. -->
 
 # Step 3: Report Drop Results
 
 ## STEP GOAL:
 
-Present a clear, final summary of what the drop workflow changed — manifest state, platform context files, deleted directories, disk freed, and remaining versions — so the user can verify the outcome and know whether any manual follow-up is required.
+Present a clear, final summary of what the drop workflow changed (manifest state, platform context files, deleted directories, disk freed, and remaining versions) so the user can verify the outcome and know whether any manual follow-up is required.
 
 ## Rules
 
-- Focus only on reporting results stored in context by step 2 — do not re-execute any part of the drop
+- Focus only on reporting results stored in context by step 2; do not re-execute any part of the drop
 - Do not hide verification errors, failed context file rebuilds or folders a purge could not delete
-- When a helper is not bound, it resolves to the first existing path in its probe order: `{emitEnvelopeHelper}` in `{emitEnvelopeProbeOrder}`.
-- The post-drop hook runs `{resolveCustomizationHelper}`, resolved from `{resolveCustomizationProbeOrder}` when it is not bound.
+- When a helper is not bound, read it again from this file's frontmatter: `{emitEnvelopeHelper}`.
+- The post-drop hook runs `{resolveCustomizationHelper}`, read from the frontmatter when it is not bound.
 
 ## MANDATORY SEQUENCE
 
@@ -84,6 +78,8 @@ The shared emitter writes the result contract (`shared/references/output-contrac
 - `{record_status}` is `"partial"` when some (but not all) purge folders failed to delete (step 2's `purge_status`); then also put step 2's `delete_failures` in `summary.delete_failures`. Otherwise it is `"success"`. A full purge failure and a failed manifest write never reach this step: step 2 HALTs with `halt_reason: "delete-failed"` or `"manifest-write-failed"`.
 - The payload carries no `warnings`: the emitter adds the ones step 2 recorded, so a run whose envelope reads `success` still names what needs a manual fix.
 
+**On-complete disclosure.** When `{onCompleteCommand}` is not bound, bind it first as this step's hook does. When it is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 Then run, in every mode:
 
 ```bash
@@ -97,7 +93,7 @@ Bind `{result_json_path}` ← the `result_path` of the `SKF_DROP_SKILL_RESULT_JS
 When `{onCompleteCommand}` is not bound, bind it to the `workflow.on_complete` value this prints, or to the one in `{skill-root}/customize.toml` when the resolver cannot run:
 
 ```bash
-uv run {resolveCustomizationHelper} --skill {skill-root} --project-root {project-root} --key workflow.on_complete
+uv run {resolveCustomizationHelper} --skill "{skill-root}" --project-root "{project-root}" --key workflow.on_complete
 ```
 
 If `{onCompleteCommand}` is non-empty and `{result_json_path}` is not null, invoke it once the emitter has written the record:
@@ -107,6 +103,8 @@ If `{onCompleteCommand}` is non-empty and `{result_json_path}` is not null, invo
 ```
 
 Run it from `{project-root}`. When it exits non-zero, display "on_complete hook failed (exit {code}): {its first stderr line}" as a line of its own, and never fail the workflow on a hook error: the drop has already completed and may be irreversible. When `{onCompleteCommand}` is empty (bundled default), skip the invocation entirely.
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 Whether or not a hook ran, then delete the run folder, whose payload the emitter has read: `rm -rf "{run_dir}"`.
 

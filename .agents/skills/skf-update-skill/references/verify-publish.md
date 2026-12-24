@@ -1,85 +1,63 @@
 ---
 nextStepFile: 'report.md'
 # `{descriptionGuardHelper}`: §0's guard around every §7 call that may edit
-# SKILL.md. HALT if neither resolves: an external tool's rewrite of the
+# SKILL.md. HALT if it is missing: an external tool's rewrite of the
 # description would stand.
-descriptionGuardProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-description-guard.py'
-  - '{project-root}/src/shared/scripts/skf-description-guard.py'
+descriptionGuardHelper: '{project-root}/_bmad/skf/scripts/skf-description-guard.py'
 # `{updateActiveSymlinkHelper}`: §8's atomic flip of the active link and §8a's
-# check. HALT if neither resolves.
-updateActiveSymlinkProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-update-active-symlink.py'
-  - '{project-root}/src/shared/scripts/skf-update-active-symlink.py'
+# check. HALT if it is missing.
+updateActiveSymlinkHelper: '{project-root}/_bmad/skf/scripts/skf-update-active-symlink.py'
 # `{verifyProvenanceCompletenessHelper}`: §6's `verify`, `fix` and `relabel`.
-# Advisory: if neither exists, §6 records `Provenance: SKIP (verifier missing;
-# re-install SKF)` with a warning.
-verifyProvenanceCompletenessProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-verify-provenance-completeness.py'
-  - '{project-root}/src/shared/scripts/skf-verify-provenance-completeness.py'
-# `{extractionPatternsData}`: §6's node-kind relabel. If neither exists, §6
+# Advisory: if it is missing, §6 records `Provenance: SKIP (verifier missing;
+# ask the bmad skill to run bmad setup skf from the project root)` with a
+# warning.
+verifyProvenanceCompletenessHelper: '{project-root}/_bmad/skf/scripts/skf-verify-provenance-completeness.py'
+# `{extractionPatternsData}`: §6's node-kind relabel. If it is missing, §6
 # fixes no node kind.
-extractionPatternsDataProbeOrder:
-  - '{project-root}/_bmad/skf/skf-create-skill/references/extraction-patterns.md'
-  - '{project-root}/src/skf-create-skill/references/extraction-patterns.md'
-# `{hashContentHelper}`: §7 also runs its `hash` subcommand around `skill-check
-# --fix`, besides its [MANUAL] re-check. HALT if neither resolves.
-hashContentProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-hash-content.py'
-  - '{project-root}/src/shared/scripts/skf-hash-content.py'
-# `{sourceTreeHelper}`: §9's `advance`. If neither exists, skip the call and
+extractionPatternsDataHelper: '{project-root}/_bmad/skf/scripts/shared/references/extraction-patterns.md'
+# `{hashContentHelper}`: §7 also runs its `hash` subcommand around SKF Skill
+# Check's `--fix`, besides its [MANUAL] re-check. HALT if it is missing.
+hashContentHelper: '{project-root}/_bmad/skf/scripts/skf-hash-content.py'
+# `{skillCheckHelper}`: §7's SKF Skill Check, its `check --fix` and its `diff`.
+# HALT if it is missing.
+skillCheckHelper: '{project-root}/_bmad/skf/scripts/skf-skill-check.py'
+# `{sourceTreeHelper}`: §9's `advance`. If it is missing, skip the call and
 # continue: it never gates the workflow.
-sourceTreeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-source-tree.py'
-  - '{project-root}/src/shared/scripts/skf-source-tree.py'
-# Resolve `{cccGitHygieneHelper}` to the first existing path. It keeps ccc's
+sourceTreeHelper: '{project-root}/_bmad/skf/scripts/skf-source-tree.py'
+# `{cccGitHygieneHelper}` keeps ccc's
 # index folders and SKF's workspace lock out of git, and undoes the
-# `.gitignore` edit `ccc init` makes in a workspace clone. If neither path
-# exists, skip the call and continue: it never gates the workflow.
-cccGitHygieneProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-ccc-git-hygiene.py'
-  - '{project-root}/src/shared/scripts/skf-ccc-git-hygiene.py'
-# `{checkWorkspaceDriftHelper}`: §9 passes it to the advance. If neither
-# exists, run the advance without `--drift-helper`, and §9 warns.
-checkWorkspaceDriftProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-check-workspace-drift.py'
-  - '{project-root}/src/shared/scripts/skf-check-workspace-drift.py'
-# `{validateOutputHelper}`: §7's spec check when no skill-check is found. If
-# neither exists, §7 records the check as skipped.
-validateOutputProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-output.py'
-  - '{project-root}/src/shared/scripts/skf-validate-output.py'
-# `{securityScanHelper}`: §7 runs it on the written package. If neither exists,
+# `.gitignore` edit `ccc init` makes in a workspace clone. If the helper is
+# missing, skip the call and continue: it never gates the workflow.
+cccGitHygieneHelper: '{project-root}/_bmad/skf/scripts/skf-ccc-git-hygiene.py'
+# `{checkWorkspaceDriftHelper}`: §9 passes it to the advance. If it is
+# missing, run the advance without `--drift-helper`, and §9 warns.
+checkWorkspaceDriftHelper: '{project-root}/_bmad/skf/scripts/skf-check-workspace-drift.py'
+# `{validateOutputHelper}`: §7's spec check when SKF Skill Check prints no
+# JSON. If the helper is missing, §7 records the check as skipped.
+validateOutputHelper: '{project-root}/_bmad/skf/scripts/skf-validate-output.py'
+# `{securityScanHelper}`: §7 runs it on the written package. If the helper is missing,
 # §7 records the scan as skipped.
-securityScanProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-security-scan.py'
-  - '{project-root}/src/shared/scripts/skf-security-scan.py'
+securityScanHelper: '{project-root}/_bmad/skf/scripts/skf-security-scan.py'
 # `{emitEnvelopeHelper}` and `{runStateHelper}`: SKILL.md binds both, and a
-# lost binding resolves here, first existing path wins. The warnings go to the
+# lost binding is read again from here. The warnings go to the
 # run log through the first; the halt procedure and §10's finish run the
 # second.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-runStateProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-update-run-state.py'
-  - '{project-root}/src/shared/scripts/skf-update-run-state.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+runStateHelper: '{project-root}/_bmad/skf/scripts/skf-update-run-state.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5b: Verify and Publish
 
 ## STEP GOAL:
 
-Check the package write.md wrote (its provenance, skill-check, the [MANUAL] blocks and a security scan), and only then point the active symlink at the new version, move the workspace clone to the commit write.md §3b recorded and close the rollback window.
+Check the package write.md wrote (its provenance, SKF Skill Check, the [MANUAL] blocks and a security scan), and only then point the active symlink at the new version, move the workspace clone to the commit write.md §3b recorded and close the rollback window.
 
 ## Rules
 
 - Focus only on checking the written package and publishing it: write.md wrote the derived artifacts
-- Do not modify merged SKILL.md or `references/` content, apart from §6's citation line and prefix fixes outside `[MANUAL]` blocks, and §7's `skill-check check --fix` edits and body split, which moves no section that holds a `[MANUAL]` block; §7 re-checks the [MANUAL] blocks after them. Any mismatch detected during verification triggers HALT, not repair
+- Do not modify merged SKILL.md or `references/` content, apart from §6's citation line and prefix fixes outside `[MANUAL]` blocks, and §7's SKF Skill Check `check --fix` edits and body split, which moves no section that holds a `[MANUAL]` block; §7 re-checks the [MANUAL] blocks after them. Any mismatch detected during verification triggers HALT, not repair
 - HALT immediately on verification failure: §8 points the `active` link at the new version only after §6 and §7, the last checks that can halt, so every halt before it rolls back a version no reader sees yet. A partial-write skill package is worse than an unchanged one
-- When a helper is not bound, it resolves to the first existing path in its probe order: `{emitEnvelopeHelper}` in `{emitEnvelopeProbeOrder}` and `{runStateHelper}` in `{runStateProbeOrder}`.
+- When a helper is not bound, read it again from this file's frontmatter: `{emitEnvelopeHelper}` and `{runStateHelper}`.
 
 ## Steps
 
@@ -94,7 +72,7 @@ uv run {runStateHelper} halt --run-dir "{run_dir}" \
 SKF_JSON
 ```
 
-Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, always `--lock` and `--owner`, and `--emit` in `{headless_mode}`. Until §10 closes the window, the helper first undoes what this run wrote, keeping a version the `active` link already names (§8, its `kept`); then it removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`rollback-incomplete`, `source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Tell the user in one line what it restored, removed or kept, and name each path its `failed[]` lists for the user to restore or delete by hand. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, resolving to no path) takes `status: "blocked"`, `phase: "write:<the helper's file name>"` and `reason: "<the helper's file name> is missing; re-install SKF"`.
+Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, always `--lock` and `--owner`, and `--emit` in `{headless_mode}`. Until §10 closes the window, the helper first undoes what this run wrote, keeping a version the `active` link already names (§8, its `kept`); then it removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`rollback-incomplete`, `source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Tell the user in one line what it restored, removed or kept, and name each path its `failed[]` lists for the user to restore or delete by hand. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, which is missing) takes `status: "blocked"`, `phase: "write:<the helper's file name>"` and `reason: "<the helper's file name> is missing; ask the bmad skill to run bmad setup skf from the project root"`.
 
 The halt leaves `{run_dir}` in place.
 
@@ -102,15 +80,15 @@ The halt leaves `{run_dir}` in place.
 
 ### 0. Description Guard Protocol
 
-**Used by:** §7 (`skill-check check --fix`, the `skf-shard-body.py` body split and `skill-check split-body --write`).
+**Used by:** §7 (SKF Skill Check's `check --fix` and the `skf-shard-body.py` body split).
 
-The deterministic phases are executed via `{descriptionGuardHelper}`: §7 invokes the helper at the capture and verify-restore points around every `skill-check` call.
+The deterministic phases are executed via `{descriptionGuardHelper}`: §7 invokes the helper at the capture and verify-restore points around every call that may edit SKILL.md.
 
 **Guard outputs.** Each `capture`, run while the in-context SKILL.md copy matches the file on disk, writes the description it reads from `{skill_package}/SKILL.md` to `{run_dir}/description-guard.json`, and each `verify-restore` reads it there with `--captured-file`, so the description never passes through a shell string. Bind `{guarded_description}` ← that file's `description`. Bind `{guard_restored}` ← `restored` and `{guard_diff_kind}` ← `diff_kind` from each `verify-restore`. When `{guard_restored}` is true, set the in-context `description` to `{guarded_description}` so later sections do not work from the tool-mutated value, and record `description_guard_restored: true` with the tool name and `description_guard_diff_kind: {guard_diff_kind}` in workflow context for the evidence report (write.md §4). A later `verify-restore` that exits 0 with `{guard_restored}` false leaves those records in place.
 
 **Empty-snapshot rule.** `verify-restore` refuses an empty or whitespace-only description in `{run_dir}/description-guard.json`, and a file it cannot read (exit 1, file untouched). Never re-run it with the empty value: writing it back would blank the field the guard protects. If the merged description is still in context (the in-context SKILL.md copy), re-run `verify-restore` with that value: write `{"description": <that value as a JSON string>}` to `{run_dir}/description-guard.json` with a file write, never `echo` (the value can hold quotes, `$` or backticks), and run the same `verify-restore` line again, once. Otherwise, or when that re-run exits 1 too, record `description_guard_restored: false` and `description_guard_refused: empty-capture` with the tool name; the evidence report (write.md §4) renders that as a fired guard, not as a clean run.
 
-**Description Guard population** (used by §7 Post-Write Validation when the §0 protocol fires): fill all four fields from context when `description_guard_restored == true` (triggering tool, whether restore succeeded, and what changed, based on the recorded `description_guard_diff_kind`). When `Restored: false`, each of the other three fields is the dash the `Triggering tool` and `Notes` placeholders offer, the clean-run expected state, except when `description_guard_refused == "empty-capture"` (§0's empty-snapshot rule): then set `Triggering tool` to the recorded tool name, `Original description preserved: false`, and `Notes: guard refused: empty captured snapshot (empty-capture)`, so a refused restore is distinguishable from a run where the guard never fired. Same field semantics and populator logic as create-skill step 6 §8.
+**Description Guard population** (used by §7 Post-Write Validation when the §0 protocol fires): fill all four fields from context when `description_guard_restored == true` (triggering tool, whether restore succeeded, and what changed, based on the recorded `description_guard_diff_kind`). When `Restored: false`, each of the other three fields is the `none` the `Triggering tool` and `Notes` placeholders offer, the clean-run expected state, except when `description_guard_refused == "empty-capture"` (§0's empty-snapshot rule): then set `Triggering tool` to the recorded tool name, `Original description preserved: false`, and `Notes: guard refused: empty captured snapshot (empty-capture)`, so a refused restore is distinguishable from a run where the guard never fired. Same field semantics and populator logic as create-skill step 6 §8.
 
 ### 6. Provenance Completeness
 
@@ -168,7 +146,7 @@ When the helper exits 2 it writes no JSON: record `Provenance: WARN (not run: ve
        -o "{run_dir}/relabel-node-kinds.json"
    ```
 
-   It sets each entry's `ast_node_type` to the `kind` of the recipe this run's record of the export names (`ast_recipe`, in a `files` record of `{run_dir}/reextract-records.json`, which re-extract.md §4 or gap-spot-check.md §4 wrote), else to the kind `kind-at` finds at the entry's current `source_line`, and never changes `extraction_method`. Pass `--records` when that file exists, `--source-root` when there is a local source tree, and `--no-kind-at` when `{workspace_drift_status}` is `overridden` (gap-driven.md §3: the tree read is not the recorded commit, so run no `kind-at`). On exit 0 or 1, list each `left_as_warn[]` item as a WARN with its `why`, re-read the map into write.md §3's in-context copy, and add `provenance-map.json` to `files_written[]` when its `files_written[]` names the map. With no candidate for the verifier or `{extractionPatternsData}`, or on exit 2 (then with its stderr line), fix no node kind and list each one as a WARN.
+   It sets each entry's `ast_node_type` to the `kind` of the recipe this run's record of the export names (`ast_recipe`, in a `files` record of `{run_dir}/reextract-records.json`, which re-extract.md §4 or gap-spot-check.md §4 wrote), else to the kind `kind-at` finds at the entry's current `source_line`, and never changes `extraction_method`. Pass `--records` when that file exists, `--source-root` when there is a local source tree, and `--no-kind-at` when `{workspace_drift_status}` is `overridden` (gap-driven.md §3: the tree read is not the recorded commit, so run no `kind-at`). On exit 0 or 1, list each `left_as_warn[]` item as a WARN with its `why`, re-read the map into write.md §3's in-context copy, and add `provenance-map.json` to `files_written[]` when its `files_written[]` names the map. With the verifier or `{extractionPatternsData}` missing, or on exit 2 (then with its stderr line), fix no node kind and list each one as a WARN.
 
 These fixes apply to any entry, a gap-driven `verified` or `moved` entry included (write.md §3). Fix nothing else: each `left_as_warn[]` item stays for a person to decide, and so do `missing` / `orphaned` exports. A `line-not-definition` item with an empty `definition_lines` is never fixed: list its export as unverified.
 
@@ -176,13 +154,13 @@ Map the re-run's `status` to the `Provenance:` line of the write.md §4 evidence
 
 **Under the drift override** (`{workspace_drift_status}` is `overridden`, gap-driven.md §3), the verifier read `{source_root}` at HEAD, not the pinned commit, and a file or line missing at HEAD may still be at the pinned commit: end the `Provenance:` line of the Validation Summary, and each WARN this section lists for a `stale[]` finding (`file-missing`, `line-out-of-bounds`, `line-invalid`, `line-not-definition`), an unverified export or a finding `fix` left as `line-moves-skipped`, with ` (drift override: HEAD {head_short_sha} is not pinned {pinned_short_sha})`.
 
-**Verifier missing:** if neither probe path resolves, record `Provenance: SKIP (verifier missing; re-install SKF)` in the evidence report's Validation Summary, add `provenance: verifier missing; re-install SKF to check provenance completeness` to `warnings[]`, recorded as **Warnings go to the run log** says, and go on to §7. Compare no set and check no line by hand: an LLM set-diff can silently pass a dropped or orphaned entry.
+**Verifier missing:** if `{verifyProvenanceCompletenessHelper}` is missing, record `Provenance: SKIP (verifier missing; ask the bmad skill to run bmad setup skf from the project root)` in the evidence report's Validation Summary, add `provenance: verifier missing; ask the bmad skill to run bmad setup skf from the project root to check provenance completeness` to `warnings[]`, recorded as **Warnings go to the run log** says, and go on to §7. Compare no set and check no line by hand: an LLM set-diff can silently pass a dropped or orphaned entry.
 
 ### 7. Run Post-Write Validation
 
-skill-check runs once per update, here, against the written package, and once more after a body split (below) to read the score the split left. Check that it is available, never assume it: run `npx skill-check -h`.
+SKF Skill Check runs once per update, here, against the written package, and once more after a body split (below) to read the score the split left. `{skillCheckHelper}` is SKF's `skf-skill-check.py` helper under the module root, a Python port of skill-check 1.2.0 that ships with SKF, so no probe comes first. If it or `{hashContentHelper}` is missing, HALT before any call below with status `halted-for-write-failure` (halt procedure: `phase: "write:skill-check"`, `path: "{skill_package}"`, `reason: "<the missing script> is missing; ask the bmad skill to run bmad setup skf from the project root"`): the frontmatter's HALT wins over the no-JSON path below, which is for an SKF Skill Check that ran and printed nothing.
 
-**Description Guard Protocol:** every invocation below that may modify SKILL.md (`skill-check check --fix`, the `skf-shard-body.py` body split and any `split-body` write) must run inside the four-phase guard defined in §0. Invoke `{descriptionGuardHelper}` at the capture and verify-restore points around each call:
+**Description Guard Protocol:** every invocation below that may modify SKILL.md (SKF Skill Check's `check --fix` and the `skf-shard-body.py` body split) must run inside the four-phase guard defined in §0. Invoke `{descriptionGuardHelper}` at the capture and verify-restore points around each call:
 
 ```bash
 uv run {descriptionGuardHelper} capture "{skill_package}/SKILL.md" > "{run_dir}/description-guard.json"
@@ -192,13 +170,13 @@ uv run {descriptionGuardHelper} verify-restore "{skill_package}/SKILL.md" \
     --captured-file "{run_dir}/description-guard.json"
 ```
 
-**If skill-check is available:**
+**Run SKF Skill Check:**
 
 - **Hash before --fix:** before the §0 guard's `capture` for the `--fix` call below, run `uv run {hashContentHelper} hash "{skill_package}/SKILL.md"` from `{project-root}` and keep the `content_hash` it prints.
-- Run `npx skill-check check "{skill_package}" --fix --format json --no-security-scan` **inside the §0 guard**, with its output captured apart (`> "{run_dir}/skill-check.json" 2> "{run_dir}/skill-check.stderr"; echo "skill-check exited $?"` after it). One call validates the package against the spec, scores it and fixes what has one answer; `--no-security-scan` leaves the security scan to **Security scan** below. Read the JSON, not the exit code: the quality score (`scores[].score`, the entry matching the skill, or a top-level `qualityScore` on an older skill-check), and the remaining `diagnostics[]`, from the JSON object at the start of `{run_dir}/skill-check.json` (stdout can go on after it, a `Wrote <path>` line when the project config sets a report path). Give the call the longest timeout your shell tool takes. When no "skill-check exited" line came back, the shell tool stopped the call before skill-check finished: still run the guard's `verify-restore` and the second `hash` call below before reading `{run_dir}/skill-check.json`.
+- Run `uv run {skillCheckHelper} check "{skill_package}" --fix --format json --profile parity --skill-dir-name {skill_name}` **inside the §0 guard**, with its output captured apart (`> "{run_dir}/skill-check.json" 2> "{run_dir}/skill-check.stderr"; echo "skill-check exited $?"` after it). One call validates the package against the spec, scores it and fixes what has one answer; it runs no security scan (**Security scan** below does), and its `--fix` leaves `description` alone, since this call never passes `--fix-description`. Read the JSON, not the exit code (it exits 1 when `summary.errorCount` is above 0): the quality score (`scores[].score`, the entry matching the skill) and the remaining `diagnostics[]`, from `{run_dir}/skill-check.json`, which holds nothing after the JSON. When no "skill-check exited" line came back, the shell tool stopped the call before SKF Skill Check finished: still run the guard's `verify-restore` and the second `hash` call below before reading `{run_dir}/skill-check.json`.
 - **Context sync after --fix:** after that call's `verify-restore`, run `uv run {hashContentHelper} hash "{skill_package}/SKILL.md"` again. When the `content_hash` it prints differs from the one kept before the call, or either `hash` call printed no `content_hash`, re-read SKILL.md into the in-context copy, so the report does not work from a copy that differs from the file on disk. The §0 guard has already restored `description` if it diverged.
 - If `body.max_lines` or `body.max_tokens` is reported, load, read the full file and follow `references/body-split.md`, **inside the §0 guard**.
-- When a previous version is on disk (outside gap-driven mode), run `npx skill-check diff "{skill_group}/{baseline_version}/{skill_name}" "{skill_package}"` and record its new and fixed issues as informational; otherwise record `Diff: SKIP`.
+- When a previous version is on disk (outside gap-driven mode), run `uv run {skillCheckHelper} diff "{skill_group}/{baseline_version}/{skill_name}" "{skill_package}" --format json > "{run_dir}/skill-check-diff.json"` and record as informational, from its JSON, the `onlyB` diagnostics (new in this version) and the `onlyA` ones (fixed since the previous version), with their `counts`; when the file holds no JSON object, record `Diff: SKIP (SKF Skill Check diff failed)`. Otherwise record `Diff: SKIP`.
 
 **Re-check the [MANUAL] blocks** once `--fix` and any split have run, from `{project-root}`:
 
@@ -207,11 +185,13 @@ uv run {hashContentHelper} manual-verify "{skill_package}/SKILL.md" \
     --inventory "{manual_inventory}"
 ```
 
-On `ok` false, HALT with status `halted-for-manual-mismatch`, as write.md §1 does. The halt procedure takes `phase: "write:verify-manual-integrity"`, `path: "{skill_package}/SKILL.md"`, `reason: "[MANUAL] blocks changed after skill-check: modified {modified}; missing {missing}"`. Alert the user: "**[MANUAL] section integrity failure after skill-check.** Blocks modified (interior changed): {modified}. Blocks missing (markers lost): {missing}. Verified against the inventory `{manual_inventory}`. {manual_recovery}", with `{manual_recovery}` as write.md §1 gives it: §8 has not pointed the `active` link at a new version yet, so this halt rolls back as write.md §1's does.
+On `ok` false, HALT with status `halted-for-manual-mismatch`, as write.md §1 does. The halt procedure takes `phase: "write:verify-manual-integrity"`, `path: "{skill_package}/SKILL.md"`, `reason: "[MANUAL] blocks changed after SKF Skill Check: modified {modified}; missing {missing}"`. Alert the user: "**[MANUAL] section integrity failure after SKF Skill Check.** Blocks modified (interior changed): {modified}. Blocks missing (markers lost): {missing}. Verified against the inventory `{manual_inventory}`. {manual_recovery}", with `{manual_recovery}` as write.md §1 gives it: §8 has not pointed the `active` link at a new version yet, so this halt rolls back as write.md §1's does.
 
-**If skill-check is unavailable:** record `Diff: SKIP`, and check the structure by script instead: resolve `{validateOutputHelper}` ← first existing path in `{validateOutputProbeOrder}` and, from `{project-root}`, run `uv run {validateOutputHelper} "{skill_package}"`. Record `Spec compliance: PASS (skf-validate-output.py)` when it reports no issue, and `Spec compliance: WARN (skf-validate-output.py)` with each issue it reports otherwise; when no candidate resolves, record `Spec compliance: SKIP (skill-check unavailable, no validator)`. Nothing here changes SKILL.md, so the [MANUAL] re-check above does not run.
+**If `{run_dir}/skill-check.json` does not start with a JSON object**, SKF Skill Check ran and stopped before it validated (exit 2 on a usage or internal error, which prints nothing on stdout): record `Diff: SKIP`, and check the structure by script instead: use `{validateOutputHelper}` (SKF's `skf-validate-output.py` helper under the module root) and, from `{project-root}`, run `uv run {validateOutputHelper} "{skill_package}"`. Record `Spec compliance: PASS (skf-validate-output.py)` when it reports no issue, and `Spec compliance: WARN (skf-validate-output.py)` with each issue it reports otherwise; when the helper is missing, record `Spec compliance: SKIP (SKF Skill Check failed, no validator)`.
 
-**Security scan**, whether or not skill-check is available: resolve `{securityScanHelper}` ← first existing path in `{securityScanProbeOrder}` and, from `{project-root}`, run `uv run {securityScanHelper} run --package "{skill_package}"` with the longest timeout your shell tool takes (it ends within two minutes). It runs Snyk Agent Scan, at the version it pins, only when `SNYK_TOKEN` is set, and reads the scanner's own JSON report, so rely on the JSON it prints, never on an exit code. Record the Validation Summary's `Security` row from its `security_result` and `note`: `Security: PASS ({note})` for `pass`, `Security: WARN ({note}: {each findings[] entry's text})` for `warn`, each finding an advisory warning, and `Security: SKIP ({note})` for `skipped`. When no `{securityScanProbeOrder}` path exists, record `Security: SKIP (skf-security-scan.py missing)`; when the call prints no JSON object, record `Security: SKIP (skf-security-scan.py printed no result)`.
+**Security scan**, whether or not SKF Skill Check printed a result: use `{securityScanHelper}` (SKF's `skf-security-scan.py` helper under the module root) and, from `{project-root}`, run `uv run {securityScanHelper} run --package "{skill_package}"` with the longest timeout your shell tool takes (it stops scanning at 110 seconds, and one very long line can hold it past that). It runs SKF's built-in security checks, which need no account or token, so every update scans the package; rely on the JSON it prints, never on an exit code. Record the Validation Summary's `Security` row from its `security_result` and `note`: `Security: PASS ({note})` for `pass`, `Security: WARN ({note}: {each findings[] entry's text})` for `warn`, each finding an advisory warning, and `Security: SKIP ({note})` for `skipped`. When `{securityScanHelper}` is missing, record `Security: SKIP (skf-security-scan.py missing)`; when the call prints no JSON object, record `Security: SKIP (skf-security-scan.py printed no result)`.
+
+**A skipped scan goes to the run log too**, so a headless caller reads why `skf_update.security_result` is `skipped`: add `security-scan-skipped: {the note in the SKIP row}` to `warnings[]`, recorded as **Warnings go to the run log** says, these two cases included.
 
 Record the results in the evidence report's Validation Summary (write.md §4): `Spec compliance` from the score and the remaining `diagnostics[]`, `Diff`, and `Security` as the security scan rule above reads it (its first word `PASS`, `WARN` or `SKIP`, its note in parentheses after it), with any `description_guard_restored` event the §0 protocol recorded. They are advisory: do not block on warnings.
 
@@ -254,7 +234,7 @@ On `ok` (exit 0), continue to §9. On any other exit, or no JSON on stdout (exit
 
 ### 9. Move the Workspace Clone to the Recorded Commit
 
-Run only when `{source_tree_status}` is `ready` and `{workspace_clone}` is not null. test-skill and audit-skill read the skill's source from metadata.json `source_root`, the clone SKF keeps for this repository, and test-skill compares its HEAD with the `source_commit` write.md §3b just wrote. From `{project-root}`, resolve `{sourceTreeHelper}` ← first existing path in `{sourceTreeProbeOrder}`, `{cccGitHygieneHelper}` ← first existing path in `{cccGitHygieneProbeOrder}` and `{checkWorkspaceDriftHelper}` ← first existing path in `{checkWorkspaceDriftProbeOrder}`, then run:
+Run only when `{source_tree_status}` is `ready` and `{workspace_clone}` is not null. test-skill and audit-skill read the skill's source from metadata.json `source_root`, the clone SKF keeps for this repository, and test-skill compares its HEAD with the `source_commit` write.md §3b just wrote. From `{project-root}`, use `{sourceTreeHelper}` (SKF's `skf-source-tree.py` helper under the module root), `{cccGitHygieneHelper}` (SKF's `skf-ccc-git-hygiene.py` helper under the module root) and `{checkWorkspaceDriftHelper}` (SKF's `skf-check-workspace-drift.py` helper under the module root), then run:
 
 ```bash
 uv run {sourceTreeHelper} advance \
@@ -269,13 +249,13 @@ uv run {sourceTreeHelper} advance \
     [--drift-helper "{checkWorkspaceDriftHelper}"]
 ```
 
-Pass `--hygiene-helper` and `--drift-helper` only when they resolved. `{source_commit}` is the commit load-baseline.md §6 read from metadata.json, before write.md §3b recorded `{target_commit}`, and `{tree_timeout}` is the time limit load-baseline.md §6b chose: the helper stops itself within it.
+Pass `--hygiene-helper` and `--drift-helper` only when they exist. `{source_commit}` is the commit load-baseline.md §6 read from metadata.json, before write.md §3b recorded `{target_commit}`, and `{tree_timeout}` is the time limit load-baseline.md §6b chose: the helper stops itself within it.
 
 Bind `{advance_status}` ← `status`, `{advance_skip_reason}` ← `skip_reason`, `{advance_head}` ← `head_sha`, `{advance_log}` ← `log_message` and `{advance_warnings}` ← `warnings`. Log `{advance_log}` in the evidence report and add each `{advance_warnings}` entry to `warnings[]` as `source-tree: <entry>`.
 
 - **`advanced` or `ok`:** continue.
 - **`skipped`:** add `workspace-clone-not-updated: {advance_skip_reason}; {workspace_clone} holds {advance_head or "no commit"}, so test-skill stops with workspace-drift until it holds {target_commit}` to `warnings[]`, and continue.
-- **`{sourceTreeHelper}` does not resolve, or the command fails or prints no JSON:** add the same warning with reason `helper-unavailable`, and continue.
+- **`{sourceTreeHelper}` is missing, or the command fails or prints no JSON:** add the same warning with reason `helper-unavailable`, and continue.
 
 This section never halts: the skill is written, and only the clone test-skill reads is out of step.
 

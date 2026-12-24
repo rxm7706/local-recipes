@@ -1,23 +1,16 @@
 ---
 # `shared/health-check.md` resolves relative to the SKF module root
-# (`{project-root}/_bmad/skf/` when installed, `{project-root}/src/` during
-# development), NOT relative to this step file.
+# ({project-root}/_bmad/skf/scripts/), NOT relative to this step file.
 nextStepFile: 'shared/health-check.md'
-# Resolve `{sourceTreeHelper}` to the first existing path. §1b removes
-# the private source tree load-baseline.md §6b prepared. If neither path exists,
+# `{sourceTreeHelper}`: §1b removes
+# the private source tree load-baseline.md §6b prepared. If the helper is missing,
 # skip the call and continue: a later run removes a tree left behind once
 # it is seven days old.
-sourceTreeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-source-tree.py'
-  - '{project-root}/src/shared/scripts/skf-source-tree.py'
-# Resolve `{runLockHelper}` to the first existing path. If neither exists,
+sourceTreeHelper: '{project-root}/_bmad/skf/scripts/skf-source-tree.py'
+# `{runLockHelper}`: §1 releases the run lock. If the helper is missing,
 # say the lock stays and continue: a later update replaces it once stale.
-runLockProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-run-lock.py'
-  - '{project-root}/src/shared/scripts/skf-run-lock.py'
+runLockHelper: '{project-root}/_bmad/skf/scripts/skf-run-lock.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 7: Workflow Health Check
 
@@ -27,7 +20,7 @@ Release the concurrency lock and the private source tree, remove this update's r
 
 ## Steps
 
-1. **Release the concurrency lock** init.md §1b took (skip when `detect_only_mode` or `dry_run_mode` is true: those modes take none). Resolve `{runLockHelper}` ← first existing path in `{runLockProbeOrder}` and, from `{project-root}`, run:
+1. **Release the concurrency lock** init.md §1b took (skip when `detect_only_mode` or `dry_run_mode` is true: those modes take none). Use `{runLockHelper}` (SKF's `skf-run-lock.py` helper under the module root) and, from `{project-root}`, run:
 
    ```bash
    uv run {runLockHelper} release \
@@ -39,9 +32,9 @@ Release the concurrency lock and the private source tree, remove this update's r
 
    - `released` true, or `reason` `absent`: continue.
    - `reason` `not-owner`: another update took the lock over after this run's lock went stale, and the helper left that run's lock in place. Tell the user in one line "The run lock {forge_data_folder}/{skill_name}/.skf-update.lock now belongs to {held_by}: another update of {skill_name} took it over while this one ran.", then continue.
-   - No candidate resolves, or the command fails or prints no JSON: tell the user in one line "The run lock {forge_data_folder}/{skill_name}/.skf-update.lock was not released ({the first stderr line, or 'skf-run-lock.py is missing'}); delete it when no update of {skill_name} is running.", then continue.
+   - The helper is missing, or the command fails or prints no JSON: tell the user in one line "The run lock {forge_data_folder}/{skill_name}/.skf-update.lock was not released ({the first stderr line, or 'skf-run-lock.py is missing'}); delete it when no update of {skill_name} is running.", then continue.
 
-1b. **Remove the private source tree** load-baseline.md §6b prepared, in every mode (`--detect-only` and `--dry-run` included), when `{source_tree}` is set: resolve `{sourceTreeHelper}` ← first existing path in `{sourceTreeProbeOrder}` and, from `{project-root}`, run `uv run {sourceTreeHelper} close --tree "{source_tree}"`. `{source_tree}` is the `tree` path the helper's `open` printed in load-baseline.md §6b; close also takes the run folder that holds it (where `changed-files.json` sits), and refuses any other folder. Bind `{source_tree_close}` ← `status` and `{source_tree_close_warnings}` ← `warnings`, and never stop on the result:
+1b. **Remove the private source tree** load-baseline.md §6b prepared, in every mode (`--detect-only` and `--dry-run` included), when `{source_tree}` is set: use `{sourceTreeHelper}` (SKF's `skf-source-tree.py` helper under the module root) and, from `{project-root}`, run `uv run {sourceTreeHelper} close --tree "{source_tree}"`. `{source_tree}` is the `tree` path the helper's `open` printed in load-baseline.md §6b; close also takes the run folder that holds it (where `changed-files.json` sits), and refuses any other folder. Bind `{source_tree_close}` ← `status` and `{source_tree_close_warnings}` ← `warnings`, and never stop on the result:
 
    - `removed` or `missing`: continue.
    - `refused`: run the command once more with `--tree` set to the exact `tree` value `open` printed, and bind its result the same way.

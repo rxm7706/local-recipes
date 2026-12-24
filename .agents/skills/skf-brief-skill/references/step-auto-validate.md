@@ -1,12 +1,8 @@
 ---
 nextStepFile: 'health-check.md'
 qmdRegistrationFile: 'references/qmd-collection-registration.md'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1b: Auto-Brief Validation
 
@@ -25,7 +21,7 @@ To check the auto-generated brief against the schema and show a concise summary 
 
 Read the brief from `{forge_data_folder}/{skill_name}/skill-brief.yaml` (written by step-auto-brief §4).
 
-**Resolve `{validateBriefSchemaHelper}`** from `{validateBriefSchemaProbeOrder}`; first existing path wins. HALT if no candidate exists.
+`{validateBriefSchemaHelper}` is SKF's `skf-validate-brief-schema.py` helper under the module root. HALT if it is missing.
 
 Validate the brief against the schema:
 
@@ -74,6 +70,8 @@ Where `{N}` is the count of `scope_include` patterns and `{M}` is the count of `
 
 **QMD registration.** When the run's forge tier (step 0 §1) is Deep and QMD is available, load `{qmdRegistrationFile}` and follow it, then come back here: it indexes the brief, and a warning it raises is recorded in the run sink before the envelope below is built. Otherwise skip this.
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 Build the `SKF_BRIEF_RESULT_JSON` envelope with `mode: "auto"`, through the `{emitEnvelopeHelper}` SKILL.md On Activation step 4 resolved (`references/invocation-contract.md` defines each field), which folds in the warnings the run recorded. Bind `{result_envelope_line}` to the line it prints, and do not display it here: the shared health check displays it verbatim as the run's last line, the final message the pipeline reads:
 
 ```bash
@@ -82,7 +80,7 @@ uv run {emitEnvelopeHelper} emit --workflow skf-brief-skill --run-dir "{run_dir}
 SKF_BRIEF_RESULT
 ```
 
-Where `{brief_path}` is `{forge_data_folder}/{skill_name}/skill-brief.yaml`. If `{emitEnvelopeHelper}` has no path, or the helper exits non-zero or prints no line, leave `{result_envelope_line}` empty and display its error: the brief is already written, so the run goes on.
+Where `{brief_path}` is `{forge_data_folder}/{skill_name}/skill-brief.yaml`. If `{emitEnvelopeHelper}` is missing, or the helper exits non-zero or prints no line, leave `{result_envelope_line}` empty and display its error: the brief is already written, so the run goes on.
 
 **On-complete hook.** Right after the envelope, if `{onCompleteCommand}` is non-empty (resolved at SKILL.md On Activation §3 from `workflow.on_complete`), run it from `{project-root}`:
 
@@ -91,6 +89,8 @@ Where `{brief_path}` is `{forge_data_folder}/{skill_name}/skill-brief.yaml`. If 
 ```
 
 A hook error never fails the run: on a non-zero exit or a process error, display one line, `on_complete hook failed (exit {code}): {first line of its stderr}`, and continue. The envelope is already bound, so it does not carry this line. When `{onCompleteCommand}` is empty, skip the hook. If step-auto-brief.md could not write the brief, the run halted there, so the hook never names a missing file.
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 **Remove the run folder.** The brief is written, so the folder step 0 §1 created has done its job; remove it (the guard keeps the command to that folder):
 

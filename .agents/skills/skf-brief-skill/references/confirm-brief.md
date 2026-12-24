@@ -5,8 +5,6 @@ analyzeStepFile: 'analyze-target.md'
 draftCheckpointFile: 'references/draft-checkpoint.md'
 ---
 
-<!-- Config: communicate in {communication_language}. -->
-
 # Step 4: Confirm Brief
 
 ## Rules
@@ -17,7 +15,7 @@ draftCheckpointFile: 'references/draft-checkpoint.md'
 
 ### 1. Assemble Complete Brief
 
-Use the values steps 1 to 3 accepted, all in conversation, without loading `assets/skill-brief-schema.md` (§4 loads it only to cite a field's rule): §2 shows the fields the user reviews, and step 5 §3 names every key the writer takes. On a derive run, `forge_tier` is the `tier` step 0 §1 bound, `created` is today's date and `created_by` is `{user_name}`; an unset `scripts_intent` or `assets_intent` is `detect`. A headless run takes both from `normalized`, the arguments step 1's input gate validated.
+Use the values steps 1 to 3 accepted, all in conversation, without loading `shared/references/skill-brief-schema.md` (§4 loads it only to cite a field's rule): §2 shows the fields the user reviews, and step 5 §3 names every key the writer takes. On a derive run, `forge_tier` is the `tier` step 0 §1 bound, `created` is today's date and `created_by` is `{author_name}`; an unset `scripts_intent` or `assets_intent` is `detect`. A headless run takes both from `normalized`, the arguments step 1's input gate validated.
 
 **Ratify run (`ratify_mode: true`):** steps 2-3 were skipped (step 1 ratified a brief through `references/gather-intent-ratify.md`: a brief path when invoking the skill or at the first prompt, step 1's `[U] Revise`, or a headless `from_brief`), so there is no fresh steps 01-03 output to compile. Use the brief context variables **hydrated from the parsed brief** at step 1 in place of that output: the hydrated variable names match the field references below one-for-one. `detected_version` is absent on this path; rely on the hydrated `version` (step 5 writes from the ratified file, which keeps it).
 
@@ -38,17 +36,17 @@ Skill Brief: {name}
 Target:      {source_repo}
 Target ref:  {target_ref; omit this line entirely when target_ref is unset}
 Language:    {language}
-Forge Tier:  {forge_tier} — {tier_gloss}
+Forge Tier:  {forge_tier} ({tier_gloss})
 Description: {description}
 
 Scope: {scope.type}
   Include: {scope.include patterns, one per line}
   Exclude: {scope.exclude patterns, one per line}
   Notes:   {scope.notes}
-  Tier-A:  {scope.tier_a_include patterns, one per line — omit this line entirely if scope.tier_a_include unset}
+  Tier-A:  {scope.tier_a_include patterns, one per line; omit this line entirely if scope.tier_a_include unset}
   Registry: {scope.registry_path; omit this line entirely when unset}
   Variants: {scope.ui_variants names; omit this line entirely when unset}
-  Rationale: {chosen} chosen over {recommended} — {reason}
+  Rationale: {chosen} chosen over {recommended}: {reason}
              {omit this line entirely if scope.rationale absent}
 
 {If source_type is "docs-only":}
@@ -66,10 +64,10 @@ Assets:     {assets_intent, with (default) when unset}: {assets_gloss}
 Source Authority: {source_authority}
 
 {If target_version is set:}
-Target Version: {target_version} (user-specified)
+Target Version: {target_version, less one leading v before a digit, as the brief is written: v2.0.3 shows 2.0.3} (user-specified)
 Detected Version: {detected_version or "N/A"}
 {Else:}
-Version:    {version; a derive run's is the detected version when it is full X.Y.Z, else 1.0.0 (default)}
+Version:    {version, less one leading v before a digit, as the brief is written: v1.4.0 shows 1.4.0; a derive run's is the detected version when it is full X.Y.Z, else 1.0.0 (default)}
 
 Created:    {created}
 Created by: {created_by}
@@ -79,15 +77,15 @@ Created by: {created_by}
 
 Glosses (substitute the matching one-liner for `{tier_gloss}`, `{scripts_gloss}`, `{assets_gloss}` above so the user can decode each value at a glance):
 
-- **Forge tier glosses** —
+- **Forge tier glosses**:
   - `Quick`: text-only extraction; AST and semantic discovery off
   - `Forge`: AST-grep on; semantic and re-ranking off
   - `Forge+`: AST-grep + ccc semantic discovery; re-ranking off
   - `Deep`: full pipeline: AST + ccc + qmd portfolio search + LLM re-ranking
 
-- **`scripts_intent` / `assets_intent` glosses** —
+- **`scripts_intent` / `assets_intent` glosses**:
   - `detect`: SKF will scan source for the standard `scripts/`/`bin/`/`tools/`/`cli/` (or `assets/`/`templates/`/`schemas/`/`configs/`) directories during create-skill and decide automatically (when one of the four script folders is a Python package, holding `__init__.py`, only its `__main__.py` and the modules with a shebang or a `__main__` block count as scripts)
-  - `none`: no script/asset packaging — create-skill will skip the detection pass
+  - `none`: no script/asset packaging; create-skill will skip the detection pass
   - free-text (anything else): a description of what to package; create-skill treats it as the user's spec"
 
 ### 3. Highlight Items Needing Attention
@@ -124,7 +122,7 @@ You can:
 ### 4. Handle Inline Adjustments
 
 If the user requests changes to specific fields (name, description, version, scripts or assets intent, etc.):
-- If the adjustment requires explaining a field's validation rule or allowed values, load `assets/skill-brief-schema.md` now (otherwise skip the read: the common path does not need it)
+- If the adjustment requires explaining a field's validation rule or allowed values, load `shared/references/skill-brief-schema.md` now (otherwise skip the read: the common path does not need it)
 - Make the adjustment
 - On an interactive run that is not a ratify run, load `{draftCheckpointFile}` and follow Half 2 (Checkpoint Write), so an interrupted run resumes with the adjustment; a new name moves the draft to it
 - Re-present the updated brief
@@ -143,5 +141,5 @@ Display: **Select an Option:** [R] Revise Scope [C] Approve and Write [X] Cancel
 
 #### Execution rules:
 
-- **GATE [default: C]** — If `{headless_mode}`: auto-proceed with [C] Confirm, log: "headless: auto-confirm brief"
+- **GATE [default: C]**: If `{headless_mode}`: auto-proceed with [C] Confirm, log: "headless: auto-confirm brief"
 

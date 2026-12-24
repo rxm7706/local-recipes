@@ -1,41 +1,34 @@
 ---
 qmdRegistrationFile: 'references/qmd-collection-registration.md'
 nextStepFile: 'health-check.md'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5: Write Brief
 
 ## Rules
 
-- Focus only on writing the file — all decisions have been made
-- Do not change any field values without user request — the brief was already approved
-- All user-facing output in `{communication_language}`; written artifact (`description`, `notes`) in `{document_output_language}`
+- Focus only on writing the file: all decisions have been made
+- Do not change any field values without user request: the brief was already approved. The writer drops one leading `v` of the version (a tag pin's `v2.0.3` is written `2.0.3`, since the version folders hold the release) and says so in its warnings
 
 ## Sequence
 
 ### 1. Reference the Schema (LLM context only)
 
-**Resolve `{writeSkillBriefHelper}`** from `{writeSkillBriefProbeOrder}`; first existing path wins. HALT if no candidate exists.
+`{writeSkillBriefHelper}` is SKF's `skf-write-skill-brief.py` helper under the module root. HALT if it is missing.
 
-The writer enforces the brief schema, so load `assets/skill-brief-schema.md` only to explain a field to the user.
+The writer enforces the brief schema, so load `shared/references/skill-brief-schema.md` only to explain a field to the user.
 
 ### 2. Resolve Output Path
 
-Resolve the target write path:
+Resolve the target write path, `{resolved-target-path}`:
 - Primary: `{forge_data_folder}/{skill-name}/skill-brief.yaml`
 - Fallback (when `{forge_data_folder}` is not set or doesn't exist): `{output_folder}/forge-data/{skill-name}/skill-brief.yaml` and inform user "**Note:** forge_data_folder not configured. Writing to {output_folder}/forge-data/{skill-name}/ instead."
 
-The script's atomic-write helper creates parent directories as needed (`mkdir -p`) — no separate mkdir call required.
+The script's atomic-write helper creates parent directories as needed (`mkdir -p`): no separate mkdir call required.
 
-### 2b. Existing Brief — Overwrite Policy
+### 2b. Existing Brief: Overwrite Policy
 
 Before writing, check whether the resolved target path already exists.
 
@@ -51,7 +44,7 @@ SKF_PATHS
 - **`same`:** skip both gates below, with no `force` needed: log a single-line `brief-skill: ratify-mode auto-overwriting existing brief at {path}` and proceed to §3.
 - **`different`** (the brief lives outside `{forge_data_folder}/<name>/`, or step 4 renamed it): an existing file at the target is another brief, so the gates below apply as on the derive route.
 
-**Derive run** (any run but a ratify run), when the file exists: read the scope amendments it holds, create-skill's log of scope changes, so the new brief keeps them. Resolve `{validateBriefSchemaHelper}` from `{validateBriefSchemaProbeOrder}` (first existing path wins; HALT if no candidate exists), then run:
+**Derive run** (any run but a ratify run), when the file exists: read the scope amendments it holds, create-skill's log of scope changes, so the new brief keeps them. `{validateBriefSchemaHelper}` is SKF's `skf-validate-brief-schema.py` helper under the module root; HALT if it is missing. Run:
 
 ```bash
 uv run {validateBriefSchemaHelper} "{resolved-target-path}" > "{run_dir}/existing-brief.json"
@@ -69,7 +62,7 @@ It holds {count} scope amendments (create-skill's log of scope changes); the new
 Overwrite it with the brief you just approved? [Y/N]"
 
 - **[Y]** Overwrite: proceed to §3.
-- **[N]** Cancel — emit a single-line stderr log `brief-skill: overwrite-cancelled at {path}` and HALT with exit code 5 (do not chain to step 6; the run produced no new artifact).
+- **[N]** Cancel: emit a single-line stderr log `brief-skill: overwrite-cancelled at {path}` and HALT with exit code 5 (do not chain to step 6; the run produced no new artifact).
 
 **GATE [default: HALT unless `force` was supplied]**: headless (`{headless_mode}` is true), unless the ratify check printed `same`:
 
@@ -95,7 +88,7 @@ If the file does not exist, proceed normally.
   "description":      "{approved description}",
   "forge_tier":       "{Quick|Forge|Forge+|Deep}",
   "created":          "{current ISO date YYYY-MM-DD}",
-  "created_by":       "{user_name}",
+  "created_by":       "{author_name}",
   "scope_type":       "{approved scope type}",
   "scope_include":    ["{approved include patterns}"],
   "scope_exclude":    ["{approved exclude patterns}"],
@@ -125,15 +118,19 @@ uv run {writeSkillBriefHelper} write --target {resolved-target-path} --held-amen
 
 Pass every key, `null` when unset: the writer decides what reaches the YAML.
 
-**Ratify run (`ratify_mode: true`):** write from the brief step 1 ratified, `{ratify_source_path}`, so nothing it holds is retyped. The writer keeps every field of that brief that it renders and the patch below does not name, such as its version, which step 2 never re-derives on a ratify run (an [R] pass analyzes the brief's ref but keeps the hydrated version), its git refs and its `scope.amendments` log. The patch holds the fields step 4 or a step 3 `[R]` pass can change: write each `<field>` as its current value in JSON, `null` when it is unset, which removes the key (an `[R]` pass that moved `scope.type` off `component-library` unsets the three component-library fields). Add any other field the user changed at step 4 under its brief key; a changed `version` sets `target_version` too when the brief holds one, because the writer keeps the two equal:
+**Ratify run (`ratify_mode: true`):** write from the brief step 1 ratified, `{ratify_source_path}`, so nothing it holds is retyped. The writer keeps every field of that brief that it renders and the patch below does not name, such as its version, which step 2 never re-derives on a ratify run (an [R] pass analyzes the brief's ref but keeps the hydrated version), its git refs and its `scope.amendments` log, except a leading `v` of the version (`v2.0.3`, a tag pin's in a brief written before SKF 14.0), which it drops from `version` and `target_version` with a warning. Step 4 or a step 3 `[R]` pass can change `name`, `description`, `language`, `scripts_intent`, `assets_intent`, `doc_urls` and the `scope` fields `type`, `include`, `exclude`, `notes`, `rationale`, `tier_a_include`, `registry_path`, `ui_variants` and `demo_patterns`. The patch names only the ones that changed: compare each with the value step 1 hydrated, and leave out every field that still holds it, free text such as `description` and `scope.notes` included, so the writer keeps the brief's own text. Write a changed field as its new value in JSON, a scope field inside one `scope` object, and a field the pass unset as `null`, which removes the key (an `[R]` pass that moved `scope.type` off `component-library` unsets the three component-library fields: `{"scope": {"type": "public-api", "registry_path": null, "ui_variants": null, "demo_patterns": null}}`). Add any other field the user changed at step 4 under its brief key; a changed `version` sets `target_version` too when the brief holds one, because the writer keeps the two equal:
 
 ```bash
 cat > "{run_dir}/ratify-patch.json" <<'SKF_JSON'
-{"name": <name>, "description": <description>, "language": <language>,
- "scope": {"type": <scope.type>, "include": <scope.include>, "exclude": <scope.exclude>, "notes": <scope.notes>, "rationale": <scope.rationale>, "tier_a_include": <scope.tier_a_include>, "registry_path": <scope.registry_path>, "ui_variants": <scope.ui_variants>, "demo_patterns": <scope.demo_patterns>},
- "scripts_intent": <scripts_intent>, "assets_intent": <assets_intent>, "doc_urls": <doc_urls>}
+<one JSON object: each changed field under its brief key, the scope fields inside "scope">
 SKF_JSON
 uv run {writeSkillBriefHelper} write --target {resolved-target-path} --held-amendments-only --base-brief "{ratify_source_path}" --patch-file "{run_dir}/ratify-patch.json" > "{run_dir}/brief-write.json"
+```
+
+When no field changed, as on a headless ratify run, whose step 4 takes `[C]`, write no patch and leave `--patch-file` out, so the brief is written from its own file alone:
+
+```bash
+uv run {writeSkillBriefHelper} write --target {resolved-target-path} --held-amendments-only --base-brief "{ratify_source_path}" > "{run_dir}/brief-write.json"
 ```
 
 `--held-amendments-only` drops a `scope.amendments` entry whose change the patched scope no longer holds, as on the derive route.
@@ -141,11 +138,11 @@ uv run {writeSkillBriefHelper} write --target {resolved-target-path} --held-amen
 Either way, on success the writer prints `{status, brief_path, version, bytes, warnings}`, which the call saves in `{run_dir}/brief-write.json`.
 
 **On script failure (non-zero exit):**
-- Exit 1 (validation/invariant): The error JSON on stderr names the offending field. This indicates a context-assembly bug, not a user error — surface the message to the user, log it, then HALT.
-  - Interactive: **HALT** — display the error JSON's `message` field.
+- Exit 1 (validation/invariant): The error JSON on stderr names the offending field. This indicates a context-assembly bug, not a user error: surface the message to the user, log it, then HALT.
+  - Interactive: **HALT** (display the error JSON's `message` field).
   - Headless: emit the halt envelope first, `uv run {emitEnvelopeHelper} emit-halt --workflow skf-brief-skill --run-dir "{run_dir}" --target stderr --halt-reason input-invalid`, then HALT (exit code 2).
 - Exit 2 (I/O failure): The atomic write failed (target unwritable, disk full, etc.). On a ratify run it can also mean the brief at `{ratify_source_path}` could not be read: show the error JSON's `message` field.
-  - Interactive: **HALT** — "**Error:** Failed to write skill-brief.yaml. Check that the directory is writable and try again."
+  - Interactive: **HALT** ("**Error:** Failed to write skill-brief.yaml. Check that the directory is writable and try again.")
   - Headless: emit the halt envelope first, `uv run {emitEnvelopeHelper} emit-halt --workflow skf-brief-skill --run-dir "{run_dir}" --target stderr --halt-reason write-failed`, then HALT (exit code 4).
 
 **On success:** capture `brief_path` and `version` from the response envelope in `{run_dir}/brief-write.json` (§4b, §6 and §6b need them), and record its `warnings[]` with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warnings-file "{run_dir}/brief-write.json"`.
@@ -160,6 +157,8 @@ Either way, on success the writer prints `{status, brief_path, version, bytes, w
 
 ### 4b. Result Envelope (Headless)
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 When `{headless_mode}` is true, build the run's `SKF_BRIEF_RESULT_JSON` line now, after the write (§3) and the QMD registration (§3b), so the run sink holds every warning the run raised, which the emitter folds in. `{emitEnvelopeHelper}` was resolved at SKILL.md On Activation step 4, and `references/invocation-contract.md` defines each field. Bind `{result_envelope_line}` to the line it prints, and do not display it here: the shared health check displays it verbatim as the run's last line, the final message a `claude -p` caller reads:
 
 ```bash
@@ -168,7 +167,7 @@ uv run {emitEnvelopeHelper} emit --workflow skf-brief-skill --run-dir "{run_dir}
 SKF_BRIEF_RESULT
 ```
 
-The helper derives `exit_code`, checks the line against the envelope schema and prints it on stdout. If `{emitEnvelopeHelper}` has no path, or the helper exits non-zero or prints no line, leave `{result_envelope_line}` empty and display its error: the brief is already written, so the run goes on.
+The helper derives `exit_code`, checks the line against the envelope schema and prints it on stdout. If `{emitEnvelopeHelper}` is missing, or the helper exits non-zero or prints no line, leave `{result_envelope_line}` empty and display its error: the brief is already written, so the run goes on.
 
 A HALT in this step, or in steps 1 to 3, does not use this section: it runs the `emit-halt` command written where it stops, which reads the run's halt state for the mode and the skill name.
 
@@ -212,6 +211,8 @@ where `{brief_path}` is the absolute path captured from the §3 response envelop
 
 - **Never fail the workflow on hook errors:** the hook is for pipeline integration (chaining into create-skill, Slack, dashboards, CI), not for gating brief production. On a non-zero exit or a process error, display one line, `on_complete hook failed (exit {code}): {first line of its stderr}`, and continue. A headless run bound its envelope at §4b, so the envelope does not carry this line.
 - On success, add nothing: the hook's own output is its report.
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 When `{onCompleteCommand}` is empty (bundled default), skip this section entirely: no hook is invoked.
 

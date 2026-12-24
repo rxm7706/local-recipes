@@ -2,22 +2,12 @@
 outputFile: '{forge_data_folder}/analyze-source-report-{project_name}.md'
 schemaFile: 'assets/skill-brief-schema.md'
 scanRootFile: 'references/scan-root.md'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
-extractPublicApiProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-extract-public-api.py'
-  - '{project-root}/src/shared/scripts/skf-extract-public-api.py'
-scanManifestsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-manifests.py'
-  - '{project-root}/src/shared/scripts/skf-scan-manifests.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
+extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+scanManifestsHelper: '{project-root}/_bmad/skf/scripts/skf-scan-manifests.py'
 nextStepFile: 'health-check.md'
 ---
-
-<!-- Config: communicate in {communication_language}. Artifact text in {document_output_language}. -->
 
 # Step 6: Generate Briefs
 
@@ -27,11 +17,11 @@ To write a valid skill-brief.yaml for each confirmed unit through the brief writ
 
 ## Rules
 
-- Generate only for units in confirmed_units — no extras, no omissions
+- Generate only for units in confirmed_units: no extras, no omissions
 - Do not revisit the per-unit decisions of step 5: the §4 preview confirms only the write
 - Every generated field must trace back to data collected in steps 02-05
 - Briefs are written only by the brief writer, from a context file: never render or hand-edit brief YAML
-- Chains to the local health-check step via `{nextStepFile}` after completion — the user-facing summary is not the terminal step
+- Chains to the local health-check step via `{nextStepFile}` after completion: the user-facing summary is not the terminal step
 
 ## MANDATORY SEQUENCE
 
@@ -47,7 +37,7 @@ and display the line it prints verbatim. Write the payload as valid JSON: in the
 
 Read {outputFile} completely to obtain:
 - `confirmed_units` from frontmatter (names of units approved in step 05)
-- `project_paths`, `scan_roots` (each project path's scan root), `refs`, `forge_tier`, `existing_skills`, `user_name`, `forge_data_folder` from frontmatter
+- `project_paths`, `scan_roots` (each project path's scan root), `refs`, `forge_tier`, `existing_skills`, `author_name`, `forge_data_folder` from frontmatter
 - Recommendation cards from "## Recommendations" section (proposed brief fields and the project path of each unit)
 - Export map and integration data from prior sections
 
@@ -59,7 +49,7 @@ The run still ends through the same sequence as one that wrote briefs: skip §2 
 
 ### 2. Build Each Brief's Context
 
-**Resolve `{writeSkillBriefHelper}`** from `{writeSkillBriefProbeOrder}`, **`{validateBriefSchemaHelper}`** from `{validateBriefSchemaProbeOrder}` and **`{extractPublicApiHelper}`** from `{extractPublicApiProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `generate-briefs:2`): "`{the missing script}` is missing. Re-install SKF."
+`{writeSkillBriefHelper}`, `{validateBriefSchemaHelper}` and `{extractPublicApiHelper}` are SKF's `skf-write-skill-brief.py`, `skf-validate-brief-schema.py` and `skf-extract-public-api.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `generate-briefs:2`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 **A scan root that is gone.** A session that resumed this report without its earlier run folder works in a new one, without the copies that folder held. For each project path a confirmed unit was found under whose recorded scan root no longer exists, make it again by {scanRootFile} into this run's `{run_dir}/source-{i}` and update `scan_roots` in {outputFile}'s frontmatter: §3b checks each brief's `source_repo` against it, and the version row below scans it when its `{run_dir}/manifests-{i}.json` is missing. If a command there fails, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `generate-briefs:2`, path `{path}`): "{path} could not be fetched: {the first stderr line}."
 
@@ -70,10 +60,10 @@ The brief writer renders, checks and writes each brief, and applies the version 
 | Field | Source |
 |-------|--------|
 | name | Confirmed name from step 05 recommendation card: the name identify-units Step C derived, unless step 5 renamed the unit |
-| version | Not set here: `detected_version` comes by {schemaFile}'s **Version Detection**, for the unit's own manifest in its project path's manifest scan, `{run_dir}/manifests-{i}.json` (scan-project and discover-additional-source write it). When that file is missing, as in a session that resumed the report without its earlier run folder, run `uv run {scanManifestsHelper} scan "{scan_root}" > "{run_dir}/manifests-{i}.json"` first, `{scanManifestsHelper}` the first existing path of `{scanManifestsProbeOrder}` |
+| version | Not set here: `detected_version` comes by {schemaFile}'s **Version Detection**, for the unit's own manifest in its project path's manifest scan, `{run_dir}/manifests-{i}.json` (scan-project and discover-additional-source write it). When that file is missing, as in a session that resumed the report without its earlier run folder, run `uv run {scanManifestsHelper} scan "{scan_root}" > "{run_dir}/manifests-{i}.json"` first, `{scanManifestsHelper}` being SKF's `skf-scan-manifests.py` helper under the module root |
 | source_repo | The unit's project path, the `project_paths[]` entry it was found under (a composite's constituents share one) |
 | target_ref | The unit's ref: its project path's entry in `refs`, else null. Never a version: `target_version` stays null |
-| language | Language the skill **documents** (primary language detected in step 03). For a language / spec reference this is the *documented* language, which may differ from the source language it is extracted from — e.g. a SurrealQL reference extracted from a Rust engine records `surrealql`, not `rust` (see {schemaFile} "Documented vs source language") |
+| language | Language the skill **documents** (primary language detected in step 03). For a language / spec reference this is the *documented* language, which may differ from the source language it is extracted from: e.g. a SurrealQL reference extracted from a Rust engine records `surrealql`, not `rust` (see {schemaFile} "Documented vs source language") |
 | scope.type | Scope type from step 05 recommendation card |
 | scope.include | The `scope.include` patterns of the step 05 recommendation card (a composite's, the union of its constituents', so the brief spans every constituent) |
 | scope.exclude | The `scope.exclude` patterns of the step 05 recommendation card |
@@ -81,9 +71,9 @@ The brief writer renders, checks and writes each brief, and applies the version 
 | description | Description from step 05 recommendation card |
 | forge_tier | `{forge_tier}` from frontmatter |
 | created | Current date, `YYYY-MM-DD` |
-| created_by | `{user_name}` from frontmatter |
+| created_by | `{author_name}` from frontmatter |
 
-Write each unit's context as `{run_dir}/brief-{unit-name}.json`, a file and never an echo'd string:
+Write each unit's context as `{run_dir}/brief-{unit-name}.json`, `{unit-name}` the unit's name, a file and never an echo'd string:
 
 ```json
 {
@@ -97,7 +87,7 @@ Write each unit's context as `{run_dir}/brief-{unit-name}.json`, a file and neve
   "description": "{description}",
   "forge_tier": "{forge_tier}",
   "created": "{current_date}",
-  "created_by": "{user_name}",
+  "created_by": "{author_name}",
   "scope_type": "{scope.type}",
   "scope_include": ["{scope.include}"],
   "scope_exclude": ["{scope.exclude}"],
@@ -193,13 +183,13 @@ For each generated brief, recommend the appropriate next workflow:
 
 | Condition | Recommendation |
 |-----------|---------------|
-| Brief has `scope.type: full-library` and unit is well-bounded | create-skill — brief is sufficient for direct skill creation |
-| Brief has `scope.type: component-library` and registry defines boundaries | create-skill — component boundaries defined by registry |
-| Brief has `scope.type: specific-modules` or scope needs refinement | brief-skill — refine scope before creating skill |
-| Brief has `scope.type: public-api` or complex interface | brief-skill — detailed scoping needed |
-| Brief has `scope.type: reference-app` | brief-skill — refine the pattern surface and capture `tier_a_include` before creating skill |
-| Unit flagged as stack skill candidate | create-stack-skill — after individual skills exist |
-| Unit flagged as already-skilled | update-skill — refresh existing skill |
+| Brief has `scope.type: full-library` and unit is well-bounded | create-skill: brief is sufficient for direct skill creation |
+| Brief has `scope.type: component-library` and registry defines boundaries | create-skill: component boundaries defined by registry |
+| Brief has `scope.type: specific-modules` or scope needs refinement | brief-skill: refine scope before creating skill |
+| Brief has `scope.type: public-api` or complex interface | brief-skill: detailed scoping needed |
+| Brief has `scope.type: reference-app` | brief-skill: refine the pattern surface and capture `tier_a_include` before creating skill |
+| Unit flagged as stack skill candidate | create-stack-skill: after individual skills exist |
+| Unit flagged as already-skilled | update-skill: refresh existing skill |
 
 ### 7. Append to Report
 
@@ -252,6 +242,8 @@ The shared emitter writes the result files and prints the envelope; this section
 }
 ```
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 `brief_paths` is empty, and so is the brief part of `outputs`, when no unit was confirmed or the user skipped writing with [N]. Then run:
 
 ```bash
@@ -263,6 +255,8 @@ The emitter stamps the UTC time and the run id into the record, writes `{forge_d
 ### 9b. On-Complete Hook (pipeline integration)
 
 If `{onCompleteCommand}` is non-empty, the §9 line's `result_path` is not null and its `warnings` hold no `result_file_write_failed` entry naming `analyze-source-result-latest.json`, invoke it now from `{project-root}`: `{onCompleteCommand} --result-path="{forge_data_folder}/analyze-source-result-latest.json"`. Display a hook failure; it never fails the run. When `{onCompleteCommand}` is non-empty but `result_path` is null or a `result_file_write_failed` warning names `analyze-source-result-latest.json` (the copy alone failed), skip the hook and say so: "on_complete skipped: `analyze-source-result-latest.json` was not written."
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 ### 10. Chain to Health Check
 

@@ -1,10 +1,8 @@
-<!-- Config: communicate in {communication_language}. -->
-
 # Manifest Detection Patterns
 
 ## Supported Ecosystems
 
-`skf-scan-manifests.py` (invoked in detect-manifests.md §2) finds exactly the manifest files below and no others; the same list is its `searched_filenames[]`. The Ecosystem column is the value it writes in each manifest's `ecosystem` field. The table mirrors the script's `MANIFEST_ECOSYSTEMS`, and `test/test-skf-scan-manifests.py` fails when the two drift.
+`skf-scan-manifests.py` (invoked in detect-manifests.md §2) finds exactly the manifest files below and no others; the same list is its `searched_filenames[]`. The Ecosystem column is the value it writes in each manifest's `ecosystem` field. The table mirrors the script's `MANIFEST_ECOSYSTEMS`, and `tests/bmod-skf/test_skf_scan_manifests.py` fails when the two drift.
 
 | Ecosystem  | Language              | Manifest files                                                           | Runtime dependencies                                                                     | Dev dependencies (`scope: dev`)                                                     | Import syntax counted                                      |
 |------------|-----------------------|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------|

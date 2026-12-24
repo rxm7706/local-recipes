@@ -1,10 +1,6 @@
 ---
-languageCorporaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-language-corpora.py'
-  - '{project-root}/src/shared/scripts/skf-language-corpora.py'
+languageCorporaHelper: '{project-root}/_bmad/skf/scripts/skf-language-corpora.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1a §6b: Seed Companion Corpora (whole-language references only)
 
@@ -16,7 +12,7 @@ A whole-language skill's value is in the language's **prose** (the guide or Book
 
 ### 1. Look Up the Canonical Corpora
 
-**Resolve `{languageCorporaHelper}`** from `{languageCorporaProbeOrder}` (first existing path wins). When neither path exists, record the warning `language_corpora_unavailable: skf-language-corpora.py is missing` with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning '<the warning>'` and treat `{corpus_seeds}` as empty.
+`{languageCorporaHelper}` is SKF's `skf-language-corpora.py` helper under the module root. When it is missing, record the warning `language_corpora_unavailable: skf-language-corpora.py is missing` with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning '<the warning>'` and treat `{corpus_seeds}` as empty.
 
 1. **The corpus language key `{corpus_language}`** ← `{detected_language}` from §5, which a manifest-less toolchain such as CPython or Ruby gets from its source files.
 2. **Look up canonical corpora:**

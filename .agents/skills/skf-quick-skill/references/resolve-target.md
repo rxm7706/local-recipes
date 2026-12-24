@@ -1,20 +1,10 @@
 ---
 nextStepFile: 'ecosystem-check.md'
-packageResolverProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-package.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-package.py'
-githubProbeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-github-probe.py'
-  - '{project-root}/src/shared/scripts/skf-github-probe.py'
-detectLanguageProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-language.py'
-  - '{project-root}/src/shared/scripts/skf-detect-language.py'
-skillsModuleProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skills-module.py'
-  - '{project-root}/src/shared/scripts/skf-skills-module.py'
+packageResolverHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-package.py'
+githubProbeHelper: '{project-root}/_bmad/skf/scripts/skf-github-probe.py'
+detectLanguageHelper: '{project-root}/_bmad/skf/scripts/skf-detect-language.py'
+skillsModuleHelper: '{project-root}/_bmad/skf/scripts/skf-skills-module.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Resolve Target
 
@@ -24,10 +14,10 @@ To accept a GitHub URL or package name from the user, resolve it to a GitHub rep
 
 ## Rules
 
-- Focus only on resolving the target to a GitHub repository — do not begin extraction or compilation
+- Focus only on resolving the target to a GitHub repository; do not begin extraction or compilation
 - If resolution fails, hard halt with actionable guidance
 - A HARD HALT stages the payload its site gives as `{run_dir}/halt.json` and runs `uv run {emitEnvelopeHelper} emit-halt --workflow skf-quick-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"`, unless its site names its own command, and a headless gate stages the decision its site gives as `{run_dir}/decision.json` and runs `uv run {emitEnvelopeHelper} record --workflow skf-quick-skill --run-dir "{run_dir}" --decision < "{run_dir}/decision.json"`. A HARD HALT prints, after its envelope, this step's `halt` event when `{headless_mode}` is true. Under `--batch` it ends only this target: then return to `references/batch-mode.md` §3, even when the halt reads as the end of the run (`references/halt-contract.md`).
-- Bind each `{<stem>}` or `{<stem>Helper}` this step runs ← `helpers.<stem>` in the `helpers.json` SKILL.md On Activation step 1 wrote: in `{run_dir}`, or under `--batch` in the batch folder that holds it, the parent folder of `{run_dir}`. Take the first existing path in the `<stem>ProbeOrder` array above only when that file holds no `<stem>`. Each step below that resolves a helper from its probe order binds it by this rule; its halt or fallback for a helper with no path still applies, and fires only when neither the file nor the probe order names a path that exists, as when the helper was removed after activation.
+- Bind each `{<stem>}` or `{<stem>Helper}` this step runs ← `helpers.<stem>` in the `helpers.json` SKILL.md On Activation step 1 wrote: in `{run_dir}`, or under `--batch` in the batch folder that holds it, the parent folder of `{run_dir}`. Take the `<stem>Helper` path above only when that file holds no `<stem>`. Each step below that resolves a helper from its frontmatter key binds it by this rule; its halt or fallback for a missing helper still applies, and fires only when neither the file nor the frontmatter key names a path that exists, as when the helper was removed after activation.
 
 ## Steps
 
@@ -37,7 +27,7 @@ To accept a GitHub URL or package name from the user, resolve it to a GitHub rep
 
 **Single-target mode** (default): when the invocation carried a target, take it, with `--language-hint` as `language_hint` and `--scope-hint` as `scope_hint` when they were passed (SKILL.md On Activation step 4), and go on to §1b without the prompt below, in either mode. Otherwise ask:
 
-"**Quick Skill — fastest path to a skill.**
+"**Quick Skill: fastest path to a skill.**
 
 Provide a **GitHub URL**, a **package name** or its **npm, PyPI or crates.io page** and I'll resolve it to source and compile a best-effort SKILL.md.
 
@@ -57,7 +47,7 @@ Wait for user input. **Cancel branch**: if the user types `cancel`, `exit`, `:q`
 
 ### 1b. Parse the Target
 
-**Resolve `{packageResolver}`** from `{packageResolverProbeOrder}`; first existing path wins. If no candidate exists, or a call to it prints no JSON on stdout, HARD HALT with **exit code 3 (resolution-failure)**, in interactive mode too: "**The package resolver could not run.** {the call's first stderr line, or with no candidate: SKF's package resolver (`skf-resolve-package.py`) is missing from `{project-root}/_bmad/skf/shared/scripts/`, so re-install SKF.}" Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "The package resolver could not run.", "skill_package": null, "details": {"cause": "<package-resolver-missing, or package-resolver-error after a call that printed no JSON>"}}` as `{run_dir}/halt.json`.
+`{packageResolver}` is `{packageResolverHelper}`, SKF's `skf-resolve-package.py` helper under the module root. If it is missing, or a call to it prints no JSON on stdout, HARD HALT with **exit code 3 (resolution-failure)**, in interactive mode too: "**The package resolver could not run.** {the call's first stderr line, or with the helper missing: SKF's package resolver (`skf-resolve-package.py`) is missing from {project-root}/_bmad/skf/scripts/, so ask the bmad skill to run `bmad setup skf` from the project root.}" Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "The package resolver could not run.", "skill_package": null, "details": {"cause": "<package-resolver-missing, or package-resolver-error after a call that printed no JSON>"}}` as `{run_dir}/halt.json`.
 
 Parse the target. Write it exactly as given on the line between the two markers: the quoted marker hands it to the parser unchanged, quotes, backticks and `$` included.
 
@@ -87,7 +77,7 @@ When the parser's `target_version` is not `null`, store it as `target_version` i
     If you are describing a skill you want to **create from scratch** rather than compile from existing source:
 
     - Run `/skf-create-skill` with a skill brief: the full pipeline, with provenance tracking and AST-verified exports
-    - Or use `bmad-workflow-builder` (a workflow or utility skill) or `bmad-agent-builder` (an agent) for an interactive skill design session
+    - Or, with BMAD v7's Toolsmith module, use `bmad-toolsmith` (Smithy, which replaces the retired BMad Builder skills) to design a skill or an agent interactively
 
     Otherwise, paste the package name or GitHub URL of the library you want to wrap, and quick-skill will resolve it."
 
@@ -124,7 +114,7 @@ Select: [C] Continue with 1 · [2] to [n] Use that candidate · [U] Use another 
 - **IF X**: display "Cancelled. No files were written." and HARD HALT with **exit code 6 (user-cancelled)**: stage `{"phase": "resolve-target", "halt_reason": "user-cancelled", "reason": "Cancelled. No files were written.", "skill_package": null}` as `{run_dir}/halt.json`.
 - **GATE [default: C]**: in headless mode, keep the chain's pick and never halt. Record the resolver's `warning` (`also_found_in: ...`) with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "{warning}"`, and the decision: stage `{"gate": "resolve-target.ambiguous-package", "default_action": "C", "taken_action": "C", "reason": "headless: kept the {registry_used} pick"}` as `{run_dir}/decision.json`. Then continue as on `status: "ok"`. To build another candidate headlessly, pass its GitHub URL or a language hint for its registry (`language=` on a batch line).
 
-**If all methods fail — HARD HALT (exit code 3, resolution-failure):**
+**If all methods fail, HARD HALT (exit code 3, resolution-failure):**
 
 "**Resolution failed.** Could not resolve `{package_name}` to a GitHub repository.
 
@@ -143,7 +133,7 @@ Skip this section if `target_version` is null (auto-detect path: the version com
 
 When the target carried a version (§1b), verify the tag exists in the resolved repo before extraction. Otherwise step 3 silently reads from the default branch while metadata records the requested version: a quiet provenance bug where the SKILL.md claims version 0.5.0 but the exports actually came from main.
 
-**Resolve `{githubProbe}`** from `{githubProbeProbeOrder}`; first existing path wins. If no candidate exists, halt as when no probe could read the tags (below).
+`{githubProbe}` is `{githubProbeHelper}`, SKF's `skf-github-probe.py` helper under the module root. If it is missing, halt as when no probe could read the tags (below).
 
 List the repository's tags once, looking for every form a tag gives the version: `0.5.0`, `v0.5.0`, or a monorepo package's `<name>@0.5.0`:
 
@@ -169,13 +159,13 @@ uv run {githubProbe} tags --repo {owner}/{repo} --version {target_version} --nam
   - **IF D**: clear `target_version` and keep `source_ref` (a `/tree/` URL's ref, else unset): step 3 reads the version from the manifest on that ref or the default branch. Proceed to §4.
   - **IF X**: display "Cancelled. No files were written." and HARD HALT with **exit code 6 (user-cancelled)**: stage `{"phase": "resolve-target", "halt_reason": "user-cancelled", "reason": "Cancelled. No files were written.", "skill_package": null}` as `{run_dir}/halt.json`.
   - **GATE [default: HALT]**: in headless mode, show the message without its Select line, then "Re-run with one of these tags, or omit the version to auto-detect from the default branch.", and HARD HALT with **exit code 3 (resolution-failure)**: stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Tag {target_version} not found in {owner}/{repo}.", "skill_package": null, "details": {"requested_version": "{target_version}", "available_tags": [<the tags shown>]}}` as `{run_dir}/halt.json`.
-- **`status: "unavailable"`, any other exit, or no `{githubProbe}` candidate**: nothing could read the repository's tags, so the tag may exist. Do not report it missing. HARD HALT with **exit code 3 (resolution-failure)**: "**Could not check tag `{target_version}` in `{owner}/{repo}`.** {the probe's `message` (on stderr after another exit), or with no candidate: SKF's GitHub probe (`skf-github-probe.py`) is missing from `{project-root}/_bmad/skf/shared/scripts/`, so re-install SKF.} Re-run once GitHub can be read, or omit the version to auto-detect from the default branch." Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not check tag {target_version} in {owner}/{repo}.", "skill_package": null, "details": {"requested_version": "{target_version}", "cause": "<the probe's cause, probe-error after another exit, or github-probe-missing>"}}` as `{run_dir}/halt.json`.
+- **`status: "unavailable"`, any other exit, or a missing `{githubProbe}`**: nothing could read the repository's tags, so the tag may exist. Do not report it missing. HARD HALT with **exit code 3 (resolution-failure)**: "**Could not check tag `{target_version}` in `{owner}/{repo}`.** {the probe's `message` (on stderr after another exit), or with the helper missing: SKF's GitHub probe (`skf-github-probe.py`) is missing from {project-root}/_bmad/skf/scripts/, so ask the bmad skill to run `bmad setup skf` from the project root.} Re-run once GitHub can be read, or omit the version to auto-detect from the default branch." Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not check tag {target_version} in {owner}/{repo}.", "skill_package": null, "details": {"requested_version": "{target_version}", "cause": "<the probe's cause, probe-error after another exit, or github-probe-missing>"}}` as `{run_dir}/halt.json`.
 
 A listing no probe could read halts in interactive mode too: only a listing that lacks the tag offers the choice.
 
 ### 4. Detect Language
 
-**List the repository's files once**, at the ref step 3 reads. Resolve `{githubProbe}` from `{githubProbeProbeOrder}` (§3a may have resolved it already); first existing path wins. Write the listing into the run folder, where the language helper below and step 3 read it, so no step lists the tree again and no path list passes through the model:
+**List the repository's files once**, at the ref step 3 reads. `{githubProbe}` is `{githubProbeHelper}`, SKF's `skf-github-probe.py` helper under the module root (§3a may have resolved it already). Write the listing into the run folder, where the language helper below and step 3 read it, so no step lists the tree again and no path list passes through the model:
 
 ```bash
 uv run {githubProbe} tree --repo {owner}/{repo} --ref {source_ref or HEAD} > "{run_dir}/tree.json"
@@ -183,13 +173,13 @@ uv run {githubProbe} tree --repo {owner}/{repo} --ref {source_ref or HEAD} > "{r
 
 The probe reads the tree through gh, and through GitHub's unauthenticated API when gh is missing or logged out, so a public repository needs no login. A `truncated` listing (GitHub cut a very large tree short) is still read.
 
-- **`status: "unavailable"`, any other exit, or no `{githubProbe}` candidate**: nothing could list the repository. HARD HALT with **exit code 3 (resolution-failure)**: "**Could not list the files of `{owner}/{repo}`.** {the probe's `message` (on stderr after another exit), or with no candidate: SKF's GitHub probe (`skf-github-probe.py`) is missing from `{project-root}/_bmad/skf/shared/scripts/`, so re-install SKF.}" Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not list the files of {owner}/{repo}.", "skill_package": null, "details": {"ref": "{source_ref or HEAD}", "cause": "<the probe's cause, probe-error after another exit, or github-probe-missing>"}}` as `{run_dir}/halt.json`.
+- **`status: "unavailable"`, any other exit, or a missing `{githubProbe}`**: nothing could list the repository. HARD HALT with **exit code 3 (resolution-failure)**: "**Could not list the files of `{owner}/{repo}`.** {the probe's `message` (on stderr after another exit), or with the helper missing: SKF's GitHub probe (`skf-github-probe.py`) is missing from {project-root}/_bmad/skf/scripts/, so ask the bmad skill to run `bmad setup skf` from the project root.}" Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not list the files of {owner}/{repo}.", "skill_package": null, "details": {"ref": "{source_ref or HEAD}", "cause": "<the probe's cause, probe-error after another exit, or github-probe-missing>"}}` as `{run_dir}/halt.json`.
 
 Determine primary language:
 
 1. **User-provided language hint** (overrides detection): set `language` to the hint and `language_resolution` to `hint`, and skip straight to §5. The disambiguation gate below does not run.
 
-2. **Delegate the rule walk to `{detectLanguageHelper}`**, resolved from `{detectLanguageProbeOrder}` (first existing path wins). If no candidate exists, or its call below prints no JSON on stdout, HARD HALT with **exit code 3 (resolution-failure)**: "**Could not detect the language of `{repo_name}`.** {the call's first stderr line, or with no candidate: SKF's language detector (`skf-detect-language.py`) is missing from `{project-root}/_bmad/skf/shared/scripts/`, so re-install SKF.} Re-run with `--language-hint <lang>` (a batch line's `language=`) to skip detection." Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not detect the language of {repo_name}.", "skill_package": null, "details": {"cause": "<detect-language-missing, or detect-language-error after a call that printed no JSON>"}}` as `{run_dir}/halt.json`. The helper reads the listing from the file:
+2. **Delegate the rule walk to `{detectLanguageHelper}`**, SKF's `skf-detect-language.py` helper under the module root. If it is missing, or its call below prints no JSON on stdout, HARD HALT with **exit code 3 (resolution-failure)**: "**Could not detect the language of `{repo_name}`.** {the call's first stderr line, or with the helper missing: SKF's language detector (`skf-detect-language.py`) is missing from {project-root}/_bmad/skf/scripts/, so ask the bmad skill to run `bmad setup skf` from the project root.} Re-run with `--language-hint <lang>` (a batch line's `language=`) to skip detection." Stage `{"phase": "resolve-target", "halt_reason": "resolution-failure", "reason": "Could not detect the language of {repo_name}.", "skill_package": null, "details": {"cause": "<detect-language-missing, or detect-language-error after a call that printed no JSON>"}}` as `{run_dir}/halt.json`. The helper reads the listing from the file:
 
    ```bash
    uv run {detectLanguageHelper} --tree-file "{run_dir}/tree.json"
@@ -197,7 +187,7 @@ Determine primary language:
 
    Read its `language` and `detected_languages`: `detected_languages[0]` is the helper's pick, `language`, and the list holds every other language a manifest or the source files name.
 
-3. **Auto-pick**: set `language` to the returned `language`. If `detected_languages` is empty (the script recognized no manifest and no source extensions: `language` is `"unknown"`), the repository may still ship agent skills written in Markdown alone, which step 3 documents as a skills module. Resolve `{skillsModuleHelper}` from `{skillsModuleProbeOrder}` and ask it:
+3. **Auto-pick**: set `language` to the returned `language`. If `detected_languages` is empty (the script recognized no manifest and no source extensions: `language` is `"unknown"`), the repository may still ship agent skills written in Markdown alone, which step 3 documents as a skills module. Use `{skillsModuleHelper}` (SKF's `skf-skills-module.py` helper under the module root) and ask it:
 
    ```bash
    uv run {skillsModuleHelper} sniff --tree-file "{run_dir}/tree.json" [--scope-hint "{scope_hint}"]

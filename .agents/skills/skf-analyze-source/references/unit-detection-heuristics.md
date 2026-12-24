@@ -1,5 +1,3 @@
-<!-- Config: communicate in {communication_language}. -->
-
 # Unit Detection Heuristics
 
 ## Purpose
@@ -28,7 +26,7 @@ Rules for identifying discrete skillable units within a project. A "skillable un
 | README.md presence       | Has documentation at directory level              | `libs/utils/README.md`              |
 | CI/CD pipeline reference | Referenced in build/deploy configuration          | `.github/workflows/deploy-auth.yml` |
 
-### Weak Signals (Low Confidence — Require Corroboration)
+### Weak Signals (Low Confidence, Require Corroboration)
 
 | Signal             | Description                                 | Example                       |
 |--------------------|---------------------------------------------|-------------------------------|

@@ -4,18 +4,10 @@ outputFile: '{forge_data_folder}/analyze-source-report-{project_name}.md'
 unitsFile: '{forge_data_folder}/analyze-source-units-{project_name}.json'
 heuristicsFile: 'references/unit-detection-heuristics.md'
 scanRootFile: 'references/scan-root.md'
-disqualifyCandidatesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-disqualify-candidates.py'
-  - '{project-root}/src/shared/scripts/skf-disqualify-candidates.py'
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
-detectRegistryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-registry.py'
-  - '{project-root}/src/shared/scripts/skf-detect-registry.py'
+disqualifyCandidatesHelper: '{project-root}/_bmad/skf/scripts/skf-disqualify-candidates.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
+detectRegistryHelper: '{project-root}/_bmad/skf/scripts/skf-detect-registry.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 3: Identify Units
 
@@ -25,7 +17,7 @@ To classify each detected boundary from the project scan into discrete skillable
 
 ## Rules
 
-- Focus only on unit classification — do not map exports or integration points yet
+- Focus only on unit classification; do not map exports or integration points yet
 - Do not generate skill-brief.yaml in this step
 - Every classification must cite the detection signals that justify it
 
@@ -51,7 +43,7 @@ Load {heuristicsFile} for classification rules.
 
 ### 2. Apply Detection Heuristics
 
-**Resolve `{disqualifyCandidatesHelper}`** from `{disqualifyCandidatesProbeOrder}`, **`{skillInventoryHelper}`** from `{skillInventoryProbeOrder}` and **`{detectRegistryHelper}`** from `{detectRegistryProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `identify-units:2`): "`{the missing script}` is missing. Re-install SKF."
+`{disqualifyCandidatesHelper}`, `{skillInventoryHelper}` and `{detectRegistryHelper}` are SKF's `skf-disqualify-candidates.py`, `skf-skill-inventory.py` and `skf-detect-registry.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `identify-units:2`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 For each detected boundary from the scan, apply the classification rules from {heuristicsFile} (loaded in §1):
 
@@ -111,7 +103,7 @@ It names each unit from `unit-names.json`, detects its language and takes its sc
 
 §3's call detects each unit's primary language with `skf-detect-language.py`, the single source of truth for the manifest→language rule table, over the unit's `tree_file`, and takes its scope patterns for that language: {unitsFile} holds each unit's `language`, `language_detection` and `scope`.
 
-It passes no workspace signal: a workspace root's language would answer for every unit of the workspace (a TypeScript package in a Cargo workspace would read as `rust`). The unit's folder is the tree's root for the helper, so the unit's own manifest decides, and a manifest in its docs, examples, tests or tools folder never does while another one exists. When a unit's `language_detection.detected_languages` has more than one entry, its `language` is the helper's first guess: choose the language the unit documents from its own manifest (the unit's `manifest`), or, without one, `.source_language` (the language most of its files are written in), write it in the unit's judgment as `"language"`, run §3's call again, and name the choice and the other languages in §6. When `language_detection.confidence` is low (the extension-frequency fallback fired: no manifest matched), surface it in §6 so the user can override the guess.
+It passes no workspace signal: a workspace root's language would answer for every unit of the workspace (a TypeScript package in a Cargo workspace would read as `rust`). The unit's folder is the tree's root for the helper, so the unit's own manifest decides, and a manifest in its docs, examples, tests or tools folder never does while another one exists. When a unit's `language_detection.detected_languages` has more than one entry, its `language` is the helper's first guess: choose the language the unit documents from its own manifest (the unit's `manifest`), or, without one, `.language` when `.detection_source` says the source files settled manifests side by side (`the language of N of the M source files`), else `.source_language` (the language of the single most common source extension), write it in the unit's judgment as `"language"`, run §3's call again, and name the choice and the other languages in §6. When `language_detection.confidence` is low, surface it in §6 so the user can override the guess, with the cause `language_detection.detection_source` gives. It is one of two: no manifest matched and no single file extension holds half of the source files (or there is none), or the shallowest folder that holds a manifest, the unit's own or one below it, holds manifests of several languages that the unit's own source files do not settle (two language families tie, no family holds half of them, the family that does is none of those manifests' languages, or no source file is the project's own, outside tests, docs, examples, scripts and vendored or built files).
 
 A unit's `scope` `include` and `exclude` are its brief `scope.include` and `scope.exclude` for its language (a language outside the helper's choices passes `unknown`), rooted at the unit's folder, since the list's paths are under the scan root as a brief's are under its project path.
 

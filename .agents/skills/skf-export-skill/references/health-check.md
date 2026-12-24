@@ -1,11 +1,8 @@
 ---
 # Note: `shared/health-check.md` resolves relative to the SKF module root
-# ({project-root}/_bmad/skf/ when installed, {project-root}/src/ during
-# development), NOT relative to this step file.
+# ({project-root}/_bmad/skf/scripts/), NOT relative to this step file.
 nextStepFile: 'shared/health-check.md'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 6: Workflow Health Check
 

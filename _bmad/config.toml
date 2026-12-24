@@ -19,6 +19,10 @@ output_folder = "{project-root}/_bmad-output"
 sidecar_path = "{project-root}/{value}"
 skills_output_folder = "{project-root}/.agents/skills"
 forge_data_folder = "{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data"
+health_check_repo = "armelhbobdad/bmad-module-skill-forge"
+health_check_autosubmit = false
+ides = "claude-code"
+snippet_skill_root_override = ""
 
 [agents.bmad-agent-analyst]
 module = "bmm"

@@ -322,7 +322,10 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
-SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "shared" / "scripts"
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
+SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts"
 ATOMIC_WRITER = SHARED_SCRIPTS / "skf-atomic-write.py"
 FEASIBILITY_READER = SHARED_SCRIPTS / "skf-validate-feasibility-report.py"
 
@@ -377,7 +380,7 @@ CELL_SPLIT_RE = re.compile(r"(?<!\\)\|")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 NO_ISSUE_RE = re.compile(r"(?<![A-Za-z0-9])(?:no\s+issue|none)(?![A-Za-z0-9])", re.IGNORECASE)
 
-# Characters that continue an identifier: shared/scripts/skf-names-present.py's
+# Characters that continue an identifier: the module root's skf-names-present.py's
 # NAME_CHARS, copied rather than imported so `exports` runs no helper (a test
 # keeps the two equal).
 NAME_CHARS = r"\w$"

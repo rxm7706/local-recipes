@@ -43,7 +43,8 @@ With --skill-package it also runs the ground-truth spot-check (coverage-check.md
 middle and the last (`min(3, exportsCount)` names, indices
 `[0, len//2, len-1]`), and looks each sampled name up in the package's
 SKILL.md and in every file the inventory's `references` list names, with
-the documented-name match below. A sampled name none of them writes is a
+the documented-name match below (a `command` is written where its last word
+or its `usage_signature` is, entry_pattern). A sampled name none of them writes is a
 fabricated export: the inventory is then invalid, each absent name is a
 violation, and the prompt re-dispatches the subagent with them, as it does
 for a schema violation. No grep runs in the prompt, so an export named
@@ -56,7 +57,8 @@ or a file the inventory's `references` lists (the spot-check's files; a
 listed absolute path inside the --skill-package folder counts as its path
 relative to it); a name only an unlisted reference writes is not. It is
 kept when any inventory entry has that name, whatever its kind: kinds stay
-the reader's. Each checked name not
+the reader's. A `command` named with its parents keeps the name its last word
+is, when its `at` is one of the name's origins. Each checked name not
 kept is a violation naming its first checked origin, and the inventory is
 invalid, as for a fabricated name, so the prompt re-dispatches the subagent
 with the names it left out. A checked origin that carries a `signature`
@@ -204,7 +206,11 @@ Coverage rule: an item (one name and kind) is complete when it has a
 non-empty `description` and, for a function or a method, `params` (a string
 or a list, empty when the function takes none) or a non-blank
 `usage_signature` (#916: the contract records a call there whole; a list
-with a non-blank usage), and a non-empty `return_type`. A missing
+with a non-blank usage), and a non-empty `return_type`; for a `command` (a
+command-line command a CLI skill documents), `params` or a non-blank
+`usage_signature`, its synopsis, and no `return_type`; for a `tool` (a
+tool a server exposes to an agent, such as an MCP tool), `params` or a
+non-blank `usage_signature`, a `return_type` optional. A missing
 description makes an item incomplete; it never makes the inventory
 invalid. reconcile-coverage.py's docsOnly branch scores with the same rule.
 
@@ -255,7 +261,9 @@ inventory gives the name two forms that differ (a row that quotes another
 declaration's form as a contrast): there each form is bound only by its
 other places, if any. gap-ledger.py reads them, with the same other
 places, to pick a stale homonym's declaring file from every form of the
-name before the lines that name it (#1077).
+name before the lines that name it (#1077). `form_captions` gives the
+citations of a form's caption, which bind no form: score-signatures.py plan
+compares the form with the declarations they name too (#1315).
 
 CLI usage (mirrors reconcile-coverage.py):
   uv run validate-inventory.py --input <response file> [--output <inventory file>]
@@ -278,7 +286,7 @@ adds the spot-check and the inventory's `crossChecked` count, with
 names the floor file (UTF-8 JSON) and adds the floor check.
 
 Input: the subagent's RAW response text (JSON, optionally wrapped in a markdown
-code fence — a leading line of three backticks with an optional language tag and
+code fence; a leading line of three backticks with an optional language tag and
 a trailing line of three backticks are stripped before parsing).
 
 Output (stdout, one object; with --output, whose file holds the inventory,
@@ -288,7 +296,8 @@ it leaves out `inventory` and `completeness` and gives `output` instead):
     "violations": [<str>, ...],  # human-readable failures; empty when valid
     "warnings": [<str>, ...],    # each missing or bad `at` (dropped), malformed `undecided`
                                  # item (dropped), floor origin no entry gives as its `at`,
-                                 # or mismatch crossChecked leaves out, never a failure
+                                 # mismatch crossChecked leaves out, or `command` that
+                                 # gives a `return_type`, never a failure
     "rejectedCount": <int>,      # exports[] entries with no valid name or kind
     "exportsCount": <int>,       # len(exports) when parsed; 0 otherwise
     "inventory": {...} | null,   # fence-stripped parsed inventory when valid; null otherwise;
@@ -349,11 +358,17 @@ import sys
 from collections.abc import Iterable
 from pathlib import Path
 
-# Fixed enum for exports[].kind — the constructs SKF documents across languages
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
+# Fixed enum for exports[].kind: the constructs SKF documents across languages
 # and skill types: JS/TS (function/class/type/constant/hook/interface/method),
 # Rust public-API items (struct/enum/trait/macro, alongside the shared
-# type/constant/function), and stack-composition scaffolds (adapter). Mirrors the
-# enum documented in coverage-check.md §1a.
+# type/constant/function), stack-composition scaffolds (adapter), the
+# command-line commands a CLI skill documents (command: no source declaration is
+# compared with one, COMMAND_KIND) and the tools a server exposes to an agent,
+# such as MCP tools (tool, TOOL_KIND, compared with none either). Mirrors the
+# enum inventory-contract.md lists.
 VALID_KINDS = (
     "function",
     "class",
@@ -367,7 +382,22 @@ VALID_KINDS = (
     "trait",
     "macro",
     "adapter",
+    "command",
+    "tool",
 )
+# A command-line command (`ccc search`): complete with a description and its
+# synopsis (`usage_signature`) or its arguments and flags (`params`), never a
+# `return_type`, and never a form score-signatures.py plan compares with a
+# source declaration (compared_form, its _has_signature), which a command is not.
+COMMAND_KIND = "command"
+# A tool a server the skill documents exposes to an agent, such as an MCP tool (`query`): complete, as a command
+# is, with a description and its inputs (`params`) or its call (`usage_signature`); the result it returns may be
+# given as `return_type` and is never required. No source declaration is compared with it either: a tool is named
+# by the server that registers it, not declared as an export.
+TOOL_KIND = "tool"
+# The kinds that document an interface rather than a source export: the signature check compares no form of one,
+# and reconcile-coverage.py never reconciles one against the export surface.
+INTERFACE_KINDS = (COMMAND_KIND, TOOL_KIND)
 
 # The optional exports[].signature_form: `partial` only when the skill labels
 # the documented form partial, else `full` (or the key left out).
@@ -481,6 +511,20 @@ def name_pattern(name):
     return re.compile(body)
 
 
+def entry_pattern(entry):
+    """Regex for a text that writes the entry's `name` (name_pattern). A `command` is named with its parents wherever
+    the skill writes it, so its last word or its `usage_signature` (neither inside a flag or a longer
+    word) writes it too: `show NAME` in a cell after `qmd collection list` writes `qmd collection show`."""
+    pattern = name_pattern(entry["name"])
+    words, usage = entry["name"].split(), entry.get("usage_signature")
+    if entry.get("kind") != COMMAND_KIND or not words:
+        return pattern
+    forms = [re.escape(words[-1])]
+    if isinstance(usage, str) and usage.strip():
+        forms.append(r"\s+".join(map(re.escape, usage.split())))
+    return re.compile(f"{pattern.pattern}|(?<![{IDENT_CHARS}-])(?:{'|'.join(forms)})(?![{IDENT_CHARS}-])")
+
+
 def load_doc_text(skill_package_path):
     """Concatenate SKILL.md ∪ references/*.md text for name lookups.
 
@@ -529,6 +573,32 @@ def inventory_names(exports):
     return names
 
 
+def counted_names(exports, other_names=None, members=(), held=()):
+    """{each name the inventory documents as an export: the name the surface counts it as}, a `method` left out: it is
+    a member of a class or type, which declares no export of its own. On a surface read from CommonJS modules,
+    `other_names` ({name: [other names]}, its `extraction.otherNames`) gives each function or class that is all a
+    module exports, or its `default`: every name it goes by counts as the name the source gives it, and a `method`
+    whose `owner` is one of them is that module's export when `members`, its `extraction.members`, has it
+    (`micromatch.isMatch`), so none its file shows on its instances in a form the runner reads, and `held`, the
+    surface's names, holds it. A member the instances inherit or get in another way is not seen and counts.
+
+    >>> counted_names([{"name": "split2"}, {"name": "on", "kind": "method", "owner": "split2"}, {"name": ["x"]}, "y",
+    ...                {"name": "end", "kind": "method", "owner": "split2"}], {"split": ["split2"]}, ["split2.on"],
+    ...               {"split", "on", "end"})
+    {'split2': 'split', 'on': 'on'}
+    """
+    value = {name: source for source, others in (other_names or {}).items() for name in (source, *others)}
+    names = {}
+    for entry in exports or []:
+        name, owner = (entry.get("name"), entry.get("owner")) if isinstance(entry, dict) else (None, None)
+        if not isinstance(name, str) or not name:
+            continue
+        if entry.get("kind") != "method" or (isinstance(owner, str) and owner in value and f"{owner}.{name}" in members
+                                             and value.get(name, name) in held):
+            names[name] = value.get(name, name)
+    return names
+
+
 # A qualified name's last two segments (`Widget.render` in `pkg.Widget.render`, `Widget::render` in
 # `a::Widget::render`): group 2 is the last segment.
 _QUALIFIED_TAIL_RE = re.compile(r"([^.:]+)(?:\.|::)([^.:]+)$")
@@ -542,9 +612,9 @@ def listed_names(names, exports, module_names=None):
     module or Rust path qualifies (`cognee.add`, `ops.text.RecursiveSplitter`, `pkg.Widget.render`) is listed
     too when its last segment is the `name` of an entry that is no `method`, or its last two segments are a
     `method` entry's `{owner}.{name}` or `{owner}::{name}`. A name `module_names` holds (one the provenance map
-    types `module` or `package`) is kept whatever the inventory holds: the inventory has no kind for either, so
-    the text alone decides it. verify-declared-numerator.py and reconcile-coverage.py's stack branch count a name
-    only when it is one of these and names_present finds it in the text.
+    types `module` or `package`) is kept whatever the inventory holds: it may list either only as a
+    `constant`, or not at all, so the text alone decides it. verify-declared-numerator.py and reconcile-coverage.py's
+    stack branch count a name only when it is one of these and names_present finds it in the text.
 
     >>> exports = [{"name": "add", "kind": "function"}, {"name": "render", "kind": "method", "owner": "Widget"}]
     >>> listed_names(["add", "cognee.add", "pkg.Widget.render", "Other.render", "cognee.gone",
@@ -651,6 +721,16 @@ _FORM_CITATION_RE = re.compile(r"\[(AST|SRC):([^\[\]\n]+?)(?::L(\d+)(?:-(L?)(\d+
 # A comment's opening marker: `//`, `#`, `/*`, `--`, `<!--` or `;`. Keep identical to COMMENT_MARKER_RE in
 # load-coverage-inputs.py, which reads a fenced block the same way (the floor's `declaration` form).
 _COMMENT_MARKER_RE = re.compile(r"[ \t]*(?://+|#+|/\*+|--|<!--|;+)")
+# A caption (#1315) opens with names in code, each with its own citations right after it: the heading or list mark a
+# line may start with, then one such part after another, with only separators and bold marks between them. Groups of
+# a part: the code, the citations after it, or the citations that stand there with no name.
+_LINE_MARK_RE = re.compile(r"\s*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)?")
+_CITE = r"`?\[(?:AST|SRC):[^\[\]\n]+\]`?"
+_CAPTION_PART_RE = re.compile(
+    rf"[\s*_:;,·/\u2013\u2014-]*(?:`(?!\[[A-Z]+:)([^`]+)`(?:[\s*_:·\u2013\u2014-]*({_CITE}(?:[\s,]*{_CITE})*))?|({_CITE}(?:[\s,]*{_CITE})*))")
+# What the code of a caption names ends here: before its parameters, type arguments or value.
+_CODE_HEAD_RE = re.compile(r"(?:[\w$@#.\s]|::)*")
+_HEADING_RE = re.compile(r"\s*#{1,6}\s")
 
 _SEGMENTS_MODULE = None
 
@@ -696,10 +776,13 @@ def compared_form(entry: dict) -> bool:
     function or a method, whose `params` is a string (`""`, the form of one
     that takes none). A `method` counts only when its `owner` is a non-empty
     string: plan compares it as `{owner}.{name}` with its owner's member
-    (#1088), and never one with no owner. plan also compares a form that
+    (#1088), and never one with no owner. A `command` or a `tool` never
+    counts: no source declaration is its form (INTERFACE_KINDS). plan also compares a form that
     writes only a `return_type`; that one carries no `at`, so it is never
     bound."""
     if entry.get("kind") == "method" and not (isinstance(entry.get("owner"), str) and entry["owner"]):
+        return False
+    if entry.get("kind") in INTERFACE_KINDS:
         return False
     if entry.get("kind") in SIGNATURE_KINDS and isinstance(entry.get("params"), str):
         return True
@@ -797,6 +880,58 @@ def form_citations(lines: list[str], line: int, name: str,
     return cited
 
 
+def _caption_parts(line: str) -> list[tuple[str, str]]:
+    """(The name in code, the citations right after it) of each part `line` opens with, up to its first other text:
+    `` `read` [AST:a.py:L4] · `close` `` gives two, the second with no citation, and a citation that stands there
+    with no name comes with "" for its name. The name is what the code declares or calls, its path included: `def
+    connect` for `def connect(url)`."""
+    parts, at = [], _LINE_MARK_RE.match(line).end()
+    while m := _CAPTION_PART_RE.match(line, at):
+        parts.append((_CODE_HEAD_RE.match(m.group(1)).group().rstrip() if m.group(1) else "",
+                      m.group(2) or m.group(3) or ""))
+        at = m.end()
+    return parts
+
+
+def form_captions(lines: list[str], line: int, name: str,
+                  owner: str | None = None) -> set[tuple[str, int | None, int | None]]:
+    """The citations, each as form_citations gives it, of the caption of the
+    fenced block that writes the form of `name` at `line`, `owner` a
+    method's class or object. A caption opens with the name in code and its
+    citation, as `` `connect` [AST:a.py:L12] `` does: only other names in
+    code, citations, separators and heading, list or bold marks may stand
+    before the name, and only the citations right after it count. It is
+
+    - the last non-blank line before the block, with a blank line or a
+      heading above it, for `name` or `owner`;
+    - for a method, the first non-blank line after the block when it writes
+      `name`, up to that name: the citation of `owner`, or one with no name
+      that opens the line (`[AST:a.py:L12] · `resolve` [SRC:a.py:L55]`
+      cites the class, then the method).
+
+    They bind no form, since such a line can also be about the block above
+    it: score-signatures.py plan compares the form with the declarations
+    they name beside the others (_offer_captioned)."""
+    fence = _fence_holding(lines, line - 1)
+    if fence is None:
+        return set()
+
+    def named(code: str, names: list[str]) -> bool:  # `FilePath.read` names `read`
+        return any(m.end() == len(code) for n in names for m in name_pattern(n).finditer(code))
+
+    cited = []
+    above = next((i for i in range(fence[0] - 1, -1, -1) if lines[i].strip()), None)
+    if above is not None and (above == 0 or not lines[above - 1].strip() or _HEADING_RE.match(lines[above - 1])):
+        cited += [c for code, c in _caption_parts(lines[above]) if named(code, [name, owner] if owner else [name])]
+    after = _first_filled(lines, fence[1] + 1) if owner else ""
+    if _writes(name_pattern(name), after):
+        parts = _caption_parts(after)
+        end = next((i for i, (code, _) in enumerate(parts) if named(code, [name])), None)
+        cited += [c for i, (code, c) in enumerate(parts[:end])
+                  if named(code, [owner]) or (end is not None and i == 0 and not code)]
+    return form_citations([" ".join(cited)], 1, name)
+
+
 def cites_declaration(citations: set[tuple[str, int | None, int | None]], file: str, line: object,
                       end: int | None = None) -> bool:
     """Whether one of `citations` (form_citations) names the declaration at
@@ -888,7 +1023,7 @@ def spot_check(inventory, skill_package_path, texts=None):
     read, unread = texts if texts is not None else _package_texts(inventory, skill_package_path)
     doc_text = "\n".join(text for _, _, text in read)
     sampled = sample_names(inventory.get("exports"))
-    found = set(names_present(sampled, doc_text))
+    found = _entries_written(inventory.get("exports"), doc_text)
     return {
         "sampled": sampled,
         "absent": [name for name in sampled if name not in found],
@@ -903,26 +1038,32 @@ def cross_checked(exports, texts):
     `texts` is _package_texts's `read`, the spot-check's files. A file
     counts once, by its resolved path, so a reference listed under two
     spellings (`references/a.md`, `./references/a.md`), or SKILL.md listed
-    again, is one file. A file writes a name when names_present finds it
+    again, is one file. A file writes a name when _entries_written finds it
     outside its citations, so a mention in prose counts, and a name counts
     once however many entries give it (a homonym). Returns `{"count": <int>,
     "names": [<name>, ...]}`, the names sorted; coherence-check reports the
     count as Exports Cross-Checked.
     """
-    names = {entry["name"] for entry in exports
-             if isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"]}
-    found = _names_written(names, texts).values()
-    crossed = sorted(name for name in names if sum(name in written for written in found) >= 2)
+    found = list(_names_written(exports, texts).values())
+    crossed = sorted(name for name in set().union(*found) if sum(name in written for written in found) >= 2)
     return {"count": len(crossed), "names": crossed}
 
 
-def _names_written(names, texts):
-    """The `names` each file of `texts` (_package_texts's `read`) writes outside its citations (names_present), the
-    match cross_checked counts by: a dict of each file once, by its resolved path (os.path.normcase), to a set."""
+def _entries_written(exports, text):
+    """The names of the entries `text` writes (entry_pattern): the one test of the spot-check, cross_checked and
+    place_warnings."""
+    patterns = {(entry["name"], entry_pattern(entry)) for entry in exports or [] if _spellings(entry)}
+    return {name for name, pattern in patterns if pattern.search(text)}
+
+
+def _names_written(exports, texts):
+    """The entries' names each file of `texts` (_package_texts's `read`) writes outside its citations
+    (_entries_written), the match cross_checked counts by: a dict of each file once, by its resolved path
+    (os.path.normcase), to a set."""
     by_path = {}
     for _, path, text in texts:
         by_path.setdefault(os.path.normcase(path), text)
-    return {path: set(names_present(names, _ANY_CITATION_RE.sub(" ", text))) for path, text in by_path.items()}
+    return {path: _entries_written(exports, _ANY_CITATION_RE.sub(" ", text)) for path, text in by_path.items()}
 
 
 def _joined(paths):
@@ -950,7 +1091,7 @@ def uncounted_mismatches(cross, exports, texts, names, skill_package_path):
     "reference_file", "why"}`.
     """
     root = Path(skill_package_path)
-    written = _names_written({e["name"] for e in exports if _spellings(e)}, texts)
+    written = _names_written(exports, texts)
     uncounted = []
     for idx, entry in enumerate(cross):
         export = entry["export"]
@@ -1225,13 +1366,22 @@ def _origin_signature(origin):
             if f in origin["signature"]}
 
 
+def _gives_floor_name(entry, name, places):
+    """Whether an entry gives the floor's `name`: it has that name, or it is a `command` named with its parents whose
+    last word it is and whose `at` is one of `places` (`lint check` at the row that writes `check`)."""
+    return entry.get("name") == name or (entry.get("kind") == COMMAND_KIND and entry["name"].split()[-1:] == [name]
+                                         and parse_at(entry.get("at")) in places)
+
+
 def floor_check(inventory, floor, skill_package_path=None):
     """The floor names and signatures the inventory leaves out: (the `floor` result, its violations, its warnings).
 
     A floor name is checked when one of its origins is SKILL.md or a file
     the inventory's `references` lists (the spot-check's files, an absolute
     path inside `skill_package_path` matched by its path relative to it),
-    and kept when any inventory entry has that name, whatever its kind. A
+    and kept when any inventory entry has that name, whatever its kind, or
+    is a `command` that gives it at one of those origins
+    (_gives_floor_name; below, at the origin in question). A
     name left out is a violation naming its first checked origin. Then each
     checked origin with a `signature` is carried when an entry of that name,
     whatever its kind, gives the same field_text to each field the
@@ -1270,7 +1420,6 @@ def floor_check(inventory, floor, skill_package_path=None):
                             for ref in (listed if isinstance(listed, list) else [])
                             if isinstance(ref, str) and ref.strip()}
     entries = [(idx, e) for idx, e in enumerate(inventory.get("exports") or []) if isinstance(e, dict)]
-    kept = {e.get("name") for _, e in entries}
     names = floor.get("names") or []
     checked, absent, violations, warnings, signed = 0, [], [], [], []
     for item in names:
@@ -1280,7 +1429,8 @@ def floor_check(inventory, floor, skill_package_path=None):
         checked += 1
         name = item["name"]
         signed += [(name, o) for o in origins if "signature" in o]
-        if name in kept:
+        places = {(_cited_path(o["file"]), o["line"]) for o in origins}
+        if any(_gives_floor_name(e, name, places) for _, e in entries):
             continue
         absent.append(name)
         where = f"{origins[0]['file']}:{origins[0]['line']} ({origins[0]['form']})"
@@ -1303,7 +1453,7 @@ def floor_check(inventory, floor, skill_package_path=None):
             # label, so no unlabelled twin, nor a copy that shows no place, is the form score-signatures.py keeps. A
             # copy whose `at` is another place is compared there.
             form = {f: signature[f] for f in FLOOR_SIGNATURE_FIELDS if f in signature}
-            copies = [e for _, e in entries if e.get("name") == name and _carries(e, form, place)]
+            copies = [e for _, e in entries if _gives_floor_name(e, name, {place}) and _carries(e, form, place)]
             here = [e for e in copies if parse_at(e.get("at")) == place]
             if not here or not all(_carries(e, signature, place) for e in copies
                                    if e.get("at") is None or parse_at(e["at"]) == place):
@@ -1314,8 +1464,8 @@ def floor_check(inventory, floor, skill_package_path=None):
         # A second overload the pinned place writes, labelled by its own `...`, is another form (#1043): it neither
         # carries the pin nor has its label refused, while an unlabelled list a `...` makes longer is still the pin's
         # copy, the shared members spelled out (#1028).
-        carriers = [(idx, e) for idx, e in entries if e.get("name") == name and _carries(e, signature, place)
-                    and not _another_form(e, signature, place)]
+        carriers = [(idx, e) for idx, e in entries if _gives_floor_name(e, name, {place})
+                    and _carries(e, signature, place) and not _another_form(e, signature, place)]
         if any(e.get(FLOOR_LABEL_FIELD) == FLOOR_LABEL and (e.get("at") is None or parse_at(e["at"]) == place)
                for _, e in carriers):
             # An unlabelled pin's label is the floor's too (#1029): an entry that gives its form there or with no
@@ -1350,17 +1500,24 @@ def _filled(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _gives_return_type(value):
+    """Whether a `return_type` writes one: a string with text, or a list (score-signatures.py reads one as a union,
+    #914) that holds one."""
+    return _filled(value) or (isinstance(value, list) and any(_filled(v) for v in value))
+
+
 def missing_fields(entry):
     """The fields a documented item lacks to be complete (docs-only rule)."""
     missing = []
     if not _filled(entry.get("description")):
         missing.append("description")
-    if entry.get("kind") in SIGNATURE_KINDS:
+    if entry.get("kind") in (*SIGNATURE_KINDS, *INTERFACE_KINDS):
         usage = entry.get("usage_signature")
         if not isinstance(entry.get("params"), (str, list)) and not any(
                 map(_filled, usage if isinstance(usage, list) else [usage])):
             missing.append("params")
-        if not _filled(entry.get("return_type")):
+        # A command returns no value its skill types: its exit codes are prose. A tool's result is optional.
+        if entry.get("kind") not in INTERFACE_KINDS and not _gives_return_type(entry.get("return_type")):
             missing.append("return_type")
     return missing
 
@@ -1641,7 +1798,7 @@ def place_warnings(inventory, skill_package_path):
         if line > len(lines):
             warnings.append(_drop(entry, f"{where} is past the end of {path} ({len(lines)} lines)"))
             continue
-        pattern = name_pattern(name)
+        pattern = entry_pattern(entry)
         if _writes(pattern, lines[line - 1]):
             continue
         fence = _fence_holding(lines, line - 1)
@@ -1707,7 +1864,7 @@ def validate_inventory(raw, skill_package_path=None, floor=None):
         )
         cross = []
 
-    # Per-entry export validation — count rejections.
+    # Per-entry export validation: count rejections.
     rejected = 0
     for idx, entry in enumerate(exports):
         if not isinstance(entry, dict):
@@ -1769,6 +1926,12 @@ def validate_inventory(raw, skill_package_path=None, floor=None):
             violations.append(f"cross_check_mismatches[{idx}] is not an object")
             continue
         violations.extend(mismatch_violations(idx, entry, skill_package_path, names))
+
+    # A command has no return type (inventory-contract.md): one given is no field completeness counts, and is named.
+    warnings.extend(f"exports[{idx}] (`{entry['name']}`): a `command` has no return type, so its `return_type` is "
+                    "not read" for idx, entry in enumerate(exports)
+                    if isinstance(entry, dict) and entry.get("kind") == COMMAND_KIND
+                    and isinstance(entry.get("name"), str) and _gives_return_type(entry.get("return_type")))
 
     # Each reading the rules leave open (#1021) names its export, rule, reading and other gap; the inventory keeps
     # the list for reconcile-coverage.py to carry to the report. It grades nothing, so a malformed item is a warning

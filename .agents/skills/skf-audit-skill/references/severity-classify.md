@@ -3,16 +3,10 @@ nextStepFile: 'doc-drift.md'
 reportStepFile: 'report.md'
 outputFile: '{forge_version}/drift-report-{timestamp}.md'
 auditDataFolder: '{forge_version}/.skf-audit/{timestamp}'
-severityClassifyProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-severity-classify.py'
-  - '{project-root}/src/shared/scripts/skf-severity-classify.py'
-sourceTreeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-source-tree.py'
-  - '{project-root}/src/shared/scripts/skf-source-tree.py'
+severityClassifyHelper: '{project-root}/_bmad/skf/scripts/skf-severity-classify.py'
+sourceTreeHelper: '{project-root}/_bmad/skf/scripts/skf-source-tree.py'
 renderDriftTablesScript: 'scripts/render-drift-tables.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5: Severity Classification
 
@@ -22,7 +16,7 @@ Grade every drift finding from Steps 03 and 04 (step 1c for a compose-mode stack
 
 ## Rules
 
-- Only classify existing findings — do not discover new drift items or suggest remediation
+- Only classify existing findings; do not discover new drift items or suggest remediation
 - Build the findings from the JSON the earlier steps saved, never from the report's tables: the helper projects each saved source into one finding per item, with its type, file, line, confidence and detail, and fixes every category the source decides. Judgment is left for the categories a finding leaves open (`category_choices`) and the ambiguous names
 - Never grade, score or count by hand: the helper's rule table does, so grades are stable across runs.
 - A provenance label difference (step 3's **Provenance label differences (not drift)** table) is never a finding: do not classify it, count it or let it move the drift score
@@ -31,7 +25,7 @@ Grade every drift finding from Steps 03 and 04 (step 1c for a compose-mode stack
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{source_tree}` is set (the [C] of `upstream-checkout.md`), first run `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}`, with `{sourceTreeHelper}` resolved from `{sourceTreeProbeOrder}` when it is not bound, and go on whatever it prints. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "skill_name": "{skill_name}", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, and `"drift_score"` once §2 saved the classification, then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{source_tree}` is set (the [C] of `upstream-checkout.md`), first run `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}`, with `{sourceTreeHelper}` read from the frontmatter when it is not bound, and go on whatever it prints. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "skill_name": "{skill_name}", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, and `"drift_score"` once §2 saved the classification, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-audit-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
@@ -41,7 +35,7 @@ Display the line it prints, then stop with the halt's exit code. If the emitter 
 
 ### 1. Build the Findings File
 
-**Resolve `{severityClassifyHelper}`** from `{severityClassifyProbeOrder}`; first existing path wins (SKILL.md On Activation checked that one exists).
+`{severityClassifyHelper}` is SKF's `skf-severity-classify.py` helper under the module root (SKILL.md On Activation checked that one exists).
 
 Print the rule table once. It lists the only type and category pairs the helper grades, each with the rule it implements:
 
@@ -67,7 +61,7 @@ A docs-only skill (`{docs_only_skill}`) has neither: step 5a saved its documents
 uv run {severityClassifyHelper} --doc-drift "{auditDataFolder}/doc-drift.json" -o "{auditDataFolder}/findings.json"
 ```
 
-The helper writes one finding per item, with its `type`, `category`, `name`, `detail`, `file`, `line` and `confidence` (and `source_library` for a stack): each export the diff lists, each Script/Asset Drift file (step 3 §4b), each drifted or missing constituent (step 1c), each Semantic Drift row (step 4) and each changed document of a docs-only skill (step 5a). A stage that did not run saved no file (no `file_entries`, a tier without semantic diff): the helper skips that file, and its summary line's `sources` says which files it read. Exit 1 saved nothing: an `error` that starts `Cannot write output` is a failed write (§2); one that starts `cannot load` means the recipe runner the helper loads beside it, `skf-extract-public-api.py`, is missing or broken: HALT with **exit 3**, `halt_reason: "helper-missing"`, phase `severity-classify:findings`: "{the `error`}. Re-install SKF."; any other names the file or flag to fix before running the command again.
+The helper writes one finding per item, with its `type`, `category`, `name`, `detail`, `file`, `line` and `confidence` (and `source_library` for a stack): each export the diff lists, each Script/Asset Drift file (step 3 §4b), each drifted or missing constituent (step 1c), each Semantic Drift row (step 4) and each changed document of a docs-only skill (step 5a). A stage that did not run saved no file (no `file_entries`, a tier without semantic diff): the helper skips that file, and its summary line's `sources` says which files it read. Exit 1 saved nothing: an `error` that starts `Cannot write output` is a failed write (§2); one that starts `cannot load` means the recipe runner the helper loads beside it, `skf-extract-public-api.py`, is missing or broken: HALT with **exit 3**, `halt_reason: "helper-missing"`, phase `severity-classify:findings`: "{the `error`}. Ask the bmad skill to run `bmad setup skf` from the project root."; any other names the file or flag to fix before running the command again.
 
 The summary line's `judge` lists, by `index`, each finding left to judgment: one with `category_choices` (its `category` is the first choice until a flag sets it) and one with `ambiguous_name: true`. Never edit `{auditDataFolder}/findings.json`: when a judgment changes a finding, run the same command again with every judgment's flag added, each naming its finding by that `index`:
 
