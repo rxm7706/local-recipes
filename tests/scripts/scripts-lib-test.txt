@@ -51,7 +51,6 @@ tests/scripts/test_pyforge_ci_is_stdlib_only.py
 tests/scripts/test_realization_register_check.py
 tests/scripts/test_sbom_laptop_gate.py
 tests/scripts/test_session_denial_forms.py
-tests/scripts/test_skf_provenance_gap_dispatch.py
 tests/scripts/test_solve_group_edge_check.py
 tests/scripts/test_spec_surface_allowlist_skill_lines.py
 tests/scripts/test_spec_surface_prune.py
