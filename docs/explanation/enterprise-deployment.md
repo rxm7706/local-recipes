@@ -171,7 +171,7 @@ jobs:
           for pkg in output/*/*.conda; do
             curl -H "Authorization: Bearer $ARTIFACTORY_TOKEN" \
               -T "$pkg" \
-              "${{ secrets.ARTIFACTORY_URL }}/artifactory/conda-internal/linux-64/$(basename $pkg)"
+              "${{ secrets.ARTIFACTORY_URL }}/artifactory/conda-internal/$(basename "$(dirname "$pkg")")/$(basename "$pkg")"
           done
 ```
 
@@ -473,7 +473,7 @@ Each `resolve_*_urls()` helper in `_http.py` reads one env var. Three are read o
 
 | Env var | Upstream it redirects | Used by |
 |---|---|---|
-| `PYPI_BASE_URL` | `pypi.org/packages` (sdist/wheel source) | recipe source fetch |
+| `PYPI_BASE_URL` | `pypi.org/simple` | the scripts' index lookups; a recipe build does not read it and takes its source through `[mirrors]` (§ 3) |
 | `PYPI_JSON_BASE_URL` | `pypi.org/pypi/<pkg>/json` | `generate_recipe_from_pypi`, version checks |
 | `CONDA_FORGE_BASE_URL` | `conda.anaconda.org/conda-forge` repodata | atlas build-matrix, feedstock reuse |
 | `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-cf-atlas` reads `ANACONDA_API_BASE` (§5) |

@@ -118,7 +118,7 @@ def test_gather_golden_fixture_finds_no_injection_in_the_real_cfe_scripts():
     # this test rather than silently passing.
     _KNOWN_PRE_EXISTING = {
         ("github_version_checker.py", 68, "GITHUB_TOKEN"),
-        ("scan_project.py", 1899, "OCI_REGISTRY_TOKEN"),
+        ("scan_project.py", 1912, "OCI_REGISTRY_TOKEN"),
     }
     assert seen <= _KNOWN_PRE_EXISTING, (
         "the real CFE scripts must contain no NEW unconditional credential "
