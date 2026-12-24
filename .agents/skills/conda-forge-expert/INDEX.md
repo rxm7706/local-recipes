@@ -27,6 +27,7 @@ history, read `CHANGELOG.md` (latest entry has a TL;DR at the top).
 | Look up version-pinning rules | reference `reference/pinning-reference.md` |
 | Look up platform selectors | reference `reference/selectors-reference.md` |
 | Look up `python_min` policy | reference `reference/python-min-policy.md` |
+| Check an upstream fact (rattler-build, pixi, conda-smithy, conda-forge docs) before writing it | card `docs/reference/cfe-upstream-agent-card.md` · snapshot `.claude/docs/cfe-upstream-knowledge-base.md` |
 | Find a sdist-missing-license workaround | guide `guides/sdist-missing-license.md` |
 
 The 9-step authoring workflow is documented in
