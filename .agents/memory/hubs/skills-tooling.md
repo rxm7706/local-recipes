@@ -1,6 +1,6 @@
 # Skills, BMAD and lint tooling
 
-Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, or running ruff/mypy by hand.
+Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, checking a claim about rattler-build, pixi, conda-smithy or the conda-forge docs, or running ruff/mypy by hand.
 
 ## Entries
 

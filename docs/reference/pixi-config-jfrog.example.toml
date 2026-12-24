@@ -211,7 +211,8 @@ index-url = "https://artifactory.example.com/artifactory/api/pypi/pypi/simple"
 #   among them ~/.pixi/config.toml), then ./.pixi/config.toml. `[mirrors]`
 #   merges per source URL and `[pypi-config]` per key (`extra-index-urls`
 #   concatenates); a non-empty `default-channels` replaces the lower list. The
-#   conda-forge-expert scripts read the same files in the same order and use
+#   conda-forge-expert scripts read the same files in the same order (on
+#   Windows: all but the system files) and use
 #   `mirrors`, `default-channels` and `pypi-config`, so a mirror set in
 #   ~/.pixi/config.toml reaches them too. Their other upstreams are routed by
 #   `*_BASE_URL` environment variables (docs/explanation/enterprise-deployment.md).

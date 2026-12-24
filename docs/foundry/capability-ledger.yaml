@@ -4908,7 +4908,7 @@ capabilities:
     heading: 'Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
-    note: never built; scribe Stories 48.1 and 48.2 (minted 2026-12-23 at the operator's ask, not done yet) carry it (rule 7)
+    note: scribe Stories 48.1 and 48.2 (minted 2026-12-23 at the operator's ask) carry it; their plans read `built` and neither reads `done` yet, so rule 7 still names it never built, and the row keeps `B-only` until the operator sets the mode
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

@@ -35,7 +35,7 @@ Each was observed on 2026-12-23 by running the tool. The label is the fact's num
 
 | You might assume | What the tool does | Fact |
 |---|---|---|
-| A wrong key in a v1 recipe is ignored | It stops the parse, as `unknown field` | F-recipe-1 |
+| A wrong key in a v1 recipe is ignored | It stops the parse, as `unknown field` (`unknown top-level field` at the top level) | F-recipe-1 |
 | `run_constrained` and `build.run_exports` work in v1 | Both are v0 names. v1 has `requirements.run_constraints` and `requirements.run_exports` | F-recipe-4, F-cf-30 |
 | A wrong `skip` fails loudly | An unknown name in `skip` means "do not skip". `py < 312` skips nothing and says nothing | F-recipe-12 |
 | `${{ version.split('.')[0] }}` renders | v1 has no string methods. Write `${{ (version \| split('.'))[0] }}` | F-recipe-14 |
@@ -55,16 +55,17 @@ Each was observed on 2026-12-23 by running the tool. The label is the fact's num
 
 Before a claim goes into a recipe or a page, make the tool say it:
 
-- **Does it render?** `--render-only` builds nothing. Pass the platform file first and the pinning last, as a local build does:
+- **Does it render?** `--render-only` builds nothing. Pass the platform file first, the pinning next, and the recipe's own `conda_build_config.yaml` last where it has one, as a local build does:
 
   ```bash
   pixi run -e cfe rattler-build build --render-only \
     --recipe recipes/<name>/recipe.yaml \
     --variant-config .ci_support/linux64.yaml \
-    --variant-config .pixi/envs/cfe/conda_build_config.yaml
+    --variant-config .pixi/envs/cfe/conda_build_config.yaml \
+    --variant-config recipes/<name>/conda_build_config.yaml   # only if the recipe has one
   ```
 
-  Without the second file `${{ python_min }}` is undefined. A render stops at its first error.
+  Without the pinning `${{ python_min }}` is undefined. Without the recipe's own file the render shows the pinning's values where the build uses the recipe's. A render stops at its first error.
 - **Does it lint?** `pixi run -e cfe validate recipes/<name>/recipe.yaml` runs the skill's checks and conda-smithy at the estate's pin.
 - **Does the option exist?** Run the command with `--help`. Where a run contradicts `--help`, the run is right.
 

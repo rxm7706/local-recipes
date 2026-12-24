@@ -5,6 +5,7 @@ verified-against:
   rattler-build: "0.81.0"
   conda-smithy: "2026.12.22"
   pixi: "0.87.0"
+  conda-forge-pinning: "2026.09.25.23.22.04"
   python-min: "3.11"
 ---
 
@@ -160,7 +161,8 @@ pixi 0.87.0 (network probes with the network cut off and a scratch home folder) 
 The lanes gave 139 verdicts: 129 findings hold, 2 do not, 7 were already fixed on the branch, and 1 is an operator's
 choice. They left 6 to the lead, who was applying the operator's decisions of that day. Read on that branch at
 `d18cf922`, 3 of the 6 are fixed (G-cli-22, G-pixi-6, G-cf-49) and 3 still hold (G-cf-1 and G-cf-2, whose prose is
-unchanged, and G-cf-21, whose pin moved while its sentence stayed). Section 6 counts them that way.
+unchanged, and G-cf-21, whose pin moved while its sentence stayed). Section 6 gives those verdicts; all three were
+corrected later that day, and its Status column says so.
 
 The audit's working record, one `verdicts.md` a lane with the evidence, the fix and the test for each finding, is the
 folder `~/.cache/cfe-upstream-audit-2026-12-23/verify/`. It is outside the repository and may not exist on another
@@ -219,7 +221,7 @@ names what holds this page.
 
 #### Strictness (most different from older assumptions)
 
-- F-recipe-1. Unknown keys are hard parse errors, not ignored: top level (PARSER/mod.rs:273), `build` (PARSER/build.rs:730), `about` (PARSER/about.rs:68-79), `source` (PARSER/source.rs:564), tests (PARSER/test_parser.rs:202,479). The message is `unknown field '…'` **[run]**.
+- F-recipe-1. Unknown keys are hard parse errors, not ignored: top level (PARSER/mod.rs:273), `build` (PARSER/build.rs:730), `about` (PARSER/about.rs:68-79), `source` (PARSER/source.rs:564), tests (PARSER/test_parser.rs:202,479). The message is `unknown field '…'`, and `unknown top-level field '…'` at the top level **[run]**.
 - F-recipe-2. `build` accepts only: number, string, script, steps, noarch, flags, python, skip, always_copy_files, always_include_files, merge_build_and_host_envs, files, dynamic_linking, variant, prefix_detection, post_process (PARSER/build.rs:730). `run_exports` and `rpaths` are not build keys.
 - F-recipe-3. `about` accepts 8 keys: homepage, license, license_file, license_family, summary, description, documentation, repository (PARSER/about.rs:68-79).
 - F-recipe-4. `requirements` accepts build, host, run, run_constraints, extras, run_exports, ignore_run_exports (PARSER/requirements.rs:83-92). v0 `run_constrained` is renamed (UP/docs/converting_from_conda_build.md:140) **[run]**.
@@ -379,7 +381,7 @@ No command-line flag or subcommand was added or removed between 0.81.0 and 0.82.
 - **F-pixi-2** The docs table lists `$PIXI_HOME` beside `~/.pixi`, and `$XDG_CONFIG_HOME` beside `~/.config`, as separate layers (`docs/reference/pixi_configuration.md:7-25`). The source reads one of each pair (`lib.rs:702-707`, `lib.rs:3675`). Trust the source.
 - **F-pixi-3** The `rattler` files are read by every rattler-based tool, `rattler-build` included. They accept only shared keys; `pypi-config` is not one, and pixi-only keys there are ignored with a warning (`pixi_configuration.md:61-68`, `rl:config.rs:149`) **[run]**. `pixi config set --shared` writes the user one.
 - **F-pixi-4** Merge rules: `mirrors` per source URL (`lib.rs:2789`); `default-channels` replaced only when non-empty, so an empty list keeps the lower one **[run]** (`lib.rs:2793`); `repodata-config`, `concurrency`, `proxy-config`, `s3-options`, `shell`, `cache` and the other tables merge field by field; `pypi-config` as in the table above (`lib.rs:1545`). One exception to "later wins": `tool-platform` keeps the lower layer (`lib.rs:2859`). `default_channels` is still accepted as an alias (`lib.rs:1715`) **[run]**.
-- **F-pixi-5** `PIXI_NO_CONFIG` skips all system and user files; `PIXI_CONFIG_FILE` loads only that file. The project file is read in both cases (`lib.rs:655-680`). `PIXI_NO_CONFIG` takes y, yes, t, true, on or 1; an empty or other value is an error, and so are both variables at once. **[run]**
+- **F-pixi-5** `PIXI_NO_CONFIG` skips all system and user files; `PIXI_CONFIG_FILE` loads only that file. The project file is read in both cases (`lib.rs:655-680`). `PIXI_NO_CONFIG` is on for y, yes, t, true, on or 1 and off for n, no, f, false, off or 0; any other value, the empty one included, is an error, and so are both variables at once. **[run]**
 - **F-pixi-6** Since 0.84.0 a config file that fails to parse is a hard error; unknown keys still only warn (`CHANGELOG.md:302-309`).
 - **F-pixi-7** `pypi-config.index-url` and `extra-index-urls` are written into new manifests by `pixi init` and never applied to an existing workspace: `pixi lock` still went to `pypi.org` **[run]** (`pixi_configuration.md:449-451`, `crates/pixi_api/src/workspace/init/mod.rs:159-160`). `keyring-provider` and `allow-insecure-host` do act globally.
 - **F-pixi-8** `default-channels` applies only to commands that take no channels from a workspace or environment (`pixi exec`, `init`, `global install`, `search` outside a workspace); a workspace install never reads it **[run]**. Entries may be names or URLs (`pixi_configuration.md:117-126`).
@@ -425,7 +427,7 @@ No command-line flag or subcommand was added or removed between 0.81.0 and 0.82.
 
 #### Linter and submission (the skill had these wrong, or did not know them, on 2026-12-23)
 
-- **F-cf-1** `R1-004`: a `noarch: python` python test must cover two Pythons. It is a hint at conda-smithy 2026.12.2 and a lint error at 2026.12.22: the single-version form exits 0 on the first and 1 on the second. `[${{ python_min }}.*, "*"]` passes, and so does `${{ python_check_max }}.*` as the second entry. **[run] [corrected]** A single version is allowed only when `run:` python has a `<` bound, else skip with `linter.skip: [NoarchPythonTestLatest]`. A python test with no `python_version` fails too. `L:dl-smithy/lints.py:463-482`; `L:dl-smithy/linter-messages.json:1123`.
+- **F-cf-1** `R1-004`: a `noarch: python` python test must cover two Pythons. It is a hint at conda-smithy 2026.12.2 and a lint error at 2026.12.22: the single-version form exits 0 on the first and 1 on the second. `[${{ python_min }}.*, "*"]` passes, and so does `${{ python_check_max }}.*` as the second entry for the lint; the installed pinning (2026.09.25) does not define `python_check_max`, so a local render of that form fails: write `"*"`. **[run] [corrected]** A single version is allowed only when `run:` python has a `<` bound, else skip with `linter.skip: [NoarchPythonTestLatest]`. A python test with no `python_version` fails too. `L:dl-smithy/lints.py:463-482`; `L:dl-smithy/linter-messages.json:1123`.
 - **F-cf-2** `R-051`: a recipe folder with both `meta.yaml` and `recipe.yaml` lints red, and the linter returns at once, hiding every other lint. Present in 2026.12.2 and 2026.12.22 **[run]**. `L:dl-smithy/lint_recipe.py:181-184`.
 - **F-cf-3** `R-028`: a compiled wheel as `source.url` is a lint **[run]** (skippable); guidelines require explicit approval for any binary. `L:dl-smithy/lints-v2026.12.2.py:667-668`; `U:docs/maintainer/guidelines.md:240-242`.
 - **F-cf-4** `R-035`: any `__osx >...` in `run` or run constraints is a lint **[run]**; use `stdlib` plus `c_stdlib_version`. `L:dl-smithy/lints-v2026.12.2.py:903`.
@@ -456,7 +458,7 @@ No command-line flag or subcommand was added or removed between 0.81.0 and 0.82.
 #### Toolchain, Python, variants
 
 - **F-cf-25** Global pins today: GCC 15, Clang 22, gfortran 15, CUDA 12.9 and 13.4, VS 2022, Arrow 23 to 26, PyTorch 2.14, Qt6 6.11. `L:dl-pinning/conda_build_config.yaml:6-9,87-88,553,1105,1123`. The estate's installed pinning of 2026-09 still reads Clang 21, and the 2026-08-06 news says 21 too: read the installed file, never a number from here.
-- **F-cf-26** `python_min` is 3.11 (3.14 on win-arm64 and linux-riscv64); `python_check_max` is 3.14 and smithy accepts `${{ python_check_max }}.*` in place of `"*"` **[run]**. `L:dl-pinning/conda_build_config.yaml:1084-1096`.
+- **F-cf-26** `python_min` is 3.11 (3.14 on win-arm64 and linux-riscv64); `python_check_max` is 3.14 on upstream `main` and smithy accepts `${{ python_check_max }}.*` in place of `"*"` **[run]**; the installed pinning (2026.09.25) does not define it, and a local render of that form fails. `L:dl-pinning/conda_build_config.yaml:1084-1096`.
 - **F-cf-27** Python 3.15 rc: noarch and abi3 work now; Windows moves to `lib\python\site-packages`; `libpython` is its own package and embedders must depend on it. `U:blog/2026-09-03-python-315.md:25-28,48-82`.
 - **F-cf-28** v1 skips use `match(python, "<3.12")`; `aarch64` is Linux only, win/mac ARM is `arm64` **[run]**. `U:docs/maintainer/adding_pkgs.mdx:396`; `U:docs/maintainer/understanding_conda_forge/jinja-templating.mdx:253-254`.
 - **F-cf-29** v1 uses `host_platform` for cross-compile conditions; `target_platform` is called technically incorrect. Both still work, so this is form **[run]**. `U:docs/how-to/advanced/cross-compilation.mdx:54-68`.
@@ -498,8 +500,10 @@ No command-line flag or subcommand was added or removed between 0.81.0 and 0.82.
 One row a finding. The verdict is what the check of 2026-12-23 said: `HOLDS` (the finding is true), `DOES-NOT-HOLD`
 (it is not), `FIXED` (it was true, and the skill was corrected that day before this page landed) or
 `OPERATOR-DECISION` (true, and the choice is the operator's). The status is what has happened since: `open` until the
-fix is on the branch that lands it. A row names no line of the skill, because those lines move; the skill's
-`CHANGELOG.md` says what each retro changed.
+fix is on the branch that lands it. Each status was read against the tree later on 2026-12-23 by a check that was
+not the fix: five checkers, one for each lane of findings, searched the whole skill for the wrong form and found 28
+findings corrected in the place the audit named and still wrong in another; those places were then corrected too.
+A row names no line of the skill, because those lines move; the skill's `CHANGELOG.md` says what each retro changed.
 
 | Verdict | Findings |
 |---|---|
@@ -508,153 +512,160 @@ fix is on the branch that lands it. A row names no line of the skill, because th
 | `DOES-NOT-HOLD` | 2 |
 | `OPERATOR-DECISION` | 1 |
 
+| Status | Findings |
+|---|---|
+| fixed 2026-12-23 | 140 |
+| open | 2 |
+| operator's | 1 |
+| nothing to fix | 2 |
+
 | Finding | Severity | Claim | Verdict | Checked by | Status |
 |---|---|---|---|---|---|
 | G-recipe-1 | S1 | Templates, examples and references put `run_exports` under `build`. | FIXED | run | fixed 2026-12-23 |
 | G-recipe-2 | S1 | Multi-output text used the refused top-level `cache:` and a top-level `package:`. | FIXED | run and read | fixed 2026-12-23 |
 | G-recipe-3 | S1 | Templates and references used the undefined `shlib_ext` and `executable_ext`. | FIXED | run | fixed 2026-12-23 |
 | G-recipe-4 | S1 | The Python templates used `${{ name }}` with no `name` defined. | FIXED | run | fixed 2026-12-23 |
-| G-recipe-5 | S1 | `run_constrained` is taught and suggested for v1. | HOLDS | run | open |
+| G-recipe-5 | S1 | `run_constrained` is taught and suggested for v1. | HOLDS | run | fixed 2026-12-23 |
 | G-recipe-6 | S1 | The R templates put `rpaths` under `build`. | FIXED | run | fixed 2026-12-23 |
 | G-recipe-7 | S1 | The Java templates used `package_contents.share`, which is not a key. | FIXED | run | fixed 2026-12-23 |
-| G-recipe-8 | S1 | `env.get` is shown with a positional default, and an unset variable is said to be empty. | HOLDS | run | open |
-| G-recipe-9 | S1 | `${{ number }}` is used in `build.string`, where only `build_number` exists. | HOLDS | run | open |
-| G-recipe-10 | S1 | `downstream:` is written as a list, which fails. | HOLDS | run | open |
-| G-recipe-11 | S1 | `sha1` is offered in the reference and accepted by `validate_recipe`. | HOLDS | run | open |
-| G-recipe-12 | S1 | `about.prelink_message` is documented and does not exist. | HOLDS | run | open |
-| G-recipe-13 | S1 | `rattler-build generate-recipe convert` is documented and does not exist. | HOLDS | run | open |
+| G-recipe-8 | S1 | `env.get` is shown with a positional default, and an unset variable is said to be empty. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-9 | S1 | `${{ number }}` is used in `build.string`, where only `build_number` exists. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-10 | S1 | `downstream:` is written as a list, which fails. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-11 | S1 | `sha1` is offered in the reference and accepted by `validate_recipe`. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-12 | S1 | `about.prelink_message` is documented and does not exist. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-13 | S1 | `rattler-build generate-recipe convert` is documented and does not exist. | HOLDS | run | fixed 2026-12-23 |
 | G-recipe-14 | S1 | `validate_recipe` was said to fail valid multi-output recipes; conda-forge's linter raises the same errors. | DOES-NOT-HOLD | run | nothing to fix |
-| G-recipe-15 | S1 | The maturin generator emits abi3 with no collapse to one build and no Python floor. | HOLDS | run | open |
-| G-recipe-16 | S1 | `rattler-build debug -r recipe.yaml` is documented and fails. | HOLDS | run | open |
-| G-recipe-17 | S2 | Unknown `about` keys are said to be ignored; they stop the parse. | HOLDS | run | open |
-| G-recipe-18 | S2 | `license_family` is called a v0 field that v1 ignores; v1 accepts it. | HOLDS | run | open |
-| G-recipe-19 | S2 | `py < N` is still shown as a v1 skip. | HOLDS | run | open |
-| G-recipe-20 | S2 | `arm64` is called an alias of `aarch64`. | HOLDS | run | open |
-| G-recipe-21 | S2 | The default pin and the bound tables are wrong. | HOLDS | run and read | open |
-| G-recipe-22 | S2 | The table of run-export strengths is wrong. | HOLDS | read | open |
-| G-recipe-23 | S2 | The values and the default of `overlinking_behavior` are wrong. | HOLDS | run and read | open |
-| G-recipe-24 | S2 | Nothing says that `file_name` turns extraction off. | HOLDS | run | open |
+| G-recipe-15 | S1 | The maturin generator emits abi3 with no collapse to one build and no Python floor. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-16 | S1 | `rattler-build debug -r recipe.yaml` is documented and fails. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-17 | S2 | Unknown `about` keys are said to be ignored; they stop the parse. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-18 | S2 | `license_family` is called a v0 field that v1 ignores; v1 accepts it. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-19 | S2 | `py < N` is still shown as a v1 skip. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-20 | S2 | `arm64` is called an alias of `aarch64`. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-21 | S2 | The default pin and the bound tables are wrong. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-22 | S2 | The table of run-export strengths is wrong. | HOLDS | read | fixed 2026-12-23 |
+| G-recipe-23 | S2 | The values and the default of `overlinking_behavior` are wrong. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-24 | S2 | Nothing says that `file_name` turns extraction off. | HOLDS | run | fixed 2026-12-23 |
 | G-recipe-25 | S2 | `tag` or `rev` with `depth: 1` was said to fail; it builds. | DOES-NOT-HOLD | run | nothing to fix |
-| G-recipe-26 | S2 | `script: build_lib` is said to run `scripts/build_lib.*`. | HOLDS | run and read | open |
-| G-recipe-27 | S2 | The noarch generator writes platform selectors into `run` with no virtual-package guard. | HOLDS | run | open |
-| G-recipe-28 | S2 | `calculate_hash` breaks on a list of mirrors and on rattler-build's own filters. | HOLDS | run | open |
-| G-recipe-29 | S2 | Generated full reference has no top-level keys. | HOLDS | run | open |
-| G-recipe-30 | S2 | Committed full reference is stale. | HOLDS | run | open |
-| G-recipe-31 | S2 | The Python floor 3.10 and old compiler versions are written as fixed numbers. | HOLDS | run and read | open |
-| G-recipe-32 | S2 | The maturin and meta.yaml generators keep only the first ten run dependencies. | HOLDS | run | open |
-| G-recipe-33 | S3 | Several build keys are undocumented (`post_process`, `prefix_detection`, `always_include_files` and others). | HOLDS | run | open |
-| G-recipe-34 | S3 | The perl, r and ruby tests, `not_exists` and `files.recipe` are undocumented. | HOLDS | run | open |
-| G-recipe-35 | S3 | `attestations`, `filter`, `expected_commit` and `lfs` of a source are undocumented. | HOLDS | run | open |
-| G-recipe-36 | S3 | Several Jinja functions and platforms, and the list of removed filters, are missing. | HOLDS | run and read | open |
-| G-recipe-37 | S3 | `variants.yaml` is never mentioned, and a variant-file example carries a `skip:` key that does nothing. | HOLDS | run | open |
-| G-recipe-38 | S3 | "Conda has no extras mechanism" is stale; `requirements.extras` exists. | HOLDS | run and read | open |
-| G-recipe-39 | S3 | The CRAN wrapper's `--tree` help is stale, and `--all`, `--maintainer` and `--staged-recipes` are not reachable. | HOLDS | run and read | open |
-| G-recipe-40 | S3 | The optimizer and `validate_recipe` skip a source inside an `if:` block. | HOLDS | run | open |
-| G-recipe-41 | S4 | The abi3 page explains `match` and the source of the Python floor wrongly. | HOLDS | run and read | open |
-| G-recipe-42 | S4 | Small text errors: dead upstream links, `build.env`, `flags` said to need `--v3`. | HOLDS | run and read | open |
+| G-recipe-26 | S2 | `script: build_lib` is said to run `scripts/build_lib.*`. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-27 | S2 | The noarch generator writes platform selectors into `run` with no virtual-package guard. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-28 | S2 | `calculate_hash` breaks on a list of mirrors and on rattler-build's own filters. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-29 | S2 | Generated full reference has no top-level keys. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-30 | S2 | Committed full reference is stale. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-31 | S2 | The Python floor 3.10 and old compiler versions are written as fixed numbers. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-32 | S2 | The maturin and meta.yaml generators keep only the first ten run dependencies. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-33 | S3 | Several build keys are undocumented (`post_process`, `prefix_detection`, `always_include_files` and others). | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-34 | S3 | The perl, r and ruby tests, `not_exists` and `files.recipe` are undocumented. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-35 | S3 | `attestations`, `filter`, `expected_commit` and `lfs` of a source are undocumented. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-36 | S3 | Several Jinja functions and platforms, and the list of removed filters, are missing. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-37 | S3 | `variants.yaml` is never mentioned, and a variant-file example carries a `skip:` key that does nothing. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-38 | S3 | "Conda has no extras mechanism" is stale; `requirements.extras` exists. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-39 | S3 | The CRAN wrapper's `--tree` help is stale, and `--all`, `--maintainer` and `--staged-recipes` are not reachable. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-40 | S3 | The optimizer and `validate_recipe` skip a source inside an `if:` block. | HOLDS | run | fixed 2026-12-23 |
+| G-recipe-41 | S4 | The abi3 page explains `match` and the source of the Python floor wrongly. | HOLDS | run and read | fixed 2026-12-23 |
+| G-recipe-42 | S4 | Small text errors: dead upstream links, `build.env`, `flags` said to need `--v3`. | HOLDS | run and read | fixed 2026-12-23 |
 | G-cli-1 | S1 | LuaRocks generation overwrote an unrelated recipe's `conda-forge.yml`. | FIXED | read | fixed 2026-12-23 |
-| G-cli-2 | S1 | `rattler-build generate-recipe convert` does not exist. | HOLDS | run | open |
-| G-cli-3 | S1 | `rattler-build debug -r recipe.yaml` is invalid. | HOLDS | run | open |
-| G-cli-4 | S1 | A PyPI version is written as `name==x`, which ends in a 404. | HOLDS | run | open |
-| G-cli-5 | S1 | The documented `test` command globs the wrong folder. | HOLDS | run | open |
-| G-cli-6 | S1 | `build-local` passes no pinning file, so `python_min` does not render. | HOLDS | run and read | open |
-| G-cli-7 | S1 | The failure analyzer misses rattler-build's real checksum error. | HOLDS | run | open |
-| G-cli-8 | S1 | A bare script name is said to resolve under `scripts/`; that folder is not searched. | HOLDS | run | open |
-| G-cli-9 | S1 | `build.env` is named as a recipe key; the key is `build.script.env`. | HOLDS | run | open |
-| G-cli-10 | S2 | Strict isolation is said to block the network; only `--sandbox` does. | HOLDS | run | open |
-| G-cli-11 | S2 | The analyzer says a virtual package in `run` crashes rattler-build; it is supported. | HOLDS | run | open |
-| G-cli-12 | S2 | The analyzer matches almost none of rattler-build's real errors. | HOLDS | run | open |
-| G-cli-13 | S2 | `rattler-build lint` is named and does not exist. | HOLDS | run | open |
-| G-cli-14 | S2 | The pinning outranks the recipe's own variant file in `trigger_build` and the documented commands. | HOLDS | run and read | open |
-| G-cli-15 | S2 | The skill does not know `variants.yaml`. Do not pass one last by script: 29 of the 32 here would break win-64 and osx. | HOLDS | run and read | open |
-| G-cli-16 | S1 | The build host picks the script, so a win-64 build on Linux never runs `build.bat`, and `cross-build.sh`'s override fails. | HOLDS | run | open |
-| G-cli-17 | S2 | `--tree` help on the CRAN and CPAN wrappers is wrong. | HOLDS | run | open |
-| G-cli-18 | S3 | The CRAN wrapper omits `--staged-recipes` and `--maintainer`. | HOLDS | run | open |
-| G-cli-19 | S3 | The `debug setup`, `debug run` and `debug create-patch` loop is not used. | HOLDS | run | open |
-| G-cli-20 | S3 | `--render-only --with-solve` is not used; it checks build and host requirements only. | HOLDS | run | open |
-| G-cli-21 | S3 | The "Build Tooling" list stops at rattler-build 0.64.1, and its `flags` sentence is stale. | HOLDS | run and read | open |
+| G-cli-2 | S1 | `rattler-build generate-recipe convert` does not exist. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-3 | S1 | `rattler-build debug -r recipe.yaml` is invalid. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-4 | S1 | A PyPI version is written as `name==x`, which ends in a 404. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-5 | S1 | The documented `test` command globs the wrong folder. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-6 | S1 | `build-local` passes no pinning file, so `python_min` does not render. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cli-7 | S1 | The failure analyzer misses rattler-build's real checksum error. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-8 | S1 | A bare script name is said to resolve under `scripts/`; that folder is not searched. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-9 | S1 | `build.env` is named as a recipe key; the key is `build.script.env`. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-10 | S2 | Strict isolation is said to block the network; only `--sandbox` does. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-11 | S2 | The analyzer says a virtual package in `run` crashes rattler-build; it is supported. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-12 | S2 | The analyzer matches almost none of rattler-build's real errors. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-13 | S2 | `rattler-build lint` is named and does not exist. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-14 | S2 | The pinning outranks the recipe's own variant file in `trigger_build` and the documented commands. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cli-15 | S2 | The skill does not know `variants.yaml`. Do not pass one last by script: 29 of the 32 here would break win-64 and osx. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cli-16 | S1 | The build host picks the script, so a win-64 build on Linux never runs `build.bat`, and `cross-build.sh`'s override fails. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-17 | S2 | `--tree` help on the CRAN and CPAN wrappers is wrong. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-18 | S3 | The CRAN wrapper omits `--staged-recipes` and `--maintainer`. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-19 | S3 | The `debug setup`, `debug run` and `debug create-patch` loop is not used. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-20 | S3 | `--render-only --with-solve` is not used; it checks build and host requirements only. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-21 | S3 | The "Build Tooling" list stops at rattler-build 0.64.1, and its `flags` sentence is stale. | HOLDS | run and read | fixed 2026-12-23 |
 | G-cli-22 | S3 | Config discovery and `--no-config` were unknown to the skill. | FIXED | run | fixed 2026-12-23 |
-| G-cli-23 | S3 | Built-in codesigning is not used for macOS cross builds. | HOLDS | read | open |
-| G-cli-24 | S3 | Package inspection is by hand and wrong for `.conda`. | HOLDS | run | open |
-| G-cli-25 | S3 | `bump-recipe` is unknown to the skill. | HOLDS | run | open |
-| G-cli-26 | S3 | `--recipe-dir`, `--continue-on-failure` and `--parallel-builds` are unknown to the skill. | HOLDS | run | open |
-| G-cli-27 | S4 | `local_builder` uses the deprecated `--no-test`. | HOLDS | run and read | open |
-| G-cli-28 | S4 | `generate-recipe pypi` without `-w` is said to write a file; it prints. | HOLDS | run | open |
-| G-cli-29 | S4 | Build step 8 and G85 do not use the `broken/` folder to tell a failed test. | HOLDS | run | open |
-| G-cli-30 | S4 | A comment in `native-build.sh` gives the wrong reason for passing the recipe's variant file last. | HOLDS | run | open |
-| G-cli-31 | S4 | Variant tests use process substitution where `--variant` does it; both work. | HOLDS | run | open |
-| G-pixi-1 | S1 | The documented PyPI remedy (`pypi-config.index-url` or `UV_INDEX_URL`) does not reach `pixi install`. | HOLDS | run | open |
-| G-pixi-2 | S1 | A bare channel name in `default-channels` makes `detail_cf_atlas` raise. | HOLDS | run | open |
-| G-pixi-3 | S1 | Documented commands use `-e local-recipes`, which has neither `submit-pr` nor `detail-cf-atlas`. | HOLDS | read | open |
-| G-pixi-4 | S1 | Script hints with a bare `pixi run <task>` are ambiguous from a plain shell. | HOLDS | run | open |
-| G-pixi-5 | S2 | The skill's reader of pixi configuration reads three files; pixi reads more and honours overrides. | HOLDS | run and read | open |
+| G-cli-23 | S3 | Built-in codesigning is not used for macOS cross builds. | HOLDS | read | fixed 2026-12-23 |
+| G-cli-24 | S3 | Package inspection is by hand and wrong for `.conda`. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-25 | S3 | `bump-recipe` is unknown to the skill. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-26 | S3 | `--recipe-dir`, `--continue-on-failure` and `--parallel-builds` are unknown to the skill. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-27 | S4 | `local_builder` uses the deprecated `--no-test`. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cli-28 | S4 | `generate-recipe pypi` without `-w` is said to write a file; it prints. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-29 | S4 | Build step 8 and G85 do not use the `broken/` folder to tell a failed test. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-30 | S4 | A comment in `native-build.sh` gives the wrong reason for passing the recipe's variant file last. | HOLDS | run | fixed 2026-12-23 |
+| G-cli-31 | S4 | Variant tests use process substitution where `--variant` does it; both work. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-1 | S1 | The documented PyPI remedy (`pypi-config.index-url` or `UV_INDEX_URL`) does not reach `pixi install`. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-2 | S1 | A bare channel name in `default-channels` makes `detail_cf_atlas` raise. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-3 | S1 | Documented commands use `-e local-recipes`, which has neither `submit-pr` nor `detail-cf-atlas`. | HOLDS | read | fixed 2026-12-23 |
+| G-pixi-4 | S1 | Script hints with a bare `pixi run <task>` are ambiguous from a plain shell. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-5 | S2 | The skill's reader of pixi configuration reads three files; pixi reads more and honours overrides. | HOLDS | run and read | fixed 2026-12-23 |
 | G-pixi-6 | S2 | On Windows the skill read `\etc\pixi\config.toml`, a path a standard user may be able to create. | FIXED | read | fixed 2026-12-23 |
-| G-pixi-7 | S2 | The resolver ignores host-wide and prefix mirrors. | HOLDS | run | open |
-| G-pixi-8 | S2 | `pixi exec` with a floor reuses the first solve, so it is not "the current conda-smithy". | HOLDS | run | open |
-| G-pixi-9 | S2 | G65 still says `validate_recipe` runs the environment's conda-smithy 3.62.0. | HOLDS | read | open |
-| G-pixi-10 | S2 | `parse_pixi_lock` drops the lock's `conda_source` records and misstates its scope. | HOLDS | run | open |
-| G-pixi-11 | S2 | The `pixi.toml` fallback mangles table specs and skips tables. | HOLDS | run | open |
-| G-pixi-12 | S2 | `default-channels` does not route a workspace install. | HOLDS | run | open |
-| G-pixi-13 | S2 | The pixi TLS advice names `REQUESTS_CA_BUNDLE`, which pixi does not read. | HOLDS | run | open |
-| G-pixi-14 | S3 | Ten station tasks call the deprecated `pixi build`. | HOLDS | run | open |
-| G-pixi-15 | S3 | The enterprise guidance never mentions `pixi auth`, offline mode or config isolation. | HOLDS | read | open |
-| G-pixi-16 | S3 | The skill and doc never mention `pixi publish` or `pixi upload`. | HOLDS | run and read | open |
+| G-pixi-7 | S2 | The resolver ignores host-wide and prefix mirrors. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-8 | S2 | `pixi exec` with a floor reuses the first solve, so it is not "the current conda-smithy". | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-9 | S2 | G65 still says `validate_recipe` runs the environment's conda-smithy 3.62.0. | HOLDS | read | fixed 2026-12-23 |
+| G-pixi-10 | S2 | `parse_pixi_lock` drops the lock's `conda_source` records and misstates its scope. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-11 | S2 | The `pixi.toml` fallback mangles table specs and skips tables. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-12 | S2 | `default-channels` does not route a workspace install. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-13 | S2 | The pixi TLS advice names `REQUESTS_CA_BUNDLE`, which pixi does not read. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-14 | S3 | Ten station tasks call the deprecated `pixi build`. | HOLDS | run | open (ten tasks still call `pixi build`) |
+| G-pixi-15 | S3 | The enterprise guidance never mentions `pixi auth`, offline mode or config isolation. | HOLDS | read | fixed 2026-12-23 |
+| G-pixi-16 | S3 | The skill and doc never mention `pixi publish` or `pixi upload`. | HOLDS | run and read | fixed 2026-12-23 |
 | G-pixi-17 | S3 | The floor `requires-pixi >=0.85.0` admits a Windows system-config vulnerability fixed in 0.86.0. | OPERATOR-DECISION | read | operator's |
-| G-pixi-18 | S4 | "A top-level key is replaced whole" is wrong for tables and for an empty `default-channels`. | HOLDS | run | open |
-| G-pixi-19 | S4 | One dead link, two archived ones and a short list of build backends. | HOLDS | run | open |
-| G-pixi-20 | S4 | Legacy `PIXI_PROJECT_*` names are used. | HOLDS | read | open |
-| G-pixi-21 | S4 | Version stamps and the TLS default statement are out of date. | HOLDS | run and read | open |
-| G-cf-1 | S1 | noarch:python examples in the guides and references test one Python, which fails R1-004. | HOLDS | read | open |
-| G-cf-2 | S1 | The documented exceptions to the two-version test ("say why in a comment") lint red without a `<` cap or a skip. | HOLDS | read | open |
-| G-cf-3 | S1 | The optimizer's SEL-002 advises a recipe that fails lint. | HOLDS | run | open |
-| G-cf-4 | S1 | `validate_recipe` fails every folder that holds both `meta.yaml` and `recipe.yaml`. | HOLDS | run | open |
-| G-cf-5 | S1 | Sourcing a compiled wheel is taught with no word on the lint or the approval it needs. | HOLDS | run | open |
-| G-cf-6 | S1 | `conda-forge.yml` examples in the guides fail the schema. | HOLDS | run | open |
-| G-cf-7 | S1 | The `conda-forge.yml` reference lists keys that do not exist. | HOLDS | run | open |
-| G-cf-8 | S1 | `os_version` is taught as the glibc switch, with cos7 as its default. | HOLDS | read | open |
-| G-cf-9 | S1 | A guide pins the macOS `c_stdlib_version` to 10.15. | HOLDS | run | open |
-| G-cf-10 | S1 | Examples put a version on `__osx`, which lints red. | HOLDS | run | open |
-| G-cf-11 | S1 | v1 `py < N` skips are taught in the migration guide and the templates' README; they do nothing. | HOLDS | run | open |
-| G-cf-12 | S1 | `run_constrained`, the v0 name, stays in v1 examples. | HOLDS | run | open |
-| G-cf-13 | S1 | The win-arm64 skip `win and aarch64` never fires. | HOLDS | run | open |
-| G-cf-14 | S2 | G44 says conda-forge has no .NET SDK or runtime; it has both. | HOLDS | run | open |
-| G-cf-15 | S2 | Platform and CI provider defaults are stale. | HOLDS | run | open |
-| G-cf-16 | S2 | `provider` is keyed by build platform, so the generator's ARM provider lines are dead. | HOLDS | run | open |
-| G-cf-17 | S2 | `noarch_platforms` is said to add test legs only; each platform builds. | HOLDS | run and read | open |
-| G-cf-18 | S2 | G12's fix omits the virtual-package guards. | HOLDS | run and read | open |
-| G-cf-19 | S2 | The Python floor is still stated as 3.10. | HOLDS | run and read | open |
-| G-cf-20 | S2 | A reference still says recipes declare `python_min` at the floor. | HOLDS | read | open |
-| G-cf-21 | S2 | The two-version rule is still called a web-service-only check. The lint pin that lagged has moved. | HOLDS | read | open |
-| G-cf-22 | S2 | The skill says conda-smithy lints `pypi.org` URLs; it hints on `pypi.io` only. | HOLDS | run | open |
-| G-cf-23 | S2 | Two meta.yaml templates and one example still use `pypi.org` as the source host. | HOLDS | run | open |
-| G-cf-24 | S2 | Compiler, CUDA and library versions are written as fixed, stale numbers. | HOLDS | read | open |
-| G-cf-25 | S2 | The pinning hierarchy is stated backwards. | HOLDS | run and read | open |
-| G-cf-26 | S2 | The reference says a bare `pin_subpackage` pins to the exact build. | HOLDS | run | open |
-| G-cf-27 | S2 | The skill adds `pin_compatible("numpy")` to `run` beside `host: numpy`. | HOLDS | run | open |
-| G-cf-28 | S2 | The CDT examples use `mesa-libgl-devel`. | HOLDS | read | open |
-| G-cf-29 | S2 | Three admin commands are listed that do not exist: archive, regenerate workflows, close. | HOLDS | read | open |
-| G-cf-30 | S2 | A bot command is named for marking a package broken; the route is a pull request to admin-requests. | HOLDS | read | open |
-| G-cf-31 | S2 | The guide says to reset the build number after major migrations. | HOLDS | read | open |
-| G-cf-32 | S2 | The skill never says a new output name must be registered. | HOLDS | read | open |
-| G-cf-33 | S2 | The missing-LICENSE guide and G4 teach only the secondary-source fix. | HOLDS | run and read | open |
-| G-cf-34 | S2 | Getting-started generates a v0 recipe and carries an old hand-written checklist. | HOLDS | run | open |
-| G-cf-35 | S2 | `skip_render` is offered as a way to skip a platform build. | HOLDS | read | open |
-| G-cf-36 | S3 | The bot command `please convert to v1` is absent. | HOLDS | read | open |
-| G-cf-37 | S3 | Nothing covers Python 3.15's Windows layout or the `libpython` package. | HOLDS | read | open |
-| G-cf-38 | S3 | `linter.skip` is taught as lint codes; it takes message class names. | HOLDS | run | open |
-| G-cf-39 | S3 | The full `conda-forge.yml` reference lacks `trusted_publishers` and is out of date. | HOLDS | run | open |
-| G-cf-40 | S3 | `cuda-arch`, the choice of build by GPU architecture, is absent. | HOLDS | read | open |
-| G-cf-41 | S3 | The cap of 50 concurrent GitHub Actions jobs and the ban on custom workflows are absent. | HOLDS | read | open |
-| G-cf-42 | S3 | Toolchains that need a macOS floor above 11.0 are not named. | HOLDS | read | open |
-| G-cf-43 | S3 | The platform-expansion guide never names the migration-file route. | HOLDS | read | open |
-| G-cf-44 | S3 | The no-version format, the three-open-PR stop and `abi_migration_branches` are absent. | HOLDS | read | open |
-| G-cf-45 | S3 | V1 files use `target_platform` for cross-compile conditions; `host_platform` is absent. | HOLDS | run | open |
-| G-cf-46 | S3 | The rule against shipping static libraries (CFEP-18) is absent. | HOLDS | read | open |
-| G-cf-47 | S4 | The ecosystem reference uses old repo names and an old governance URL. | HOLDS | run | open |
-| G-cf-48 | S4 | v0 examples write `python {{ python_min }}` without `.*`; no lint catches it. | HOLDS | run | open |
+| G-pixi-18 | S4 | "A top-level key is replaced whole" is wrong for tables and for an empty `default-channels`. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-19 | S4 | One dead link, two archived ones and a short list of build backends. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-20 | S4 | Legacy `PIXI_PROJECT_*` names are used. | HOLDS | read | open (`PIXI_PROJECT_ROOT` still read) |
+| G-pixi-21 | S4 | Version stamps and the TLS default statement are out of date. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-1 | S1 | noarch:python examples in the guides and references test one Python, which fails R1-004. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-2 | S1 | The documented exceptions to the two-version test ("say why in a comment") lint red without a `<` cap or a skip. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-3 | S1 | The optimizer's SEL-002 advises a recipe that fails lint. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-4 | S1 | `validate_recipe` fails every folder that holds both `meta.yaml` and `recipe.yaml`. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-5 | S1 | Sourcing a compiled wheel is taught with no word on the lint or the approval it needs. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-6 | S1 | `conda-forge.yml` examples in the guides fail the schema. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-7 | S1 | The `conda-forge.yml` reference lists keys that do not exist. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-8 | S1 | `os_version` is taught as the glibc switch, with cos7 as its default. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-9 | S1 | A guide pins the macOS `c_stdlib_version` to 10.15. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-10 | S1 | Examples put a version on `__osx`, which lints red. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-11 | S1 | v1 `py < N` skips are taught in the migration guide and the templates' README; they do nothing. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-12 | S1 | `run_constrained`, the v0 name, stays in v1 examples. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-13 | S1 | The win-arm64 skip `win and aarch64` never fires. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-14 | S2 | G44 says conda-forge has no .NET SDK or runtime; it has both. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-15 | S2 | Platform and CI provider defaults are stale. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-16 | S2 | `provider` is keyed by build platform, so the generator's ARM provider lines are dead. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-17 | S2 | `noarch_platforms` is said to add test legs only; each platform builds. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-18 | S2 | G12's fix omits the virtual-package guards. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-19 | S2 | The Python floor is still stated as 3.10. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-20 | S2 | A reference still says recipes declare `python_min` at the floor. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-21 | S2 | The two-version rule is still called a web-service-only check. The lint pin that lagged has moved. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-22 | S2 | The skill says conda-smithy lints `pypi.org` URLs; it hints on `pypi.io` only. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-23 | S2 | Two meta.yaml templates and one example still use `pypi.org` as the source host. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-24 | S2 | Compiler, CUDA and library versions are written as fixed, stale numbers. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-25 | S2 | The pinning hierarchy is stated backwards. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-26 | S2 | The reference says a bare `pin_subpackage` pins to the exact build. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-27 | S2 | The skill adds `pin_compatible("numpy")` to `run` beside `host: numpy`. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-28 | S2 | The CDT examples use `mesa-libgl-devel`. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-29 | S2 | Three admin commands are listed that do not exist: archive, regenerate workflows, close. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-30 | S2 | A bot command is named for marking a package broken; the route is a pull request to admin-requests. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-31 | S2 | The guide says to reset the build number after major migrations. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-32 | S2 | The skill never says a new output name must be registered. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-33 | S2 | The missing-LICENSE guide and G4 teach only the secondary-source fix. | HOLDS | run and read | fixed 2026-12-23 |
+| G-cf-34 | S2 | Getting-started generates a v0 recipe and carries an old hand-written checklist. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-35 | S2 | `skip_render` is offered as a way to skip a platform build. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-36 | S3 | The bot command `please convert to v1` is absent. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-37 | S3 | Nothing covers Python 3.15's Windows layout or the `libpython` package. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-38 | S3 | `linter.skip` is taught as lint codes; it takes message class names. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-39 | S3 | The full `conda-forge.yml` reference lacks `trusted_publishers` and is out of date. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-40 | S3 | `cuda-arch`, the choice of build by GPU architecture, is absent. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-41 | S3 | The cap of 50 concurrent GitHub Actions jobs and the ban on custom workflows are absent. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-42 | S3 | Toolchains that need a macOS floor above 11.0 are not named. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-43 | S3 | The platform-expansion guide never names the migration-file route. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-44 | S3 | The no-version format, the three-open-PR stop and `abi_migration_branches` are absent. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-45 | S3 | V1 files use `target_platform` for cross-compile conditions; `host_platform` is absent. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-46 | S3 | The rule against shipping static libraries (CFEP-18) is absent. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-47 | S4 | The ecosystem reference uses old repo names and an old governance URL. | HOLDS | run | fixed 2026-12-23 |
+| G-cf-48 | S4 | v0 examples write `python {{ python_min }}` without `.*`; no lint catches it. | HOLDS | run | fixed 2026-12-23 |
 | G-cf-49 | S4 | A `python_min` below the floor was kept with no word on what conda-forge asks. | FIXED | run and read | fixed 2026-12-23 |
-| G-cf-50 | S4 | The curated yml reference states wrong defaults for `test` and `conda_install_tool`. | HOLDS | read | open |
-| G-cf-51 | S4 | The quickref omits six review teams. | HOLDS | read | open |
+| G-cf-50 | S4 | The curated yml reference states wrong defaults for `test` and `conda_install_tool`. | HOLDS | read | fixed 2026-12-23 |
+| G-cf-51 | S4 | The quickref omits six review teams. | HOLDS | read | fixed 2026-12-23 |
 
 ## 7. Checked and current
 
@@ -738,19 +749,19 @@ Still open, the operator's to decide:
 2. The 32 `recipes/*/variants.yaml` files (G-cli-15). 29 set a Linux `c_stdlib` with no selector, and 3 are stand-ins
    for `python_min`. While they stand, a wrapper that passed a recipe's `variants.yaml` last would pin the Linux
    sysroot on win-64 and osx-arm64 too.
-3. The skill's sentence that conda-forge distributes only OSI-approved licenses is false (F-cf-40). Whether this estate
-   keeps "we submit no non-OSI package" as its own rule is a separate choice.
+3. Whether this estate keeps "we submit no non-OSI package" as its own rule. conda-forge's docs do not ask for OSI
+   approval (F-cf-40), and the skill no longer says they do.
 
 Still open, facts nobody has established:
 
-4. Thirty-two tracked v1 recipes use a string method in `${{ }}`. Two were rendered and both failed; the rest were not
+4. Thirty-five tracked v1 recipes use a string method in `${{ }}`. Two were rendered and both failed; the rest were not
    tried.
 5. Whether `conda-smithy rerender` leaves `.ci_support` at the floor when `context.python_min` is higher (the narrower
    half of the skill's G31). Which value the build renders does not depend on it.
 6. How a NuGet restore behaves in conda-forge's CI (G-cf-14), and the exact JFrog layout behind a mirror of
    `files.pythonhosted.org` (G-pixi-1).
-7. The skill's tool table lists three MCP tools, `generate_recipe_from_cran`, `_cpan` and `_luarocks`, that the server
-   does not define. The audit saw it and gave it no finding number.
+7. Whether the v1 .NET template (`templates/dotnet/nuget-recipe.yaml`) builds: it declares no build script, and the
+   `dotnet publish` lines of the v0 template were never built here.
 
 ## 9. The operating card's source
 
@@ -779,11 +790,11 @@ the skill decides.
 - `docs/reference/agents-md-on-trigger.md` § Known pitfalls, *conda-forge upstream facts have a dated snapshot and a
   card*: the pointer an agent follows from `AGENTS.md`.
 - Team memory: one reference record under the `skills-tooling` hub.
-- `.agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py`: red when `pixi.lock`, `pixi.toml`
-  or the repository's `conda_build_config.yaml` moves past the `verified-against:` record.
+- `.agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py`: red when `pixi.lock` (rattler-build, and the conda-forge-pinning
+  a build reads), `pixi.toml` or the repository's `conda_build_config.yaml` moves past the `verified-against:` record.
 
-Not wired, on purpose: no session imports this page, and nothing re-fetches upstream. The skill's two `network` tests
-that compare a vendored schema with upstream still run in no offline lane.
+Not wired, on purpose: no session imports this page, and nothing re-fetches upstream. The skill's one `network` test
+that compares a vendored schema with upstream (`test_vendored_bot_schema_matches_upstream`) still runs in no offline lane.
 
 When the currency test goes red, or a release changes a fact here:
 

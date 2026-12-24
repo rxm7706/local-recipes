@@ -48,7 +48,7 @@ For first-time environment setup, see [Getting started](../tutorials/getting-sta
   2. Build the recipe (example for win-64):
 
   ```
-  rattler-build build recipes\py-key-value --target-platform win-64 -c conda-forge --variant-config .ci_support\win64.yaml
+  rattler-build build recipes\py-key-value --target-platform win-64 --variant-config .ci_support\win64.yaml
   ```
 
 - For `meta.yaml` (conda-build):
