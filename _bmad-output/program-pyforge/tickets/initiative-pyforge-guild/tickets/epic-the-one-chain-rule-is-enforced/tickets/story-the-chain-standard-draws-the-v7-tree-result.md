@@ -52,6 +52,7 @@ Red first. "First commits" means the two commits that were recommitted with new 
 | `pyforge-doctor-live-test` | `072e9307` | 1 | 1 failed, 1657 passed: the ticket-store lock again |
 | `pyforge-doctor-live-test`, one of three runs in a row | `072e9307` | 1 | 1658 passed; then the speed budget test failed, median 5.34 s of CPU |
 | `detectors-ci` | `072e9307` | 1 | `docs-currency` is the one with findings |
+| `detectors-ci` | `0328a5fd` | 1 | `docs-currency`, and `home-path-citations`: this file cited a path under a home folder. Fixed in the next commit |
 | `detectors-ci` | `42a8b0ab` | 1 | 59 detectors selected; `docs-currency` is the one with findings; `platform-policy-suite` measured nothing |
 | `detectors-ci` | `5696fdee` | 1 | `docs-currency`, and `ticket-trace`: this file did not name `CHNSTN-CAP-9`. Fixed in `42a8b0ab` |
 | `detectors-ci` | `3ff574c3` | 1 | `docs-currency`; this file was not tracked yet |
@@ -76,7 +77,7 @@ Red first. "First commits" means the two commits that were recommitted with new 
 The ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). Counting the nine full live runs on
 this branch, three were red on the lock timeout and two on the speed budget test. Both tests passed when their module ran alone,
 and the three runs at `d0845972` passed. The lock timeout also happens without this change: doctor Story 88.2's lane logs
-the same test and message (`/home/rxm7706/.cache/pyforge-w46/doctor-88-2/gate-doctor-live.txt`), and `git log --all`
+the same test and message (`gate-doctor-live.txt` in that lane's scratch folder), and `git log --all`
 lists the new module on this branch alone. `test_live_sources_one_chain_standard.py` starts `git check-ignore` and no
 `tickets.py`. I did not show whether three more tests in the suite change how often `tickets.py` callers overlap.
 
