@@ -14,11 +14,11 @@ risk: low
 
 ## Description
 
-The review of Story 164.18 passed with three minor findings. The check raises `TypeError` and exits 1 when `state`, `decided_by` or `target.kind` is a list, where a finding is reported and the check exits 1 with no traceback; exit 2 means the check could not run. Three of its findings (an `items` that is no list, an item that is no mapping, an item with no id) have no test. And the how-to's rule for `fix_kind` says nothing for an item that either a source fix or a feedstock fix would clear; two items read `source` where a feedstock fix alone would do.
+The review of Story 164.18 passed with three minor findings. The check raises `TypeError` and exits 1 when `state`, `decided_by` or `target.kind` is a list, where a finding is reported and the check exits 1 with no traceback; exit 2 means the check could not run. Three of its findings (an `items` that is no list, an item that is no mapping, an item with no id) have no test. And the how-to's rule for `fix_kind` says nothing for an item that either a source fix or a feedstock fix would clear; one item, `refresh-langchainhub-packaging`, reads `source` where a feedstock fix alone would do.
 
 ## Requirements
 
-Verify: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood; each of the three untested findings has a test that fails with the finding removed; the how-to says which `fix_kind` an item takes when either fix would clear it, and the two items the review named follow the rule; `upstream-todos-check` exits 0
+Verify: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood; each of the three untested findings has a test that fails with the finding removed; the how-to says which `fix_kind` an item takes when either fix would clear it, and the item the review named that read `source` follows the rule; `upstream-todos-check` exits 0
 
 ## References
 
