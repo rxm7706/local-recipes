@@ -13,7 +13,8 @@ Mechanism
 ---------
 :class:`RunAdmissionHooks` is registered ONCE in ``settings.HOOKS``, so every entry point
 that dispatches through the kedro **hook manager** inherits admission: the CLI, the
-MCP ``run_*`` tools, and the Dagster plane. ``before_pipeline_run`` takes one OS file lock
+MCP ``run_*`` tools, and the Dagster plane where kedro-dagster's hook ops run — which is no
+job atlas defines today (the first Dagster boundary below). ``before_pipeline_run`` takes one OS file lock
 (``filelock``, ``fcntl.flock``) per dataset in ``pipeline.all_outputs()``, in ``sorted()``
 order; ``after_pipeline_run`` AND ``on_pipeline_error`` both release. The default is
 reject-fast with :class:`RunAdmissionRejected`; a bounded wait is opt-in via the
@@ -59,12 +60,21 @@ Boundaries — write them down rather than overclaim
   ``kedro run`` that is immediate; for the long-lived MCP server it is not. Recorded, not
   "fixed": releasing another run's ticket would be actively wrong under a concurrently-serving
   process. Tracked as ``DW-AD23-2``.
+* **The Dagster-plane boundaries below describe the job kedro-dagster translates, not a job
+  atlas defines.** ``orchestration/definitions.py`` makes each Kedro job a selection of node
+  ops (the two wiki jobs are asset jobs), so none holds kedro-dagster's two hook ops: on a Dagster run of an atlas job
+  neither ``before_pipeline_run`` nor ``after_pipeline_run`` fires, and this module takes no
+  lock (measured 2026-12-24, Story 6.3;
+  ``tests/unit/orchestration/test_pipeline_hook_ops.py`` holds it). Adding the hook ops is a
+  decision: kedro-dagster builds one pair for each ``jobs:`` entry of ``conf/base/dagster.yml``,
+  over that entry's pipeline, and atlas declares one entry, ``__default__``, so a job that
+  selected the pair would lock every output of the DAG. Tracked as ``DW-atlas-6-3``.
 * **Dagster-plane release is process-local.** kedro-dagster fires the hooks itself from a
   ``before_pipeline_run_hook_<job>`` op, and its after-op calls ``after_pipeline_run``
   without kedro's ``run_result`` argument. Ours declares only the subset it reads, so it
-  releases; ``AtlasObservabilityHooks.after_pipeline_run`` still declares ``run_result`` and
-  pluggy raises ``HookCallError`` from it — *after* our release has run. Tracked as
-  ``DW-AD23-2`` (E2-owned).
+  releases. ``AtlasObservabilityHooks.after_pipeline_run`` declared ``run_result`` until
+  Story 6.3, and pluggy raised ``HookCallError`` from it on that call — *after* our release
+  had run; it declares no argument now (``DW-AD23-2``, residual 1).
 * **A FAILED Dagster run releases nothing in-process.** kedro-dagster's after-op is SKIPPED
   when an upstream op fails, and it fires ``on_pipeline_error`` from a
   ``@dg.run_failure_sensor`` that executes in the Dagster DAEMON process — where
@@ -717,7 +727,9 @@ class RunAdmissionHooks:
     """AD-23 run admission, registered ONCE in ``settings.HOOKS`` (D2).
 
     One registration is what makes the CLI, the MCP ``run_*`` tools and the Dagster
-    plane all inherit admission: they dispatch through the same kedro HOOK MANAGER. (Note
+    plane all inherit admission: they dispatch through the same kedro HOOK MANAGER. On the
+    Dagster plane that needs kedro-dagster's hook ops, which no job atlas defines holds today
+    (``DW-atlas-6-3``). (Note
     the Dagster plane does *not* ride ``KedroSession.run`` — kedro-dagster fires the hooks
     itself — which is why the guarantee is stated against the hook manager, not the session.)
 

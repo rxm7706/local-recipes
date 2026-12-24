@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: a7503e87ccad9190
-story_count: 185
-test_file_count: 195
+source_fingerprint: 4e3baddf4163ba88
+story_count: 186
+test_file_count: 196
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 185
+- **Stories parsed:** 186
 - **Epics parsed:** 58
-- **Test files inventoried:** 195 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 196 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a7503e87ccad9190`
+- **Source fingerprint:** `4e3baddf4163ba88`
 
 ## Risk Assessment
 
@@ -193,6 +193,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/observability/test_observability_fixtures.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_definitions_dryrun.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_fleet_inventory_sensor.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_pipeline_hook_ops.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_viz_loadable.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/parity/test_capture_tooling.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/parity/test_evidence_and_retirement_gate.py` | unit | none observed |
@@ -321,6 +322,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 5.3 | Integrate Vizro-AI + expose the NL interface as an MCP tool | none observed |
 | 6.1 | Implement the A2A communication interfaces | none observed |
 | 6.2 | Integrate OpenLineage + OpenTelemetry | none observed |
+| 6.3 | the observability hook takes the call kedro-dagster's after-op makes | none observed |
 | 7.1 | Complete the DuckDB consolidation + prove the cold-start claim | none observed |
 | 7.2 | Implement the data-validation hook and inline Pandera contracts | none observed |
 | 7.3 | Implement Vector Similarity Search (RAG) via DuckDB `vss` | none observed |

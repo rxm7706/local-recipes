@@ -23,3 +23,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "6-2-integrate-openlineage-opentelemetry"
+
+[[entry]]
+id = 3
+type = "story"
+title = "the observability hook takes the call kedro-dagster's after-op makes"
+description = "`AtlasObservabilityHooks.after_pipeline_run` declares no argument, so it takes Kedro's call and the call `kedro-dagster`'s after-op makes, which omits `run_result`. A test runs `kedro-dagster`'s own before-op and after-op in one process against atlas's hooks. A second test holds that no job atlas defines runs a hook op, and the records that said otherwise are corrected."
+verify = "the test of the two hook ops fails on the code as it stood, with `HookCallError` on `run_result`, and passes with the fix; it holds the pipeline span closed; the test of atlas's jobs passes while no job holds a hook op; `tests/unit/test_admission.py` holds admission's release on both call shapes; both halves of atlas's suite pass in `-e pyforge-atlas`; `DW-AD23-2` carries a line dated 2026-12-24 that cites the fix by path and line, and a new deferral row carries the hook ops atlas's jobs leave out."
+covers = ["ATLAS-REQ-12"]
+after = []
+hitl = false
+risk = "low"
+refine = true
