@@ -1,0 +1,122 @@
+---
+title: "the land gate reads a result file's sections through a markdown parser"
+ticket: 5
+status: in-review
+---
+
+# 142.5 result
+
+The paths are short. `gate` is `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py`. In `src/shared/packages/pyforge-marshal/tests/unit/`, N is `test_land_gate_reads_markdown.py`, L is `test_dispatch_reads_a_blocked_reason_by_its_file_live_tree.py` and R is `test_dispatch_reads_the_v7_3_0_result_file.py`. "Base" is marshal's source at `bb512b8f` with this Story's tests. The scratch folder is `/home/rxm7706/.cache/pyforge-w46/marshal-142-5`.
+
+## Verification & AC Proof
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| form 1, an inner fence indented eight | gate `:571` | N `:55`, 8 cases | base: 8 failed, `permitted=True`; this source: passed |
+| form 2, a fence line indented four | gate `:571` | N `:62`, 10 cases | base: 10 failed, `assert not True`; this source: passed |
+| form 3, a level-1 and an underlined heading after a failing verdict | gate `:571` | N `:70`, 6 cases | base: 6 failed, `assert not True`; this source: passed |
+| form 4, a review heading in an HTML comment | gate `:571` | N `:82`, 2 cases | base: 2 failed, `permitted=True`; this source: passed |
+| form 5, the markers `+ ` and `1. ` | gate `:546` | N `:91`, 7 cases | base: 5 failed, `assert False`, the cases `-` and `*` passed; this source: passed |
+| form 6, the heading `## The review_model key` | gate `:463` | N `:102`, 5 cases | base: 4 failed, `assert False`, the case `## The preview` passed; this source: passed |
+| a plan's `blocked_reason`: an indented key, a sentence without quotes, `null` | gate `:395`, `cli/dispatch.py:2757`, `:3763`, `:3772`, `cli/drain_plan.py:424`, `cli/status.py:1728`, `dispatch_supervisor/__main__.py:835`, `:943` | N `:380`, 8 cases; N `:421`, `:428`, `:454`, `:465`; L `:53`, `:73` | base: 8 failed, `'the fallback' == 'nested'`, `'waits on a ruling' == 'the fallback'`, `'the fallback' == 'null'` among them; the `plan` case of each caller failed; this source: passed |
+| the two shapes of the round that was not landed | gate `:571` | N `:134`, 4 cases, on the source of `776d491d` by `red-unlanded.sh` | `776d491d`: exit 1, 4 failed, `permitted=True`; base: 4 failed, refused with `failed_heading`; this source: passed |
+| a file at the parser's nesting limit is refused | gate `:582` | N `:315`, 16 cases: lists 9, 10, 11 and 40 deep, quotes 18, 19, 20 and 40 deep, with `review: medium` and with `none` | the mutants without the refusal and with the limit one higher: 12 failed each; this source: passed |
+| every tracked result file and plan gives the gate's verdict it gave before | gate `:664` | `store_count.py`, output below | exit 0, no difference in a result file or a plan |
+| `markdown-it-py` in the two manifests and in the lock | `src/shared/packages/pyforge-marshal/pixi.toml:45`, `src/shared/packages/pyforge-marshal/pyproject.toml:51`, `pixi.lock:77872`, `:77920`, `:77967`, `tests/packaging/test_dependency_completeness.py:90` | `.pixi/envs/pyforge-guild/bin/pixi lock`, pixi 0.85.0; `pixi install --frozen -e pyforge-marshal` | exit 0 and exit 0; of the 3233 package records 3 differ, marshal's own, each with the added line `markdown-it-py >=4.2,<5` |
+| the row DW-marshal-142-1-3 | `deferred-work-ledger.md:12098` | `python scripts/deferred_work_check.py` | exit 0 |
+| marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | NOT VERIFIED: not run, owed on the lead's go |
+
+`pixi lock` also changed the label `source=hash-mapping` or `source=compressed-mapping` in five purl lines of jiter (two records), platformdirs, pydantic-core and pynacl. Those five lines are put back as they were, by a script (`pixi.lock.solved` in the scratch folder is the file `pixi lock` wrote).
+
+The count over the store, `store_count.py`, exit 0. "Other" is a file with a `status` that is no plan and no result file. Its lines from "of them permitted" on are shortened to the plans and result files as they stand:
+
+```text
+files with a status: {'other outside the store': 494, 'plan outside the store': 5, 'other': 877, 'plan': 2358, 'result': 27}
+files with a review section: {'other': 34, 'plan': 169, 'result': 22, 'other outside the store': 8}
+gate judgements:
+   other as it stands 1754
+   other with review: medium 1754
+   other outside the store as it stands 988
+   other outside the store with review: medium 988
+   plan as it stands 4715
+   plan with review: medium 4715
+   plan outside the store as it stands 10
+   plan outside the store with review: medium 10
+   result as it stands 54
+   result with no review key 16
+   result with review: medium 38
+of them permitted (kind, form, own status, permitted):
+   plan as it stands False False 45
+   plan as it stands False True 2312
+   plan as it stands True False 74
+   plan as it stands True True 2284
+   result as it stands False True 27
+   result as it stands True False 5
+   result as it stands True True 22
+gate judgements that differ: 33
+blocked reasons read (kind, states one): {('plan outside the store', False): 5, ('plan', False): 2289, ('result', False): 24, ('plan', True): 69, ('result', True): 3}
+blocked reasons that differ: 0
+```
+
+The 33 judgements that differ, by `store_sum.py`: 19 files, none a plan or a result file, and a `review` key put into each by the script; refused before and after, with another reason.
+
+```text
+33
+other | with review: medium | permitted False to False | level-1 title holds the word | 28
+other | with review: medium | permitted False to False | deferred-work-ledger.md | 1
+other | with review: medium | permitted False to False | preserved-work-refs-2026-10-04-review.md | 2
+other outside the store | with review: medium | permitted False to False | level-1 title holds the word | 2
+19 files
+```
+
+Red runs, each by `red.sh` in the scratch folder, which runs `python -m pytest -q` with the base's source before this tree's:
+
+| Log | Tests | Exit | Last line |
+| --- | --- | --- | --- |
+| `red-3-new.txt` | N | 1 | 113 failed, 48 passed |
+| `red-3-live.txt` | L | 1 | 2 failed, 2 passed |
+| `red-3-r.txt` | R | 1 | 18 failed, 251 passed |
+| `red-unlanded.txt`, on the source of `776d491d` | N `-k never_closes_lands_no_file` | 1 | 5 failed, 156 deselected |
+
+In N, 5 of the 113 (`:400`) fail for want of `is_result_file`, and the case `[quoted]` of `:380` for want of the argument `path`.
+
+Green runs, each `~/.cache/pyforge-w46/when-quiet-ends.sh .pixi/envs/pyforge-marshal/bin/python -m pytest <files> -q -p no:cacheprovider`, on the source of `cd505b0c`:
+
+| Files | Exit | Last line |
+| --- | --- | --- |
+| N | 0 | 161 passed |
+| L | 0 | 4 passed |
+| R | 0 | 269 passed |
+| `tests/unit/`: `test_dispatch_land_only_spec_gate_89_1.py`, `test_land_gate_reads_earlier_plans_live_tree.py`, `test_build_session_rules_render.py`, `test_dispatch_harness_done.py`, `test_ticket_dispatch_readers.py`, `test_dispatch_supervisor_blocked_halt.py`, `test_dispatch_supervisor_spec_block.py`, `test_ticket_status.py`, `test_status.py` | 0 | 536 passed |
+| `tests/unit/`: `test_dispatch_supervisor_main_loop.py`, `test_dispatch_runs_one_ticket.py`, `test_drain_plan.py`, `test_dispatch_supervisor_verify_fix.py`, `test_dispatch_supervisor_finalize.py`, `test_drain_reads_the_ticket_tree.py` | 0 | 382 passed, before the commit |
+| `tests/meta/`: `test_manifest_sync.py`, `test_ad3_ad4_import_linter.py`, `test_ad65_no_network_stack_imports.py`, `test_ad51_no_typer_rich.py`, `test_ad9_supervisor_no_control_channel.py`, `test_ticket_status_literals_stay_in_the_table.py`, `test_finding_remedy_reference_sync.py`, `test_public_contract.py`, `test_skf_domain_skill.py` | 0 | 502 passed |
+| the repository's `tests/packaging/`: `test_dependency_completeness.py`, `test_containerfile_gates_present.py` | 0 | 92 passed |
+
+`test_ad3_ad4_import_linter.py` exited 1 in its first run, `lint-imports not on PATH`: the command did not put the environment's `bin` on `PATH`. With it there, the run above.
+
+Gates:
+
+| Command | Exit |
+| --- | --- |
+| `mutate.py`, which puts one part of the change back in a copy of the source and runs N, L and R, first run: 30 mutants | 2 of 30 not caught; `:120` and `:211` of N have the cases for them now |
+| `mutate.py`, second run | 32 of 32 caught, each with exit 1 of the tests |
+| `ruff check` and `ruff format --check` in `src/shared/packages/pyforge-marshal` | 0, 0 |
+| `mypy src` in `src/shared/packages/pyforge-marshal` | 0, `no issues found in 212 source files` |
+| `python scripts/deferred_work_check.py` | 2 with the row's first wording, `lacks a test node`; 0 now |
+| `git merge-tree --write-tree w46b-marshal-5 w46b-marshal-4`, at `cd505b0c` and `bf14f25d` | 0 |
+| `pandoc_check.py`, seeds 7 and 8: 2400 random bodies the gate permits, read again by `pandoc -f gfm` | 0; pandoc's reading ends in another line or a refused heading in 12 |
+
+`docs-currency` pages whose `sources` name a file this Story changed: `docs/how-to/manage-worktrees-with-bmad.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md`, `docs/how-to/work-from-a-fresh-clone.md`, `docs/how-to/monitor-the-fleet.md`, `docs/how-to/detect-concurrent-agent-activity.md`.
+
+### Not run or not verified
+
+- `pyforge-marshal-test` and `pyforge-marshal-live-test`: not run, owed on the lead's go.
+- The folder `tests/packaging/`, steward's `tests/meta/test_station_tests_trigger_map.py`, `pixi lock --check` and `lint-types`: not run.
+- `detectors-ci`, `pr-preflight` and `spec_surface_check.py`: not run.
+- `preflight prove-row` for DW-marshal-142-1-3: not run. The row reads `already fixed`.
+- `markdown-it-py` 4.3.0, which other environments of the lock hold: the tests ran on 4.2.0.
+- No v7.3.0 build was dispatched: the tests write the result files themselves.
+- The 12 bodies in which pandoc reads otherwise are in `pandoc-7.txt` and `pandoc-8.txt`; no test holds them.
+- A paragraph with 1000 emphasis marks around one word raises `RecursionError` in the gate; with 500 it does not.
+- Permitted now and refused at the base, in N `:70`, `:91`, `:102`, `:155`, `:231` and `:260`: a file with a failing line below a level-1 or an underlined heading that follows a passing review, a verdict after the marker `+ `, `1. ` or `12) `, a file whose look-alike line stands in indented code, in a fence inside a quote, or in an HTML comment.
+- Refused now and permitted at the base, in N `:155`, `:211`, `:224`, `:288`, `:315` and R `:750`: a verdict line with a code fence below it, an exact line inside an HTML block, right below a table or a closing tag, or in the last line of a nested item, a heading of level 1 or 2 that looks like a verdict, a later review under a level-1 heading, a list 10 deep or a quote 19 deep anywhere in the file.

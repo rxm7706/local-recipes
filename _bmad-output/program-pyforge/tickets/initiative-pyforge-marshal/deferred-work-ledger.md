@@ -12095,7 +12095,8 @@ status: open
   origin: spec-deferred 309313fedb41 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — already fixed: marshal Story 142.5. `_readings` and `_review_sections` take the headings, lists, code and comments of a result file from `markdown-it-py` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:546 and :571), and `parse_blocking_condition` reads a `blocked_reason` as YAML reads it for a result file and as the scalar reader does for any other (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:395). The tests of the six forms that the Story's `verify` line names are src/shared/packages/pyforge-marshal/tests/unit/test_land_gate_reads_markdown.py::test_an_inner_fence_closes_no_outer_one, ::test_a_fence_line_that_is_indented_code_hides_no_later_round, ::test_a_heading_of_level_1_or_2_ends_a_review_section, ::test_a_review_heading_in_a_comment_opens_no_section, ::test_each_list_marker_may_stand_before_a_verdict and ::test_a_heading_that_names_another_word_opens_no_review_section, and the test of the three forms of a plan's reason is ::test_a_plan_s_blocked_reason_reads_as_before_story_142_1; each has cases that fail on the code this row was filed against. An empty or null `review` key still owes nothing, which is the rule marshal's Dream states for it (docs/dreams/pyforge-marshal.md, the entry of 2026-12-24 on the reading of a v7.3.0 result file).
 
 ### DW-marshal-142-2-1: With no active initiative set, a review's deferred findings go to a file the intake does not read.
 
