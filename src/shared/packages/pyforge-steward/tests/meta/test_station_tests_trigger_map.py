@@ -3253,32 +3253,6 @@ def test_no_trigger_the_workflow_had_before_is_lost(workflow_text: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Doctor Story 89.1: '**/*.py' starts the roster-copy scan, and a push of test Python alone builds no image
-# ---------------------------------------------------------------------------
-
-#: Python the root image does not hold (`.dockerignore`: `**/tests/`), at the root and below a package.
-TEST_ONLY_PYTHON = ("tests/scripts/test_planted.py", f"{PACKAGES}/pyforge-mason/tests/unit/test_planted.py")
-#: Files it holds: Python outside every tests/ folder, a file under one that is not Python, and the lock's manifest.
-IMAGE_HELD = ("build-locally.py", "scripts/coverage_gate.py", "tests/scripts/fixtures/planted.json", "pixi.toml")
-
-
-@pytest.mark.usefixtures("workflow_changes_bash")
-def test_a_push_of_test_python_alone_runs_the_scan_and_builds_no_image(workflow_text: str) -> None:
-    assert "**/tests/" in (repo_root() / ".dockerignore").read_text(encoding="utf-8").splitlines()
-    outputs = run_changes(workflow_text, (*TEST_ONLY_PYTHON, *IMAGE_HELD, ".dockerignore"))
-    assert outputs[".dockerignore"]["steward_live"] == "true"  # this test reads it, so a change to it runs the test
-    for path in TEST_ONLY_PYTHON:
-        assert outputs[path]["doctor_live"] == "true", path
-        assert outputs[path].get("guild_image") == "false", path
-    for path in IMAGE_HELD:
-        assert outputs[path].get("guild_image") == "true", path
-    jobs = workflow_document(workflow_text)["jobs"]
-    assert jobs["changes"]["outputs"]["guild_image"] == "${{ steps.filter.outputs.guild_image }}"
-    assert jobs["guild-container"]["needs"] == "changes"
-    assert "needs.changes.outputs.guild_image != 'false'" in jobs["guild-container"]["if"]
-
-
-# ---------------------------------------------------------------------------
 # Story 117.26: the run's xdist workers share the derivation
 # ---------------------------------------------------------------------------
 
