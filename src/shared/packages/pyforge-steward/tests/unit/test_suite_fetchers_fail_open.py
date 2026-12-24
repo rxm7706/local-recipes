@@ -218,9 +218,10 @@ def test_skills_census_and_config_keys_fail_open(tmp_path: Path) -> None:
     assert _skills_census(tmp_path) == {"bmad-spec"}
 
 
-def test_pixi_task_declared_reads_every_task_table(tmp_path: Path) -> None:
-    """A task counts whichever table of `pixi.toml` declares it, no one feature (steward Story 173.2: the only feature
-    this read, `bmad-ui`, left the workspace)."""
+def test_pixi_task_declared_reads_the_root_and_feature_task_tables(tmp_path: Path) -> None:
+    """The probe reads `[tasks]` and a feature's `tasks` table, whatever the feature is called (steward Story 173.2: the
+    feature it read before, `bmad-ui`, left the workspace). It does not read a `target.<platform>.tasks` table, at the
+    root or under a feature."""
     assert _pixi_task_declared(tmp_path, "labs-install") is False
     for declared in (
         "[feature.any-feature.tasks.labs-install]\ncmd = 'x'\n",
