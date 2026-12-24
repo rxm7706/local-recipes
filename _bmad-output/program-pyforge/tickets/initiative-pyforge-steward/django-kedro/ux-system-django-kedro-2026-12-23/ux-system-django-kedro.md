@@ -49,8 +49,8 @@ To see it, open [all sketches](mockups/index.html) from disk. The product has no
 **For** the person who builds the first release of the console, and for the owners of each epic's own design. It
 answers the [PRD](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md) as read on 2026-12-23, and the Dream's
 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) 1 to 22. Rulings 10 to 22 came after
-that PRD; where the two differ, the design follows the ruling and says so. Rulings 23 to 26 came after this
-design, and it has not been read against them.
+that PRD; where the two differ, the design follows the ruling and says so. Noted on 2026-12-24: rulings 23 to 26 came
+after this design, and it has not been read against them.
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two

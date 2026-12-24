@@ -103,8 +103,7 @@ sign-in through OpenID Connect only, long jobs as supervised runs with ceilings 
 endpoint for each mounted portal, an event stream, server-rendered pages with htmx, and a Helm chart with an
 identity realm kept as code.
 
-**The foundry is a skeleton with a named slot.** *Measured*: `rxm7706/python-foundry` holds 209 kB, with
-`pyforge-core`, `pyforge-marshal`, `pyforge-steward` and the platform's configuration. The target tree in
+**The foundry has a named slot with nothing in it yet.** The target tree in
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/python-foundry-cutover/cutover.md` names
 `src/domains/<slug>/` and says nothing yet about what lives there.
 

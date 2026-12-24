@@ -1402,9 +1402,11 @@ def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
     statuses: collections.Counter = collections.Counter()
     for epic in epics:
         folder = tickets / str(epic["slug"]) / "tickets"
-        # An epic not yet sliced into Stories has no `tickets/` folder; `scripts/bmad_v7_verify.py` reads it as empty.
-        breakdown = folder / "tickets.toml"
-        rows = tomllib.loads(breakdown.read_text(encoding="utf-8")).get("entry", []) if breakdown.is_file() else []
+        # An epic not yet sliced into Stories has no `tickets/` folder and counts no entry. A folder that exists
+        # without its `tickets.toml` is a lost file, and the read below fails on it.
+        if not folder.is_dir():
+            continue
+        rows = tomllib.loads((folder / "tickets.toml").read_text(encoding="utf-8")).get("entry", [])
         entries += len(rows)
         ids = {str(r["id"]) for r in rows}
         # A BMAD v7.3.0 build writes its status to `<stem>-result.md` where the ticket has no plan, and `tickets.py`

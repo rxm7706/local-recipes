@@ -68,8 +68,8 @@ sources:
 
 The **operator** is the person who commissioned the product. The **estate** is the operator's own set of repositories
 and the machine that runs them. **Steward** is the part of the estate that carries this plan (ruling 9). The
-**foundry** is the estate's private repository where the product is built (ruling 4). **The Spec** is the initiative's
-ticket, which comes next. Linked facts come from research digests of 2026-12-23; the author read the digests, not the
+**foundry** is the estate's private repository where the product is built (ruling 4). **The Spec** is this unit of steward's
+initiative ticket, a draft since 2026-12-24. Linked facts come from research digests of 2026-12-23; the author read the digests, not the
 pages behind them.
 
 **The problem.** A team writes its pipelines in Kedro and runs them from terminals. Nobody else can see what is
@@ -1609,9 +1609,9 @@ Saved for this epic:
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
 |---|---|---|---|---|
-| **OKR bands** | Agree or change the 42 values above, and the 8 weeks at Good | Without them no release can be graded | Operator | The Spec |
-| **What could wait** | Keep ruling 11 whole. If less is wanted, hold `E04` and the offline half of `E06` | Holding `E04` puts off the storage specification, and no replay of a dataset kept as rows | Operator | The Spec |
-| **Stop rules**, from the stress test, with one added | Stop after Repeat if Started here (OKR-12) stays under Passable for 8 weeks. Ship the record alone if a run cannot be isolated on one machine. Stop the console and keep the record if Kedro ships one with sign-in and history. Freeze, and say so, if no outside team uses the product six months after it is offered | Work may be thrown away | Operator | The Spec |
+| **OKR bands** | Agree or change the 42 values above, and the 8 weeks at Good | Without them no release can be graded | Operator | The Spec is ready |
+| **What could wait** | Keep ruling 11 whole. If less is wanted, hold `E04` and the offline half of `E06` | Holding `E04` puts off the storage specification, and no replay of a dataset kept as rows | Operator | The Spec is ready |
+| **Stop rules**, from the stress test, with one added | Stop after Repeat if Started here (OKR-12) stays under Passable for 8 weeks. Ship the record alone if a run cannot be isolated on one machine. Stop the console and keep the record if Kedro ships one with sign-in and history. Freeze, and say so, if no outside team uses the product six months after it is offered | Work may be thrown away | Operator | The Spec is ready |
 | **Which project is "the estate's Kedro work"** (ruling 14) | `pyforge-atlas`, the only one found | Every trial and three OKRs rest on it | Operator | The trials |
 | **Name** (Dream 2) | Choose from the [naming study](../naming-django-kedro-2026-12-23/naming-django-kedro.md), which picks one of five and drafts how to present the product, and clear the name with a trademark search | A late change renames packages, commands and tables | Operator | `E22`: the first line of code |
 | **A lock of its own in the foundry** | Yes, as the spine asks (django-kedro:AD-56), so that the product can leave the private repository | A second lock beside the estate's one | Steward | `E22` |

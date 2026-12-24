@@ -94,7 +94,7 @@ written, except in the rows below.
 | PRD, `E03` line 6 | A form value may change nothing in the catalog but a local path in the workspace, unless an owner named the field (django-kedro:AD-16) | A list of three forbidden fields lets a value rewrite `sql`, `url` or `save_args` |
 | PRD, `E17` | Four of the six extension points have a protocol. The other two are operations (django-kedro:AD-7) | What starts a run, or speaks for an agent, calls an operation that already exists |
 | PRD, `E22` line 1 | Root makes six accounts, not one (django-kedro:AD-59) | One account for every service process separates nothing |
-| PRD, `E31` text, which cites django-kedro:AD-40 | A session works in a private lake behind the same door (django-kedro:AD-67) | One way to save, and no DuckDB demanded of a project's lock |
+| PRD, `E31` text, which cited django-kedro:AD-40 until it was corrected on 2026-12-24 | A session works in a private lake behind the same door (django-kedro:AD-67) | One way to save, and no DuckDB demanded of a project's lock |
 | Design, preparing an environment | It belongs to `requested`, where a person can cancel it. A failed build ends in `refused`, with the build's output | The PRD agrees |
 | Design, a timer's missed time | One late start, within 1 hour (django-kedro:AD-25) | The PRD agrees |
 | Design, a kept file is only Equal or Different | Parquet, CSV and JSON lines get a count of rows and columns (django-kedro:AD-63) | `E07` line 4, and the reference project writes Parquet |
