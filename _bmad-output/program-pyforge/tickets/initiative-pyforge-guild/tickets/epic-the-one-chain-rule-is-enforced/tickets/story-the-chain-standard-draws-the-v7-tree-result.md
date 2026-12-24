@@ -49,6 +49,9 @@ Red first. "First commits" means the two commits that were recommitted with new 
 
 | Check | Commit | Exit | What it printed |
 | --- | --- | --- | --- |
+| `pyforge-doctor-live-test` | `072e9307` | 1 | 1 failed, 1657 passed: the ticket-store lock again |
+| `pyforge-doctor-live-test`, one of three runs in a row | `072e9307` | 1 | 1658 passed; then the speed budget test failed, median 5.34 s of CPU |
+| `detectors-ci` | `072e9307` | 1 | `docs-currency` is the one with findings |
 | `detectors-ci` | `42a8b0ab` | 1 | 59 detectors selected; `docs-currency` is the one with findings; `platform-policy-suite` measured nothing |
 | `detectors-ci` | `5696fdee` | 1 | `docs-currency`, and `ticket-trace`: this file did not name `CHNSTN-CAP-9`. Fixed in `42a8b0ab` |
 | `detectors-ci` | `3ff574c3` | 1 | `docs-currency`; this file was not tracked yet |
@@ -57,6 +60,9 @@ Red first. "First commits" means the two commits that were recommitted with new 
 | `pyforge-doctor-live-test` | first commits | 1 | 1 failed, 1657 passed: the same test and message |
 | steward trigger map | before `0857934f` | 1 | 3 failed, 66 passed: the new module was not in `ROOT_HANDOFF_INPUTS` |
 | `test_check_speed_budget.py` alone | `42a8b0ab` | 0 | 4 passed |
+| `pyforge-doctor-live-test`, the other two of those three runs | `072e9307` | 0 | 1658 passed, then 4 passed, in each |
+| `pyforge-doctor-live-test`, three runs in a row | `d0845972`, the base | 0 | each of the three exit 0 |
+| `pyforge-doctor-test` | `072e9307` | 0 | 3514 passed |
 | `pyforge-doctor-live-test` | `3ff574c3` | 0 | 1658 passed, then 4 passed |
 | `pyforge-doctor-live-test` | first commits | 0 | 1658 passed, then 4 passed |
 | `test_live_sources_ticket_trace.py` alone | first commits | 0 | 1 passed |
@@ -67,9 +73,15 @@ Red first. "First commits" means the two commits that were recommitted with new 
 | `deferred-work-check` | before the row's title was reworded | 0 | `every Tier-3 deferral has a tracked twin` |
 | `ticket-trace` | the tree of `42a8b0ab` | 0 | `guild: 30 requirement ids declared` and no gap |
 
-The ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). `uptime` read load averages from 11 to
-38 on 16 cores (`nproc`) while these runs were going on. Each of the two live-suite tests that failed passed when its
-module ran alone. I did not run them at `d0845972`.
+The ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). Counting the nine full live runs on
+this branch, three were red on the lock timeout and two on the speed budget test. Both tests passed when their module ran alone,
+and the three runs at `d0845972` passed. The lock timeout also happens without this change: doctor Story 88.2's lane logs
+the same test and message (`/home/rxm7706/.cache/pyforge-w46/doctor-88-2/gate-doctor-live.txt`), and `git log --all`
+lists the new module on this branch alone. `test_live_sources_one_chain_standard.py` starts `git check-ignore` and no
+`tickets.py`. I did not show whether three more tests in the suite change how often `tickets.py` callers overlap.
+
+`doctor check` CPU, one warm-up and five runs a side, alternating (`ab_check.py` in the lane's scratch folder): median
+3.84 s and 4.37 s on this branch, 3.96 s and 4.33 s at `d0845972`. The budget is 5.0 s.
 
 `docs-currency` pages at `3ff574c3` against `d0845972` (6 red at the base, 9 on the branch):
 
