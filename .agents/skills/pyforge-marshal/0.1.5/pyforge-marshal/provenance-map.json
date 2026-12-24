@@ -3,12 +3,12 @@
   "skill_name": "pyforge-marshal",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-marshal",
-  "source_commit": "a3cd7cb463064843c86f4e07e9c2f307ea4f068f",
+  "source_commit": "07080201fade6557def889ec5a8af91ed36ad666",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
     "date": "2026-12-24",
-    "commit_short": "a3cd7cb463",
+    "commit_short": "07080201fa",
     "station": "marshal",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
