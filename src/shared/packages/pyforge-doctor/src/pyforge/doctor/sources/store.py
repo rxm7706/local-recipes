@@ -622,9 +622,9 @@ def lint_tickets(
     """The ticket files of ``initiative`` a linter is handed (doctor Story 83.11): the initiative ticket, each epic's
     ticket (the listed epics in order, then each epic folder no ``[[epic]]`` table lists), then every story, spike and
     bug file ``pyforge.core.ticket_tree`` reads as a ticket (core's one join), sorted, whatever its status. No plan,
-    no result file, and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research or companion
-    folder. A ticket file that is not there is left out. ``rows``, core's rows from ``ticket_rows``, saves a second read
-    of the tree (doctor Story 88.2). Raises ``StoreUnavailable`` as ``entries`` does."""
+    no result file, and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research
+    or companion folder. A ticket file that is not there is left out. ``rows``, core's rows from ``ticket_rows``, saves a
+    second read of the tree (doctor Story 88.2). Raises ``StoreUnavailable`` as ``entries`` does."""
     root = Path(repo_root)
     ticket = initiative_ticket_path(root, initiative)
     out: list[Path] = [ticket] if ticket is not None else []
