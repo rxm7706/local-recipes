@@ -443,55 +443,31 @@ def test_a_bullet_that_names_no_file_is_refused_as_an_uncited_item_is(
     assert "missing resolvable `location:`" in err
 
 
+@pytest.mark.parametrize(("old", "new"), [("canary.py:3", "other.py:9"), ("loses a row", "loses a column")])
 def test_a_second_bullet_with_the_first_one_s_opening_words_gets_its_own_row(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, old: str, new: str
 ) -> None:
-    """The second bullet names another file and is written after the first has its row."""
+    """The second bullet names another file, or another problem of the same file, and is written after the first has
+    its row; it stands twice in the file and is one row."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _write_canary(repo)
     (repo / "scripts" / "other.py").write_text("X = 1\n", encoding="utf-8")
     first = "- The writer takes no lock. `scripts/canary.py:3` loses a row under two writers.\n"
+    second = first.replace(old, new)
     text = f"---\ntitle: Canary\n---\n\n## Follow-ups\n\n{first}"
     result = _write_spec(repo, "pyforge-doctor", "story-canary-result.md", text)
     tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
     mod = _load_intake_module(repo)
     assert _main(mod, monkeypatch, "doctor") == 0
 
-    result.write_text(text + first.replace("canary.py:3", "other.py:9"), encoding="utf-8")
+    result.write_text(text + second + second, encoding="utf-8")
     assert _main(mod, monkeypatch, "doctor") == 0
 
-    assert re.findall(r"^  location: (.*)$", tracked.read_text(encoding="utf-8"), re.M) == [
-        "scripts/canary.py:3",
-        "scripts/other.py:9",
+    assert re.findall(r"^  evidence: (.*)$", tracked.read_text(encoding="utf-8"), re.M) == [
+        first[2:-1],
+        second[2:-1],
     ]
-
-
-def test_a_second_bullet_that_would_share_the_first_one_s_row_is_refused_and_says_so(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """One first sentence and one file: written after the first has its row, the second was lost with no message. The
-    closing line says no more than is so: the first bullet's row is in the ledger."""
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    _write_canary(repo)
-    first = "- The writer takes no lock. `scripts/canary.py:3` loses a row under two writers.\n"
-    text = f"---\ntitle: Canary\n---\n\n## Follow-ups\n\n{first}"
-    result = _write_spec(repo, "pyforge-doctor", "story-canary-result.md", text)
-    tracked = _write_tracked(repo, "pyforge-doctor", "# ledger\n")
-    mod = _load_intake_module(repo)
-    assert _main(mod, monkeypatch, "doctor") == 0
-    ledger = tracked.read_text(encoding="utf-8")
-    capsys.readouterr()
-
-    result.write_text(text + first.replace("loses a row", "loses a column"), encoding="utf-8")
-    assert _main(mod, monkeypatch, "doctor") == 1
-
-    assert tracked.read_text(encoding="utf-8") == ledger
-    out, err = capsys.readouterr()
-    assert "story-canary-result.md" in err
-    assert "first sentence" in err
-    assert "this run wrote no row for a refused deferral" in out
 
 
 def test_a_bullet_whose_severity_is_none_of_the_three_is_refused_and_says_so(
@@ -514,4 +490,5 @@ def test_a_bullet_whose_severity_is_none_of_the_three_is_refused_and_says_so(
     out, err = capsys.readouterr()
     assert "story-canary-result.md" in err
     assert "Severity: critical" in err
+    assert "this run wrote no row for a refused deferral" in out
     assert "location" not in out + err

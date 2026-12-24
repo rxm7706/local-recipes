@@ -372,105 +372,63 @@ def _locations(ledger: str) -> list[str]:
     return [line.partition(": ")[2] for line in ledger.splitlines() if line.startswith("  location:")]
 
 
-def test_a_row_outlives_the_file_it_names_and_words_added_to_the_bullet(tmp_path: Path) -> None:
-    """The row's fingerprint holds the summary and the path of the file, never whether the file is there nor the line:
-    neither the fix that removes the file, nor a corrected line, nor words added after the first sentence, brings a
-    second row. ``lock``, ``and/or`` and ``self.lock`` name no file in a folder, so they may stand before the path."""
-    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `src/a.py:1` has no caller.\n")
+@pytest.mark.parametrize("name", ["src/a.py:1", "Makefile", "scripts/tool", "web/Footer.astro:1"])
+def test_a_row_outlives_the_file_it_names_and_new_line_breaks(tmp_path: Path, name: str) -> None:
+    """A row is known by the text of its bullet, so neither the fix that removes the file nor a text wrapped another
+    way brings a second one."""
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `{name}` has no caller.\n")
     assert "### DW-doctor-14-1: A dead file.\n" in _ingest(tmp_path)
     assert _open(tmp_path) == []
 
-    (tmp_path / "src" / "a.py").unlink()
+    (tmp_path / name.partition(":")[0]).unlink()
     assert _open(tmp_path) == []
 
-    _rewrite(tmp_path, "no caller.", "no caller. Removed.")
-    assert _open(tmp_path) == []
-
-    _rewrite(tmp_path, "`src/a.py:1`", "Its lock helper, its md page and/or its patch in `src/a.py:1`")
-    assert _open(tmp_path) == []
-
-    _rewrite(tmp_path, "Its lock helper", "`self.lock`, and its lock helper")
-    assert _open(tmp_path) == []
-
-    _rewrite(tmp_path, "src/a.py:1", "src/a.py:40")
+    _rewrite(tmp_path, " has no caller.", "\n  has no\n  caller.")
     assert _open(tmp_path) == []
 
 
-def test_a_row_outlives_a_file_whose_extension_no_list_holds(tmp_path: Path) -> None:
-    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead page. `web/Footer.astro:1` has no caller.\n")
+def test_a_bullet_whose_words_change_is_a_finding_again(tmp_path: Path) -> None:
+    """A changed bullet cannot be told from another problem, so the check fails on it and does not pass over it."""
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `src/a.py:1` has no caller.\n")
     _ingest(tmp_path)
-    (tmp_path / "web" / "Footer.astro").unlink()
-    assert _open(tmp_path) == []
-
-
-@pytest.mark.parametrize(
-    "words",
-    [
-        "",
-        "The lock is",
-        "Read/write calls and/or a patch of the db are",
-        "`self.lock` is",
-        "Under `mock.patch` it is",
-    ],
-)
-@pytest.mark.parametrize(
-    ("first", "second"),
-    [
-        ("src/a.py:3", "src/b.py:9"),
-        ("src/a.py", "src/gone.py"),
-        ("Makefile", "scripts/tool:7"),
-        ("scripts/tool", "Makefile"),
-        ("web/Footer.astro:3", "web/Header.astro:9"),
-    ],
-)
-def test_two_bullets_with_one_first_sentence_and_two_files_are_two_rows(
-    tmp_path: Path, words: str, first: str, second: str
-) -> None:
-    """The second is written after the first has its row, which is the order that would lose it."""
-    first_bullet = f"- The writer takes no lock. {words} lost in `{first}`.\n"
-    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n{first_bullet}")
-    assert _locations(_ingest(tmp_path)) == [first]
-    assert _open(tmp_path) == []
-
-    _rewrite(tmp_path, first_bullet, first_bullet + first_bullet.replace(first, second))
+    _rewrite(tmp_path, "no caller", "no caller but one")
     assert len(_open(tmp_path)) == 1
 
 
-_TWINS = [
-    ("`src/a.py:3` loses a row.", "`src/a.py:9` loses a column."),
-    ("See `src/b.py`. `Makefile:3` loses a row.", "See `src/b.py`. `scripts/tool:9` loses a row."),
+_PAIRS = [
+    ("lost in `src/a.py:3`.", "lost in `src/b.py:9`."),
+    ("lost in `src/a.py:3`.", "lost in `src/a.py:9`."),
+    ("a row lost in `src/a.py:3`.", "a column lost in `src/a.py:3`."),
+    ("`self.lock` is lost in `src/a.py`.", "`self.lock` is lost in `src/b.py`."),
+    ("lost in `Makefile`.", "lost in `scripts/tool:7`."),
+    ("lost in `web/Footer.astro`. See `src/b.py`.", "lost in `web/Header.astro`. See `src/b.py`."),
 ]
 
 
-@pytest.mark.parametrize(("first", "second"), _TWINS)
-@pytest.mark.parametrize("ingested", [True, False])
-def test_two_bullets_that_would_share_a_row_are_not_one_in_silence(
-    tmp_path: Path, first: str, second: str, ingested: bool
-) -> None:
-    """One first sentence, and one path the fingerprint takes: the second bullet has no row of its own to get, so the
-    check fails on it and intake refuses it, whether or not the first has its row."""
-    head = f"{_HEAD}## Follow-ups\n\n- The writer takes no lock. {first}\n"
-    _build(tmp_path, result=head)
-    if ingested:
-        _ingest(tmp_path)
-    _rewrite(tmp_path, head, f"{head}- The writer takes no lock. {second}\n")
+@pytest.mark.parametrize(("first", "second"), [*_PAIRS, *((second, first) for first, second in _PAIRS)])
+@pytest.mark.parametrize("above", [False, True])
+def test_two_bullets_with_one_first_sentence_are_two_rows(tmp_path: Path, first: str, second: str, above: bool) -> None:
+    """The second is written after the first has its row, below it or above it, and stays a finding when the first is
+    deleted: another bullet's row is never taken for its own."""
+    one, two = (f"- The writer takes no lock. {rest}\n" for rest in (first, second))
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n{one}")
+    _ingest(tmp_path)
+    assert _open(tmp_path) == []
 
-    one, two = _found(tmp_path)
+    _rewrite(tmp_path, one, two + one if above else one + two)
+    assert len(_open(tmp_path)) == 1
 
-    assert one.fingerprint == two.fingerprint
-    assert chain.intake_refusal(one) == ""
-    refusal = chain.intake_refusal(two)
-    assert refusal.startswith(f"refused {two.spec_rel!r} ('The writer takes no lock.'): ")
-    assert "first sentence" in refusal
-    assert len(_open(tmp_path)) == (1 if ingested else 2)
+    _rewrite(tmp_path, one, "")
+    assert len(_open(tmp_path)) == 1
+
+    assert _ingest(tmp_path).count("\n### DW-") == 2
+    assert _open(tmp_path) == []
 
 
 def test_one_bullet_written_twice_is_one(tmp_path: Path) -> None:
     bullet = "- The writer takes no lock. `src/a.py:3` loses a row.\n"
     _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n{bullet}{bullet}")
-    assert [chain.intake_refusal(finding) for finding in _found(tmp_path)] == ["", ""]
-    _ingest(tmp_path)
-    assert _open(tmp_path) == []
+    assert len(_found(tmp_path)) == 1
 
 
 def test_the_row_says_where_the_bullet_stood_and_a_deferred_item_s_row_reads_as_before(tmp_path: Path) -> None:

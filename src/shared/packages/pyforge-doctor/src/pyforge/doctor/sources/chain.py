@@ -3807,8 +3807,7 @@ class SpecDeferredFinding:
 
     Marshal Story 142.2: ``bullet`` says in words where a bullet stands (``parse_bullet_deferrals``), and is empty for
     a ``deferred:`` item; ``unread_severity`` is a bullet's last sentence when that begins with ``Severity`` and does
-    not give one severity; ``twin`` is true of a bullet whose fingerprint an earlier bullet of its file, with other
-    text, has already. ``intake_refusal`` refuses both."""
+    not give one severity, which ``intake_refusal`` refuses."""
 
     summary: str
     evidence: str
@@ -3821,7 +3820,6 @@ class SpecDeferredFinding:
     story_key: str | None = None
     bullet: str = ""
     unread_severity: str = ""
-    twin: bool = False
 
 
 def _flatten_deferred_scalar(value: object, limit: int) -> str:
@@ -4064,49 +4062,37 @@ def _bullet_paths(text: str) -> list[tuple[str, str]]:
     return found
 
 
-def _fingerprint_path(names: Sequence[str], location: str) -> str:
-    """The path a bullet's fingerprint holds, of the ``names`` it gives and the ``location`` found on disk: the first
-    name with a folder and an extension, whatever the extension and whether or not the file is there; else the
-    location; else the first name with a known extension, which a deleted ``pixi.toml`` still has. ``lock`` and
-    ``and/or`` are never one, and ``self.lock`` is one only when the bullet names no other."""
-    foldered = (name for name in names if "/" in name and PurePosixPath(name).suffix[1:2].isalpha())
-    known = (name for name in names if PurePosixPath(name).suffix[1:].lower() in _PATH_EXTENSIONS)
-    return next(foldered, "") or location or next(known, "")
-
-
 def parse_bullet_deferrals(path: Path, text: str, *, project_dir: Path) -> tuple[SpecDeferredFinding, ...]:
     """The deferrals ``path`` (its text ``text``) holds as bullets: those under ``## Follow-ups`` of a Story's result
     file, letter case free, or every top-level one of any other file (``discover_plan_deferrals`` hands it the
     initiative's ``deferred-work.md``).
 
     A bullet that names no file of the repository under ``project_dir`` is returned with an empty ``location``, and one
-    whose severity cannot be read with its last sentence as ``unread_severity``. The fingerprint is of the summary and
-    ``_fingerprint_path``, with no line number, so a row outlives a corrected line and, but for a file with no folder
-    or no extension (``Makefile``), the file it cites. Two bullets with one fingerprint and different texts cannot both
-    have a row: the later is a ``twin``. ``intake_refusal`` refuses each of the three."""
+    whose severity cannot be read with its last sentence as ``unread_severity``; ``intake_refusal`` refuses both. The
+    fingerprint is of the bullet's whole text, its blanks and line breaks made one blank: a row outlives the file it
+    cites, and a bullet whose words change is a finding again, because nothing tells it from another problem. A text
+    that stands twice in the file is one finding."""
     section = _FOLLOW_UPS_TITLE if path.name.endswith(store.RESULT_SUFFIX) else None
     findings: list[SpecDeferredFinding] = []
-    texts: dict[str, str] = {}
+    seen: set[str] = set()
     for heading, bullet in _section_bullets(_body_lines(text), section):
-        if not bullet:
+        fingerprint = harvest_fingerprint(" ".join(bullet.split()))
+        if not bullet or fingerprint in seen:
             continue
-        summary = _flatten_deferred_scalar(_sentences(bullet)[0], _SUMMARY_LIMIT)
+        seen.add(fingerprint)
         paths = _bullet_paths(bullet)
-        cited, line = next(((name, line) for name, line in paths if os.path.isfile(project_dir / name)), ("", ""))
-        fingerprint = harvest_fingerprint(summary, _fingerprint_path([name for name, _ in paths], cited))
         severity, unread_severity = _bullet_severity(bullet)
         findings.append(
             SpecDeferredFinding(
-                summary=summary,
+                summary=_flatten_deferred_scalar(_sentences(bullet)[0], _SUMMARY_LIMIT),
                 evidence=_flatten_deferred_scalar(bullet, _EVIDENCE_LIMIT),
-                location=cited + line,
+                location=next((name + line for name, line in paths if os.path.isfile(project_dir / name)), ""),
                 severity=severity,
                 fingerprint=fingerprint,
                 spec_path=path,
                 spec_rel=path.relative_to(project_dir).as_posix(),
                 bullet=f"bullet under `{heading}`" if heading else "bullet",
                 unread_severity=unread_severity,
-                twin=texts.setdefault(fingerprint, bullet) != bullet,
             )
         )
     return tuple(findings)
@@ -4234,9 +4220,8 @@ def frontmatter_deferral_in_tracked(finding: SpecDeferredFinding, tracked_text: 
 
     Matches bmad-loop harvest dedup: ``origin: spec-deferred <fingerprint>``
     AND a ``source_spec:`` line naming the same spec (basename match allowed).
-    A ``twin`` is never carried: the row with its fingerprint is another bullet's.
     """
-    if not tracked_text or finding.twin:
+    if not tracked_text:
         return False
     origin_needle = f"{HARVEST_ORIGIN} {finding.fingerprint}"
     if origin_needle not in tracked_text:
@@ -4306,17 +4291,10 @@ def format_intake_location_refusal(finding: SpecDeferredFinding) -> str:
 
 
 def intake_refusal(finding: SpecDeferredFinding) -> str:
-    """Why intake refuses ``finding``, or an empty text when it takes it: no location it can cite, a bullet that would
-    share another one's row, or one whose last sentence is about its severity and does not give one (marshal Story
-    142.2)."""
+    """Why intake refuses ``finding``, or an empty text when it takes it: no location it can cite, or a bullet whose
+    last sentence is about its severity and does not give one (marshal Story 142.2)."""
     if not finding_has_resolvable_location(finding):
         return format_intake_location_refusal(finding)
-    if finding.twin:
-        return (
-            f"refused {finding.spec_rel!r} ({finding.summary!r}): an earlier {finding.bullet} of the file has the same "
-            f"first sentence and names the same file, so the two would be one row — word this one's first sentence so "
-            f"that it tells the two apart"
-        )
     if finding.unread_severity:
         return (
             f"refused {finding.spec_rel!r} ({finding.summary!r}): its last sentence, {finding.unread_severity!r}, "
