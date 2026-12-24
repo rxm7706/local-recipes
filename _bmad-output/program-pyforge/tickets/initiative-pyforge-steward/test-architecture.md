@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: d7f7d5c9111b0d35
-story_count: 690
-test_file_count: 215
+source_fingerprint: 7d509ea1db30e824
+story_count: 692
+test_file_count: 217
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 690
-- **Epics parsed:** 174
-- **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 692
+- **Epics parsed:** 180
+- **Test files inventoried:** 217 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d7f7d5c9111b0d35`
+- **Source fingerprint:** `7d509ea1db30e824`
 
 ## Risk Assessment
 
@@ -196,7 +196,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
 - Epic 173: The estate's bmad packages come from conda-forge (STEWRD-CAP-214)
+- Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
+- Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
+- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
+- Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
 
 ### Low-risk epics
 
@@ -222,6 +228,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/integration/test_nkp_probes_offline.py` | integration | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` | meta | 164.6, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py` | meta | 168.3 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_atlas_environments_lock.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py` | meta | 164.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_packages_come_from_conda_forge.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_bootstrap_installs_hooks.py` | meta | none observed |
@@ -397,6 +404,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_session.py` | unit | 123.3, 155.3, 165.3, 165.8, 166.5, 168.2 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` | unit | 164.7, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py` | unit | 164.13 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py` | unit | 164.13, 165.1, 165.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py` | unit | 165.5, 166.5 |
@@ -1126,6 +1134,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 173.3 | the adoption register and the install texts say what the tree does | none observed |
 | 173.4 | a `.devin/skills` link starts the lanes its `.claude/skills` twin starts | none observed |
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
+| 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
+| 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 
 ## Quality Gates
 

@@ -543,3 +543,10 @@ slug = "epic-herald-s-converted-history-passes-v7-s-rules"
 title = "Herald's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
 description = "Minted 2026-12-07 from the station Dream's entry of that date, \"herald's part of the operator's answers on the move to BMAD v7\", on the operator's rulings (am), \"Judge everything by v7 rules\", (an), \"Rewrite until clean\", and (au), \"After the merge; gates flip when clean (Recommended)\", of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\")."
 covers = []
+
+[[epic]]
+id = 76
+slug = "epic-the-django-kedro-product-gets-a-public-face"
+title = "The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The django-kedro product gets a public face: a deck, a poster and docs pages\"."
+covers = ["HERALD-CAP-68", "HERALD-REQ-65", "HERALD-REQ-66", "HERALD-REQ-67", "HERALD-REQ-68", "HERALD-REQ-69"]

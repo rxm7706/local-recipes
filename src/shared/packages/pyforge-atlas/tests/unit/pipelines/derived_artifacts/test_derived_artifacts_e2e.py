@@ -240,8 +240,28 @@ def _isolated_kedro_state(monkeypatch, tmp_path):
             monkeypatch.setattr(kedro_project.pipelines, attr, getattr(kedro_project.pipelines, attr))
 
 
+def _pipeline_span_attribute(run_params: dict) -> str:
+    """The ``pyforge.pipeline`` attribute atlas's observability hooks give a run with these ``run_params``."""
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+    from pyforge.atlas.observability import AtlasObservabilityHooks, make_capturing_client
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    client, _events = make_capturing_client()
+    hooks = AtlasObservabilityHooks(tracer_provider=provider, openlineage_client=client)
+    hooks.before_pipeline_run(run_params, None, None)
+    hooks.after_pipeline_run(run_params, {}, None, None)
+    (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
+    return str(span.attributes["pyforge.pipeline"])
+
+
 @pytest.mark.usefixtures("_isolated_kedro_state")
 def test_derived_artifacts_inventory_and_export_slice_via_kedro_session(tmp_path: Path):
+    from kedro.framework.hooks import hook_impl
     from kedro.framework.session import KedroSession
     from kedro.framework.startup import bootstrap_project
 
@@ -252,8 +272,16 @@ def test_derived_artifacts_inventory_and_export_slice_via_kedro_session(tmp_path
     _seed_conf_local(project, inputs)
     bootstrap_project(project)
 
+    seen_run_params: list[dict] = []
+
+    class _RunParamsSpy:
+        @hook_impl
+        def before_pipeline_run(self, run_params):
+            seen_run_params.append(dict(run_params))
+
     with KedroSession.create(project_path=project, runtime_params=_RUNTIME_PARAMS) as session:
-        session.run(pipeline_name="derived_artifacts", node_names=_SLICE_NODES)
+        session._hook_manager.register(_RunParamsSpy())
+        session.run(pipeline_names=["derived_artifacts"], node_names=_SLICE_NODES)
         catalog = session.load_context().catalog
         outputs = {
             name: catalog.load(name)
@@ -265,6 +293,12 @@ def test_derived_artifacts_inventory_and_export_slice_via_kedro_session(tmp_path
                 "identity_complete_export",
             )
         }
+
+    # Story 59.2 (ATLAS-REQ-80): what a real session hands the pipeline hooks, and what atlas's span makes of it.
+    (run_params,) = seen_run_params
+    assert run_params["pipeline_names"] == ["derived_artifacts"]
+    assert "pipeline_name" not in run_params
+    assert _pipeline_span_attribute(run_params) == "derived_artifacts"
 
     derived = project / "data" / "derived"
     for name in outputs:
@@ -320,7 +354,7 @@ def test_slice_refuses_a_hollow_core_set_through_the_session(tmp_path: Path):
 
     with KedroSession.create(project_path=project, runtime_params=_RUNTIME_PARAMS) as session:
         with pytest.raises(HollowVerificationSetError, match="hollow_core_packages_enumerated"):
-            session.run(pipeline_name="derived_artifacts", node_names=_SLICE_NODES)
+            session.run(pipeline_names=["derived_artifacts"], node_names=_SLICE_NODES)
 
     assert not (project / "data/derived/inventory_aoss_free_queue/inventory_aoss_free_queue.parquet").exists()
     assert _modules_loaded_from(tmp_path) == [], "pyforge.atlas modules were imported from the tmp copy"

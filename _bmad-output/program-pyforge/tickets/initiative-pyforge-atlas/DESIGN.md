@@ -113,7 +113,8 @@ Each of the 19 pages below is specified with:
 - **Source dataset** — the cf_atlas table(s)/phase(s) the model would bind to, so the Kedro
   node that materializes the migrated Parquet has a named target.
 - **Layout** — Vizro components (`Card`, `AgGrid`, `Graph`, `Filter`), mirroring the existing
-  `_data_page`/`_shell_page` factory shapes in `dashboard/app.py`.
+  `_data_page`/`_shell_page` factory shapes in `dashboard/app.py`. *(2026-12-24, atlas Story 59.1: from Vizro 1.0 the
+  grid's model is `vm.Table` with the same `dash_ag_grid` figure; `AgGrid` on this page names that AG Grid table.)*
 - **Key columns** — the dimensions/measures the BSL query declares.
 - **`kind` / empty state** — which `PageDef.kind` applies and what the honest-empty render
   looks like.

@@ -19,7 +19,7 @@ page's ``PageDef`` now DECLARES the filter columns and the chart DESIGN.md gives
 the two live-scan pages really submit their scan (:mod:`.scan_submit`, through the
 sanctioned ``pyforge.core.process`` seam — this package starts a process nowhere
 else), and the page chrome carries ``navigation``/``main`` landmarks that Vizro
-0.1.60 does not ship (``app.LandmarkDashboard``).
+does not ship (``app.LandmarkDashboard``).
 
 ``vizro`` is REPLACEABLE visualization glue (AD-1/AD-6 spirit): only this subpackage may
 import it (enforced by ``tests/unit/catalog/test_no_inline_io.py``), mirroring the C1

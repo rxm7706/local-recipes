@@ -6254,6 +6254,10 @@
   },
   "memlog": "d0b4fd3d2eefc46145855b32bcc55c3c289aa60e"
  },
+ "steward/django-kedro": {
+  "files": {},
+  "memlog": "6d695519abe57b8cb7910f885d3c2e67cb73e9a3"
+ },
  "steward/foundry-capability-ledger": {
   "files": {},
   "memlog": "5b7a71d94a52c52f8f5b0578cd381facef6e1a92"
