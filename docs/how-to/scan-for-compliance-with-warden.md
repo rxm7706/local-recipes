@@ -131,19 +131,19 @@ The flag is a guard for you, not against the project. Without `PYFORGE_FLAGS_PAT
 Turn the flag on first, in a copy of the flag tree, so that no tracked file changes. From the root of the repository:
 
 ```bash
-mkdir -p ~/warden-flags
-cp src/platform/config/flags.json src/platform/config/flag-overlays.json ~/warden-flags/
-sed -i '/"dev": {/,/}/s/"pyforge.warden.tea_test_review": "off"/"pyforge.warden.tea_test_review": "on"/' ~/warden-flags/flag-overlays.json
+FLAGS_COPY=$(mktemp -d)
+cp src/platform/config/flags.json src/platform/config/flag-overlays.json "$FLAGS_COPY"
+sed -i '/"dev": {/,/}/s/"pyforge.warden.tea_test_review": "off"/"pyforge.warden.tea_test_review": "on"/' "$FLAGS_COPY/flag-overlays.json"
 ```
 
 The last command turns the flag on under `dev`, the environment warden reads when `PYFORGE_ENVIRONMENT` is not set. If you set that variable, name its environment instead. Turn the flag on in one environment, not in all three: warden refuses a flag tree that has a flag on in each of them and no date for it, and the scan exits `2`.
 
 Copy both files. The other flags then read as they do from the repository's own tree; a copy of `flags.json` alone reads `pyforge.warden.non_python_ecosystems` off, and the scan leaves out the npm, Go and Cargo lockfiles. Delete the folder when you are done.
 
-Then name the copy, the scanner and your runner for the one scan:
+Then, in the same shell, name the copy, the scanner and your runner for the one scan:
 
 ```bash
-PYFORGE_FLAGS_PATH="$HOME/warden-flags/flags.json" \
+PYFORGE_FLAGS_PATH="$FLAGS_COPY/flags.json" \
 WARDEN_OPTIONAL_SCANNERS=tea-test-review \
 WARDEN_TEA_REVIEW_RUNNER="/absolute/path/to/your-runner" \
 pixi run -e pyforge-warden pyforge warden scan <path> --format json
