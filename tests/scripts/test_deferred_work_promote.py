@@ -1018,7 +1018,7 @@ def test_race_condition_is_detected_and_aborts_without_losing_the_concurrent_wri
     around it does resolve paths from `REPO_ROOT`)."""
     mod = _import_promoter_module()
 
-    project_dir = tmp_path / "pyforge-mason"
+    project_dir = tmp_path / "_bmad-output/projects/pyforge-mason"
     _write_tier3(project_dir, _REAL_ORPHAN_A)
     _write_tracked(project_dir, _MASON_EXISTING_TRACKED)
     tracked_path = _ledger_of(project_dir)
@@ -1067,7 +1067,7 @@ def test_race_condition_when_the_tracked_ledger_did_not_exist_at_snapshot_time(
     the same way, not silently overwrite the concurrently-created file."""
     mod = _import_promoter_module()
 
-    project_dir = tmp_path / "pyforge-doctor"
+    project_dir = tmp_path / "_bmad-output/projects/pyforge-doctor"
     _write_tier3(project_dir, _REAL_ORPHAN_C)
     tracked_path = _ledger_of(project_dir)
     assert not tracked_path.exists()

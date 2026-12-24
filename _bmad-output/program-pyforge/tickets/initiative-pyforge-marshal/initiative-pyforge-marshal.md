@@ -351,7 +351,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
 - MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
 - MARSHL-CAP-44: Every live caller shall lead with the live skill id, `bmad-agent-dev`, with history glossed and never rewritten
-- MARSHL-CAP-45: TEA's `bmad-testarch-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check
+- MARSHL-CAP-45: TEA's `bmad-tea-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check
 - MARSHL-CAP-46: Marshal shall settle empirically whether Cursor's interactive IDE chat can invoke a context-free subagent and get a synchronous result in the same turn
 - MARSHL-CAP-47: Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md` (retired 2026-12-23)
 - MARSHL-CAP-48: WHEN a required review is incomplete, `bmad-agent-dev` in auto mode shall stop `blocked`, never silently skipping the review it depends on
