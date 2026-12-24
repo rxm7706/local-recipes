@@ -14,7 +14,7 @@ The tools fall into three layers:
 | `generate_recipe_from_pypi` | Create a new recipe from a PyPI package. |
 | `edit_recipe` | Programmatically modify a recipe file using structured actions. **Preferred method for all edits.** |
 | `check_dependencies` | Verify dependencies exist on conda-forge or a custom channel. Uses batch repodata.json fetching (fast, air-gapped-friendly). Supports JFrog Artifactory via `channel` param + auth env vars (`JFROG_API_KEY`, etc.). |
-| `validate_recipe` | Lint a recipe against conda-forge standards; also runs `rattler-build lint` when available. |
+| `validate_recipe` | Lint a recipe against conda-forge standards; also runs `conda-smithy recipe-lint --conda-forge` when `pixi` is on PATH. |
 | `optimize_recipe` | Lint for quality and best practices. Check codes: DEP-001 (dev dep in run), DEP-002 (noarch Python upper bound), PIN-001 (exact pin), ABT-001 (missing license_file), SCRIPT-001/002 (build.sh anti-patterns), SEL-001/002 (redundant selectors, CFEP-25 python_min). |
 | `lookup_feedstock` | Look up an existing `conda-forge/<pkg_name>-feedstock` and return its parsed recipe (v0 Jinja2 placeholders stripped to bare tokens). Cached 1h. Used by `enrich_from_feedstock` / `get_feedstock_context`; also callable directly. |
 | `enrich_from_feedstock` | Enrich a freshly-generated recipe with metadata merged in from an existing feedstock (maintainers union, homepage/description fallback, license cross-check). |

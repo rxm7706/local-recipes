@@ -13,7 +13,7 @@
 
 Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` and `conda-smithy lint`.
 
-## Top-level keys (45)
+## Top-level keys (46)
 
 | Key | Type | Default |
 |---|---|---|
@@ -59,6 +59,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 | [`test`](#test) | `DefaultTestPlatforms` \| `Nullable` \| `null` | `null` |
 | [`test_on_native_only`](#test-on-native-only) | `boolean` \| `null` | `false` |
 | [`travis`](#travis) | object \| `null` | — |
+| [`trusted_publishers`](#trusted-publishers) | array of `GitHubTrustedPublisher` *or* `GitLabTrustedPublisher` \| `null` | — |
 | [`upload_on_branch`](#upload-on-branch) | `string` \| `Nullable` \| `null` | `null` |
 | [`woodpecker`](#woodpecker) | mapping str → `string` \| `null` | — |
 | [`workflow_settings`](#workflow-settings) | `WorkflowSettings` \| `null` | — |
@@ -69,15 +70,17 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `appveyor`
 
+> **⚠️ Deprecated.**
+
 - **Type**: object \| `null`
-- **Description**: AppVeyor CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed.
+- **Description**: AppVeyor settings. AppVeyor is no longer supported by conda-smithy, so this setting has no effect and can be removed.
 
 ---
 
 ### `azure`
 
 - **Type**: `AzureConfig` \| `null`
-- **Description**: Azure Pipelines CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed. For example: ```yaml azure: # flag for forcing the building all supported providers force: False # toggle for storing the conda build_artifacts directory (including the # built packages) as an Azure pipeline artifact that can be downloaded store_build_artifacts: False # toggle for freeing up some extra space on the default Azure Pipelines # linux image before running the Docker container for building free_disk_space: False # limit the amount of CI jobs running concurrently at a given time # each OS will get its proportional share of the configured value max_parallel: 25 ``` Below is an example configuration for setting up a self-hosted Azure agent for Linux: ```yaml azure: settings_linux: pool: name: your_local_pool_name demands: - some_key -equals some_value workspace: clean: all strategy: maxParallel: 1 ``` Below is an example configuration for adding a swapfile on an Azure agent for Linux and Windows: ```yaml azure: settings_linux: swapfile_size: 10GiB settings_win: variables: SET_PAGEFILE: 'True' ``` If you need more space on Windows, you can use `C:` at the cost of IO performance: ```yaml azure: settings_win: variables: CONDA_BLD_PATH: "C:\bld" MINIFORGE_HOME: "C:\Miniforge" ```
+- **Description**: Azure Pipelines CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed. For example: ```yaml azure: # flag for forcing the building all supported providers force: False # toggle for storing the conda build_artifacts directory (including the # built packages) as an Azure pipeline artifact that can be downloaded store_build_artifacts: False # limit the amount of CI jobs running concurrently at a given time # each OS will get its proportional share of the configured value max_parallel: 25 ``` Freeing up disk space before a build is no longer configured here. Use the top-level `workflow_settings.free_disk_space` option instead, which accepts `skip` (default), `quick` or `max`. Below is an example configuration for setting up a self-hosted Azure agent for Linux: ```yaml azure: settings_linux: pool: name: your_local_pool_name demands: - some_key -equals some_value workspace: clean: all strategy: maxParallel: 1 ``` Below is an example configuration for adding a swapfile on an Azure agent for Linux and Windows: ```yaml azure: settings_linux: swapfile_size: 10GiB settings_win: variables: SET_PAGEFILE: 'True' ``` If you need more space on Windows, you can use `C:` at the cost of IO performance: ```yaml azure: settings_win: variables: CONDA_BLD_PATH: "C:\bld" MINIFORGE_HOME: "C:\Miniforge" ```
 
 **Nested keys:**
 
@@ -85,7 +88,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 |---|---|---|---|
 | `build_id` | `integer` \| `null` | `null` | The build ID for the specific feedstock used for rendering the badges in the README file generated. When the value is None, conda-smithy will compute the build ID by calling the Azure API which requires a token for pr... |
 | `force` | `boolean` \| `null` | `false` | Force building all supported providers |
-| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. Free up disk space before build. The following components can be cleaned up: `apt`, `cache`, `docker`. When set to `true`, only `apt` and `cache` are cleane... |
+| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. This setting accepts a boolean or a list containing `apt`, `cache`, and `docker`. When set to `true`, only `apt` and `cache` are cleaned up. Set it to the f... |
 | `max_parallel` | `integer` \| `null` | `50` | Limit the amount of CI jobs running concurrently at a given time |
 | `project_id` | `string` \| `null` | `"84710dde-1620-425b-80d0-4cf5baca359d"` | The ID of the Azure Pipelines project |
 | `project_name` | `string` \| `null` | `"feedstock-builds"` | The name of the Azure Pipelines project |
@@ -108,7 +111,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 ### `build_platform`
 
 - **Type**: `build_platform` \| `null`
-- **Description**: This is a mapping from the target platform to the build platform for the package to be built. For example, the following builds a `osx-64` package on the `linux-64` build platform using cross-compiling. ```yaml build_platform: osx_64: linux_64 ``` Leaving this field empty implicitly requests to build a package natively. i.e. ```yaml build_platform: linux_64: linux_64 linux_ppc64le: linux_ppc64le linux_aarch64: linux_aarch64 osx_64: osx_64 osx_arm64: osx_arm64 win_64: win_64 ```
+- **Description**: This is a mapping from the target platform to the build platform for the package to be built. For example, the following builds a `osx-64` package on the `linux-64` build platform using cross-compiling. ```yaml build_platform: osx_64: linux_64 ``` Leaving this field empty implicitly requests to build a package natively. i.e. ```yaml build_platform: linux_64: linux_64 linux_ppc64le: linux_ppc64le linux_aarch64: linux_aarch64 osx_64: osx_64 osx_arm64: osx_arm64 win_64: win_64 win_arm64: win_arm64 ```
 
 **Nested keys:**
 
@@ -162,8 +165,10 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `circle`
 
+> **⚠️ Deprecated.**
+
 - **Type**: object \| `null`
-- **Description**: Circle CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed.
+- **Description**: CircleCI settings. CircleCI is no longer supported by conda-smithy, so this setting has no effect and can be removed.
 
 ---
 
@@ -259,8 +264,10 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `drone`
 
+> **⚠️ Deprecated.**
+
 - **Type**: mapping str → `string` \| `null`
-- **Description**: Drone CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed.
+- **Description**: Drone CI settings. Drone CI is no longer supported by conda-smithy, so this setting has no effect and can be removed.
 
 ---
 
@@ -299,7 +306,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 |---|---|---|---|
 | `artifact_retention_days` | `integer` \| `null` | `14` | The number of days to retain artifacts |
 | `cancel_in_progress` | `boolean` \| `null` | `true` | Whether to cancel jobs in the same build if one fails. |
-| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. Free up disk space building. The following components can be cleaned up: `apt`, `cache`, `docker`. When set to `true`, only `apt` and `cache` are cleaned up... |
+| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. This setting accepts a boolean or a list containing `apt`, `cache`, and `docker`. When set to `true`, only `apt` and `cache` are cleaned up. Set it to the f... |
 | `max_parallel` | `integer` \| `Nullable` \| `null` | `50` | The maximum number of jobs to run in parallel |
 | `resize_win_partitions` | `boolean` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.resize_partitions` instead. Whether to resize partitions to use all space on Windows |
 | `self_hosted` | `boolean` \| `null` | `false` | ⚠️ Deprecated. Whether to use self-hosted runners. Use `github_actions_labels` in `conda_build_config.yaml` instead. |
@@ -312,9 +319,11 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `idle_timeout_minutes`
 
+> **⚠️ Deprecated.**
+
 - **Type**: `integer` \| `Nullable` \| `null`
 - **Default**: `null`
-- **Description**: Configurable idle timeout. Used for packages that don't have chatty enough builds. Applicable only to circleci and travis. ```yaml idle_timeout_minutes: 60 ```
+- **Description**: Configurable idle timeout. Used for packages that don't have chatty enough builds. It only applied to CircleCI and Travis CI, which are no longer supported by conda-smithy, so this setting has no effect and can be removed.
 
 ---
 
@@ -327,7 +336,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `skip` | array of `Lints` \| `null` | — | List of lints to skip |
+| `skip` | array of `LegacyLints` \| `Lints` \| `null` | — | List of lints to skip |
 
 ---
 
@@ -427,7 +436,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 ### `provider`
 
 - **Type**: `provider` \| `null`
-- **Description**: The `provider` field is a mapping from build platform (not target platform) to CI service. It determines which service handles each build platform. If a desired build platform is not available with a selected provider (either natively or with emulation), the build will be disabled. Use the `build_platform` field to manually specify cross-compilation when no providers offer a desired build platform. The following are available as supported build platforms: * `linux_64` * `osx_64` * `win_64` * `linux_aarch64` * `linux_ppc64le` * `linux_s390x` * `linux_armv7l` The following CI services are available: * `azure` * `circle` * `travis` * `appveyor` * `None` or `False` to disable a build platform. * `default` to choose an appropriate CI (only if available) * `native` to choose an appropriate CI for native compiling (only if available) * `emulated` to choose an appropriate CI for compiling inside an emulation of the target platform (only if available) For example, making explicit that linux_64 & osx_64 build on azure (by default), and switching win_64 to Appveyor: ```yaml provider: linux_64: azure osx_64: azure win_64: appveyor ``` Currently, x86_64 platforms are enabled, but other build platforms are disabled by default. i.e. an empty provider entry is equivalent to the following: ```yaml provider: linux_64: azure osx_64: azure win_64: azure linux_ppc64le: None linux_aarch64: None ``` To enable `linux_ppc64le` and `linux_aarch64` add the following: ```yaml provider: linux_ppc64le: default linux_aarch64: default ```
+- **Description**: The `provider` field is a mapping from build platform (not target platform) to CI service. It determines which service handles each build platform. If a desired build platform is not available with a selected provider (either natively or with emulation), the build will be disabled. Use the `build_platform` field to manually specify cross-compilation when no providers offer a desired build platform. The following are available as supported build platforms: * `linux_64` * `osx_64` * `osx_arm64` * `win_64` * `win_arm64` * `linux_aarch64` * `linux_ppc64le` * `linux_riscv64` * `linux_s390x` * `linux_armv7l` The following CI services are recognized: * `azure` * `github_actions` * `None` or `False` to disable a build platform. * `default` to choose an appropriate CI (only if available) * `native` to choose an appropriate CI for native compiling (only if available) * `emulated` to choose an appropriate CI for compiling inside an emulation of the target platform (only if available) For example, making explicit that linux_64 and win_64 builds on github actions and switching osx_64 to Azure: ```yaml provider: linux_64: github_actions osx_64: azure win_64: github_actions ``` Currently, x86_64 platforms are enabled, but other build platforms are disabled by default. i.e. an empty provider entry is equivalent to the following: ```yaml provider: linux_64: github_actions osx_64: azure win_64: github_actions linux_ppc64le: None linux_aarch64: None osx_arm64: None win_arm64: None ``` To enable `linux_ppc64le` and `linux_aarch64` add the following: ```yaml provider: linux_ppc64le: default linux_aarch64: default ```
 
 **Nested keys:**
 
@@ -451,7 +460,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 | `wasi_wasm32` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `win` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `win_32` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
-| `win_64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `"azure"` | — |
+| `win_64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `"github_actions"` | — |
 | `win_arm64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `zos_z` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 
@@ -526,8 +535,17 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `travis`
 
+> **⚠️ Deprecated.**
+
 - **Type**: object \| `null`
-- **Description**: Travis CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed.
+- **Description**: Travis CI settings. Travis CI is no longer supported by conda-smithy, so this setting has no effect and can be removed.
+
+---
+
+### `trusted_publishers`
+
+- **Type**: array of `GitHubTrustedPublisher` *or* `GitLabTrustedPublisher` \| `null`
+- **Description**: CI jobs allowed to ask conda-forge to update this feedstock's version via conda-forge's trusted publishing. A job sends the identity token its provider issued it and the claims are checked against these entries, so no secret is held by either side. Only the version is under the requester's control; the sources come from the recipe as always. ```yaml trusted_publishers: - provider: github repository: DIRACGrid/DIRAC repository_owner_id: 694842 workflow: deploy.yml - provider: gitlab url: https://gitlab.cern.ch project_path: lhcb-core/LbEnv namespace_id: 783 ref_type: tag ref_protected: true ```
 
 ---
 
@@ -541,8 +559,10 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `woodpecker`
 
+> **⚠️ Deprecated.**
+
 - **Type**: mapping str → `string` \| `null`
-- **Description**: Woodpecker CI settings. This is usually read-only and should not normally be manually modified. Tools like conda-smithy may modify this, as needed.
+- **Description**: Woodpecker CI settings. Woodpecker CI is no longer supported by conda-smithy, so this setting has no effect and can be removed.
 
 ---
 
@@ -555,16 +575,17 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. |
+| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/opt/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, de... |
 | `free_disk_space` | enum: `"skip"`, `"quick"`, `"max"` \| array of `Literal__skip____quick____max__` \| `Nullable` \| `null` | `[]` | Free up disk space before building. Takes one of the following values: - `skip`: does not do anything (the default) - `quick`: cleans a subset of components that balances space gained against the time necessary to do ... |
 | `pagefile_size` | `integer` \| array of `ConditionalValue__class__int__` \| `Nullable` \| `null` | `[]` | Override the default paging (swap) file size, in GiB. For example, 8 means 8 GiB. |
 | `resize_partitions` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Whether to resize partitions to use all available space. Currently only supported for certain providers on GitHub Actions for Windows. |
-| `store_build_artifacts` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Store the outputs of the build process as uploaded CI artifacts. |
+| `store_build_artifacts` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Store the outputs of the build process as uploaded CI artifacts. Up to three artifacts in .tar.zstd format (additionally put in a .zip on Azure) are created: - Build artifacts, containing the built packages (if any). ... |
 | `tools_install_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to install build-time tools in. |
+| `vm_image` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Override the VM image used for building. The available values as well as defaults depend on the CI provider used. |
 
 ---
 
-## Schema definitions / `$defs` (23)
+## Schema definitions / `$defs` (26)
 
 Named definitions referenced by `$ref` from keys above.
 
@@ -579,7 +600,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `build_id` | `integer` \| `null` | `null` | The build ID for the specific feedstock used for rendering the badges in the README file generated. When the value is None, conda-smithy will compute the build ID by calling the Azure API which requires a token for pr... |
 | `force` | `boolean` \| `null` | `false` | Force building all supported providers |
-| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. Free up disk space before build. The following components can be cleaned up: `apt`, `cache`, `docker`. When set to `true`, only `apt` and `cache` are cleane... |
+| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. This setting accepts a boolean or a list containing `apt`, `cache`, and `docker`. When set to `true`, only `apt` and `cache` are cleaned up. Set it to the f... |
 | `max_parallel` | `integer` \| `null` | `50` | Limit the amount of CI jobs running concurrently at a given time |
 | `project_id` | `string` \| `null` | `"84710dde-1620-425b-80d0-4cf5baca359d"` | The ID of the Azure Pipelines project |
 | `project_name` | `string` \| `null` | `"feedstock-builds"` | The name of the Azure Pipelines project |
@@ -601,15 +622,16 @@ Named definitions referenced by `$ref` from keys above.
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `install_atl` | `boolean` \| `null` | `false` | Whether to install ATL components for MSVC |
-| `pool` | mapping str → `string` \| `null` | — | The pool of self-hosted runners, e.g. 'vmImage': 'ubuntu-latest' |
+| `pool` | mapping str → `string` \| `null` | — | ⚠️ Deprecated. Use `workflow_settings.vm_image` instead. The pool of self-hosted runners, e.g. 'vmImage': 'ubuntu-latest'", |
 | `swapfile_size` | `string` \| `Nullable` \| `null` | `null` | Deprecated. Swapfile size in GiB. Use `workflow_settings.pagefile_size` instead. |
 | `timeoutInMinutes` | `integer` \| `null` | `360` | Timeout in minutes for the job |
+| `variable_groups` | array of `string` \| `null` | — | List of variable groups to use in Azure CI jobs. If empty and the conda-forge azure project ID is being used, then the value `anaconda-org` is automatically used. |
 | `variables` | mapping str → `string` \| `null` | — | Variables |
 
 ### `CIservices`
 
-- **Type**: enum: `"azure"`, `"circle"`, `"travis"`, `"appveyor"`, `"github_actions"`, `"drone"`, …
-- **Allowed values**: `"azure"`, `"circle"`, `"travis"`, `"appveyor"`, `"github_actions"`, `"drone"`, `"woodpecker"`, `"default"`, `"emulated"`, `"native"`, `"None"`
+- **Type**: enum: `"azure"`, `"github_actions"`, `"default"`, `"emulated"`, `"native"`, `"None"`
+- **Allowed values**: `"azure"`, `"github_actions"`, `"default"`, `"emulated"`, `"native"`, `"None"`
 
 ### `ChannelPriorityConfig`
 
@@ -686,6 +708,38 @@ Named definitions referenced by `$ref` from keys above.
 - **Type**: enum: `"all"`, `"native"`, `"native_and_emulated"`
 - **Allowed values**: `"all"`, `"native"`, `"native_and_emulated"`
 
+### `GitHubTrustedPublisher`
+
+- **Type**: object (see nested keys)
+- **Description**: A GitHub Actions workflow allowed to publish this feedstock.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `environment` | `string` \| `null` | `null` | The name of a GitHub Actions environment that must be used by the CI job. This field can be used to gate version publishing on a reviewer or a branch. |
+| `provider` | const `"github"` | — | — |
+| `repository` | `string` | — | The repository the workflow runs in, as `owner/name`. |
+| `repository_owner_id` | `integer` | — | The numeric id of the account owning the repository, which pins the trust to that account rather than to a name that could be given up and taken by somebody else. Find it with: ``` curl -s https://api.github.com/users... |
+| `workflow` | `string` | — | The file name of the workflow, such as `release.yml`. It must live in `repository`; if the job runs in a reusable workflow, name that file rather than the one that calls it. |
+
+### `GitLabTrustedPublisher`
+
+- **Type**: object (see nested keys)
+- **Description**: A GitLab CI/CD job allowed to publish this feedstock.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `environment` | `string` \| `null` | `null` | The name of a GitLab environment that must be used by the CI job. This field can be used to gate version publishing on a reviewer or a branch. |
+| `namespace_id` | `integer` | — | The numeric id of the group the project belongs to, which pins the trust to that group rather than to a path that could be given up and taken by somebody else. Find it with: ``` curl -s <url>/api/v4/groups/<group> \| ... |
+| `project_path` | `string` | — | The project the job runs in, as `group/subgroup/project`. |
+| `provider` | const `"gitlab"` | — | — |
+| `ref_protected` | `boolean` \| `null` | `null` | Require the ref to be protected. |
+| `ref_type` | enum: `"branch"`, `"tag"` \| `null` | `null` | Require the job to be running for a ref of this kind. Releases normally come from a tag, and saying so stops a push to a branch publishing. |
+| `url` | `string` | `"https://gitlab.com"` | The GitLab instance, which is also the issuer its tokens carry. Set it for a self-managed instance, which has to be reachable over https. It is compared with the token's issuer as written, so no trailing slash. |
+
 ### `GithubActionsConfig`
 
 - **Type**: object (see nested keys)
@@ -696,7 +750,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `artifact_retention_days` | `integer` \| `null` | `14` | The number of days to retain artifacts |
 | `cancel_in_progress` | `boolean` \| `null` | `true` | Whether to cancel jobs in the same build if one fails. |
-| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. Free up disk space building. The following components can be cleaned up: `apt`, `cache`, `docker`. When set to `true`, only `apt` and `cache` are cleaned up... |
+| `free_disk_space` | `boolean` \| `Nullable` \| array of enum: `"apt"`, `"cache"`, `"docker"` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.free_disk_space` instead. This setting accepts a boolean or a list containing `apt`, `cache`, and `docker`. When set to `true`, only `apt` and `cache` are cleaned up. Set it to the f... |
 | `max_parallel` | `integer` \| `Nullable` \| `null` | `50` | The maximum number of jobs to run in parallel |
 | `resize_win_partitions` | `boolean` \| `null` | `false` | ⚠️ Deprecated. Use `workflow_settings.resize_partitions` instead. Whether to resize partitions to use all space on Windows |
 | `self_hosted` | `boolean` \| `null` | `false` | ⚠️ Deprecated. Whether to use self-hosted runners. Use `github_actions_labels` in `conda_build_config.yaml` instead. |
@@ -718,6 +772,11 @@ Named definitions referenced by `$ref` from keys above.
 | `tooling_branch_name` | `string` \| `null` | `"main"` | The name of the branch to use for rerender+webservices github actions and conda-forge-ci-setup-feedstock references |
 | `user_or_org` | `string` \| `null` | `"conda-forge"` | The name of the GitHub user or organization |
 
+### `LegacyLints`
+
+- **Type**: enum: `"lint_check_usage_of_whls"`, `"lint_noarch_selectors"`, `"lint_stdlib"`, `"hint_os_version"`, `"hint_pip_no_build_backend"`, `"hint_python_min"`, …
+- **Allowed values**: `"lint_check_usage_of_whls"`, `"lint_noarch_selectors"`, `"lint_stdlib"`, `"hint_os_version"`, `"hint_pip_no_build_backend"`, `"hint_python_min"`, `"hint_noarch_python_test_latest"`, `"hint_python_version_independent_test_latest"`, `"hint_abi3_cross_python_run_exports"`, `"hint_abi3_missing_abi3audit"`, `"hint_redundant_python_min"`, `"hint_rattler_build_sp_dir"`
+
 ### `LinterConfig`
 
 - **Type**: object (see nested keys)
@@ -726,12 +785,12 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `skip` | array of `Lints` \| `null` | — | List of lints to skip |
+| `skip` | array of `LegacyLints` \| `Lints` \| `null` | — | List of lints to skip |
 
 ### `Lints`
 
-- **Type**: enum: `"lint_noarch_selectors"`, `"lint_stdlib"`, `"hint_os_version"`, `"hint_pip_no_build_backend"`, `"hint_python_min"`
-- **Allowed values**: `"lint_noarch_selectors"`, `"lint_stdlib"`, `"hint_os_version"`, `"hint_pip_no_build_backend"`, `"hint_python_min"`
+- **Type**: enum: `"Abi3CrossPythonRunExports"`, `"Abi3MissingAbi3Audit"`, `"CompiledWheelsNotAllowed"`, `"NoMaintainers"`, `"NoarchPythonTestLatest"`, `"NoarchSelectorsV0"`, …
+- **Allowed values**: `"Abi3CrossPythonRunExports"`, `"Abi3MissingAbi3Audit"`, `"CompiledWheelsNotAllowed"`, `"NoMaintainers"`, `"NoarchPythonTestLatest"`, `"NoarchSelectorsV0"`, `"NoarchSelectorsV1"`, `"NotParsableHint"`, `"NotParsableLint"`, `"OsVersionLower"`, `"PackageToAvoid"`, `"PinnedDependencyOverridden"`, `"PureWheelsNotAllowed"`, `"PureWheelsNotAllowedNoarch"`, `"PythonBuildBackendHost"`, `"PythonMinPin"`, `"PythonVersionIndependentTestLatest"`, `"RattlerSpdir"`, `"RecommendedTests"`, `"RedundantCompilerOverride"`, `"RedundantPythonMin"`, `"ScriptShellcheckReport"`, `"StdlibJinja"`, `"StdlibMacos"`, `"StdlibSysroot"`, `"SuggestNoarch"`, `"UsePip"`
 
 ### `Literal__skip____quick____max__`
 
@@ -780,12 +839,13 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. |
+| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/opt/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, de... |
 | `free_disk_space` | enum: `"skip"`, `"quick"`, `"max"` \| array of `Literal__skip____quick____max__` \| `Nullable` \| `null` | `[]` | Free up disk space before building. Takes one of the following values: - `skip`: does not do anything (the default) - `quick`: cleans a subset of components that balances space gained against the time necessary to do ... |
 | `pagefile_size` | `integer` \| array of `ConditionalValue__class__int__` \| `Nullable` \| `null` | `[]` | Override the default paging (swap) file size, in GiB. For example, 8 means 8 GiB. |
 | `resize_partitions` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Whether to resize partitions to use all available space. Currently only supported for certain providers on GitHub Actions for Windows. |
-| `store_build_artifacts` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Store the outputs of the build process as uploaded CI artifacts. |
+| `store_build_artifacts` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Store the outputs of the build process as uploaded CI artifacts. Up to three artifacts in .tar.zstd format (additionally put in a .zip on Azure) are created: - Build artifacts, containing the built packages (if any). ... |
 | `tools_install_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to install build-time tools in. |
+| `vm_image` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Override the VM image used for building. The available values as well as defaults depend on the CI provider used. |
 
 ### `build_platform`
 
@@ -858,7 +918,7 @@ Named definitions referenced by `$ref` from keys above.
 | `wasi_wasm32` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `win` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `win_32` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
-| `win_64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `"azure"` | — |
+| `win_64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `"github_actions"` | — |
 | `win_arm64` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 | `zos_z` | array of `CIservices` \| `CIservices` \| `boolean` \| `Nullable` \| `null` | `null` | — |
 

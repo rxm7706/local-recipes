@@ -48,21 +48,22 @@ without thinking about the others usually produces a misconfigured leg.
 
 | Key | What it declares | Affects |
 |---|---|---|
-| `provider.<target>` | Which CI service handles the build leg for `<target>` (`default` = Azure; `github_actions` since smithy 3.57.1 for `linux_64`; `cirun-openstack-gpu-large` for self-hosted GPU; etc.). Set to `None` to disable a default-on platform. | CI service selection |
-| `build_platform.<target>` | The **host** on which the build leg for `<target>` actually runs. Mapping is `<target>: <build_host>`. For compiled recipes this is a true cross-compile (or rosetta) instruction. For noarch this is just "where the build leg's runner lives" — the produced artifact is still a single noarch package. | Cross-compilation, native-Apple-silicon usage, win-arm64 cross |
-| `noarch_platforms` | For noarch:python recipes only — the set of subdirs the smithy generates **test legs** for. Does **not** produce multiple artifacts; the artifact is still one noarch `.conda` published under `noarch/`. Generates one `.ci_support/<target>_*.yaml` per listed subdir. | Test coverage for noarch packages |
-| `test` | Whether emulated test legs actually run their tests. Enum: `all` / `native` / `native_and_emulated` (default). Use `native` to skip the slow emulated test step (build still runs); use `native_and_emulated` to run both. | Test execution under emulation |
+| `provider.<build platform>` | Which CI service handles the legs that build **on** `<build platform>`: `azure`, `github_actions`, `default`, `native`, `emulated`, or `None` to disable it. It is keyed by build platform, not by target: a leg that `build_platform` routes elsewhere reads that platform's entry. Unset, `linux_64` and `win_64` run on GitHub Actions, `osx_64` on Azure, and every other platform is off. `default` is Azure for `osx_64` and GitHub Actions for the rest. | CI service selection |
+| `build_platform.<target>` | Which platform builds the leg for `<target>` (`<target>: <build platform>`). Mapping a target onto an enabled platform turns its leg on by itself; no `provider` line is needed. For compiled recipes this is a true cross-compile. | Cross-compilation, native-Apple-silicon usage, win-arm64 cross |
+| `noarch_platforms` | For `noarch` recipes only — which enabled subdirs build (default `[linux_64]`). Each gets one `.ci_support/<target>_*.yaml`. A recipe with no platform branch gives the same artifact from every leg; one with `__unix` / `__win`-guarded selectors gives one noarch artifact per branch. | Build and test coverage for noarch packages |
+| `test` | Which test legs run. Unset means `all` (`test_on_native_only: true` gives `native_and_emulated`). `native` = only on native platforms; `native_and_emulated` = native or with an emulator. | Test execution under emulation |
 
-**Compiled-recipe interaction**: `provider:` + `build_platform:` is the
-cross-compile lever. `noarch_platforms:` does not apply (not a noarch
-recipe). `test:` only matters if any platform leg is emulated.
+**Compiled-recipe interaction**: `build_platform:` is the cross-compile
+lever; `provider:` turns a platform on for a native build and picks its
+service. `noarch_platforms:` does not apply (not a noarch recipe). `test:`
+only matters if a leg is cross-built or emulated.
 
-**Noarch-recipe interaction**: `noarch_platforms:` declares the test
-matrix. `build_platform:` typically routes the build for each listed
-subdir to a real host (`linux_aarch64: linux_64` = "run the linux_aarch64
-test leg on a linux_64 host with qemu"). `provider:` activates each
-test leg's CI. `test: native_and_emulated` runs the tests on both the
-native host and the emulated target.
+**Noarch-recipe interaction**: `noarch_platforms:` declares which legs
+build. A listed subdir that is off by default also needs a `provider:`
+entry (a native leg) or a `build_platform:` entry (`linux_aarch64:
+linux_64` = "run the linux_aarch64 leg on a linux_64 host").
+`test: native_and_emulated` runs the tests natively and, where there is an
+emulator, for the cross-built target.
 
 ### `workflow_settings.store_build_artifacts: true`
 
@@ -113,19 +114,32 @@ workflow_settings:
 
 ### `os_version: { linux_64: alma9 }`
 
-Default Linux build uses `cos7` (glibc 2.17). Bump only as far as your
-code actually needs — going higher than necessary narrows the user base.
+Picks the build **image** only. The default image is AlmaLinux, not
+`cos7`, and the image does not set the glibc a package needs: the glibc
+floor is `c_stdlib_version` (pinning's default is 2.17, higher on
+`linux_riscv64`). To require a newer glibc, set it in
+`recipe/conda_build_config.yaml` and keep `${{ stdlib("c") }}` in
+`requirements.build`:
 
-- `alma8` → glibc 2.28
-- `alma9` → glibc 2.34 (current recommended)
-- `alma10` / `rocky10` → glibc 2.38+
-- `ubi8` → Red Hat UBI 8 (enterprise)
+```yaml
+# recipe/conda_build_config.yaml
+c_stdlib_version:
+  - "2.28"   # [linux]
+```
 
-### `provider.linux_64: github_actions`
+The schema's `os_version` values are `alma10`, `rocky10`, `alma9`,
+`alma8`, `ubi8` and `cos7`. Set one only when the build itself needs that
+image; conda-smithy hints `alma8`, `ubi8` and `cos7` as older than its
+default.
 
-Available since conda-smithy 3.57.1 (March 2026). Use only when Azure is
-contended or you need higher GA concurrency. Windows / macOS still build
-on Azure regardless of this setting.
+### `provider.<build platform>`
+
+The defaults of the pinned conda-smithy (`CFE_CONDA_SMITHY_SPEC`):
+`linux_64` and `win_64` build on GitHub Actions, `osx_64` on Azure, and
+every other platform is off. Enabled with `default`, `osx_arm64`,
+`win_arm64` and `linux_aarch64` run on GitHub Actions too, and
+`linux_ppc64le` and `linux_s390x` are emulated there. Set
+`provider.<build platform>: azure` to move a leg back to Azure.
 
 ### `bot.version_updates.exclude`
 
@@ -139,16 +153,16 @@ it, then add the tag to `exclude:` in your next bump.
 Default is `[linux_64]` for noarch packages. Listing `osx_arm64` here (plus
 `provider: {osx_arm64: default}`, since osx_arm64 is not an enabled-by-default
 platform) gives a **native Apple-Silicon test leg**: conda-smithy's `build_platform`
-default is the identity mapping, so the leg renders on Azure's `macOS-15-arm64`
-image and, host == target, its test phase runs. Live exemplar: `pythran-feedstock`
+default is the identity mapping, so the leg runs on a GitHub Actions `macos-15`
+runner and, host == target, its test phase runs. Live exemplar: `pythran-feedstock`
 (`noarch_platforms: [linux_64, osx_arm64, win_64]`, rerendered 2026-08-18). Set
 `build_platform: {osx_arm64: osx_64}` only if you deliberately want the cross
 route on the Intel image (tests then skip). **Adding more platforms is
-pure waste for most pure-Python recipes** — the artifact is a single
-platform-independent `.conda` regardless of where it's built, so the
-extra subdirs only generate **test legs**, not different artifacts.
+pure waste for most pure-Python recipes** — with no platform branch in the
+recipe, every subdir builds the same artifact, so the extra subdirs only add
+**test runs**, not different artifacts.
 Each extra leg is one more chance for a flake (Windows antivirus
-scanning the build dir, transient PyPI 503, Azure agent quirk) to make
+scanning the build dir, transient PyPI 503, CI runner quirk) to make
 the PR red without changing what gets published.
 
 **Only enable additional subdirs when the package has *platform-conditional
@@ -161,7 +175,8 @@ different on different platforms. Signals that justify it:
 - Hardcoded path separators (`"foo\\bar"` vs `"foo/bar"`)
 - `pathlib.PureWindowsPath` / `PurePosixPath` selection at runtime
 - Platform-conditional optional `run:` deps in `recipe.yaml`
-  (`if: win` → different dep set)
+  (`if: win` → different dep set). Each branch also carries its `__unix` /
+  `__win` guard, and each branch is then its own noarch artifact.
 - Test suite includes Windows-only edge cases the maintainer wants
   validated on every bump
 
@@ -207,7 +222,7 @@ for recipes with vendored deps or selective `host:` pins).
 
 | Key | Values | Modern default |
 |---|---|---|
-| `conda_install_tool` | `mamba` / `micromamba` / `pixi` / `conda` | **`pixi`** for new feedstocks (faster, deterministic; landed as conda-forge default in 2025-Q4) |
+| `conda_install_tool` | `mamba` / `micromamba` / `pixi` / `conda` | **`pixi`** for new feedstocks (deliberate choice; the smithy default is `micromamba`) |
 | `conda_build_tool` | `conda-build` / `rattler-build` / `conda-build+conda-libmamba-solver` | **`rattler-build`** for new feedstocks (faster, recipe-v1 native) |
 
 Both keys are **consumed inputs, not rerender outputs** — `conda smithy
@@ -253,42 +268,41 @@ feedstock under the `conda-forge` org. Leave on.
 
 Both default-on for new feedstocks and almost never worth turning off.
 
-### Azure resource tuning: `azure.force`, `azure.free_disk_space`, `azure.max_parallel`, `azure.settings_*`
+### Runner resource tuning: `workflow_settings.free_disk_space`, `azure.force`, `azure.max_parallel`, `azure.settings_*`
 
-When a feedstock's Azure CI is resource-constrained — running out of
+When a feedstock's CI is resource-constrained — running out of
 disk, queuing forever, or producing flaky timeouts — these knobs let you
-tune the Azure execution environment without touching the recipe.
+tune the execution environment without touching the recipe.
 
 | Key | Type | Default | Purpose |
 |---|---|---|---|
 | `azure.force` | bool | `false` | Force every build leg onto Azure even if `provider:` would route it elsewhere. Almost always leave at default; setting `true` mainly useful for debugging provider-routing bugs |
-| `azure.free_disk_space` | bool or list | `false` | Run a Linux cleanup pass (delete `/usr/share/dotnet`, `/usr/local/lib/android`, etc) before the build to recover ~30 GB. Set `true` for recipes whose host deps + checkout exceed the default Azure agent's free disk (typical thresholds: numpy/scipy + opencv stacks, anything pulling pytorch, large npm trees) |
-| `azure.max_parallel` | int | `25` | Cap concurrent Azure jobs across the feedstock's matrix. Lower (e.g. `15`) to be a good citizen on the shared Azure pool when the feedstock has a wide matrix (Python × OS × variant). Higher (rare) only with Zulip coordination |
-| `azure.settings_linux.swapfile_size` | str (e.g. `"4GiB"`) | none | Add a swapfile of the named size before the build. Helps for memory-bound link steps (`ld` OOM on chromium/qt-style recipes) |
+| `workflow_settings.free_disk_space` | `skip` / `quick` / `max`, or a list of conditional values | `skip` | Free disk space before the build. `quick` removes unneeded system tools (and, on Linux, a few large system packages); `max` takes longer and also prunes unneeded Docker images on Linux. For recipes whose host deps + checkout exceed the runner's free disk (numpy/scipy + opencv stacks, anything pulling pytorch, large npm trees). Replaces the deprecated `azure.free_disk_space` |
+| `azure.max_parallel` | int | `50` | Cap concurrent Azure jobs across the feedstock's matrix. Lower (e.g. `15`) to be a good citizen on the shared Azure pool when the feedstock has a wide matrix (Python × OS × variant) |
+| `workflow_settings.pagefile_size` | int (GiB), or a list of conditional values | none | Override the swap file size. Helps for memory-bound link steps (`ld` OOM on chromium/qt-style recipes). Replaces the deprecated `azure.settings_linux.swapfile_size` |
 | `azure.settings_win.timeoutInMinutes` | int (minutes) | `360` | Per-job timeout override for Windows legs. Raise sparingly; default 6 h is already generous |
 | `azure.settings_win.variables.CONDA_BLD_PATH` | str | (default) | Override the build directory on Windows. Useful when the default path (`C:\bld\...`) hits the Windows MAX_PATH limit on deeply-nested vendor archives |
 
 Worked example — apache-superset's noarch matrix with Azure tuning:
 
 ```yaml
+workflow_settings:
+  # Superset's host deps + npm + sourcemaps occasionally blow past
+  # the default runner's free disk. Cheap to leave on for noarch builds.
+  free_disk_space: quick
 azure:
   # Default — declarative; documents that we are NOT forcing every leg
-  # onto Azure. Provider routing in `provider:` below is authoritative.
+  # onto Azure. Provider routing is authoritative.
   force: false
-  # Superset's host deps + npm + sourcemaps occasionally blow past
-  # the default Azure Linux runner's free disk. Cleanup pass recovers
-  # ~30 GB. Cheap to leave on for noarch builds.
-  free_disk_space: true
-  # Cap concurrent jobs to 15 (default is 25). Six noarch_platforms ×
-  # ~3 Python variants = ~18 potential legs; capping at 15 stops the
-  # feedstock from monopolizing the shared Azure pool on bumps.
+  # Cap concurrent Azure jobs at 15 (default is 50), so that one bump
+  # does not monopolize the shared Azure pool.
   max_parallel: 15
 ```
 
-These keys are Azure-specific. They have no effect on GitHub Actions
-legs (`provider.linux_64: github_actions`) or self-hosted runners. For
-GHA-specific knobs see the `github_actions:` block (managed by smithy;
-rarely hand-edited).
+`azure.*` keys are Azure-specific: they have no effect on GitHub Actions
+legs, which by default are `linux_64` and `win_64`. `workflow_settings.*`
+keys apply to the leg on either service. For GHA-specific knobs see the
+`github_actions:` block (managed by smithy; rarely hand-edited).
 
 ---
 
@@ -301,7 +315,8 @@ starting points and adjust per the matrix above.
 
 For a compiled recipe that already ships on `linux_64`/`osx_64`/`win_64`
 and needs `osx_arm64` (or another single arch) added. **No** cross
-mapping — `osx_arm64` builds natively on Apple-silicon Azure runners.
+mapping — `osx_arm64` builds natively on Apple-silicon GitHub Actions
+runners.
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json
@@ -360,20 +375,21 @@ if you want reviewer smoke-tests via the v8.14.0 `pr-artifacts` pattern.
 ### Shape 3 — Noarch:python, multi-arch coverage (apache-superset)
 
 > **Before copying this shape: justify each subdir.** A noarch:python
-> recipe produces ONE platform-independent `.conda` regardless of where
-> it builds. Extra subdirs in `noarch_platforms` only add **test legs**
+> recipe with no platform branch produces the same `.conda` wherever it
+> builds. Extra subdirs in `noarch_platforms` then only add **test runs**
 > — every Windows/aarch64/ppc64le leg is another chance for a flake
 > (antivirus, file-lock, agent quirk) to redden the PR without changing
 > the published artifact. Apache-superset earns the matrix because it
 > branches on platform at runtime (subprocess invocations, path
 > handling). If your recipe is a pure-Python helper with no
 > `if sys.platform == "win32"` branches, no subprocess to native CLIs,
-> no hardcoded path separators — **use [`linux_64]` and stop.** See the
+> no hardcoded path separators — **use `[linux_64]` and stop.** See the
 > § "noarch_platforms" rule above for the full justification list.
 
 For a noarch:python recipe whose runtime behavior **is** platform-sensitive
 (uses subprocess, file paths, native CLI invocations) and should be
-tested under multiple architectures even though only one artifact ships.
+tested under multiple architectures even though the recipe has no platform
+branch.
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json
@@ -392,13 +408,10 @@ noarch_platforms:
   - osx_arm64
   - linux_ppc64le
   - linux_aarch64
-build_platform:
+build_platform:          # each line also turns that leg on
   linux_aarch64: linux_64
   linux_ppc64le: linux_64
   osx_arm64: osx_64
-provider:
-  linux_ppc64le: default
-  linux_aarch64: default
 test: native_and_emulated
 bot:
   automerge: true
@@ -441,6 +454,14 @@ without leaving the file.
 workflow_settings:
   store_build_artifacts: true
 
+  # Free disk space before the build, on either CI service: `skip`
+  # (default), `quick` or `max`. Set it when host deps + checkout + build
+  # output push past the runner's free disk. Common triggers: numpy +
+  # scipy + opencv stacks, anything pulling pytorch, large npm trees with
+  # sourcemaps.
+  free_disk_space: quick
+
+
 # ============================================================
 # Azure resource tuning (Azure-specific; no effect on GHA legs)
 # ============================================================
@@ -451,20 +472,11 @@ azure:
   # intent explicit.
   force: false
 
-  # Run a Linux pre-build cleanup pass (delete /usr/share/dotnet,
-  # /usr/local/lib/android, large preinstalled SDKs) to recover ~30 GB
-  # on the Azure agent. Set true when host deps + checkout + build
-  # output push past the default agent's free disk. Common triggers:
-  # numpy + scipy + opencv stacks, anything pulling pytorch, large
-  # npm trees with sourcemaps. Cheap on noarch builds; leave on.
-  free_disk_space: true
-
-  # Cap concurrent Azure jobs at 15 (schema default: 25). With six
-  # noarch_platforms × ~3 Python variants × test legs, the matrix can
-  # easily produce 18+ concurrent jobs. Capping prevents this feedstock
-  # from monopolizing the shared conda-forge Azure pool on a bump.
-  # Lower further (e.g. 8) for very wide matrices; raise (rare) only
-  # after coordinating in the conda-forge Zulip CI channel.
+  # Cap concurrent Azure jobs at 15 (schema default: 50). Capping
+  # prevents this feedstock from monopolizing the shared conda-forge
+  # Azure pool on a bump. Lower further (e.g. 8) for very wide matrices;
+  # raise (rare) only after coordinating in the conda-forge Zulip CI
+  # channel.
   max_parallel: 15
 
 # ============================================================
@@ -533,8 +545,8 @@ bot:
 # ============================================================
 # Build tooling (modern defaults)
 # ============================================================
-# Environment provisioning tool. `pixi` landed as conda-forge's
-# default in 2025-Q4 — faster, deterministic, lock-file-driven.
+# Environment provisioning tool. The smithy default is micromamba;
+# `pixi` is a deliberate choice (faster, lock-file-driven).
 # Alternatives: `mamba`, `micromamba`, `conda` (legacy fallback).
 conda_install_tool: pixi
 
@@ -548,13 +560,12 @@ conda_build_tool: rattler-build
 # Platform matrix (noarch:python with multi-arch test coverage)
 # ============================================================
 
-# Subdirs the smithy generates TEST LEGS for. Does NOT produce
-# multiple artifacts — the artifact is still ONE noarch `.conda`
-# published under `noarch/`. Each listed subdir gets its own
-# `.ci_support/<subdir>_*.yaml` and runs the recipe's test phase
-# under that subdir's runtime. Listing platforms here is how a
-# noarch:python recipe gets coverage on aarch64, ppc64le, etc
-# without changing the artifact.
+# Subdirs whose legs build. With no platform branch in the recipe each
+# leg builds the same noarch `.conda` (published under `noarch/`); with
+# `__unix` / `__win`-guarded selectors each branch is its own artifact.
+# Each listed subdir gets its own `.ci_support/<subdir>_*.yaml` and runs
+# the recipe's test phase there. Listing platforms here is how a
+# noarch:python recipe gets coverage on aarch64, ppc64le, etc.
 noarch_platforms:
   - linux_64
   - win_64
@@ -577,21 +588,16 @@ build_platform:
   linux_ppc64le: linux_64
   osx_arm64: osx_64
 
-# CI service per target subdir. `default` = Azure (the established
-# provider for non-linux_64 subdirs in 2026). Set to `github_actions`
-# only on `linux_64` since smithy 3.57.1; set to `None`/`False` to
-# DISABLE a default-on platform. Sub-keys here only need entries for
-# the subdirs being ADDED — existing subdirs (linux_64, osx_64, win_64,
-# osx_arm64) default-route to Azure without being listed.
-provider:
-  linux_ppc64le: default
-  linux_aarch64: default
+# No `provider:` block: every subdir above is built on an enabled
+# platform (the `build_platform` map turns the other three on).
+# `provider.<build platform>` would only move a leg to another CI
+# service (`azure` / `github_actions`), or turn a platform on for a
+# native build (`default`). `None` disables one.
 
-# Test execution mode under emulation. Enum:
-#   `native`              → only run tests natively; skip emulated tests
-#   `native_and_emulated` → run tests both natively AND under emulation
-#                          (default and recommended for cross-arch coverage)
-#   `all`                 → run every available test mode
+# Which test legs run:
+#   unset / `all`         → every leg's tests (the default)
+#   `native`              → only on native platforms
+#   `native_and_emulated` → native, or with an emulator
 # `native_and_emulated` validates that the noarch artifact actually
 # works on each target subdir's emulator — catches subprocess/path
 # bugs that a linux_64-only test would miss.
@@ -603,8 +609,8 @@ Diff from Shape 3 → Shape 4:
 | Addition | Why |
 |---|---|
 | `azure.force: false` | Documents intent (default is `false`); makes the absence of forced-Azure routing explicit for future readers |
-| `azure.free_disk_space: true` | Recovers ~30 GB on the Linux Azure agent; cheap insurance for heavy-host-deps recipes |
-| `azure.max_parallel: 15` | Caps Azure concurrency below the 25 default to be a good citizen on the shared pool |
+| `workflow_settings.free_disk_space: quick` | Frees disk before the build; cheap insurance for heavy-host-deps recipes |
+| `azure.max_parallel: 15` | Caps Azure concurrency below the 50 default to be a good citizen on the shared pool |
 
 Shape 4 is the **most heavily-annotated reference shape**. Use it as
 the source for inline-comment patterns when authoring a new feedstock's
@@ -619,13 +625,26 @@ comments for keys you remove.
 |---|---|---|
 | `azure.upload_packages` | Whether the build job uploads to anaconda.org. | `false` to skip uploads on a feedstock used only internally. |
 | `channel_priority` | `strict` / `disabled` / `flexible`. | `strict` (recommended) prevents conda-forge / defaults mixing. |
-| `channels.sources` | Channels to pull build deps from. | Add a private channel for deps not yet on conda-forge. |
-| `channels.targets` | Where built packages get uploaded. | Default `conda-forge`; rarely changed. |
-| `conda_forge_output_validation` | Validates the built `.conda`. | Default `true`; leave on. |
+| `channel_sources` / `channel_targets` | Which channels the build reads from and uploads to. Keys of `recipe/conda_build_config.yaml`, **not** of `conda-forge.yml`. | Add a private channel for deps not yet on conda-forge; the upload channel is rarely changed. |
+| `conda_forge_output_validation` | Validates the built `.conda`. | The schema default is `false`; every conda-forge feedstock sets `true`. Leave it on. |
 | `recipe_dir` | Directory containing `recipe.yaml`. | Default `recipe`; multi-recipe feedstocks override. |
-| `linter.skip` | conda-smithy lint codes to skip. | Sparingly, with a written justification. |
-| `linux_aarch64` / `linux_ppc64le` | Build on emulated runners. | Only if your package has architecture-specific code worth testing. |
-| `idle_timeout_minutes` | Cancel CI if no log output for N minutes. | Raise from default if you have legitimate quiet phases. |
+| `linter.skip` | conda-smithy message class names (e.g. `NoarchPythonTestLatest`), not codes; the legacy `lint_*` / `hint_*` values are deprecated and hinted. | Sparingly, with a written justification. |
+| `build_platform` | `<target>: <build platform>` map; add a `linux_aarch64: linux_64` entry to cross-build. | To ship an architecture by cross-compiling. |
+| `trusted_publishers` | CI jobs (GitHub/GitLab) that may ask conda-forge for a version update with no stored secret. | Upstream's release workflow should publish the feedstock's version bump. |
+
+`linter.skip` takes a message's class name. Some classes cannot be skipped:
+
+| Class | Code | Kind | `linter.skip` |
+|---|---|---|---|
+| `CompiledWheelsNotAllowed` | R-028 | lint | yes |
+| `StdlibMacos` | R-035 | lint | yes |
+| `LegacyPypiUrl` | R-050 | hint | no |
+| `DuplicateRecipes` | R-051 | lint | no |
+| `RedundantPythonMin` | R-052 | hint | yes |
+| `NoarchSelectorsV0` | R0-004 | lint | yes |
+| `NoarchSelectorsV1` | R1-002 | lint | yes |
+| `NoarchPythonTestLatest` | R1-004 | lint | yes |
+| `MacosStdlibBelowPinning` | RC-001 | lint | no |
 
 ## Don't bother with these (deprecated or harmful)
 
@@ -635,8 +654,9 @@ comments for keys you remove.
 | `build_with_mambabuild` | Boa / mamba-build deprecated; rattler-build is the path forward. |
 | `clone_depth` | Almost never the right knob; conda-forge handles checkout depth automatically. |
 | `pinning` | Don't override conda-forge-pinning; rerendering will overwrite. |
-| `provider.linux_aarch64: default` (Travis) | Travis is gone; use Cirun or Azure (emulated). |
+| `provider.<platform>: travis` / `circle` / `appveyor` / `drone` / `woodpecker` / `cirun` | conda-smithy supports none of these; the schema refuses the value. `default` picks a supported service (for `linux_aarch64` a native ARM runner on GitHub Actions). |
 | `azure.store_build_artifacts` | Deprecated. Use `workflow_settings.store_build_artifacts` (top-level — accepts `true`, or a list of `{provider/os/platform, value}` objects for scoped activation). |
+| `azure.free_disk_space` | Deprecated. Use `workflow_settings.free_disk_space` (`skip` / `quick` / `max`). |
 
 ## Per-setting applicability audit (deep-research + adversarial, Jun 2026)
 
@@ -667,7 +687,7 @@ where those keys finally activate.
 **So a per-recipe staged-recipes `conda-forge.yml` should usually carry only
 `conda_build_tool: rattler-build`** (for a v1 recipe) — plus, *deliberately and
 knowing they do nothing yet*, any keys you want **pre-seeded into the feedstock**
-(e.g. `provider: {osx_arm64: azure}` to enable Apple Silicon day-one,
+(e.g. `build_platform: {osx_arm64: osx_64}` to enable Apple Silicon day-one,
 `noarch_platforms`, `os_version`). Everything else is inert-and-forwarded or pure
 cargo-cult in the PR.
 
@@ -693,10 +713,10 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 | `conda_forge_output_validation: true` | `False` | **all types** (mandatory org override) | NO-OP (re-stamped at feedstock creation) | **MANDATORY — never delete** |
 | `github.branch_name` / `tooling_branch_name` | `main` | none type-specific | NO-OP (re-stamped) | REDUNDANT-DEFAULT (auto-managed) |
 | `build_platform.<arch>` | native (`x: x`) | **compiled + cross-arch** only · no-op on noarch / native-x86 | NO-OP (matrix is repo-fixed; forwarded) | LOAD-BEARING (the cross-compile map) |
-| `provider.<arch>: default` | x86 set; **other arches `None` (disabled)** | **compiled + cross-arch** (the *enable switch* for an otherwise-disabled arch; `osx_arm64` is default-on so needs only `build_platform`) · no-op on noarch | NO-OP (forwarded) | LOAD-BEARING |
+| `provider.<build platform>: default` | `linux_64` / `osx_64` / `win_64` set; **every other platform `None` (disabled)** | **compiled + cross-arch** (the *enable switch* for a native leg of a disabled platform; a cross leg needs only `build_platform`) · on noarch only beside `noarch_platforms` | NO-OP (forwarded) | LOAD-BEARING |
 | `test: native_and_emulated` | `None` | **compiled cross-arch w/ an emulated leg** (linux_aarch64/ppc64le QEMU tests) · **not** osx_arm64 (no x86→arm-mac emulator → tests skip regardless) · no-op on noarch | NO-OP (no emulated legs in PR) | LOAD-BEARING |
 | `noarch_platforms` | `[linux_64]` | **noarch only**, and only with platform-conditional run-deps (G12 escape hatch) · meaningless on any compiled type; waste on plain pure-python | NO-OP (recipe still runs all 3 fixed jobs) | LOAD-BEARING (G12) |
-| `os_version: {linux_64: alma9}` | none (`alma9` image) | **compiled-linux** needing glibc>2.17 · no-op on noarch | likely honored at build (auto-detected from `sysroot`; *unverified for the explicit key*) | LOAD-BEARING |
+| `os_version: {linux_64: alma8}` | none (conda-smithy's default image is `alma9`) | only a build that needs a particular **image**; the glibc floor is `c_stdlib_version`, not this key · no-op on noarch | likely honored at build (auto-detected from `sysroot`; *unverified for the explicit key*) | LOAD-BEARING |
 | `conda_build.error_overlinking: true` | `False` | **conda-build compiled** only · NO-OP on noarch · **NO-OP on rattler-build/v1** (verified: conda-smithy's `rattler_render` path doesn't thread the `conda_build:` block, and rattler-build reads overlinking from the recipe's `build.dynamic_linking` field — `pydantic-core` omits the key). On rattler-build, configure overlinking in `recipe.yaml`'s `build.dynamic_linking`, not here. | NO-OP | NO-OP on rattler-build; honored only on conda-build |
 | `workflow_settings.store_build_artifacts` | `[]` | convenience (any type); **`win_64` must be ABSENT** for build-time-HTTPS recipes (Rust/Go-modules/npm/cgo — G18) | **NO-OP** (pipeline publishes `conda_pkgs_*` regardless) | convenience-only; win-absent is load-bearing |
 | `bot.automerge: true` | `False` | POLICY — any type (CI-gated); risk scales with surface (compiled/cross/CUDA/multi-output > noarch:python) | INERT (no autotick on staged-recipes) | active POLICY |
@@ -705,8 +725,7 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 | `bot.run_deps_from_wheel: true` | `False` | **python-wheel w/ real `Requires-Dist`** (noarch:python, maturin) · NO-OP for non-python (no wheel) and ~no-op for dep-less extensions | INERT | active (wheel-only) |
 | `bot.version_updates.exclude` | `[]` | any feedstock skipping bad upstream tags | INERT | active |
 | `shellcheck.enabled: true` | `False` | **only recipes that ship a `build.sh`/`*.sh`** (compiled C/C++, **Go**, **R/CRAN**, Tauri/complex multi-output) · **pure NO-OP for every inline-`build.script` recipe** (noarch:python pip, maturin/PyO3, **modern Rust-CLI** + **modern npm ≥v8.11.0** — both inline) — *the single most cargo-culted key* | inert in PR (review-time lint needs a `*.sh`) | only does work if a `*.sh` exists |
-| `idle_timeout_minutes` | `None` | **circleci/travis legs only** · NO-OP on azure/github_actions | NO-OP | NO-OP unless circle/travis |
-| `azure.{free_disk_space,max_parallel,settings_*}` | varies | **large/compiled/GPU/multi-output** builds (disk, concurrency, swap) · no-op on small noarch · `azure.free_disk_space` is **deprecated → `workflow_settings.free_disk_space`** | NO-OP (repo-level pipelines) | LOAD-BEARING when resource-constrained |
+| `workflow_settings.{free_disk_space,pagefile_size}`, `azure.{max_parallel,settings_*}` | varies | **large/compiled/GPU/multi-output** builds (disk, concurrency, swap) · no-op on small noarch · `azure.free_disk_space` is **deprecated → `workflow_settings.free_disk_space`** | NO-OP (repo-level pipelines) | LOAD-BEARING when resource-constrained |
 
 ### Cargo-cult boilerplate to DELETE (most-confident first)
 
@@ -714,17 +733,17 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 2. **`shellcheck.enabled: true` on any inline-`build.script` recipe** — no `.sh` ⇒ pure no-op (maturin, noarch:python, modern Rust-CLI, modern npm ≥v8.11.0). It IS meaningful for **Go / compiled C/C++ / R/CRAN / Tauri** (they ship a `build.sh`).
 3. **`conda_build.error_overlinking: true` on any noarch** (no binaries) **or any rattler-build/v1 recipe** (wrong config namespace — likely ignored).
 4. **`noarch_platforms` on any compiled recipe** (it's not noarch) and on plain pure-python noarch with no platform branching (default `[linux_64]` is right).
-5. **`provider`/`build_platform`/`test: native_and_emulated` on any noarch recipe** (one artifact; no cross-arch; no emulated legs).
+5. **`provider`/`build_platform`/`test: native_and_emulated` on a noarch recipe that sets no `noarch_platforms`** (one `linux_64` leg; nothing for them to turn on).
 6. **`bot.run_deps_from_wheel: true`** on non-python (no wheel); **`bot.inspection: update`** on non-python (→ `hint`/`disabled`) and on maturin/compiled-python (→ `hint`, so the bot can't auto-rewrite hand-tuned host pins — amplified by `automerge`).
 7. **`github.branch_name`/`tooling_branch_name`** — redundant defaults (rerender re-stamps them; deleting is cosmetic churn — they earn nothing).
 
 ### Minimal-correct baselines by recipe type
 
-- **Rust+PyO3 / maturin** — `pydantic-core-feedstock` is the canonical minimal file: only `bot.automerge`, `build_platform` (3 arches), `conda_build_tool: rattler-build`, `conda_forge_output_validation`, `conda_install_tool: pixi`, `github.*`, `test: native_and_emulated` — and **no** `provider`, `shellcheck`, `store_build_artifacts`, `error_overlinking`, or `bot.inspection/check_solvable/run_deps_from_wheel`. It still builds aarch64+ppc64le+osx_arm64 because it rides conda-forge-pinning's `arch_rebuild` migration; a recipe **not** in that migration (e.g. `lyric-py`) needs the explicit `provider: {linux_aarch64: default}` opt-in to enable the otherwise-disabled arch.
+- **Rust+PyO3 / maturin** — `pydantic-core-feedstock` is the canonical minimal file: only `bot.automerge`, `build_platform` (3 arches), `conda_build_tool: rattler-build`, `conda_forge_output_validation`, `conda_install_tool: pixi`, `github.*`, `test: native_and_emulated` — and **no** `provider`, `shellcheck`, `store_build_artifacts`, `error_overlinking`, or `bot.inspection/check_solvable/run_deps_from_wheel`. It still builds aarch64+ppc64le+osx_arm64 because it rides conda-forge-pinning's `arch_rebuild` migration; a recipe **not** in that migration (e.g. `lyric-py`) needs an explicit opt-in: `build_platform: {linux_aarch64: linux_64}` (cross) or `provider: {linux_aarch64: default}` (native).
 - **noarch:python** — `conda_build_tool: rattler-build` + `conda_install_tool: pixi` + `conda_forge_output_validation: true` + the canonical `bot` block; add `noarch_platforms` **only** with platform-conditional run-deps; no `build_platform`/`provider`/`test`/`error_overlinking`/`shellcheck`.
-- **compiled C/C++ (single-arch)** — add `conda_build.error_overlinking: true` only on a **conda-build** (v0) feedstock; add `build_platform`+`provider` per arch when expanding; `os_version` only if glibc>2.17 is genuinely needed.
+- **compiled C/C++ (single-arch)** — add `conda_build.error_overlinking: true` only on a **conda-build** (v0) feedstock; add `build_platform` (cross) or `provider` (native) per arch when expanding; raise `c_stdlib_version` only if glibc>2.17 is genuinely needed (`os_version` picks the image, not the glibc floor).
 
-> **Verification flags (not bluffed):** (1) whether `error_overlinking` is honored under rattler-build — strong circumstantial evidence it is **not** (wrong namespace; pydantic-core omits it), but the rattler-build config-mapping code wasn't located. (2) Whether `os_version`/`channel_sources` in a *staged-recipes* per-recipe file are honored at build time — `build_all.py` ignores both, but `build_steps.sh`/docker-image selection wasn't traced; the skill treats `os_version: alma9` as a working staged-recipes opt-in, so it's likely read by the build path (not the matrix). (3) There is **no top-level `channels:` key** for adding *build* channels — extra build channels go in the recipe's `conda_build_config.yaml` `channel_sources`; `channels.targets`/`channel_priority` are real keys.
+> **Verification flags (not bluffed):** (1) whether `error_overlinking` is honored under rattler-build — strong circumstantial evidence it is **not** (wrong namespace; pydantic-core omits it), but the rattler-build config-mapping code wasn't located. (2) Whether `os_version`/`channel_sources` in a *staged-recipes* per-recipe file are honored at build time — `build_all.py` ignores both, but `build_steps.sh`/docker-image selection wasn't traced; the skill treats `os_version: alma9` as a working staged-recipes opt-in, so it's likely read by the build path (not the matrix). (3) There is **no top-level `channels:` key** — extra build channels go in the recipe's `conda_build_config.yaml` `channel_sources`, and `channel_targets` belongs there too; `channel_priority` is a real `conda-forge.yml` key.
 
 ## Recommended pre-seed defaults (CFE skill default)
 
@@ -755,11 +774,14 @@ Rust-CLI, compiled CRAN/CPAN/LuaRocks):
 build_platform:
   linux_aarch64: linux_64
   osx_arm64: osx_64
-provider:
-  linux_aarch64: azure
-  osx_arm64: azure
 test: native_and_emulated
 ```
+
+`build_platform` turns both legs on by itself, cross-built on `linux_64` and
+`osx_64`. `test: native_and_emulated` runs a leg's tests natively or under an
+emulator. There is no `provider:` block: conda-smithy reads `provider` by build
+platform, so a `provider.linux_aarch64` or `provider.osx_arm64` line beside this
+map changes nothing in the build matrix.
 
 **By recipe type:**
 

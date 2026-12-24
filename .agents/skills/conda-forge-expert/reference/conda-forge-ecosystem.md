@@ -15,8 +15,8 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 | [`conda/conda-build`](https://github.com/conda/conda-build) | Legacy Python-based build engine; still required for v0 `meta.yaml` feedstocks that haven't migrated to v1 | https://docs.conda.io/projects/conda-build/ |
 | [`mamba-org/mamba`](https://github.com/mamba-org/mamba) | Fast C++ conda solver; pixi and CI flows use `micromamba` for fast env setup | https://mamba.readthedocs.io/ |
 | [`prefix-dev/setup-pixi`](https://github.com/prefix-dev/setup-pixi) | GitHub Action that installs pixi in CI; standard for next-gen feedstock workflows | (README in repo) |
-| [`prefix-dev/pixi-build-backends`](https://github.com/prefix-dev/pixi-build-backends) | Collection of pixi build backends (`pixi-build-cmake`, `pixi-build-python`, `pixi-build-rust`, `pixi-build-rattler-build`) — the rattler-build crate referenced under Documentation is one entry in this repo | (README in repo) |
-| [`prefix-dev/pixi-pack`](https://github.com/prefix-dev/pixi-pack) | Bundle a pixi env into a portable archive; relevant for the air-gapped flow in `docs/enterprise-deployment.md` | (README in repo) |
+| [`prefix-dev/pixi` build backends](https://github.com/prefix-dev/pixi) | The pixi build backends live in `crates/pixi_build_*` of the pixi repo (cmake, python, rattler-build, rust, mojo, r, ros); the old `pixi-build-backends` repo is archived | (README in repo) |
+| [`Quantco/pixi-pack`](https://github.com/Quantco/pixi-pack) | Bundle a pixi env into a portable archive; relevant for the air-gapped flow in `docs/explanation/enterprise-deployment.md` | (README in repo) |
 
 ## Conda-Forge Submission Pipeline
 
@@ -24,7 +24,7 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 |------|------|
 | [`conda-forge/staged-recipes`](https://github.com/conda-forge/staged-recipes) | Entry point for new recipes. Holds them until they're merged and converted into a feedstock. Ships `pixi.toml` + `build-locally.py` so contributors can build with the same toolchain CI uses. [Docs](https://conda-forge.org/docs/maintainer/adding_pkgs/) |
 | [`conda-forge/conda-smithy`](https://github.com/conda-forge/conda-smithy) | Lints recipes (`conda-smithy recipe-lint`), rerenders feedstock CI configs, registers feedstocks with CI providers. Supports both `meta.yaml` and v1 `recipe.yaml`. [Docs](https://conda-forge.org/docs/maintainer/infrastructure/#conda-smithy) |
-| [`conda-forge/conda-forge-pinning-feedstock`](https://github.com/conda-forge/conda-forge-pinning-feedstock) | Source of truth for global pins (Python 3.10–3.14, NumPy 2, GCC 14, Clang 19, CUDA 12.9, OpenSSL 3.5, Boost 1.88, …). Both conda-build and rattler-build resolve these. [Docs](https://conda-forge.org/docs/maintainer/pinning_deps/) |
+| [`conda-forge/conda-forge-pinning-feedstock`](https://github.com/conda-forge/conda-forge-pinning-feedstock) | Source of truth for global pins (Python, NumPy, compilers, CUDA, OpenSSL, Boost, …): read the values there. Both conda-build and rattler-build resolve these. [Docs](https://conda-forge.org/docs/maintainer/pinning_deps/) |
 | [`conda-forge/conda-forge.github.io`](https://github.com/conda-forge/conda-forge.github.io) | Source for the conda-forge documentation site itself |
 | [`conda-forge/cdt-builds`](https://github.com/conda-forge/cdt-builds) | Core Dependency Tree (CDT) recipes for Linux system libraries (X11, glibc, mesa-libGL); cited as build-only deps in feedstocks linking against system packages |
 | [`conda-forge/conda-forge-ci-setup-feedstock`](https://github.com/conda-forge/conda-forge-ci-setup-feedstock) | Helper conda package installed in build envs that configures channels, fetches pinning, and sets CI-specific paths |
@@ -34,10 +34,10 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 | Repo | Role |
 |------|------|
 | [`conda-forge/admin-requests`](https://github.com/conda-forge/admin-requests) | Cron jobs and admin scripts that turn merged staged-recipes PRs into standalone feedstock repos and handle ad-hoc admin tasks (mark-broken, transfer ownership, etc.) |
-| [`regro/cf-scripts`](https://github.com/regro/cf-scripts) | Codebase for the **autotick bot** (`regro-cf-autotick-bot`) — monitors upstream releases, opens version-bump PRs against feedstocks |
+| [`conda-forge/conda-forge-bot`](https://github.com/conda-forge/conda-forge-bot) | Codebase for the **autotick bot** (`regro-cf-autotick-bot`) — monitors upstream releases, opens version-bump PRs against feedstocks |
 | [`conda-forge/conda-forge-bot-data-node_attrs`](https://github.com/conda-forge/conda-forge-bot-data-node_attrs) (and `-pr_info`, `-version_pr_info`, `-pr_json`) | Dependency graph the autotick bot uses to plan migrations across the ecosystem. Formerly `regro/cf-graph-countyfair`, which now redirects to `conda-forge/conda-forge-bot-data` (no graph inside; G123) |
 | [`conda-forge/conda-forge-metadata`](https://github.com/conda-forge/conda-forge-metadata) | Python package providing API access to conda-forge metadata (PyPI↔conda mappings, feedstock metadata) — used by bots and the local `mapping_manager.py` |
-| [`conda-forge/webservices`](https://github.com/conda-forge/webservices) | Backend that handles `@conda-forge-admin` PR commands (rerender, restart ci, lint, add user, …) and Heroku-hosted automation |
+| [`conda-forge/conda-forge-webservices`](https://github.com/conda-forge/conda-forge-webservices) | Backend that handles `@conda-forge-admin` PR commands (rerender, restart ci, lint, add user, …) and Heroku-hosted automation |
 | [`conda-forge/feedstock-tokens`](https://github.com/conda-forge/feedstock-tokens) | Manages per-feedstock CI upload tokens |
 | [`conda-forge/feedstock-outputs`](https://github.com/conda-forge/feedstock-outputs) | Registry mapping each feedstock to the package outputs it publishes; prevents two feedstocks from claiming the same output name |
 | [`conda-forge/conda-forge-repodata-patches-feedstock`](https://github.com/conda-forge/conda-forge-repodata-patches-feedstock) | Post-publish fix mechanism — yanks, dep-pin tweaks, and metadata corrections applied to published packages without rebuilding |
@@ -66,10 +66,10 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 | [CFEPs](https://github.com/conda-forge/cfep) | Conda-Forge Enhancement Proposals — accepted policy decisions (e.g., CFEP-25 `python_min`, CFEP-26 naming) |
 | [Recipe Format Schema](https://github.com/prefix-dev/recipe-format) | JSON schema for `recipe.yaml` — referenced via `# yaml-language-server: $schema=...` at the top of v1 recipes |
 | [Publishing to conda-forge (Rattler-Build docs)](https://rattler-build.prefix.dev/latest/publishing/) | End-to-end publishing walkthrough using the Rust toolchain |
-| [pixi-build-rattler-build](https://github.com/prefix-dev/pixi-build-backends/tree/main/crates/pixi-build-rattler-build) | Configure pixi to call rattler-build as a build backend in `pixi.toml` |
+| [pixi-build-rattler-build](https://github.com/prefix-dev/pixi/tree/main/crates/pixi_build_rattler_build) | Configure pixi to call rattler-build as a build backend in `pixi.toml` |
 | [conda-forge Blog](https://conda-forge.org/blog/) | Long-form posts (deep-dives, retrospectives); distinct from News (terse announcements) |
 | [conda-forge User Docs](https://conda-forge.org/docs/user/) | End-user channel docs (install, configure); distinct from Maintainer Docs |
-| [conda-forge Governance](https://conda-forge.org/docs/orga/) | Org structure, decision-making, code of conduct, CFEP process |
+| [conda-forge Governance](https://conda-forge.org/community/governance/) | Org structure, decision-making, code of conduct, CFEP process |
 | [conda-forge/by-the-numbers](https://github.com/conda-forge/by-the-numbers) | Source for the conda-forge ecosystem-level statistics dashboard (package counts, build times, contributor data) |
 
 ## Community Roles & Personas
@@ -80,7 +80,7 @@ The conda-forge + prefix-dev ecosystem is governed by specialized sub-teams and 
 |---|---|---|---|
 | [Admin (Core Team)](https://conda-forge.org/community/governance/) | Organization | Governance, security, long-term project health | GitHub Org & Zulip |
 | [Security & Systems Sub-team](https://conda-forge.org/community/subteams/) | Infrastructure | Manage bot credentials, API keys, secure system access | GitHub Secrets & API keys |
-| [Bot Sub-team](https://conda-forge.org/community/subteams/) | Automation | Maintain the autotick bot; drive mass migrations | `regro/cf-scripts` |
+| [Bot Sub-team](https://conda-forge.org/community/subteams/) | Automation | Maintain the autotick bot; drive mass migrations | `conda-forge/conda-forge-bot` |
 | [Staged-Recipes Team](https://conda-forge.org/community/subteams/) | Gatekeeping | Review and approve new package submissions | `conda-forge/staged-recipes` |
 | [Prefix.dev Team (Pixi)](https://github.com/prefix-dev/pixi) | Main Development | Build high-performance pixi/rattler tooling | `prefix-dev/pixi`, `prefix-dev/rattler-build` |
 | [Documentation Sub-team](https://conda-forge.org/community/subteams/) | Knowledge | Keep docs accurate; expand onboarding | `conda-forge/conda-forge.github.io` |

@@ -13,13 +13,210 @@
 
 Recipe v1 spec. Consumed by `rattler-build` and the conda-forge v1 recipe pipeline.
 
-## Top-level keys (0)
+One default in the schema is wrong: it gives `error` for `overlinking_behavior`; rattler-build's own default is `ignore`.
+
+## Top-level keys (12)
+
+| Key | Type | Default |
+|---|---|---|
+| [`$schema`](#$schema) | `string` \| `null` | `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"` |
+| [`about`](#about) | `About` \| `null` | `null` |
+| [`build`](#build) | `Build` \| `null` | `null` |
+| [`context`](#context) | object \| `null` | `null` |
+| [`extra`](#extra) | object \| `null` | `null` |
+| [`outputs`](#outputs) | `Output` \| `StagingOutput` \| `IfStatement` \| array of `Output` \| `StagingOutput` \| `IfStatement` | — |
+| [`package`](#package) | `SimplePackage` | — |
+| [`recipe`](#recipe) | `ComplexPackage` \| `null` | `null` |
+| [`requirements`](#requirements) | `Requirements` \| `null` | `null` |
+| [`schema_version`](#schema-version) | `integer` | `1` |
+| [`source`](#source) | `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| array of `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| `null` | `null` |
+| [`tests`](#tests) | `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| array of `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| `null` | `null` |
 
 ---
 
 ## Detail per top-level key
 
-## Schema definitions / `$defs` (51)
+### `$schema`
+
+- **Type**: `string` \| `null`
+- **Default**: `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"`
+- **Description**: An identifier for the schema used to validate this recipe
+
+---
+
+### `about`
+
+- **Type**: `About` \| `null`
+- **Default**: `null`
+- **Description**: A human readable description of the package information
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `description` | `string` \| `null` | `null` | Extended description of the package. |
+| `documentation` | `string` \| `null` | `null` | Url that points to where the documentation is hosted. |
+| `homepage` | `string` \| `null` | `null` | Url of the homepage of the package. |
+| `license` | `string` \| `null` | `null` | An license in SPDX format. |
+| `license_family` | `string` \| `null` | `null` | The license family (deprecated, but still used in some recipes). |
+| `license_file` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Paths to the license files of this package. |
+| `repository` | `string` \| `null` | `null` | Url that points to where the source code is hosted e.g. (github.com) |
+| `summary` | `string` \| `null` | `null` | A short description of the package. |
+
+---
+
+### `build`
+
+- **Type**: `Build` \| `null`
+- **Default**: `null`
+- **Description**: Describes how the package should be build.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `always_copy_files` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` \| array of `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `[]` | Do not soft- or hard-link these files but instead always copy them into the environment |
+| `always_include_files` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | `[]` | Files to be included even if they are present in the PREFIX before building. |
+| `dynamic_linking` | `DynamicLinking` \| `null` | `null` | Configuration to post-process dynamically linked libraries and executables |
+| `files` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the package. |
+| `flags` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Package variant flags (repodata v3, beta). Written into the `flags` array of `index.json`. |
+| `merge_build_and_host_envs` | `boolean` \| `string` \| `null` | `false` | Merge the build and host environments (used in many R packages on Windows) |
+| `noarch` | enum: `"generic"`, `"python"` \| `null` | `null` | Can be either 'generic' or 'python'. A noarch 'python' package compiles .pyc files upon installation. |
+| `number` | `integer` \| `string` \| `null` | `0` | Build number to version current build in addition to package version |
+| `post_process` | `PostProcess` \| `IfStatement` \| array of `PostProcess` \| `IfStatement` | `[]` | Post-processing operations using regex replacements on files. |
+| `prefix_detection` | `PrefixDetection` \| `null` | `null` | Options that influence how the prefix replacement is done. |
+| `python` | `Python` \| `null` | `null` | Python specific build configuration |
+| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | The script to execute to invoke the build. If the string is a single line and ends with `.sh` or `.bat`, then we interpret it as a file. Mutually exclusive with `steps`. |
+| `skip` | `string` \| `boolean` \| array of `string` \| `boolean` \| `null` | `null` | List of conditions under which to skip the build of the package. If any of these condition returns true the build is skipped. |
+| `steps` | array of `Step` \| `null` | `null` | Explicit build steps (experimental, alternative to `script`). Each step runs in its own scope. Mutually exclusive with `script`; an empty list disables default `build.sh`/`build.bat` discovery. |
+| `string` | `string` \| `null` | `null` | The build string to identify build variant. This is usually omitted (can use `${{ hash }}`) variable here) |
+| `variant` | `Variant` \| `null` | `null` | Options that influence how the different variants are computed. |
+
+---
+
+### `context`
+
+- **Type**: object \| `null`
+- **Default**: `null`
+- **Description**: Defines arbitrary key-value pairs for Jinja interpolation
+
+---
+
+### `extra`
+
+- **Type**: object \| `null`
+- **Default**: `null`
+- **Description**: An set of arbitrary values that are included in the package manifest
+
+---
+
+### `outputs`
+
+- **Type**: `Output` \| `StagingOutput` \| `IfStatement` \| array of `Output` \| `StagingOutput` \| `IfStatement`
+- **Description**: A list of outputs that are generated for this recipe.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `about` | `About` \| `null` | `null` | A human readable description of the package information. The values here are merged with the top level `about` field. |
+| `build` | `Build` \| `null` | `null` | Describes how the package should be build. |
+| `inherit` | `string` \| `CacheInherit` \| `null` | `null` | Name of the staging cache to inherit from, or an object with `from` and `run_exports` options. |
+| `package` | `ComplexPackage` \| `null` | `null` | The package name and version, this overwrites any top-level fields. |
+| `requirements` | `Requirements` \| `null` | `null` | The package dependencies |
+| `source` | `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement` \| array of `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement` \| `null` | `null` | The source items to be downloaded and used for the build. |
+| `tests` | array of `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement_Union_ScriptTestElement__PythonTestElement__PerlTestElement__RTestElement__RubyTestElement__DownstreamTestElement__PackageContentTest__` \| array of `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement_Union_ScriptTestElement__PythonTestElement__PerlTestElement__RTestElement__RubyTestElement__DownstreamTestElement__PackageContentTest__` \| `null` | `null` | Tests to run after packaging |
+
+---
+
+### `package`
+
+- **Type**: `SimplePackage`
+- **Description**: The package name and version.
+
+---
+
+### `recipe`
+
+- **Type**: `ComplexPackage` \| `null`
+- **Default**: `null`
+- **Description**: The package version.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` \| `null` | `null` | The recipe name, this is only used to identify the name of the recipe. |
+| `version` | `string` \| `null` | `null` | The version of each output, this can be overwritten per output |
+
+---
+
+### `requirements`
+
+- **Type**: `Requirements` \| `null`
+- **Default**: `null`
+- **Description**: The package dependencies
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `build` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies to install on the build platform architecture. Compilers, CMake, everything that needs to execute at build time. |
+| `extras` | object \| `null` | `null` | Optional dependency groups (CEP 44). Maps a group name to additional dependencies that are only installed when the group is selected via the `extras` MatchSpec keyword (e.g. `mypkg[extras=[group-name]]`). |
+| `host` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies to install on the host platform architecture. All the packages that your build links against. |
+| `ignore_run_exports` | `IgnoreRunExports` \| `null` | `null` | Ignore run-exports by name or from certain packages |
+| `run` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies that should be installed alongside this package. Dependencies in the `host` section with `run_exports` are also automatically added here. |
+| `run_constraints` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | constraints optional dependencies at runtime. |
+| `run_exports` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `RunExports` | `null` | The run exports of this package |
+
+---
+
+### `schema_version`
+
+- **Type**: `integer`
+- **Default**: `1`
+- **Description**: The version of the YAML schema for a recipe. If the version is omitted it is assumed to be 1.
+
+---
+
+### `source`
+
+- **Type**: `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| array of `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| `null`
+- **Default**: `null`
+- **Description**: The source items to be downloaded and used for the build.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `attestations` | `AttestationConfig` \| array of `AttestationConfig` \| `null` | `null` | Sigstore attestations to verify for the downloaded source. Either one attestation or a list of attestations that must all verify. |
+| `file_name` | `string` \| `null` | `null` | A file name to rename the downloaded file to (does not apply to archives). |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
+| `md5` | `string` \| `null` | `null` | The MD5 hash of the source archive |
+| `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
+| `sha256` | `string` \| `null` | `null` | The SHA256 hash of the source archive |
+| `target_directory` | `string` \| `null` | `null` | The location in the working directory to place the source |
+| `url` | `string` \| array of `string` | — | Url pointing to the source tar.gz\|zip\|tar.bz2\|... (this can be a list of mirrors that point to the same file) |
+
+---
+
+### `tests`
+
+- **Type**: `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| array of `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| `null`
+- **Default**: `null`
+- **Description**: Tests to run after packaging
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `files` | `TestElementFiles` \| `null` | `null` | Additional files to include for the test. |
+| `requirements` | `TestElementRequires` \| `null` | `null` | Additional dependencies to install before running the test. |
+| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` | `null` | A script to run to perform the test. |
+
+---
+
+## Schema definitions / `$defs` (52)
 
 Named definitions referenced by `$ref` from keys above.
 
@@ -37,7 +234,6 @@ Named definitions referenced by `$ref` from keys above.
 | `license` | `string` \| `null` | `null` | An license in SPDX format. |
 | `license_family` | `string` \| `null` | `null` | The license family (deprecated, but still used in some recipes). |
 | `license_file` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Paths to the license files of this package. |
-| `prelink_message` | `string` \| `null` | `null` | — |
 | `repository` | `string` \| `null` | `null` | Url that points to where the source code is hosted e.g. (github.com) |
 | `summary` | `string` \| `null` | `null` | A short description of the package. |
 
@@ -49,8 +245,8 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `bundle_url` | `string` \| `null` | `null` | URL to download the attestation bundle from (e.g., .sigstore.json file). Auto-derived for PyPI sources if not specified. |
-| `publishers` | array of `string` | `[]` | Publisher identities to verify (e.g., 'github:owner/repo'). All specified publishers must match. |
+| `bundle_url` | `string` \| `null` | `null` | URL to download the attestation bundle from (e.g. a `.sigstore.json` file). Discovered automatically for PyPI sources and GitHub release assets if not specified. |
+| `publishers` | array of `string` \| `DetailedPublisher` | `[]` | Publisher identities to verify, either as a string (`github:owner/repo`, `github:owner(id)/repo(id)@refs/tags/v1.0`) or as a mapping. All specified publishers must match. |
 
 ### `BaseGitSource`
 
@@ -62,6 +258,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `depth` | `integer` \| `null` | `null` | A value to use when shallow cloning the repository. |
 | `expected_commit` | `string` \| `null` | `null` | An expected commit hash to verify after checkout. |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `git` | `string` | — | The url that points to the git repository. |
 | `lfs` | `boolean` | `false` | Should we LFS files be checked out as well |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
@@ -80,28 +277,18 @@ Named definitions referenced by `$ref` from keys above.
 | `always_include_files` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | `[]` | Files to be included even if they are present in the PREFIX before building. |
 | `dynamic_linking` | `DynamicLinking` \| `null` | `null` | Configuration to post-process dynamically linked libraries and executables |
 | `files` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the package. |
+| `flags` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Package variant flags (repodata v3, beta). Written into the `flags` array of `index.json`. |
 | `merge_build_and_host_envs` | `boolean` \| `string` \| `null` | `false` | Merge the build and host environments (used in many R packages on Windows) |
 | `noarch` | enum: `"generic"`, `"python"` \| `null` | `null` | Can be either 'generic' or 'python'. A noarch 'python' package compiles .pyc files upon installation. |
 | `number` | `integer` \| `string` \| `null` | `0` | Build number to version current build in addition to package version |
 | `post_process` | `PostProcess` \| `IfStatement` \| array of `PostProcess` \| `IfStatement` | `[]` | Post-processing operations using regex replacements on files. |
 | `prefix_detection` | `PrefixDetection` \| `null` | `null` | Options that influence how the prefix replacement is done. |
 | `python` | `Python` \| `null` | `null` | Python specific build configuration |
-| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | The script to execute to invoke the build. If the string is a single line and ends with `.sh` or `.bat`, then we interpret it as a file. |
+| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | The script to execute to invoke the build. If the string is a single line and ends with `.sh` or `.bat`, then we interpret it as a file. Mutually exclusive with `steps`. |
 | `skip` | `string` \| `boolean` \| array of `string` \| `boolean` \| `null` | `null` | List of conditions under which to skip the build of the package. If any of these condition returns true the build is skipped. |
+| `steps` | array of `Step` \| `null` | `null` | Explicit build steps (experimental, alternative to `script`). Each step runs in its own scope. Mutually exclusive with `script`; an empty list disables default `build.sh`/`build.bat` discovery. |
 | `string` | `string` \| `null` | `null` | The build string to identify build variant. This is usually omitted (can use `${{ hash }}`) variable here) |
 | `variant` | `Variant` \| `null` | `null` | Options that influence how the different variants are computed. |
-
-### `Cache`
-
-- **Type**: object (see nested keys)
-
-**Nested keys:**
-
-| Key | Type | Default | Description |
-|---|---|---|---|
-| `build` | `Build` \| `null` | `null` | Describes how the package should be build. |
-| `requirements` | `Requirements` \| `null` | `null` | The dependencies needed at cache-build time. |
-| `source` | `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement` \| array of `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement` \| `null` | `null` | The source items to be downloaded and used for the cache build and subsequent outputs. |
 
 ### `CacheInherit`
 
@@ -122,7 +309,7 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `name` | `string` \| `null` | — | The recipe name, this is only used to identify the name of the recipe. |
+| `name` | `string` \| `null` | `null` | The recipe name, this is only used to identify the name of the recipe. |
 | `version` | `string` \| `null` | `null` | The version of each output, this can be overwritten per output |
 
 ### `ComplexRecipe`
@@ -133,9 +320,9 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
+| `$schema` | `string` \| `null` | `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"` | An identifier for the schema used to validate this recipe |
 | `about` | `About` \| `null` | `null` | A human readable description of the package information |
 | `build` | `Build` \| `null` | `null` | Describes how the package should be build. |
-| `cache` | `Cache` \| `null` | `null` | ⚠️ The cache build that can be used as a common build step for all output. |
 | `context` | object \| `null` | `null` | Defines arbitrary key-value pairs for Jinja interpolation |
 | `extra` | object \| `null` | `null` | An set of arbitrary values that are included in the package manifest |
 | `outputs` | `Output` \| `StagingOutput` \| `IfStatement` \| array of `Output` \| `StagingOutput` \| `IfStatement` | — | A list of outputs that are generated for this recipe. |
@@ -152,11 +339,26 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `content` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | — | A string or list of strings that is the scripts contents |
+| `content` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | A string or list of strings that is the scripts contents. If omitted, the default `build.sh`/`build.bat` is used. |
 | `cwd` | `string` \| `null` | `null` | The working directory to use when executing the script. |
 | `env` | mapping str → `string` | `{}` | the script environment. You can use Jinja to pass through environments variables with the `env` object (e.g. `${{ env.get("MYVAR") }}`) |
 | `interpreter` | `string` \| `null` | `null` | The interpreter to use for the script. Defaults to `bash` on unix and `cmd.exe` on Windows. |
 | `secrets` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | `[]` | Secrets that are set as environment variables but never shown in the logs or the environment. |
+
+### `DetailedPublisher`
+
+- **Type**: object (see nested keys)
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `environment` | `string` \| `null` | `null` | Deployment environment the signing workflow ran in (e.g. `release`). |
+| `github` | `string` \| `null` | `null` | `owner/repo` on GitHub. Exactly one of `github` or `gitlab` must be set. |
+| `gitlab` | `string` \| `null` | `null` | `owner/repo` on GitLab. Exactly one of `github` or `gitlab` must be set. |
+| `owner_id` | `integer` \| `string` \| `null` | `null` | Immutable numeric ID of the repository owner (user or organization). |
+| `ref` | `string` \| `null` | `null` | Git ref the signing workflow must have run on (e.g. `refs/tags/v1.0`). |
+| `repository_id` | `integer` \| `string` \| `null` | `null` | Immutable numeric ID of the repository. |
 
 ### `DownstreamTestElement`
 
@@ -230,6 +432,7 @@ Named definitions referenced by `$ref` from keys above.
 | `branch` | `string` | — | Branch to check out |
 | `depth` | `integer` \| `null` | `null` | A value to use when shallow cloning the repository. |
 | `expected_commit` | `string` \| `null` | `null` | An expected commit hash to verify after checkout. |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `git` | `string` | — | The url that points to the git repository. |
 | `lfs` | `boolean` | `false` | Should we LFS files be checked out as well |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
@@ -246,6 +449,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `depth` | `integer` \| `null` | `null` | A value to use when shallow cloning the repository. |
 | `expected_commit` | `string` \| `null` | `null` | An expected commit hash to verify after checkout. |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `git` | `string` | — | The url that points to the git repository. |
 | `lfs` | `boolean` | `false` | Should we LFS files be checked out as well |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
@@ -263,6 +467,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `depth` | `integer` \| `null` | `null` | A value to use when shallow cloning the repository. |
 | `expected_commit` | `string` \| `null` | `null` | An expected commit hash to verify after checkout. |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `git` | `string` | — | The url that points to the git repository. |
 | `lfs` | `boolean` | `false` | Should we LFS files be checked out as well |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
@@ -349,7 +554,7 @@ Named definitions referenced by `$ref` from keys above.
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `file_name` | `string` \| `null` | `null` | A file name to rename the file to (does not apply to archives). |
-| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the package. |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `md5` | `string` \| `null` | `null` | The MD5 hash of the source archive |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
 | `path` | `string` | — | A path on the local machine that contains the source. |
@@ -451,7 +656,6 @@ Named definitions referenced by `$ref` from keys above.
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `entry_points` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | `[]` | — |
-| `preserve_egg_dir` | `boolean` \| `string` | `false` | — |
 | `site_packages_path` | `string` \| `null` | `null` | The path to the site-packages folder. This is advertised by Python to install noarch packages in the correct location. Only valid for a Python package. |
 | `skip_pyc_compilation` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` \| array of `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `[]` | Skip compiling pyc for some files |
 | `use_python_app_entrypoint` | `boolean` \| `string` | `false` | Specifies if python.app should be used as the entrypoint on macOS. (macOS only) |
@@ -477,7 +681,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `imports` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | `null` | A list of Python imports to check after having installed the built package. |
 | `pip_check` | `boolean` | `true` | Whether or not to run `pip check` during the Python tests. |
-| `python_version` | `string` \| array of `string` \| `null` | `null` | Python version(s) to test against. If not specified, the default python version is used. |
+| `python_version` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Python version(s) to test against. If not specified, the default python version is used. |
 
 ### `RTestElement`
 
@@ -508,6 +712,7 @@ Named definitions referenced by `$ref` from keys above.
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `build` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies to install on the build platform architecture. Compilers, CMake, everything that needs to execute at build time. |
+| `extras` | object \| `null` | `null` | Optional dependency groups (CEP 44). Maps a group name to additional dependencies that are only installed when the group is selected via the `extras` MatchSpec keyword (e.g. `mypkg[extras=[group-name]]`). |
 | `host` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies to install on the host platform architecture. All the packages that your build links against. |
 | `ignore_run_exports` | `IgnoreRunExports` \| `null` | `null` | Ignore run-exports by name or from certain packages |
 | `run` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies that should be installed alongside this package. Dependencies in the `host` section with `run_exports` are also automatically added here. |
@@ -579,6 +784,7 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
+| `$schema` | `string` \| `null` | `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"` | An identifier for the schema used to validate this recipe |
 | `about` | `About` \| `null` | `null` | A human readable description of the package information |
 | `build` | `Build` \| `null` | `null` | Describes how the package should be build. |
 | `context` | object \| `null` | `null` | Defines arbitrary key-value pairs for Jinja interpolation |
@@ -597,7 +803,8 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | The script to execute to invoke the staging build. |
+| `script` | `string` \| `FileScript` \| `ContentScript` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | The script to execute to invoke the staging build. Mutually exclusive with `steps`. |
+| `steps` | array of `Step` \| `null` | `null` | Explicit build steps for the staging build (experimental). Mutually exclusive with `script`. |
 
 ### `StagingMeta`
 
@@ -634,6 +841,20 @@ Named definitions referenced by `$ref` from keys above.
 | `host` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `null` | `null` | Dependencies to install on the host platform architecture for the staging build. |
 | `ignore_run_exports` | `IgnoreRunExports` \| `null` | `null` | Ignore run-exports by name or from certain packages |
 
+### `Step`
+
+- **Type**: object (see nested keys)
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `cwd` | `string` \| `null` | `null` | Working directory for this step. Relative paths are resolved against the host prefix. |
+| `env` | mapping str → `string` | `{}` | Environment variables scoped to this step. |
+| `if` | `string` \| `null` | `null` | Selector expression that decides whether this step runs (e.g. `unix` or `target_platform == "linux-64"`). Do not wrap it in `${{ }}`. |
+| `interpreter` | `string` \| `null` | `null` | The interpreter to use for this step. |
+| `run` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` | — | The command, multiline string, or list of commands to run. |
+
 ### `TestElementFiles`
 
 - **Type**: object (see nested keys)
@@ -664,8 +885,9 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `attestation` | `AttestationConfig` \| `null` | `null` | Optional attestation verification configuration. |
+| `attestations` | `AttestationConfig` \| array of `AttestationConfig` \| `null` | `null` | Sigstore attestations to verify for the downloaded source. Either one attestation or a list of attestations that must all verify. |
 | `file_name` | `string` \| `null` | `null` | A file name to rename the downloaded file to (does not apply to archives). |
+| `filter` | `string` \| `IfStatement` \| array of `string` \| `IfStatement` \| `GlobDict` | `null` | Glob patterns to include or exclude files from the extracted source. |
 | `md5` | `string` \| `null` | `null` | The MD5 hash of the source archive |
 | `patches` | `string` \| array of `string` \| `IfStatement_Annotated_str__StringConstraints__` | `[]` | A list of patches to apply after fetching the source |
 | `sha256` | `string` \| `null` | `null` | The SHA256 hash of the source archive |

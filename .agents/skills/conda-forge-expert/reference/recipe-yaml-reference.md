@@ -57,10 +57,9 @@ Define variables for use throughout the recipe.
 context:
   name: my-package
   version: "1.2.3"
-  python_min: "3.10"
 
-  # Computed values
-  major_minor: ${{ version.split('.')[0:2] | join('.') }}
+  # Computed values (no `python_min` here: conda-forge-pinning supplies it)
+  major_minor: ${{ (version | split('.'))[0:2] | join('.') }}
 
   # Platform-specific
   lib_ext: ${{ ".dylib" if osx else ".so" if linux else ".dll" }}
@@ -151,8 +150,31 @@ source:
     - 0001-add-feature.patch
 
   # File operations
-  file_name: custom-name.tar.gz    # Rename downloaded file
+  file_name: custom-name.tar.gz    # saved under this name and NOT extracted; omit to keep extraction
+  filter:                          # copy only matching files (url, git and path sources)
+    include:
+      - src/**
+
+  # Sigstore verification of a URL source (the old key `attestation` is an error)
+  attestations:
+    publishers:
+      - github:org/repo
 ```
+
+Git sources also take:
+
+```yaml
+source:
+  git: https://github.com/org/repo.git
+  tag: v${{ version }}
+  expected_commit: 0123456789012345678901234567890123456789
+  lfs: true                        # default false
+  submodules: false                # default true
+```
+
+rattler-build's recipe docs say `expected_commit` needs `--experimental`.
+`patches` and `license_file` may use `${{ SRC_DIR }}`, `${{ RECIPE_DIR }}` and
+`${{ BUILD_DIR }}`.
 
 ### Checksum Types
 
@@ -161,9 +183,8 @@ source:
   url: https://example.com/source.tar.gz
   sha256: abc123...                # Preferred
   # OR
-  sha1: abc123...
-  # OR
   md5: abc123...                   # Least preferred
+  # `sha1` is not a recipe.yaml key: rattler-build refuses it
 ```
 
 ## Build Section
@@ -199,7 +220,7 @@ build:
 
 ### Skip Conditions
 
-The conda-forge build matrix is `3.10, 3.11, 3.12, 3.13, 3.14` (3.9 dropped Aug 2025), so any `py < 310` skip would be a no-op. Use `match(python, "<X.Y")` for higher floors.
+The conda-forge build matrix starts at the pinning's `python_min`, so a skip below it is a no-op. Use `match(python, "<X.Y")` for higher floors.
 
 > ⚠ **`py < N` is meta.yaml (v0) syntax — silently ignored by rattler-build in v1 recipe.yaml.** rattler-build does not auto-inject a `py` integer variable from the `python` variant string in staged-recipes/local builds, so `py < 311` evaluates against an undefined symbol and never fires. Verified empirically in cocoindex PR #33231 (May 2026). Always use `match(python, ...)` in v1.
 
@@ -207,7 +228,7 @@ The conda-forge build matrix is `3.10, 3.11, 3.12, 3.13, 3.14` (3.9 dropped Aug 
 build:
   skip:
     - win                          # Skip on Windows
-    - match(python, "<3.11")       # Upstream requires Python >= 3.11 (e.g. uses tomllib)
+    - match(python, "<3.12")       # Upstream requires Python >= 3.12 (e.g. uses itertools.batched)
     - linux and aarch64            # Skip Linux ARM64
 ```
 
@@ -215,7 +236,7 @@ build:
 
 ```yaml
 build:
-  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ number }}
+  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ build_number }}
 ```
 
 ### Python Entry Points
@@ -265,8 +286,39 @@ build:
       - "*/libcuda.so*"            # CUDA libraries
       - "*/nvcuda.dll"             # Windows CUDA
 
-    overlinking_behavior: error    # error, warn, ignore
+    overlinking_behavior: error    # "ignore" (default) or "error"; v0 build.error_overlinking: true maps here
     overdepending_behavior: ignore
+```
+
+### Packaging Controls
+
+```yaml
+build:
+  files: []                          # package nothing
+  always_copy_files:                 # copy, do not hard-link, on install
+    - share/pkg/copy/**
+  always_include_files:              # package even if already in the host prefix
+    - share/pkg/keep/**
+  merge_build_and_host_envs: true    # one prefix for build and host
+  prefix_detection:
+    ignore:                          # leave the build prefix in these files
+      - share/pkg/data/**
+  post_process:                      # regex rewrite of packaged files
+    - files:
+        - lib/*.pc
+      regex: "/opt/build"
+      replacement: "$${PREFIX}"
+```
+
+The build script can name an interpreter and take masked variables:
+
+```yaml
+build:
+  script:
+    interpreter: nu                  # put nushell in requirements.build
+    content: echo hi
+    secrets:
+      - MY_TOKEN                     # must be set in the environment running rattler-build
 ```
 
 ### Run Exports
@@ -320,8 +372,8 @@ requirements:
     - python
     - numpy
 
-  run_constrained:
-    # Optional constraints
+  run_constraints:
+    # Optional constraints (meta.yaml calls this run_constrained)
     - scipy >=1.0
 ```
 
@@ -356,11 +408,15 @@ requirements:
 requirements:
   host:
     - ${{ pin_subpackage("libfoo", exact=true) }}
-    - ${{ pin_compatible("numpy", upper_bound="x.x") }}
+    - plotly
 
   run:
     - ${{ pin_subpackage("libfoo", upper_bound="x.x.x") }}
+    - ${{ pin_compatible("plotly", upper_bound="x.x") }}
 ```
+
+`pin_compatible` belongs in `run` and pins to the version resolved in `host`. Do
+not use it on `numpy`: `numpy` in `host` already exports the runtime range.
 
 ### Run Exports (in requirements)
 
@@ -399,7 +455,9 @@ tests:
         - mypackage
         - mypackage.submodule
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:              # noarch: python must test both (lint R1-004)
+        - ${{ python_min }}.*
+        - "*"
 ```
 
 ### Script Test
@@ -437,14 +495,44 @@ tests:
 
 The keys are `files`, `lib`, `include`, `bin`, `site_packages` and `strict`. A file
 elsewhere in the package goes under `files` with its path from the prefix
-(`share/mypackage/mypackage.jar`).
-
-### Downstream Test
+(`share/mypackage/mypackage.jar`). `files` also takes `exists:` and `not_exists:`
+lists:
 
 ```yaml
 tests:
-  - downstream:
-      - dependent-package
+  - package_contents:
+      files:
+        exists:
+          - share/mypackage/data.json
+        not_exists:
+          - share/mypackage/scratch
+```
+
+### Perl, R and Ruby Tests
+
+```yaml
+tests:
+  - perl:
+      uses:
+        - Module::Name
+  - r:
+      libraries:
+        - pkg
+  - ruby:
+      requires:
+        - gem
+```
+
+A script test can ship files from the recipe folder with `files: {recipe: [...]}`,
+beside `files: {source: [...]}`.
+
+### Downstream Test
+
+One entry per downstream package:
+
+```yaml
+tests:
+  - downstream: dependent-package
 ```
 
 ### Multiple Tests
@@ -566,15 +654,14 @@ about:
   documentation: https://mypackage.readthedocs.io
   repository: https://github.com/org/mypackage
 
-  prelink_message: Shown to the user at prelink time   # rarely used
 ```
 
-> **Complete field set.** The 9 fields above are the *entire* `about:` schema for
+> **Complete field set.** The 8 fields above are the *entire* `about:` schema for
 > v1 `recipe.yaml` (`prefix-dev/recipe-format`, `additionalProperties: false`):
 > `homepage`, `repository`, `documentation`, `license`, `license_file`,
-> `license_family`, `summary`, `description`, `prelink_message`. Anything else —
+> `license_family`, `summary`, `description`. Anything else —
 > the v0 names `home`/`dev_url`/`doc_url`, **and `identifiers`** — is schema-invalid
-> under `about:` in v1 and silently dropped by rattler-build (see SKILL.md G2).
+> under `about:` in v1 and rattler-build refuses the recipe (see SKILL.md G2).
 > `license_family` is deprecated (omit in new recipes) but still accepted; **if
 > present** its value must be a recognized family (`AGPL`, `LGPL`, `GPL`, `GPL2`,
 > `GPL3`, `BSD`, `MIT`, `APACHE`, `PSF`, `CC`, `MOZILLA`, `PUBLIC-DOMAIN`,
@@ -635,7 +722,7 @@ extra:
 | `linux` | True on Linux |
 | `osx` | True on macOS |
 | `win` | True on Windows |
-| `unix` | True on Linux or macOS |
+| `unix` | True on Linux and macOS (also iOS and Android) |
 
 ### Architecture Variables
 
@@ -643,7 +730,8 @@ extra:
 |----------|-------------|
 | `x86` | 32-bit x86 |
 | `x86_64` | 64-bit x86 |
-| `aarch64` / `arm64` | 64-bit ARM |
+| `aarch64` | 64-bit ARM on linux-aarch64 (and android) |
+| `arm64` | 64-bit ARM on osx-arm64, win-arm64 and iOS; not an alias of `aarch64` |
 | `ppc64le` | PowerPC 64-bit LE |
 | `s390x` | IBM Z |
 
@@ -682,7 +770,7 @@ ${{ name | default("unknown") }}   # Default value
 
 ```yaml
 ${{ python | version_to_buildstring }}  # "312" for Python 3.12
-${{ version.split('.')[0] }}            # Major version
+${{ (version | split('.'))[0] }}        # Major version (the method form version.split() fails)
 ```
 
 ### Hash Filter
@@ -731,15 +819,18 @@ ${{ pin_compatible("pkg", upper_bound="x.x") }}
 
 ### CDT Function
 
+For OpenGL/libGL do not use a CDT: put `libgl-devel` in `host` on Linux.
+
 ```yaml
-${{ cdt("mesa-libgl-devel") }}     # Core Development Toolkit package
+${{ cdt("libselinux") }}           # Core Development Toolkit package
 ```
 
 ### Environment Access
 
 ```yaml
-${{ env.get("MY_VAR") }}           # Get env var (empty if not set)
-${{ env.get("MY_VAR", "default") }} # With default
+${{ env.get("MY_VAR") }}                    # error if not set
+${{ env.get("MY_VAR", default="x") }}       # default is keyword-only
+${{ env.exists("MY_VAR") }}                 # true if set
 ```
 
 ### Match Function
@@ -757,7 +848,6 @@ schema_version: 1
 context:
   name: example-package
   version: "2.1.0"
-  python_min: "3.10"
 
 package:
   name: ${{ name | lower }}
@@ -784,7 +874,7 @@ requirements:
     - python >=${{ python_min }}
     - click >=8.0
     - rich >=12.0
-  run_constrained:
+  run_constraints:
     # If an upper bound is needed, place it here — not in run (see DEP-002).
     - optional-dep >=1.0
 
@@ -794,6 +884,9 @@ tests:
         - example_package
         - example_package.cli
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - example-cli --version
       - example-cli --help
@@ -820,11 +913,12 @@ Key conda-forge infrastructure changes that affect recipe authoring:
 
 ### Compiler Defaults
 
-| Platform | Compiler | Changed |
-|----------|----------|---------|
-| Linux | GCC 14 / GFortran 14 | July 2025 |
-| macOS | Clang 19 / libc++ 19 | July 2025 |
-| Windows | Visual Studio 2022 (MSVC 19.4x) | June 2025 |
+Compiler versions are global pins that move with conda-forge-pinning; no number
+here stays true. Read the current ones from the pinning in a `cfe` environment:
+
+```bash
+grep -A6 -E '^(c_compiler_version|cxx_compiler_version|cuda_compiler_version):' "$CONDA_PREFIX/conda_build_config.yaml"
+```
 
 No recipe changes are needed unless you hardcode a compiler version. The `${{ compiler("c") }}` Jinja function always resolves to the current default.
 
@@ -834,11 +928,11 @@ conda-forge raised the macOS minimum to **11.0** in February 2026.
 
 - Do **not** set `MACOSX_DEPLOYMENT_TARGET=10.x` in build scripts.
 - The SDK directory moved to **`/opt/conda-sdks`** in conda-smithy 3.54.0 (Dec 2025) — replacing the previous system SDK location. Local builders must export `OSX_SDK_DIR=/opt/conda-sdks` (or the project-local equivalent). See the conda-forge macOS SDK news entry, Dec 18, 2025.
-- If your package must express a macOS minimum, use `run_constrained`:
+- To require a newer macOS, keep `${{ stdlib("c") }}` in `build` and set `c_stdlib_version` in `conda_build_config.yaml`; never put a version on `__osx`:
   ```yaml
-  requirements:
-    run_constrained:
-      - __osx >=11.0
+  # conda_build_config.yaml
+  c_stdlib_version:
+    - "12.0"   # [osx]
   ```
 
 ### macOS Accelerate BLAS/LAPACK (July 2025)
@@ -854,16 +948,19 @@ Recipes that depend on `libblas`, `libcblas`, or `liblapack` automatically work 
 
 ### CUDA Matrix
 
-- CUDA 11.8 was **removed** from the default matrix in June 2025. To opt back in, copy `cuda118.yaml` to `.ci_support/migrations/`.
-- Current default CUDA version: **12.9**.
+- CUDA 11.8 was **removed** from the default matrix in June 2025.
+- The current CUDA variants are the pinning's `cuda_compiler_version` list (command above).
 
-### Python Build Matrix (as of Apr 2026)
+### Python Build Matrix
 
-| Status | Versions |
-|--------|----------|
-| Active | 3.10, 3.11, 3.12, 3.13, 3.14 |
-| Dropped | 3.9 (Aug 2025), 3.8 (Feb 2024), PyPy (Aug 2024) |
-| `python_min` | `"3.10"` — global CFEP-25 floor |
+The active versions are the pinning's `python` list and the CFEP-25 floor is its
+`python_min`; read both there (`cfe` environment):
+
+```bash
+grep -A6 -E '^(python|python_min):' "$CONDA_PREFIX/conda_build_config.yaml"
+```
+
+Dropped: 3.10 and older, and PyPy (Aug 2024).
 
 ### rattler-build Environment Isolation (v0.62.0 — Apr 2026)
 
@@ -875,7 +972,7 @@ Recipes that depend on `libblas`, `libcblas`, or `liblapack` automatically work 
 | `conda-build` | Matches conda-build's looser semantics; use during migration. |
 | `none` | Inherits the full host environment (debug only — never ship). |
 
-To make a recipe portable across both modes, declare every variable the build script needs in `build.env`:
+To make a recipe portable across both modes, declare every variable the build script needs in `build.script.env` (secrets in `build.script.secrets`):
 
 ```yaml
 build:
@@ -894,7 +991,7 @@ outputs:
   - package:
       name: libfoo
     build:
-      script: build_lib   # → run scripts/build_lib.sh / scripts/build_lib.bat
+      script: build_lib   # → build_lib.sh (Unix) or build_lib.bat (Windows) in the recipe folder; scripts/ is not searched
   - package:
       name: foo
     build:
@@ -912,7 +1009,9 @@ The `--debug` flag was **removed** from build/test/render subcommands. Use the d
 # rattler-build build -r recipe.yaml --debug
 
 # New:
-rattler-build debug -r recipe.yaml
+rattler-build debug setup --recipe recipe.yaml   # build the debug environment
+rattler-build debug shell                        # shell inside it
+rattler-build debug run                          # re-run the build script
 ```
 
 ## References

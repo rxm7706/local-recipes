@@ -79,12 +79,12 @@ requirements:
 build:
   skip:
     - win                          # Skip on Windows
-    - match(python, "<3.11")       # Require Python >= 3.11 (floor is already 3.10)
+    - match(python, "<3.12")       # Require Python >= 3.12
     - linux and aarch64            # Skip Linux ARM64
     - osx and x86_64               # Skip macOS Intel
 ```
 
-> ⚠ **`py < N` is a meta.yaml v0 selector and is silently ignored in v1 recipe.yaml.** rattler-build does not auto-inject the integer `py` variable from the `python` variant string in conda-forge staged-recipes / local builds; the condition evaluates against an undefined symbol and never fires. Use `match(python, "<3.X")` instead. Verified empirically in cocoindex PR #33231 (May 2026). The conda-forge build matrix already starts at Python 3.10 (3.9 dropped Aug 2025), so any `<3.10` skip would be a no-op anyway.
+> ⚠ **`py < N` is a meta.yaml v0 selector and is silently ignored in v1 recipe.yaml.** rattler-build does not auto-inject the integer `py` variable from the `python` variant string in conda-forge staged-recipes / local builds; the condition evaluates against an undefined symbol and never fires. Use `match(python, "<3.X")` instead. Verified empirically in cocoindex PR #33231 (May 2026). The conda-forge build matrix already starts at the pinning's `python_min`, so a skip below it is a no-op anyway.
 
 ## meta.yaml Selectors (Legacy Format)
 
@@ -136,7 +136,10 @@ source:
 | `linux` | Linux | Any Linux distribution |
 | `osx` | macOS | Any macOS version |
 | `win` | Windows | Any Windows version |
-| `unix` | Linux, macOS | Unix-like systems |
+| `unix` | Linux, macOS, iOS, Android, emscripten | Unix-like systems |
+| `ios` | iOS device or simulator | `osx` is false there |
+| `iossimulator` | iOS simulator | Narrower than `ios` |
+| `android` | Android | `linux` is false there |
 
 ### Architecture
 
@@ -144,12 +147,16 @@ source:
 |----------|---------|-------------|
 | `x86` | 32-bit x86 | Legacy 32-bit Intel |
 | `x86_64` | 64-bit x86 | Intel/AMD 64-bit |
-| `aarch64` | 64-bit ARM | ARM64 (Linux) |
-| `arm64` | 64-bit ARM | ARM64 (alias for aarch64) |
+| `aarch64` | 64-bit ARM | linux-aarch64 (and android) only |
+| `arm64` | 64-bit ARM | osx-arm64, win-arm64, iOS; not an alias of `aarch64` |
 | `ppc64le` | PowerPC 64 LE | IBM POWER systems |
 | `s390x` | IBM Z | IBM mainframe |
+| `riscv64` | RISC-V 64 | linux-riscv64 |
+| `wasm32` | WebAssembly | emscripten-wasm32, wasi-wasm32 |
 
-### Python Version
+### Python Version (meta.yaml v0 selectors only)
+
+In recipe.yaml write `match(python, ">=3.12")`; `py<312` never fires.
 
 | Selector | Meaning |
 |----------|---------|
@@ -163,16 +170,17 @@ source:
 | Variable | Description |
 |----------|-------------|
 | `build_platform` | Platform where build runs |
+| `host_platform` | Platform of the host environment; `linux`, `osx` and `win` follow it |
 | `target_platform` | Platform for output package |
 
 ```yaml
 # Cross-compilation support
 requirements:
   build:
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 ```
 
 Legacy format:
@@ -194,7 +202,7 @@ requirements:
     - if: linux
       then: __linux
     - if: osx
-      then: __osx >=10.13
+      then: __osx
     - if: win
       then: __win
 
@@ -202,9 +210,13 @@ requirements:
 requirements:
   run:
     - __linux               # [linux]
-    - __osx >=10.13         # [osx]
+    - __osx                 # [osx]
     - __win                 # [win]
 ```
+
+Never put a version on `__osx`: conda-smithy lints it. A newer macOS floor is
+`c_stdlib_version` in `conda_build_config.yaml`, with `${{ stdlib("c") }}` in
+`requirements.build`.
 
 ### Windows MinGW-w64
 
@@ -311,7 +323,7 @@ build:
 
 ### Python version constraints
 
-The conda-forge build matrix is `3.10, 3.11, 3.12, 3.13, 3.14` (3.9 dropped Aug 2025). Any `<3.10` skip is a no-op — only set a skip when upstream requires a higher floor.
+The conda-forge build matrix starts at the pinning's `python_min`. A skip below it is a no-op — only set a skip when upstream requires a higher floor.
 
 **Critical:** v1 recipe.yaml uses `match(python, ...)`. The v0 `py < N` form is silently ignored by rattler-build (verified in cocoindex PR #33231).
 
@@ -319,12 +331,12 @@ The conda-forge build matrix is `3.10, 3.11, 3.12, 3.13, 3.14` (3.9 dropped Aug 
 # recipe.yaml — v1 form
 build:
   skip:
-    - match(python, "<3.11")     # Upstream requires Python >= 3.11 (e.g. uses tomllib)
+    - match(python, "<3.12")     # Upstream requires Python >= 3.12 (e.g. uses itertools.batched)
     - match(python, ">=3.14")    # Not yet compatible with 3.14
 
 # meta.yaml — v0 form (legacy, conda-build only)
 build:
-  skip: true  # [py<311]
+  skip: true  # [py<312]
   skip: true  # [py>=314]
 ```
 
@@ -395,7 +407,7 @@ Or use automatic detection (files in recipe folder):
 
 ```yaml
 context:
-  use_openmp: ${{ env.get("USE_OPENMP", "1") == "1" }}
+  use_openmp: ${{ env.get("USE_OPENMP", default="1") == "1" }}
 
 build:
   script:
@@ -422,7 +434,7 @@ build:
 build:
   skip:
     - cuda_compiler_version == "None"
-  string: cuda${{ cuda_compiler_version | replace(".", "") }}_h${{ hash }}_${{ number }}
+  string: cuda${{ cuda_compiler_version | replace(".", "") }}_h${{ hash }}_${{ build_number }}
 
 # meta.yaml
 build:
@@ -535,7 +547,7 @@ conda-render recipes/mypackage --variants "{'target_platform': 'linux-64'}"
    build:
      # Skip on Windows ARM64 - not yet supported by upstream
      skip:
-       - win and aarch64
+       - win and arm64
    ```
 
 ## References

@@ -31,9 +31,10 @@ Comprehensive guide for templating functions in conda recipes.
 | `linux` | True on Linux |
 | `osx` | True on macOS |
 | `win` | True on Windows |
-| `unix` | True on Linux/macOS |
+| `unix` | True on Linux/macOS (also iOS and Android) |
 | `x86_64` | True on 64-bit x86 |
-| `aarch64` | True on ARM64 |
+| `aarch64` | True on linux-aarch64 (and android) |
+| `arm64` | True on osx-arm64, win-arm64 and iOS; not an alias of `aarch64` |
 
 ### Extension Variables
 
@@ -52,7 +53,6 @@ bare name also matches `name.exe` on Windows.
 context:
   name: my-package
   version: "1.2.3"
-  python_min: "3.10"
   build_number: 0
 
 package:
@@ -68,7 +68,7 @@ build:
 ```yaml
 context:
   version: "1.2.3"
-  major_minor: ${{ version.split('.')[0:2] | join('.') }}
+  major_minor: ${{ (version | split('.'))[0:2] | join('.') }}
   first_letter: ${{ name[0] }}
 
 source:
@@ -96,7 +96,6 @@ tests:
 ```yaml
 {% set name = "my-package" %}
 {% set version = "1.2.3" %}
-{% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -171,12 +170,12 @@ package:
 ### Splitting Versions
 
 ```yaml
-# recipe.yaml
+# recipe.yaml (the method form version.split() does not render; use the filter)
 context:
   version: "1.2.3"
-  major: ${{ version.split('.')[0] }}
-  minor: ${{ version.split('.')[1] }}
-  patch: ${{ version.split('.')[2] }}
+  major: ${{ (version | split('.'))[0] }}
+  minor: ${{ (version | split('.'))[1] }}
+  patch: ${{ (version | split('.'))[2] }}
 
 # meta.yaml
 {% set version = "1.2.3" %}
@@ -189,7 +188,7 @@ context:
 ```yaml
 # recipe.yaml
 build:
-  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ number }}
+  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ build_number }}
   # Result: py312h1234abc_0
 
 # meta.yaml
@@ -291,7 +290,7 @@ Pin to another output in the same recipe.
 # recipe.yaml
 requirements:
   run:
-    # Default (full version)
+    # Default: a range, >=1.2.3,<2.0a0 for version 1.2.3 (not an exact pin)
     - ${{ pin_subpackage("libfoo") }}
 
     # With upper bound
@@ -322,44 +321,49 @@ Pin to a package from host requirements.
 # recipe.yaml
 requirements:
   host:
-    - numpy
+    - plotly
   run:
-    - ${{ pin_compatible("numpy") }}
-    - ${{ pin_compatible("numpy", upper_bound="x.x") }}
+    - ${{ pin_compatible("plotly") }}
+    - ${{ pin_compatible("plotly", upper_bound="x.x") }}
 
 # meta.yaml
 requirements:
   host:
-    - numpy
+    - plotly
   run:
-    - {{ pin_compatible('numpy') }}
-    - {{ pin_compatible('numpy', max_pin='x.x') }}
+    - {{ pin_compatible('plotly') }}
+    - {{ pin_compatible('plotly', max_pin='x.x') }}
 ```
+
+The package name is a placeholder for one with no `run_exports`. Never
+`pin_compatible` numpy: `numpy` in `host` already exports the runtime range.
 
 ### Pin Bound Syntax
 
 | Pattern | Meaning | Example for 1.2.3 |
 |---------|---------|-------------------|
-| `x` | Major only | `>=1,<2` |
-| `x.x` | Major.minor | `>=1.2,<1.3` |
-| `x.x.x` | Full version | `>=1.2.3,<1.2.4` |
-| `exact=true` | Exact match | `==1.2.3` |
+| `x` | `upper_bound` default: next major | `>=1.2.3,<2.0a0` |
+| `x.x` | Next minor | `>=1.2.3,<1.3.0a0` |
+| `x.x.x` | Next patch | `>=1.2.3,<1.2.4.0a0` |
+| `exact=true` | Exact match | `==1.2.3` plus the build string |
 
 ## CDT Function
 
 Core Development Toolkit packages (Linux only).
+
+For OpenGL/libGL do not use a CDT: put `libgl-devel` in `host` on Linux.
 
 ```yaml
 # recipe.yaml
 requirements:
   build:
     - if: linux
-      then: ${{ cdt("mesa-libgl-devel") }}
+      then: ${{ cdt("libselinux") }}
 
 # meta.yaml
 requirements:
   build:
-    - {{ cdt('mesa-libgl-devel') }}  # [linux]
+    - {{ cdt('libselinux') }}  # [linux]
 ```
 
 ## Environment Access
@@ -368,14 +372,10 @@ requirements:
 
 ```yaml
 context:
-  # Get environment variable
-  my_var: ${{ env.get("MY_VAR") }}
-
-  # With default
-  my_var: ${{ env.get("MY_VAR", "default_value") }}
-
-  # Boolean check
-  enable_feature: ${{ env.get("ENABLE_FEATURE", "0") == "1" }}
+  my_var: ${{ env.get("MY_VAR") }}                          # error if unset
+  my_var_or: ${{ env.get("MY_VAR", default="default_value") }}
+  has_var: ${{ env.exists("MY_VAR") }}
+  enable_feature: ${{ env.get("ENABLE_FEATURE", default="0") == "1" }}
 ```
 
 ### meta.yaml
@@ -396,12 +396,30 @@ Generate short hash for build string.
 ```yaml
 # recipe.yaml
 build:
-  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ number }}
+  string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ build_number }}
 
 # meta.yaml
 build:
   string: py{{ CONDA_PY }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
 ```
+
+## Platform, Date and JSON Helpers
+
+```yaml
+# recipe.yaml
+context:
+  on_linux: ${{ is_linux(target_platform) }}   # also is_osx, is_windows, is_unix
+  year: ${{ now() | datetimeformat(format="%Y") }}   # format= is keyword-only
+  as_json: ${{ ["a", "b"] | tojson }}
+```
+
+`now()` makes the rendered recipe non-reproducible. `load_from_file("x.toml")`
+and `git.latest_tag(<url>)` work only with `rattler-build ... --experimental`.
+
+**Removed filters** (upstream minijinja has them, rattler-build does not):
+`attr`, `indent`, `select`, `selectattr`, `dictsort`, `reject`, `rejectattr`,
+`round`, `map`, `title`, `capitalize`, `urlencode`, `escape`, `pprint`, `safe`,
+`items`, `float`.
 
 ## Match Function
 
@@ -536,7 +554,6 @@ test:
 context:
   name: example-package
   version: "2.0.0"
-  python_min: "3.10"
 
 package:
   name: ${{ name | lower }}
@@ -564,6 +581,9 @@ tests:
       imports:
         - ${{ name | replace("-", "_") }}
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 ```
 
 ### Python Package (meta.yaml)
@@ -587,7 +607,7 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
     - hatchling
   run:

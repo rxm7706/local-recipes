@@ -300,9 +300,10 @@ requirements:
   host:
     - python {{ python }}
     - numpy {{ numpy }}
+    - plotly
   run:
     - python
-    - {{ pin_compatible('numpy') }}
+    - {{ pin_compatible('plotly') }}   # numpy needs none: its run_exports does it
 ```
 
 ## Test Section
@@ -556,37 +557,36 @@ requirements:
 
 ```yaml
 # In requirements.run
-{{ pin_compatible('numpy') }}
-{{ pin_compatible('numpy', max_pin='x.x') }}
+{{ pin_compatible('plotly') }}
+{{ pin_compatible('plotly', max_pin='x.x') }}
 ```
 
 ## CFEP-25 Compliance
 
-For `noarch: python` packages:
+For `noarch: python` packages (no `{% set python_min %}`: conda-forge-pinning
+supplies it):
 
 ```yaml
-{% set python_min = "3.10" %}
-
 build:
   noarch: python
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
   run:
     - python >={{ python_min }}
 
 test:
   requires:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
 ```
 
-Override minimum:
+Override minimum (only above the floor):
 ```yaml
 # conda_build_config.yaml
 python_min:
-  - "3.10"
+  - "3.12"
 ```
 
 ## Complete Example
@@ -612,7 +612,7 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
     - hatchling
   run:
