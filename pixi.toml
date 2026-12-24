@@ -1124,7 +1124,7 @@ scripts = ["scripts/load-env.sh"]  # the factory reads .env as `local-recipes` d
 # through `pixi exec` (it cannot join the estate solve-group: `sbom-conda-smithy-co-solve`). It lives with the
 # tasks that run the linter, so every environment that has them exports it: `cfe` and the foundry unions, which
 # compose no default feature (the review of Epic 159). A meta-test fails on a second spelling in code or config.
-CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.2"
+CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.22"
 
 [environments]
 # default-env: pyforge-guild
