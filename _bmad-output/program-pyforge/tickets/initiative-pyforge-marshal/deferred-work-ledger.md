@@ -12063,3 +12063,25 @@ status: open
   promoted: 2026-12-18 — added by marshal Story 140.3
   status: open
   verified: 2026-12-18 — still-open — the binding reads the plan at `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py:430` (`binding_text = reads.ticket_text(story, "plan")`) and at `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3220` (`binding_text = spec_text if ticket is None else ticket.plan_text`); a stub plan has no `## Verification`, so MRS-GATE-010 stands until the 21 released Stories write real plans.
+
+### DW-marshal-142-1: Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md`
+  summary: Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010.
+  evidence: 2026-12-24, read in the code and probed, not seen in a dispatch. On a ticket the binding reads the worktree's plan or result file (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:792`). v7.3.0 names the section `## Verification & AC Proof` and writes a table there (`.agents/skills/bmad-agent-dev/references/finalize.md:26`), and the reader matches the whole line `## Verification`. For the result file of steward Story 172.2, `parse_success_signal` returned `None` and `dispatch_prelaunch.spec_binding_findings` returned MRS-GATE-010. Neither Story 142.1 nor 142.2 names this reading. What a v7.3.0 file binds to is a requirement question (marshal Story 139.2 bound the verification to the plan's own commands), and Story 142.1 did not decide it.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_binding.py:54
+  origin: spec-deferred 319a6d8e6352 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: high
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-marshal-142-1-2: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md`
+  summary: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
+  evidence: 2026-12-24, read in the code and run as a probe, not seen in a dispatch. v7.3.0 writes `status: blocked` with `blocked_reason` to `<stem>-result.md` or the existing `*-plan.md` (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`), and its skill folder does not name `## Auto Run Result`. In a file with no such heading, `_blocked_halt_reason` reads the reason where the ticket's file is a `-result.md` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:934`) and gives no signal for a plan (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:936`). The supervisor, run over an exited session that had left such a plan in real git, completed with `stopped_externally`, with the finalize switch on and off; over the same text in a `-result.md` it completed with `blocked`. By the lead's design for marshal Story 142.1 a plan's block reads as it did before that Story, so the Story records this limit and changes no code for it.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:934
+  origin: spec-deferred cc3f5f6139f2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

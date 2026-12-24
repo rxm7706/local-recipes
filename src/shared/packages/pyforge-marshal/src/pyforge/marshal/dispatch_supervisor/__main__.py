@@ -44,6 +44,7 @@ from ..core.dispatch_harness_done import (
     FollowupReview,
     has_auto_run_result,
     parse_baseline_revision,
+    parse_blocked_reason,
     parse_blocking_condition,
     parse_spec_status,
 )
@@ -877,6 +878,15 @@ def _journal_dispatch_blocked(
     return counter
 
 
+def _ticket_file_is_a_result(*, repo_root: Path, slug: str, story_key: str, worktree: Path) -> bool:
+    """True when the ticket's file in the worktree is a v7.3.0 result file, ``<stem>-result.md`` (marshal Story
+    142.1), and not a plan or a v6 story spec."""
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
+        return False
+    ticket_file = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    return ticket_file is not None and ticket_file.name.endswith("-result.md")
+
+
 def _blocked_halt_reason(
     *,
     fs: FsPort,
@@ -890,7 +900,14 @@ def _blocked_halt_reason(
     spec (Story 51.11, MARSHL-CAP-258).
 
     Returns ``(reason, stale)``:
-    - ``(reason, False)`` -- the worktree spec reads ``status: blocked`` with
+    - ``(reason, False)`` -- a v7.3.0 result file, ``<stem>-result.md``, that
+      reads ``status: blocked`` and gives a ``blocked_reason`` (marshal Story
+      142.1, MARSHL-CAP-314): v7.3.0 writes no ``## Auto Run Result``. The
+      file's ``baseline_revision`` is not compared. v7.3.0 keeps the first
+      run's when a build resumes and writes none on an early stop, and marshal
+      starts no session on a file that reads ``blocked`` (``MRS-DISP-045``),
+      so the status was written during the run that ends on it.
+    - ``(reason, False)`` -- a plan an earlier build wrote: ``status: blocked`` with
       an ``## Auto Run Result`` whose ``baseline_revision`` matches this
       run's own baseline: a genuine self-halt the session never got to
       commit. ``reason`` is the spec's own blocking condition, never
@@ -901,8 +918,8 @@ def _blocked_halt_reason(
       left over from an earlier dispatch pass on the same story (Never
       bullet 3) -- advisory only, never a block.
     - ``(None, False)`` -- no reliable blocked signal (missing spec, a
-      different status, no Auto Run Result section, or no recorded
-      baseline to verify against).
+      different status, a result file with no reason, a plan with no Auto
+      Run Result section, or no recorded baseline to verify against).
     """
     _, spec_text = _worktree_story_spec(
         fs=fs,
@@ -914,6 +931,8 @@ def _blocked_halt_reason(
     if spec_text is None or parse_spec_status(spec_text) != "blocked":
         return None, False
     if not has_auto_run_result(spec_text):
+        if _ticket_file_is_a_result(repo_root=repo_root, slug=slug, story_key=story_key, worktree=worktree):
+            return parse_blocked_reason(spec_text), False
         return None, False
     baseline = parse_baseline_revision(spec_text)
     if baseline is None:
@@ -997,6 +1016,24 @@ def _commit_and_journal_blocked_halt(
         reason=reason,
     )
     return counter, True
+
+
+def _blocked_halt_on_branch(vcs: CommittingVcs, *, repo_root: Path, worktree: Path) -> bool:
+    """True when the dispatch branch already holds the blocked halt (marshal Story 142.1): the worktree holds nothing
+    a marshal commit could carry, the blocked file among it. With its switch on, the finalize sequence commits a
+    session's leftover before the stop is read."""
+    try:
+        return not non_retro_commit_paths(vcs, worktree=worktree, repo_root=repo_root)
+    except VcsCommandError:
+        return False
+
+
+def _dispatch_blocked_journaled(folded, run_id: str) -> bool:
+    """True when this run already journaled ``dispatch-blocked``."""
+    return any(
+        entry.run_id == run_id and entry.phase == Phase.OUTCOME
+        for entry in folded.by_kind(dispatch_core.KIND_DISPATCH_BLOCKED)
+    )
 
 
 def _launch_context_from_folded(
@@ -3048,7 +3085,21 @@ def run_dispatch_supervisor(
                 worktree=worktree,
                 git_facts=git_facts,
             )
-            if blocked_reason is not None:
+            if blocked_reason is not None and _blocked_halt_on_branch(vcs, repo_root=repo_root, worktree=worktree):
+                verdict = DispatchSessionVerdict.BLOCKED
+                if not _dispatch_blocked_journaled(folded, run_id):
+                    # The finalize sequence stopped after its commit and before its own reading, as on a failed push.
+                    counter = _journal_dispatch_blocked(
+                        fs=fs,
+                        run_dir=run_dir,
+                        run_id=run_id,
+                        writer_id=writer_id,
+                        counter=counter,
+                        story_key=story_key,
+                        worktree=worktree,
+                        reason=blocked_reason,
+                    )
+            elif blocked_reason is not None:
                 counter, committed = _commit_and_journal_blocked_halt(
                     fs=fs,
                     vcs=vcs,
