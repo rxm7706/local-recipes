@@ -91,8 +91,9 @@ Green runs, each `~/.cache/pyforge-w46/when-quiet-ends.sh .pixi/envs/pyforge-mar
 | `tests/unit/`: `test_dispatch_supervisor_main_loop.py`, `test_dispatch_runs_one_ticket.py`, `test_drain_plan.py`, `test_dispatch_supervisor_verify_fix.py`, `test_dispatch_supervisor_finalize.py`, `test_drain_reads_the_ticket_tree.py` | 0 | 382 passed, before the commit |
 | `tests/meta/`: `test_manifest_sync.py`, `test_ad3_ad4_import_linter.py`, `test_ad65_no_network_stack_imports.py`, `test_ad51_no_typer_rich.py`, `test_ad9_supervisor_no_control_channel.py`, `test_ticket_status_literals_stay_in_the_table.py`, `test_finding_remedy_reference_sync.py`, `test_public_contract.py`, `test_skf_domain_skill.py` | 0 | 502 passed |
 | the repository's `tests/packaging/`: `test_dependency_completeness.py`, `test_containerfile_gates_present.py` | 0 | 92 passed |
+| steward's `tests/meta/test_station_tests_trigger_map.py`, in `pyforge-guild`, with L declared at `:2085` | 0 | 69 passed |
 
-`test_ad3_ad4_import_linter.py` exited 1 in its first run, `lint-imports not on PATH`: the command did not put the environment's `bin` on `PATH`. With it there, the run above.
+`test_ad3_ad4_import_linter.py` exited 1 in its first run, `lint-imports not on PATH`: the command did not put the environment's `bin` on `PATH`. With it there, the run above. Steward's trigger-map test exited 1 on `e0b7c31b`, 3 failed, 66 passed: L was not in `ROOT_HANDOFF_INPUTS`.
 
 Gates:
 
@@ -111,7 +112,7 @@ Gates:
 ### Not run or not verified
 
 - `pyforge-marshal-test` and `pyforge-marshal-live-test`: not run, owed on the lead's go.
-- The folder `tests/packaging/`, steward's `tests/meta/test_station_tests_trigger_map.py`, `pixi lock --check` and `lint-types`: not run.
+- The folder `tests/packaging/`, `pixi lock --check` and `lint-types`: not run.
 - `detectors-ci`, `pr-preflight` and `spec_surface_check.py`: not run.
 - `preflight prove-row` for DW-marshal-142-1-3: not run. The row reads `already fixed`.
 - `markdown-it-py` 4.3.0, which other environments of the lock hold: the tests ran on 4.2.0.
