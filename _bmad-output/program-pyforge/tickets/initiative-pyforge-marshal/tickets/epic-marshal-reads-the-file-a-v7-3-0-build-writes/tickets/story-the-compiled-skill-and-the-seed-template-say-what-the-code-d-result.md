@@ -6,19 +6,19 @@ status: in-review
 
 # 142.3 result
 
-The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/full-cli-contracts.md` in `.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/`. `P` is `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` and `F` is its `seed/templates/files/`. `T` is `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py` and `U` is `src/shared/packages/pyforge-marshal/tests/unit/test_seed_model_follows_the_v7_store.py`. The scripts named without a folder (`named.py`, `planted.py`, `reverted.py`, `old_text.py`, `probe_land.py`, `below.py`, `compare_sigs.py`) are in this lane's scratch folder, outside the repository. "Before" is the text at 465ce534; "at the review" is the text at 47b65a11.
+The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/full-cli-contracts.md` in `.agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/`. `P` is `src/shared/packages/pyforge-marshal/src/pyforge/marshal/` and `F` is its `seed/templates/files/`. `T` is `src/shared/packages/pyforge-marshal/tests/meta/test_skill_follows_the_v7_store.py` and `U` is `src/shared/packages/pyforge-marshal/tests/unit/test_seed_model_follows_the_v7_store.py`. The scripts named without a folder (`named.py`, `planted.py`, `reverted.py`, `old_text.py`, `probe_land.py`, `below.py`, `compare_sigs.py`, `verb_writes.py`, `write_table.py`) are in this lane's scratch folder, outside the repository. "Before" is the text at 465ce534; "at the review" is the text at 47b65a11; "at the second review" is the text at 97186aee.
 
 ## Verification & AC Proof
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| MARSHL-CAP-313: the skill gives both causes of the park and the condition that ends it, as `PARKED_REASON` gives them | `SKILL.md:128`, `contracts:102` | T `:340`, against `T:134`, which reads `PARKED_CODE` and `PARKED_REASON`; T `:424`, `:432` | before: 4 facts missing in `SKILL.md` and 4 in `contracts`; now: 0 and 0 |
-| the skill calls parked the verbs the parser marks `[parked]` | `SKILL.md:128`, `contracts:102` | T `:340`, against `T:126`; T `:472` | exit 0; `planted.py` names each of six planted lists |
-| MARSHL-CAP-313: the skill says a session's result is in the plan or the result file | `SKILL.md:125`, `contracts:58` | read against `P` `core/dispatch.py:239` and `core/dispatch_harness_done.py:381`; `git grep -n "worktree plan's frontmatter" -- .agents/skills/pyforge-marshal/0.1.5` | exit 1, no line |
-| the skill names the verbs it left out | `SKILL.md:131` to `:134`, `contracts:164` to `:258` | T `:349`, against `T:118`, which reads the parser; T `:478` | before: 14 verbs with no row and 14 with no paragraph; now: 0 and 0 |
+| MARSHL-CAP-313: the skill gives both causes of the park and the condition that ends it, as `PARKED_REASON` gives them | `SKILL.md:128`, `contracts:132` | T `:340`, against `T:134`, which reads `PARKED_CODE` and `PARKED_REASON`; T `:424`, `:432` | before: 4 facts missing in `SKILL.md` and 4 in `contracts`; now: 0 and 0 |
+| the skill calls parked the verbs the parser marks `[parked]` | `SKILL.md:128`, `contracts:132` | T `:340`, against `T:126`; T `:472` | exit 0; `planted.py` names each of six planted lists |
+| MARSHL-CAP-313: the skill says a session's result is in the plan or the result file | `SKILL.md:125`, `contracts:57` | read against `P` `core/dispatch.py:239` and `core/dispatch_harness_done.py:381`; `git grep -n "worktree plan's frontmatter" -- .agents/skills/pyforge-marshal/0.1.5` | exit 1, no line |
+| the skill names the verbs it left out | `SKILL.md:131` to `:134`, `contracts:205` to `:301` | T `:349`, against `T:118`, which reads the parser; T `:478` | before: 14 verbs with no row and 14 with no paragraph; now: 0 and 0 |
 | a verb or a sub-verb the parser has not is named | `T:191`, `:209` | T `:510`; `planted.py` | exit 0; each of seven planted names is reported |
 | the cited lines land on the names they cite | `SKILL.md:36`, `:175`, `:255`, `:256` | T `:297`, T `:521`, T `:387`; `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py:124` | before: 4 citations named, `pyproject.toml:L53` twice and `L57` twice; now: none |
-| the body fits skill-check's limits | `SKILL.md` | T `:361`; T's `body_size` | exit 0; 395 lines of 500, 4216 tokens of 5000 |
+| the body fits skill-check's limits | `SKILL.md` | T `:361`; T's `body_size` | exit 0; 395 lines of 500, 4264 tokens of 5000 |
 | the source commit is in this repository | `metadata.json:9`, `provenance-map.json:6` | `git cat-file -e 07080201fade6557def889ec5a8af91ed36ad666^{commit}`; `git log -1 --format=%H -- src/shared/packages/pyforge-marshal/src` | exit 0; the same commit. The commit named before, `ea2538589c`: `could not get object info` |
 | the extract at that source against `provenance-map.json` | `provenance-map.json` | `skf-extract-public-api.py --mode full` with the brief, then `compare_sigs.py` | exit 0; 167 exports in both, the same lines; one signature differs in the blanks around `=` (`run_preflight`) |
 | the seed templates name the result file beside the plan | `F` `dream-first-workflow.md.j2:7`, `tiers.md.j2:4` | U `:147` | before: exit 1, 2 failed; now: passed |
@@ -27,24 +27,100 @@ The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/f
 | the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `spin`, `attach` and `resume` start `[parked]` |
 | marshal's two suites | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | at e53dbc73, one after the other: exit 0, 14581 passed, 17 skipped, then 27 passed, 4 skipped; exit 0, 757 passed. NOT VERIFIED at the head: not run after the review |
 
-What a verb deletes, pushes, merges, commits or starts, corrected after the review. The third column is the code read for the sentence:
+The writes of each verb the skill describes, read from the code: a branch created, moved or deleted, a merge, a push, a pull request, a commit, a session started. The number beside a verb is the line of its paragraph in `contracts`. "The same" is the verb of the row above.
+
+| Verb | Write | File:line, under `P` |
+| --- | --- | --- |
+| `status`, `homes`, `check` (`:7`, `:20`, `:24`) | none | no such call in `cli/status.py`, `core/status.py` and `cli/check.py`; `cli/init.py` has three, in `run_init` and `run_teardown` |
+| `seed init` (`:28`) | a repository, by `git init`, in a folder that has none; no commit | `seed/verbs/init.py:327` |
+| `seed check`, `adopt`, `update`, `accept`, `kit`, `explain`, `version` (`:28` to `:41`) | none; `update` clones the repository into a temporary folder | `seed/engine/copier.py:243` |
+| `factory dispatch`, the launch (`:48`) | creates the worktree and the story branch from `origin/main` | `cli/dispatch.py:1766` |
+| the same | starts the build session | `cli/dispatch.py:4001` |
+| the same | starts the detached supervisor | `cli/dispatch.py:4129` |
+| the same | with its switches on, starts a paid `readiness` review session first (`:162`) | `cli/dispatch.py:3798`, `cli/challenge.py:722`, `adapters/challenge_harness.py:280` |
+| the same | a file that is `built`: no session; the calling process verifies and lands it | `cli/dispatch.py:3704`, `:1476` |
+| the supervisor of a dispatch (`:63`) | commits on the story branch: the checkpoint of an idle session | `dispatch_supervisor/__main__.py:2865`, `core/worktree_checkpoint.py:63` |
+| the same | commits what a finished session left, or a blocked one, or a repair session | `dispatch_supervisor/__main__.py:1745`, `:1002`, `:266` |
+| the same | commits ruff's fixes, `environment.yaml`, a repeated frontmatter key | `core/dispatch_ruff_format.py:234`, `core/dispatch_environment_yaml.py:77`, `core/dispatch_spec_frontmatter.py:411` |
+| the same | commits the follow-up bullets (`:93`) and the `retro(cfe):` files, both in the verification | `dispatch_verify.py:577`, `core/dispatch_cfe_commit.py:249` |
+| the same | pushes the story branch before it verifies | `dispatch_supervisor/__main__.py:2284` |
+| the same | with `verify_fix_loop` on, starts one repair session | `dispatch_supervisor/__main__.py:1469` |
+| the same | with `preserve_refs` on, makes a snapshot commit and a `preserve/` tag, and pushes the tag | `core/dispatch_preserve.py:116`, `:141`, `dispatch_supervisor/__main__.py:439` |
+| the landing of a dispatch (`:73`) | commits a follow-up review row on the story branch | `dispatch_land.py:1497` |
+| the same | pushes the story branch | `dispatch_land.py:1840` |
+| the same | opens or updates the pull request, labels it, makes it a draft or ready, notes a CI pause in it | `dispatch_land.py:1900`, `:1910`, `:1938`, `:1918`, `:2111`, `:2155`, `:138` |
+| the same | commits memlog lines and surface stamps on the story branch and pushes it | `dispatch_land.py:783`, `:849`, `:917`, `:941` |
+| the same | merges the pull request; deletes the branch where `landing_branch_retirement` is on | `dispatch_land.py:2205`, `:1613` |
+| the same | marks the file `done`: a commit pushed to `origin/main` | `dispatch_land_finalize/__main__.py:561`, `dispatch_land.py:1326` |
+| the same | fast-forwards the primary checkout | `dispatch_land_finalize/__main__.py:584`, `cli/land.py:1560` |
+| the same | the `deferred-work-ledger.md`: a commit pushed to `origin/main` | `dispatch_land_finalize/__main__.py:412` |
+| the landing after a refused merge (`:86`) | merges `origin/main` into the story branch, pushes it, merges the pull request | `dispatch_land_heal.py:396`, `:422`, `:433` |
+| the same | or merges the story branch into the local `main`, pushes `main`, closes the pull request, deletes the local branch | `dispatch_land_heal.py:459`, `:464`, `:469`, `:475` |
+| `factory dispatch-attach`, `dispatch-resume` (`:151`) | start the supervisor again, with the writes of the supervisor and the landing | `cli/dispatch.py:4193`, `:4451`, `:4538` |
+| `factory checkpoint` (`:158`) | one local commit in the dispatch worktree, or in the loop home | `cli/checkpoint.py:58`, `:89` |
+| `factory drain`, `factory dispatch --stories` (`:119`, `:113`) | the launch of a dispatch for each story, with the writes above | `cli/dispatch.py:6359` |
+| the same | a review session for an open follow-up review row, by the same call | `cli/dispatch.py:5301`, `:5876` |
+| the same | starts the campaign supervisor | `cli/dispatch.py:7107`, `:6742` |
+| `factory spin`, `attach`, `resume` (`:132`) | none: they refuse while parked | `cli/spin.py:1123` |
+| `factory challenge` (`:162`) | starts a paid review session; `--audit` one for each review; no commit | `cli/challenge.py:722`, `:1032`, `adapters/challenge_harness.py:280` |
+| `factory challenge resolve` (`:162`) | none | `cli/challenge.py:1096` |
+| `context`, its six sub-verbs (`:190`) | none | no such call in `cli/context.py`, `cli/context_bootstrap.py`, `adapters/scribe_cli.py` and `adapters/substrate_store.py` |
+| `deploy land-story` (`:205`) | one merge commit, which becomes the tip of the local `main`; no pull request, no push | `cli/deploy.py:1228`, `adapters/vcs_git.py:1396` |
+| `deploy batch-pr` (`:205`) | opens or updates the pull request and labels it | `cli/deploy.py:2012`, `:2016`, `:2057` |
+| `deploy reconcile-completions` (`:205`) | for each mark, a commit pushed to `origin/main` | `cli/deploy.py:2270` |
+| `init` (`:212`) | creates the worktree and, where there is none, the branch `loop/<slug>` from the local `main` | `cli/init.py:760` |
+| `preflight` (`:216`) | none | as `homes`; `adapters/mcp_stdio_probe.py:365` starts an MCP server, no session |
+| `refresh` (`:222`) | fast-forwards `loop/<slug>` and pushes the branch it moved | `cli/refresh.py:342`, `:392` |
+| `teardown` (`:226`) | removes the worktree and deletes the local `loop/<slug>` branch | `cli/init.py:2771`, `:2791` |
+| `retire --execute` (`:234`) | deletes the listed local branches | `cli/retire.py:516` |
+| `gate evaluate` (`:239`) | none | no such call in `cli/gate.py` |
+| `land` (`:249`) | opens or updates the pull request and labels it; no push of the loop branch | `cli/land.py:960`, `:963`, `:994` |
+| the same | merges the pull request | `cli/land.py:1130` |
+| the same | commits the promoted deferred work in the root checkout; no push | `cli/land.py:1375` |
+| the same | for each mark, a commit pushed to `origin/main` | `cli/land.py:1426` |
+| the same | fast-forwards the loop home | `cli/land.py:1560` |
+| `watch` (`:258`) | none; `git fetch origin` | `cli/watch.py:638` |
+| `config` (`:262`) | none | no such call in `cli/config.py` |
+| `adapters smoke` (`:266`) | creates a worktree and a branch, starts one model session, removes both | `cli/adapters.py:1880`, `:2101`, `:1939`, `:1943` |
+| `adapters sync`, `conform`, `probe`, `matrix`, `models`, `entry-files` (`:266`) | none | the four calls of `cli/adapters.py` are those of `smoke` |
+| `upstream`, `login`, `benchmark` (`:277`, `:283`, `:289`) | none | no such call in `cli/upstream.py`, `cli/login.py`, `adapters/oidc_pkce.py` and `cli/benchmark.py` |
+| `preserve tag` (`:295`) | a snapshot commit that no branch holds, and one local tag | `cli/preserve.py:108`, `:126` |
+| `preserve push` (`:295`) | pushes the tags | `cli/preserve.py:263` |
+| `preserve list`, `retire` (`:295`) | none | the three calls of `cli/preserve.py` are those of `tag` and `push`; none in `cli/preserve_retirements.py` |
+
+- `write_table.py` stops where a cited line does not hold the call. `verb_writes.py` reads the syntax tree of each module under `P`, but the parked loop supervisor (`supervisor/`) and the two adapters that hold the git and the forge commands, and prints each such call with the function it is in; it printed 100 lines, and the "no such call" rows are read from them.
+- Not in the table: run records, files written in a checkout, links, and a `git fetch` of `origin/main` (`cli/dispatch.py:1165`, `:4900`, `:5371`, `cli/refresh.py:528`, `cli/land.py:1555`, `dispatch_land.py:208`, `:1285`, `:1712`, `:2238`, `dispatch_supervisor/__main__.py:235`, `:2782`, `dispatch_land_finalize/__main__.py:161`, `:492`). A landing also makes and removes a throwaway worktree for its merge preview (`dispatch_land.py:255`, `:282`).
+
+What the second review and this list corrected:
+
+| Point | Text at the second review | Text now |
+| --- | --- | --- |
+| finding 1, `deploy land-story` | "merges a pull request" | `SKILL.md:131`, `contracts:205` |
+| finding 2, the ledger commit of a landing | "writes no feed or ledger" | `SKILL.md:125`, `contracts:82`, `.agents/skills/pyforge-marshal/skill-brief.yaml:110` |
+| the fast-forward of the primary checkout | not said | `contracts:79` |
+| the memlog lines and the stamps | not said | `contracts:74` |
+| `dispatch-attach`, `dispatch-resume` | "re-spawn its supervision" | `SKILL.md:127`, `contracts:151` |
+| after a refused merge: the push of `main`, the closed pull request | not said | `contracts:86` |
+| the supervisor's commits, its early push, its repair session, the pushed tag | not said | `contracts:63` |
+| `factory checkpoint` | "never on a loop-home run" | `SKILL.md:127`, `contracts:158` |
+| `factory drain`: the review sessions, more than one story for a station, what `--once` leaves out | "one story per station" | `contracts:122` to `:127` |
+| `init`, `refresh`, `land`, `seed init` | the new branch, the push that follows a fast-forward, the loop branch and the ledger commit that are not pushed, `git init`: not said | `contracts:213`, `:223`, `:250`, `:253`, `:29` |
+
+The points of the first review, with the code read for each:
 
 | Point | Text | Code, under `P` |
 | --- | --- | --- |
-| F1, `land` | `contracts:207`, `SKILL.md:133` | `cli/land.py:362`, `:487`, `:1072`, `:1091`, `:1135`, `:1173`, `:1198`, `:1520`; the mark at `:1426` |
-| F1, `retire` | `contracts:194` | `cli/retire.py:307` |
-| F2, F4, `teardown` | `contracts:184`, `SKILL.md:132` | `cli/init.py:2697`, `core/teardown_preserve.py:47`, `cli/deploy.py:365` |
-| F3, `gate evaluate` | `contracts:197` | `core/gate.py:923`; `git grep -n "classify_review_tier(" -- src/shared/packages/pyforge-marshal/src` prints one call, `cli/gate.py:773`, and the definition; the record at `cli/gate.py:1213`; `.agents/skills/bmad-agent-dev/customize.toml:96` |
-| F5, `factory dispatch` on a file that is built | `contracts:73` | `core/dispatch_harness_done.py:195`, `:259`, `dispatch_land.py:1379`; `probe_land.py` |
-| F6, the verdict line | `contracts:79` | the rule of Story 142.5; see the last list |
-| F7, `preflight` | `contracts:174`, `SKILL.md:132` | `cli/init.py:1758`, `:1913` |
-| F8, `watch` | `contracts:215` | `cli/watch.py:638` |
-| F9, `preserve push --pending` | `contracts:252` | `list_pending_preserve_refs` in `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py:815` |
-| F10, `adapters` | `contracts:223`, `SKILL.md:134` | `cli/adapters.py:2309` |
-| the landing of a dispatch | `contracts:60`, `SKILL.md:125` | `dispatch_land.py:1840`, `:1900`, `:2060`, `:2205`, `:1291` |
-| `deploy reconcile-completions` | `contracts:164`, `SKILL.md:131` | `cli/deploy.py:2270` |
-| `refresh` pushes `loop/<slug>` | `SKILL.md:132` | `cli/refresh.py:392` |
-| `login --pkce` | `contracts:240` | `adapters/oidc_pkce.py:156`, `:202` |
+| F1, `land` keeps the loop branch | `contracts:251`, `SKILL.md:133` | `cli/land.py:362`, `:487`, `:1072`, `:1091`, `:1135`, `:1198` |
+| F1, `retire` | `contracts:234` | `cli/retire.py:307` |
+| F2, F4, `teardown` | `contracts:226`, `SKILL.md:132` | `cli/init.py:2697`, `core/teardown_preserve.py:47`, `cli/deploy.py:365` |
+| F3, `gate evaluate` | `contracts:239` | `core/gate.py:923`; `git grep -n "classify_review_tier(" -- src/shared/packages/pyforge-marshal/src` prints one call, `cli/gate.py:773`, and the definition; the record at `cli/gate.py:1213`; `.agents/skills/bmad-agent-dev/customize.toml:96` |
+| F5, `factory dispatch` on a file that is built | `contracts:101` | `core/dispatch_harness_done.py:195`, `:259`, `dispatch_land.py:1379`; `probe_land.py` |
+| F6, the verdict line | `contracts:107` | the rule of Story 142.5; see the last list |
+| F7, `preflight` | `contracts:216`, `SKILL.md:132` | `cli/init.py:1758`, `:1913` |
+| F8, `watch` | `contracts:258` | `cli/watch.py:638` |
+| F9, `preserve push --pending` | `contracts:295` | `list_pending_preserve_refs` in `src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py:815` |
+| F10, `adapters` | `contracts:266`, `SKILL.md:134` | `cli/adapters.py:2309` |
+| `login --pkce` | `contracts:283` | `adapters/oidc_pkce.py:156`, `:202` |
 
 `probe_land.py` calls `should_take_harness_done_land_only` and `ticket_landability_findings` with each status. It printed:
 
@@ -84,41 +160,44 @@ The checks T got after the review, each taken out in memory by `reverted.py`:
 tree {'park SKILL.md': 0, 'park contracts': 0, 'park lists': 0, 'verbs': 0, 'citations': 0, 'stale': 0}
 ```
 
-Green runs, the same pytest command, at edccff9a (`tests/unit -k seed` at d514ec71):
+Green runs, the same pytest command:
 
-| File | Exit | Last line |
+| File | At | Exit | Last line |
+| --- | --- | --- | --- |
+| T | 2dffc4d0 | 0 | 40 passed |
+| `tests/meta/test_skf_domain_skill.py` | 2dffc4d0 | 0 | 10 passed |
+| `tests/meta/test_public_contract.py` | 2dffc4d0 | 0 | 33 passed |
+| U | edccff9a | 0 | 29 passed |
+| `tests/unit/test_seed_templates_manifest.py` | edccff9a | 0 | 27 passed |
+| `tests/unit -k seed` | d514ec71 | 0 | 2201 passed, 8734 deselected |
+
+`git diff --stat edccff9a 2dffc4d0` names four files: this result file, `SKILL.md`, `contracts` and `skill-brief.yaml`.
+
+Gates, each `pixi run --frozen -e pyforge-guild <task>` unless another command is given:
+
+| Command | At | Exit |
 | --- | --- | --- |
-| T | 0 | 40 passed |
-| U | 0 | 29 passed |
-| `tests/meta/test_skf_domain_skill.py` | 0 | 10 passed |
-| `tests/unit/test_seed_templates_manifest.py` | 0 | 27 passed |
-| `tests/meta/test_public_contract.py` | 0 | 33 passed |
-| `tests/unit -k seed` | 0 | 2201 passed, 8734 deselected |
-
-Gates after the review, each `pixi run --frozen -e pyforge-guild <task>` unless another command is given:
-
-| Command | Exit |
-| --- | --- |
-| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources ticket-trace` | 2, one finding: 2 ids that the result file of 142.5 does not name (`MARSHL-CAP-314`, `MARSHL-REQ-267`); 142.3 is not in it |
-| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources deferred-work` | 0 |
-| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources home-path-citations` | 2, one finding: a home path at line 83 of the result file of 142.5; 142.3 is not in it |
-| `lint-types` | 0 |
-| `skill-lock-check` | 0 |
-| `bmad-estate-check` | 0 |
-| `python scripts/v6_planning_path_check.py` | 0 |
-| `python scripts/deferred_work_check.py` | 0 |
-| `docs-currency-check` | 2, three pages: `docs/reference/roadmap.md`, `docs/reference/station-cheat-sheet.md`, `docs/how-to/monitor-the-fleet.md` |
-| `llms-full-check` | 1, one finding: `markdown-it-py` is not in the catalog; `pixi.toml` and the catalog are not in this Story's commits |
-| `.pixi/envs/pyforge-steward/bin/python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider` | 0, 72 passed |
-| `.pixi/envs/pyforge-marshal/bin/marshal seed check --repo-root . --format json`, before the first template change and at the head | 0 and 0; `cmp` of the two reports exits 0 |
+| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources ticket-trace` | the head | 2, one finding: 2 ids that the result file of 142.5 does not name (`MARSHL-CAP-314`, `MARSHL-REQ-267`); 142.3 is not in it |
+| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources deferred-work` | the head | 0 |
+| `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources home-path-citations` | the head | 2, one finding: a home path at line 83 of the result file of 142.5; 142.3 is not in it |
+| `lint-types` | 2dffc4d0 | 0 |
+| `skill-lock-check` | 2dffc4d0 | 0 |
+| `python scripts/v6_planning_path_check.py` | 2dffc4d0 | 0 |
+| `bmad-estate-check` | edccff9a | 0 |
+| `python scripts/deferred_work_check.py` | edccff9a | 0 |
+| `docs-currency-check` | edccff9a | 2, three pages: `docs/reference/roadmap.md`, `docs/reference/station-cheat-sheet.md`, `docs/how-to/monitor-the-fleet.md` |
+| `llms-full-check` | edccff9a | 1, one finding: `markdown-it-py` is not in the catalog; `pixi.toml` and the catalog are not in this Story's commits |
+| `.pixi/envs/pyforge-steward/bin/python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider` | edccff9a | 0, 72 passed |
+| `.pixi/envs/pyforge-marshal/bin/marshal seed check --repo-root . --format json`, before the first template change and after the last | edccff9a | 0 and 0; `cmp` of the two reports exits 0 |
 
 `docs-currency` page this Story makes stale: `docs/reference/roadmap.md`, whose generator reads the ticket tree. Whether it was stale at 465ce534 was not checked.
 
 Not run or not verified:
 
 - Marshal's two suites after the review: the lead holds whole suites while another session's gate runs.
-- `contracts:80` says that a line below the last review section that is a verdict, or looks like one, refuses the file, as the lead gave the rule of Story 142.5. The code of this branch does not hold it: `below.py` gives `evaluate_land_only_spec_gate` a file whose review section ends with `Verdict: PASS` and that has `Verdict: FAIL` under a later `## Notes`, and prints `FAIL below permitted`. The sentence is true once the fix round of Story 142.5 is merged.
-- No test holds the sentences of the second table. They were read against the code.
+- `contracts:108` says that a line below the last review section that is a verdict, or looks like one, refuses the file, as the lead gave the rule of Story 142.5. The code of this branch does not hold it: `below.py` gives `evaluate_land_only_spec_gate` a file whose review section ends with `Verdict: PASS` and that has `Verdict: FAIL` under a later `## Notes`, and prints `FAIL below permitted`. The sentence is true once the fix round of Story 142.5 is merged.
+- No test holds the sentences about writes. They were read against the code, and no verb that writes, pushes, merges or starts a session was run.
+- `contracts:111` cites `core/dispatch_harness_done.py:L664-L722`. Story 142.5 moves those lines to `L687-L749`; the lead changes the citation when 142.5 is merged.
 - `detectors-ci`, the full `pr-preflight` and `spec_surface_check.py`: the lane brief leaves them to the lead. The files of the skill, the three templates, `README.md` and `docs/foundry/tier3-readers.toml` changed, and their surface stamps are not written.
 - `skf-update-skill` was not run. The skill, its reference, its brief, `metadata.json` and `provenance-map.json` were edited by hand at version 0.1.5.
 - `teardown`, `retire --execute`, `land`, `adapters`, `upstream`, `login`, `benchmark` and `preserve` were not run.
