@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: low
+flag-exempt: docs-only   # a deck is prose, and its row in `PITCH_TITLES` holds the deck's title
 ---
 
 # a deck tells what the product is and that nothing of it is built yet
