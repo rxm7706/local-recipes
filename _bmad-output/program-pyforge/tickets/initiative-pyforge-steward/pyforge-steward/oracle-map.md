@@ -63,7 +63,7 @@ same change.
 | STEWRD-CAP-21 | `suite.py`, `cli.py` | package | `unit/test_suite_pipeline_truth.py`, `unit/test_suite_fetchers_fail_open.py` | |
 | STEWRD-CAP-22 | `suite_advance.py`, `suite.py`, `cli.py` | package | `unit/test_suite_advance.py` | `anaconda upload` stays the operator's step by design. |
 | STEWRD-CAP-23 | `provision.py` | package, live-tree | `unit/test_provision_module.py`, `unit/test_locked_utility_skills.py` | A module is its row in the module set (Story 165.3): `tea` and `utility-skills`, the 6.x name of the `utility` row, install by their rows. `bmb`, `cis` and `manticore` have no row and are refused, and the conda packages' installers that laid all five are retired (Story 173.2). |
-| STEWRD-CAP-24 | `upgrade.py` | package | `unit/test_upgrade_native_path_spot_checks.py` | The matrix itself is the companion `install-matrix.md`. |
+| STEWRD-CAP-24 | `upgrade.py` | package, live-tree | `unit/test_upgrade_native_path_spot_checks.py`, `unit/test_native_path_spot_checks_live_tree.py` | The matrix itself is the companion `install-matrix.md`. Story 173.3: the live-tree module starts each entry's command from the Guild environment. |
 | STEWRD-CAP-25 | — | other-station | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py` | Doctor's suite-drift surfaces. |
 | STEWRD-CAP-26 | — | script, other-station | `recipes/bmad-suite/recipe.yaml`, `tests/packaging/test_bmad_suite_full_feature.py`, `.agents/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py` | Detailed by STEWRD-CAP-40..STEWRD-CAP-43. |
 | STEWRD-CAP-27 | `provision.py` | live-tree | `unit/test_provision_install_class_playbook.py` | |
