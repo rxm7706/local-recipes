@@ -304,9 +304,9 @@ class AtlasObservabilityHooks:
     @hook_impl
     def before_pipeline_run(self, run_params: dict[str, Any], pipeline: Any, catalog: Any) -> None:
         span = self._tracer.start_span("pipeline_run")
-        # Kedro records the run's pipelines as `pipeline_names` (None for the default pipeline); it never wrote a
-        # singular key, so a reader of one named every run `__default__` (Story 59.2, ATLAS-REQ-80).
-        names = run_params.get("pipeline_names") or ["__default__"]
+        # A Kedro session records `pipeline_names` (None for the default pipeline) and no singular key; kedro-dagster
+        # builds its own run_params with `pipeline_name` alone, so that key is the fallback (Story 59.2, ATLAS-REQ-80).
+        names = run_params.get("pipeline_names") or [run_params.get("pipeline_name") or "__default__"]
         span.set_attribute("pyforge.pipeline", ",".join(str(name) for name in names))
         self._pipelines.append(_PipelineFrame(span=span))
 

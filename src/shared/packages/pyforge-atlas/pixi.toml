@@ -72,8 +72,9 @@ filelock = ">=3.32.0"
 # lock kept kedro 1.6.0 and vizro 0.1.60 under the old ones.
 vizro = ">=1.0.1"                     # 1.0 removed vm.AgGrid (atlas Story 59.1); it asks for flask-caching <2.5
 # dagster stays at 1.13.28, the newest the estate solves: conda-forge's dagster-dg-cli and dagster-dg-core 1.13.29
-# to 1.13.35 require typer <0.26, and the estate locks typer 0.27 (docs/foundry/upstream-todos.yaml,
-# dagster-dg-typer-cap). No cap is written, so a later lock takes a newer release once upstream lifts that.
+# to 1.13.35 require typer <0.26, and the estate locks typer 0.27 and later (docs/foundry/upstream-todos.yaml,
+# dagster-dg-typer-cap). No cap is written. A lock keeps a record its spec allows, so when upstream lifts the
+# requirement this floor is raised to the new release and the lock written again, as kedro's and vizro's were.
 dagster = ">=1.13.28"
 # NOT declarable here: `boring_semantic_layer`. It is one of the Spec's two
 # recorded PyPI-only exceptions (with `kedro-mcp`) and has no conda-forge

@@ -5,8 +5,10 @@ through its logger, not through ``KedroDeprecationWarning``, so raising that war
 ``filterwarnings``) cannot catch the call. This module reads the source instead:
 
 * no call to a ``run`` method passes the keyword ``pipeline_name``, in ``src/``, ``tools/`` or ``tests/``;
-* no code under ``src/`` reads the key ``pipeline_name`` from a mapping. Kedro's ``run_params`` holds
-  ``pipeline_names``; the singular key was never there, so a reader of it gets its default on every run.
+* one place under ``src/`` reads the key ``pipeline_name`` from a mapping, and no other. A Kedro 1.9.0 session's
+  ``run_params`` holds ``pipeline_names`` and no singular key, so a reader of the singular key alone gets its default
+  on every session run. kedro-dagster 0.8.1 builds its own ``run_params`` with ``pipeline_name`` alone, so the
+  observability hook reads it as its fallback; ``tests/unit/observability/`` holds both shapes.
 
 Each scan is shown to find what it looks for, on source held in the test itself.
 """
@@ -19,6 +21,8 @@ from pathlib import Path
 MEMBER_DIR = Path(__file__).resolve().parents[2]
 SCANNED_FOR_CALLS = ("src", "tools", "tests")
 DEPRECATED_KEYWORD = "pipeline_name"
+#: The one module that may read the singular key: the span's fallback for a run of the Dagster plane.
+FALLBACK_READER = "src/pyforge/atlas/observability.py"
 
 
 def _python_files(*folders: str) -> list[Path]:
@@ -81,10 +85,11 @@ def test_no_run_call_passes_the_deprecated_keyword() -> None:
     assert offenders == {}, f"pass pipeline_names=[...] to KedroSession.run: {offenders}"
 
 
-def test_no_source_module_reads_the_deprecated_key() -> None:
-    offenders = {
+def test_only_the_span_s_fallback_reads_the_singular_key() -> None:
+    readers = {
         str(path.relative_to(MEMBER_DIR)): lines
         for path in _python_files("src")
         if (lines := reads_of_the_deprecated_key(path.read_text(encoding="utf-8")))
     }
-    assert offenders == {}, f"Kedro's run_params holds pipeline_names, never pipeline_name: {offenders}"
+    assert list(readers) == [FALLBACK_READER], f"a Kedro session's run_params holds pipeline_names: {readers}"
+    assert len(readers[FALLBACK_READER]) == 1, f"more than the one fallback read: {readers}"

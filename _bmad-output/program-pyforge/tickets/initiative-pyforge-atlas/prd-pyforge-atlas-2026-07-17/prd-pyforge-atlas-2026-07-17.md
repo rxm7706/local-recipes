@@ -3848,9 +3848,11 @@ deprecated.
 **Consequences (testable):**
 - `mcp.tools.run_pipeline` passes `pipeline_names=[<name>]` to `KedroSession.run`. `tests/unit/test_no_deprecated_kedro_call.py`
   fails on a `run(..., pipeline_name=...)` call under `src/`, `tools/` or `tests/`, and on a read of the key
-  `pipeline_name` under `src/`.
-- The observability span's `pyforge.pipeline` attribute joins the `pipeline_names` that Kedro records in `run_params`, and
-  reads `__default__` when Kedro records none; a test that runs a real session holds the key to what Kedro writes.
+  `pipeline_name` under `src/` anywhere but the span's one fallback.
+- The observability span's `pyforge.pipeline` attribute joins the `pipeline_names` that a Kedro session records in
+  `run_params`; without them it reads `pipeline_name`, the key `kedro-dagster` writes, and `__default__` when neither
+  names a pipeline. One test runs a real session and one builds `kedro-dagster`'s own `run_params`, so each key is held
+  to what its writer writes.
 - The package's pytest configuration raises `kedro.KedroDeprecationWarning` as an error.
 - Decomposes into **Epic 59**, Story 59.2.
 

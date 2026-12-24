@@ -36,7 +36,7 @@ The four environments that carry atlas lock `kedro` 1.9.0, `vizro` 1.0.1 and `ke
 ## Boundaries
 
 - Non-goal: atlas's own code, which atlas's Epic 59 moves; the floors other member packages declare in their own manifests; the lab environment's floors; `recipes/`; a cap on `typer`, `fastmcp` or `dagster`.
-- `dagster` keeps the floor `>=1.13.28` with no cap, so a later lock takes a newer release once its command-line packages accept the estate's `typer`.
+- `dagster` keeps the floor `>=1.13.28` with no cap. When its command-line packages accept the estate's `typer`, the floor is raised to that release and the lock written again: a lock keeps a record its spec allows.
 - Touch point: the four knowledge bases under `.claude/docs/` (Kedro, its ecosystem, Kedro-Viz, Vizro) belong to the django-kedro planning change. Their lines on what atlas's environment resolves are corrected here once `main` holds the files.
 
 ## References

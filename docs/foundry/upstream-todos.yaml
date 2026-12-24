@@ -372,10 +372,10 @@ items:
     evidence:
       - conda-forge's dagster-dg-cli and dagster-dg-core 1.13.29 to 1.13.35 require typer <0.26; 1.13.28, the last release without it, asks for typer and typer >=0.15.1,<1.0
       - the same requirement is in the projects' own metadata on PyPI (dagster-dg-core 1.13.29 and 1.13.35 ask typer<0.26,>=0.15.1), so the recipe copied it
-      - the estate locks typer 0.27.2, and src/shared/packages/pyforge-scribe/pixi.toml floors typer >=0.27.0
+      - the estate's solve group locks typer 0.27.2 on linux-64 and win-64 and 0.29.2 on osx-arm64-min, and src/shared/packages/pyforge-scribe/pixi.toml floors typer >=0.27.0
       - kedro-dagster 0.8.1 needs dagster-dg-cli, so a trial lock with dagster >=1.13.35 failed on osx-arm64-min (2026-12-24, under pixi 0.85.0)
       - held environments are pyforge-atlas, pyforge-container, pyforge-foundry-full and pyforge-foundry-full-stack, on every platform; conda-forge's newest that day was 1.13.35
-      - src/shared/packages/pyforge-atlas/pixi.toml floors dagster >=1.13.28 with no cap; clears when a dagster release accepts typer 0.27, and the next lock then takes it
+      - src/shared/packages/pyforge-atlas/pixi.toml floors dagster >=1.13.28 with no cap; clears when a dagster release accepts the estate's typer. A lock keeps a record its spec allows, so the floor is then raised to that release and the lock written again
     target:
       tracker: github
       repo: dagster-io/dagster
@@ -397,7 +397,7 @@ items:
       - in a conda-forge environment on Python 3.14 with kedro-mcp 0.1.2, fastmcp 4.2.11 and mcp 2.4.1, importing kedro_mcp.server raises ModuleNotFoundError, No module named 'fastmcp.prompts.prompt' (2026-12-24)
       - kedro_mcp/server.py line 3 imports PromptMessage and TextContent from fastmcp.prompts.prompt
       - kedro-mcp 0.1.2 is the newest release on PyPI and asks for fastmcp>=0.3 with no upper bound, so the package resolves beside fastmcp 4 and then fails
-      - pixi.toml declares kedro-mcp >=0.1.2 and fastmcp >=4.2.10 in the local-recipes feature, the operator's lab; the lock holds that pair
+      - pixi.toml declares kedro-mcp >=0.1.2 and fastmcp >=4.2.10 in the local-recipes feature, the operator's lab; the lock holds kedro-mcp 0.1.2 with fastmcp 4.2.10, one patch below the release measured, and that pair was not run
       - nothing in the estate loads kedro-mcp; atlas's MCP face is the official SDK, and atlas's test_no_inline_io.py holds kedro_mcp out of atlas's code
       - clears when a kedro-mcp release imports beside fastmcp 4; no cap on fastmcp is written meanwhile
     target:
