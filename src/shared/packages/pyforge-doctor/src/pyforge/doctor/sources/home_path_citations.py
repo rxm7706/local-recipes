@@ -226,9 +226,10 @@ def _record_class(rel: str, text: str) -> str | None:
         return "memlog"
     if rel.endswith(store.PLAN_SUFFIXES):
         front = _FRONTMATTER_RE.match(text)
-        status = _STATUS_RE.search(front.group(1)) if front else None
+        keys = front.group(1) if front else ""
+        status = _STATUS_RE.search(keys)
         if status is not None and status.group(1) == "done":
-            if not rel.endswith(store.RESULT_SUFFIX) or _TICKET_RE.search(front.group(1)):
+            if not rel.endswith(store.RESULT_SUFFIX) or _TICKET_RE.search(keys):
                 return "done-plan"
     return None
 
