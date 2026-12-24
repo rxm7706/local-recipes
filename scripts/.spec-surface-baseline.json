@@ -3467,7 +3467,7 @@
    "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/flags.py": "397a6a7fd961b7cffc6b395338a847a464538c84",
    "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/page_object.py": "f13d22298f5494eef90aec3c266a3f1d05ca8d17",
    "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/py.typed": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
-   "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py": "d3564ab00ebeb870239b5f123c2a64f8dccdfdf0",
+   "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py": "3948eef6922e5bfe7c132e9bc096f0d88a1e71bf",
    "src/shared/packages/pyforge-testing-kit/tests/conftest.py": "488440916f7d10f4d2570f23ad921837db235b1a",
    "src/shared/packages/pyforge-testing-kit/tests/meta/test_flag_fixture_matches_the_platform_tree.py": "d7f26609009cd822ff879c7cbd54921e40b6b14d",
    "src/shared/packages/pyforge-testing-kit/tests/meta/test_public_contract.py": "15c9c28efb1359e3fc2a5ce4d0709d83ae01621c",
@@ -3479,12 +3479,12 @@
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_families.py": "8508c0af7f262a16d077e9ec21c135ab64ced502",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_flags.py": "9a220ffbc90dbc69fe3db36693ab4aea90e4bb30",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_station_api_contract.py": "c024d20526cc3e8832607edb096afd0a6f0b0d8d",
-   "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store.py": "9ae65432f479596fb29b283b93e64f4c215f9a63",
+   "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store.py": "0efa2c1cb59385d47a605eb55978b6f585720c30",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store_reader_fields.py": "9ca5b550b1406eac7a2cc80dfb4b266ed0f691ae",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store_runs_the_script.py": "33602b9759c4a29ed43956a54559034849c222bd",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_ticket_store_writes_what_139_3_wrote.py": "c4935bf7608c8437441c43687c73c10f6261d714"
   },
-  "memlog": "671636657fc158cabc1fd5c7bdacb7b9e40057d2"
+  "memlog": "7546babf10437933c17a0a6a8cad8b23fa4fffc7"
  },
  "mason/pyforge-mason": {
   "files": {

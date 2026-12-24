@@ -165,7 +165,8 @@ def test_an_unreadable_list_is_could_not_run(tmp_path: Path) -> None:
 
 def test_the_tracked_answers_are_the_rulings_in_setup_s_format() -> None:
     """Rulings (i) and (ad) of 2026-12-07, in the one shape setup's --module-answers reads: [modules."<code>"]
-    tables of strings and nothing else. The three paths carry {project-root}/, the form v7's own defaults use."""
+    tables of strings and nothing else. The three paths carry {project-root}/, the form v7's own defaults use.
+    Skill Forge's two answers joined on 2026-12-24 (steward Story 173.1): the values its version 12 config held."""
     data = tomllib.loads((ROOT / ANSWERS).read_text(encoding="utf-8"))
     assert set(data) == {"modules"}
     assert data["modules"] == {
@@ -173,6 +174,12 @@ def test_the_tracked_answers_are_the_rulings_in_setup_s_format() -> None:
         "creative": {"record_folder": "{project-root}/docs/foundry/creative", "voice_guide": ""},
         "founder": {"record_folder": "{project-root}/docs/foundry/founder"},
         "method": {"repo_topology": "monorepo"},
+        "skf": {
+            "skills_output_folder": "{project-root}/.agents/skills",
+            "forge_data_folder": (
+                "{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data"
+            ),
+        },
     }
     for folder in ("presentations/_design-systems/modernist", "docs/foundry/creative", "docs/foundry/founder"):
         assert (ROOT / folder).is_dir(), folder
