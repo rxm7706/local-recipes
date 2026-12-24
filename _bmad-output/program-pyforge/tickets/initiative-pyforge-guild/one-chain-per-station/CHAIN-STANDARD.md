@@ -160,9 +160,10 @@ The Story file and its plan or result file replaced the v6 ledger key and story 
   naming its AD.
 - An **AD** cites the FR/CAP it decides for.
 - A **Story** is a `tickets.toml` entry whose `covers` names the capability
-  and requirement ids it serves. That replaced the v6 story heading's `FR:`
-  and `AD:` lines and its CAP range; INV-A now holds that every capability
-  line is covered by an epic or an entry (`chain-completeness`).
+  and requirement ids it serves; that replaced the v6 story heading's `FR:`
+  line and its CAP range. The `AD:` line has no key of its own: the ticket
+  template names an AD in an entry's `references`. INV-A now holds that every
+  capability line is covered by an epic or an entry (`chain-completeness`).
 - A **Story file**, `story-<slug>.md`, holds the Story's requirements and
   joins its entry by `id`; its plan or result file holds the status. They
   replaced the story spec and the ledger key.
