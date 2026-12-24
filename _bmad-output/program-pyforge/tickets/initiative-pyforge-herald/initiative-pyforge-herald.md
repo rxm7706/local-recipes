@@ -160,6 +160,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-65: Every output herald keeps current shall say what the tree is on the day it was last refreshed, and nothing about earlier states of it.
 - HERALD-CAP-66: Herald shall keep its outputs current through two acts: the structural currency check `scripts/deck_currency.py` and the refresh run.
 - HERALD-CAP-67: A reader shall see and download any version of a deck's outputs that the repository ever held, with git as the history.
+- HERALD-CAP-68: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages.
 
 ## Constraints
 

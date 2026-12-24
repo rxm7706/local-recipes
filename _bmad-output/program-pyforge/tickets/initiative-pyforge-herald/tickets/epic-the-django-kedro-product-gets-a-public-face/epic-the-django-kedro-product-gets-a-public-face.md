@@ -1,0 +1,65 @@
+---
+type: epic
+title: "The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
+parent: initiative-pyforge-herald
+covers: [HERALD-CAP-68]
+sources: [docs/dreams/pyforge-herald.md, docs/dreams/django-kedro.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md]
+after: []
+refined: true
+risk: medium
+---
+
+# The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
+
+## Description
+
+Minted 2026-12-24 from the station Dream's entry of that date, "The django-kedro product gets a public face: a deck, a poster and docs pages". The operator asked whether the plan of the `django-kedro` product held the herald work, the infographic, the decks and the pages on GitHub Pages, and asked for it to be included if it did not. It did not: the plan held the product and nothing that shows it. This epic makes a deck, a poster, an executive summary with its exports, a facts ledger, two docs pages and a dossier entry.
+
+## Outcome
+
+A reader who has never opened the planning set learns what the product is, why it is wanted and how far it has come, and every figure they meet comes from a tracked file.
+
+## Requirements
+
+- HERALD-CAP-68: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages.
+
+## Done when
+
+- Stories 76.1 to 76.5 are done.
+- `pixi run -e pyforge-guild deck-facts django-kedro --check` ends in a summary line with 0 unmarked, 0 mismatch and 0 drifted, over the slide prototype too, and `pixi run -e pyforge-guild deck-currency -- --deck django-kedro` reports no finding.
+- A second `pixi run -e pyforge-herald herald deck sync-all --slug django-kedro` reports the deck `unchanged`, and `pixi run -e pyforge-herald python -m pyforge.herald.deck_versions` exits 0.
+- `pixi run -e pyforge-herald deck-qa django-kedro` reports no finding, a reviewer has looked at its contact sheet and at the poster's full-page render, and the poster meets each floor of `infographic-standard.md`.
+- `pixi run -e site pages-check` exits 0 on a build that holds both docs pages and the dossier entry, and both halves of herald's suite exit 0.
+- A reader who has not seen the plan says, from the deck alone, what the product is for and what of it exists today.
+
+## Boundaries
+
+- Non-goal: the product's own public site, in its own repository. It is DJKDRO-CAP-39 on steward's ticket and `E33` in the product's PRD.
+- Non-goal: publishing. The operator publishes the deck and the poster as artifacts, and `herald deck record-publish` records each publish afterwards (HERALD-CAP-66).
+- Non-goal: the refresh after the product's Run stage lands. It is a refresh run of HERALD-CAP-66 with a Story of its own, minted when steward's Epics 174 to 178 are done.
+- Non-goal: a new section on the dossier. HERALD-CAP-64 closes the list of sections, so the entry stands inside one the dossier has.
+- Non-goal: a change to what the station decks show. A row that `deck-facts` learns for a Spec unit leaves the ledger of every other deck as it is.
+- No surface says more of the earlier private proof of the idea than that it exists, or names a path, a person or a machine.
+- Touch point: the planning set of the product, read and never edited here; owner: steward's initiative, the unit `django-kedro`.
+- `deck-currency` holds a deck outside the station family to the fleet's current names and its stamps only. That such a deck states the present is checked by `deck-facts` for marked figures and by a reviewer for prose.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md, section Requirements, HERALD-CAP-68
+- capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md, section HERALD-CAP-68
+- dream — docs/dreams/pyforge-herald.md, the entry of 2026-12-24, "The django-kedro product gets a public face: a deck, a poster and docs pages"
+- dream — docs/dreams/django-kedro.md, section Operator rulings
+- guide — docs/how-to/presentation-deck.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
+
+## Notes
+
+- Decision: 2026-12-24, the facts ledger is built first. Every figure on a surface is a marked fact with a ledger row, and the ledger writes no product name, so it can start while the name is open.
+- Decision: 2026-12-24, the three Marp sources are written with the summary and the exports, where herald's how-to puts them, and not with the deck.
+- Waits on the product's name (operator ruling 5 of `docs/dreams/django-kedro.md`) because: Stories 76.2, 76.3 and 76.4 write it on slides, in the poster and in file names. Their plans carry the blocker, and only the operator lifts it.
+- Assumption: Stories 76.1 and 76.5 do not wait on the name. The ledger holds none, and the docs pages and the dossier entry use the working name `django-kedro` and say that no name is chosen, as the product's Dream does.
+- Assumption: the folder `presentations/django-kedro/` and the dated export names keep that slug under any name, because `deck-facts` finds the Spec unit by the folder's name.
+- Assumption: the deck and the poster use the Modernist design system, as the station decks do (HERALD-CAP-7), and not the product's own look, which the operator has not yet judged. No design run of their own is planned: the infographic standard and the six-act framework settle their form.
+- Assumption: the infographic standard's cast floor asks for a full card for every station. For a product the cast is its roles and its parts, and the README ledger row says so.
+- Open question: the operator, before Story 76.3 lands: does the poster join the infographic gallery and the deck families on GitHub Pages? Until it is answered it does not. The gallery lists ten PyForge posters by name (`docs-site/src/content/site.yml`), and the site's tests hold the count at ten.

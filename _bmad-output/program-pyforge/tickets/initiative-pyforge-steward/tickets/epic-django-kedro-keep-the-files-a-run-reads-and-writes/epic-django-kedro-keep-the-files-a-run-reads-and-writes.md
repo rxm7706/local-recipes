@@ -1,0 +1,73 @@
+---
+type: epic
+title: "Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+parent: initiative-pyforge-steward
+covers: [DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11]
+okrs: [OKR-10, OKR-13, OKR-14]
+invariants: [INV-3, INV-10, INV-13, INV-14, INV-15, INV-19, INV-30, INV-31]
+sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
+after: []
+refined: false
+risk: high
+---
+
+# Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
+
+## Description
+
+The ledger opens with files. A dataset that the project's catalog keeps as a file inside the checkout becomes a kept file: a run finds the right version at its usual path, and what it writes becomes a new version. A dataset page lists the versions and the run that wrote each, and the project's catalog stays as it is. It is the PRD's `E19`, on ruling 19. If the stage runs late, the PRD moves this epic to Watch; Epics 176 and 177 stay together.
+
+## Outcome
+
+A person who holds a figure reaches the run that made it, and a run finds the files it needs.
+
+## OKRs
+
+The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+
+| Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
+|---|---|---|---|---|---|---|---|
+| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same source answers, each release | E01, E19, E20 |
+| **OKR-13** Design tasks passed | Of the design's 8 tasks, those that 8 of 10 people pass with no help | None tested | 5 | 7 | 8 | The same watched sessions as OKR-3; a task counts once its epic has shipped | E02, E03, E07, E16, E17, E19 |
+| **OKR-14** From a figure to its run | Time a person needs to get from a figure on a page, dashboard, slide or sheet to the run that made it | Not possible from the reference project's dashboard | 5 min | 3 min | 1 min | Watched sessions with five figures, before each release that adds a way out | E13, E19, E25, E27, E29 |
+
+## Invariants
+
+The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
+
+- INV-3 — Honest data: This epic shall keep the rule as the PRD states it.
+- INV-10 — People approve: This epic shall keep the rule as the PRD states it.
+- INV-13 — One row for each version: This epic shall keep the rule as the PRD states it.
+- INV-14 — Projects stay apart: This epic shall keep the rule as the PRD states it.
+- INV-15 — The record outlives the data: This epic shall keep the rule as the PRD states it.
+- INV-19 — Usable by keyboard and screen reader: This epic shall keep the rule as the PRD states it.
+- INV-30 — Every refusal explains itself: This epic shall keep the rule as the PRD states it.
+- INV-31 — One look: This epic shall keep the rule as the PRD states it.
+
+## Done when
+
+- `seed_gaps` reads four uploaded files and leaves four new versions, with no changed line in the reference project's nodes or catalog (OKR-10).
+- A person who has a dataset's name and a day reaches the run or the upload that made its version (OKR-14, INV-13).
+- Two requested runs that add to one dataset leave both additions, and another project can neither overwrite nor prune it (INV-14).
+- Each of the PRD's 11 numbered lines under `E19` has a passing check (gate `QG-003`).
+
+## Boundaries
+
+- Non-goal: dataset rows in PostgreSQL (`E04`) and DuckLake (`E15`); a comparison of two versions (`E07`); a run outside the product that saves (ruling 12).
+- Touch point: `pyforge-atlas` — its owner's marks on which files are caches and which add to their own past; owner: atlas.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11
+- dream — docs/dreams/django-kedro.md, section Operator rulings
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E19: Keep the files a run reads and writes
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the row E19, and section The reference project
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Find the run behind a version
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Run: E19
+
+## Notes
+
+- Waits on the product's name (ruling 5) because: no Story is minted before it.
+- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.
