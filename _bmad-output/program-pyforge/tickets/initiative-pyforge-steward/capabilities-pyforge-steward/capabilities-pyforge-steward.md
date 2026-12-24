@@ -115,6 +115,8 @@ one command takes a stale package through autotick (tag-mode, or a new HEAD-adva
 
 `steward provision --module` grows `_SUPPORTED_MODULES` from `{bmb}` to `{bmb, tea, cis, utility-skills, manticore}` — each addition manifest-recorded, skill-name-collision-checked, retired-ID guard + integrity meta tests green, reproducible on a fresh clone. WDS is an explicit skip (deprecated in 6.12.0's module registry, folded into `bmad-ux`; retired from the roster 2026-09-05). Success: all five wire-decided modules provision through the verb and `.claude/skills` gains the expected skill sets. *(Shipped: steward 15.3.)* Since steward Story 164.13 the skills land under `.agents/skills/`, linked from the harness folders (STEWRD-CAP-191).
 
+Until 2026-12-24 the line read: "`steward provision --module` shall support `bmb`, `tea`, `cis`, `utility-skills` and `manticore`, each addition manifest-recorded and skill-name-collision-checked." The paragraph above and the `verified:` line below record what Story 15.3 shipped, not what the tree holds: a module is now its row in `docs/governance/bmad-module-set.toml` (steward Story 165.3), and Story 173.2 deleted `_SUPPORTED_MODULES` with the code that ran the conda packages' installers. The line names the nine rows of that file. `utility-skills` is still taken, as the 6.x name of the row `utility`; `bmb`, `cis` and `manticore` have no row, and the verb refuses each and names the rows there are. The verb counts a skill as installed when `skills-lock.json` holds it at its row's ref with a real folder, and it refuses to run where the Skills CLI would replace a skill folder that the lock does not hold from the row's source. What the verb installs follows the file, with no change of code, so a row that joins or leaves the file changes this line too. The rewording is the lead's reading of the tree.
+
   - **verified:** 2026-09-11 — `steward provision --module` live at `provision.py`, confirmed supporting exactly `{bmb, cis, manticore, tea, utility-skills}` (5, matches WDS-excluded roster); same live check + 104-test coverage as `spec-bmad-module-provisioning` CAP-1 (that spec's own `verified:` line, this same sweep).
 
 ## STEWRD-CAP-24
@@ -214,6 +216,8 @@ one command (steward duty or CFE script) resolves upstream latest per member usi
 ## STEWRD-CAP-43
 
 publish `bmad-suite` to SelfExplainML; add optional `feature.bmad-suite-full` in `pixi.toml` that depends on `bmad-suite` instead of enumerating members. Success: `pixi install -e bmad-suite-full`, the environment that composes the feature, resolves the bundle (amended 2026-12-03, Epic 159); documented in install-matrix.
+
+Until 2026-12-24 the line read: "The estate shall publish `bmad-suite` to SelfExplainML and add an optional `feature.bmad-suite-full` in `pixi.toml` that depends on it." It retired on that date. Asked which of the bmad packages that only SelfExplainML holds should leave the lock, the operator chose all four groups offered, "bmad-suite metapackage" among them (the steward Dream's entry of 2026-12-24, "The estate's bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0 move"). Story 173.2 removed the feature and the environment `bmad-suite-full` from `pixi.toml`, and `tests/packaging/test_bmad_suite_full_feature.py` holds that both stay gone. The metapackage's recipe and its member list stay under `recipes/bmad-suite/` (STEWRD-CAP-26, STEWRD-CAP-40 to STEWRD-CAP-42). The `verified:` line below is of the tree before that Story.
 
   - **verified:** 2026-09-11 — the served `conda.anaconda.org/selfexplainml/noarch/repodata.json` lists real published `bmad-suite` builds (2026.9.1, 2026.9.5, 2026.9.9 — 2026.9.11 from this session not yet uploaded, an operator step by design); `feature.bmad-suite-full` present as `pixi.toml`'s `[feature.bmad-suite-full]` table; `tests/packaging/test_bmad_suite_full_feature.py` 9/9 pass.
 
@@ -545,9 +549,13 @@ list, share, and add-as-a-reviewed-listing the Frames that already live in git. 
 
 mybmad uses the estate PostgreSQL and estate Keycloak/OIDC. Success: Prisma applies only in schema `mybmad`. Login is `COMPONENT_OIDC_*` / Keycloak. No Better Auth passwords on the wielded path. `src/platform/` adds no login views.
 
+On 2026-12-24 this success is not met (the lead's reading, not a ruling): no environment has held the `mybmad` launcher since steward Story 173.2 (`pixi.toml`, `pixi.lock` and `environment.yaml` do not name it), so nothing here runs mybmad on the estate's PostgreSQL or Keycloak, and the launcher its recipe builds starts a PostgreSQL cluster of its own and sets up Better Auth (`recipes/mybmad-dashboard/wrapper/src/mybmad_dashboard/launcher.py:217`, `:383` and `:384`); the schema `mybmad` and its grants stay (`src/platform/db/changelog/changes/pyforge-mybmad-1-schema.sql:4`), and DW-steward-173-2-2 holds the gap.
+
 ## STEWRD-CAP-126
 
 The host can show mybmad after the same OIDC session. Success: django-pyforge chrome lists or embeds mybmad as a surface. Not `/stations/mybmad/`, not `/console/`. The process stays the sidecar. `retired-console-check` stays green.
+
+On 2026-12-24 this success is met in part (the lead's reading, not a ruling): the host still lists mybmad as a tile for a request that carries a role of its OIDC session (`src/shared/packages/django-pyforge/src/django_pyforge/context_processors.py:31`) and mounts no route for it, but the tile is a link to `MYBMAD_PUBLIC_URL`, and no environment has held the `mybmad` launcher that would answer there since steward Story 173.2, so the clause on the sidecar process is not met; DW-steward-173-2-2 holds the gap.
 
 ## STEWRD-CAP-127
 

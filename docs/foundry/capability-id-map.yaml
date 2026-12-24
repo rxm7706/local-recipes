@@ -593,7 +593,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-43"
     cited_as: ["spec-pyforge-steward CAP-43", "spec-pyforge-steward:CAP-43", "pyforge-steward:CAP-43", "spec-bmad-suite-metapackage CAP-4"]
     handle: "Channel publish + pixi feature (optional follow-on)"
-    marker: "(shipped 2026-09-09)"
+    marker: "(retired 2026-12-24: the operator ruled the `bmad-suite` metapackage out of the lock; steward Story 173.2 removed the feature and the environment `bmad-suite-full`)"
     provenance: "spec-bmad-suite-metapackage CAP-4"
   - id: "STEWRD-CAP-44"
     spec: "pyforge-steward"
@@ -1331,7 +1331,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-125"
     cited_as: ["spec-pyforge-steward CAP-125", "spec-pyforge-steward:CAP-125", "pyforge-steward:CAP-125", "spec-suite-scaffold-and-mybmad-sidecar CAP-2"]
     handle: "mybmad uses the estate PostgreSQL and OIDC, not its own"
-    marker: "(shipped 2026-09-13)"
+    marker: "(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)"
     provenance: "spec-suite-scaffold-and-mybmad-sidecar CAP-2"
   - id: "STEWRD-CAP-126"
     spec: "pyforge-steward"
@@ -1340,7 +1340,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-126"
     cited_as: ["spec-pyforge-steward CAP-126", "spec-pyforge-steward:CAP-126", "pyforge-steward:CAP-126", "spec-suite-scaffold-and-mybmad-sidecar CAP-3"]
     handle: "the host shows mybmad on the same OIDC session"
-    marker: "(shipped 2026-09-13)"
+    marker: "(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)"
     provenance: "spec-suite-scaffold-and-mybmad-sidecar CAP-3"
   - id: "STEWRD-CAP-127"
     spec: "pyforge-steward"
@@ -5399,7 +5399,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-57"
     cited_as: ["spec-pyforge-marshal CAP-57", "spec-pyforge-marshal:CAP-57", "pyforge-marshal:CAP-57", "spec-bmad-loop-governance CAP-1"]
     handle: "gated story loops"
-    marker: "(shipped 2026-09-16)"
+    marker: "(retired 2026-12-24: the skill these loops drive, `bmad-build-auto`, left the estate in steward Story 170.5, and marshal launches no bmad-loop run, MARSHL-CAP-309)"
     provenance: "spec-bmad-loop-governance CAP-1"
   - id: "MARSHL-CAP-58"
     spec: "pyforge-marshal"

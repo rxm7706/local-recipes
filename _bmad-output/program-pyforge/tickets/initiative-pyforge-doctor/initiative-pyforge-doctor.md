@@ -178,7 +178,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-103: Doctor's `burn-down-audit` source shall fail a burn-down story that reads done before its independent audit is written.
 - DOCTOR-CAP-104: Every Doctor source shall read the planning store through one adapter, naming a retired planning path in Doctor's code.
 - DOCTOR-CAP-105: Doctor's `ticket-trace` source shall run upstream's `tickets.py trace` for each initiative and relay each coverage gap per station, as failures.
-- DOCTOR-CAP-106: Doctor's `spec-lint` source shall run upstream's `spec_lint.py` over each initiative's ticket files and relay its findings per station, as failures.
+- DOCTOR-CAP-106: Doctor's `spec-lint` source shall run Doctor's packaged linter over each initiative's ticket files and relay its findings per station, as failures.
 - DOCTOR-CAP-107: Doctor's `ticket-trace` and `spec-lint` sources shall each fail a pull request once their own count is zero.
 - DOCTOR-CAP-108: Doctor's chain-completeness source shall not report a capability line that its initiative's Notes name on a Parked: or Dropped: line.
 - DOCTOR-CAP-109: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it.
