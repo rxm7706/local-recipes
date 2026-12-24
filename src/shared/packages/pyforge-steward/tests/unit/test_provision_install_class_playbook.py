@@ -1,10 +1,13 @@
 """Story 31.1 — class-keyed playbook is the operator path (CAP-27).
 
-Locks five contracts: `steward provision --help` names the playbook;
+Locks six contracts: `steward provision --help` names the playbook;
 the playbook's rows list pixi, cited native wire, and steward surface;
 native-wire fragments are citations of install-matrix.md, never invented;
-the help names no module the module set does not hold, and each steward command
-of the register, the playbook and the matrix is one steward takes (Story 173.3).
+the help names no module the module set does not hold; each steward command
+of the register, the playbook and the matrix is one steward takes, and each
+installer command of theirs is for another project and names each module it lays
+with a ref; and the two hazards that delete a reader's work stand on each page
+that names their tool (Story 173.3).
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import yaml
 
 from pyforge.steward.cli import INSTALL_CLASS_PLAYBOOK, build_parser
 from pyforge.steward.fresh_clone import NATIVE_CMD
@@ -36,11 +40,11 @@ _SIX_PIECES = (
 
 # One matrix-owned native phrase each piece must carry (install-matrix.md).
 _REQUIRED_CITATIONS = {
-    "bmad-method": "bmad-method install -m core-tools#<ref>,<code>#<ref>",
+    "bmad-method": "bmad-method install --directory <project> -m core-tools#<ref>,method#<ref>",
     "bmad-loop": 'uv tool install "bmad-loop[tui]',
     "bmad-module-skill-forge": "pyforge steward provision --module skf",
     "bmad-labs-skills": "add bmad-labs/skills/skills#<ref> -s <name>",
-    "bmad-dashboard": "corepack prepare pnpm@10.26.2",
+    "bmad-dashboard": "pixi run -e cfe recipe-build recipes/bmad-dashboard",
     "bmad-module-template": "Use this template",
 }
 
@@ -119,9 +123,18 @@ def test_playbook_cites_install_matrix_and_lists_six_classes():
             assert fragment in matrix, f"{piece}: invented native fragment {fragment!r} is not in install-matrix.md"
 
 
-def _module_rows() -> set[str]:
+def _module_set() -> dict[str, dict]:
+    """`{row name: the row}` of the module set."""
     document = tomllib.loads((_repo_root() / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8"))
-    return {row["name"] for row in document["source"]}
+    return {row["name"]: row for row in document["source"]}
+
+
+def _module_refs() -> dict[str, str]:
+    return {name: row["ref"] for name, row in _module_set().items()}
+
+
+def _module_rows() -> set[str]:
+    return set(_module_set())
 
 
 def test_the_module_help_names_only_rows_the_module_set_holds(capsys):
@@ -142,19 +155,28 @@ def test_the_module_help_names_only_rows_the_module_set_holds(capsys):
 
 #: Row 11 of the register says that this command is not for the template, so it stands there without a name.
 _BAN_WITHOUT_A_NAME = "steward provision --module"
+_REGISTER, _PLAYBOOK, _MATRIX = _PAGES = ("adoption-register.md", "install-class-playbook.md", "install-matrix.md")
+
+
+def _page_text(page: str) -> str:
+    return (_repo_root() / INSTALL_CLASS_PLAYBOOK).with_name(page).read_text(encoding="utf-8")
+
+
+def _code_spans(text: str) -> list[str]:
+    """Each code span of the text, its whitespace collapsed."""
+    return [" ".join(span.split()) for span in re.findall(r"`([^`]+)`", text)]
 
 
 def _steward_commands(page: str) -> list[str]:
-    """Each code span of the page that starts with steward's command line, its whitespace collapsed."""
-    text = (_repo_root() / INSTALL_CLASS_PLAYBOOK).with_name(page).read_text(encoding="utf-8")
-    spans = (" ".join(span.split()) for span in re.findall(r"`([^`]+)`", text))
+    """Each code span of the page that starts with steward's command line."""
+    spans = _code_spans(_page_text(page))
     return [span for span in spans if re.match(r"(?:pyforge )?steward [a-z]", span) and span != _BAN_WITHOUT_A_NAME]
 
 
-@pytest.mark.parametrize("page", ["adoption-register.md", "install-class-playbook.md", "install-matrix.md"])
+@pytest.mark.parametrize("page", _PAGES)
 def test_each_steward_command_of_a_page_is_one_the_tree_takes(page: str, capsys):
-    """Story 173.3 (STEWRD-REQ-84): steward's own parser takes each, the row it names is in the module set, and none is
-    the retired ``--runner``. Nothing is run."""
+    """Story 173.3 (STEWRD-REQ-84): steward's own parser takes each, the row it names is in the module set, none is the
+    retired ``--runner``, and a move carries ``--apply``, without which it moves nothing. Nothing is run."""
     commands = _steward_commands(page)
     assert commands, f"{page} names no steward command"
     refused = []
@@ -171,4 +193,107 @@ def test_each_steward_command_of_a_page_is_one_the_tree_takes(page: str, capsys)
                 refused.append(f"{command}: the module set holds no row {row!r}")
         if getattr(ns, "runner", None):
             refused.append(f"{command}: --runner is retired")
+        if getattr(ns, "upgrade_verb", None) == "bmad-core" and not ns.apply:
+            refused.append(f"{command}: without --apply it prints a report and moves nothing")
     assert not refused, f"{page} names command(s) this tree does not take: {refused}"
+
+
+#: What `bmad-method install` lays beside the modules it is given: `core-tools` each time, and `method` with these two.
+#: The keys `always` and `requires` of the locked package's `modules.yaml` say it; a test below compares.
+_ALWAYS_LAID = frozenset({"core-tools"})
+_LAID_WITH = {"tea": {"method"}, "bmad-loop": {"method"}}
+
+
+def _installer_commands(text: str) -> list[str]:
+    """Each `bmad-method install` of the text that names modules, in a code span or on a line of its own."""
+    flat = re.sub(r"`[^`]+`", lambda span: " ".join(span[0].split()), text)
+    found = re.findall(r"bmad-method install[^`\n]*", flat)
+    return [command.strip() for command in found if re.search(r"\s(?:-m|--modules)\s", command)]
+
+
+def _installer_fault(command: str, refs: dict[str, str]) -> str | None:
+    """Why a reader must not copy the command, or None. It is for another project, and a module it lays without a ref
+    comes from its default branch (Story 173.3's review: ``-m tea#<ref>`` alone laid two modules that way)."""
+    argv = shlex.split(command)
+    given = dict(zip(argv, argv[1:], strict=False))
+    picked = {
+        code: ref for code, _, ref in (m.partition("#") for m in given.get("-m", given.get("--modules")).split(","))
+    }
+    laid = _ALWAYS_LAID.union(picked, *(_LAID_WITH.get(code, set()) for code in picked))
+    if "--directory" not in given:
+        return "it names no other project (--directory)"
+    if bare := sorted(code for code in laid if not picked.get(code)):
+        return f"it lays {', '.join(bare)} without a ref"
+    if moved := sorted(code for code, ref in picked.items() if ref not in ("<ref>", refs.get(code))):
+        return f"the module set holds another ref for {', '.join(moved)}"
+    return None
+
+
+@pytest.mark.parametrize("page", _PAGES)
+def test_each_installer_command_of_a_page_lays_each_module_from_a_ref(page: str):
+    commands = _installer_commands(_page_text(page))
+    assert commands, f"{page} names no installer command"
+    faults = [f"{command}: {fault}" for command in commands if (fault := _installer_fault(command, _module_refs()))]
+    assert not faults, f"{page} names installer command(s) a reader must not copy: {faults}"
+
+
+def test_the_studio_remedy_lays_core_tools_from_the_module_sets_ref():
+    """The remedy `steward init` prints for Herald's studio is copied as it stands, so its ref is typed there."""
+    rows = yaml.safe_load((_repo_root() / "docs/governance/machine-readiness.yaml").read_text(encoding="utf-8"))
+    commands = _installer_commands(yaml.safe_dump(rows, width=10_000))
+    assert len(commands) == 1, commands
+    assert _installer_fault(commands[0], _module_refs()) is None
+
+
+@pytest.mark.parametrize(
+    ("command", "fault"),
+    [
+        ("bmad-method install --directory x -m tea#v4 -t y", "it lays core-tools, method without a ref"),
+        ("bmad-method install --directory x -m core-tools#<ref>,bmad-loop#<ref>", "it lays method without a ref"),
+        ("bmad-method install --directory x --modules core-tools --yes", "it lays core-tools without a ref"),
+        ("bmad-method install -m core-tools#<ref>,method#<ref> -y", "it names no other project (--directory)"),
+        ("bmad-method install --directory x -m core-tools#v6", "the module set holds another ref for core-tools"),
+        ("bmad-method install --directory x -m core-tools#v7,method#<ref>,tea#v4", None),
+    ],
+)
+def test_an_installer_command_a_reader_must_not_copy_is_named(command: str, fault: str | None):
+    assert _installer_fault(command, {"core-tools": "v7", "tea": "v4"}) == fault
+
+
+def test_an_installer_command_is_read_from_a_wrapped_span_and_from_a_line():
+    text = "a `bmad-method install\n  -m a#1`, `bmad-method install --help`\n  command: x bmad-method install --modules b#2 -y\n"
+    assert _installer_commands(text) == ["bmad-method install -m a#1", "bmad-method install --modules b#2 -y"]
+
+
+def test_the_installer_lays_what_the_locked_package_says():
+    """`_ALWAYS_LAID` and `_LAID_WITH` are the locked package's own answer, wherever the Guild environment is installed."""
+    package = _repo_root() / ".pixi/envs/pyforge-guild/lib/node_modules/bmad-method/modules.yaml"
+    if not package.is_file():
+        pytest.skip("the pyforge-guild environment, which holds bmad-method, is not installed in this checkout")
+    modules = yaml.safe_load(package.read_text(encoding="utf-8"))["modules"]
+    assert {m["code"] for m in modules if m.get("always")} == _ALWAYS_LAID
+    assert {m["code"]: set(m["requires"]) for m in modules if m.get("requires")} == _LAID_WITH
+
+
+@pytest.mark.parametrize("page", [_PLAYBOOK, _MATRIX])
+def test_an_npm_install_of_a_page_is_the_global_form(page: str):
+    """A local install writes a `package.json` into the folder it runs in and puts no command on `PATH`."""
+    installs = [span for span in _code_spans(_page_text(page)) if span.startswith("npm install ")]
+    assert installs == ["npm install -g eval-quality"]
+
+
+#: Two tools can delete a reader's work, and this tree shows neither: its row on each page keeps the warning, with the
+#: version, the date and the place where it was read (the lead's rule of 2026-12-24, after Story 173.3's review).
+_DELETES = {
+    "bmad-module-skill-forge": ("`uninstall`", "2.1.0", "2026-09-06"),
+    "bmad-manticore": ("`_bmad-output/`", "3.0"),
+}
+
+
+@pytest.mark.parametrize("page", _PAGES)
+@pytest.mark.parametrize("piece", _DELETES)
+def test_the_row_of_a_tool_that_deletes_work_says_so(page: str, piece: str):
+    rows = [line for line in _page_text(page).splitlines() if re.match(rf"\|(?: \d+ \|)? [`*]*{piece}[`* |]", line)]
+    assert len(rows) == 1, rows
+    missing = [word for word in _DELETES[piece] if word not in rows[0]]
+    assert not missing, f"{page}: the {piece} row no longer says {missing}"

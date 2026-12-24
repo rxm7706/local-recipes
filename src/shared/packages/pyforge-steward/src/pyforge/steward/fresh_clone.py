@@ -34,8 +34,10 @@ from .suite import (
 # The fold (Story 164.4) wrote the heading with the prefixed id; Story 165.5 reads it as written.
 FRESH_CLONE_HEADING = "## Fresh-clone class-path (STEWRD-CAP-29)"
 #: A native command in a code span: each must be cited in install-matrix.md. The matrix names no package runner, so one
-#: written here is a failure of the proof (steward Story 173.3).
-NATIVE_CMD = re.compile(r"`((?:npx |npm |node |bmad-method |uv tool install |corepack |pnpm |cd )[^`]+)`")
+#: written here is a failure of the proof (steward Story 173.3). The recipe build is the dashboards' native command.
+NATIVE_CMD = re.compile(
+    r"`((?:npx |npm |node |bmad-method |uv tool install |corepack |pnpm |cd |pixi run -e cfe recipe-build )[^`]+)`"
+)
 _IMPROVISED_INSTALLER = re.compile(r"\bnew\s+Installer\b|\bInstaller\s*\(")
 #: A module or plugin the class-path provisions, by name: each is a row of the module set.
 _PROVISIONED_ROW = re.compile(r"\bprovision\s+--(?:module|plugin)\s+([\w-]+)")

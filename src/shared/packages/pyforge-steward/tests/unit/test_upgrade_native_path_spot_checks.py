@@ -46,7 +46,7 @@ def _seed_matrix(repo: Path) -> Path:
         "npm CLI → bmad-method --version\n"
         "bare CLI → eval-quality --help\n"
         f"own-npx → python {_SKF_PREFLIGHT} --project-root . --config-only\n"
-        "installer-selection → TEA by its code, bmad-method install --help\n"
+        "installer-selection → bmad-method install --help\n"
         f"plugin-marketplace → node {_SKILLS_CLI} add --help\n"
         f"uv-from-git → uv tool install --help (native: uv tool install {_BMAD_LOOP_UV_GIT_SPEC})\n"
         "build-from-source → dashboards excluded from the gate (build cost), "

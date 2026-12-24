@@ -90,6 +90,19 @@ def test_suite_is_wired_into_help():
     assert "suite" in _HELP
 
 
+def test_the_class_path_help_says_what_the_proof_asks_of_the_labs_skills(capsys):
+    """`--prove-class-path` wants the labs skills `wired`, each consented folder in the tree (Story 46.9), not a page
+    that documents them."""
+    from pyforge.steward.fresh_clone import _EXPECTED_WIRED
+
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["provision", "--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert _EXPECTED_WIRED["bmad-labs-skills"] == "wired"
+    assert "the consented labs skills present" in text
+    assert "labs plugin docs" not in text
+
+
 def test_upgrade_is_wired_into_help():
     """Story 14.1 AC: `upgrade` is a registered duty (was seventh when added)."""
     assert "upgrade" in DUTIES

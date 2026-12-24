@@ -1195,8 +1195,8 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
         action="store_true",
         help=(
             "prove the documented fresh-clone class-path (CAP-29): "
-            "method core installed, loop home script present, Skill Forge's skills present, labs plugin "
-            "docs, the Kedro-Viz producer (kedro-viz-export artifact), template N/A"
+            "method core installed, loop home script present, Skill Forge's skills present, the consented labs "
+            "skills present, the Kedro-Viz producer (kedro-viz-export artifact), template N/A"
         ),
     )
     provision_parser.add_argument(

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -67,9 +68,18 @@ def test_fresh_clone_native_commands_are_cited_from_matrix():
     assert fragments, "CAP-29 section must cite native commands"
     for fragment in fragments:
         assert fragment in matrix, f"invented native fragment {fragment!r}"
-    assert any(f.startswith("bmad-method install -m ") for f in fragments)
     assert any(f.startswith("uv tool install ") for f in fragments)
-    assert "corepack prepare pnpm@10.26.2" in fragments
+    # The method rows of a clone come from the module set; the installer's own form is for another project, so the
+    # section gives none (the review of Story 173.3).
+    assert not any(f.startswith("bmad-method install") for f in fragments)
+    assert "pyforge steward provision --module <row>" in section
+    assert "pyforge steward upgrade bmad-core --target <ref> --apply" in section
+    # A dashboard is built by its recipe: `build.sh` alone and the upstream's own build have no source to build here.
+    for name in ("bmad-dashboard", "mybmad-dashboard"):
+        assert f"pixi run -e cfe recipe-build recipes/{name}" in fragments
+    manifest = tomllib.loads((_repo_root() / "pixi.toml").read_text(encoding="utf-8"))
+    assert "recipe-build" in manifest["feature"]["cfe-tasks"]["tasks"]
+    assert "cfe-tasks" in manifest["environments"]["cfe"]["features"]
     assert "npx " not in section
     assert "marshal init" in section
     assert "steward provision --module skf" in section

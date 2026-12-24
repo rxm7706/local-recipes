@@ -9,7 +9,7 @@ live tree:
   key, never a bare lifecycle-status word (`done`, `blocked`, `backlog`,
   `in-progress`, `ready`) -- word-boundary matched so "unblocked" is not a
   false positive.
-- STEWRD-REQ-84 (steward Story 173.3): every § 1 version cell holds the
+- STEWRD-REQ-84 (steward Story 173.3): every § 1 and § 4 version cell holds the
   versions the tree has for the member -- its conda records in `pixi.lock`, the
   refs of its rows in the module set and the refs of its skills in
   `skills-lock.json` -- and no version for a member none of them names.
@@ -458,15 +458,18 @@ def test_wired_column_agrees_with_live_pipeline_truth_for_every_row():
     assert len(SUITE_PACKAGES) == 13, "the story's own '13-row register' claim assumes 13 members"
 
 
-# ── § 1 version cells against the tree (Story 173.3) ────────────────────────
+# ── § 1 and § 4 version cells against the tree (Story 173.3) ────────────────
 
 LOCK_RELATIVE = "pixi.lock"
 MODULE_SET_RELATIVE = "docs/governance/bmad-module-set.toml"
 SKILLS_LOCK_RELATIVE = "skills-lock.json"
 
-#: What brings the register up to date after a source moved, printed with each stale row.
+#: The register's tables whose second column is `Member (version)`.
+_MEMBER_SECTIONS = (1, 4)
+
+#: What follows the edits the stale rows ask for, printed after them.
 _REGISTER_RECONCILE = (
-    f"write that text after the member's name in {REGISTER_RELATIVE} § 1, then run "
+    f"edit {REGISTER_RELATIVE} as each line says, then run "
     "`pixi run -e pyforge-guild scribe catalog bmad-estate --write`, whose page reads the register"
 )
 
@@ -494,43 +497,52 @@ def _tree_versions(root: Path, member: str, repo: str) -> dict[str, set[str]]:
 
 
 def _stale_version_cells(root: Path, repos: dict[str, str]) -> list[str]:
-    """One line for each § 1 row whose version text is not what the tree holds, saying what each side reads.
+    """One line for each § 1 and § 4 row whose version text is not what the tree holds, saying what the cell reads,
+    what the tree holds and what the cell must be.
 
     The text wanted is the version every source agrees on, or each distinct one joined by ` / ` when they differ, or
     no text when no source names the member. `repos` maps each member to its GitHub repository."""
     stale = []
-    for row in _table_rows(_section(_register_text(root), 1))[1:]:
-        cell = re.fullmatch(r"`([^`]+)`(.*)", row[1])
-        assert cell, f"§ 1 'Member (version)' cell does not begin with a backtick-quoted name: {row[1]!r}"
-        member, version = cell[1], cell[2].strip()
-        held = _tree_versions(root, member, repos[member])
-        wanted = " / ".join(sorted(set().union(*held.values())))
-        if version != wanted:
+    for section in _MEMBER_SECTIONS:
+        for row in _table_rows(_section(_register_text(root), section))[1:]:
+            cell = re.fullmatch(r"`([^`]+)`(.*)", row[1])
+            assert cell, f"§ {section} 'Member (version)' cell does not begin with a backtick-quoted name: {row[1]!r}"
+            member, version = cell[1], cell[2].strip()
+            held = _tree_versions(root, member, repos[member])
+            wanted = " / ".join(sorted(set().union(*held.values())))
+            if version == wanted:
+                continue
             sources = "; ".join(f"{source} {', '.join(sorted(v))}" for source, v in held.items())
             stale.append(
-                f"{member}: the cell reads {version or 'no version'!r}, the tree {wanted or 'no version'!r} "
-                f"({sources or 'in none of the three sources'})"
+                f"§ {section} {member}: the cell holds {f'the version {version!r}' if version else 'no version'}, "
+                + (f"the tree {wanted!r} ({sources})" if wanted else "and none of the three sources names the member")
+                + f"; make the cell {f'`{member}` {wanted}'.strip()}"
             )
     return stale
 
 
-def test_every_section_1_version_cell_is_the_version_the_tree_holds():
+def test_every_version_cell_is_the_version_the_tree_holds():
     """Story 173.3 (STEWRD-REQ-84): both sides are read, so a source that moves reds this test until the row follows."""
     from pyforge.steward.suite import SUITE_PACKAGES
 
     repos = {pkg.name: pkg.github_repo for pkg in SUITE_PACKAGES if pkg.github_repo}
     stale = _stale_version_cells(_repo_root(), repos)
     assert not stale, (
-        f"{len(stale)} § 1 version cell(s) differ from the tree; for each, {_REGISTER_RECONCILE}:\n" + "\n".join(stale)
+        f"{len(stale)} version cell(s) of the register differ from the tree; {_REGISTER_RECONCILE}:\n"
+        + "\n".join(stale)
     )
 
 
-def _version_fixture(root: Path, *members: str) -> Path:
+def _version_fixture(root: Path, *members: str, left: tuple[str, ...] = ()) -> Path:
     """A tree whose lock holds `one` 2.0.0 on two platforms, whose module set and skills lock hold `one` and `two` at
-    v2.0.0 and v3.1.0, and whose register's § 1 has a row for each of `members`."""
-    rows = "\n".join(f"| {n} | {member} | c | w |" for n, member in enumerate(members, 1))
+    v2.0.0 and v3.1.0, and whose register has a row in § 1 for each of `members` and in § 4 for each of `left`."""
+    head = "| # | Member (version) | Class | Wired |\n|---|---|---|---|\n"
+    tables = [
+        head + "".join(f"| {n} | {member} | c | w |\n" for n, member in enumerate(names, 1))
+        for names in (members, left)
+    ]
     files = {
-        REGISTER_RELATIVE: f"## 1. Members\n\n| # | Member (version) | Class | Wired |\n|---|---|---|---|\n{rows}\n",
+        REGISTER_RELATIVE: f"## 1. Members\n\n{tables[0]}\n## 4. Members that left\n\n{tables[1]}",
         LOCK_RELATIVE: (
             "packages:\n"
             "- conda: https://conda.example/noarch/one-2.0.0-unix_0.conda\n"
@@ -555,22 +567,35 @@ _FIXTURE_REPOS = {"one": "org/one", "two": "org/two", "three": "org/three"}
 def test_a_version_cell_that_differs_from_the_tree_is_named(tmp_path):
     """The check on trees of its own: the right cells pass; an older version, a suffix, a missing version and a
     version for a member no source names are each one line; a source that moved alone wants both versions."""
-    assert (
-        _stale_version_cells(_version_fixture(tmp_path, "`one` 2.0.0", "`two` 3.1.0", "`three`"), _FIXTURE_REPOS) == []
-    )
+    right = _version_fixture(tmp_path, "`one` 2.0.0", "`two` 3.1.0", "`three`", left=("`two` 3.1.0", "`three`"))
+    assert _stale_version_cells(right, _FIXTURE_REPOS) == []
 
-    wrong = _version_fixture(tmp_path, "`one` 1.9.0", "`two` 3.1.0 @abc", "`three` 4.0.0")
+    wrong = _version_fixture(tmp_path, "`one` 1.9.0", "`two` 3.1.0 @abc", "`three` 4.0.0", "`one`")
     stale = _stale_version_cells(wrong, _FIXTURE_REPOS)
-    assert [line.partition(":")[0] for line in stale] == ["one", "two", "three"]
+    assert [line.partition(":")[0] for line in stale] == ["§ 1 one", "§ 1 two", "§ 1 three", "§ 1 one"]
     assert "'1.9.0', the tree '2.0.0'" in stale[0] and LOCK_RELATIVE in stale[0]
     assert "'3.1.0 @abc', the tree '3.1.0'" in stale[1] and SKILLS_LOCK_RELATIVE in stale[1]
-    assert "'4.0.0', the tree 'no version'" in stale[2]
-    assert _stale_version_cells(_version_fixture(tmp_path, "`one`"), _FIXTURE_REPOS)
+    assert "'4.0.0', and none of the three sources names the member" in stale[2]
+    assert "no version, the tree '2.0.0'" in stale[3]
 
     moved = _version_fixture(tmp_path, "`one` 2.0.0")
     lock = moved / LOCK_RELATIVE
     lock.write_text(lock.read_text(encoding="utf-8").replace("one-2.0.0", "one-2.0.1"), encoding="utf-8")
     assert "the tree '2.0.0 / 2.0.1'" in _stale_version_cells(moved, _FIXTURE_REPOS)[0]
+
+
+def test_a_version_cell_of_a_member_that_left_is_held_too(tmp_path):
+    """§ 4's rows name versions as § 1's do, so a row that names one no source holds is a line there as well."""
+    root = _version_fixture(tmp_path, "`one` 2.0.0", left=("`two` 3.1.0 @HEAD", "`three` 4.0.0"))
+    assert [line.partition(":")[0] for line in _stale_version_cells(root, _FIXTURE_REPOS)] == ["§ 4 two", "§ 4 three"]
+
+
+@pytest.mark.parametrize("cell", ["`one` 1.9.0", "`one`", "`three` 4.0.0", "`three` no version"])
+def test_the_cell_a_stale_line_asks_for_passes(tmp_path, cell: str):
+    """The line ends with the cell to write, whole: for a member no source names it is the name alone."""
+    (line,) = _stale_version_cells(_version_fixture(tmp_path, cell), _FIXTURE_REPOS)
+    asked = line.rpartition("make the cell ")[2]
+    assert _stale_version_cells(_version_fixture(tmp_path, asked), _FIXTURE_REPOS) == []
 
 
 # ── § 4 the members that left at the move to BMAD v7 (Story 164.6) ─────────
@@ -624,6 +649,24 @@ def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_mar
         f"{_HISTORICAL_WIRED_MARK.strip()!r} is for a member the probe answers {sorted(_WIRED_NOT_FOUND)} for "
         f"(member, cell, live, detail): {disagreements}"
     )
+
+
+@pytest.mark.parametrize("member", ["bmad-utility-skills", "bmad-labs-skills"])
+@pytest.mark.parametrize("planted", ["was wired", "was unwired"])
+def test_a_historical_mark_on_a_member_the_probe_still_finds_is_named(member: str, planted: str, monkeypatch):
+    """Story 173.3 (DW-steward-164-6-8): the mark is no way past the live probe. A cell that carries it on a member the
+    probe finds is a disagreement, whatever value stands behind it."""
+    root = _repo_root()
+    real = _register_text(root)
+    (row,) = [line for line in real.splitlines() if re.match(rf"\| \d+ \| `{member}`", line)]
+    cells = row.split(" | ")
+    assert cells[3] == "wired", f"the Wired cell of {member} is not the fourth of the row: {cells[3]!r}"
+    marked = " | ".join([*cells[:3], planted, *cells[4:]])
+    monkeypatch.setitem(globals(), "_register_text", lambda _root: real.replace(row, marked))
+
+    assert [(name, cell, live) for name, cell, live, _ in _section_4_disagreements(root)] == [
+        (member, planted, "wired")
+    ]
 
 
 def test_persona_routing_requires_constraint_not_skill_name_alone(tmp_path):

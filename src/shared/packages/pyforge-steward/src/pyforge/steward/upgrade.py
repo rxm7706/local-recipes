@@ -2067,9 +2067,10 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="installer-selection",
         mode="executable",
-        # The installer takes a module by its code (`-m tea#<ref>`); `--help` parses the subcommand and installs nothing.
+        # The installer of another project's modules: `--help` parses the subcommand and installs nothing. It shows
+        # nothing of TEA, whose skills come here by the module set.
         argv=("bmad-method", "install", "--help"),
-        citation="install-matrix.md Class → gate: installer-selection → TEA by its code: bmad-method install --help",
+        citation="install-matrix.md Class → gate: installer-selection → bmad-method install --help",
     ),
     NativePathClassDef(
         class_id="plugin-marketplace",
