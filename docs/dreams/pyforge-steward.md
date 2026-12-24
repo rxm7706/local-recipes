@@ -13291,3 +13291,13 @@ Four Stories of this effort were built and each was read by a session that had n
 - **Story 164.18's findings are fixed before it is marked.** Asked whether to mark Story 164.18 done after its review passed with three minor findings: "Fix the findings first". Story 164.19 carries them.
 
 Owner `spec-pyforge-steward` (Epic 164, Stories 164.19 and 164.20; STEWRD-CAP-167 stands as written).
+
+## 2026-12-24 — The operator rules which kind of fix an upstream to-do names
+
+Story 164.18 gave each item of the upstream to-do list a `fix_kind`, the word for who has to act. Its review found the how-to's rule silent for an item that either a change in the project or a change in the recipe would clear, and Story 164.19's builder stopped there, as its brief told it to: the rule is a judgement. One item is in question, `refresh-langchainhub-packaging`, which read `source`: in the lock only conda-forge's `langflow-base` needs `langchainhub`, and the upstream metadata of `langflow`, `langflow-base` and `lfx` 1.14.1 does not ask for it.
+
+The operator was asked on 2026-12-24 which rule the list should follow, with two options: a cap copied from the project is `source`, and a dependency or cap that a recipe adds on its own is `feedstock`, with `ours` for an item that no release and no recipe change would clear; or the label stays `source` and the how-to gains one sentence. The answer: "Copied cap = source".
+
+So the how-to states that rule, and `refresh-langchainhub-packaging` reads `feedstock`. A third rule the builder had weighed, that any recipe change which alone clears an item makes it `feedstock`, was not put: it would also have turned `node26-dbt-protobuf` on a premise nobody had checked.
+
+Owner `spec-pyforge-steward` (Epic 164, Story 164.19; STEWRD-CAP-167 stands as written).
