@@ -1225,8 +1225,9 @@ capabilities:
     station: pyforge-doctor
     heading: the specification linter's findings are relayed per station, and each is a failure
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: B-only
-    note: built 2026-12-12 by Story 83.11 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+    mode: rebuild
+    state: planned
+    note: built by doctor Story 83.11 (done); modes.md rule 10
   - id: DOCTOR-CAP-107
     spec: pyforge-doctor
     station: pyforge-doctor
