@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # packages, their installers and one pixi task leave; none is added
 ---
 
 # the bmad packages only SelfExplainML holds leave the lock

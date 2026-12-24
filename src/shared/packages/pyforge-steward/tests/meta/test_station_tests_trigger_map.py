@@ -2100,6 +2100,16 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Stories 33.2 and 139.2: _compose_policy layers marshal's tracked policy, in its initiative "
             "folder, over the repo default at the root",
         ),
+        "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_refuses_a_v7_story_with_no_flag_key_live_tree.py": (
+            (
+                "_bmad/method/scripts/**",
+                "scripts/flag_gate_check.py",
+                "scripts/flag_rule.py",
+                "src/shared/packages/pyforge-doctor/src/**",
+            ),
+            "doctor Story 89.2: a dispatch runs this checkout's own flag gate, which lists the built store through "
+            "Doctor's store adapter, and the checkout's tickets.py is installed into that store",
+        ),
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry.py": _H["STATION_POLICIES"],
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py": (
             ("_bmad/**", "_bmad-output/program-pyforge/**"),

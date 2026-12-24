@@ -143,3 +143,17 @@ def test_a_developer_override_without_the_flag_mandate_check_fails_validation() 
             _load(_custom() / "bmad-tea.toml"),
             {**dev, "workflow": {**dev["workflow"], "extra_review_lenses": lenses}},
         )
+
+
+def test_the_two_mandates_that_name_a_build_type_name_the_v7_story_too() -> None:
+    """Doctor Story 89.2 (FTFLAG-CAP-1): BMAD v7 writes no build type, so a mandate for `type: feature` alone reaches
+    no Story that is minted today."""
+    po, dev = _load(_custom() / "bmad-agent-po.toml"), _load(_custom() / "bmad-agent-dev.toml")
+    [architect] = [fact for fact in po["agent"]["persistent_facts"] if fact.startswith(_ARCHITECT_SNIPPET)]
+    [lens] = [lens for lens in dev["workflow"]["extra_review_lenses"] if lens.startswith(_DEV_LENS_SNIPPET)]
+
+    for text in (architect, lens):
+        assert "`type: feature`" in text
+        assert "`type: story`" in text
+    assert "2026-12-24" in architect
+    assert "Story file" in lens and "`## Verification & AC Proof`" in lens

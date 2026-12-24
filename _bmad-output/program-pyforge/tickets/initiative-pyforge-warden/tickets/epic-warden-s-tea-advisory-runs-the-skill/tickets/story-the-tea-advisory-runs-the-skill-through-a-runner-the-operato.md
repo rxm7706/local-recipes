@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: detector-or-gate   # the TEA advisory is a check that judges; with no runner named it reports that it did not run
 ---
 
 # the TEA advisory runs the skill through a runner the operator names

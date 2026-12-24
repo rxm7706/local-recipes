@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # marshal reads a build's status and a review's verdict from the result file; no command or option is added
 ---
 
 # a blocked build and a failed review are read from the v7.3.0 result file

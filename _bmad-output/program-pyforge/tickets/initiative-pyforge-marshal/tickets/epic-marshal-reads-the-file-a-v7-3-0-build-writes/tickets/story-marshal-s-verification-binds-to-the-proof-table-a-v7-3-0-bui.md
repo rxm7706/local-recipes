@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # marshal's verification reads the proof table of a result file; no command or option is added
 ---
 
 # marshal's verification binds to the proof table a v7.3.0 build writes

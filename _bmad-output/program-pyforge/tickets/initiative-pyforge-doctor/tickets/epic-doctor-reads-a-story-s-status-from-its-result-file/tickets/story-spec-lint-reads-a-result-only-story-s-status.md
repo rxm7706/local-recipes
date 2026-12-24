@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: low
+flag-exempt: detector-or-gate   # the spec-lint gate reads a result-only Story's status
 ---
 
 # spec-lint reads a result-only Story's status

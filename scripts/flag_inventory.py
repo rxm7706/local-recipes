@@ -722,7 +722,7 @@ def build_reports(root: Path) -> dict[str, str]:
     env_targets = flag_gate_check.env_default_judge_targets(root, inputs.exemptions, spec_rels)
     for rel in spec_rels:
         station = flag_gate_check.station_of(rel)
-        frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=root)
+        frontmatter, _why = flag_gate_check.read_story(root, rel)
         status = str(frontmatter.get("status", "")).strip() if frontmatter else ""
         stories.setdefault(station, []).append(
             Story(
