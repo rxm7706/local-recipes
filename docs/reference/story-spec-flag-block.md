@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # The story-spec flag block
@@ -19,7 +19,8 @@ say so (FTFLAG-CAP-1 on the guild initiative's ticket,
 `docs/dreams/feature-flag-governance.md`). The ticket states each capability's intent in one clause; the
 capability's full text, with its `Success:` clause, is in the guild's capabilities companion,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md`. This page writes the one shape a story uses to say so,
-in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file while it has no plan.
+in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file while it has no plan. Where a build
+wrote a result file (`story-<slug>-result.md`) and no plan, the gate reads that file in the plan's place.
 A story author copies it; `bmad-agent-dev` and Marshal read the same shape. The Qn numbers below (Q1,
 Q3, Q4, Q5) are the operator rulings that the initiative's v6 Spec listed; that Spec is kept byte for
 byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` folder.
@@ -34,6 +35,10 @@ byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` 
   date are pre-rule: they warn and join the retrofit; they are never refused.
 - **What:** the story's frontmatter carries exactly one of two things, a `flag:` block or a
   `flag-exempt:` value. Carrying both is a defect, and so is carrying neither.
+- **Under BMAD v7:** FTFLAG-CAP-1, reworded on 2026-12-24, also covers every v7 Story of `type: story`
+  minted from 2026-12-24; a spike and a bug stay outside it. The gate does not judge those yet: it reads
+  build type `feature`, which v7 never writes, and a result file carries no type. Doctor Story 89.2
+  closes that. Until then, give each such Story a `flag:` block or a `flag-exempt:` value yourself.
 
 ### Pre-rule and post-rule
 
@@ -47,8 +52,8 @@ stories minted on 2026-09-28 before the Spec was `ready` are therefore pre-rule,
 move itself across the line by editing its date. The baseline only ever shrinks (`--prune`); no
 tool adds a row.
 
-The gate judges one file for each story: the entry's build plan, else its story file while it has
-no plan, and any plan or story file that joins no entry. An entry with neither is not yet a story
+The gate judges one file for each story: the entry's build plan, or its result file where it has no
+plan, else its story file, and any file of an epic's `tickets/` folder that joins no entry. An entry with neither is not yet a story
 to judge. The gate lists them through Doctor's store adapter, and a planning store it cannot read
 is exit `2`, never a pass over no story.
 
@@ -201,7 +206,7 @@ the exemption list from the roster at run time. It judges nothing itself: `scrip
 turns a verdict into a finding. It is a repo-scope detector, so `detectors-ci` runs it, and
 `pixi run -e pyforge-guild flag-gate-check` runs it alone (exit 0 clean, 1 findings, 2 when the
 roster, baseline, tree or planning store cannot be read). `python scripts/flag_gate_check.py --spec <path>` judges
-one story (its plan, or its story file) and prints one JSON object: `verdict` (`pass`, `warn` or `red`), `findings` and
+one story (the file the rule above picks) and prints one JSON object: `verdict` (`pass`, `warn` or `red`), `findings` and
 `rule_date`, exiting 0, 0 or 1 (2 when it cannot judge).
 
 `bmad-agent-dev` does not carry its own copy of the shape: marshal Story 74.3 added a persistent fact

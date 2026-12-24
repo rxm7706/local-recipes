@@ -1,7 +1,7 @@
 ---
 sources:
   - AGENTS.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # AGENTS.md, read on trigger
@@ -151,8 +151,8 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ## Running and verifying
 
-- The merge bar is a local `detectors-ci` exit 0, run by hand or through `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`. The pre-push hook runs the full scope unless the pusher sets `PYFORGE_PREFLIGHT_SCOPE`; in CI the detectors check is advisory (it exits 0) except its CFE rebuild guard and ledger-regression steps, so a green CI tick is not evidence. `main` has been green since PR #1072 (2026-09-06), so a red run is yours.
-- Planning edits keep the ticket tree whole: `uv run _bmad/method/scripts/tickets.py status`, run from the initiative's folder (offline, `UV_OFFLINE=1`), exits 0 and names no problem, and `dream-chain-check`, `dreams-hygiene-check` and `deferred-work-check` stay green. A Story lands with its entry and its plan in the same commit.
+- The merge bar is a local `detectors-ci` exit 0, run by hand or through `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`. The pre-push hook runs the full scope unless the pusher sets `PYFORGE_PREFLIGHT_SCOPE`; in CI the detectors sweep is advisory (it exits 0) apart from the Detectors job's blocking steps, the CFE rebuild guard and ledger-regression among them (`docs/how-to/run-and-understand-detectors.md` lists them), so a green CI tick is not evidence. `main` has been green since PR #1072 (2026-09-06), so a red run is yours.
+- Planning edits keep the ticket tree whole: `uv run _bmad/method/scripts/tickets.py status`, run from the initiative's folder (offline, `UV_OFFLINE=1`), exits 0 and names no problem, and `dream-chain-check`, `dreams-hygiene-check` and `deferred-work-check` stay green. A Story lands with its entry and its plan, or its result file, in the same commit.
 - To open a landing worktree, prefer `pyforge steward workspace start` / `status` / `clean` over hand-run `git worktree add` (see `spec-scratch-worktree-lifecycle`).
 - Lint and types: `pixi run -e pyforge-guild lint-types` (ruff and `ruff format --check` over the ten `pyforge-*` packages and the nine `django-*` portal packages — each from its own `[tool.ruff]` — over the repository's own scripts in `_bmad/scripts/`, the ones `docs/governance/bmad-estate-scripts.toml` lists, and over `src/platform` from inside it, read with its own `[tool.ruff]` as Platform CI runs it; the `NOT_YET_CLEAN` list in `scripts/lint_types.py` is empty today and stays empty — plus mypy over the ten `pyforge-*` packages from each package's `[tool.mypy]` on py314, mypy strict for `pyforge-core`; `target-version-check` reds a target or `requires-python` floor drifting from the interpreter across the ten `pyforge-*` packages, nine django-* portal packages, and `src/platform`) — the same task `.github/workflows/lint-types.yml` and `pr-preflight`'s first leg run. The 2026-09-20 mypy baseline is disabled per module, per error code (`[[tool.mypy.overrides]]`), never `ignore_errors`; tighten the entry when you touch its module. `src/platform`'s mypy, system checks and suite stay with its own `platform-ci` lane, whose registered local twin `platform-ci-local-test` is a `pr-preflight` lane: a full run runs it whenever Platform CI's own rules would run its `checks` and `test` jobs (a `src/platform`, `pixi.toml`, steward, core or django-* diff); a touched run keeps it, and the `lint-types` legs, only when the diff touches `src/platform` (the jobs' working directory) and leaves a steward, core or django-* diff's twin to CI. (ruff and mypy read `py314` / `3.14` from its `pyproject.toml`.)
 - BMAD skill renders need `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` in this shell.
@@ -246,7 +246,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    ticket tree's own script (§ Policy detail).
 8. **Implementation and review stay separate** — implementation and adversarial review never run as
    one persona in one session: the reviewer reads the diff against the Spec, not the implementer's
-   summary, and a failed review sends the story back with its failures recorded in the plan.
+   summary, and a failed review sends the story back with its failures recorded in its plan or result file.
 
 ## Team memory
 
@@ -421,7 +421,7 @@ Keeping the Dream → spec handoff portable across agents is **Marshal's** job.
 | Tier | Location | Purpose | Git |
 |---|---|---|---|
 | **0 — Dream** | `docs/dreams/*.md` | The raw human aspiration / starting point (BMAD — *Build More Architect Dreams*); Herald renders it into a deck, and BMAD turns it into the spec | tracked, permanent |
-| **2 — Spec & planning (BMAD)** | `_bmad-output/program-pyforge/` (one initiative a station, and the guild's) | Each initiative's ticket (the Spec) and its memlog, the ticket tree of epics and Stories with each Story's plan, PRD, architecture, API/interface specs, gate reports — produced from the Dream. **The active spec lives here.** | tracked, permanent |
+| **2 — Spec & planning (BMAD)** | `_bmad-output/program-pyforge/` (one initiative a station, and the guild's) | Each initiative's ticket (the Spec) and its memlog, the ticket tree of epics and Stories with each Story's plan or result file, PRD, architecture, API/interface specs, gate reports — produced from the Dream. **The active spec lives here.** | tracked, permanent |
 | **3 — Execution output** | `_bmad-output/projects/pyforge-<station>/implementation-artifacts/` (BMAD; it keeps its path, ruling (ae)); your own tool dir for others | run state, test outputs, retros | **local-only / gitignored** |
 
 **Rules:**
@@ -431,7 +431,7 @@ Keeping the Dream → spec handoff portable across agents is **Marshal's** job.
   Cursor → `.cursor/`; etc.) and **reads the spec from the planning store** (Tier 2).
 - `implementation-artifacts/` is gitignored/local-only — **nothing there should be git-tracked.**
 - **Plans are durable, not Tier 3.** A Story's tracked plan, `story-<slug>-plan.md` beside its epic's
-  `tickets.toml`, is the source of record. A harness run's Tier-3 draft is scratch: carry it into the
+  `tickets.toml`, or its result file, `story-<slug>-result.md`, where it has no plan, is the source of record. A harness run's Tier-3 draft is scratch: carry it into the
   plan only if no tracked plan exists, once the story merges.
 
 ## Pre-PR Pre-flight Checklist

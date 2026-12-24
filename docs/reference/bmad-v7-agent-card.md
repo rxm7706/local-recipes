@@ -4,7 +4,7 @@ sources:
   - docs/reference/bmad-estate-llms-full.md
   - docs/governance/bmad-module-set.toml
   - skills-lock.json
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # BMAD v7 operating card
@@ -67,7 +67,7 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | bmad-architecture, bmad-ux | `bmad-agent-architect`, `bmad-agent-ux-designer` |
 | v6 epic list and sprint status file | tickets.toml, plan or result-file frontmatter, `tickets.py status` |
 | SPEC.md plus .memlog.md | The container ticket plus a per-ticket memlog |
-| Story spec file | story ticket and story plan |
+| Story spec file | story ticket, then a story plan or a result file |
 | bmad-agent-builder, bmad-workflow-builder, bmad-module-builder | `bmad-toolsmith` |
 | bmad-eval-runner | `bmad-eval` |
 | bmad-cis skills | `bmad-creative-agent-director` |
