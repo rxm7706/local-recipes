@@ -8,7 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: low
-flag-exempt: no-new-user-surface   # a deck is prose; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge Django-kedro"
+flag-exempt: no-new-user-surface   # the Story adds a deck folder, not a command, option, route or setting of any product; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge Django-kedro"
 ---
 
 # a deck tells what the product is and that nothing of it is built yet

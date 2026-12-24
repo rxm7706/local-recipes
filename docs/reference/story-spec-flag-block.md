@@ -60,9 +60,10 @@ commit's tree. A v7 Story of `type: story` that is not on the list is in scope. 
 A Story of the list that `tickets.py move` gives a new reference needs a key.
 
 The gate judges one file for each story, and any file of an epic's `tickets/` folder that joins no
-entry. For an entry from v6 the file is its build plan, else its story file. For a Story in scope that
-was minted under BMAD v7 it is the story file, else the build plan. A story file whose `type` is not
-`story`, `spike` or `bug` is refused, whatever key it holds. Where a result file stands beside the
+entry. For an entry from v6, a Story of the list, a spike or a bug the file is its build plan, else its
+story file. For a Story in scope that was minted under BMAD v7 it is the story file, else the build
+plan. A file there that names no `ticket` and whose `type` is not `story`, `spike` or `bug` is refused,
+whatever key it holds; a note goes outside `tickets/`. Where a result file stands beside the
 story file, the gate reads the status and the proof table from it. An entry from v6, a spike or a bug
 with no file is not yet a story to judge. The gate lists them through Doctor's store adapter, and a
 planning store it cannot read is exit `2`, never a pass over no story.

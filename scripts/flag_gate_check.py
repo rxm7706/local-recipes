@@ -798,7 +798,8 @@ def judge_spec(
                 K_STORY_TYPE,
                 FAIL,
                 f"this file names no `ticket` and has {subject.odd_type}: a Story file takes one of the types {takes}, "
-                "and `tickets.py` reads a file of another type as no ticket's, so its entry seems to have no Story file",
+                "and `tickets.py` reads a file of another type as no ticket's, so an entry it was written for seems to have "
+                "no Story file; a note that is no Story's goes outside `tickets/`",
                 path=rel,
                 station=station,
             )

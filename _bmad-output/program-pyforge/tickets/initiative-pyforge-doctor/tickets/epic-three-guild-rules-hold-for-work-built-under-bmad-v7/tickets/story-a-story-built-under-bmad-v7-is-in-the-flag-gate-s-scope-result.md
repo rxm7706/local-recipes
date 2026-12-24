@@ -31,7 +31,7 @@ one of them, `detector-or-gate` for warden 40.1, and the lead changed two others
 
 | Story | Value | The lead's reason | A fact read here |
 | --- | --- | --- | --- |
-| herald 76.2 | `no-new-user-surface`; `docs-only` before the review | A deck is prose; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge Django-kedro" | The Story asks for the folder `presentations/django-kedro/` with a React deck; `PITCH_TITLES` is at `scripts/fleet_scan.py:2303`, holds one row, `agentic-sdlc`, and gives the card its title at `:2339` |
+| herald 76.2 | `no-new-user-surface`; `docs-only` before the review | The Story adds a deck folder, not a command, option, route or setting of any product; `PITCH_TITLES` holds no row for it yet, and without one the deck reads "PyForge Django-kedro" | The Story asks for the folder `presentations/django-kedro/` with a React deck; `PITCH_TITLES` is at `scripts/fleet_scan.py:2303`, holds one row, `agentic-sdlc`, and gives the card its title at `:2339` |
 | steward 173.1 | `no-new-user-surface` | The Story moves an installed dependency to its next major version. `provision --module` has no new option; it reads a new row of its table | `docs/governance/bmad-module-set.toml` had no `skf` row at `c8d9f0e1`; the skill `skf-init-forge` is added and `skf-setup` is removed |
 | steward 179.1 | `no-new-user-surface`; `detector-or-gate` before the review | The finding is a change of an existing check, and the option is on `scripts/bmad_v7_fold.py`, a tool the repository runs on itself | The Story says the fold tool gains an option and the cutover check gains a finding. It was not built here |
 | warden 40.1 | `detector-or-gate`, which the review refused | The review (F1): the advisory does not change the verdict, and the Story adds a setting that a user reaches. Warden 40.2, built in another lane, gives the flag and replaces this line; the Story file of 40.1 was not edited here | `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:313` names the setting `WARDEN_TEA_REVIEW_RUNNER`, `:627` holds the report. At `c8d9f0e1` warden's other optional scanner, opengrep, is read behind a flag (`cli.py:1362`) |
@@ -144,3 +144,21 @@ fresh run exits 0.
   Stories.
 
 ## Review
+
+Two rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder
+`review-89-2` of this effort.
+
+- Round 1 ended with FAIL (code), for the setting of warden 40.1, with six further findings and four wordings. The
+  second round of this file answers them.
+- Round 2 read `543afbf9..cc49c966` and ended with FAIL (wording): no fault in the code or the tests, one reason that
+  argued for the value it replaced. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the
+  text and closed the review.
+
+| Point of round 2 | What the lead did |
+| --- | --- |
+| G1, the reason for herald 76.2 | the reviewer's text, in the Story file and in the table above |
+| G2, the message of `flag-story-type-unknown` on a note | `scripts/flag_gate_check.py:801` says where a note goes |
+| G3, the page on a listed Story, a spike and a bug | `docs/reference/story-spec-flag-block.md:63` names them |
+| G4, one word of a commit message | no change |
+
+- Verdict: PASS
