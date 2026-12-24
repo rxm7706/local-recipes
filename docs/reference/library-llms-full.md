@@ -373,7 +373,7 @@ Core arrays/frames:
   framework (AWEL workflows + agents), aka DB-GPT.
 
 SQL engines & tooling:
-- **duckdb** (>=1.5.5) — embedded analytical (OLAP) SQL database; reads/writes
+- **duckdb** (>=1.5.6) — embedded analytical (OLAP) SQL database; reads/writes
   Parquet/CSV/Arrow natively; the default local analytics engine.
 - **dbt-core** (>=1.12.8) + **dbt-duckdb** (>=1.12.0) + **dbt-postgres** (>=1.11.0) —
   SQL transformation framework + adapters. Unblocked 2026-08-30: crm 0.10.5's exact
@@ -431,7 +431,10 @@ Small utilities:
 All in `local-recipes`.
 
 - **dagster** (>=1.13.28) — asset-based data orchestrator: software-defined assets,
-  schedules, sensors, partitions, type-checked IO.
+  schedules, sensors, partitions, type-checked IO. The estate resolves 1.13.28, not
+  conda-forge's newest: dagster-dg-cli and dagster-dg-core 1.13.29 and later require
+  `typer <0.26`, and the estate locks typer 0.27 (`docs/foundry/upstream-todos.yaml`,
+  `dagster-dg-typer-cap`).
 - **dagster-webserver** (>=1.13.28) — the Dagster UI (`dagster dev`).
 - **dagster-pipes** (>=1.13.28) — run external-process transform logic (scripts,
   containers) with structured logging/metadata back into Dagster.
@@ -442,12 +445,19 @@ All in `local-recipes`.
   datasets, APIs, cloud storage).
 - **kedro-dagster** (>=0.8.1) — deploy Kedro pipelines onto Dagster.
 - **kedro-viz** (>=12.6.0) — interactive browser visualization of Kedro pipelines.
-- **kedro-mcp** (>=0.1.2) — MCP server exposing Kedro prompts/tools to agents. From conda-forge (run-depends fastmcp, which conda-forge ships at 4.x on mcp 2.x).
+- **kedro-telemetry** (>=0.9.0) — Kedro's usage-reporting plugin. Not imported by any estate code: it reaches
+  the environments that carry atlas through kedro-viz, and the atlas feature floors it so the lock holds the
+  newest. 0.9.0 lets plugins send events and reports unless refused; atlas's project tracks `.telemetry`
+  with `consent: false`, and its tests set `KEDRO_DISABLE_TELEMETRY` and `DO_NOT_TRACK`.
+- **kedro-mcp** (>=0.1.2) — MCP server exposing Kedro prompts/tools to agents. From conda-forge (run-depends fastmcp, which conda-forge ships at 4.x on mcp 2.x). **It resolves but does not import beside fastmcp 4**: `import kedro_mcp.server` raises `ModuleNotFoundError: No module named 'fastmcp.prompts.prompt'` (measured 2026-12-24 with fastmcp 4.2.11; 0.1.2 is the newest release). `local-recipes` only; nothing in the estate loads it (`docs/foundry/upstream-todos.yaml`, `kedro-mcp-fastmcp-4-import`).
 - **kedro-skills** (>=0.3.0) — `kedro skills` CLI: distributes AI coding-agent
   guidance (Markdown) into a Kedro project's `.claude/skills/` / `.agents/skills/`
-  trees + an `AGENTS.md` block; ships one skill, `catalog-config`. **pyforge-atlas
-  env only** (dev/tooling, never a package run-dep); exact-pinned to the audited
-  version (no floor) — see the audit at
+  trees + an `AGENTS.md` block. 0.3.0 ships seven skills, each id starting `kedro-`
+  (`kedro-catalog-config`, `kedro-parameters-and-config`, `kedro-llm-context-nodes`,
+  `kedro-testing-pipelines`, `kedro-build-demo`, `kedro-explain-project`,
+  `kedro-deploy-databricks`); atlas has audited and adopted the catalog skill only, as
+  version 0.1.1 wrote it (`catalog-config`, with its Atlas overrides). In the
+  `pyforge-atlas` and `local-recipes` envs (dev/tooling, never a package run-dep) — see the audit at
   `archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md`.
 - **great-expectations** (>=1.25.0) — data-quality contracts: expectations suites,
   validation, data docs (used inside Kedro nodes).
