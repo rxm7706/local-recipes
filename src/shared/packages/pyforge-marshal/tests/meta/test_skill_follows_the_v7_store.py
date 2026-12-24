@@ -135,20 +135,20 @@ def src_citation_problems(text: str, package: Path) -> list[str]:
         lines = path.read_text(encoding="utf-8").splitlines()
         if not 1 <= first <= last <= len(lines):
             problems.append(f"{match[0]}: {rel} has {len(lines)} lines")
-        elif path.suffix == ".toml" and not _names_the_setting(text[: match.start()], lines[first - 1]):
-            problems.append(f"{match[0]}: the text before it does not name what line {first} of {rel} sets")
+        elif path.suffix == ".toml" and not _names_a_setting(text[: match.start()], lines[first - 1 : last]):
+            problems.append(f"{match[0]}: the text before it names nothing that {rel} sets there")
     return problems
 
 
-def _names_the_setting(before: str, line: str) -> bool:
-    """Does ``line`` of a TOML file set a key that ``before`` names, or a value it quotes? What a citation is about is
-    the text since the paragraph began or since the last ``[SRC:...]`` citation, whichever is nearer."""
-    setting = _TOML_SETTING.match(line)
-    if setting is None:
-        return False
+def _names_a_setting(before: str, lines: list[str]) -> bool:
+    """Does one of ``lines`` of a TOML file set a key that ``before`` names, or a value it quotes? What a citation is
+    about is the text since the paragraph began or since the last ``[SRC:...]`` citation, whichever is nearer."""
     about = " ".join(_SRC_CITATION.split(before.rpartition("\n\n")[2])[-1].split())
-    value = setting["value"].strip().strip("\"'").rstrip(".")
-    return re.search(rf"(?<![\w-]){re.escape(setting['key'])}(?![\w-])", about) is not None or value in about
+    for setting in filter(None, map(_TOML_SETTING.match, lines)):
+        value = setting["value"].strip().strip("\"'").rstrip(".")
+        if value in about or re.search(rf"(?<![\w-]){re.escape(setting['key'])}(?![\w-])", about):
+            return True
+    return False
 
 
 def verb_problems(texts: Mapping[str, str], verbs: frozenset[str]) -> list[str]:
@@ -375,9 +375,10 @@ def test_a_toml_citation_that_lands_beside_its_setting_is_named(tmp_path: Path) 
     )
     right = "Runs it [SRC:p.toml:L1]. `one = a:main` [SRC:p.toml:L4] and `one-mcp = b:main` [SRC:p.toml:L6]."
     assert src_citation_problems(right, tmp_path) == []
-    for line in (2, 3, 5, 6):
-        assert src_citation_problems(f"The script `one` [SRC:p.toml:L{line}].", tmp_path) == [
-            f"[SRC:p.toml:L{line}]: the text before it does not name what line {line} of p.toml sets"
+    assert src_citation_problems("The script `one` [SRC:p.toml:L3-L4].", tmp_path) == []
+    for line in ("L2", "L3", "L5", "L6", "L5-L6"):
+        assert src_citation_problems(f"The script `one` [SRC:p.toml:{line}].", tmp_path) == [
+            f"[SRC:p.toml:{line}]: the text before it names nothing that p.toml sets there"
         ]
 
 
