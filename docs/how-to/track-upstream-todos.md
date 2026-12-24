@@ -20,20 +20,37 @@ Every item says who has to act, in `fix_kind`:
 | `fix_kind` | What clears the item |
 |---|---|
 | `source` | The project itself releases a change; conda-forge then packages it |
-| `feedstock` | conda-forge rebuilds or corrects its package; the project needs no change |
+| `feedstock` | conda-forge rebuilds or corrects its package, or packages it for the first time; the project needs no change |
 | `ours` | Our own act, such as closing a pull request the operator opened |
 
-An item that more than one change would clear takes its kind this way (operator ruling of 2026-12-24):
+When a change in the project and a change to a recipe would both work, name the one that has to come first.
+
+The operator's ruling of 2026-12-24 covers three cases:
 
 - A cap that conda-forge copies from the project is `source`.
-- A dependency or a cap that a recipe adds on its own is `feedstock`. It stays `feedstock` when a release of another
-  project would clear the item too, because the recipe's own project needs no change.
+- A dependency or a cap that a recipe adds on its own is `feedstock`.
 - `ours` is for an item that no release and no recipe change would clear.
 
-When two have to change one after the other, name the one that has to change first.
+This page reads the ruling one step further, in words that are not the operator's. Where a recipe adds a dependency or a
+cap on its own, the item stays `feedstock` even when a release of another project would clear it too, because the project
+that the recipe packages needs no change. `refresh-langchainhub-packaging` is such an item.
 
-A `feedstock` item's `target.repo` is a conda-forge feedstock, the one that has to change. A `target` of kind
-`pr-close`, which closes a pull request of ours, goes with `ours`. The check reports an item that breaks either rule.
+For a fault in a project's code that a recipe could patch round, where neither change has to come first, this page gives
+no rule.
+
+A `feedstock` item's `target.repo` is the conda-forge feedstock that has to change. A package that conda-forge does not
+hold yet has no feedstock, so a `feedstock` item about it names conda-forge's staged-recipes repository instead. A
+`target` of kind `pr-close`, which closes a pull request of ours, goes with `ours`.
+
+The check holds two of these things, and reports an item that breaks one:
+
+- the `target.repo` of a `feedstock` item is the staged-recipes repository, or is named like a feedstock: it begins
+  `conda-forge/` and ends `-feedstock`;
+- a `pr-close` target goes with `ours`.
+
+It does not hold that the target is the right recipe: an item aimed at another package's feedstock passes. Nor does it
+hold that `fix_kind` follows the ruling: an item can pass with the wrong kind. The item's author and its reviewer hold
+both.
 
 Run the check:
 
