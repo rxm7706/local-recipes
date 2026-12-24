@@ -12064,13 +12064,13 @@ status: open
   status: open
   verified: 2026-12-18 — still-open — the binding reads the plan at `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py:430` (`binding_text = reads.ticket_text(story, "plan")`) and at `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:3220` (`binding_text = spec_text if ticket is None else ticket.plan_text`); a stub plan has no `## Verification`, so MRS-GATE-010 stands until the 21 released Stories write real plans.
 
-### DW-marshal-142-1-1: Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010.
+### DW-marshal-142-1: Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md`
   summary: Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010.
   evidence: 2026-12-24, read in the code and probed, not seen in a dispatch. On a ticket the binding reads the worktree's plan or result file (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:792`). v7.3.0 names the section `## Verification & AC Proof` and writes a table there (`.agents/skills/bmad-agent-dev/references/finalize.md:26`), and the reader matches the whole line `## Verification`. For the result file of steward Story 172.2, `parse_success_signal` returned `None` and `dispatch_prelaunch.spec_binding_findings` returned MRS-GATE-010. Neither Story 142.1 nor 142.2 names this reading. What a v7.3.0 file binds to is a requirement question (marshal Story 139.2 bound the verification to the plan's own commands), and Story 142.1 did not decide it.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_binding.py:54
-  origin: marshal Story 142.1, its build, 2026-12-24
+  origin: spec-deferred 319a6d8e6352 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
-  promoted: 2026-12-24 — added by marshal Story 142.1
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
