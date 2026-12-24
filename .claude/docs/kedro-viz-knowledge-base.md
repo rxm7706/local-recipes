@@ -5,7 +5,8 @@ request for a knowledge base that lets an AI coding agent use, embed, extend and
 help. It describes one version: `kedro-viz` 12.6.0 (released 2026-11-06) and the npm component `@quantumblack/kedro-viz`
 12.6.0 (2026-11-09). Section 2.3 lists what upstream's `main` branch holds beyond that release.
 
-This is a dated snapshot. It is not revised in place: section 15 says how a later release is recorded. Agents: read
+This is a dated snapshot of one version. When a newer release reaches conda-forge the page is rewritten for it: section
+15 says how. Agents: read
 section 1 first. For an error, go to section 12. For a check in a pipeline of work, go to section 13.
 
 Out of scope, each with its own file beside this one: the Kedro framework (`kedro-knowledge-base.md`); Kedro's ecosystem
@@ -1367,7 +1368,8 @@ graphs; a date for the next release.
 
 1. Compare `kedro_viz.__version__`, and the versions named at the top of section 0, with the newest that conda-forge
    offers.
-2. If neither moved, change nothing. If a release appeared, read `RELEASE.md` from 12.6.0 up to it, and rewrite
+2. If neither moved, change nothing but a statement about this repository that the repository has outdated: correct
+   that in place. If a release appeared, read `RELEASE.md` from 12.6.0 up to it, and rewrite
    the sections it changes for the new version. The page describes one version; do not add an addendum beside the body.
 3. Read the difference of these files between the two tags. They hold most of the facts here:
    `package/kedro_viz/launchers/` (section 3); `integrations/kedro/data_loader.py` and `data_access/managers.py` (4);
