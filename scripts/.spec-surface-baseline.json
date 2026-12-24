@@ -487,7 +487,7 @@
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "39385ae3e23a17a0cc756852d4053c7c0934317e",
    "docs/how-to/ai-engine-operations.md": "a730002d5467b7afe73b2fff58e7cc0b4763349f",
-   "docs/how-to/air-gapped-mirror-setup.md": "0b57ac077c6f0a5000da1295ec3f53230505f861",
+   "docs/how-to/air-gapped-mirror-setup.md": "79363b99ab208cf8197b83aa1a683ee557fa3cce",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "9dc67c8fffcca0e748216ab1858e5d1c3cd6ca4d",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "75f8842d9bbbab5312b11e3849385b9c4f474623",
@@ -846,7 +846,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "f8059ee4d2d0542e809892b45abed6b5a0dae15e"
+  "memlog": "082447102c6cc44945d2627cd294a76bfc22ded8"
  },
  "guild/coverage-gate-independence": {
   "files": {
