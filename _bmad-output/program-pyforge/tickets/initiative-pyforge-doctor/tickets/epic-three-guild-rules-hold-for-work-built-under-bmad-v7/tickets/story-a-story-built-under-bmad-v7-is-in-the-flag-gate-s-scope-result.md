@@ -1,7 +1,7 @@
 ---
 title: "a Story built under BMAD v7 is in the flag gate's scope"
 ticket: 2
-status: in-review
+status: done
 ---
 ## Verification & AC Proof
 
