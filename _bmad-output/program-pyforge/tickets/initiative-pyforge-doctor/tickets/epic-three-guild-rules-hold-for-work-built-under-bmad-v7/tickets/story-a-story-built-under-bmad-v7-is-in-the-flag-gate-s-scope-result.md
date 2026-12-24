@@ -162,7 +162,7 @@ MASON-CAP-1 from 342 to 335, STEWRD-CAP-202 from 855 to 804, STEWRD-CAP-204 from
 
 ## Review
 
-Two rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder
+Three rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder
 `review-89-2` of this effort.
 
 - Round 1 ended with FAIL (code), for the setting of warden 40.1, with six further findings and four wordings. The
@@ -179,6 +179,8 @@ Two rounds by one independent reviewer, who did not build the Story. The reports
 | G4, one word of a commit message | no change |
 
 - After round 2 the lead found that the flag inventory counted files git ignores; the third round of this file, on
-  `2205f6fa`, answers it and waits for its recheck.
+  `2205f6fa`, answers it. Round 3 of the review read `2205f6fa..3d8d17be` and passed. One minor point stays as it is:
+  `_tracked_filter` would not end on a missing path below a tracked link that points at itself, a case the reviewer
+  found no way to reach from the inventory.
 
 - Verdict: PASS
