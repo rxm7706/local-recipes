@@ -11,7 +11,7 @@ sources:
   - src/platform/deploy/charts/platform/templates
   - AGENTS.md
   - .agents/skills/bmad-agent-po/SKILL.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # PyForge Estate Overview
@@ -28,7 +28,7 @@ PyForge operates as an Agentic Software Development Life Cycle (SDLC) driven ent
 4. **Verification:** Independent stations gate quality and compliance. Agents cannot judge their own work.
 
 :::note
-**Governed Execution:** Because code is mechanically generated and governed by Specs, you should never hand-edit a container ticket's requirement or invariant lines, or write `done` on a plan. A requirement changes through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first, and a Story's status moves through `_bmad/method/scripts/tickets.py`. For operational instructions on running these commands, see [One-Chain Station Ops](../how-to/one-chain-station-ops.md).
+**Governed Execution:** Because code is mechanically generated and governed by Specs, you should never hand-edit a container ticket's requirement or invariant lines, or write `done` on a plan or a result file. A requirement changes through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first, and a Story's status moves through `_bmad/method/scripts/tickets.py`. For operational instructions on running these commands, see [One-Chain Station Ops](../how-to/one-chain-station-ops.md).
 :::
 
 ## The Eight Stations of the PyForge Guild
