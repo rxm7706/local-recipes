@@ -1,7 +1,7 @@
 ---
 title: "no reader keeps a hand-typed copy of a value the Charter fixes"
 ticket: 1
-status: in-review
+status: done
 baseline_revision: "54b200ad"
 deferred:
   - summary: "Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal."
@@ -204,3 +204,17 @@ Marshal's two suites exited 0 before the first review and were not run again: ne
 Not run: the full `pr-preflight`; `src/platform/tests` (no file under `src/platform/` or `django-pyforge` changed); the rest of herald's suites; the suites of atlas, mason, scribe and warden; the workflow itself on GitHub; an image build.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `d402ec08`: FAIL, on one major finding. `scripts/worktree_sweep.py` read the station list in the roster's order where it had been typed in alphabetical order, and the script takes the first station that holds a Story key, so five branches that read INSPECT at the base read DELETE. Three minor findings: a count one short, a sentence that said more than the scan reads, and a path filter that also starts container image builds.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `6f742929`: FAIL. It found the delete verdicts the base's again (263,379 made branch names, none differing), the new test red without the sort, and no other reader depending on order. It failed the Story on a gate the round had added to the station-tests workflow at the lead's request: the gate decided whether to build an image from the last commit's diff, where a push can hold several commits, so a push that changed a lock, a package and then a test built no image.
+
+Verdict: FAIL
+
+Third independent review, 2026-12-24, by another session, read-only, on `8c6f5927`: PASS, with one minor finding, a citation two lines off, corrected in `3a6e54e4`. The gate's two commits were reverted, and the review found the workflow and the two test files equal to what they were before it, nothing of the gate left, the sweep's fix standing, and the row `DW-doctor-89-1-3` true: for 17 of 1,152 Story keys the first station by name reads `done` while another holder does not, at the base as well as now.
+
+Narrowing the image job's trigger, and the workflow step's reading of the last commit alone on a push of several, are steward's to change in a Story of their own.
+
+Verdict: PASS
