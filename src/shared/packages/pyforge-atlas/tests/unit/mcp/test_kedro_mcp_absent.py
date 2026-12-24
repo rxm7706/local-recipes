@@ -71,7 +71,7 @@ def test_surface_imports_and_triggers_with_kedro_mcp_absent(kedro_mcp_unimportab
     monkeypatch.setattr(session_mod, "bootstrapped_session", fake_bootstrapped_session)
 
     receipt = tools.run_pipeline("vulnerability")
-    assert run_calls == [{"pipeline_name": "vulnerability"}]
+    assert run_calls == [{"pipeline_names": ["vulnerability"]}]
     assert receipt["outputs"] == ["vulnerability_package_rollup"]
 
 

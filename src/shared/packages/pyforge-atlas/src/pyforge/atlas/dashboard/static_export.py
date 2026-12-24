@@ -363,7 +363,7 @@ def _render_board(
                 for label in (_app.NOTE_LABEL, _app.GAP_LABEL):
                     text = text.replace(f"**{label}:** {declared.note}", "")
             parts.append(f'<section class="card" id="{_esc(component.id)}">\n{_markdown(text)}\n</section>')
-        elif isinstance(component, (vm.AgGrid, vm.Table)):
+        elif isinstance(component, vm.Table):
             parts.append(_render_table(component, frames, sort_by=sort_by))
         elif isinstance(component, vm.Graph):
             parts.append(_render_chart(component, frames, board=page.id, chart=chart))

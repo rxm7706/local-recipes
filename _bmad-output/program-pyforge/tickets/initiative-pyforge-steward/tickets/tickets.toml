@@ -1300,3 +1300,10 @@ slug = "epic-a-capability-s-marker-moves-to-shipped-through-a-tool"
 title = "A capability's marker moves to shipped through a tool (STEWRD-CAP-215)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"A capability's marker moves to shipped through a tool, and a check holds it\"."
 covers = ["STEWRD-CAP-215", "STEWRD-REQ-86", "STEWRD-REQ-87"]
+
+[[epic]]
+id = 180
+slug = "epic-atlas-environments-lock-newest-kedro-and-vizro"
+title = "Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer\", on the operator's rulings of that day (\"we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries\"; \"yes, move atlas environments to newest as a separate effort\")."
+covers = ["STEWRD-REQ-88", "STEWRD-CAP-167"]

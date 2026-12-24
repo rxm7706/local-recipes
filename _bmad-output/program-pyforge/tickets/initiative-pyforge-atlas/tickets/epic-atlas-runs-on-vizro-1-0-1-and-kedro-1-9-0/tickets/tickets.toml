@@ -1,0 +1,25 @@
+# The entries of Epic 59, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the dashboard builds and renders on Vizro 1.0.1, and a failing page load fails a test"
+description = "Atlas's dashboard names `vm.Table` where Vizro 1.0 removed `vm.AgGrid`: seven lines of the dashboard package and fifteen of its tests. A new test opens each page's data the way a browser does and fails when the answer carries an error notification, since Vizro 1.0 answers a failing page load with HTTP 200."
+verify = "the page-load test fails on a page whose loader raises and passes on the dashboard as built; with the 22 names reverted the dashboard's tests fail on `vm.AgGrid`; both halves of atlas's suite pass in `-e pyforge-atlas` on the lock that holds `vizro` 1.0.1; `dashboard-dryrun` and `vizro-static-export` exit 0; a headless browser renders a data page and the factory-status page under Vizro 1.0.1 in both themes, and the screenshots are kept"
+covers = ["ATLAS-REQ-79"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's ids"
+description = "Atlas's MCP runner passes `pipeline_names` to `KedroSession.run`, and the observability span reads the key Kedro 1.9.0 writes. Atlas's tests raise Kedro's deprecation warning as an error. The pixi tasks `kedro-skills-audit` and `kedro-skills-install` name the ids `kedro-skills` 0.3.0 ships, while the tracked skill copy keeps the audited 0.1.1 text."
+verify = "a test of the MCP runner fails while it passes `pipeline_name` and passes with `pipeline_names`; a test holds the span's pipeline attribute to the name of the pipeline run under Kedro 1.9.0; atlas's suite passes with `kedro.KedroDeprecationWarning` raised as an error; `kedro-skills-audit` exits 0 and lists seven skills; the install task passes `kedro-catalog-config`; the tracked copies of the catalog skill and `.installed.json` are unchanged"
+covers = ["ATLAS-REQ-80", "ATLAS-REQ-61"]
+after = []
+hitl = false
+risk = "low"
+refine = true

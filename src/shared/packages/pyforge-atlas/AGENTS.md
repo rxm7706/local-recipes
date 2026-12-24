@@ -39,7 +39,7 @@ repo-wide surface is the root `AGENTS.md`. The binding contract is
 - The `universal_sbom` gate node is the single producer of the four-axis `ComplianceReport` and takes its exit code from
   `pyforge.warden.verdict` (CAP-13). `inventory-match` keeps a one-release `INVENTORY_MATCH_LEGACY_EXIT=1` deprecated
   compatibility window.
-- MCP tool bodies in `mcp/tools.py` call only the session seam — `session.run(pipeline_name=..., ...)` or
+- MCP tool bodies in `mcp/tools.py` call only the session seam — `session.run(pipeline_names=[...], ...)` or
   `_provenance.load_with_provenance(catalog, ...)` — and a small stdlib allowlist; no `pandas`/`numpy`/`duckdb`/`ibis`/
   `pyarrow` there, data logic stays in `semantic/` and `datasets/` (AST-scanned:
   `tests/unit/mcp/test_no_business_logic_in_tool_bodies.py`). `mcp/server.py` lazy-loads the official `mcp` SDK inside

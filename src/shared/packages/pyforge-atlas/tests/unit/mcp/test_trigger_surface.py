@@ -1,7 +1,7 @@
 """AC-1 / AC-5 / AD-23 — the pipeline-trigger surface (Story B3).
 
 Fully offline (AD-11): ``bootstrapped_session`` is patched with a fake
-session so the trigger dispatch — ``session.run(pipeline_name=<name>)``,
+session so the trigger dispatch — ``session.run(pipeline_names=[<name>])``,
 the ONE execution plane — is proven without bootstrapping the real
 project or touching the network.
 """
@@ -17,7 +17,7 @@ from pyforge.atlas.mcp import tools
 
 
 class FakeSession:
-    """Records ``run(pipeline_name=...)`` calls; returns a canned result."""
+    """Records ``run(pipeline_names=...)`` calls; returns a canned result."""
 
     def __init__(self, result=None):
         self.run_calls: list[dict] = []
@@ -42,8 +42,9 @@ def test_run_pipeline_dispatches_through_kedro_session_run(monkeypatch):
 
     receipt = tools.run_pipeline("vulnerability")
 
-    # the trigger rode session.run(pipeline_name=...) — AD-23, one plane
-    assert fake.run_calls == [{"pipeline_name": "vulnerability"}]
+    # the trigger rode session.run(pipeline_names=[...]) — AD-23, one plane; Kedro deprecated
+    # the singular `pipeline_name` in 1.2 (Story 59.2, ATLAS-REQ-80)
+    assert fake.run_calls == [{"pipeline_names": ["vulnerability"]}]
     # thin advisory + timestamped receipt (AD-17): names only, no raw data
     assert receipt["pipeline"] == "vulnerability"
     assert isinstance(receipt["triggered_at"], str)
@@ -79,4 +80,4 @@ def test_all_registered_pipelines_are_accepted(monkeypatch):
         assert receipt["pipeline"] == name
         assert receipt["outputs"] == []  # non-dict/empty run result -> []
 
-    assert fake.run_calls == [{"pipeline_name": name} for name in tools.PIPELINE_NAMES]
+    assert fake.run_calls == [{"pipeline_names": [name]} for name in tools.PIPELINE_NAMES]

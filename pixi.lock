@@ -11504,7 +11504,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -11552,11 +11552,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy_loader-0.6-pyhd8ed1ab_0.conda
@@ -11688,13 +11688,13 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.24.5-pyh7db6752_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yaspin-3.5.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
-      - conda_source: pyforge-atlas[e24b3bfb] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[486dd3f9] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[23044602] @ src/shared/packages/pyforge-warden
@@ -11778,7 +11778,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -11826,11 +11826,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy_loader-0.6-pyhd8ed1ab_0.conda
@@ -11962,7 +11962,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyh53cf698_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.24.5-pyh7db6752_0.conda
@@ -12128,7 +12128,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-0.2.7-h4c53d1a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda_source: pyforge-atlas[8f6beab3] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[40becfc7] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[15a246a3] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[610100de] @ src/shared/packages/pyforge-warden
@@ -12212,7 +12212,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -12260,11 +12260,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy_loader-0.6-pyhd8ed1ab_0.conda
@@ -12394,7 +12394,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-0.58.0-pyhe2676ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/win_inet_pton-1.1.0-pyh7428d3b_8.conda
@@ -12562,7 +12562,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/yaml-0.2.7-h7a3f0e1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
-      - conda_source: pyforge-atlas[2ccb4cc7] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[16b53d7a] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[5e465d86] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-testing-kit[35cf66b9] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[fefd4827] @ src/shared/packages/pyforge-warden
@@ -13305,7 +13305,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -13366,11 +13366,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyha804496_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
@@ -13531,14 +13531,14 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.24.5-pyh7db6752_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yaspin-3.5.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
-      - conda_source: pyforge-atlas[e24b3bfb] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[486dd3f9] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
@@ -13675,7 +13675,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -13735,11 +13735,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh534df25_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
@@ -13899,7 +13899,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
@@ -14166,7 +14166,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zope.interface-8.7-py314hd98292b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py314hb910c9e_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda_source: pyforge-atlas[8f6beab3] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[40becfc7] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[15a246a3] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
@@ -14303,7 +14303,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -14363,11 +14363,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/json-rpc-1.15.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh7428d3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
@@ -14527,7 +14527,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/win_inet_pton-1.1.0-pyh7428d3b_8.conda
@@ -14780,7 +14780,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zope.interface-8.6-py314hc5dbbe4_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py314hccb96ef_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
-      - conda_source: pyforge-atlas[2ccb4cc7] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[16b53d7a] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[5e465d86] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
@@ -15776,7 +15776,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -15842,11 +15842,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyha804496_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
@@ -16030,14 +16030,14 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.24.5-pyh7db6752_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yaspin-3.5.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
-      - conda_source: pyforge-atlas[e24b3bfb] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[486dd3f9] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
@@ -16183,7 +16183,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -16248,11 +16248,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh534df25_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
@@ -16433,7 +16433,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
@@ -16724,7 +16724,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zope.interface-8.7-py314hd98292b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py314hb910c9e_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
-      - conda_source: pyforge-atlas[8f6beab3] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[40becfc7] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[15a246a3] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[5fd1a66b] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[d71ff0cb] @ src/shared/packages/pyforge-herald
@@ -16870,7 +16870,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -16935,11 +16935,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyh6dadd2b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh7428d3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
@@ -17203,7 +17203,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h44c4614_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/win_inet_pton-1.1.0-pyh7428d3b_8.conda
@@ -17487,7 +17487,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zope.interface-8.6-py314hc5dbbe4_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py314hccb96ef_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
-      - conda_source: pyforge-atlas[2ccb4cc7] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[16b53d7a] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[5e465d86] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[dcfd41f6] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[fb9acf3b] @ src/shared/packages/pyforge-herald
@@ -17978,7 +17978,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fastapi-core-0.168.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-3.32.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/flask-3.1.3-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.4.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
@@ -18044,11 +18044,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-dagster-0.8.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-datasets-9.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-skills-0.3.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.8.0-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyha804496_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
@@ -18232,14 +18232,14 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-standard-0.58.0-h9dd029c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.36.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.24.5-pyh7db6752_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yaspin-3.5.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
-      - conda_source: pyforge-atlas[e24b3bfb] @ src/shared/packages/pyforge-atlas
+      - conda_source: pyforge-atlas[486dd3f9] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[602b8385] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[ba905f1a] @ src/shared/packages/pyforge-doctor
       - conda_source: pyforge-herald[852f9d7e] @ src/shared/packages/pyforge-herald
@@ -32517,7 +32517,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=compressed-mapping
+  - pkg:pypi/lxml?source=hash-mapping
   run_exports: {}
   size: 1610598
   timestamp: 1789036689685
@@ -44411,20 +44411,6 @@ packages:
   run_exports: {}
   size: 30055
   timestamp: 1785268989358
-- conda: https://conda.anaconda.org/conda-forge/noarch/flask-caching-2.5.1-pyhd8ed1ab_0.conda
-  sha256: 31652776655dc001f0039ecae69ce050c7b4a75947b1facb8e794a105a4b0049
-  md5: 66b1d9cdbe023147c03b43c904a0bed8
-  depends:
-  - cachelib >=0.17.0
-  - flask >=3.0
-  - python >=3.11
-  license: BSD-3-Clause
-  license_family: BSD
-  purls:
-  - pkg:pypi/flask-caching?source=compressed-mapping
-  run_exports: {}
-  size: 34421
-  timestamp: 1790011320671
 - conda: https://conda.anaconda.org/conda-forge/noarch/flask-cors-6.0.5-pyhcf101f3_0.conda
   sha256: 56e23944c80bab7c13f75f8d642b73b3d7363e40e2d07549b5fad38e0837a307
   md5: 0bb2541204945f51b74e4b1354294895
@@ -47065,36 +47051,6 @@ packages:
   run_exports: {}
   size: 219589
   timestamp: 1787045328396
-- conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.6.0-pyh5ded981_0.conda
-  sha256: fe6cb1475a7a05eb4b89152c0c9f474ef42d3d35669f616e74b570d3e909b657
-  md5: 65e407c3cc4dc06affd4ca055233cbea
-  depends:
-  - python >=3.11,<4.0
-  - attrs >=21.3
-  - python-build >=0.7.0
-  - click >=8.2
-  - cookiecutter >=2.1.1,<3.0
-  - dynaconf >=3.1.2,<4.0
-  - fsspec >=2021.4
-  - gitpython >=3.0
-  - kedro-telemetry >=0.5.0
-  - more-itertools >=8.14.0
-  - omegaconf >=2.1.1
-  - parse >=1.19.0
-  - pluggy >=1.0
-  - pyyaml >=4.2,<7.0
-  - rich >=12.0,<16.0
-  - tomli >=1.1.0
-  - tomli-w
-  - typing_extensions >=4.0
-  - python
-  license: Apache-2.0
-  license_family: APACHE
-  purls:
-  - pkg:pypi/kedro?source=hash-mapping
-  run_exports: {}
-  size: 189010
-  timestamp: 1788961209114
 - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-1.9.0-pyh5ded981_0.conda
   sha256: 48e2555568ccd45dae883d116ba5430718f05bfc7d048fd804d4d74c5f0fa226
   md5: e7511d0c1146c722f27cfd7afa2ca731
@@ -47119,6 +47075,8 @@ packages:
   - python
   license: Apache-2.0
   license_family: APACHE
+  purls:
+  - pkg:pypi/kedro?source=hash-mapping
   run_exports: {}
   size: 209900
   timestamp: 1796664100727
@@ -47201,6 +47159,23 @@ packages:
   run_exports: {}
   size: 24664
   timestamp: 1779543090179
+- conda: https://conda.anaconda.org/conda-forge/noarch/kedro-telemetry-0.9.0-pyh5ded981_0.conda
+  sha256: 695b48234288fea75ad91c0fe7f5bb117608966ed75c6a75cd4771852b8bad01
+  md5: 0fa50cae05bcd4e34588b41a628eca8e
+  depends:
+  - python >=3.11
+  - kedro >=0.18.0
+  - requests >=2.20,<3.0
+  - appdirs >=1.4.4
+  - tomli-w
+  - python
+  license: Apache-2.0
+  license_family: APACHE
+  purls:
+  - pkg:pypi/kedro-telemetry?source=hash-mapping
+  run_exports: {}
+  size: 22842
+  timestamp: 1797124141788
 - conda: https://conda.anaconda.org/conda-forge/noarch/kedro-viz-12.6.0-pyh5ded981_0.conda
   sha256: 961b67a676e7d359146277ffd1e1ecd1aff81c82238f52e1e2a8d6dec5d07d8d
   md5: 1e6ac3d14116884f492009a47a73ba11
@@ -52376,7 +52351,7 @@ packages:
   - python
   license: MIT
   purls:
-  - pkg:pypi/platformdirs?source=hash-mapping
+  - pkg:pypi/platformdirs?source=compressed-mapping
   run_exports: {}
   size: 34041
   timestamp: 1790451469136
@@ -57063,31 +57038,6 @@ packages:
   run_exports: {}
   size: 3993532
   timestamp: 1790323880820
-- conda: https://conda.anaconda.org/conda-forge/noarch/vizro-0.1.60-pyhd8ed1ab_0.conda
-  sha256: f44131b0dc55c220158cf43410ccd3de94a1dd61749192b6a0271dcbd523e26f
-  md5: 842610233a07c7ae5bf3d7212adee254
-  depends:
-  - autoflake
-  - black
-  - dash >=4,<5
-  - dash-ag-grid >=34.3.0,!=35.2.0
-  - dash-bootstrap-components >=2
-  - dash-mantine-components >=2.0.0
-  - flask-caching >=2
-  - packaging
-  - pandas >=2
-  - plotly >=5.24.0
-  - pydantic >=2.7.0
-  - python >=3.10
-  - python-box
-  - vizro-dash-components >=0.3.0
-  - wrapt >=1
-  license: MIT AND Apache-2.0
-  purls:
-  - pkg:pypi/vizro?source=hash-mapping
-  run_exports: {}
-  size: 843076
-  timestamp: 1785495456839
 - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-1.0.1-pyh5ded981_1.conda
   sha256: 314450afafcef71371971ed6ae56ac0c7068b39a091bcb939d7f200259fb961f
   md5: 41ac7f1dea83f9f3087ef0b79bcc6b64
@@ -57109,6 +57059,8 @@ packages:
   - python-box
   - python
   license: MIT AND Apache-2.0
+  purls:
+  - pkg:pypi/vizro?source=hash-mapping
   run_exports: {}
   size: 891060
   timestamp: 1796850512083
@@ -60202,7 +60154,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=compressed-mapping
+  - pkg:pypi/jiter?source=hash-mapping
   run_exports: {}
   size: 274761
   timestamp: 1789448832494
@@ -63603,7 +63555,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=compressed-mapping
+  - pkg:pypi/lxml?source=hash-mapping
   run_exports: {}
   size: 1294022
   timestamp: 1789036629086
@@ -74720,7 +74672,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/pydantic-core?source=compressed-mapping
+  - pkg:pypi/pydantic-core?source=hash-mapping
   run_exports: {}
   size: 1861810
   timestamp: 1789996123032
@@ -77109,7 +77061,7 @@ packages:
     - zstd >=1.6.0,<1.7.0a0
   size: 368181
   timestamp: 1795494307922
-- conda_source: pyforge-atlas[2ccb4cc7] @ src/shared/packages/pyforge-atlas
+- conda_source: pyforge-atlas[16b53d7a] @ src/shared/packages/pyforge-atlas
   variants:
     target_platform: noarch
   depends:
@@ -77117,13 +77069,13 @@ packages:
   - attrs >=26.1.0
   - beautifulsoup4 >=4.15.0
   - brotli-python >=1.2
-  - dagster >=1.13.15
-  - duckdb >=1.5.5
+  - dagster >=1.13.28
+  - duckdb >=2.0.1
   - filelock >=3.32.0
   - ibis-framework >=12.0.0
-  - kedro >=1.5.0
-  - kedro-dagster >=0.7.0
-  - kedro-datasets >=9.5.0
+  - kedro >=1.9.0
+  - kedro-dagster >=0.8.1
+  - kedro-datasets >=9.6.0
   - numpy >=2.5.3
   - openlineage-python >=1.52.0
   - opentelemetry-api >=1.44.0
@@ -77136,7 +77088,7 @@ packages:
   - python *
   - python >=3.14
   - pyyaml >=6.0.3
-  - vizro >=0.1.59
+  - vizro >=1.0.1
   license: MIT
   source_depends:
     pyforge-core:
@@ -77169,7 +77121,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-hfcedb63_45.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_45.conda
   - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-- conda_source: pyforge-atlas[8f6beab3] @ src/shared/packages/pyforge-atlas
+- conda_source: pyforge-atlas[40becfc7] @ src/shared/packages/pyforge-atlas
   variants:
     target_platform: noarch
   depends:
@@ -77177,13 +77129,13 @@ packages:
   - attrs >=26.1.0
   - beautifulsoup4 >=4.15.0
   - brotli-python >=1.2
-  - dagster >=1.13.15
-  - duckdb >=1.5.5
+  - dagster >=1.13.28
+  - duckdb >=2.0.1
   - filelock >=3.32.0
   - ibis-framework >=12.0.0
-  - kedro >=1.5.0
-  - kedro-dagster >=0.7.0
-  - kedro-datasets >=9.5.0
+  - kedro >=1.9.0
+  - kedro-dagster >=0.8.1
+  - kedro-datasets >=9.6.0
   - numpy >=2.5.3
   - openlineage-python >=1.52.0
   - opentelemetry-api >=1.44.0
@@ -77196,7 +77148,7 @@ packages:
   - python *
   - python >=3.14
   - pyyaml >=6.0.3
-  - vizro >=0.1.59
+  - vizro >=1.0.1
   license: MIT
   source_depends:
     pyforge-core:
@@ -77228,7 +77180,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-- conda_source: pyforge-atlas[e24b3bfb] @ src/shared/packages/pyforge-atlas
+- conda_source: pyforge-atlas[486dd3f9] @ src/shared/packages/pyforge-atlas
   variants:
     target_platform: noarch
   depends:
@@ -77236,13 +77188,13 @@ packages:
   - attrs >=26.1.0
   - beautifulsoup4 >=4.15.0
   - brotli-python >=1.2
-  - dagster >=1.13.15
-  - duckdb >=1.5.5
+  - dagster >=1.13.28
+  - duckdb >=2.0.1
   - filelock >=3.32.0
   - ibis-framework >=12.0.0
-  - kedro >=1.5.0
-  - kedro-dagster >=0.7.0
-  - kedro-datasets >=9.5.0
+  - kedro >=1.9.0
+  - kedro-dagster >=0.8.1
+  - kedro-datasets >=9.6.0
   - numpy >=2.5.3
   - openlineage-python >=1.52.0
   - opentelemetry-api >=1.44.0
@@ -77255,7 +77207,7 @@ packages:
   - python *
   - python >=3.14
   - pyyaml >=6.0.3
-  - vizro >=0.1.59
+  - vizro >=1.0.1
   license: MIT
   source_depends:
     pyforge-core:

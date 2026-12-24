@@ -132,6 +132,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-85 (FR-86): A change to a `.devin/skills` link shall start every CI lane that its `.claude/skills` twin's change starts. ← STEWRD-CAP-191
 - STEWRD-REQ-86 (FR-87): `scripts/bmad_v7_fold.py` shall write a capability's `shipped` marker into the id map on request, refusing one whose covering Stories do not all read `done`. ← STEWRD-CAP-215
 - STEWRD-REQ-87 (FR-88): `steward cutover plan --check` shall fail on a `ready` marker whose covering Stories all read `done`. ← STEWRD-CAP-215
+- STEWRD-REQ-88 (FR-89): `pixi.lock` shall hold `kedro` 1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later in each environment that carries atlas, by declared floors. ← STEWRD-CAP-167
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.

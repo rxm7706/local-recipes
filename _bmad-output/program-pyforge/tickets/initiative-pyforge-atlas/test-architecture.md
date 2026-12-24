@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: ccc7cf1cc08622ce
-story_count: 183
-test_file_count: 192
+source_fingerprint: a7503e87ccad9190
+story_count: 185
+test_file_count: 195
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 183
-- **Epics parsed:** 57
-- **Test files inventoried:** 192 under `src/shared/packages/pyforge-atlas/tests/`
+- **Stories parsed:** 185
+- **Epics parsed:** 58
+- **Test files inventoried:** 195 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ccc7cf1cc08622ce`
+- **Source fingerprint:** `a7503e87ccad9190`
 
 ## Risk Assessment
 
@@ -90,6 +90,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 56: The deferral burn-down closes what is done and fixes what is small
 - Epic 57: The kedro-viz prototype mirror retires
 - Epic 58: Atlas's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 59: Atlas runs on Vizro 1.0.1 and Kedro 1.9.0 (ATLAS-REQ-79, ATLAS-REQ-80)
 
 ### Low-risk epics
 
@@ -102,6 +103,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_controls.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py` | integration | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py` | integration | 54.2 |
+| `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_page_load.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py` | integration | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_identity_catalog_page.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_identity_gist_markdown.py` | integration | none observed |
@@ -118,6 +120,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/meta/test_cli_tool_parity.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 54.1 |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_foundry_full_mypy_lane.py` | meta | none observed |
+| `src/shared/packages/pyforge-atlas/tests/meta/test_kedro_skills_tasks.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_planning_record.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_portal_inventory_row.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py` | meta | 47.1 |
@@ -271,6 +274,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_import_smoke.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_main_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_main_version.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_no_deprecated_kedro_call.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_one_duckdb_writer.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_pipeline_inventory.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py` | unit | 48.2 |
@@ -479,6 +483,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 57.1 | the kedro-viz prototype mirror is deleted with every reference that keeps it ... | none observed |
 | 58.1 | atlas's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 58.2 | atlas's plans and entries pass the ticket trace | none observed |
+| 59.1 | the dashboard builds and renders on Vizro 1.0.1, and a failing page load fail... | none observed |
+| 59.2 | atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's... | none observed |
 
 ## Quality Gates
 
