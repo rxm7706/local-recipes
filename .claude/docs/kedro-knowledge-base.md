@@ -226,6 +226,9 @@ dataset validation (5.10), the inspection API, the server and `KedroServiceSessi
 
 How to move a project up: read `RELEASE.md` from its release onward; run the project's tests once with `-W error::kedro.KedroDeprecationWarning`; check
 `conf/logging.yml` and every hook that reads `run_params`; take a snapshot (12.1) before and after and compare.
+That flag does not catch `session.run(pipeline_name=...)`: 1.9.0 announces it through the session's logger
+(`self._logger.warning` in `kedro/framework/session/session.py`), not through `KedroDeprecationWarning`. Search the
+code for `pipeline_name=` instead.
 
 ## 3. Project anatomy
 

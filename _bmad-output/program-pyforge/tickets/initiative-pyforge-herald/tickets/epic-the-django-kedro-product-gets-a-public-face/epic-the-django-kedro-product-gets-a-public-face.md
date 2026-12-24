@@ -2,7 +2,7 @@
 type: epic
 title: "The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
 parent: initiative-pyforge-herald
-covers: [HERALD-CAP-68]
+covers: [HERALD-CAP-68, HERALD-REQ-65, HERALD-REQ-66, HERALD-REQ-67, HERALD-REQ-68, HERALD-REQ-69]
 sources: [docs/dreams/pyforge-herald.md, docs/dreams/django-kedro.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md]
 after: []
@@ -23,6 +23,11 @@ A reader who has never opened the planning set learns what the product is, why i
 ## Requirements
 
 - HERALD-CAP-68: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages.
+- HERALD-REQ-65 (FR-18.1): The `deck-facts` script shall write the `django-kedro` ledger from tracked files: the Dream's status, the unit's capability lines by marker and its own epics ← HERALD-CAP-68
+- HERALD-REQ-66 (FR-18.2): The `django-kedro` deck shall tell a reader what the product is for and what of it exists today, every figure a marked fact ← HERALD-CAP-68
+- HERALD-REQ-67 (FR-18.3): The `django-kedro` poster shall meet each floor of `infographic-standard.md`, with the Infographic Deck derived from it ← HERALD-CAP-68
+- HERALD-REQ-68 (FR-18.4): The `deck-export` script shall write the product's ledger rows into the `django-kedro` summary and Marp sources, and derive the export set from those sources ← HERALD-CAP-68
+- HERALD-REQ-69 (FR-18.5): Two docs pages and one dossier entry shall explain the `django-kedro` product, how to read its plan and how far it has come ← HERALD-CAP-68
 
 ## Done when
 
@@ -63,3 +68,4 @@ A reader who has never opened the planning set learns what the product is, why i
 - Assumption: the deck and the poster use the Modernist design system, as the station decks do (HERALD-CAP-7), and not the product's own look, which the operator has not yet judged. No design run of their own is planned: the infographic standard and the six-act framework settle their form.
 - Assumption: the infographic standard's cast floor asks for a full card for every station. For a product the cast is its roles and its parts, and the README ledger row says so.
 - Open question: the operator, before Story 76.3 lands: does the poster join the infographic gallery and the deck families on GitHub Pages? Until it is answered it does not. The gallery lists ten PyForge posters by name (`docs-site/src/content/site.yml`), and the site's tests hold the count at ten.
+- Validation: 2026-12-24, read against the architecture spine's section of this date, with the five requirement lines HERALD-REQ-65 to HERALD-REQ-69 in place, one for each Story. Found: no AD is added, amended or removed, so no Story changes its description, its check or its order. The deck's subject is a unit of steward's initiative, and the fact deriver already reads that initiative's ticket tree, so Story 76.1 adds rows and no new route. One rule is left to Story 76.1: which of steward's epics are the unit's own. Their `covers:` names `DJKDRO` ids only, and that field is tracked.

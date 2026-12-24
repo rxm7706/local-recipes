@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: b811a66327f622da
+source_fingerprint: 7641430c6232d965
 story_count: 683
 test_file_count: 215
 coverage_target_unit: ">=80%"
@@ -21,11 +21,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 683
-- **Epics parsed:** 172
+- **Epics parsed:** 177
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b811a66327f622da`
+- **Source fingerprint:** `7641430c6232d965`
 
 ## Risk Assessment
 
@@ -195,6 +195,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
+- Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
+- Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
+- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 
 ### Low-risk epics
 

@@ -1297,13 +1297,15 @@ import json
 from vizro.managers import model_manager
 
 def open_page(app, page):
-    """Post the page-load callback for one page and return its outputs."""
+    """Post the page-load callback for one page and return its outputs, or None when the page has none."""
     client = app.dash.server.test_client()
     def ask(method, *args, **kwargs):
         return contextvars.copy_context().run(method, *args, **kwargs)
     name = f"__on_page_load_action_{page.id}"
-    call = next(c for c in ask(client.get, "/_dash-dependencies").get_json()
-                if f"{name}_finished" in c["output"] and not c["clientside_function"])
+    call = next((c for c in ask(client.get, "/_dash-dependencies").get_json()
+                 if f"{name}_finished" in c["output"] and not c["clientside_function"]), None)
+    if call is None:
+        return None
     values = {i: getattr(model_manager[i], "value", None) for i in model_manager}
     outputs = [ref.rsplit(".", 1) for ref in call["output"].strip(".").split("...")]
     body = json.dumps({
@@ -1318,9 +1320,13 @@ def open_page(app, page):
 
 - The answer is keyed by component id. Assert that `"vizro-notifications" not in answer`, and look at
   `answer["chart_id"]["figure"]["data"]`.
+- When a data loader raises, the answer is still 200. It holds `vizro-notifications` with one `sendNotifications` entry
+  (`className` `alert-error`, text "Updating figures failed."), and the figure's id is absent **[run]**. The session that
+  moved this repository's atlas environments measured the same on pandas 3.0.6.
 - A parameter on an argument that does not exist gave an answer with only the notification **[run]**; the build had accepted it.
 - It relies on private ids (`__on_page_load_action_<page id>`), so pin the version. A page whose `actions` you set yourself has no
-  such call.
+  such call, and neither has a page with no figure and no dynamic filter (`vizro/models/_page.py` attaches the action
+  only when it has targets): the helper returns `None` for both **[run]**.
 
 ### 12.5 Browser tests
 Use Playwright. The pattern of `atlas/tests/integration/dashboard/test_dashboard_e2e.py`:
