@@ -4,7 +4,7 @@ type: story
 title: "the bmad packages only SelfExplainML holds leave the lock"
 parent: epic-the-estate-s-bmad-packages-come-from-conda-forge
 covers: [STEWRD-CAP-214, STEWRD-REQ-82]
-after: [1]
+after: []
 refined: false
 hitl: false
 risk: medium

@@ -48,7 +48,9 @@ warnings: []
 
 ## Result
 
-Built with the estate refresh of 2026-12-21. The operator put the review off until after the merge, so it is still owed.
+Built with the estate refresh of 2026-12-21. The operator put the review off until after the merge; it was made on 2026-12-24.
+
+Review, 2026-12-24, by a session that had not built the Story, read-only, on the tree at `dab3ff93`: PASS, with three minor findings. All four acceptance criteria are met; the test file's 33 tests pass, and each of the Story's tests fails with its behaviour removed on a scratch copy; the check accepts all 16 items of the registry. The findings: the how-to's rule for `fix_kind` (`docs/how-to/track-upstream-todos.md:26`) says nothing for an item that either a source fix or a feedstock fix would clear, and two items read `source` where a feedstock fix alone would do (`docs/foundry/upstream-todos.yaml:261`, `:336`); a list where `state`, `decided_by` or `target.kind` should be a word makes the check raise `TypeError` and exit 1, where a finding exits 2 (`scripts/upstream_todos_check.py:144`, `:149`, `:185`); and three of the check's findings (`items` that is no list, an item that is no mapping, an item with no id; `:111`, `:123`, `:128`) can be removed with every test still passing. The last two were so before this Story. None is fixed here. The status stays `in-review` until the operator says to mark it.
 
 Three older items are `source`, although their target is a feedstock: conda-recipe-manager's click cap is in the project's own `pyproject.toml`, conda-smithy's conda and py-rattler ranges are in the project's own `environment.yml`, and langflow's pandas and mcp caps are in lfx's own release.
 
