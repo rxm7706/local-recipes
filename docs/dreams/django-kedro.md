@@ -13,16 +13,23 @@ fold-exemption: different-lifecycle   # the lead session's reading, not a ruling
 # Every Kedro run can be watched, repeated and proved
 
 > **Seed Dream.** Captured on 2026-12-23 from the operator's words in one working session, with ten research
-> tracks run the same day. It grows from `django-kedro`, a Django service the operator began in 2023 to create
-> and serve Kedro projects over an HTTP API. `django-kedro` is the working name of this Dream only. The product
-> gets a name of its own (open question 2).
+> tracks run the same day. It grows from an earlier private proof of the idea. `django-kedro` is the working
+> name of this Dream only. The product gets a name of its own (open question 2).
+
+**Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
+own repositories, of which this one holds the plans. A *station* is one of the estate's work areas, each with a
+chain of Dream, Spec and Stories; *steward* is the station that provisions and deploys, and it carries this
+product's chain. A *Spec unit* is one product's or one topic's requirement lines inside a station's Spec. The
+*foundry* is the private repository where the estate's code is rebuilt from these plans. The *lead session* is
+the AI session that wrote this page with the operator.
 
 ## The Dream
 
 A team that writes its pipelines in Kedro opens one page and sees every project it owns. Someone picks a
 pipeline, fills in a form built from that pipeline's own typed parameters, and presses run. The graph lights up
 node by node, and the log scrolls beside it. When the run ends, its page says exactly what ran: the commit, the
-locked environment, the parameters, and the version of every dataset it read and wrote. A year later, anyone
+locked environment, the parameters, and the version of every dataset it read and wrote, with a mark on any it
+could not pin. A year later, anyone
 allowed to can press replay and run it again from the same commit, environment, parameters and input versions,
 or lay two runs side by side and see what changed between them.
 
@@ -74,7 +81,7 @@ not the sources, except where a line says *measured*.
 **The concept.** An earlier private proof of this idea exists, and the operator holds the right to build on it
 (ruling 26). Nothing of it is carried into the product, and what it holds stays out of this public tree.
 
-**The estate already carries most of the parts.** *Measured* in `docs/reference/library-llms-full.md` §§ 4, 5,
+**The estate already carries most of the parts.** *Listed* in `docs/reference/library-llms-full.md` §§ 4, 5,
 7, 11, 13, 13a and 18:
 
 | Need | What the catalog lists |
@@ -96,7 +103,8 @@ The same catalog lists `dlt` and `litellm` as not available on the estate's Pyth
 
 **The platform host already does the hard parts once.** The estate track read, and did not run, `src/platform/`:
 sign-in through OpenID Connect only, long jobs as supervised runs with ceilings for each caller, an MCP
-endpoint for each mounted portal, an event stream, server-rendered pages with htmx, and a Helm chart with an
+endpoint for each mounted portal (only marshal's serves real tools as deployed today; the others answer with a
+stub), an event stream, server-rendered pages with htmx, and a Helm chart with an
 identity realm kept as code.
 
 **The foundry has a named slot with nothing in it yet.** The target tree in
@@ -170,7 +178,8 @@ Each is quoted as written.
     inside the code and a flag for each part, with the product's own adapters; packages that others can write
     come later.
 25. **The order of the first release.** Shown the four stages the PRD names (Run, Watch, Repeat, Prove): "Yes,
-    as ordered — Run, Watch, Repeat, Prove; Sofia slices Run first".
+    as ordered — Run, Watch, Repeat, Prove; Sofia slices Run first". Sofia is the product-owner persona that
+    turns the plan into tickets.
 26. **The right to build on the concept.** Asked whether the operator holds it: "Yes, mine".
 
 ## What it looks like when real
@@ -181,11 +190,12 @@ each node's state as it changes. Everything a mouse can reach, a keyboard can re
 
 **The run engine.** A run is a commit, a locked environment, a set of parameters and the versions of its
 inputs, fixed before it starts. It executes in isolation, with a time limit and a cancel that works, and it
-ends in a state someone moved it to. A restart of the service never leaves a run that claims to be running.
+ends in a state the service or a named person moved it to. After a restart of the service, no run goes on
+claiming to be running past a stated limit.
 
 **The store.** One ledger records every version of every dataset a run wrote: which run, which commit, how many
 rows, what schema, where it lives. The first backend keeps the rows in PostgreSQL as JSONB, as the operator's
-specification sets out, so a team needs no second storage system to start. A Parquet backend follows under the
+specification sets out, so a team needs no second storage system to start. A DuckLake backend, with its data in Parquet (ruling 20), follows under the
 same ledger. A project reads another project's dataset only when it has been granted it.
 
 **The evidence.** Every run page is also a record: who asked, who approved, what ran, what it read and wrote.
@@ -205,7 +215,7 @@ route to the internet, from a packed environment.
 
 **The parts a team chooses.** The product has a small core and four places where a team plugs in what it
 already has, each switched by a flag. Where a run executes: the product's own isolated runner, or Dagster or
-Airflow when a team has one. Where dataset rows live: PostgreSQL, DuckDB or Parquet, under the one ledger. What
+Airflow when a team has one. Where dataset rows live: PostgreSQL first, then DuckLake (ruling 20), under the one ledger. What
 a person looks at: Kedro-Viz for the pipeline, and Vizro for dashboards over what the runs wrote. What an agent
 can reach: the product's own door, beside Kedro's and Vizro's agent tools and skills, so that an agent can
 write a pipeline, run it with a person's approval, and show the result. A team that turns nothing on gets a
@@ -269,8 +279,9 @@ An agent may propose a description or a term; a person accepts it, and the recor
    with an identity provider follows stays open.
 6. Which git hosts, beyond GitHub?
 7. Does the run engine reuse the platform host's supervised runs, or stand alone so that the product installs
-   without the platform?
-8. How far does the product lean on Kedro's experimental server and service session?
+   without the platform? The draft spine proposes that it stands alone (`django-kedro:AD-1`); not ruled.
+8. How far does the product lean on Kedro's experimental server and service session? The draft spine proposes
+   that it uses neither (`django-kedro:AD-57`); not ruled.
 9. Which Model Context Protocol revision does the agent door target, and does it speak A2A as well?
 10. Answered in part by ruling 26: the operator holds the right to build on the concept. Whether any other
     private repository is an input stays open; none has been read.
@@ -309,8 +320,9 @@ An agent may propose a description or a term; a person accepts it, and the recor
   `django-kedro`, at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/`: a PRD, an
   architecture spine, a design, a test design, the stress test, a naming study, two independent reviews and
   nine research digests from public sources. Steward's ticket carries 38 capability lines, `DJKDRO-CAP-1` to
-  `DJKDRO-CAP-38`, and five epics for the Run stage with no Story yet. Four other digests, which draw on
-  private sources, stay out of this repository. Every document is a draft:
+  `DJKDRO-CAP-38`, and five epics with no Story yet: one for the trials that come before anything is built,
+  then the Run stage's four. Thirteen research tracks ran in all; four of their digests draw on private
+  sources and stay out of this repository. Every document is a draft:
   the name, the OKR bands and the stop rules are open, so no capability line is marked ready, this Dream stays
   `dreamt`, and nothing is built.
 - **2026-12-24, the concept.** An independent review of the landing found that this Dream said more about the
