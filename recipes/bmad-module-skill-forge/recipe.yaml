@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "13.0.1"
+  version: "14.2.0"
 
 package:
   name: bmad-module-skill-forge
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
-  sha256: fa13696db7991eaf08cfd696ad8be13169e232f107e28fa42d558c4f60ddc8b5
+  sha256: 684be48f2627c235b2dde825736ff77e91aaa353971114d164752b64c5084440
 
 build:
   number: 0
@@ -34,23 +34,15 @@ build:
 
 requirements:
   build:
-    - nodejs >=22
+    - nodejs
     - pnpm
     - pnpm-licenses
   host:
-    - nodejs >=22
+    - nodejs
   run:
-    - nodejs >=22
+    - nodejs
     - python
     - uv
-  ignore_run_exports:
-    # nodejs's run-export pins run to the BUILD-time major (>=26.6,<27 when
-    # built against 26.x), overriding the deliberate floor-only `nodejs >=22`
-    # above (G103) and colliding with the workspace's Node 24 LTS pin —
-    # found 2026-08-22 when the pixi pin could not solve. The explicit run
-    # floor stands alone.
-    from_package:
-      - nodejs
 
 tests:
   - script:
@@ -69,6 +61,7 @@ about:
 
 extra:
   recipe-maintainers:
+    - killua156
     - rxm7706
 
 #### CFE metadata AND comments
@@ -90,17 +83,21 @@ extra:
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/34220
-  cfe-last-checked: 2026-12-13T19:06:02Z
+  cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.78.0
   cfe-generated-at-datetime: "2026-07-17T09:50:46Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: 2026-12-13T19:06:30Z
+  cfe-local-build-datetime: "2026-12-24T17:58:58Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
 #    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 12.0.0 -> 13.0.1
+#    # 2026-12-24: 13.0.1 -> 14.2.0, the feedstock's text at commit 154f5952d4, the
+#    # version docs/governance/bmad-module-set.toml names for the skills. From
+#    # version 13 on the package carries the command line and no skill (steward
+#    # Story 173.1).
 #   npm CLI installer for a BMAD module (agent-skill compiler). GitHub's
 #   license auto-detector reported NOASSERTION on this repo; verified
 #   directly against LICENSE — it's plain MIT with an appended trademark
@@ -124,6 +121,7 @@ extra:
 #   python and uv: the feedstock has carried both since its first commit, and
 #   the installed skills run their Python scripts through `uv run`; this mirror
 #   had neither. The feedstock builds against an unpinned nodejs, one variant
-#   per major; this mirror keeps the floor and ignore_run_exports for the
-#   workspace's Node pin, as the note in requirements says.
+#   per major. The mirror kept a floor of 22 and an ignore_run_exports for the
+#   workspace's Node pin until 2026-12-24; no environment of the workspace takes
+#   this package since steward Story 173.1, so both are gone.
 ####
