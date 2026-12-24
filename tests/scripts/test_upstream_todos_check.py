@@ -146,6 +146,50 @@ def test_unknown_state(tmp_path: Path) -> None:
     assert any("unknown state" in f for f in findings)
 
 
+@pytest.mark.parametrize("value", [["word"], {"word": "word"}], ids=["list", "mapping"])
+@pytest.mark.parametrize(
+    ("field", "message"),
+    [("state", "unknown state"), ("decided_by", "unknown decided_by"), ("target.kind", "unknown target.kind")],
+)
+def test_a_list_or_mapping_where_a_word_belongs_is_a_finding(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], field: str, message: str, value: object
+) -> None:
+    """Steward Story 164.19: the check reports the field and exits as it does for any finding. It does not raise."""
+    import yaml
+
+    item = _base_item(id="odd")
+    if field == "target.kind":
+        item["target"]["kind"] = value
+    else:
+        item[field] = value
+    registry = tmp_path / "upstream-todos.yaml"
+    registry.write_text(yaml.safe_dump({"schema_version": 1, "items": [item]}), encoding="utf-8")
+
+    assert mod.main(["--registry", str(registry)]) == 1
+    assert f"odd: {message} {value!r}" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("items", [None, "sample-item", {"sample-item": {}}], ids=["null", "string", "mapping"])
+def test_items_that_are_not_a_list(tmp_path: Path, items: object) -> None:
+    findings = mod.check_registry({"schema_version": 1, "items": items}, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: items must be a list"]
+
+
+def test_an_item_that_is_not_a_mapping(tmp_path: Path) -> None:
+    reg = {"schema_version": 1, "items": ["sample-item", _base_item()]}
+    findings = mod.check_registry(reg, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: each item must be a mapping"]
+
+
+@pytest.mark.parametrize("item_id", [None, "", ["sample-item"]], ids=["absent", "empty", "list"])
+def test_an_item_with_no_id(tmp_path: Path, item_id: object) -> None:
+    item = _base_item(id=item_id)
+    if item_id is None:
+        del item["id"]
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: item missing id"]
+
+
 def test_missing_fix_kind(tmp_path: Path) -> None:
     """Steward Story 164.18: an item that does not say who fixes it is a finding."""
     item = _base_item(id="no-kind")
