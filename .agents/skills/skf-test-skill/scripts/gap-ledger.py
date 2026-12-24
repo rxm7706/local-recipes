@@ -64,10 +64,16 @@ Subcommands:
          [--stale <file>] [--provenance <file>] [--inventory <file>]
          [--skill-dir <dir>] [--metadata <path>] [--served <family>]...
          [--not-applicable <index>:<rule-id>]... [--skill-check-not-run <file>]
-         [--settlements <file>]
+         [--settlements <file>] [--project-root <dir>]
       Build the records from the result file a script wrote (see Adapters
       below) instead of reading them, then append them as above, with the
-      same output. A gap a script finds is recorded with a fixed title,
+      same output. The metadata.json and brief paths a record cites (its
+      Source, its remediation) are written relative to the project root
+      when they sit inside it, and kept absolute otherwise, since the ledger
+      is committed with the forge data. The project root is --project-root,
+      else the folder that holds `_bmad-output/.skf-run/<run>/` when the
+      first --input sits in such a run folder (where every Test Skill step
+      writes its run files), else none, and every path is kept as given. A gap a script finds is recorded with a fixed title,
       Source, `export` and remediation, so a rerun dedupes it. Each kind
       reads one --input (structure reads one or more) and only the options
       its entry names; any other option, or a file that does not hold the
@@ -98,7 +104,26 @@ cites (never read; default `metadata.json`):
             it in `missingTypes` and with the file and line `exports[]`
             records for it, then how many more, and its remediation
             corrects the denominator as the guard's gap says, then re-runs
-            Test Skill. Each `stale`
+            Test Skill. When the --surface result's `extraction` has a
+            `commonjs` list (the runner read the names from CommonJS
+            modules without running them, so it may lack a name), each
+            `stale` name is an Info `observation` gap `Not checked by
+            script: {name} (CommonJS export)` at the line that documents
+            the name, else `SKILL.md`, whatever the --stale result says of
+            it, unless the brief scopes out the file that defines it
+            (below; a module's one value is named as the skill writes it):
+            its issue says where the source declares it (`defined_at`) or its
+            provenance cites it (`source`), and its remediation asks no
+            change unless the package lacks the name. One that the
+            --input result's `sourceSearch` lists stands in no
+            JavaScript or TypeScript file of the source tree: it is `Not
+            found in the source: {name} (CommonJS export)` in its place, a
+            Medium `stale-documentation` gap with a null `why`, else an Info
+            `observation` that gives the `why`. Each documented member of
+            the module's one value that it lists has the same gap, always
+            Info, at its inventory `at`, and one under `unchecked`, which
+            stands in such a file, is `Not checked by script`.
+            The rest is for any other surface. Each `stale`
             name the --stale result (classify-stale) marks `fabricated` is a
             Critical `fabricated-signature` gap `Fabricated signature:
             {name}` at its `source` (one with no `source` is INVALID_INPUT,
@@ -154,7 +179,9 @@ cites (never read; default `metadata.json`):
             entry's star lifts included) needs it, and a
             malformed one is then INVALID_INPUT. Any other is a Medium `stale-documentation` gap
             `Stale documentation: {name}` at the line that documents the
-            name (with --skill-dir), else `SKILL.md`. That line is the
+            name, else `SKILL.md`. That line is one the --inventory result
+            records for the name when it records any (below). With
+            --skill-dir, the text gives a line too: the
             first that writes it as an export, the first tier that holds
             the name winning: (1) its first origin in the documented
             inventory's floor (load-coverage-inputs.py floor); (2) a
@@ -197,13 +224,15 @@ cites (never read; default `metadata.json`):
             `!` or `?` before whitespace, or at a table row's
             unescaped `|`, never inside a code span, and runs across a
             block's lines, so the line's other sentences and the row's other
-            cells still document a name (#1080). With no
-            such line, or without --skill-dir, the line that documents it
-            is the first `at` the --inventory result (validate-inventory.py,
+            cells still document a name (#1080). The text's line is the
+            one cited when the --inventory result (validate-inventory.py,
             which keeps an `at` only on a line that writes the name) gives
-            an entry of the name that is no `method`: SKILL.md's, then the
-            first file in path order, then its lowest line (#1006). With
-            none, the Source is `SKILL.md`. Each such `at` of the name is
+            it as an `at` of an entry of the name that is no `method`, or
+            gives the name no `at`. Any other time the line cited is the
+            first of those: SKILL.md's, then the
+            first file in path order, then its lowest line (#1006), so a
+            sentence that lists the name is not cited for its row. With
+            neither, the Source is `SKILL.md`. Each such `at` of the name is
             also one of a homonym's forms, whose own citations pick its
             declaring file first (#1077).
             An --inventory that is no object
@@ -262,8 +291,17 @@ cites (never read; default `metadata.json`):
             them, one Medium `missing-export` gap `{residual} of
             {denominator} exports not documented beyond the {surfaceSet}
             set` at `{meta}`. A scalar result with `staleApplicable` true
-            records its `stale` names as the barrel branch does. Every
-            per-name gap carries `export`.
+            records its `stale` names as the barrel branch does. docsOnly
+            branch: each `incomplete` item (validate-inventory.py's
+            completeness: a name and kind lacking fields) is one Medium
+            `missing-export` gap `Incomplete documentation: {name}
+            ({kind})` at the first --inventory `at` of the name (SKILL.md's
+            first), else SKILL.md, its issue naming the fields it lacks.
+            command branch (the command surface decides the verdict): each
+            `missingCommands` item, a command the source declares that no
+            documented command names, is one Medium `missing-command` gap
+            `Missing command: {name}` at its `{file}:{line}`.
+            Every per-name gap carries `export`.
   guards    --input load-coverage-inputs.py's surface result; --metadata.
             `guards.deflation.fires` is a Medium `metadata-drift` gap at
             `{meta}` (else the result's `inputs.metadata`): on the
@@ -402,11 +440,11 @@ cites (never read; default `metadata.json`):
             `tesslContentSuggestions` (a JSON-input result) is INVALID_INPUT,
             as is a mark of another form or whose index that list does not
             have. --skill-check-not-run names the file in which §2 of
-            external-validators.md kept why skill-check did not run; a file
+            external-validators.md kept why SKF Skill Check did not run; a file
             with no non-blank line, or one that cannot be read, is
             INVALID_INPUT. In this order: each
             `skillCheckDiagnostics[]` entry is a Low `external-validator` gap
-            `skill-check: {ruleId}` at `{file}:{line}` (a line above 0), else
+            `SKF Skill Check: {ruleId}` at `{file}:{line}` (a line above 0), else
             `{file}`, else `SKILL.md`, its message the issue and its
             `suggestion`, when it has one, the remediation; each
             `tesslValidationFindings[]` entry a Low `external-validator` gap
@@ -416,9 +454,9 @@ cites (never read; default `metadata.json`):
             when the skill has one); and each content suggestion no mark
             names an Info `external-validator` gap titled with it at
             `SKILL.md`; then, with --skill-check-not-run, one Info
-            `external-validator` gap `skill-check not run: {the file's first
-            non-blank line}` at `SKILL.md`, whose remediation says how to
-            make skill-check run again.
+            `external-validator` gap `SKF Skill Check not run: {the file's
+            first non-blank line}` at `SKILL.md`, whose remediation says how
+            to make SKF Skill Check run again.
 
   render --ledger <path> [--heading]
       Print the Gap Report body in Markdown on stdout: the totals, the
@@ -485,6 +523,9 @@ import sys
 import time
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 if os.name == "nt":
     import msvcrt
 else:
@@ -519,6 +560,7 @@ CATEGORIES: dict[str, tuple[str, str]] = {
     "fabricated-signature": ("Coverage", "a documented export that is absent at the cited source line"),
     "stale-documentation": ("Coverage", "documentation for an export the enumerated source surface lacks"),
     "missing-type": ("Coverage", "a type or interface the skill does not document"),
+    "missing-command": ("Coverage", "a command the source declares that the skill does not document"),
     "provenance-completeness": ("Coverage", "an export the skill documents that the provenance map lacks"),
     "provenance-line": (
         "Coverage",
@@ -560,7 +602,7 @@ CATEGORIES: dict[str, tuple[str, str]] = {
     "description": ("Discovery", "a description whose triggers need optimizing"),
     "external-validator": (
         "External",
-        "a skill-check diagnostic, a Tessl Review suggestion or a skill-check that did not run",
+        "an SKF Skill Check diagnostic, a Tessl Review suggestion or an SKF Skill Check that did not run",
     ),
 }
 
@@ -579,6 +621,8 @@ ACTIONS = {
     "stale-documentation": "check each name against the source and the brief's scope, then update or remove its "
                            "documentation or fix the scope (Update Skill does not repair it)",
     "missing-type": "document each type, with its fields or members, from the source",
+    "missing-command": "document each command, with its synopsis, arguments and flags, from its declaration in the "
+                       "source (Update Skill does not repair it)",
     "provenance-completeness": "add a provenance map entry for each documented export the map lacks",
     "provenance-line": "point each provenance entry at the file and line that define its export, and move its "
                        "citations there",
@@ -613,8 +657,8 @@ ACTIONS = {
     "discovery": "add to the description the trigger phrases each remediation names, or run the skipped discovery "
                  "test as its remediation says",
     "description": "edit the SKILL.md frontmatter description as each gap suggests",
-    "external-validator": "apply each skill-check diagnostic or Tessl Review suggestion to SKILL.md as its "
-                          "remediation says, or make skill-check run again when it did not run",
+    "external-validator": "apply each SKF Skill Check diagnostic or Tessl Review suggestion to SKILL.md as its "
+                          "remediation says, or make SKF Skill Check run again when it did not run",
 }
 
 _ID_RE = re.compile(r"^GAP-(\d{3,})$")
@@ -1374,6 +1418,17 @@ def _inventory_places(forms: dict[str, list[tuple[str, int]]]) -> dict[str, str]
     return {name: f"{path}:{line}" for name, [(path, line), *_] in forms.items()}
 
 
+def _stale_place(name: str, documenting: dict[str, str], placed: dict[str, str],
+                 forms: dict[str, list[tuple[str, int]]]) -> str | None:
+    """The `file:line` a stale name's gap cites: the line the text gives (`_documenting_lines`) when the validated
+    inventory records it for the name too, or records none; else the first the inventory records
+    (`_inventory_places`). The text alone takes a sentence that lists a name for the place that documents it."""
+    line = documenting.get(name)
+    if name not in placed or line in {f"{path}:{number}" for path, number in forms[name]}:
+        return line
+    return placed[name]
+
+
 def _documents(doc: str | None, name: str) -> str:
     """The subject of a stale name's Issue: the line that documents it, else the skill."""
     return f"{f'`{doc}`' if doc else 'the skill'} documents `{name}`"
@@ -1639,12 +1694,15 @@ def _scoped_out_gap(name: str, row: dict, doc: str | None, brief: str) -> dict:
         [f"narrow `{glob}` so it no longer matches that file (to remove the glob instead, record a `demoted-exclude` "
          "scope-expansion amendment in the brief)"] if glob else [])
     who = f"the entry point `{entry}`" if isinstance(entry, str) and entry else "an entry point"
+    # the one value of a CommonJS module goes by the name the skill writes
+    called = "" if row["name"] == name else (
+        ", the module's `default`" if row["name"] == "default" else f" as `{row['name']}`")
     return _gap(
         "Medium", "stale-documentation", f"Stale documentation: {name}", doc or "SKILL.md",
         f"Decide whether `{name}` belongs on the surface: `{brief}` scopes out `{at}`, where it is defined, since "
         f"{' and '.join(causes)}. To keep its documentation, {' and '.join(fixes)}; else remove the documentation "
         f"of `{name}` at {doc or 'SKILL.md'}.",
-        issue=f"{_documents(doc, name)}, which {who} exports and `{at}` defines, a file `{brief}` scopes out "
+        issue=f"{_documents(doc, name)}, which {who} exports and `{at}` defines{called}, a file `{brief}` scopes out "
               "(`excluded.outsideScope`)",
         export=name)
 
@@ -1743,6 +1801,53 @@ def _unchecked_star_gap(name: str, stars: list[dict], doc: str | None, mapped: l
         export=name)
 
 
+# How the title of each gap of a documented name a CommonJS reading lacks ends: build-result-context.py counts them.
+COMMONJS_TITLE = " (CommonJS export)"
+
+
+def _unchecked_commonjs_gap(name: str, item: dict, doc: str | None, member: bool = False) -> dict:
+    """The Info `observation` of a documented name a CommonJS reading lacks: the runner runs no code, so it cannot
+    tell a name set at run time or by another module from one the package does not export, nor a `member` of the
+    module's one value that its instances inherit from one nothing has."""
+    declared, cited = item.get("defined_at"), item.get("source")
+    where = (f"; the source declares it at `{declared}`" if isinstance(declared, str) and declared else
+             f"; its provenance cites `{cited}`" if isinstance(cited, str) and cited else "")
+    inherited = ", nor one an instance inherits or gets in a way the class does not show"
+    return _gap(
+        "Info", "observation", f"Not checked by script: {name}{COMMONJS_TITLE}", doc or "SKILL.md",
+        f"No change unless the package does not export `{name}`{' and no instance has it' if member else ''}: the names "
+        "come from its CommonJS modules, read without running them, so check by hand that the package exports "
+        f"`{name}`{' or that an instance has it' if member else ''}.",
+        issue=f"{_documents(doc, name)}, which the names read from the package's CommonJS modules lack{where}. A "
+              f"name set at run time or by another module is not read{inherited if member else ''}",
+        export=name)
+
+
+def _unsearched(searched: dict) -> str:
+    """The files of reconcile-coverage.py's `sourceSearch` that could not be searched, ten at most, '' for none."""
+    files = [f"`{f}`" for f in searched.get("unread") or []]
+    more = f" and {len(files) - 10} more" if len(files) > 10 else ""
+    return f"; {', '.join(files[:10])}{more} could not be searched" if files else ""
+
+
+def _absent_commonjs_gap(item: dict, searched: dict, doc: str | None, cited: object) -> dict:
+    """The gap of a documented name that a CommonJS reading lacks and that stands in no JavaScript or TypeScript file
+    of the source tree (reconcile-coverage.py `sourceSearch`): Medium, as for an ES module's name the surface lacks,
+    else Info with the sign that the package may export it all the same (`why`)."""
+    name, why, at = item["name"], item.get("why"), doc or item.get("at") or "SKILL.md"
+    where = f"; its provenance cites `{cited}`" if isinstance(cited, str) and cited else ""
+    return _gap(
+        "Info" if why else "Medium", "observation" if why else "stale-documentation",
+        f"Not found in the source: {name}{COMMONJS_TITLE}", at,
+        f"Check by hand that the package exports `{name}`; if it does not, correct `{name}` to the name the source "
+        f"gives it, or remove its documentation at {at}.",
+        issue=f"{_documents(doc or item.get('at'), name)}, which the names read from the package's CommonJS modules "
+              f"lack{where}. None of the {searched['files']} JavaScript and TypeScript files searched holds the word "
+              f"(in or out of the brief's scope, `node_modules` left out){_unsearched(searched)}. That does not settle "
+              f"it: {why or 'a module the run did not read may still build the name or pass it on'}",
+        export=name)
+
+
 def _named_inputs(surface: object, signatures: object) -> tuple[dict | None, set[str], set[str]]:
     """The --surface result, the names --signatures lists in `missingTypes` and the names whose documented
     signature it compared (`comparedNames`), for a result that names its missing and stale exports."""
@@ -1771,11 +1876,12 @@ def _missing_gaps(cov: dict, surface: dict | None, types: set[str], meta: str) -
 
 def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str],
                 skill_dir: str | None, inventory: object = None) -> list[dict]:
-    """One gap per `stale` name: fabricated, a documented extra, not checked by script (cited at a file whose
+    """One gap per `stale` name: not checked when the surface is a CommonJS reading, which may lack a name
+    (`_unchecked_commonjs_gap`), else fabricated, a documented extra, not checked by script (cited at a file whose
     `export *` from another package no script resolves, #1005, or whose provenance map entry cites such a star's
     own line, `_entry_stars`, which a fabricated name then is not, #1070), or stale documentation (with its own
-    wording for a name defined in a file the brief scopes out, #796). A name no line documents (`_documenting_lines`)
-    is documented at its first inventory place (`_inventory_places`, #1006), else by the skill. Each of its
+    wording for a name defined in a file the brief scopes out, #796). The line that documents a name is one the
+    validated inventory records for it, when it records any (`_stale_place`, #1006). Each of its
     inventory places is a form whose own citations pick a homonym's declaring file first (`_documented_extra_at`,
     #1077)."""
     records: list[dict] = []
@@ -1791,16 +1897,32 @@ def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str]
             raise AdapterError("--stale is not classify-stale JSON (a list)")
         classified = {i["name"]: i for i in stale if isinstance(i, dict) and isinstance(i.get("name"), str)}
     names = _names(cov, "stale", "--input")
+    extraction = (surface or {}).get("extraction")
+    commonjs = isinstance(extraction, dict) and isinstance(extraction.get("commonjs"), list)
+    searched = _object(cov.get("sourceSearch") or {"absent": []}, "--input sourceSearch", "absent")
+    absent = {item["name"]: item for item in _list(searched, "absent", "--input sourceSearch")}
     # the lines that document each name, read once for every stale name
     documenting = _documenting_lines(Path(skill_dir)) if skill_dir and names else {}
-    # the validated inventory's places of each name's forms (#1077), the first that of a name no line documents
-    # as an export (#1006)
+    # the validated inventory's places of each name's forms (#1077): the line a stale name's gap cites is one of
+    # them when it has any (#1006)
     forms = _inventory_forms(inventory)
     placed = _inventory_places(forms)
+    # the surface names a CommonJS module's one value as the source does: {that name: the first one the skill writes}
+    counted = _sibling("validate-inventory.py").counted_names(
+        (inventory or {}).get("exports"), extraction.get("otherNames")) if commonjs else {}
+    written = {source: name for name, source in reversed(counted.items()) if source not in counted}
     for name in names:
-        item = classified.get(name) or {}
+        item, said = classified.get(name) or {}, written.get(name, name)
         cited = item.get("source")
-        doc = documenting.get(name) or placed.get(name)
+        doc = _stale_place(said, documenting, placed, forms)
+        if commonjs:
+            if not outside_read:
+                outside, outside_read = _outside_scope(surface, classified, skill_dir, forms), True
+            row = (outside or {}).get(name)
+            records.append(_scoped_out_gap(said, row, doc, _brief_of(surface)) if row and _scoped_out_by(row)
+                           else _absent_commonjs_gap(absent[name], searched, doc, cited) if name in absent
+                           else _unchecked_commonjs_gap(said, item, doc))
+            continue
         # the stars whose own line a map entry of the name cites (#1070), read like those stars
         starred = _star_entries(item)
         if starred and stars is None:
@@ -1878,7 +2000,10 @@ def _stale_gaps(cov: dict, surface: dict | None, stale: object, scored: set[str]
             f"{doc or 'SKILL.md'}: the enumerated source surface does not export it.",
             issue=f"{_documents(doc, name)}, which the enumerated source API surface lacks",
             export=name))
-    return records
+    # a documented member of the one value a CommonJS module exports is no stale name
+    return records + [_absent_commonjs_gap(item, searched, None, None) for name, item in absent.items()
+                      if name not in names] + [_unchecked_commonjs_gap(item["name"], {}, item.get("at"), member=True)
+                                               for item in searched.get("unchecked") or []]
 
 
 def _residual_gap(cov: dict, meta: str) -> list[dict]:
@@ -1945,8 +2070,76 @@ def from_coverage(cov: object, surface: object = None, signatures: object = None
                           f"the {branch} denominator counts"))
         if stale_named:
             records += _stale_gaps(cov, surface, stale, scored, skill_dir, inventory)
-    elif branch != "docsOnly":
+    elif branch == "docsOnly":
+        records += _incomplete_gaps(cov, inventory)
+    elif branch == "command":
+        records += _missing_command_gaps(cov)
+    else:
         raise AdapterError(f"--input (reconcile-coverage.py): unknown branch {branch!r}")
+    return records
+
+
+def _missing_command_gaps(cov: dict) -> list[dict]:
+    """The command branch's `missingCommands`: one Medium `missing-command` gap per command the source declares
+    that no documented command names, at the line that declares it. A command is no export, so its own category
+    keeps it off Update Skill's export route, which would write the command path into the provenance map and
+    metadata `exports[]`."""
+    items = cov.get("missingCommands")
+    if not isinstance(items, list):
+        raise AdapterError("--input (reconcile-coverage.py): the command branch's result has no "
+                           "`missingCommands` list")
+    records = []
+    for item in items:
+        if not (isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"]
+                and isinstance(item.get("file"), str) and item["file"]):
+            raise AdapterError("--input (reconcile-coverage.py): each `missingCommands` item needs a `name` and a "
+                               "`file`")
+        line = _count(item.get("line"))
+        where = f"{item['file']}:{line}" if line is not None else item["file"]
+        name = item["name"]
+        records.append(_gap(
+            "Medium", "missing-command", f"Missing command: {name}", where,
+            f"Document the `{name}` command in SKILL.md or a reference file: read its declaration at `{where}` "
+            "and add its synopsis, its arguments and flags and what it does, citing that line.",
+            issue=f"`{name}` is a command the source declares, and no command SKILL.md and references/ document "
+                  "names it",
+            export=name))
+    return records
+
+
+# The fields an incomplete docs-only item lacks (validate-inventory.py's missing_fields), as its gap names them.
+INCOMPLETE_FIELDS = {"description": "a description", "params": "its parameters or a usage synopsis",
+                     "return_type": "its return type"}
+
+
+def _incomplete_gaps(cov: dict, inventory: object = None) -> list[dict]:
+    """The docsOnly branch's `incomplete` items, one Medium `missing-export` gap each: the documentation
+    completeness Export Coverage scores, which no gap recorded, so the hard gate's ledger and Update Skill saw
+    none of what lowered it. Each is at the first --inventory `at` of its name (_inventory_places), else SKILL.md."""
+    items = cov.get("incomplete")
+    if items is None:
+        return []
+    if not isinstance(items, list):
+        raise AdapterError("--input (reconcile-coverage.py): 'incomplete' must be a list")
+    placed = _inventory_places(_inventory_forms(inventory))
+    records = []
+    for item in items:
+        if not (isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"]
+                and isinstance(item.get("missing"), list)):
+            raise AdapterError("--input (reconcile-coverage.py): each 'incomplete' item needs a `name` and a "
+                               "`missing` list")
+        name, kind = item["name"], item.get("kind") or "item"
+        lacks = [INCOMPLETE_FIELDS.get(field, f"`{field}`") for field in item["missing"]]
+        what = lacks[0] if len(lacks) == 1 else ", ".join(lacks[:-1]) + " and " + lacks[-1]
+        where = placed.get(name)
+        records.append(_gap(
+            "Medium", "missing-export", f"Incomplete documentation: {name} ({kind})", where or "SKILL.md",
+            f"Add {what} to the documentation of `{name}`"
+            + (f" at `{where}`" if where else " in SKILL.md")
+            + ", from the documentation its citations name.",
+            issue=f"the {kind} `{name}` is documented without {what}, so docs-only Export Coverage counts it "
+                  "incomplete",
+            export=name))
     return records
 
 
@@ -2281,11 +2474,14 @@ def from_provenance_line(result: object, stale: object = None) -> list[dict]:
             if base else ""
         if defs:
             lines = ", ".join(str(n) for n in defs)
+            # beside an import of the name, the one line left may be a local or another class's: no script moves it
+            mover = ("check first that it declares the export: the file also imports that name, so update-skill "
+                     "`--from-test-report` leaves this to you." if item.get("move_by_hand") else
+                     "update-skill `--from-test-report` applies this when the file defines it on one line.")
             records.append(_gap(
                 "Low", "provenance-line", f"Provenance line is not the definition of {name}", where,
                 f"Set the provenance `source_line` of `{name}` in `{file}` to its definition line ({lines}) "
-                "and move its citations to that line; update-skill `--from-test-report` applies this when the "
-                "file defines it on one line.",
+                f"and move its citations to that line; {mover}",
                 issue=f"the provenance map records `{name}` at `{where}`, which is not the line that defines "
                       f"it; the lines that define it are {lines}.{folded}",
                 export=name))
@@ -2465,12 +2661,12 @@ def _suggestions(result: dict, key: str) -> list[str]:
     return items
 
 
-# What restores a skill-check that did not run (external-validators.md §2 kept the reason).
+# What restores an SKF Skill Check that did not run (external-validators.md §2 kept the reason).
 SKILL_CHECK_NOT_RUN_FIX = (
-    "Make skill-check available: run `npx skill-check -h` once, so npx can run it without a download, or install "
-    "it. A probe that exited 127 found no `timeout` or no `npx` command: install GNU coreutils or Node.js first. "
-    "Check that `npx skill-check check` on the skill finishes within 120 seconds and prints JSON, then re-run "
-    "Test Skill.")
+    "Run SKF Skill Check on the skill yourself, from the project folder: `uv run "
+    "_bmad/skf/scripts/skf-skill-check.py check <skill folder> --format json`. It prints a JSON result on stdout, or "
+    "on exit 2 the error that stopped it on stderr: fix what that error names (when the script is missing, run "
+    "`bmad setup skf` again), then re-run Test Skill.")
 
 
 def _skill_check_not_run(path: str) -> str:
@@ -2487,7 +2683,7 @@ def _skill_check_not_run(path: str) -> str:
 
 def from_external(result: object, marks: list[str] | None = None, not_run: str | None = None) -> list[dict]:
     """combine-external-scores.py's file-mode result: the external validators' findings, and, with `not_run`, the
-    reason skill-check did not run."""
+    reason SKF Skill Check did not run."""
     result = _object(result, "--input (combine-external-scores.py --skill-check)", *_EXTERNAL_LISTS)
     reason = _skill_check_not_run(not_run) if not_run is not None else None
     content = _suggestions(result, "tesslContentSuggestions")
@@ -2513,8 +2709,9 @@ def from_external(result: object, marks: list[str] | None = None, not_run: str |
         message = diagnostic.get("message") if isinstance(diagnostic.get("message"), str) else None
         suggestion = diagnostic.get("suggestion") if isinstance(diagnostic.get("suggestion"), str) else ""
         records.append(_gap(
-            "Low", "external-validator", f"skill-check: {rule}", where,
-            suggestion.strip() or f"Fix what skill-check's `{rule}` rule reports at {where}, then re-run Test Skill.",
+            "Low", "external-validator", f"SKF Skill Check: {rule}", where,
+            suggestion.strip() or f"Fix what SKF Skill Check's `{rule}` rule reports at {where}, then re-run Test "
+                                  "Skill.",
             issue=message))
     for index, finding in enumerate(_list(result, "tesslValidationFindings", "--input")):
         if not isinstance(finding, dict):
@@ -2536,7 +2733,7 @@ def from_external(result: object, marks: list[str] | None = None, not_run: str |
                 "Info", "external-validator", suggestion, "SKILL.md",
                 "Apply this Tessl Review suggestion to SKILL.md only if you agree: it is advisory."))
     if reason is not None:
-        records.append(_gap("Info", "external-validator", f"skill-check not run: {reason}", "SKILL.md",
+        records.append(_gap("Info", "external-validator", f"SKF Skill Check not run: {reason}", "SKILL.md",
                             SKILL_CHECK_NOT_RUN_FIX))
     return records
 
@@ -2620,14 +2817,19 @@ def from_structure(results: list[object], served: list[str] | None = None) -> li
                     issue=f"{where}{row.get('row')}" if row.get("row") else None))
             records += _scripts_assets_gap(data, "naive-coherence")
         elif shape == "usage-scope":
+            # A single body's scope is SKILL.md's usage sections alone (skf-scan-skill-md-structure.py), so its
+            # title names no reference file and no Key API Summary; a split body's names both, as before. The
+            # title's opening, up to `is not referenced`, is what Update Skill reads a zero-usage gap by.
+            scope = data.get("scope") if isinstance(data.get("scope"), dict) else {}
+            where = ("any usage section of SKILL.md" if scope.get("body") == "single"
+                     else "any usage-family section or reference file")
             for export in _list(data, "zero_usage", "--input"):
                 if not isinstance(export, dict) or not isinstance(export.get("name"), str):
                     continue
                 name, kind = export["name"], export.get("kind") or "export"
                 records.append(_gap(
                     "Medium", "structural",
-                    f"naive-coherence: exported {kind} `{name}` is not referenced in any usage-family "
-                    "section or reference file",
+                    f"naive-coherence: exported {kind} `{name}` is not referenced in {where}",
                     "SKILL.md",
                     f"Add an example that calls `{name}` to SKILL.md's usage section (or to a references/ file "
                     "for a split body).",
@@ -2637,8 +2839,63 @@ def from_structure(results: list[object], served: list[str] | None = None) -> li
     return records
 
 
+def project_relative(value, root):
+    """`value` as a project-relative path written with `/` when it is an absolute path inside `root`.
+
+    A relative value, a value that is not a string and every value when
+    `root` is None come back unchanged; an absolute path outside the project
+    stays absolute (written with `/`), never a `../` chain. Keep identical to
+    project_relative in skf-emit-result-envelope.py.
+    """
+    if not isinstance(value, str) or not value or root is None:
+        return value
+    path = Path(value)
+    if not path.is_absolute():
+        return value
+    for candidate, base in ((Path(os.path.normpath(path)), Path(os.path.normpath(root))),
+                            (path.resolve(), Path(root).resolve())):
+        try:
+            relative = candidate.relative_to(base)
+        except ValueError:
+            continue
+        return relative.as_posix() or "."
+    return path.as_posix()
+
+
+def project_root_of(run_file):
+    """The project root of a file in a run folder, `{project-root}/_bmad-output/.skf-run/<run>/<file>` (or a
+    run folder nested deeper, as a `--batch` target's is), else None: the folder that holds the nearest
+    `_bmad-output/.skf-run` above the file's folder, as project_root_of in skf-emit-result-envelope.py reads
+    the run folder itself."""
+    if not run_file:
+        return None
+    for folder in Path(os.path.abspath(run_file)).parent.parents:
+        if folder.name == ".skf-run" and folder.parent.name == "_bmad-output":
+            return folder.parent.parent
+    return None
+
+
+def _relative_inputs(result, root):
+    """A result whose `inputs.brief` and `inputs.metadata` (the labels a record cites) are project_relative."""
+    if root is None or not isinstance(result, dict) or not isinstance(result.get("inputs"), dict):
+        return result
+    inputs = {key: project_relative(value, root) if key in ("brief", "metadata") else value
+              for key, value in result["inputs"].items()}
+    return {**result, "inputs": inputs}
+
+
 def build_records(args: argparse.Namespace) -> list[dict]:
-    """The records `append --from` appends. Raises AdapterError."""
+    """The records `append --from` appends. Raises AdapterError.
+
+    With a project root (--project-root, else the project of the first
+    --input's run folder), the metadata.json and brief paths a record cites
+    as its Source, and names in its remediation, are written relative to it
+    when they sit inside it, so a committed ledger names no folder of the
+    machine that ran the test.
+    """
+    root = getattr(args, "project_root", None) or project_root_of((args.input or [None])[0])
+    if root is not None:
+        args = argparse.Namespace(**{**vars(args), "metadata": project_relative(args.metadata, root)})
     kind = args.adapter
     stray = sorted(o for o in ALL_ADAPTER_OPTIONS - ADAPTER_OPTIONS[kind] if getattr(args, o) is not None)
     if stray:
@@ -2650,10 +2907,10 @@ def build_records(args: argparse.Namespace) -> list[dict]:
         raise AdapterError(f"--from {kind} reads {wanted}")
     if kind == "structure":
         return from_structure([read_result(p, "--input") for p in inputs], args.served)
-    data = read_result(inputs[0], "--input")
+    data = _relative_inputs(read_result(inputs[0], "--input"), root)
     if kind == "coverage":
-        files = {o: read_result(getattr(args, o), "--" + o) if getattr(args, o) is not None else None
-                 for o in ("surface", "signatures", "numerator", "stale", "provenance", "inventory")}
+        files = {o: _relative_inputs(read_result(getattr(args, o), "--" + o), root) if getattr(args, o) is not None
+                 else None for o in ("surface", "signatures", "numerator", "stale", "provenance", "inventory")}
         return from_coverage(data, skill_dir=args.skill_dir, metadata=args.metadata, **files)
     if kind == "guards":
         return from_guards(data, args.metadata)
@@ -2941,13 +3198,16 @@ def _build_parser() -> argparse.ArgumentParser:
                                        "its declaring file)")
     p.add_argument("--skill-dir", help="coverage: the skill package (a stale name's documenting line)")
     p.add_argument("--metadata", help="the metadata.json path a record cites as its Source (not read)")
+    p.add_argument("--project-root", metavar="DIR",
+                   help="any --from kind: write the metadata.json and brief paths a record cites relative to DIR "
+                        "when they sit inside it (default: the project of the first --input's run folder)")
     p.add_argument("--served", action="append", choices=FAMILIES,
                    help="structure: a family another heading serves (the caller's judgment); repeatable")
     p.add_argument("--not-applicable", action="append", metavar="INDEX:RULE",
                    help="external: a Tessl Review content suggestion marked not applicable, by its index in "
                         "tesslContentSuggestions (from 0) and the tessl-review.md rule id; repeatable")
     p.add_argument("--skill-check-not-run", metavar="FILE",
-                   help="external: the file external-validators.md §2 wrote why skill-check did not run to")
+                   help="external: the file external-validators.md §2 wrote why SKF Skill Check did not run to")
     p.add_argument("--settlements", metavar="FILE",
                    help="split-body: the settlement of each split-body mismatch, in the inventory's order "
                         "(coverage-check.md §5b)")

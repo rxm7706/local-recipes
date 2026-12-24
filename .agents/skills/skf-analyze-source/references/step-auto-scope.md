@@ -5,36 +5,17 @@ heuristicsFile: 'references/unit-detection-heuristics.md'
 coexistenceFile: 'references/step-auto-scope-coexistence.md'
 splitFile: 'references/step-auto-scope-split.md'
 corporaFile: 'references/step-auto-scope-corpora.md'
-shapeDetectProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-shape-detect.py'
-  - '{project-root}/src/shared/scripts/skf-shape-detect.py'
-validatePinsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-pins.py'
-  - '{project-root}/src/shared/scripts/skf-validate-pins.py'
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
-scanManifestsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-manifests.py'
-  - '{project-root}/src/shared/scripts/skf-scan-manifests.py'
-detectLanguageProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-language.py'
-  - '{project-root}/src/shared/scripts/skf-detect-language.py'
-detectWorkspacesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-workspaces.py'
-  - '{project-root}/src/shared/scripts/skf-detect-workspaces.py'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
-extractPublicApiProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-extract-public-api.py'
-  - '{project-root}/src/shared/scripts/skf-extract-public-api.py'
+shapeDetectHelper: '{project-root}/_bmad/skf/scripts/skf-shape-detect.py'
+validatePinsHelper: '{project-root}/_bmad/skf/scripts/skf-validate-pins.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
+scanManifestsHelper: '{project-root}/_bmad/skf/scripts/skf-scan-manifests.py'
+detectLanguageHelper: '{project-root}/_bmad/skf/scripts/skf-detect-language.py'
+detectWorkspacesHelper: '{project-root}/_bmad/skf/scripts/skf-detect-workspaces.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
+extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+composeDescriptionHelper: '{project-root}/_bmad/skf/scripts/skf-compose-description.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1a: Auto-Scope Analysis
 
@@ -59,7 +40,7 @@ and display the line it prints verbatim. Write the payload as valid JSON: in the
 
 ### 0. URL Type Detection
 
-**Resolve `{skillInventoryHelper}`** from `{skillInventoryProbeOrder}`; first existing path wins. If neither resolves, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:0`): "`skf-skill-inventory.py` is missing. Re-install SKF." The helper classifies `{project_path}`, the one entry of `project_paths[]` (init halts an `[auto]` run given several):
+`{skillInventoryHelper}` is SKF's `skf-skill-inventory.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:0`): "`skf-skill-inventory.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root." The helper classifies `{project_path}`, the one entry of `project_paths[]` (init halts an `[auto]` run given several):
 
 ```bash
 uv run {skillInventoryHelper} derive-name --target "{project_path}" --probe-git
@@ -83,7 +64,7 @@ This section validates and resolves version pins. Initialize `{pinned_ref}`, `{p
 
 **For a repo URL (`{kind}` is `remote`) when `--pin` is provided:**
 
-**Resolve `{validatePinsHelper}`** from `{validatePinsProbeOrder}`; first existing path wins. If neither resolves, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:0b`): "`skf-validate-pins.py` is missing. Re-install SKF."
+`{validatePinsHelper}` is SKF's `skf-validate-pins.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:0b`): "`skf-validate-pins.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 ```bash
 uv run {validatePinsHelper} --repo-url "{clone_url}" --pin {pin_value}
@@ -106,14 +87,14 @@ uv run {validatePinsHelper} --repo-url "{clone_url}"
 Handle exit codes:
 
 - **Exit 0** (`status: "resolved"`): Store `{pinned_ref}` = `resolved_ref`, `{pinned_ref_type}` = `ref_type`, `{pinned_version}` = `version`. Log: "Default pin resolved: {resolved_ref}". Continue to §0c.
-- **Exit 1** (no releases found): Set `{pinned_ref}` = null, `{pinned_ref_type}` = null, `{pinned_version}` = null. Log: "No release tags found — using HEAD." Continue to §0c without pinning.
+- **Exit 1** (no releases found): Set `{pinned_ref}` = null, `{pinned_ref_type}` = null, `{pinned_version}` = null. Log: "No release tags found; using HEAD." Continue to §0c without pinning.
 - **Exit 2**: record the warning with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning 'pin_unresolved: <the helper message, a single quote written as a backtick>'` (if it fails, go on), then continue to §0c without pinning, as on exit 1.
 
 ### 0c. Coexistence Detection
 
 This section checks for existing skills matching the target, whatever its kind, then goes on to its **route**: load, read fully, then execute `references/auto-docs-only.md` for a documentation URL, §1 for every other kind. Initialize `{coexistence_suffix}` as empty.
 
-Let the helper resolved in §0 compute the match set (never match by hand):
+Let the helper resolved in §0 compute the match set, from `{project-root}` (never match by hand):
 
 ```bash
 uv run {skillInventoryHelper} "{skills_output_folder}" --match-target "{project_path}"
@@ -126,14 +107,14 @@ On a non-zero exit or an empty top-level `matches[]`, go on to the route silentl
 Read {outputFile} frontmatter to obtain:
 - `project_paths[]`: its one entry, `{project_path}`, the target to analyze
 - `forge_tier`: for brief generation
-- `project_name`, `user_name`, `date`
+- `project_name`, `author_name`, `date`
 - `scope_hint` (the folders or packages to focus on or skip) and `intent_hint` (the goal of the analysis), each possibly empty: §3b, §5 and §6 apply them
 
 Load `references/step-shape-detect.md`: it holds the two judgments §4 makes and the shape ladder.
 
 ### 2. Manifest Scan
 
-Enumerate package manifests **deterministically** via `{scanManifestsHelper}` (the same helper the interactive `scan-project.md` uses): do not hand-scan. Resolve `{scanManifestsHelper}` as the first path in `{scanManifestsProbeOrder}` that exists; if none does, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:2`): "`skf-scan-manifests.py` is missing. Re-install SKF." The scanner reads a **local directory**, so how you point it at the target depends on the `{kind}` §0 gave:
+Enumerate package manifests **deterministically** via `{scanManifestsHelper}` (the same helper the interactive `scan-project.md` uses): do not hand-scan. `{scanManifestsHelper}` is SKF's `skf-scan-manifests.py` helper under the module root; if it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:2`): "`skf-scan-manifests.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root." The scanner reads a **local directory**, so how you point it at the target depends on the `{kind}` §0 gave:
 
 - **`kind` is `local`:** scan it directly. Its **scan root** is the path itself, with a leading `~` written as `$HOME`: the commands below quote every path, and a `~` inside double quotes does not expand.
 
@@ -169,7 +150,7 @@ The first lists a remote fetch (tree objects only: the blobless clone downloads 
 
 ### 3. Invoke Shape Detection
 
-**Resolve `{shapeDetectHelper}`** from `{shapeDetectProbeOrder}`; first existing path wins. If neither resolves, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:3`): "`skf-shape-detect.py` is missing. Re-install SKF."
+`{shapeDetectHelper}` is SKF's `skf-shape-detect.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:3`): "`skf-shape-detect.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 Classify the repository from the §2 manifest scan and file list:
 
@@ -194,16 +175,16 @@ A *single* package with a large API surface is **not** a trigger: only a genuine
 **Decision:**
 
 - **Threshold not met** (`package_count ≤ 3`) → Continue to §4 (single-scope flow).
-- **Threshold met** (`package_count > 3`) → this repo is a **decomposition candidate**. A threshold firing means the repo *could* decompose, not that it *should* — continue to §3b to decide merge-vs-split. Log: "Auto-decomposition candidate: package_threshold ({value} packages exceeds 3)".
+- **Threshold met** (`package_count > 3`) → this repo is a **decomposition candidate**. A threshold firing means the repo *could* decompose, not that it *should*: continue to §3b to decide merge-vs-split. Log: "Auto-decomposition candidate: package_threshold ({value} packages exceeds 3)".
 
-### 3b. Cohesion Check — Merge to One Skill vs Split into N
+### 3b. Cohesion Check: Merge to One Skill vs Split into N
 
 Reached only when §3a flagged a decomposition candidate. Most published monorepos are **cohesive** and produce a better single skill than a pile of fragments. Load {heuristicsFile} and apply its **Cohesion Triggers**, the one statement of when members belong in one skill, reading their evidence from the §2 envelope (`umbrella_candidates[]`, and each member's `name`, `private` and `internal_deps`) and never from the member manifests themselves. Decide deliberately:
 
 - **Merge into ONE cohesive skill** (override the threshold → continue to §4 single-scope) when **any** cohesion trigger holds.
 - **Split into N skills** when the members meet its split condition instead: load, read fully, then execute {splitFile}, which replaces §4 to §6 and returns to §7.
 
-If genuinely unsure, **prefer merge** — a too-broad single skill is recoverable with `US`; N fragmented skills are not.
+If genuinely unsure, **prefer merge**: a too-broad single skill is recoverable with `US`; N fragmented skills are not.
 
 **Record the decision** the moment you make it, so the run's result and a later halt both carry it: write `{run_dir}/decision.json` as `{"gate": "auto-scope.cohesion", "default_action": "merge", "taken_action": "<merge or split>", "reason": "<the cohesion trigger that held, or why the members split>", "evidence": {"package_count": <package_count>, "members": [<the §2 member names>]}}` and run
 
@@ -213,7 +194,7 @@ uv run {emitEnvelopeHelper} record --workflow skf-analyze-source --run-dir "{run
 
 If the command fails, go on: only that entry is lost.
 
-**Facet-coverage guard (merged facet-diverse repos only).** When you merge a repo whose members have genuinely distinct surfaces and you scope to only some of them, record the decision explicitly — never drop a facet silently:
+**Facet-coverage guard (merged facet-diverse repos only).** When you merge a repo whose members have genuinely distinct surfaces and you scope to only some of them, record the decision explicitly (never drop a facet silently):
 
 - When `intent_hint` is not empty, the facets it names are the ones in scope.
 - In `scope.notes`, name the in-scope facets **and** the excluded major facets, e.g. _"Scoped to react + react-dom core; excludes react-server-dom-\* (RSC), the specialized renderers (react-art/native/test), and the compiler: forge a separate skill for those."_
@@ -231,7 +212,7 @@ When a judgment changes `{shape}`, `{scope_type}` is the type that row gives the
 
 ### 5. Generate Include/Exclude Patterns
 
-**Detect the primary language once**, from the §2 file list, with the shared helper. **Resolve `{detectWorkspacesHelper}`** from `{detectWorkspacesProbeOrder}` and **`{detectLanguageHelper}`** from `{detectLanguageProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:5`): "`{the missing script}` is missing. Re-install SKF." First find the workspace layout, which reads the root manifests from the scan root (§2):
+**Detect the primary language once**, from the §2 file list, with the shared helper. `{detectWorkspacesHelper}` and `{detectLanguageHelper}` are SKF's `skf-detect-workspaces.py` and `skf-detect-language.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:5`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root." First find the workspace layout, which reads the root manifests from the scan root (§2):
 
 ```bash
 uv run {detectWorkspacesHelper} --tree-file "{run_dir}/tree.txt" --manifest-dir "{scan_root}"
@@ -246,7 +227,7 @@ uv run {detectLanguageHelper} --tree-file "{run_dir}/tree.txt" [--workspace-sign
 Read `{detected_language}`:
 
 - **`detected_languages` has one entry or none, or `.confidence` is `high` and the §2 scan-root manifests (the `manifests[]` entries whose `path` has no folder) are all of one ecosystem:** `{detected_language}` ← `.language`. A manifest at the root decided, so the choice below would give the same answer.
-- **Otherwise** (several languages, and no single-ecosystem root manifest decided): `.language` is the helper's first guess, not the answer. Choose the language the skill documents: among `detected_languages`, the language of the scan-root manifest (the §2 `manifests[]` entry whose `path` has no folder; with several, the one whose `name` is the package this repository publishes), or, when there is none, `.source_language`, the language most of the files are written in (CPython's listing holds only manifests below its root, so `.confidence` is `medium` and its sources say `python`). Record the choice: write `{run_dir}/decision.json` as `{"gate": "auto-scope.language", "default_action": "<detected_languages[0]>", "taken_action": "<the language you chose>", "reason": "<the manifest or the source files that decided>", "evidence": {"detected_languages": [<detected_languages>], "source_language": "<source_language>"}}` and run `uv run {emitEnvelopeHelper} record --workflow skf-analyze-source --run-dir "{run_dir}" --decision < "{run_dir}/decision.json"` (if it fails, go on).
+- **Otherwise** (several languages, and no single-ecosystem root manifest decided): `.language` is the helper's first guess, not the answer. Choose the language the skill documents: among `detected_languages`, the language of the scan-root manifest (the §2 `manifests[]` entry whose `path` has no folder; with several, the one whose `name` is the package this repository publishes), or, when there is none, `.language` when `.detection_source` says the source files settled manifests side by side (`the language of N of the M source files`: it counts the project's own files per language family), else `.source_language`, the language of the single most common source extension (CPython's listing holds only manifests below its root, so `.confidence` is `medium` and its sources say `python`). Record the choice: write `{run_dir}/decision.json` as `{"gate": "auto-scope.language", "default_action": "<detected_languages[0]>", "taken_action": "<the language you chose>", "reason": "<the manifest or the source files that decided>", "evidence": {"detected_languages": [<detected_languages>], "source_language": "<source_language>"}}` and run `uv run {emitEnvelopeHelper} record --workflow skf-analyze-source --run-dir "{run_dir}" --decision < "{run_dir}/decision.json"` (if it fails, go on).
 
 **Take the patterns from the §2 listing**, never from the folders on disk (a remote scan root holds only the manifests): `scope.include` and `scope.exclude` are what this prints:
 
@@ -278,7 +259,7 @@ SKF_SKILL_NAME
 
 When `names[0].existing` is not null and names a skill §0c did not present (a skill from another source that already has the name this brief gets), load, read fully, then execute {coexistenceFile} with it as the one `matches[]` entry before §7 writes anything: [M]erge and [S]kip end the run there; [A]longside, the headless choice, sets `{coexistence_suffix}` to `-wiki` and continues here. Then, if `{coexistence_suffix}` is non-empty, append it to the skill name.
 
-The brief's `description` (one to three sentences, from the shape, the language and the manifest name) is worded toward `intent_hint` when it is not empty.
+The brief's `description` (one to three sentences, from the shape, the language, the manifest name and the §2 scan-root manifest's own description, if any) contains a literal `Use when` clause followed by a gerund (`Use when parsing ...`), worded toward `intent_hint` when it is not empty.
 
 ### 7. Write Analysis Report
 
@@ -308,7 +289,7 @@ decomposition:
   boundary_count: N
 ```
 
-Each `confirmed_units` entry includes `boundary_path` — the relative path to the boundary's root (e.g., `packages/core`). Omit the `decomposition` key entirely when single-scope (N = 1).
+Each `confirmed_units` entry includes `boundary_path`: the relative path to the boundary's root (e.g., `packages/core`). Omit the `decomposition` key entirely when single-scope (N = 1).
 
 **Append body section:**
 
@@ -332,7 +313,7 @@ For single-scope:
 
 ### 8. Write Skill Briefs
 
-The brief writer renders, checks and writes every brief, and applies the version precedence (`target_version`, then `detected_version`, then `1.0.0`) and the rule that `target_version` equals `version`. This section supplies values and never writes YAML. **Resolve `{writeSkillBriefHelper}`** from `{writeSkillBriefProbeOrder}`, **`{validateBriefSchemaHelper}`** from `{validateBriefSchemaProbeOrder}` and **`{extractPublicApiHelper}`** from `{extractPublicApiProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:8`): "`{the missing script}` is missing. Re-install SKF."
+The brief writer renders, checks and writes every brief, and applies the version precedence (`target_version`, then `detected_version`, then `1.0.0`) and the rule that `target_version` equals `version`. This section supplies values and never writes YAML. `{writeSkillBriefHelper}`, `{validateBriefSchemaHelper}` and `{extractPublicApiHelper}` are SKF's `skf-write-skill-brief.py`, `skf-validate-brief-schema.py` and `skf-extract-public-api.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope:8`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 **For each confirmed unit** (1 for single-scope, N for decomposition), write its context as `{run_dir}/brief-{skill_name}.json`, a file and never an echo'd string (the language caveat holds an apostrophe):
 
@@ -345,10 +326,10 @@ The brief writer renders, checks and writes every brief, and applies the version
   "source_type": "source",
   "source_repo": "{project_path}",
   "language": "{detected_language}",
-  "description": "{1-3 sentence description based on shape, language, and manifest name}",
+  "description": "{1-3 sentence description based on shape, language, and manifest name, with a literal Use when clause}",
   "forge_tier": "{forge_tier}",
   "created": "{current_date}",
-  "created_by": "{user_name}",
+  "created_by": "{author_name}",
   "scope_type": "{scope_type}",
   "scope_include": ["{include_patterns}"],
   "scope_exclude": ["{exclude_patterns}"],
@@ -358,6 +339,14 @@ The brief writer renders, checks and writes every brief, and applies the version
 ```
 
 Leave out every other optional key: the writer reads an absent key as unset.
+
+Check each description with `{composeDescriptionHelper}` (SKF's `skf-compose-description.py` helper under the module root, counting UTF-16 units as SKF Skill Check does):
+
+```bash
+uv run {composeDescriptionHelper} check --json-file "{run_dir}/brief-{skill_name}.json"
+```
+
+When `ok` is false, correct `description` in that file once as each `problems[]` message says and check again. When a problem is left, keep the description and record `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning 'description_check: {skill_name}: <the problem codes>'` (if it fails, go on). Without the helper, skip the check.
 
 Only `description` and `scope_notes` are in your words. Every other value comes from an earlier section:
 
@@ -412,6 +401,8 @@ The shared emitter writes the result files and prints the envelope; this section
 }
 ```
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 Add `"coexistence": "alongside"` when `{coexistence_suffix}` is non-empty ([A]longside was selected in §0c), `"pinned_ref": "{pinned_ref}"` when `{pinned_ref}` is non-null, and `"pinned_version": "{pinned_version}"` when `{pinned_version}` is non-null (a branch pin, or a latest release whose tag is not a version, has none): these flow downstream to BS/CS for provenance recording. Put the same pin fields in `summary`. Then run:
 
 ```bash
@@ -421,5 +412,7 @@ uv run {emitEnvelopeHelper} emit --workflow skf-analyze-source --run-dir "{run_d
 The emitter stamps the UTC time, the run id and the decisions and warnings the run recorded into the record, writes `{forge_data_folder}/analyze-source-result-{YYYYMMDD-HHmmss}.json` and its `analyze-source-result-latest.json` copy, and prints the `SKF_ANALYZE_RESULT_JSON:` line on stdout (field rules in `references/headless-contract.md`). When `{headless_mode}` is true, bind `{result_envelope_line}` ← the line and do not display it here: the shared health check displays it verbatim as the run's last line (the line the retry below prints when the first run printed none, and empty when neither run printed one). A per-run record that could not be written leaves `result_path` null, and a `-latest` copy that could not be written leaves it set; either adds a `result_file_write_failed` warning to the line, and the run still finishes. If the emitter exits non-zero, correct `result-context.json` from the message on its stderr and run it once more; if it fails again, HARD HALT (exit code 4, `halt_reason: "write-failed"`, phase `step-auto-scope:9`, path `{forge_data_folder}`): "The result contract could not be written: {its message}."
 
 If `{onCompleteCommand}` is non-empty, the line's `result_path` is not null and its `warnings` hold no `result_file_write_failed` entry naming `analyze-source-result-latest.json`, invoke it now from `{project-root}`: `{onCompleteCommand} --result-path="{forge_data_folder}/analyze-source-result-latest.json"`. Display a hook failure; it never fails the run. When `{onCompleteCommand}` is non-empty but `result_path` is null or a `result_file_write_failed` warning names `analyze-source-result-latest.json` (the copy alone failed), skip the hook and say so: "on_complete skipped: `analyze-source-result-latest.json` was not written."
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 Then delete the run folder, whose payloads the emitter has read: `rm -rf "{run_dir}"`. Load, read fully, then execute {nextStepFile} to run the shared workflow health check.

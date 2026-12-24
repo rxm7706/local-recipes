@@ -234,3 +234,13 @@ These parts do not transfer to this estate:
   list holds `flag-infrastructure` and `detector-or-gate`, read from a story's `Parent:` line.
   Status: the Dream stays `specified`; CAP-7's retrofit half is realized, its retirement
   half waits on the four backlog retirement stories.
+
+## 2026-12-24 — The flag rule does not reach a Story built under BMAD v7
+
+The closure check of guild Epic 3 on 2026-12-24 found the rule inert for new work. The gate's scope test is true only when a story spec's `v6_type` or `type` reads `feature`. BMAD v7 writes no such value: a Story's `type` is `story`, `spike` or `bug`, and a build's result file carries no type. So every Story minted under v7 reads out of scope, the gate and marshal's dispatch refusal pass it, and the ten Stories minted on 2026-12-24 carry neither a `flag:` block nor a `flag-exempt:` value. A fresh run of the inventory also gives 110 runtime capabilities with no flag, where the checked-in reports say 102.
+
+The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
+
+The lead's design for the fix (the lead's, not the operator's words): under v7 the rule's scope is a Story of `type: story`; a spike and a bug stay outside it. FTFLAG-CAP-1 is reworded to say so, from 2026-12-24 on, and the two mandates that prompt an author and a builder follow. FTFLAG-CAP-6 names the override files that hold the mandates today. The inventory's reports are regenerated, and the capabilities with no flag are tracked by a deferred-work row.
+
+Owner `initiative-pyforge-guild` (Epic 3; built by doctor Story 89.2, since the guild builds nothing itself; FTFLAG-CAP-1 and FTFLAG-CAP-6 reworded).

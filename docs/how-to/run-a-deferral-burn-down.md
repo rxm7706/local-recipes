@@ -9,7 +9,7 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # How to run a deferral burn-down
@@ -232,15 +232,16 @@ A mirror push is denied: `protected-ref-deletion` holds it to `origin` (or with 
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
 
-The burn-down story's build plan (`story-<slug>-plan.md` in its epic's `tickets/` folder; its story file while it has
-no plan) names this page in its frontmatter `context:` list; that is what makes it a burn-down story. The reviewer
-writes the audit into the plan's `## Audit` section as a Markdown table, one row per failure class of the gap
-analysis's § 2, each row naming the gate, the verdict and its evidence (warden Story 38.1's plan's Audit table is the
-model). The Detectors check `burn-down-audit` (doctor Stories 78.3 and 83.6) reads every plan and story file of the
-planning store and fails a burn-down plan that reads `done` without that table holding at least one complete row (a
-cell holding only `-`, `—`, `TBD` or `TODO` is empty), and a plan whose frontmatter cannot be read but whose text
-names this page; a store it cannot read is a WARN that says so, never a pass. Run it before the story's status moves
-to `done`:
+The burn-down story's build plan (`story-<slug>-plan.md` in its epic's `tickets/` folder; where a BMAD v7.3.0 build
+writes a result file, `story-<slug>-result.md`, in the plan's place, that file; its story file while it has neither)
+names this page in its frontmatter `context:` list; that is what makes it a burn-down story. A result file does not
+carry that line by itself, so add it. The reviewer writes the audit into the same file's `## Audit` section as a
+Markdown table, one row per failure class of the gap analysis's § 2, each row naming the gate, the verdict and its
+evidence (warden Story 38.1's plan's Audit table is the model). The Detectors check `burn-down-audit` (doctor Stories
+78.3 and 83.6) reads every Markdown file in the epics' `tickets/` folders, plans, result files and story files, and
+fails a burn-down file that reads `done` without that table holding at least one complete row (a cell holding only
+`-`, `—`, `TBD` or `TODO` is empty), and a file whose frontmatter cannot be read but whose text names this page; a
+store it cannot read is a WARN that says so, never a pass. Run it before the story's status moves to `done`:
 
 ```bash
 pixi run -e pyforge-guild burn-down-audit-check

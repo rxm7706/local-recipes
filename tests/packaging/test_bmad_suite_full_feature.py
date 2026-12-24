@@ -1,11 +1,10 @@
-"""spec-39-4-optional-pixi-feature-bundle-cap-4: the opt-in `bmad-suite-full`
-pixi feature (CAP-4 of spec-bmad-suite-metapackage).
+"""The bmad packages the manifest pins, and the suite's one roster (steward Stories 39.4, 164.6 and 173.2).
 
-Structural (tomllib) checks: the feature exists with the right channel + floor,
-`local-recipes` does not compose it, `local-recipes`'s own explicit `bmad-*`
-member pins are untouched, and `feature.bmad-ui` (dashboards) is unaffected.
-Plus an optional live-solver guard (`pixi lock --check`) that skips cleanly
-when `pixi` is not on PATH -- never a false failure in a pixi-less CI shard.
+Since steward Story 173.2 (STEWRD-CAP-214, operator ruling of 2026-12-24) the manifest pins only the bmad packages that
+conda-forge holds: the opt-in environment `bmad-suite-full`, the dashboards' environment `bmad-ui` and the pins of the
+members that only the channel SelfExplainML holds are gone. These structural (tomllib) checks hold the `local-recipes`
+pins to that set, the metapackage's run block to the roster `recipes/bmad-suite/suite-members.yaml`, and the Guild's pins
+to the members that are still active. A live-solver guard (`pixi lock --check`) skips when `pixi` is not on PATH.
 """
 
 from __future__ import annotations
@@ -21,123 +20,30 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 
-# The explicit bmad-* member pins carried under
-# [feature.local-recipes.dependencies] (baseline_revision
-# a35b7d5e59b731ef6bc7b9c42bb96c148cc57521; bmad-method-wds-expansion left the set
-# 2026-09-05 when upstream deprecated it and bmad-eval-quality took its suite seat).
-# No story may remove or replace any of them -- the factory default keeps every
-# explicit pin for pipeline-truth / doctor drift granularity.
-#
-# bmad-eval-quality JOINED this set 2026-09-09 (mason Story 14.1). It had been
-# parked in the linux-64/osx-arm64 target tables for exactly one reason -- the
-# channel carried only the `__unix` noarch variant, so a win-64 solve could not
-# resolve it. Both variants of 1.3.0 are published now, so the platform split was
-# retired and the pin became platform-agnostic; `test_eval_quality_pin_lives_in_
-# the_shared_table` below asserts the new placement.
-#
-# (Two more active suite members, bmad-module-skill-forge and mybmad-dashboard,
-# live in [feature.local-recipes.target.linux-64.dependencies] and
-# [feature.bmad-ui.dependencies] respectively -- out of this AC's scope.)
-BASELINE_LOCAL_RECIPES_BMAD_PINS = {
-    "bmad-method",
-    "bmad-builder",
-    "bmad-creative-intelligence-suite",
-    "bmad-dashboard",
-    "bmad-eval-quality",
-    "bmad-loop",
-    "bmad-method-test-architecture-enterprise",
-    "bmad-module-template",
-    "bmad-utility-skills",
-    "bmad-labs-skills",
-    "bmad-manticore",
-}
+# The explicit bmad-* member pins carried under [feature.local-recipes.dependencies]: every one is a conda-forge
+# package. Skill Forge's left with steward Story 173.1: its skills come from the module set.
+# bmad-eval-quality is in the shared table since 2026-09-09 (mason Story 14.1);
+# `test_eval_quality_pin_lives_in_the_shared_table` below holds that placement.
+LOCAL_RECIPES_BMAD_PINS = {"bmad-method", "bmad-eval-quality", "bmad-loop"}
 
-# feature.bmad-ui's dependency table, byte-identical to the baseline this
-# story must not touch (spec's own AC). Steward Story 67.1 (2026-09-26) added
-# the postgresql pin: mybmad-dashboard's `postgresql >=14` floated to 18, and
-# the estate holds PostgreSQL 17 in every environment (CUTOVR-CAP-12).
-BASELINE_BMAD_UI_DEPENDENCIES = {
-    "bmad-dashboard": ">=1.2.2.dev0",
-    "mybmad-dashboard": ">=0.1.0.dev0",
-    "postgresql": ">=17.11,<18",
-}
+#: The environments Story 173.2 removed, each of which existed for packages conda-forge lacks.
+DEPARTED_ENVIRONMENTS = ("bmad-suite-full", "bmad-ui")
 
 
 def _data() -> dict:
     return tomllib.loads((REPO / "pixi.toml").read_text(encoding="utf-8"))
 
 
-def test_bmad_suite_full_feature_declares_selfexplainml_and_a_calver_floor() -> None:
-    feat = _data()["feature"]["bmad-suite-full"]
-    assert "SelfExplainML" in feat["channels"]
-    assert "conda-forge" in feat["channels"]
-
-    deps = feat["dependencies"]
-    # A calver FLOOR (">=YYYY.M.D"), never a pinned literal: the floor moves on
-    # every upgrade sweep (2026.9.5 on 2026-09-05, 2026.9.9 on 2026-09-12) and
-    # a pinned string here turned marshal's second verify command red on
-    # `main` for six days without anyone touching this feature.
-    assert re.fullmatch(r">=2026\.\d{1,2}\.\d{1,2}", deps["bmad-suite"]), deps["bmad-suite"]
-
-
-def test_bmad_suite_full_feature_is_linux_64_only_and_does_not_duplicate_member_pins() -> None:
-    """Platform-selectors matrix row: the feature scopes itself to linux-64
-    (bmad-module-skill-forge's SelfExplainML build is linux-64-only) instead
-    of duplicating that skip per member -- so bmad-suite-full's own
-    dependency table must carry only the metapackage + its python floor,
-    never an individual bmad-* member pin.
-    """
-    feat = _data()["feature"]["bmad-suite-full"]
-    assert feat["platforms"] == ["linux-64"]
-
-    deps = feat["dependencies"]
-    member_pins = {k for k in deps if k.startswith("bmad") and k != "bmad-suite"}
-    assert not member_pins, f"bmad-suite-full duplicates per-member pin(s): {member_pins}"
-
-
-def test_install_matrix_documents_the_greenfield_one_pin_path() -> None:
-    """Greenfield-docs matrix row: install-matrix.md must name the feature
-    and show a one-pin install example, or the section counts as absent.
-
-    The fold moved the Spec's companions from ``planning-artifacts/specs/spec-pyforge-steward/`` into the
-    ``pyforge-steward/`` folder of steward's initiative in the v7 planning store. The path is written out, not asked
-    of ``pyforge.core.planning_store``: this suite runs in ``pyforge-ci``, which has no ``pyforge.core`` installed.
-    """
-    text = (REPO / "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward"
-            "/pyforge-steward/install-matrix.md").read_text(encoding="utf-8")
-    assert "Greenfield one-pin" in text
-    assert "bmad-suite-full" in text
-    assert "pixi install -e bmad-suite-full" in text or "pixi add --feature bmad-suite-full" in text
-
-
-def test_local_recipes_env_does_not_compose_bmad_suite_full() -> None:
+def test_the_environments_for_packages_conda_forge_lacks_are_gone() -> None:
     data = _data()
-    assert "bmad-suite-full" not in data["environments"]["local-recipes"]
+    for name in DEPARTED_ENVIRONMENTS:
+        assert name not in data["environments"], name
+        assert name not in data["feature"], name
 
 
-def test_local_recipes_bmad_member_pins_are_unchanged() -> None:
+def test_local_recipes_pins_exactly_the_conda_forge_members() -> None:
     deps = _data()["feature"]["local-recipes"]["dependencies"]
-    present_bmad_keys = {k for k in deps if k.startswith("bmad")}
-
-    missing = BASELINE_LOCAL_RECIPES_BMAD_PINS - present_bmad_keys
-    assert not missing, f"pre-existing bmad-* pin(s) removed from local-recipes: {missing}"
-    # No new bmad-* pin was slipped in here either -- this story only adds the
-    # opt-in bmad-suite-full feature, never a new explicit member pin.
-    assert present_bmad_keys == BASELINE_LOCAL_RECIPES_BMAD_PINS
-
-
-def test_bmad_ui_feature_is_untouched() -> None:
-    feat = _data()["feature"]["bmad-ui"]
-    assert feat["dependencies"] == BASELINE_BMAD_UI_DEPENDENCIES
-    assert "bmad-suite" not in feat["dependencies"]
-
-
-def test_bmad_suite_full_environment_composes_only_its_own_feature() -> None:
-    env = _data()["environments"]["bmad-suite-full"]
-    # steward Story 148.1: every environment composes the one Python declaration first; Story 149.2: an
-    # environment that carries nodejs composes the one nodejs declaration next.
-    assert env["features"] == ["interpreter", "node", "bmad-suite-full"]
-    assert env.get("no-default-feature") is True
+    assert {k for k in deps if k.startswith(("bmad", "mybmad"))} == LOCAL_RECIPES_BMAD_PINS
 
 
 @pytest.mark.skipif(shutil.which("pixi") is None, reason="pixi not on PATH")
@@ -147,14 +53,9 @@ def test_bmad_suite_full_environment_composes_only_its_own_feature() -> None:
     "(see test_ot_handoffs.py's module docstring); pixi is on PATH there too "
     "(feature.python pins it), so the shutil.which guard alone would not skip",
 )
-def test_pixi_lock_check_resolves_the_bmad_suite_full_environment() -> None:
-    """Live solver proof (CI-capable hardware only): the lean bmad-suite-full
-    environment actually resolves. `pixi lock` in this workspace's pinned
-    pixi (0.78.0) has no per-environment `-e` selector, so this locks/verifies
-    the whole workspace lock file rather than only the new environment --
-    `--check` still fails loudly if bmad-suite-full (or anything else) can't
-    solve against the committed pixi.lock.
-    """
+def test_pixi_lock_check_passes() -> None:
+    """Live solver proof (CI-capable hardware only): the committed `pixi.lock` satisfies the manifest. `pixi lock` has no
+    per-environment selector, so this verifies the whole workspace lock file."""
     proc = subprocess.run(
         ["pixi", "lock", "--check"],
         cwd=REPO,

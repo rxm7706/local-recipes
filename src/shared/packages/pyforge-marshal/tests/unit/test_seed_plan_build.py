@@ -508,10 +508,11 @@ def test_load_plan_raises_value_error_for_a_bad_enum_value_inside_an_action(tmp_
 
 # --- real packaged manifest regression (mirrors S-9.5's own convention) ----
 
-# templates/manifest.yaml (Story 7.5; marshal Story 139.17): 33 entries, 10
-# referenced -- so exactly 23 non-referenced entries, each ABSENT against a
-# repo missing every materialized artifact. Region counts per hybrid entry,
-# pinned like test_seed_templates_manifest.py's own EXPECTED_* constants.
+# templates/manifest.yaml (Story 7.5; marshal Story 139.17; steward Story
+# 173.2): 31 entries, 8 referenced -- so exactly 23 non-referenced entries,
+# each ABSENT against a repo missing every materialized artifact. Region counts
+# per hybrid entry, pinned like test_seed_templates_manifest.py's own EXPECTED_*
+# constants.
 EXPECTED_NON_REFERENCED_ENTRY_COUNT = 23
 EXPECTED_HYBRID_REGION_COUNTS = {
     "projects-index": 1,

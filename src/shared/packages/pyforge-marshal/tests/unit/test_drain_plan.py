@@ -1237,6 +1237,48 @@ def test_a_worktree_spec_done_is_land_only_not_a_refusal(tmp_path: Path, capsys:
     assert code == 0
 
 
+@pytest.mark.parametrize(
+    ("review", "code"),
+    [
+        ("- Verdict: PASS", None),
+        ("- One open defect.\n- Verdict: FAIL", "MRS-DISP-063"),
+        ("- Verdict: PASS\n\n## Re-review\n\n- Verdict: FAIL", "MRS-DISP-063"),
+        ("- Verdict: PASS\n- Verdict: FAIL, one open defect", "MRS-DISP-074"),
+        ("- Verdict: PASS\n- Failed: one open defect", "MRS-DISP-074"),
+        ("- Failed: one open defect\n- Tests: PASS", "MRS-DISP-074"),
+    ],
+    ids=["passed", "failed", "re-review", "malformed", "prose-below-a-pass", "prose"],
+)
+def test_a_built_result_file_lands_only_when_its_review_passed(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], review: str, code: str | None
+) -> None:
+    """Marshal Story 142.1: the plan reads a v7.3.0 result file's review sections as the dispatch does."""
+
+    class BlameVcs(RecordingVcs):
+        def line_blame_facts(self, **_kwargs: object) -> dict[int, tuple[str, int]]:
+            return dict.fromkeys(range(1, 40), ("c" * 40, 100))
+
+    slug = "pyforge-marshal"
+    worktree = _seed_worktree_spec(tmp_path, slug, "22-7-fleet", "22.7", status="built")
+    (spec,) = worktree.rglob("*22-7-fleet*.md")
+    text = spec.read_text(encoding="utf-8").replace("status: built", "status: built\nreview: medium")
+    spec.write_text(f"{text}\n## Review\n\n{review}\n", encoding="utf-8")
+    exit_code, envelope, _out = _plan(
+        tmp_path,
+        "--mode",
+        "drain_to_zero",
+        "--station",
+        slug,
+        ledgers={slug: (("22-7-fleet", "backlog"),)},
+        vcs=BlameVcs(tmp_path),
+        capsys=capsys,
+    )
+    hits = _findings(envelope, "MRS-DRAINPLAN-001")
+    assert _station(envelope, slug)["land_only"] == (["22-7-fleet"] if code is None else [])
+    assert [code in f["message"] for f in hits] == ([] if code is None else [True])
+    assert exit_code == (0 if code is None else 4)
+
+
 def test_leftover_worktree_wip_is_disp_036(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     slug = "pyforge-marshal"
     worktree = _seed_worktree_spec(tmp_path, slug, "22-7-fleet", "22.7", status="ready-for-dev")

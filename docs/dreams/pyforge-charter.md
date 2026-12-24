@@ -1292,3 +1292,13 @@ herald broadcast slack,email --channel engineering-updates
   (still waiting on the §7 referent) — become capability-level realization gaps, recorded in the
   Spec's Realization status paragraph with the superseded text quoted per CAP-1. This Dream stays
   `specified`, not `realized`, for the same CAP-7 reason. The Charter's own text is unchanged.
+
+## 2026-12-24 — Eight readers still type the station list by hand
+
+The closure check of guild Epic 1 on 2026-12-24 found GLDCHR-CAP-3 unmet. Core holds one recorded copy of the roster's station list, and a test holds it to `docs/governance/guild-roster.json`. Eight other places type the list by hand, and for seven of them no test compares the copy with the roster: `scripts/coverage_gate.py`, `scripts/worktree_sweep.py`, `docs-site/scripts/verify_claims.py`, django-pyforge's `events/constants.py`, steward's `frames.py`, `preflight_budget.py` and `workspace.py`, and marshal's `dispatch_verify.py`, which is compared only with `coverage_gate.py`. Doctor's fallback for the guild's Dreams holds one of the roster's four. The capability's own Success says a hardcoded copy is a finding on sight, and nothing reports one.
+
+The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
+
+So each reader takes the value from the roster or from core's recorded copy; a reader that cannot import core keeps a copy that a test holds to the roster; and a test reports any other hand-typed copy.
+
+Owner `initiative-pyforge-guild` (Epic 1; built by doctor Story 89.1, since the guild builds nothing itself; GLDCHR-CAP-3 stands as written).

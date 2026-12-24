@@ -54,7 +54,6 @@ from .interfaces import DutyResult
 from .root_layout import STATION_PACKAGES
 
 WORKSPACE_PRESERVE_TAG_FLAG = "pyforge.steward.workspace_preserve_tag"
-_STATION_TOKENS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
 
 _BMAD_LOOP_WORKTREE_RELATIVE_PATH = Path("scripts/bmad-loop-worktree")
 _BOOKKEEPING_RELATIVE_PATH = Path(".steward/workspaces.yaml")
@@ -1223,7 +1222,7 @@ def _feed_story_key(raw: str | None) -> str | None:
 
 def _story_key_from_branch(branch: str) -> str | None:
     seg = branch.split("/")[-1]
-    m = re.search(r"-(%s)-(\d+)-(\d+)" % "|".join(_STATION_TOKENS), seg)
+    m = re.search(r"-(%s)-(\d+)-(\d+)" % "|".join(STATIONS), seg)
     if m:
         return f"{m.group(2)}-{m.group(3)}"
     m = re.match(r"(?:story-)?([a-z]?\d+)[-.](\d+)[a-z]?(?:-|$)", seg)
@@ -1235,7 +1234,7 @@ def _preserve_project_slug(record: WorkspaceRecord) -> str | None:
     m = re.match(r"dispatch/pyforge-([a-z]+)/", branch)
     if m:
         return f"pyforge-{m.group(1)}"
-    m = re.search(r"-(%s)-\d+-\d+" % "|".join(_STATION_TOKENS), branch)
+    m = re.search(r"-(%s)-\d+-\d+" % "|".join(STATIONS), branch)
     if m:
         return f"pyforge-{m.group(1)}"
     return None

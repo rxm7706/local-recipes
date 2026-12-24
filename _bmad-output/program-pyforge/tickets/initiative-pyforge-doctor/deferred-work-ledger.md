@@ -5063,3 +5063,146 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: medium
   status: open
+
+### DW-doctor-89-3: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
+  evidence: Counted on 2026-12-24 on branch `w46-guild` over the eight tracked ledgers. A row is a heading of level two to four that starts with `DW-`; its family is the run of letters its id opens with, station names left out; its status is the last status line of its block. That gives 33 families with 1,307 rows, 377 of them open. `FU` holds 946 rows and `FRR` 206. The others are AD, AUD, BL, BMAD, BOARD, CANOPY, CC, CHAIN, COVERAGE, CROSS, DASHBOARD, HYGIENE, LEDGER, OM, OPS, PRESENTON, RT, SPRINTPLAN, STATUS, SURFACE, SYNC, VOCAB and the lane letters A to I. A further 448 rows have an id that opens with a number and are not among the 33. The promise is the success clause of CHNSTN-CAP-9 at `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133`, and section 6 of the chain standard says the families were to re-key through the fold map. Fix: either re-key the families to station ids through a re-key map for each initiative, or change the clause through `bmad-agent-po` with a memlog decision.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133
+  origin: spec-deferred ee80e34b0f59 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-2: Three persona overrides and one how-to page still teach the v6 arrow form `← CAP-m`, which doctor's resolver reads as unprefixed
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Three persona overrides and one how-to page still teach the v6 arrow form `← CAP-m`, which doctor's resolver reads as unprefixed
+  evidence: Read on 2026-12-24. `_bmad/custom/bmad-agent-pm.toml:19` tells a PRD author to write `← CAP-m` or `← spec-<x> CAP-m`; `_bmad/custom/bmad-agent-po.toml:14` writes `FR-n ← CAP-m`; `_bmad/custom/bmad-agent-dev.toml:55` asks a reviewer about an added `← CAP-m` arrow; `docs/how-to/one-chain-station-ops.md:52` writes `FR-n ← CAP-m`. Section 12 of the chain standard says the v6 forms no longer resolve, reason `unprefixed`. Run on this tree: `_SpecIndex.resolve` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py:705`) returns `unprefixed` for the cites of `← CAP-1` and `← spec-pyforge-doctor CAP-1`, and resolves `← DOCTOR-CAP-1`. Line 19 of the pm override also names the skill `bmad-spec` and the file `spec-pyforge-<s>/SPEC.md`: `.agents/skills/bmad-spec` does not exist, and a `find` for folders named `spec-pyforge-*` lists none outside `archive-v6/` and `archive/`. DW-steward-165-9-5 holds the same arrow form for `_bmad/custom/bmad-build.toml`, a file that `ls _bmad/custom/` does not list. Fix: write `← <PREFIX>-CAP-m` in the four places.
+  location: _bmad/custom/bmad-agent-pm.toml:19
+  origin: spec-deferred 741b78aaa825 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-3: Three rules of the chain standard are not met on the tree and each needs a ruling: station Dreams that read `realized`, a roster comment that calls `in-progress` grandfathered, and memlog types outside the closed thirteen
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Three rules of the chain standard are not met on the tree and each needs a ruling: station Dreams that read `realized`, a roster comment that calls `in-progress` grandfathered, and memlog types outside the closed thirteen
+  evidence: Read on 2026-12-24. (1) Section 4 of the chain standard says a station Dream never reads `realized`; `docs/dreams/pyforge-doctor.md:5`, `docs/dreams/pyforge-herald.md:5` and `docs/dreams/pyforge-warden.md:5` read `status: realized`. (2) Section 4 says the rebase ended the grandfathering of `in-progress` and that it is the station ticket's word now; `docs/governance/guild-roster.json:205` and `:230` to `:233` call it grandfathered and say no new Spec may be minted at it, and `:252` to `:254` list it in `spec_statuses_grandfathered`. (3) Section 5 gives the memlog entry type as a live enum of 13. A scan of the nine initiative memlogs finds 12,420 entry lines. 17 of them open with a word outside the thirteen: gap (`initiative-pyforge-marshal/.memlog.md:179`), finding (`initiative-pyforge-scribe/.memlog.md:116`), requirement (`initiative-pyforge-doctor/.memlog.md:1658`), amendment-proposed and open (`initiative-pyforge-guild/.memlog.md:6` and `:10`), input and fix (`initiative-pyforge-marshal/.memlog.md:116` and `:1286`), shipped (`initiative-pyforge-steward/.memlog.md:2541`). One more opens `(event,` followed by a date (`initiative-pyforge-doctor/.memlog.md:434`). The memlogs of PRDs, briefs, spines and epics were not scanned. Fix: a ruling for each, then change the standard or the tree to match.
+  location: docs/governance/guild-roster.json:230
+  origin: spec-deferred 49ba2c2379ad — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-4: The Dreams README still sends a reader to each station's `sprint-status-ledger.yaml` for live status, and the tree keeps those files as `archive-v6/` copies
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: The Dreams README still sends a reader to each station's `sprint-status-ledger.yaml` for live status, and the tree keeps those files as `archive-v6/` copies
+  evidence: Read on 2026-12-24. `docs/dreams/README.md:37`, `:105` and `:109` name `sprint-status-ledger.yaml` as where epic and story progress is read, and line 109 says `fleet-picture` derives its report from it. A `find` for `sprint-status-ledger.yaml` outside `.pixi` lists eight files, each under an initiative's `archive-v6/`, and `scripts/fleet_picture.py:10` to `:12` says the report is measured from the ticket tree. Fix: name the ticket tree and `fleet-picture` in the three places.
+  location: docs/dreams/README.md:37
+  origin: spec-deferred 09bd94febd59 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-5: Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`
+  evidence: Measured on 2026-12-24 on branch `w46-guild`. The marker is the `marker` field of `docs/foundry/capability-id-map.yaml` (1,000 rows: 789 shipped, 79 ready, 75 retired, 57 empty). The newest `(shipped <date>)` in it is 2026-12-03, and the move's rulings are dated 2026-12-06. Across the 13 commits that changed the map since this history begins (`ca9c1759`, 2026-12-20) no marker moved from ready to shipped. STEWRD-CAP-211 (steward Story 170.5), STEWRD-CAP-212 (171.1), STEWRD-CAP-213 (172.2), DOCTOR-CAP-113 (doctor 59.9), DOCTOR-CAP-114 (87.1) and SCRIBE-CAP-43 (scribe 46.5) each read `(ready <date>)` while every entry whose `covers` names it reads `done`. In all, 55 ready rows have covering entries that all read `done`; a done Story is not by itself proof that a success clause is met. The assignments of a row's `marker` in `scripts/bmad_v7_fold.py` (lines 373, 1204, 1254 and 1676) and `scripts/bmad_v7_fold_guild.py` (line 186) each take it from a Spec's text or a ticket line; `appended_row` writes `(ready <today>)` when the line holds none. `--repair` writes a station row's marker back from its archived v6 Spec: that step (`repair_markers`, called alone) run on a scratch copy of the map and those Specs turned MARSHL-CAP-47's `(retired 2026-12-23: ...)` back into `(shipped 2026-09-16)`. `grep -rn capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints nothing. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived from Stories was the operator's to rule; on 2026-12-24 the operator chose the option Tool plus check, and steward Story 179.1 carries it.
+  location: scripts/bmad_v7_fold.py:1652
+  origin: spec-deferred a8d6795207a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-6: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
+  evidence: Measured on 2026-12-24 on `docs/foundry/capability-id-map.yaml`. 57 rows have an empty marker: GLDCHR 8 of 8, GATCOV 3 of 4, FTFLAG 7 of 7, CHNSTN 11 of 11, UNIFY 21 of 21, PLTFRM 6 of 6 and ACCEL 1 of 1; the first is at line 2144. Section 4 says a capability carries exactly one marker. Of the 868 `ready` and `shipped` markers, 186 hold text after the date that is none of `not met`, `operator act open` and `superseded by CAP-n` (for example an `amended` note, `extends CAP-5` or a Story number), while section 4 names those three qualifiers and says no other marker exists. Fix: a ruling on each, then give the 57 a marker and either allow the remarks or move them out of the markers.
+  location: docs/foundry/capability-id-map.yaml:2144
+  origin: spec-deferred de025d361d2d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-7: Names and identifiers the tree writes do not meet sections 5 and 6 of the chain standard: deferred-work ids, station finding ids, open questions, one detector task and marshal's commit subjects
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Names and identifiers the tree writes do not meet sections 5 and 6 of the chain standard: deferred-work ids, station finding ids, open questions, one detector task and marshal's commit subjects
+  evidence: Measured on 2026-12-24. Deferred work: of the 2,995 `DW-` headings the ledgers held before this Story's six further rows, none had the form `DW-<STATION>-<n>`; 1,236 open with the station in lower case (as `DW-doctor-89-3`, which `scripts/deferred_work_intake.py` minted), 4 are upper case with more parts and 1,755 do not open with a station name. Finding ids: section 6 gives `<STATION>-<n>` such as `MARSHAL-033`; marshal's source holds 348 distinct `MRS-` ids (among them `MRS-STATUS-019`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:67`) and no `MARSHAL-<n>` one. Open questions: section 6 gives `OQ-n`, closed in frontmatter; the initiative tickets of doctor, herald, marshal, steward and warden hold `Open question:` lines in their bodies, and `grep -cE 'OQ-[0-9]+'` reads 0 on each of the nine tickets. Detector task: section 5 gives `<noun>-check`, and `scripts/detectors.py --list` names one task without the suffix, `governance-currency`. Commit subjects: section 5 allows `type(scope):` under `recipes/` and the CFE changelog; marshal writes `marshal: ...` subjects (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1331`). Fix: a ruling for each form, then change the standard or the tree to match.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1331
+  origin: spec-deferred 212ed3d717ee — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-8: Capabilities minted since 2026-12-19 are recorded as `decision` memlog entries, not `capability` ones, and some recent success clauses name no exit code
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Capabilities minted since 2026-12-19 are recorded as `decision` memlog entries, not `capability` ones, and some recent success clauses name no exit code
+  evidence: Section 2 of the chain standard says a capability cites its Dream section in a `capability` entry of the initiative's memlog, and that its success names the command or test and the exit code. Measured on 2026-12-24: of the 31 id-map rows marked `(ready <date>)` with a date of 2026-12-19 or later, none has a `(capability ...)` memlog entry that names its id, and each is named by a `decision` entry (for example STEWRD-CAP-211 in steward's memlog, line 3359). Of the 158 capabilities whose ready or shipped marker is dated 2026-11-02 or later, 51 have a success text in the companion without the word `exit`. That counts a word, so a clause that states its result another way is in the 51 too. Fix: write a `capability` entry at the mint and name the exit code in the clause, or rule that the standard changes.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md:3359
+  origin: spec-deferred edae63a75c8a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-9: Section 11 of the chain standard says no other archive location is used, and each of the nine initiatives keeps its v6 records in `archive-v6/`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Section 11 of the chain standard says no other archive location is used, and each of the nine initiatives keeps its v6 records in `archive-v6/`
+  evidence: Read on 2026-12-24. `ls` lists `archive-v6/` under all nine initiative folders: the v6 epic list, sprint ledger and Specs for the eight stations, and the Specs for the guild (marshal and warden hold `retros` too). Section 1 of the standard draws the folder, and section 11 says everything the fleet retires goes to `archive/<original path>` and no other archive location is used. Fix: a ruling, either to except `archive-v6/` in the rule or to move the copies.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:388
+  origin: spec-deferred 93b39b539193 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-10: The architect override still says a Constraint is minted as a capability through `bmad-spec`, a skill that is not installed
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: The architect override still says a Constraint is minted as a capability through `bmad-spec`, a skill that is not installed
+  evidence: Read on 2026-12-24. `_bmad/custom/bmad-agent-architect.toml:13` says a Constraint that promises a visible guarantee is minted as a CAP through `bmad-spec`, and `ls -d .agents/skills/bmad-spec` finds no such folder. Section 12 of the chain standard says the same rule travels in that file, and requirement lines are written through `bmad-agent-po`. `DW-doctor-89-3-2` holds the same name in the pm override. Fix: name `bmad-agent-po` there.
+  location: _bmad/custom/bmad-agent-architect.toml:13
+  origin: spec-deferred ae80ad756e58 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+  evidence: 2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a tuple, list or set, a dict's keys, or a string that is no docstring, holding all eight station names and at least one entry more. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`), `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`), `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words) and `scripts/bmad_v7_fold_guild.py:78` (`OTHER_SPEC_WORD`, a pattern that names `vocabulary` before the stations). `git grep -w` for those five names over the test folders finds one file, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the roster. A tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight.
+  location: src/platform/mcp_host/app.py:79
+  origin: spec-deferred b1d6db1a03a6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1-2: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+  evidence: 2026-12-24, found while deciding whether `django_pyforge/events/constants.py` may import core. The runtime stage of `src/platform/compose/mcp-host/Containerfile:18-28` copies the environment, `mcp_host`, `django_pyforge` and `django_marshal_portal`. The environment holds pyforge-core as an editable `.pth` naming the checkout's `src/shared/packages/pyforge-core/src`, a path the runtime stage does not copy. With those three packages copied to a scratch folder and the two `.pth` paths taken off `sys.path`, the `mcp-host` environment's Python raised `ModuleNotFoundError: No module named 'pyforge.core'` on `import mcp_host.app`; the import is `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:12`, reached from `mcp_auth.py:26`. The image itself was not built or run.
+  location: src/platform/compose/mcp-host/Containerfile:21
+  origin: spec-deferred 4586c9212915 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1-3: `scripts/worktree_sweep.py` reads DELETE for a closed-PR branch that names no station when the first station by name holding its Story key reads done and another holder does not.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: `scripts/worktree_sweep.py` reads DELETE for a closed-PR branch that names no station when the first station by name holding its Story key reads done and another holder does not.
+  evidence: 2026-12-24. When `station_of` finds no station in a branch name, `ledger_status_for_branch` (`scripts/worktree_sweep.py:922`) returns the status of the first station in `STATIONS` order that holds the key (`scripts/worktree_sweep.py:929-931`), and `verdict_for_remote_branch` reads DELETE for a closed pull request when that status is done (`scripts/worktree_sweep.py:1063-1066`). A scratch script over this tree's tickets found 17 of 1152 keys where the first holder is done and another holder is not: 22-3, 22-4, 29-2, 33-2, 39-2, 40-1, 44-1, 44-2, 44-4, 44-5, 44-6, 44-8, 44-9, 44-10, 44-11, 49-1 and 87-2. The holders that are not done read blocked, backlog, in-review and, for 87-2, dropped. For each of the 17, a made branch `<key>-planted` with a closed pull request and the ancestor test stubbed to false read DELETE; the script of `54b200ad`, loaded the same way, gave the same 17 keys and the same verdict. Under `--remote --execute` a DELETE row's branch is deleted on origin after `write_and_push_archive_twin` returns no error (`scripts/worktree_sweep.py:1375-1386`), so a wrong DELETE removes the branch; the function's docstring says a tag or `origin/main` then holds the tip (read, not run). None of the 32 local and remote-tracking branch names in this clone names no station and carries one of the 17 keys; branches that exist only on GitHub were not listed. A fix would have to decide what a branch that names no station reads when the stations that hold its key disagree, and whether a dropped Story counts as not done.
+  location: scripts/worktree_sweep.py:929
+  origin: spec-deferred e642fec5e2bf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: high
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

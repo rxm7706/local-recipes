@@ -2,7 +2,7 @@
 sources:
   - src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Air-gap distribution contract (mason Story 9.2)
@@ -33,7 +33,7 @@ Machine-readable twin: `AIRGAP_CONTRACT` in
 `SUPPORTED_DISTRIBUTABLES` starts **empty**. A backend registers via
 `register_distributable(DistributableBackend(...))` after
 `validate_backend_shape` accepts it. One entry at a time, and a duplicate name
-is refused — same discipline as steward `_SUPPORTED_MODULES` in `provision.py`.
+is refused — same discipline as steward `_SUPPORTED_PLUGINS` in `provision.py`.
 
 ## Non-goals
 

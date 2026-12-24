@@ -204,10 +204,10 @@ def plan_key(plan: store.PlanAtRevision, ids: dict[str, str]) -> str:
 def plan_statuses_at(
     target: Path, rev: str | None, ids: dict[str, dict[str, str]] | None = None
 ) -> dict[str, dict[str, tuple[str, str]]] | None:
-    """``{initiative: {key: (status, plan path)}}`` for every plan ``rev`` holds (the working tree's, untracked ones
-    among them, with ``rev`` ``None``) whose frontmatter carries a ``status``, read by one ``git grep`` (doctor Story
-    83.5); ``None`` when git cannot read ``rev``. ``ids`` are the
-    epic ids ``plan_key`` reads (``epic_ids``), read from the working tree when not given."""
+    """``{initiative: {key: (status, path)}}`` for every plan and every result file (doctor Story 88.1) ``rev`` holds
+    (the working tree's, untracked ones among them, with ``rev`` ``None``) whose frontmatter carries a ``status``, read
+    by one ``git grep`` (doctor Story 83.5); ``None`` when git cannot read ``rev``. ``ids`` are the epic ids
+    ``plan_key`` reads (``epic_ids``), read from the working tree when not given."""
     output = _git_grep(target, store.plan_grep_argv(target, rev))
     if output is None:
         return None

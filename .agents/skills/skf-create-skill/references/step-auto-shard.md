@@ -1,17 +1,9 @@
 ---
 nextStepFile: 'step-doc-rot.md'
-shardBodyProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-shard-body.py'
-  - '{project-root}/src/shared/scripts/skf-shard-body.py'
-sourceTreeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-source-tree.py'
-  - '{project-root}/src/shared/scripts/skf-source-tree.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+shardBodyHelper: '{project-root}/_bmad/skf/scripts/skf-shard-body.py'
+sourceTreeHelper: '{project-root}/_bmad/skf/scripts/skf-source-tree.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5b: Auto-Shard
 
@@ -21,14 +13,13 @@ Proactively reduce oversized SKILL.md bodies to under 400 lines by extracting Ti
 
 ## Rules
 
-- Auto-proceed step — no user interaction required
-- Graceful skip — if body is under threshold, proceed without modification
+- Auto-proceed step: no user interaction required
+- Graceful skip: if body is under threshold, proceed without modification
 - Only extract Tier 2 sections (identified by `## Full` heading prefix)
-- Tier 1 sections stay inline — moving one to references/ would break the standalone SKILL.md the two-tier design guarantees
-- Do not modify frontmatter — only body content and references/ directory
-- Do not invoke `npx skill-check split-body` — this step uses direct extraction
-- Do not invoke the Description Guard Protocol — frontmatter is untouched
-- A HARD HALT, once step 3 §2a has bound `{source_tree}`, first runs `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}` (resolved from `{sourceTreeProbeOrder}`) and goes on whatever it prints, and emits through `{emitEnvelopeHelper}`, resolved from `{emitEnvelopeProbeOrder}` when it is not bound: it stages `{"phase": "<phase>", "halt_reason": "<halt_reason>", "reason": "<the halt message, one line>", "summary": {"halt_reason": "<halt_reason>", "evidence_report": null}}`, plus `"path"` when the HALT names a file or folder, as `{run_dir}/halt.json`, runs `uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"`, displays the line it prints (the halt message alone when no path resolves) and stops with the HALT's exit code. After its envelope, under `--batch` it ends only this brief: return to `references/batch-mode.md` §3, even when the halt reads as the end of the run.
+- Tier 1 sections stay inline: moving one to references/ would break the standalone SKILL.md the two-tier design guarantees
+- Do not modify frontmatter (only body content and references/ directory)
+- Do not invoke the Description Guard Protocol: frontmatter is untouched
+- A HARD HALT, once step 3 §2a has bound `{source_tree}`, first runs `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}` and goes on whatever it prints, and emits through `{emitEnvelopeHelper}`, read again from the frontmatter when it is not bound: it stages `{"phase": "<phase>", "halt_reason": "<halt_reason>", "reason": "<the halt message, one line>", "summary": {"halt_reason": "<halt_reason>", "evidence_report": null}}`, plus `"path"` when the HALT names a file or folder, as `{run_dir}/halt.json`, runs `uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"`, displays the line it prints (the halt message alone when the emitter is missing) and stops with the HALT's exit code. After its envelope, under `--batch` it ends only this brief: return to `references/batch-mode.md` §3, even when the halt reads as the end of the run.
 
 ## MANDATORY SEQUENCE
 
@@ -36,7 +27,7 @@ Proactively reduce oversized SKILL.md bodies to under 400 lines by extracting Ti
 
 A script owns the counting, the section boundaries, the size sort, the file writes and the cross-reference blockquotes, on every run: do not count body lines or extract sections by hand.
 
-**Resolve `{shardBodyHelper}`** from `{shardBodyProbeOrder}`; first existing path wins. If no candidate exists, **HARD HALT** (exit code 3, `helper-missing`, phase `auto-shard`): "Cannot shard the body: skf-shard-body.py is missing. Re-install SKF, then re-run create-skill."
+`{shardBodyHelper}` is SKF's `skf-shard-body.py` helper under the module root. If it is missing, **HARD HALT** (exit code 3, `helper-missing`, phase `auto-shard`): "Cannot shard the body: skf-shard-body.py is missing. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run create-skill."
 
 Run:
 

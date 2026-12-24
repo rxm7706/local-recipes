@@ -10,17 +10,17 @@ sources:
   - .agents/skills/bmad-loop-resolve/SKILL.md
   - .agents/memory/reference/bmad-loop-escalation-and-landing-traps.md
   - .agents/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Troubleshoot BMAD Agent Loops
 
-This playbook is designed for Station Operators to diagnose and unblock automated agents that are stuck in continuous loops, failing to advance their stories' plans, or causing state regressions.
+This playbook is designed for Station Operators to diagnose and unblock automated agents that are stuck in continuous loops, failing to advance their stories, or causing state regressions.
 
 ## Symptoms of a Stuck Agent
 - A continuous cycle of identical tool calls and errors.
 - A run that reads `dev-running` forever: `bmad-loop status` reports the last phase the engine *wrote*, so a session blocked on an interactive dialog in its tmux pane never advances and its log stops growing (`loop-stall-check`).
-- A story re-dispatched on every drain because its merged work never reached its plan (a merged story whose plan still reads `backlog`).
+- A story re-dispatched on every drain because its merged work never reached its status (a merged story that still reads `backlog`).
 - The agent creates new branches but never pushes or raises a PR.
 
 ## Step 1: Find the run and decide whether it is alive
@@ -65,16 +65,16 @@ If re-verification is still red, the run parks with **`MRS-DISP-060`**, naming t
 Read the turn from the run's `journal.jsonl`: look for `dispatch-verify-fix` INTENT/OUTCOME entries (including `trigger_gate` and `failed_gates` on the INTENT). The verification OUTCOME's `failed_commands` rows carry the command, exit code, output tail, and `gate` (`MRS-GATE-001` or `MRS-GATE-015`).
 
 ## Step 4: Inspect the Status Drift
-A common failure mode is an agent operating against a stale story status. Since the move to BMAD v7 a story's status is its plan's `status:` in its initiative of the ticket tree (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`), which upstream v7's `tickets.py mark` writes. For example, a merged story whose plan was left at `backlog` respawns on every drain until the plan is corrected.
+A common failure mode is an agent operating against a stale story status. Since the move to BMAD v7 a story's status is the `status:` of its plan, or of its result file (`story-<slug>-result.md`) where it has no plan, in its initiative of the ticket tree (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`), which upstream v7's `tickets.py mark` writes. For example, a merged story that still reads `backlog` respawns on every drain until its status is corrected.
 
 1. **Check the story status:**
    ```bash
    pixi run -e pyforge-guild story-status-check
    ```
-   This reports a story whose plan reads `done` with no landing evidence while the harness records it as deferred, escalated or abandoned, so the board never over-reports and the next run never skips a story that still needs doing.
+   This reports a story that reads `done` with no landing evidence while the harness records it as deferred, escalated or abandoned, so the board never over-reports and the next run never skips a story that still needs doing.
 
-2. **Correct the plan:**
-   When a story has landed and its plan still reads an earlier status, the lead session marks it with `tickets.py mark <ref> done`, as [the execution-branch procedure](build-a-story-on-the-bmad-v7-execution-branch.md) describes. The v6 `sprint-ledger-sync` promoted the Tier-3 feed to a tracked ledger twin that the v7 store no longer reads, so it does not correct a v7 status.
+2. **Correct the status:**
+   When a story has landed and still reads an earlier status, the lead session marks it with `tickets.py mark <ref> done`, as [the execution-branch procedure](build-a-story-on-the-bmad-v7-execution-branch.md) describes. The v6 `sprint-ledger-sync` promoted the Tier-3 feed to a tracked ledger twin that the v7 store no longer reads, so it does not correct a v7 status.
 
 ## Step 5: Validate the "One Chain" Governance
 Check that the station still has one active Dream, one Spec, one PRD, one spine, and one epic chain. A second Dream file or Spec folder minted without a `fold-exemption:` is what `chain-sprawl-check` reports; agents do not refuse to run on it, so it surfaces as a detector finding, not a stall:

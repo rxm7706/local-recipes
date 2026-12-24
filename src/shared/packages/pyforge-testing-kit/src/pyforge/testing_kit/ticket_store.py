@@ -426,10 +426,11 @@ def build_store(
 def install_tickets_script(root: Path, source_root: Path) -> Path:
     """Copy the ticket tree's script, with the folder it sits in, from the checkout at ``source_root`` to where
     ``pyforge.core.planning_store.tickets_script(root)`` says, and return that path. A checkout without the script
-    raises ``FileNotFoundError``."""
+    raises ``FileNotFoundError``. The checkout's ``__pycache__`` folders stay behind: they hold this machine's
+    bytecode, and an estate that commits its whole tree would track it."""
     source = planning_store.tickets_script(Path(source_root))
     if not source.is_file():
         raise FileNotFoundError(f"{source}: no ticket-tree script to install")
     target = planning_store.tickets_script(Path(root))
-    shutil.copytree(source.parent, target.parent, dirs_exist_ok=True)
+    shutil.copytree(source.parent, target.parent, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
     return target

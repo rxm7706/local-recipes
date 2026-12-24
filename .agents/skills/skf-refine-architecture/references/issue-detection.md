@@ -5,16 +5,10 @@ findingStorageData: 'references/finding-storage.md'
 # §3 looks the claimed exports up and §4 joins the [VS] verdicts to the inventory and the scope with it.
 preservationScript: 'scripts/skf-check-preservation.py'
 # §4 writes the skill terms again with it when the `verdicts` join cannot read them.
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
 # The shared emitter: the halts of §3 and §4 print their envelope with it.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Append issue-detection findings to the RA state file in {document_output_language}. -->
 
 # Step 3: Issue Detection
 
@@ -30,13 +24,13 @@ Find contradictions between what the architecture document claims and what the g
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{headless_mode}` or `{run_dir}` is no longer bound, read it from the `<!-- [RA-RUN] ... -->` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`). In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{headless_mode}` or `{run_dir}` is no longer bound, read it from the `<!-- [RA-RUN] ... -->` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`). In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-refine-architecture --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 ### 2. Extract Integration Claims from Architecture
 
@@ -54,7 +48,7 @@ For each claim, record:
 - The section where it appears
 - The libraries referenced
 
-**Stage the claimed exports.** Write `{run_dir}/claimed-names.json`, a JSON array with one `{"skill": "<skill>", "claimed": "<export>"}` pair per API claim that names an export and no skill of `{out_of_scope_skills}` (§3 sets such a claim aside): `skill` the skill the claim's library maps to, by its inventory `name` or an alias `{run_dir}/skill-terms.json` (Step 01 §2) gives it, and `claimed` the export's name, call or signature alone, as the claim writes it (`Doc::new`, `cognee.add()`). Write a method the claim calls on an object of a type it names as `Type.method`; one called on a variable whose type the claim does not name (`doc.getText()`) names no export the list can hold, so stage no pair for it. Write `[]` when no claim names an export: §3 then skips its call. If `{out_of_scope_skills}` is no longer in context, read it from the `[RA-SCOPE]` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`).
+**Stage the claimed exports.** Write `{run_dir}/claimed-names.json`, a JSON array with one `{"skill": "<skill>", "claimed": "<export>"}` pair per API claim that names an export and no skill of `{out_of_scope_skills}` (§3 sets such a claim aside): `skill` the inventory `name` of the skill the claim's library maps to, never an alias `{run_dir}/skill-terms.json` (Step 01 §2) gives it (the lookup does not know `gh` for `gh-cli`), and `claimed` the export's name, call or signature alone, as the claim writes it (`Doc::new`, `cognee.add()`). Write a method the claim calls on an object of a type it names as `Type.method`; one called on a variable whose type the claim does not name (`doc.getText()`) names no export the list can hold, so stage no pair for it. A claim that names a CLI command, subcommand or flag (`gh pr create`, `--json`) is staged only when that skill's `exports[]` in `{run_dir}/skill-inventory.json` lists commands, entries written as the commands a user types (`tessl review run`); a skill whose `exports[]` lists only its library API (`NewCmdCreate`, `parse_args`) gets no pair for it, since its list never names a command, and §3 judges the claim from the surface. Write `[]` when no claim names an export: §3 then skips its call. If `{out_of_scope_skills}` is no longer in context, read it from the `[RA-SCOPE]` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`).
 
 ### 3. Verify Claims Against Skill API Surfaces
 
@@ -77,6 +71,8 @@ Branch on its exit code:
 - **2** with a JSON whose `error` names `{run_dir}/claimed-names.json`: stage it again as §2 says and run the command again. When the `error` names a pair whose `claimed` names no identifier, write that export by its name alone (`QueryClientProvider` for `<QueryClientProvider>`), or drop the pair when the claim names none (an operator such as `+`). One whose `error` names `{run_dir}/skill-inventory.json`: the inventory Step 01 §2 saved can no longer be read, so HALT (exit code 8, `halt_reason: "recovery-failed"`) at phase `issue-detection:exports`, naming its `error`, with `"path"` set to `{run_dir}/skill-inventory.json`. **2 with no JSON:** a malformed call: fix it and run it again.
 - If `uv` cannot start the script: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `issue-detection:exports`.
 
+A CLI-command claim §2 did not stage (its skill's `exports[]` lists no commands) is judged as a `list-empty` claim is: from the surface's `exports` and `capabilities`, never taking a missing name as proof. A CLI skill's `exports[]` can list the code behind its commands rather than the commands, so such a claim is an issue only when the surface contradicts it.
+
 A claim the skill evidence contradicts is an issue: type it by the Issue Classification of `{refinementRulesData}`. If `{refinementRulesPath}`, which `{refinementRulesData}` names, is no longer bound, read it from the `<!-- [RA-RUN] ... -->` block of the RA state file.
 
 ### 4. Incorporate VS Report (If Available)
@@ -93,13 +89,13 @@ uv run {preservationScript} verdicts --report "{vs_report_path}" --generated-at 
 
 - **0:** each `in_scope` row (both libraries in-scope skills, in report order) whose `raises` names a tier is an issue of that tier; one whose `raises` is null raises none. The token alone decides, never phrases in the rationale text. Record every `out_of_scope` row, with its `reason`, under the informational Out-of-Scope bucket instead of promoting it to an issue for this architecture.
 - **1** (`status: "stale"`): the report this run started from is gone ([VS] rewrote it during this run, or it cannot be read again), or the refinement rules no longer pass step 1's check: HALT (exit code 8, `halt_reason: "recovery-failed"`) at phase `issue-detection:vs-report`, naming the `detail` of each of its `problems`, with `"path"` set to `{vs_report_path}`.
-- **2** with a JSON (`error` names the file it could not read): write `{run_dir}/skill-terms.json` again from the saved inventory with the enumerate helper (`{enumerateStackSkillsHelper}`, resolved from `{enumerateStackSkillsProbeOrder}`), as Step 01 §2 did, then run the `verdicts` command again:
+- **2** with a JSON (`error` names the file it could not read): write `{run_dir}/skill-terms.json` again from the saved inventory with the enumerate helper (`{enumerateStackSkillsHelper}`, SKF's `skf-enumerate-stack-skills.py` helper under the module root), as Step 01 §2 did, then run the `verdicts` command again:
 
   ```bash
   uv run {enumerateStackSkillsHelper} terms --inventory "{run_dir}/skill-inventory.json" -o "{run_dir}/skill-terms.json"
   ```
 
-  If no candidate exists, `uv` cannot start it, or this command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `issue-detection:vs-report`, naming its first stderr line, or with no candidate: `skf-enumerate-stack-skills.py` is not installed. Re-install SKF (`npx bmad-module-skill-forge install`). **2 with no JSON:** a malformed call: fix it and run it again.
+  If the helper is missing, `uv` cannot start it, or this command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `issue-detection:vs-report`, naming its first stderr line, or with the helper missing: `skf-enumerate-stack-skills.py` is not installed. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run Refine Architecture. **2 with no JSON:** a malformed call: fix it and run it again.
 - **3**, or `uv` cannot start the script: HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `issue-detection:vs-report`, naming its `error` (the shared feasibility-report reader is not installed).
 
 **For each VS-sourced issue, include dual citations:**
@@ -114,7 +110,7 @@ For each detected issue, cite it in this format:
 **[ISSUE]**: {description}
 
 Architecture states: "{the claim's exact text from §2}" (Section: {section_name})
-Skill reality: {skill_name} exports: `{actual_api}` — {explanation of contradiction}
+Skill reality: {skill_name} exports: `{actual_api}`; {explanation of contradiction}
 {IF VS report}: VS verdict: {verdict} for {pair}: {VS rationale}
 
 Suggestion: {specific correction with API evidence}

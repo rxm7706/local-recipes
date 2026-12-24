@@ -1,25 +1,17 @@
 ---
 nextStepFile: 'merge.md'
-extractionPatternsData: 'skf-create-skill/references/extraction-patterns.md'
-extractionPatternsTracingData: 'skf-create-skill/references/extraction-patterns-tracing.md'
-tierDegradationRulesData: 'skf-create-skill/references/tier-degradation-rules.md'
-# `{buildChangeManifestHelper}`: §4's `records`. HALT if neither exists.
-buildChangeManifestProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-build-change-manifest.py'
-  - '{project-root}/src/shared/scripts/skf-build-change-manifest.py'
+extractionPatternsData: 'shared/references/extraction-patterns.md'
+extractionPatternsTracingData: 'shared/references/extraction-patterns-tracing.md'
+tierDegradationRulesData: 'shared/references/tier-degradation-rules.md'
+# `{buildChangeManifestHelper}`: §4's `records`. HALT if it is missing.
+buildChangeManifestHelper: '{project-root}/_bmad/skf/scripts/skf-build-change-manifest.py'
 # SKILL.md binds `{emitEnvelopeHelper}` and `{runStateHelper}` for every
-# stage; resolve them again when a binding was lost: first existing path wins.
+# stage; read them again from the frontmatter when a binding was lost.
 # The warnings go to the run log through the first, and the halt procedure
 # runs the second.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-runStateProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-update-run-state.py'
-  - '{project-root}/src/shared/scripts/skf-update-run-state.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+runStateHelper: '{project-root}/_bmad/skf/scripts/skf-update-run-state.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 3: Re-Extract Changed Exports
 
@@ -29,10 +21,10 @@ Perform tier-aware extraction on only the changed files identified in step 2, pr
 
 ## Rules
 
-- Focus only on extracting changed exports — do not merge or modify existing skill
+- Focus only on extracting changed exports; do not merge or modify existing skill
 - Only extract files in the change manifest: do not touch unchanged files
 - For each changed file, launch a subprocess (Pattern 2) that reads its exports at the lines step 2 recorded (§1b); if unavailable, extract sequentially
-- When a helper is not bound, it resolves to the first existing path in its probe order: `{emitEnvelopeHelper}` in `{emitEnvelopeProbeOrder}` and `{runStateHelper}` in `{runStateProbeOrder}`.
+- When a helper is not bound, read it again from this file's frontmatter: `{emitEnvelopeHelper}` and `{runStateHelper}`.
 
 ## Steps
 
@@ -47,7 +39,7 @@ uv run {runStateHelper} halt --run-dir "{run_dir}" \
 SKF_JSON
 ```
 
-Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, `--lock` and `--owner` when init.md §1b bound `{lock_owner}` (the read-only modes take no lock), and `--emit` in `{headless_mode}`. It removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, resolving to no path) takes `status: "blocked"`, `phase: "re-extract:<the helper's file name>"` and `reason: "<the helper's file name> is missing; re-install SKF"`.
+Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, `--lock` and `--owner` when init.md §1b bound `{lock_owner}` (the read-only modes take no lock), and `--emit` in `{headless_mode}`. It removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, which is missing) takes `status: "blocked"`, `phase: "re-extract:<the helper's file name>"` and `reason: "<the helper's file name> is missing; ask the bmad skill to run bmad setup skf from the project root"`.
 
 The halt leaves `{run_dir}` in place.
 
@@ -77,7 +69,7 @@ The halt leaves `{run_dir}` in place.
 **Forge tier (AST structural extraction):**
 
 - Step 2's Category B ran the recipe runner (`{extractPublicApiHelper}` `--mode full`, the recipes of the AST Extraction Protocol in `{extractionPatternsData}`) over every file to extract, `{run_dir}/extract-files.json`, and wrote `{run_dir}/extraction.json`: never run it again here. §4's helper takes each file's exports from its `exports[]`, each at the line of its name, never a decorator or `export` line above it: T1 (AST-verified structural truth) with `extraction_method: ast-grep` and the recipe's labels.
-- Read by eye only what the recipes leave out: an export a file defines in a form Known Limitation #11 in `{extractionPatternsData}` lists, a file `file_issues[]` names (not UTF-8, or code the parser could not read, where a recipe can miss an export), a name `entry_point_diff.extraction_gaps[]` lists, a map entry `{run_dir}/baseline-gaps.json` lists (a module, an alias that renames, `__version__` or another Python or Rust underscore name the runner never reports, which its file still declares), and each file step 2 told the user it read by eye. Step 2 already read those of the modified and added files into `{run_dir}/export-details.json` (its entries with an `export_type`), and §4's helper takes them from there. An export read by eye is T1-low with `extraction_method: source-read` and `ast_node_type: null`.
+- Read by eye only what the recipes leave out: an export a file defines in a form Known Limitation #11 in `{extractionPatternsData}` lists, a file `file_issues[]` names (not UTF-8, or code the parser could not read, where a recipe can miss an export), a name `entry_point_diff.extraction_gaps[]` lists, a map entry `{run_dir}/baseline-gaps.json` lists (a module, an alias that renames, `__version__` or another Python or Rust underscore name, or a class member such as `App.update`, none of which the runner reports, which its file still declares), and each file step 2 told the user it read by eye. Step 2 already read those of the modified and added files into `{run_dir}/export-details.json` (its entries with an `export_type`), and §4's helper takes them from there. An export read by eye is T1-low with `extraction_method: source-read` and `ast_node_type: null`.
 
 **Tier degradation handling (Forge/Forge+/Deep):** If step 2's runner could run no ast-grep, or left files unread (step 2 told the user which), follow `{tierDegradationRulesData}` for fallback strategy and user notification requirements. Silent degradation is forbidden: the user must always know which files were read by eye instead of matched, and why.
 
@@ -87,7 +79,7 @@ The halt leaves `{run_dir}` in place.
 - QMD provides: usage patterns, historical context, related documentation
 - Confidence: structural entries labeled by tool (T1 for an ast-grep match, T1-low for an export read by eye), T2 for semantic enrichment
 
-**Tool resolution:** `ast_bridge` → `{extractPublicApiHelper}` `--mode full` (step 2), which runs every recipe through the ast-grep CLI; `find_code` only as the fallback of Known Limitation #4, for a recipe that errors or finds nothing where a file clearly holds exports. `qmd_bridge` → QMD MCP tools (`mcp__plugin_qmd-plugin_qmd__search`, `vector_search`) or `qmd` CLI. See `knowledge/tool-resolution.md`.
+**Tool resolution:** `ast_bridge` → `{extractPublicApiHelper}` `--mode full` (step 2), which runs every recipe through the ast-grep CLI; `find_code` only as the fallback of Known Limitation #4, for a recipe that errors or finds nothing where a file clearly holds exports. `qmd_bridge` → the `query` tool of the qmd MCP server, or the `qmd` CLI (`qmd search`, `qmd vsearch`). See `knowledge/tool-resolution.md`.
 
 ### 2. Extract Changed Files
 
@@ -107,11 +99,11 @@ For each file `{run_dir}/extract-files.json` lists (step 2 wrote it: the MODIFIE
    ]}
    ```
 
-**For DELETED files:** No extraction needed — deletions handled in merge step.
+**For DELETED files:** No extraction needed; deletions handled in merge step.
 
 **For MOVED files:** Re-extract at new location to update file:line references.
 
-**Re-export tracing (Forge/Deep only):** After extracting changed files, check if any public exports from the package entry point (`__init__.py`, `index.ts`, `lib.rs`) are unresolved — particularly when a changed file is part of a module re-export chain. Follow the **Re-Export Tracing** protocol in `{extractionPatternsTracingData}` to trace unresolved symbols to their actual definition files.
+**Re-export tracing (Forge/Deep only):** After extracting changed files, check if any public exports from the package entry point (`__init__.py`, `index.ts`, `lib.rs`) are unresolved, particularly when a changed file is part of a module re-export chain. Follow the **Re-Export Tracing** protocol in `{extractionPatternsTracingData}` to trace unresolved symbols to their actual definition files.
 
 ### 3. Deep Tier QMD Enrichment (Conditional)
 
@@ -137,7 +129,7 @@ Continue without T2 enrichment: extraction still produces its structural results
 
 ### 4. Compile Extraction Results
 
-Resolve `{buildChangeManifestHelper}` ← first existing path in `{buildChangeManifestProbeOrder}` and, from `{project-root}`, run:
+Use `{buildChangeManifestHelper}` (SKF's `skf-build-change-manifest.py` helper under the module root) and, from `{project-root}`, run:
 
 ```bash
 uv run {buildChangeManifestHelper} records \
@@ -148,7 +140,7 @@ uv run {buildChangeManifestHelper} records \
     -o "{run_dir}/reextract-records.json"
 ```
 
-Pass `--extraction` and `--export-details` when step 2 wrote them, and `--patches` when §2 or §3 wrote a patch. It seeds each export's record from step 2's files (name, type, signature, location, labels, return type and `params` in the provenance map's typed form), merges the patches, writes `{run_dir}/reextract-records.json`, where merge and step 5's `apply` read it, and prints `files_extracted`, `exports_extracted` and `confidence_breakdown` (T1, T1-low, T2): never type a record or count one by hand. Under a `public-api` scope (the `scope.type` detect-changes.md §1 bound, which `{run_dir}/extraction.json` records) it marks each export `public: true` or `public: false` by the runner's public surface (its `entry_point_diff`, by the rule the "Records" section of the helper's docstring gives), and prints `marked_not_public`, the count of `public: false`: in a normal-mode update merge documents, and step 5's `apply` adds, no export marked `public: false` that the provenance map does not already hold (merge.md Priority 5). In degraded mode the mark is not used. Add each of its `warnings[]` to `warnings[]`. On exit 1 whose error names a patch file, rewrite that file once in the shape of §2's return contract and run `records` again. On a second exit 1, any other exit 1, no JSON, or no candidate resolves: HALT with status `blocked` (halt procedure: `phase: "re-extract:records"`, its stderr as `reason`).
+Pass `--extraction` and `--export-details` when step 2 wrote them, and `--patches` when §2 or §3 wrote a patch. It seeds each export's record from step 2's files (name, type, signature, location, labels, return type and `params` in the provenance map's typed form), merges the patches, writes `{run_dir}/reextract-records.json`, where merge and step 5's `apply` read it, and prints `files_extracted`, `exports_extracted` and `confidence_breakdown` (T1, T1-low, T2): never type a record or count one by hand. Under a `public-api` scope (the `scope.type` detect-changes.md §1 bound, which `{run_dir}/extraction.json` records) it marks each export `public: true` or `public: false` by the runner's public surface (its `entry_point_diff`, by the rule the "Records" section of the helper's docstring gives), and prints `marked_not_public`, the count of `public: false`: in a normal-mode update merge documents, and step 5's `apply` adds, no export marked `public: false` that the provenance map does not already hold (merge.md Priority 5). In degraded mode the mark is not used. Add each of its `warnings[]` to `warnings[]`. On exit 1 whose error names a patch file, rewrite that file once in the shape of §2's return contract and run `records` again. On a second exit 1, any other exit 1, no JSON, or the helper is missing: HALT with status `blocked` (halt procedure: `phase: "re-extract:records"`, its stderr as `reason`).
 
 ### 5. Display Extraction Summary and Auto-Proceed
 
@@ -156,7 +148,7 @@ Display one line from §4's results: "**Re-extracted** {exports} exports from {f
 
 ### 6. Route to Next Step
 
-This step auto-proceeds — no user choices. Once all changed files are extracted and results compiled, load and fully read the next file, then execute it, per the branch that applies:
+This step auto-proceeds: no user choices. Once all changed files are extracted and results compiled, load and fully read the next file, then execute it, per the branch that applies:
 
 - **`dry_run_mode == true`** → display "**Dry-run mode: skipping merge and write.** Loading report..." and load `references/report.md` (NOT `{nextStepFile}`); it emits status `dry-run` describing what merge+write would have done. Every route out of this step comes here, the docs-only one (§1) included, so no artifact is modified on disk by this run.
 - **Otherwise** → display "**Proceeding to merge...**" and load `{nextStepFile}` (merge.md) to begin the merge operation.

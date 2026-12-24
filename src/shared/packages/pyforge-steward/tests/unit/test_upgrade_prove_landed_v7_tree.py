@@ -130,6 +130,7 @@ def _estate(root: Path) -> Path:
         ],
     )
     install_tickets_script(repo, REPO_ROOT)
+    upgrade_gate.record_scripts_digests(repo)  # as the apply does once setup has laid them
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "a v7 estate the gate passes")
     return repo

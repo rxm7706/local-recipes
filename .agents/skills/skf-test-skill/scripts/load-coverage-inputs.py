@@ -57,10 +57,10 @@ reading files and writing one JSON object:
                            singular or plural and bare or wrapped in `**`
                            or `__`, Export, Symbol, Function, Class,
                            Interface, Type, Hook, Component, Helper,
-                           Constant, Enum, API or Query, or is parts split
-                           at `/`, each read the same way, whose first is
-                           one of those words and each other one of them
-                           or Props, Params or Parameters
+                           Constant, Enum, API, Query or Declaration, or is
+                           parts split at `/`, each read the same way, whose
+                           first is one of those words and each other one of
+                           them or Props, Params or Parameters
                            (`Component / Props`, `Function/Type`; #1004).
                            A Name, Method, Prop, Param, Import or Subpath
                            table gives none, and so does a `Prop / Type`
@@ -256,16 +256,18 @@ reading files and writing one JSON object:
             with the declared names verify-declared-numerator.py looks up
             (the `exports[]` names, else the provenance named exports); the
             entry names the map types `module` or `package` (`moduleNames`),
-            which the inventory has no kind for, so that helper and the
-            stack branch look them up in the skill's text alone; and,
-            for a stack, its composition surface: the distinct provenance
+            which the inventory may list only as a `constant`, or not at
+            all, so that helper and the stack branch look them up in the
+            skill's text alone; and, for a stack, its composition surface:
+            the distinct provenance
             named exports when the map has entries, else each library and
             each integration pair (`{a} + {b}`, as the stack's Library Pair
             Integrations heading writes it), as reconcile-coverage.py's
             stack branch takes them; and a reference app's pattern-surface
             count, `stats.pattern_surfaces_documented`
             (`patternSurfacesDocumented`, null when it is no count), which
-            reconcile-coverage.py render names in its `Denominator:` line.
+            reconcile-coverage.py render names in its `Denominator:` line
+            as the surfaces the clause's set, which it counts, is not.
 
   surface   the enumerated source surface, from every input given (their
             union):
@@ -407,7 +409,8 @@ the extraction's exports[] holds (under the name, or under the name an
 aliased record's defining file gives it, `local`, as the record lookup
 reads it; a re-export row declares nothing) in a file none of the name's
 records names and no scope.exclude glob matches, as {name, kind, file,
-line, signatureLine}, its file with forward slashes and no leading `./`,
+line, signatureLine}, with `cited` true when a --provenance entry of the
+name cites that file, its file with forward slashes and no leading `./`,
 its line and signature line taken as a record's are; sorted, each
 declaration once however its path is written, and [] with none; null
 with no extraction or with one the per-file scan replaces, which looks for
@@ -417,7 +420,12 @@ same-named function no entry point exports, as cognee's lightweight
 orchestrator a namespace exports. They are no records: they join no set,
 no count and no guard. score-signatures.py plan reads them, binding a
 documented form to one when the form's own citations name it and no other
-declaration of the name, and so does test-skill's Split-Body Sources
+declaration of the name, and offering one in a declaration file (`.d.ts`)
+that types a JavaScript record as a candidate beside it (a form citing a
+JavaScript declaration is bound with the declaration file beside it; one in
+a folder the source walk skips, such as `dist/`, only when it is `cited` or
+a form of the name cites it), and so does
+test-skill's Split-Body Sources
 (coverage-check-branches.md), which lets one declaration settle a
 split-body pair only on a list.
 
@@ -567,7 +575,28 @@ holds, so the per-file scan has to run instead. A run keeps its exports
 whatever its status; `extraction.readByEye` lists the files to read by eye,
 at any status: each file the runner could not parse or decode (a
 `syntax-errors` or `not-utf8` file issue) and, on an `incomplete` run, each
-file a failed call names. `extraction.unread` lists the files nobody can
+file a failed call names. `extraction.commonjs`, there only when the runner
+read the names from CommonJS modules (its `--commonjs`), lists its warnings:
+that reading runs no code, so it may lack a name. `extraction.otherNames`,
+beside it, gives each function or class that is all a module exports, and each
+module's `default`, by the name the surface counts, with the other names it
+goes by: the code that requires the module names it. `extraction.members` lists
+the names of that module as members of it (`micromatch.isMatch`), less each one
+its file shows on its instances too: a method or field of the class body, a
+name set on `this`, `X.prototype.<name> =` or a key of `X.prototype = {...}`.
+A member the instances inherit or get in any other way (`Object.assign`,
+`Object.defineProperty`, another name for the prototype, a quoted key) is not
+seen and counts. `extraction.classMembers` lists the ones the file does show
+there, and the static ones of the class body: none counts as an export, and one
+the skill documents as a method needs no gap. `extraction.sourceRoot`,
+`packages` and `unresolved` (each module or subpath the runner could not
+follow) are what reconcile-coverage.py needs to look for a documented name in
+the whole source tree.
+reconcile-coverage.py and score-signatures.py count another name
+as the name the source gives the value, and a documented `method` as the
+export only when `members` has it; read-command-surface.py select stops a
+run whose names, counted so, and the skill's disagree.
+`extraction.unread` lists the files nobody can
 read (a `missing` or `unreadable` file issue); a `no-recipes` file, such as
 a stylesheet, holds nothing to read and is in neither list.
 
@@ -621,6 +650,9 @@ import re
 import sys
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 DEFLATION_PCT = 25
 INFLATION_PCT = 25
 UMBRELLA_RATIO = 0.5
@@ -643,10 +675,13 @@ FLOOR_FORMS = ("table-row", "heading", "declaration")
 # The header words (lower case, singular or plural) of a table whose first column names exports: its first header
 # cell is one, or parts split at `/` whose first is one and each other one or a FLOOR_PROPS_HEADERS word, as
 # `Component / Props` is and `Prop / Type` and `Symbol / keyword` are not (_floor_table_header, #1004).
+# inventory-contract.md's definition of an export table lists the same words (a test holds the two lists together),
+# and adds two kinds of table a reader takes and the floor leaves out: Name beside a column that says what each
+# name is, and Command or Tool.
 FLOOR_TABLE_HEADERS = frozenset({
     "export", "exports", "symbol", "symbols", "function", "functions", "class", "classes", "interface", "interfaces",
     "type", "types", "hook", "hooks", "component", "components", "helper", "helpers", "constant", "constants",
-    "enum", "enums", "api", "apis", "query", "queries"})
+    "enum", "enums", "api", "apis", "query", "queries", "declaration", "declarations"})
 # The header words (as _header_label reads them, a partial label cut) of a floor table's column that writes the row's
 # signature (#888): its header is one, or has a part split at `/` that is one, as `Signature / Purpose` and
 # `Props / Signature` do (_signature_column, #1030); a header with any other text after the word, such as
@@ -742,8 +777,8 @@ CLAUSE_LADDERS = {
 }
 # --barrel: what the workflow read of the entry points, where surface cannot tell -> the extractor's status.
 BARREL_FLAG = {"barrel": "barrel", "empty": "empty-barrel", "none": "no-entry-point"}
-# The scope types the pattern-reference clause never applies to (a reference app's brief carries its own
-# pattern-surface denominator).
+# The scope types the pattern-reference clause never applies to (a reference app takes the clause its entry points
+# pick: no clause counts its pattern surfaces yet, and reconcile-coverage.py render says so on its Denominator line).
 NOT_PATTERN_REFERENCE = frozenset({"specific-modules", "component-library", "docs-only", "reference-app"})
 # The languages skf-extract-public-api.py's recipes read (its LANGUAGE_FAMILIES).
 RECIPE_LANGUAGES = frozenset({"python", "rust", "go", "golang", "typescript", "ts", "tsx", "javascript", "js",
@@ -770,7 +805,7 @@ class SchemaError(Exception):
 
 
 _SIBLINGS: dict[str, object] = {}
-SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "shared" / "scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts"
 
 
 def _sibling(filename: str, folder: Path | None = None):
@@ -1447,8 +1482,8 @@ def _library_name(lib) -> str | None:
     return None
 
 
-# The export_types a provenance map gives a module or a package, read case-insensitively: the inventory has no kind
-# for either (#1068), as skf-verify-provenance-completeness.py's NO_DEFINITION_EXPORT_TYPES finds no definition.
+# The export_types a provenance map gives a module or a package, read case-insensitively: the inventory may list
+# either only as a `constant`, or not at all (#1068), as skf-verify-provenance-completeness.py's NO_DEFINITION_EXPORT_TYPES finds no definition.
 MODULE_EXPORT_TYPES = ("module", "package")
 
 
@@ -1579,6 +1614,16 @@ def _provenance_kinds(records: list[dict], provenance: dict | None) -> None:
             (kind for e in entries
              if e.get("export_name") == record["name"] and _norm(e.get("source_file")) == file
              and (kind := PROVENANCE_KINDS.get(str(e.get("export_type")).strip().lower()))), None)
+
+
+def _provenance_cites(declarations: list[dict], provenance: dict | None) -> None:
+    """Mark `cited` each of `declarations` (other_declarations) whose file a provenance entry of its name gives (both
+    paths `_norm`ed); no other one changes."""
+    cited = {(e.get("export_name"), _norm(e["source_file"])) for e in _entries(provenance)
+             if isinstance(e.get("export_name"), str) and isinstance(e.get("source_file"), str)}
+    for declaration in declarations:
+        if (declaration["name"], declaration["file"]) in cited:
+            declaration["cited"] = True
 
 
 def _globs(value) -> list[str]:
@@ -1780,8 +1825,10 @@ UNREADABLE_ISSUES = frozenset({"missing", "unreadable"})
 
 def _extraction_summary(data: dict, language: str | None) -> dict:
     """The surface's `extraction` object: the runner's status and counts,
-    the files to read by eye, the files no one can read and the fallback
-    verdict."""
+    the files to read by eye, the files no one can read, the fallback
+    verdict and, when the runner read the names from CommonJS modules, its
+    warnings (`commonjs`), since such a reading may lack a name, and what a
+    search of the source tree for that name needs."""
     counts = data.get("counts") if isinstance(data.get("counts"), dict) else {}
     arms = data.get("arms") if isinstance(data.get("arms"), dict) else {}
     entry_points = data.get("entry_points") if isinstance(data.get("entry_points"), dict) else {}
@@ -1821,7 +1868,31 @@ def _extraction_summary(data: dict, language: str | None) -> dict:
         "readByEye": read_by_eye,
         "unread": unread,
         "fallback": {"needed": reason is not None, "reason": reason},
+        **({"commonjs": [w for w in data.get("warnings") or [] if isinstance(w, str)],
+            "otherNames": _other_names(data, entry_points),
+            **{key: sorted({m for e in entry_points.get("files") or [] if isinstance(e, dict)
+                            for m in e.get(listed) or []})
+               for key, listed in (("members", "members"), ("classMembers", "class_members"))},
+            "unresolved": sorted({str(u.get("subpath") or u.get("from")) for u in entry_points.get("unresolved") or []
+                                  if isinstance(u, dict)}),
+            "packages": sorted({str(e.get("package") or "") for e in entry_points.get("files") or []
+                                if isinstance(e, dict)}),
+            "sourceRoot": data.get("source_root")} if entry_points.get("commonjs") is True else {}),
     }
+
+
+def _other_names(data: dict, entry_points: dict) -> dict[str, list[str]]:
+    """{name: the other names it goes by} of each function or class that is all a CommonJS module exports, and of a
+    module's `default`. The code that requires the module names that value, so a skill may document it under any of
+    them, less one another export has."""
+    diff = data.get("entry_point_diff") if isinstance(data.get("entry_point_diff"), dict) else {}
+    public = [row for row in diff.get("public") or [] if isinstance(row, dict)]
+    rows, taken = [*public, *(diff.get("other_definitions") or [])], {row.get("name") for row in public}
+    files = [entry for entry in entry_points.get("files") or [] if isinstance(entry, dict)]
+    # a value declared out of the brief's scope has no row for its other names, only its entry point's `other_names`
+    return {name: sorted({row["local"] for row in rows if row.get("name") == name and row.get("local")}.union(
+                *(e.get("other_names") or [] for e in files if e.get("one_export") == name))
+                - taken) for name in sorted({entry.get("one_export") for entry in files} & taken)}
 
 
 NO_UMBRELLA = {"entries": [], "names": 0, "reexported": 0, "ratio": None, "umbrella": False}
@@ -2337,6 +2408,7 @@ def surface(args: argparse.Namespace) -> dict:
     # null (never looked for), not [] (none found), and the split-body Source settles no pair on it (#1026).
     others = (other_declarations(records, extracted["declarations"], extracted["aliases"], scope["exclude"])
               if extracted is not None and not extracted["extraction"]["fallback"]["needed"] else None)
+    _provenance_cites(others or [], provenance)
     # Each declaration of a name no entry point exports and no record names, such as a documented extra, in a file
     # classify-stale's lookup reads: the records the signature plan and score read for it, and no record, set or
     # count. Looked for exactly when the other declarations are, so null too when they are.

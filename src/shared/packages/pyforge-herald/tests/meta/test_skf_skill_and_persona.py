@@ -114,11 +114,11 @@ def assert_skill_forbids_freelance(text: str) -> None:
 def test_skf_compile_path_is_present():
     root = _repo_root()
     required = [
-        root / "_bmad" / "skf" / "skf-create-skill" / "SKILL.md",
+        root / "_bmad" / "skf" / "scripts" / "skf-preflight.py",
         root / ".agents" / "skills" / "skf-create-skill" / "SKILL.md",
-        root / ".agents" / "skills" / "shared" / "scripts" / "skf-extract-public-api.py",
-        root / ".agents" / "skills" / "shared" / "scripts" / "skf-validate-frontmatter.py",
-        root / ".agents" / "skills" / "shared" / "scripts" / "skf-validate-output.py",
+        root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-extract-public-api.py",
+        root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-validate-frontmatter.py",
+        root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-validate-output.py",
     ]
     missing = [str(p.relative_to(root)) for p in required if not p.is_file()]
     assert not missing, f"SKF compile path removed: {missing}"
@@ -336,7 +336,7 @@ def test_skf_validators_pass():
         [
             "uv",
             "run",
-            str(root / ".agents" / "skills" / "shared" / "scripts" / "skf-validate-frontmatter.py"),
+            str(root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-validate-frontmatter.py"),
             str(skill_md),
             "--skill-dir-name",
             SKILL_NAME,
@@ -353,7 +353,7 @@ def test_skf_validators_pass():
     out = subprocess.run(
         [
             sys.executable,
-            str(root / ".agents" / "skills" / "shared" / "scripts" / "skf-validate-output.py"),
+            str(root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-validate-output.py"),
             str(pkg),
             "--generated-by",
             "create-skill",
@@ -378,7 +378,7 @@ def test_context_files_not_hand_edited():
             subprocess.check_output(
                 [
                     sys.executable,
-                    str(root / ".agents" / "skills" / "shared" / "scripts" / "skf-rebuild-managed-sections.py"),
+                    str(root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-rebuild-managed-sections.py"),
                     str(root / name),
                     "check",
                 ],

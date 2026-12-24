@@ -48,6 +48,7 @@ from typing import Any
 
 import yaml
 from pyforge.core.flags import kill_switch_on
+from pyforge.core.roster import STATIONS as STATION_TOKENS
 
 # Story 114.2 (FTFLAG-CAP-7): the kill switch for CAP-6 (c), spelled literally.
 FRAME_UPSTREAM_CHECK_FLAG_KEY = "pyforge.steward.frame_upstream_check"
@@ -61,16 +62,6 @@ EXIT_OK, EXIT_FAIL, EXIT_COULD_NOT_RUN = 0, 1, 2
 EXIT_USAGE = 2
 COMPANY_IDENTIFIER = "pyforge/company"
 PUBLISHER = "pyforge"
-STATION_TOKENS: tuple[str, ...] = (
-    "herald",
-    "marshal",
-    "atlas",
-    "warden",
-    "mason",
-    "doctor",
-    "scribe",
-    "steward",
-)
 EXPECTED_COUNT = 1 + len(STATION_TOKENS)
 REQUIRED_FIELDS: tuple[str, ...] = (
     "type",

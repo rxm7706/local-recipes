@@ -1,18 +1,10 @@
 ---
 returnToStep: 'extract.md'
-extractionPatternsData: 'references/extraction-patterns.md'
-detectRegistryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-registry.py'
-  - '{project-root}/src/shared/scripts/skf-detect-registry.py'
-extractPublicApiProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-extract-public-api.py'
-  - '{project-root}/src/shared/scripts/skf-extract-public-api.py'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
+extractionPatternsData: 'shared/references/extraction-patterns.md'
+detectRegistryHelper: '{project-root}/_bmad/skf/scripts/skf-detect-registry.py'
+extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 3d: Component Library Extraction
 
@@ -40,7 +32,7 @@ Bind `{brief_file}` ← the brief file step 1 loaded: `{brief_path}`, `{forge_da
 mkdir -p "{project-root}/_bmad-output/.skf-run" && mktemp -d "{project-root}/_bmad-output/.skf-run/skf-create-skill-3d-XXXXXXXX"
 ```
 
-Resolve `{detectRegistryHelper}` from `{detectRegistryProbeOrder}`. It lists the files of the brief's scope under `{source_root}`, the tree extraction reads, and counts the demo files among them. From `{project-root}`, run it with one `--pattern` for each glob of the brief's `scope.demo_patterns` when it sets them:
+`{detectRegistryHelper}` is SKF's `skf-detect-registry.py` helper under the module root. It lists the files of the brief's scope under `{source_root}`, the tree extraction reads, and counts the demo files among them. From `{project-root}`, run it with one `--pattern` for each glob of the brief's `scope.demo_patterns` when it sets them:
 
 ```bash
 uv run {detectRegistryHelper} demo --source-root "{source_root}" --brief "{brief_file}" [--pattern "{glob}"] --files-to "{component_scan}/files.txt" --kept-to "{component_scan}/kept.txt"
@@ -65,7 +57,7 @@ Wait for user response (interactive only). When the user adjusts the patterns, r
 
 Bind `{scan_list}`, the filtered file list for the rest of this step: `{component_scan}/kept.txt` when files were excluded, else `{component_scan}/files.txt`.
 
-**If the command exits non-zero, or no `{detectRegistryHelper}` candidate resolves:** warn "Demo exclusion and registry detection are skipped: {its stderr, or 'skf-detect-registry.py is missing, so re-install SKF'}.", exclude nothing and bind `{scan_list}` to null. Phase 2 then takes a brief's `scope.registry_path` as the registry unscored, or goes on with no registry.
+**If the command exits non-zero, or `{detectRegistryHelper}` is missing:** warn "Demo exclusion and registry detection are skipped: {its stderr, or 'skf-detect-registry.py is missing, so ask the bmad skill to run `bmad setup skf` from the project root'}.", exclude nothing and bind `{scan_list}` to null. Phase 2 then takes a brief's `scope.registry_path` as the registry unscored, or goes on with no registry.
 
 ### Phase 2: Registry Detection
 
@@ -96,7 +88,7 @@ Wait for user response (interactive only). On `Y`, the registry is `selected`: s
 
 "**No component registry detected.** Component-library extraction works best with a registry file. Options:
 - **[P]** Provide the registry file path
-- **[S]** Skip registry — proceed with standard props-first extraction only"
+- **[S]** Skip registry: proceed with standard props-first extraction only"
 
 **GATE [default: S]**: if `{headless_mode}` is true: auto-select [S] Skip (props-first extraction without registry), log "headless: no registry detected, auto-skip to props-first extraction (no usable path in brief.scope.registry_path)", and record it per the Workflow Rules: stage `{"step": "component-extraction", "gate": "provide-or-skip-registry", "decision": "S", "rationale": "headless mode: no human to provide registry path"}` as `{run_dir}/decision.json` and run `uv run {emitEnvelopeHelper} record --workflow skf-create-skill --run-dir "{run_dir}" --decision < "{run_dir}/decision.json"`.
 
@@ -106,7 +98,7 @@ Wait for user response (interactive only). On [P], run the `--path` command abov
 
 Write back only what a user answered at a gate above, never a headless auto-decision, so that a second run of the same brief asks neither question: `demo_answer`, which the brief never set, and `registry_answer`, which fills an unset `scope.registry_path` or replaces one Phase 2 could not read (`registry_path_unreadable`). **Skip this phase when neither `demo_answer` nor `registry_answer` is set.**
 
-Resolve `{writeSkillBriefHelper}` from `{writeSkillBriefProbeOrder}` and, from `{project-root}`, pipe it each answer that is set (leave out the key of one that is not), with its amendment entries: one per glob of `demo_answer` (`action: "demo-excluded"`, `evidence`: "{files} files" from the glob's `patterns[]` entry) and one for `registry_answer` (`action: "registry-confirmed"`, `evidence`: `registry_evidence`). Every entry takes `category: "demo-and-registry"`, today's ISO `date`, `workflow: "skf-create-skill"` and a `reason`: the user's own, else "user confirmed the demo exclusion at create-skill step 3d", "user adjusted the demo patterns at create-skill step 3d", "user confirmed the detected registry at create-skill step 3d", "user gave the registry path at create-skill step 3d" or, when `registry_path_unreadable` is true, "user replaced the unreadable registry path at create-skill step 3d":
+Use `{writeSkillBriefHelper}` (SKF's `skf-write-skill-brief.py` helper under the module root) and, from `{project-root}`, pipe it each answer that is set (leave out the key of one that is not), with its amendment entries: one per glob of `demo_answer` (`action: "demo-excluded"`, `evidence`: "{files} files" from the glob's `patterns[]` entry) and one for `registry_answer` (`action: "registry-confirmed"`, `evidence`: `registry_evidence`). Every entry takes `category: "demo-and-registry"`, today's ISO `date`, `workflow: "skf-create-skill"` and a `reason`: the user's own, else "user confirmed the demo exclusion at create-skill step 3d", "user adjusted the demo patterns at create-skill step 3d", "user confirmed the detected registry at create-skill step 3d", "user gave the registry path at create-skill step 3d" or, when `registry_path_unreadable` is true, "user replaced the unreadable registry path at create-skill step 3d":
 
 ```bash
 uv run {writeSkillBriefHelper} amend --target "{brief_file}" <<'SKF_BRIEF_ANSWERS'
@@ -114,7 +106,7 @@ uv run {writeSkillBriefHelper} amend --target "{brief_file}" <<'SKF_BRIEF_ANSWER
 SKF_BRIEF_ANSWERS
 ```
 
-It reads the brief again (step 3 §2b may have amended it since step 1 loaded it), sets the fields, appends the entries, keeps the previous brief as `{brief_file}.bak` and writes the new one atomically. On exit 0, display: "**Recorded in the brief:** {`scope.demo_patterns` and/or `scope.registry_path`}, with a `demo-and-registry` amendment for each." When it exits non-zero, or no candidate resolves, warn "The step 3d answers were not saved to the brief ({its stderr}): the next run asks again." and continue.
+It reads the brief again (step 3 §2b may have amended it since step 1 loaded it), sets the fields, appends the entries, keeps the previous brief as `{brief_file}.bak` and writes the new one atomically. On exit 0, display: "**Recorded in the brief:** {`scope.demo_patterns` and/or `scope.registry_path`}, with a `demo-and-registry` amendment for each." When it exits non-zero, or the helper is missing, warn "The step 3d answers were not saved to the brief ({its stderr}): the next run asks again." and continue.
 
 ### Phase 3: Parse Registry
 
@@ -126,7 +118,7 @@ uv run {detectRegistryHelper} registry --source-root "{source_root}" --path "{re
 
 Its selected candidate lists `entries[]`, one per object literal of the registry's array, each with its `line`, its `keys` and the `id`, `name`, `component`, `category`, `tags` and `description` it has. Phase 4's Step 4 call maps each entry, keyed by its `id` (else `name`, else `component`), to one `component_catalog[]` entry: its `name`, `description`, `category` and `tags`, the variants that hold its components (`available_in`) and their files (`code_paths`), and its citation, `[SRC:{registry_file}:L{line}]`, with the entry's `line`.
 
-When the command exits non-zero, no candidate resolves, or its selected candidate lists no `entries` (the file holds no array of object literals, such as an object map), warn "The registry was not parsed: {its stderr, or 'skf-detect-registry.py is missing, so re-install SKF', or '{registry_file} holds no array of entries'}." and go on with no registry: Step 4's call reads the registry through the same script and exits 2 on one with no `entries`.
+When the command exits non-zero, the helper is missing, or its selected candidate lists no `entries` (the file holds no array of object literals, such as an object map), warn "The registry was not parsed: {its stderr, or 'skf-detect-registry.py is missing, so ask the bmad skill to run `bmad setup skf` from the project root', or '{registry_file} holds no array of entries'}." and go on with no registry: Step 4's call reads the registry through the same script and exits 2 on one with no `entries`.
 
 **If no registry:** proceed to Phase 4. The catalog stays empty.
 
@@ -134,7 +126,7 @@ When the command exits non-zero, no candidate resolves, or its selected candidat
 
 Extract props interfaces as the primary API contracts, then link to components.
 
-At Quick tier no recipe runs: read the shapes the steps below name from source, as T1-low. At Forge, Forge+ and Deep tiers, run the component-library recipes over `{scan_list}` in one call. Resolve `{extractPublicApiHelper}` from `{extractPublicApiProbeOrder}`; it writes `{extraction_json}`, which step 3 §2a bound beside the staging folder: step 3 §5's `init` seeds the inventory from it, so it sits outside the scratch folder Phase 6 removes. From `{project-root}`, create its folder (the runner creates none), remove the JSON an earlier run left there and run the runner with `{tier}` the forge tier (when `{scan_list}` is null, pass `--brief "{brief_file}"` in place of `--files-from "{scan_list}"`: the runner then lists the brief's files itself):
+At Quick tier no recipe runs: read the shapes the steps below name from source, as T1-low. At Forge, Forge+ and Deep tiers, run the component-library recipes over `{scan_list}` in one call. `{extractPublicApiHelper}` is SKF's `skf-extract-public-api.py` helper under the module root; it writes `{extraction_json}`, which step 3 §2a bound beside the staging folder: step 3 §5's `init` seeds the inventory from it, so it sits outside the scratch folder Phase 6 removes. From `{project-root}`, create its folder (the runner creates none), remove the JSON an earlier run left there and run the runner with `{tier}` the forge tier (when `{scan_list}` is null, pass `--brief "{brief_file}"` in place of `--files-from "{scan_list}"`: the runner then lists the brief's files itself):
 
 ```bash
 mkdir -p "{project-root}/_bmad-output/.skf-stage"
@@ -144,7 +136,7 @@ uv run {extractPublicApiHelper} --mode full --source-root "{source_root}" --file
 
 Act on the JSON's `status`, never on the exit code. **On `incomplete`**, remove the JSON and run the command once more, then act on the second run's JSON. **On `ok` or `incomplete`**, each of the `exports[]` in `{extraction_json}` is T1: it carries its `citation` (`[AST:{file}:L{line}]`), `ast_recipe`, `ast_node_type`, `export_type`, `confidence` and `extraction_method`, and Step 4's call sorts the exports by `ast_recipe`, and an export read by eye, which has none, by its `export_type` and name (a `*Props` interface read by eye is a Props contract). Read by eye, as T1-low, each file its `file_issues` lists as `syntax-errors` or `not-utf8`, where a recipe can miss an export, and, when the run is still incomplete, each file an `errors[]` item lists in `unread` (a failed call can keep some of a file's exports and lose the rest). A `no-recipes` issue is a file no recipe reads, such as a stylesheet: there is nothing to extract from it. A `missing` or `unreadable` issue is a listed file the runner could not read: record it for the evidence report as not extracted. Step 3 §5's `init` records the runner's warnings, and Gate 2 shows them: the head-cap warning when `truncated` is true (a recipe, which `recipes[]` marks, found more matches than the head cap keeps), and each `errors[]` item of an `incomplete` run (an ast-grep run failed or timed out, so its files were read by eye).
 
-**On `no-ast-grep`, or with no JSON at `{extraction_json}`** (an input error, or no candidate resolves): load `{extractionPatternsData}`, which holds every recipe the steps below name and the forms each does not cover (Known Limitation #11), and run each of them as its AST Extraction Protocol says: its **When the Runner Cannot Run** loads the recipes' notes, the languages each runs in among them. When that section warns that the runner failed (no JSON, and a stderr line that holds `error:`), send the warning with step 3 §5's `add --field warnings`, so Gate 2 and the evidence report show it.
+**On `no-ast-grep`, or with no JSON at `{extraction_json}`** (an input error, or the helper is missing): load `{extractionPatternsData}`, which holds every recipe the steps below name and the forms each does not cover (Known Limitation #11), and run each of them as its AST Extraction Protocol says: its **When the Runner Cannot Run** loads the recipes' notes, the languages each runs in among them. When that section warns that the runner failed (no JSON, and a stderr line that holds `error:`), send the warning with step 3 §5's `add --field warnings`, so Gate 2 and the evidence report show it.
 
 **Step 1 (extract Props interfaces):**
 
@@ -176,7 +168,7 @@ uv run {detectRegistryHelper} components [--extraction "{extraction_json}"] [--e
 
 It sorts the exports into `props_contracts`, `components`, `shared_types` and `shared_exports`, links each Props contract to its component in `links` (its `link_method` is `naming-convention`, `co-location`, `generic-param` or `none`), maps the registry to `component_catalog` and `catalog_by_category`, and counts: `uv run {detectRegistryHelper} --help` gives the rules. It writes `component_catalog` and `component_stats` to `{components_json}`, which step 3 §5's `set` reads. Show its `warnings`. With a registry, display: "**Parsed component catalog: {N} components across {M} categories.**" ({N} the `component_catalog` entries, {M} the `catalog_by_category` rows whose `category` is not null). When it lists `unmatched_entries` (the registry entries no component joined, by name or by file name), warn "No component was found for {each of them}: their `available_in`, `code_paths` and `props` stay empty." When an entry's `category` is null, name one from the folders of its `code_paths` (from its `name` and `description` when it has none), write each as `{"<id>": "<category>"}` to `{component_scan}/categories.json`, and run the command once more with `--categories`; when that run exits non-zero, fix `categories.json` as its stderr says and run it again.
 
-**If no `{detectRegistryHelper}` candidate resolves, or the command exits non-zero:** warn "Components were not sorted or counted: {its stderr, or 'skf-detect-registry.py is missing, so re-install SKF'}.", send the warning with step 3 §5's `add --field warnings`, and go on with no `{components_json}`: never sort, link or count by hand.
+**If `{detectRegistryHelper}` is missing, or the command exits non-zero:** warn "Components were not sorted or counted: {its stderr, or 'skf-detect-registry.py is missing, so ask the bmad skill to run `bmad setup skf` from the project root'}.", send the warning with step 3 §5's `add --field warnings`, and go on with no `{components_json}`: never sort, link or count by hand.
 
 ### Phase 5: Variant Consolidation
 
@@ -190,7 +182,7 @@ Display: "**Variant consolidation: {components_unique} unique components across 
 
 Step 3 §5 takes the runner's exports from `{extraction_json}` as it wrote them. Prepare what it sends on top: an entry below for each export read by eye (Quick tier, a `file_issues` file, a file an `errors[]` item lists in `unread`, or the runner's fallback), the list Step 4 writes to `{read_by_eye_json}`, and each Props interface's fields as its `params`:
 
-**Per-export entry (for Props interfaces — primary API):**
+**Per-export entry (for Props interfaces, primary API):**
 
 - Interface name (e.g., `NativeLiquidButtonProps`)
 - Full interface with all fields and types

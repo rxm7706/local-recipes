@@ -3,13 +3,9 @@ nextStepFile: 'report.md'
 classifyStepFile: 'severity-classify.md'
 outputFile: '{forge_version}/drift-report-{timestamp}.md'
 auditDataFolder: '{forge_version}/.skf-audit/{timestamp}'
-compareDocHashesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-docs.py'
-  - '{project-root}/src/shared/scripts/skf-detect-docs.py'
+compareDocHashesHelper: '{project-root}/_bmad/skf/scripts/skf-detect-docs.py'
 renderDriftTablesScript: 'scripts/render-drift-tables.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5a: Documentation Drift
 
@@ -41,7 +37,7 @@ Check the skill metadata loaded at init (step 1 §3, Load Skill Artifacts) for a
 ```markdown
 ## Documentation Drift
 
-No doc_sources recorded: skip doc drift check. This skill was compiled before doc tracking was available. Recompile with the current CS pipeline to enable doc drift detection.
+Doc drift check skipped: this skill's `metadata.json` records no `doc_sources`, so there is no document hash to compare. `[CS] Create Skill` records them; `[US] Update Skill` does not add them to a skill built from source.
 ```
 
 **If `doc_sources` is an empty array:** do the same with this section:
@@ -56,7 +52,7 @@ No documentation sources tracked. The `doc_sources` array is empty: no drift che
 
 ### 2. Fetch and Hash Each Tracked Doc
 
-Run the script rather than fetching yourself: the stored hashes are `sha256:{hexdigest}` of each document's raw response bytes, which the model cannot compute. Resolve `{compareDocHashesHelper}` ← first existing path in `{compareDocHashesProbeOrder}` (SKILL.md On Activation checked that one exists) and, from `{project-root}`, save the comparison in the stage data folder:
+Run the script rather than fetching yourself: the stored hashes are `sha256:{hexdigest}` of each document's raw response bytes, which the model cannot compute. Use `{compareDocHashesHelper}` (SKF's `skf-detect-docs.py` helper under the module root) (SKILL.md On Activation checked that one exists) and, from `{project-root}`, save the comparison in the stage data folder:
 
 ```bash
 mkdir -p "{auditDataFolder}"

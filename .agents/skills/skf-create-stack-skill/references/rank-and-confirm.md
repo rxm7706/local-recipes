@@ -1,18 +1,12 @@
 ---
 nextStepFile: 'parallel-extract.md'
 composeNextStepFile: 'compose-extract.md'
-countImportsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-count-imports.py'
-  - '{project-root}/src/shared/scripts/skf-count-imports.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+countImportsHelper: '{project-root}/_bmad/skf/scripts/skf-count-imports.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 importCountsFile: '{run_dir}/import-counts.json'
 runFile: '{run_dir}/run.json'
 scopeFile: '{run_dir}/scope.json'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 3: Rank and Confirm Scope
 
@@ -22,7 +16,7 @@ Count the files under `{scan_root}` that import each dependency, rank by usage, 
 
 ## Rules
 
-- Focus on counting imports, ranking, and getting user confirmation — do not extract documentation (Step 04)
+- Focus on counting imports, ranking, and getting user confirmation; do not extract documentation (Step 04)
 - Take every count and the recommended scope from `skf-count-imports.py`; never count imports or work out the scope by hand
 
 ## MANDATORY SEQUENCE
@@ -33,15 +27,15 @@ Count the files under `{scan_root}` that import each dependency, rank by usage, 
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
-**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, resolving `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound.
+**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, reading `{emitEnvelopeHelper}` from the frontmatter if it is not bound.
 
 ### 1. Count Import Frequency
 
 **If `compose_mode` is true:** `references/compose-scope.md` set `confirmed_dependencies` and showed the skills table. Skip to [Confirm the Scope](#3-confirm-the-scope).
 
-Count, for each dependency, the files under `{scan_root}` that import it, with the shared helper that holds the counting rules (its `--help` states them). **Resolve `{countImportsHelper}`** from `{countImportsProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `rank-and-confirm:count`) with "**Cannot proceed.** `skf-count-imports.py` is missing, so no import can be counted. Re-install SKF, then re-run."
+Count, for each dependency, the files under `{scan_root}` that import it, with the shared helper that holds the counting rules (its `--help` states them). `{countImportsHelper}` is SKF's `skf-count-imports.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `rank-and-confirm:count`) with "**Cannot proceed.** `skf-count-imports.py` is missing, so no import can be counted. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 ```bash
 uv run {countImportsHelper} count {scan_root} --deps - --relative-to {project_root} > "{importCountsFile}"

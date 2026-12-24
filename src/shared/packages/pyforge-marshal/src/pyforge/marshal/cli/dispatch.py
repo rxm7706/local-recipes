@@ -339,7 +339,7 @@ def _land_only_verification_writer_id() -> str:
 
 
 _CAP4_VERIFICATION_EVAL_FAILED = "MRS-DISP-062"
-_LAND_ONLY_SPEC_GATE_REFUSED = "MRS-DISP-063"
+# The land-only gate's two codes, MRS-DISP-063 and MRS-DISP-074, are its verdict's `refusal_code` (Story 142.1).
 
 # Epic 110 (FTFLAG-CAP-7): the behaviour-shaped kill switches this module reads, spelled
 # literally so the gate's orphan check and the retirement walk can find them.
@@ -508,7 +508,7 @@ def _journal_land_only_spec_refused(
         payload={
             "story_key": story_key,
             "worktree_path": str(worktree),
-            "code": _LAND_ONLY_SPEC_GATE_REFUSED,
+            "code": gate.refusal_code,
             "status": gate.spec_status,
             "failed_heading": gate.failed_heading,
             "worktree_head_sha": head_sha,
@@ -524,7 +524,7 @@ def _journal_land_only_spec_refused(
         intent_id=intent_entry.id,
         payload={
             "story_key": story_key,
-            "code": _LAND_ONLY_SPEC_GATE_REFUSED,
+            "code": gate.refusal_code,
             "status": gate.spec_status,
             "failed_heading": gate.failed_heading,
             "worktree_head_sha": head_sha,
@@ -3694,7 +3694,7 @@ def dispatch_once(
                 )
             findings.append(
                 Finding(
-                    code=_LAND_ONLY_SPEC_GATE_REFUSED,
+                    code=land_only_gate.refusal_code,
                     severity=Severity.ERROR,
                     message=land_only_spec_refusal_message(story_key=feed_key, verdict=land_only_gate),
                 )

@@ -5,24 +5,14 @@ refinementRulesData: '{refinementRulesPath}'
 dismissedFile: '{outputFolderPath}/.ra-dismissed-{arch_project_name}.json'
 # The draft compile.md builds, which a stopped step 5 review leaves behind (§1a).
 draftFile: '{forge_data_folder}/.skf-ra-draft-{project_name}.md'
-# Each probe order resolves to its first existing path.
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
-validateFeasibilityReportProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-feasibility-report.py'
-  - '{project-root}/src/shared/scripts/skf-validate-feasibility-report.py'
+# Each `*Helper` below is SKF's script of that name under the module root.
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
+validateFeasibilityReportHelper: '{project-root}/_bmad/skf/scripts/skf-validate-feasibility-report.py'
 # §1b hashes the architecture document with it, and §1a compares that hash with a stopped run's.
-hashContentProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-hash-content.py'
-  - '{project-root}/src/shared/scripts/skf-hash-content.py'
+hashContentHelper: '{project-root}/_bmad/skf/scripts/skf-hash-content.py'
 preservationScript: 'scripts/skf-check-preservation.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Initialize Refinement
 
@@ -32,17 +22,17 @@ Load the architecture document (required), scan the skills folder to build a ski
 
 ## Rules
 
-- Focus only on loading inputs, scanning skills, and validating prerequisites — do not perform analysis
+- Focus only on loading inputs, scanning skills, and validating prerequisites; do not perform analysis
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, adding `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-refine-architecture --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 **Recording a decision or a warning.** A gate below that picks its default for a headless run records that decision in the run sink the moment it decides: stage the decision it shows as `{run_dir}/decision.json`, then run the first command. A warning goes in with the second:
 
@@ -55,7 +45,7 @@ uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning '<the warning
 
 These run before the first prompt, in this order, so an empty path halts as missing config (exit 3), not as a write failure. Until the run folder exists, a headless halt here passes its payload on stdin with the `emit-halt` block SKILL.md On Activation §5 shows, not through `{run_dir}/halt.json`.
 
-**Config-completeness (exit 3).** If `{outputFolderPath}` is empty: HALT (exit code 3, `halt_reason: "output-folder-unconfigured"`) at phase `on-activation:config`: "Set `output_folder` in config.yaml, then re-run [RA]." If `{forge_data_folder}` is empty: HALT (exit code 3, `halt_reason: "forge-folder-unconfigured"`) at phase `on-activation:config`: "Set `forge_data_folder` in config.yaml, then re-run [RA]."
+**Config-completeness (exit 3).** If `{outputFolderPath}` is empty: HALT (exit code 3, `halt_reason: "output-folder-unconfigured"`) at phase `on-activation:config`: "Set `output_folder` under `[core]` in `{project-root}/_bmad/custom/config.toml`, then re-run [RA]." If `{forge_data_folder}` is empty: HALT (exit code 3, `halt_reason: "forge-folder-unconfigured"`) at phase `on-activation:config`: "Set `forge_data_folder` under `[modules.skf]` in `{project-root}/_bmad/custom/config.toml`, then re-run [RA]."
 
 **Write probe (exit 4).** Check that both paths are writable before any prompt:
 
@@ -72,10 +62,10 @@ On any non-zero exit: HALT (exit code 4, `halt_reason: "write-failed"`) at phase
 **Run folder (exit 4).**
 
 ```bash
-mkdir -p "{project-root}/_bmad-output/.skf-run" && mkdir "{run_dir}"
+uv run {emitEnvelopeHelper} claim-run --run-root "{project-root}/_bmad-output/.skf-run" --prefix skf-refine-architecture- --stamp "{timestamp}"
 ```
 
-If the command fails, HALT (exit code 4, `halt_reason: "write-failed"`) at phase `on-activation:run-folder`: "Cannot create the run folder `{run_dir}`: {the first stderr line}." Once it exists and `{customization_resolver_unavailable}` is set, record the reason in the run sink: write `customization_resolver_unavailable: {customization_resolver_unavailable}` to `{run_dir}/resolver-warning.txt` with a file write, never `echo`, then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/resolver-warning.txt")"`.
+It makes the folder with one `mkdir`, so two runs that start in the same second never share it: when another run already holds `skf-refine-architecture-{timestamp}`, it takes the next second's free name. Bind `{timestamp}` ← its `timestamp` and `{run_dir}` ← its `run_dir`, which the state file (§3c) then records. If the command fails, HALT (exit code 4, `halt_reason: "write-failed"`) at phase `on-activation:run-folder`: "Cannot create the run folder `{run_dir}`: {the `message` of its JSON error, else its first stderr line}." Once it exists and `{customization_resolver_unavailable}` is set, record the reason in the run sink: write `customization_resolver_unavailable: {customization_resolver_unavailable}` to `{run_dir}/resolver-warning.txt` with a file write, never `echo`, then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/resolver-warning.txt")"`.
 
 Every halting pre-flight check has now passed: run each entry in `workflow.activation_steps_append` in order, then go on to §1.
 
@@ -85,7 +75,7 @@ Every halting pre-flight check has now passed: run each entry in `workflow.activ
 
 **Refine without a report.** `--vs-report-path none` answers the report question as typing `none` at the prompt does, in every mode: skip the probe and the path mode below, use no report, and say "VS report skipped (--vs-report-path none)." (in headless, log it).
 
-**Find the [VS] report first.** Unless `--vs-report-path none` was passed, resolve `{validateFeasibilityReportHelper}` from `{validateFeasibilityReportProbeOrder}`; first existing path wins. If no candidate exists, or `uv` cannot start it, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:feasibility-validator`: "Refine Architecture cannot read a [VS] report: `skf-validate-feasibility-report.py` is not installed. Re-install SKF (`npx bmad-module-skill-forge install`), or refine without a report with `--vs-report-path none`."
+**Find the [VS] report first.** Unless `--vs-report-path none` was passed, use `{validateFeasibilityReportHelper}` (SKF's `skf-validate-feasibility-report.py` helper under the module root). If it is missing, or `uv` cannot start it, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:feasibility-validator`: "Refine Architecture cannot read a [VS] report: `skf-validate-feasibility-report.py` is not installed. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run Refine Architecture, or refine without a report with `--vs-report-path none`."
 
 Unless `--vs-report-path` was passed, run the probe (the first command) before asking anything: it reads the `-latest` report [VS] wrote for `{project_name}`, whose file name the helper builds. A path from `--vs-report-path`, or one typed at the prompt, goes through the path mode (the second), which checks and reads that file exactly as `--locate` does and prints the same JSON:
 
@@ -142,7 +132,7 @@ A step 5 review that stopped before its [C] or [X] (the session ended or lost it
 - its `architecture_doc` names the same file as `{architecture_doc}`;
 - the folder its `run_dir` names holds `insertion-plan.json` and `apply.json`, which `apply` writes only once it has built a draft;
 - `{draftFile}` exists: step 5's [X] deletes the draft and its [C] moves it into place, so a review that ended either way leaves none, while a [C] whose `promote` halted keeps it for the resumed review to approve again;
-- the document is as that run read it: resolve `{hashContentHelper}` from `{hashContentProbeOrder}` (first existing path wins) and run §1b's call, `uv run {hashContentHelper} hash "{architecture_doc}"`, which must print a `content_hash` that is not empty and equals the block's `architecture_doc_hash`. The kept plan's anchors and findings come from that run's copy of the document, so applied to an edited one it would insert findings about text the document no longer holds.
+- the document is as that run read it: use `{hashContentHelper}` (SKF's `skf-hash-content.py` helper under the module root) and run §1b's call, `uv run {hashContentHelper} hash "{architecture_doc}"`, which must print a `content_hash` that is not empty and equals the block's `architecture_doc_hash`. The kept plan's anchors and findings come from that run's copy of the document, so applied to an edited one it would insert findings about text the document no longer holds.
 
 Otherwise say nothing and go on to §1b. The one exception: when the first four hold and only the last does not (the hashes differ, or either is empty), say "A review of this document stopped before it finished, but the document changed after that run read it, or cannot be compared with it, so this run starts over." and go on to §1b.
 
@@ -177,17 +167,17 @@ Bind `{analysis_doc}` ← `{run_dir}/analysis-doc.md`, the document with any ear
 
 **Findings an earlier review dropped.** When `{previous_pass}` is true and `{dismissedFile}` exists, read it as `{dismissed_findings}`: the list of `{kind, skills, anchor, title, capability}` records Step 05 writes when its review drops a finding, which Steps 02 to 04 match as `references/finding-storage.md` says. Otherwise `{dismissed_findings}` is empty. A file that is not such a JSON list leaves it empty too: say "The record of findings dropped at an earlier review cannot be read ({reason}): they may come back in this run." (in headless, log it).
 
-**Hash the document.** Resolve `{hashContentHelper}` from `{hashContentProbeOrder}` (first existing path wins) unless §1a did, and run:
+**Hash the document.** Use `{hashContentHelper}` (SKF's `skf-hash-content.py` helper under the module root) unless §1a did, and run:
 
 ```bash
 uv run {hashContentHelper} hash "{architecture_doc}"
 ```
 
-Bind `{architecture_doc_hash}` ← the `content_hash` it prints: §3c records it, so a later run's §1a resumes this run's review only while the document is as this run read it. When no candidate exists, or the call exits non-zero or prints no `content_hash`, bind it empty and go on: this run's review then cannot be resumed.
+Bind `{architecture_doc_hash}` ← the `content_hash` it prints: §3c records it, so a later run's §1a resumes this run's review only while the document is as this run read it. When the helper is missing, or the call exits non-zero or prints no `content_hash`, bind it empty and go on: this run's review then cannot be resumed.
 
 ### 2. Scan Skills Folder
 
-**Resolve `{enumerateStackSkillsHelper}`** from `{enumerateStackSkillsProbeOrder}`; first existing path wins. If no candidate exists, `uv` cannot start it, or the command below exits non-zero (a `{skills_output_folder}` that does not exist, say), HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`: "Refine Architecture cannot list the skills: {its first stderr line, or with no candidate: `skf-enumerate-stack-skills.py` is not installed. Re-install SKF (`npx bmad-module-skill-forge install`).}" No step walks `{skills_output_folder}` by hand.
+`{enumerateStackSkillsHelper}` is SKF's `skf-enumerate-stack-skills.py` helper under the module root. If it is missing, `uv` cannot start it, or the command below exits non-zero (a `{skills_output_folder}` that does not exist, say), HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`: "Refine Architecture cannot list the skills: {its first stderr line, or with the helper missing: `skf-enumerate-stack-skills.py` is not installed. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run Refine Architecture.}" No step walks `{skills_output_folder}` by hand.
 
 ```bash
 uv run {enumerateStackSkillsHelper} enumerate "{skills_output_folder}" --reliability > "{run_dir}/skill-inventory.json"
@@ -201,7 +191,7 @@ The helper reads only the skills SKF generated. Each `skills[]` entry has `name`
 uv run {enumerateStackSkillsHelper} terms --inventory "{run_dir}/skill-inventory.json" -o "{run_dir}/skill-terms.json"
 ```
 
-`{run_dir}/skill-terms.json` holds one `{"name", "aliases"}` per skill, its aliases the entry's `source_repo_basename` and `source_root_basename` that are not null (the repository and folder the skill was built from, so a skill named `oms-cognee` is matched where the document says "Cognee"); the helper's module docstring gives the contract. If `uv` cannot start it or it exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`: "Refine Architecture cannot write the skill terms: {its first stderr line}." No step builds the terms by hand.
+`{run_dir}/skill-terms.json` holds one `{"name", "aliases"}` per skill, its aliases the entry's `source_repo_basename` and `source_root_basename` that are not null (the repository and folder the skill was built from, so a skill named `oms-cognee` is matched where the document says "Cognee") and its name without a `-cli` suffix (`gh` for `gh-cli`), less the generic repository and folder names a document writes as plain words (`cli` from the repository `cli/cli`, `core`, `docs`), a website host, another skill's name and a `-cli` stem another skill holds as its repository or folder alias; the helper's module docstring gives the contract. If `uv` cannot start it or it exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `init:inventory`: "Refine Architecture cannot write the skill terms: {its first stderr line}." No step builds the terms by hand.
 
 **Failure-budget guard:** If `{inventory_reliable}` is false, HALT (exit code 7, `halt_reason: "inventory-unreliable"`) at phase `init:inventory` with: "Inventory scan unreliable: {warning_count} warning(s) across {skill_count} skill(s) SKF generated: {inventory_warnings}. Fix the skills named there (re-save an unreadable `metadata.json` as plain UTF-8 JSON or restore it from version control, and regenerate a skill whose exports are missing), then re-run [RA]."
 
@@ -214,7 +204,7 @@ When `{skill_count}` is 0, say "**Cannot proceed.** No skill SKF generated was f
 Create (or overwrite) `{forge_data_folder}/ra-state-{project_name}.md` with a fresh header:
 
 ```markdown
-<!-- RA state for {project_name} — generated {current_date} -->
+<!-- RA state for {project_name}, generated {current_date} -->
 ```
 
 Then append a `<!-- [RA-VS] ... -->` block: the `path`, `generatedAt`, `coveragePercentage` and `coverageMeasured` of `{vs_report}` when `vs_report_available` is true, or `none`. Step 03 reads the report again from that `path` and checks its `generatedAt`, and Step 05 reads the block back if context degrades on a long run.

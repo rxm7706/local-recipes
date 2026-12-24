@@ -215,3 +215,27 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 19
+type = "story"
+title = "the upstream to-do check reports a malformed field as a finding, and its rule covers an item either fix would clear"
+description = "The review of Story 164.18 passed with three minor findings. The check raises `TypeError` and exits 1 when `state`, `decided_by` or `target.kind` is a list, where a finding is reported and the check exits 1 with no traceback; exit 2 means the check could not run. Three of its findings (an `items` that is no list, an item that is no mapping, an item with no id) have no test. And the how-to's rule for `fix_kind` says nothing for an item that either a source fix or a feedstock fix would clear; one item, `refresh-langchainhub-packaging`, reads `source` where a feedstock fix alone would do."
+verify = "a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood; each of the three untested findings has a test that fails with the finding removed; the how-to states the rule the operator chose on 2026-12-24 for an item whose cap or dependency either fix would clear, and says that it gives no rule for a code fault a recipe could patch round; the item the review named that read `source` follows the rule; `upstream-todos-check` exits 0"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 20
+type = "story"
+title = "a guild cover may rest on a Story's result file"
+description = "Steward's test of the guild's covers asks that each guild entry name the station Story that built the work and cite that Story's plan, by a path that ends in `-plan.md`, which must exist and read done. A Story built under BMAD v7.3.0 has a result file and no plan, so a guild entry can never record one. The test reads a result file as it reads a plan."
+verify = "a guild entry that names a station Story and cites that Story's done result file passes the test, by a case that fails on the test as it stood; an entry that cites a result file which does not read done, or names no station Story, still fails; the entries the test passes today still pass"
+covers = ["STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-CAP-200"]
+after = []
+hitl = false
+risk = "low"
+refine = true

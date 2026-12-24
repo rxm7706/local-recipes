@@ -65,15 +65,19 @@ from pyforge.marshal.seed.state import (
 # links generated-derived, and six suite members the referenced set -- 33
 # entries: 10 referenced, 1 copied-managed, 7 copied-seeded, 7
 # generated-derived, 5 hybrid-managed-region, 3 unclassified-deferred.
+#
+# Steward Story 173.2 (STEWRD-CAP-214, operator ruling of 2026-12-24) took the
+# conda packages of TEA and manticore out of the lock, so both leave the
+# referenced set -- 31 entries, 8 of them referenced.
 EXPECTED_CLASS_COUNTS = {
-    ArtifactClass.REFERENCED: 10,
+    ArtifactClass.REFERENCED: 8,
     ArtifactClass.COPIED_MANAGED: 1,
     ArtifactClass.COPIED_SEEDED: 7,
     ArtifactClass.GENERATED_DERIVED: 7,
     ArtifactClass.HYBRID_MANAGED_REGION: 5,
     ArtifactClass.UNCLASSIFIED_DEFERRED: 3,
 }
-_EXPECTED_ENTRY_COUNT = 33
+_EXPECTED_ENTRY_COUNT = 31
 
 # `coverage_counts` (S-9.5) is keyed by wire value (`ArtifactClass.value`,
 # e.g. `"copied-managed"`), not the enum member itself -- derived from
@@ -406,9 +410,7 @@ def test_referenced_pins_match_the_live_environment_exactly(manifest):
         "tmux": ">=3.7b_",
         "bmad-installed-skills": ">=7.3.0,<8",
         "pixi": ">=0.76.1",
-        "bmad-method-test-architecture-enterprise": ">=1.23.2",
         "bmad-skill-forge": ">=6.11.0",
-        "bmad-manticore": ">=3.1.0.dev0",
         "bmad-method-wds-expansion": ">=0.4.3",
     }
     actual = {entry.id: entry.pin for entry in manifest.entries if entry.artifact_class is ArtifactClass.REFERENCED}

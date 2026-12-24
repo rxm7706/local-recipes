@@ -1,17 +1,14 @@
 ---
-# Resolve `{atomicWriteHelper}` by probing `{atomicWriteProbeOrder}` in order
-# (installed SKF module path first, src/ dev-checkout fallback); first
-# existing path wins. With neither, Half 2 writes no checkpoint.
-atomicWriteProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-atomic-write.py'
-  - '{project-root}/src/shared/scripts/skf-atomic-write.py'
+# `{atomicWriteHelper}` is SKF's `skf-atomic-write.py` helper under the module root.
+# If it is missing, Half 2 writes no checkpoint.
+atomicWriteHelper: '{project-root}/_bmad/skf/scripts/skf-atomic-write.py'
 ---
 
 # Draft Checkpoint Lifecycle
 
 The `.brief-draft.json` file at `{forge_data_folder}/{skill-name}/.brief-draft.json` is the in-flight checkpoint of an interactive run. Half 2 writes it when step 1 §8 continues to step 2, with the gathered intent and the accepted description, again after step 3's scope decisions (scope-definition.md §5c), so it then holds the scope too, and after each adjustment step 4 §4 applies. Once the final brief writes successfully, step 5 §3 removes it.
 
-**Headless mode skips this entire lifecycle** — the run completes in a single invocation, so no resume is meaningful and no checkpoint is written.
+**Headless mode skips this entire lifecycle**: the run completes in a single invocation, so no resume is meaningful and no checkpoint is written.
 
 The two halves of the lifecycle (resume after the target is confirmed in §3, write at §8, after step 3 and at step 4) form a pair. This file documents both so a single load covers them.
 
@@ -27,7 +24,7 @@ When a live draft is found, present:
   [N] Start fresh (ignore this draft and keep gathering)
 ```
 
-### `[Y]` — Resume
+### `[Y]`: Resume
 
 Bind the skill name and `{draft_name}`, the name the run's draft is under, to the result's `name`, then read the JSON at its `path` and restore the step 1 fields it holds: `target_repo`, `source_type`, `source_authority`, `target_version`, `target_ref`, `doc_urls`, `intent`, `scope_hint`, `scope_note_candidates`, `description`, `forge_tier`, `tier_source`.
 
@@ -36,11 +33,11 @@ Bind the skill name and `{draft_name}`, the name the run's draft is under, to th
 
 Either way **§3b, §4, §6, §7, and §7b are skipped**, so the version, intent, scope hints, and description the draft already holds are never re-gathered.
 
-The skip rule for §7b is load-bearing: re-running §7b would overwrite the user's previously accepted `description` with a fresh candidate synthesized from the seed material. The restored `description` is authoritative. §6 is skipped too, so the restored `name` is used as-is — it already cleared the collision and portfolio-similarity checks in the session that wrote the draft.
+The skip rule for §7b is load-bearing: re-running §7b would overwrite the user's previously accepted `description` with a fresh candidate synthesized from the seed material. The restored `description` is authoritative. §6 is skipped too, so the restored `name` is used as-is: it already cleared the collision and portfolio-similarity checks in the session that wrote the draft.
 
 The user can still revise any field at step 4 §3 if a refinement is needed after the full brief is visible.
 
-### `[N]` — Start fresh
+### `[N]`: Start fresh
 
 Leave the draft in place and go on to the check's finished-brief step (gather-intent §3), then to §3b: the normal gather flow (§3b version check, §4 intent, §6 name, §7 summary) resumes, and the §6 collision / portfolio-similarity checks run in their usual place. Do not delete the draft here: the skill name has not been chosen yet, so there is nothing to key a deletion on. If the user lands on the same name, the next checkpoint write replaces the stale draft; otherwise it stays a harmless orphan that the resume check offers again on a future run targeting the same repo.
 
@@ -52,7 +49,7 @@ Write one JSON object with every field the run holds so far:
 - After step 3 (§5c), the same fields plus the scope: `language`, `detected_version` (step 2's, or null), `analysis_ref`, `monorepo_workspace` (if set), `scripts_intent`, `assets_intent`, and `scope` with `type`, `include`, `exclude`, `notes` and, when set, `tier_a_include`, `rationale`, `registry_path`, `ui_variants` and `demo_patterns`.
 - At step 4 (§4), the same fields as after step 3, with the adjustment applied.
 
-Stage the object in the run folder, then write it with `{atomicWriteHelper}` (resolved from `{atomicWriteProbeOrder}`), which creates the skill's folder when it does not exist yet and renames a complete file into place, so a partial write never becomes visible as `.brief-draft.json`:
+Stage the object in the run folder, then write it with `{atomicWriteHelper}` (SKF's `skf-atomic-write.py` helper under the module root), which creates the skill's folder when it does not exist yet and renames a complete file into place, so a partial write never becomes visible as `.brief-draft.json`:
 
 ```bash
 cat > "{run_dir}/draft.json" <<'SKF_JSON'
@@ -67,4 +64,4 @@ uv run {atomicWriteHelper} write --target "{forge_data_folder}/{skill-name}/.bri
 rm -f "{forge_data_folder}/{draft_name}/.brief-draft.json"
 ```
 
-The checkpoint is a convenience: when the helper has no path or the write fails, log `warn: draft checkpoint not written ({reason})` and continue. A failed write keeps `{draft_name}` and its draft, which step 5 §3 removes once the brief is written.
+The checkpoint is a convenience: when the helper is missing or the write fails, log `warn: draft checkpoint not written ({reason})` and continue. A failed write keeps `{draft_name}` and its draft, which step 5 §3 removes once the brief is written.

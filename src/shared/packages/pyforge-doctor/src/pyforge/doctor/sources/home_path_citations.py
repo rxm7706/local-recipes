@@ -47,7 +47,8 @@ lock's hash: a one-line edit of it fails the estate's lock checks, so it is outs
 
 Records that are never rewritten are counted, not judged, and the count is reported on the summary row: anything under
 ``archive/`` (or an ``archive-*`` folder), a memlog (``.memlog.md``), a dated entry of a Dream (from the first
-``## YYYY-MM-DD`` heading of a ``docs/dreams/`` file), and a plan at ``done``.
+``## YYYY-MM-DD`` heading of a ``docs/dreams/`` file), and a plan or a result file (doctor Story 88.1) at ``done``,
+both counted as ``done-plan``.
 
 Findings. One FAIL ``home-path-citation`` per judged citation. One OK ``home-path-citations`` summary row, always
 last, whose evidence counts the files read, the citations judged, the citations in records (and by class), and the
@@ -87,7 +88,6 @@ _SCOPE_ROOTS = (
 _SKILLS_PREFIX = f"{SKILLS_ROOT_REL}/"
 _LOCK_REL = "skills-lock.json"
 _DREAMS_ROOT = "docs/dreams/"
-_PLAN_SUFFIX = "-plan.md"
 
 #: ``git ls-files -s`` mode of a symbolic link and of a submodule: neither is a document of this tree.
 _UNREAD_MODES = frozenset({"120000", "160000"})
@@ -110,6 +110,8 @@ _HOME_LIKE_PREFIXES = ("/home/", "/Users/", "~/", "$HOME/", "${HOME}/")
 _DATED_ENTRY_RE = re.compile(r"^##\s+\d{4}-\d{2}-\d{2}\b")
 _FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---", re.DOTALL)
 _STATUS_RE = re.compile(r"^status:\s*['\"]?([A-Za-z0-9_-]+)['\"]?\s*$", re.MULTILINE)
+#: A ``ticket`` key with a value: what tells a result file from a Story file whose slug ends in ``-result``.
+_TICKET_RE = re.compile(r"^ticket:[ \t]*['\"]?[^\s'\"#]", re.MULTILINE)
 
 #: Roots under a home folder that hold per-machine data, not a tool's own file: the folder below one of these is the
 #: tool's, so it is not counted as the folder between the hidden name and the file.
@@ -222,11 +224,13 @@ def _record_class(rel: str, text: str) -> str | None:
         return "archive"
     if parts[-1] == ".memlog.md":
         return "memlog"
-    if rel.endswith(_PLAN_SUFFIX):
+    if rel.endswith(store.PLAN_SUFFIXES):
         front = _FRONTMATTER_RE.match(text)
-        status = _STATUS_RE.search(front.group(1)) if front else None
+        keys = front.group(1) if front else ""
+        status = _STATUS_RE.search(keys)
         if status is not None and status.group(1) == "done":
-            return "done-plan"
+            if not rel.endswith(store.RESULT_SUFFIX) or _TICKET_RE.search(keys):
+                return "done-plan"
     return None
 
 

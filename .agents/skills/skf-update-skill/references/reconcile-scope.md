@@ -1,33 +1,21 @@
 ---
 nextStepFile: 'detect-changes.md'
-# `{resolveAuthoritativeFilesHelper}`: §1b's mirror. HALT if neither resolves.
-resolveAuthoritativeFilesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-authoritative-files.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-authoritative-files.py'
+# `{resolveAuthoritativeFilesHelper}`: §1b's mirror. HALT if it is missing.
+resolveAuthoritativeFilesHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-authoritative-files.py'
 # `{provenanceGapDispatchHelper}`: §1c's drift-report candidates.
-# HALT if neither resolves.
-provenanceGapDispatchProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-provenance-gap-dispatch.py'
-  - '{project-root}/src/shared/scripts/skf-provenance-gap-dispatch.py'
-# `{writeSkillBriefHelper}`: §1b's and §1c's scope decisions. If neither
-# exists, each decision is a `brief-not-amended` warning and the next run asks
+# HALT if it is missing.
+provenanceGapDispatchHelper: '{project-root}/_bmad/skf/scripts/skf-provenance-gap-dispatch.py'
+# `{writeSkillBriefHelper}`: §1b's and §1c's scope decisions. If it is
+# missing, each decision is a `brief-not-amended` warning and the next run asks
 # again.
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
 # `{emitEnvelopeHelper}` and `{runStateHelper}`: SKILL.md binds both, and a
-# lost binding resolves here, first existing path wins. The warnings and gate
+# lost binding is read again from here. The warnings and gate
 # decisions go to the run log through the first; the halt procedure runs the
 # second.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-runStateProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-update-run-state.py'
-  - '{project-root}/src/shared/scripts/skf-update-run-state.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+runStateHelper: '{project-root}/_bmad/skf/scripts/skf-update-run-state.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 2a: Reconcile the Brief's Scope
 
@@ -38,7 +26,7 @@ Bind the skill brief this run reads, then reconcile its scope before step 2 comp
 ## Rules
 
 - Focus only on the brief's scope: decide each candidate path and record the decision; compare no source file with the provenance map
-- When a helper is not bound, it resolves to the first existing path in its probe order: `{emitEnvelopeHelper}` in `{emitEnvelopeProbeOrder}` and `{runStateHelper}` in `{runStateProbeOrder}`.
+- When a helper is not bound, read it again from this file's frontmatter: `{emitEnvelopeHelper}` and `{runStateHelper}`.
 
 ## Steps
 
@@ -53,7 +41,7 @@ uv run {runStateHelper} halt --run-dir "{run_dir}" \
 SKF_JSON
 ```
 
-Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, `--lock` and `--owner` when init.md §1b bound `{lock_owner}` (the read-only modes take no lock), and `--emit` in `{headless_mode}`. It removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, resolving to no path) takes `status: "blocked"`, `phase: "detect-changes:<the helper's file name>"` and `reason: "<the helper's file name> is missing; re-install SKF"`.
+Pass `--tree` when load-baseline.md §6b bound `{source_tree}`, `--lock` and `--owner` when init.md §1b bound `{lock_owner}` (the read-only modes take no lock), and `--emit` in `{headless_mode}`. It removes the private source tree, releases the run lock and, with `--emit`, prints the halt's `SKF_UPDATE_RESULT_JSON:` line, with a warning (`source-tree-not-removed`, `run-lock-not-released`) for each step it could not finish: do none of it yourself. Write each payload value as a JSON string: escape `"` and `\`, and write every path with `/`. Display the line it prints verbatim. When it exits 1 and its message names the payload, fix the payload once and run it again, which redoes nothing already done; when it still fails or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing. A HALT that names no payload (a helper the frontmatter says to HALT without, which is missing) takes `status: "blocked"`, `phase: "detect-changes:<the helper's file name>"` and `reason: "<the helper's file name> is missing; ask the bmad skill to run bmad setup skf from the project root"`.
 
 The halt leaves `{run_dir}` in place, with the decisions the gates below recorded before it.
 
@@ -74,7 +62,7 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
 
 **Procedure (the helper and buckets of create-skill §2b):**
 
-1. **Scan, classify and hash in one call.** Resolve `{resolveAuthoritativeFilesHelper}` ← first existing path in `{resolveAuthoritativeFilesProbeOrder}` and, from `{project-root}`, run:
+1. **Scan, classify and hash in one call.** Use `{resolveAuthoritativeFilesHelper}` (SKF's `skf-resolve-authoritative-files.py` helper under the module root) and, from `{project-root}`, run:
 
    ```bash
    uv run {resolveAuthoritativeFilesHelper} resolve \
@@ -83,7 +71,7 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
        [--provenance-map "{provenance_map_path}"]
    ```
 
-   Pass `--provenance-map` whenever load-baseline.md §4 found one. It finds the files create-skill §2b looks for (`llms.txt`, `AGENTS.md`, `.cursorrules` and the like), sorts each into a bucket below, and hashes and previews each one a decision needs. Never walk, match or hash these files by hand. On exit 1 (a source root, brief or provenance map it cannot read), no JSON, or no candidate resolves: HALT with status `blocked` (halt procedure: `phase: "detect-changes:authoritative-files"`, `reason: "<its stderr>"`), showing its stderr.
+   Pass `--provenance-map` whenever load-baseline.md §4 found one. It finds the files create-skill §2b looks for (`llms.txt`, `AGENTS.md`, `.cursorrules` and the like), sorts each into a bucket below, and hashes and previews each one a decision needs. Never walk, match or hash these files by hand. On exit 1 (a source root, brief or provenance map it cannot read), no JSON, or the helper is missing: HALT with status `blocked` (halt procedure: `phase: "detect-changes:authoritative-files"`, `reason: "<its stderr>"`), showing its stderr.
 
 2. **Apply each bucket:**
    - **`already_tracked[]`:** the provenance map names the file (`entries[]` or `file_entries[]`), so detect-changes.md §2 detects its drift. No action here.
@@ -112,7 +100,7 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
    [U] Update:  halt this run and return to skf-brief-skill to refine scope
    ```
 
-   Steps 4 and 5 are the decision protocol for a scope candidate, which §1c follows too, with the differences it names. Each decision goes to `{brief_path}` (the run folder's copy in a read-only mode) at once, in one call: resolve `{writeSkillBriefHelper}` ← first existing path in `{writeSkillBriefProbeOrder}` and, from `{project-root}`, run:
+   Steps 4 and 5 are the decision protocol for a scope candidate, which §1c follows too, with the differences it names. Each decision goes to `{brief_path}` (the run folder's copy in a read-only mode) at once, in one call: use `{writeSkillBriefHelper}` (SKF's `skf-write-skill-brief.py` helper under the module root) and, from `{project-root}`, run:
 
    ```bash
    uv run {writeSkillBriefHelper} amend --target "{brief_path}" <<'SKF_BRIEF_DECISION'
@@ -120,7 +108,7 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
    SKF_BRIEF_DECISION
    ```
 
-   `{path}` is `candidate.path`. Pass `include` for [P] only. Write each payload value as a JSON string: escape `"` and `\`, write a line break or tab inside a value as `\n` or `\t`, and write every path with `/`. `amend` appends it to `scope.include` only when that list is not empty (an empty include already covers every file, and one path would narrow it: the `promoted` amendment records the decision either way), skips an amendment whose path and category already have that action as their latest, keeps every other field and the previous brief as `{brief_path}.bak`, and writes the brief atomically. On a non-zero exit, no JSON or no candidate, add `brief-not-amended: {path}: {its stderr, or skf-write-skill-brief.py is missing}` to `warnings[]` and go on: the next run asks again.
+   `{path}` is `candidate.path`. Pass `include` for [P] only. Write each payload value as a JSON string: escape `"` and `\`, write a line break or tab inside a value as `\n` or `\t`, and write every path with `/`. `amend` appends it to `scope.include` only when that list is not empty (an empty include already covers every file, and one path would narrow it: the `promoted` amendment records the decision either way), skips an amendment whose path and category already have that action as their latest, keeps every other field and the previous brief as `{brief_path}.bak`, and writes the brief atomically. On a non-zero exit, no JSON or a missing helper, add `brief-not-amended: {path}: {its stderr, or skf-write-skill-brief.py is missing}` to `warnings[]` and go on: the next run asks again.
 
 4. **GATE [default: defer]**: in headless mode (`{headless_mode}` is true), promote nothing and decide nothing: whether a path belongs in scope needs a person. Leave every candidate out of this run and record it as deferred, so the next interactive run asks: write an amendment `action: "deferred-headless"`, `reason: "headless: no user to prompt; left for the next interactive run"`; `amend` skips a deferral the brief already holds. A non-interactive update run must never silently add files to scope, and never records a skip no person chose. **Also record one decision per candidate path**, from `{project-root}`:
 
@@ -162,18 +150,21 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
        --skill-name "{skill_name}" \
        --baseline-version "{baseline_version}" \
        --forge-data-folder "{forge_data_folder}" \
-       --brief "{brief_path}"
+       --brief "{brief_path}" \
+       --covered-amendments "{run_dir}/covered-amendments.json"
    ```
 
-   On exit 1 (a forge folder it cannot read, a brief that exists but cannot be read, or a helper beside it that cannot be loaded), no JSON, or no candidate resolves: HALT with status `blocked` (halt procedure: `phase: "detect-changes:scope-reconciliation"`, `path: "{brief_path}"` only when its stderr names the brief, `reason: "<its stderr>"`).
+   On exit 1 (a forge folder it cannot read, a brief that exists but cannot be read, a helper beside it that cannot be loaded, or a `--covered-amendments` file it cannot write), no JSON, or the helper is missing: HALT with status `blocked` (halt procedure: `phase: "detect-changes:scope-reconciliation"`, `path: "{brief_path}"` only when its stderr names the brief, `reason: "<its stderr>"`).
+
+   **Record the covered paths.** When its `covered_amendments` is not null, write that file to the brief at once, in one call, from `{project-root}`: `uv run {writeSkillBriefHelper} amend --target "{brief_path}" < "{run_dir}/covered-amendments.json"`. It holds a `promoted` scope-expansion amendment, with no `scope.include` entry, for each candidate a `scope.include` glob already takes (`covered_by`): detect-changes.md §2 Category A adds a file the provenance map does not track only when it changed or such an amendment names it, and a candidate is often an unchanged file with a newly re-exported name. Write it in every mode, headless included: it adds no file to the scope, which already takes each. On a non-zero exit, no JSON or a missing helper, add `brief-not-amended: {path}: {its stderr, or skf-write-skill-brief.py is missing}` to `warnings[]` for each path the file holds and go on: this run does not extract the ones that did not change, and the next run writes them again.
 
 2. **Dispatch on `status`:**
 
    - **`no-report`**: no finished drift report under `{forge_data_folder}/{skill_name}/{baseline_version}/` (a report a halted audit left counts as none). **Skip §1c entirely**: proceed to step 6's summary line (omit). detect-changes.md §2.2's post-detection deletion-ratio trigger still catches major restructures.
    - **`no-candidates`**: report exists but the Out-of-Scope section is absent or empty. Proceed to step 6's summary line with `"no out-of-scope observations in drift report."`
    - **`candidates-found`**: iterate `classified[]`:
-     - `status: "already-in-scope"` → skip silently (`prior_action: "promoted"`).
-     - `status: "pre-decided-skipped"` → honor silently (`prior_action: "skipped"`).
+     - `status: "already-in-scope"` → ask nothing: a prior run promoted it (`prior_action: "promoted"`), or a `scope.include` glob already takes the path and no `scope.exclude` glob does (`covered_by` names that glob), and step 1 recorded its promotion. Only a plain path counts as covered; a candidate written as a glob (`*`, `?`) is asked about.
+     - `status: "pre-decided-skipped"` → honor silently: a prior run's skip (`prior_action: "skipped"`), or a `scope.exclude` glob takes the path (`excluded_by` names that glob). An exclude wins over every `scope.include` glob, the one [P] would append included, so a promotion could not bring such a path in: only narrowing the exclude with skf-brief-skill can. Only a plain path counts, as for `covered_by`.
      - `status: "pre-decided-demoted"` → record as `pre_decided`; do not re-prompt (`prior_action` ∈ `demoted-include`, `demoted-exclude`).
      - `status: "unresolved"` → continue to step 3 (user prompt). A `prior_action` of `deferred-headless` marks a path a headless run deferred (the legacy `skipped` amendment with reason `headless: no user to prompt` reads the same): a person decides it now.
 
@@ -197,16 +188,17 @@ The halt leaves `{run_dir}` in place, with the decisions the gates below recorde
 
 5. **Apply decision** as §1b step 5 does, with these differences:
 
+   - **One write for every decision:** §1c does not call `amend` once per decision, as §1b does. Keep each decision as it is made: the path for `include` ([P] only) and the amendment. Once every unresolved candidate is decided, headless deferrals included, write them all with one `amend` call, whose payload holds them as arrays, `{"include": ["{each promoted path}"], "amendments": [{each amendment}]}`, so a drift report with hundreds of candidates takes one call, not one each. Before a [U] halt, write the decisions made so far the same way, so the next run replays them and asks only the rest. Display each decision's line below once that call has exited 0 with JSON. On a non-zero exit, no JSON or a missing helper, add one `brief-not-amended: {path}: {its stderr, or skf-write-skill-brief.py is missing}` warning per path the call held, and display `"Not recorded {path}: the skill brief could not record it; the next run asks again."` for each: none of them is in the brief.
    - **Amendment fields:** every amendment carries `category: "scope-expansion"` and the candidate's `evidence: {evidence string}` in place of `heuristic`. [P]'s auto reason is "out-of-scope new public API: drift report {report basename}", and [S]'s "user declined promotion at update-skill §1c".
    - **Promotion target:** [P] passes the path in `include` as the drift report gives it, wildcards kept, with the `category` and `evidence` above, and adds no `promoted_docs_new[]` entry and no `--exclude`: detect-changes.md §2 Category A lists the files a promoted code glob matches as ADDED, and step 3 extracts them, unlike §1b's documents. Display: `"Promoted {path}: brief amended; detect-changes.md §2 Category A will pick up matching files as ADDED."`
    - **[S]** leaves `scope.exclude` as it is too, and **[U]** halts with `phase: "detect-changes:scope-reconciliation"`.
 
 6. **Summary:** After all candidates are resolved (or none were found):
 
-   - `"Scope reconciliation: {N} candidates, {P} promoted, {S} skipped, {D} deferred to an interactive run, {A} pre-decided from amendments."`
+   - `"Scope reconciliation: {N} candidates, {P} promoted, {S} skipped, {D} deferred to an interactive run, {A} pre-decided from amendments, {C} already in scope through a scope.include glob, {E} left out by a scope.exclude glob."`, `{A}` being `summary.pre_decided_count`, `{C}` `summary.covered_count` and `{E}` `summary.excluded_count`. When `{E}` is not 0, add `"To bring in a path a scope.exclude glob leaves out, narrow that exclude with skf-brief-skill: a promotion cannot."`
    - If N = 0 (section absent or empty): `"Scope reconciliation: no out-of-scope observations in drift report."`
    - If §1c was skipped entirely (a docs-only skill, no skill brief or no drift report): omit this line; detect-changes.md §2.2 will still run.
 
-**Record for evidence report:** append the record `scope_reconciliation_pre: {drift_report: path, candidates: N, promoted: P, skipped: S, deferred: D, pre_decided: A, decisions: [{path, action, evidence}]}` to `{run_dir}/evidence-records.jsonl` as one JSON line keyed `scope_reconciliation_pre` (none when §1c was skipped).
+**Record for evidence report:** append the record `scope_reconciliation_pre: {drift_report: path, candidates: N, promoted: P, skipped: S, deferred: D, pre_decided: A, covered: C, excluded: E, covered_paths: [{path, glob}], excluded_paths: [{path, glob}], decisions: [{path, action, evidence}]}`, `drift_report` being the dispatch's `report_path` relative to `{project-root}`, written with `/`, when it sits inside it (the absolute path otherwise), since the evidence report is committed, `covered_paths` holding each candidate with `covered_by` set and that glob, and `excluded_paths` each with `excluded_by` set and that glob to `{run_dir}/evidence-records.jsonl` as one JSON line keyed `scope_reconciliation_pre` (none when §1c was skipped).
 
 This step auto-proceeds: once §1b and §1c are done, load, read the full file, then execute `{nextStepFile}`.

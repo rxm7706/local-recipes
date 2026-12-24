@@ -481,3 +481,17 @@ def test_status_mapping_rejects_a_null_value(tmp_path):
 
     with pytest.raises(SyncConfigError, match="status_mapping"):
         load_config(path)
+
+
+def test_a_text_field_returned_as_single_select_is_refused() -> None:
+    from types import SimpleNamespace
+
+    from pyforge.steward.sync import _refuse_single_select_where_text_is_configured
+
+    config = SimpleNamespace(
+        github_link_field_id="F1",
+        github_status_field_id="F2",
+        github_baseline_field_id="F3",
+    )
+    with pytest.raises(SyncConfigError, match="field F2 is single-select, expected TEXT"):
+        _refuse_single_select_where_text_is_configured(config, {}, {"F2": "Done"})

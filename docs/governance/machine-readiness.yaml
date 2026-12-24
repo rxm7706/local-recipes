@@ -345,11 +345,17 @@ checks:
     severity: advisory
     needs: [env-guild]
     what: Herald's manticore studio is installed and wired (only video work needs it).
-    probe: {kind: register-probe, package: bmad-manticore}
+    probe:
+      kind: command
+      env: pyforge-guild
+      argv: [pyforge, steward, suite, pipeline-truth]
+      stdout_match: '(?m)^  wired: +studio-module \| wired$'
+      miss_note: "the studio root ($PYFORGE_STUDIO_ROOT, default ~/pyforge-studio) holds no `_bmad/` beside an `mc-*` skill"
+      timeout_s: 120
     remedy:
-      command: pixi run -e pyforge-guild pyforge steward provision --module manticore
+      command: pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio" --modules core-tools --yes --tools claude-code
       who: operator
-      note: the studio machine needs uv, node and git
+      note: "that is step 2 of the page below; steps 3 and 4 add the `mc-*` skills and set up `_bmad/`. The studio machine needs uv, node and git"
       doc: docs/how-to/manticore-studio.md
 
   - id: estate-verified

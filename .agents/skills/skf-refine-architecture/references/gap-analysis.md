@@ -2,43 +2,35 @@
 nextStepFile: 'issue-detection.md'
 refinementRulesData: '{refinementRulesPath}'
 findingStorageData: 'references/finding-storage.md'
-comentionProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-comention-pairs.py'
-  - '{project-root}/src/shared/scripts/skf-comention-pairs.py'
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+comentionHelper: '{project-root}/_bmad/skf/scripts/skf-comention-pairs.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Append gap-analysis findings to the RA state file in {document_output_language}. -->
 
 # Step 2: Gap Analysis
 
 ## STEP GOAL:
 
-Find undocumented integration paths — library pairs that have compatible APIs (from the generated skills) but are not described in the architecture document. For each gap, document what APIs connect and propose an architecture section describing the integration.
+Find undocumented integration paths: library pairs that have compatible APIs (from the generated skills) but are not described in the architecture document. For each gap, document what APIs connect and propose an architecture section describing the integration.
 
 ## Rules
 
-- Focus only on undocumented integration paths (gaps) — do not detect contradictions (Step 03) or suggest expansions (Step 04)
+- Focus only on undocumented integration paths (gaps); do not detect contradictions (Step 03) or suggest expansions (Step 04)
 - Every gap must include evidence citations from actual skill content
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{headless_mode}` or `{run_dir}` is no longer bound, read it from the `<!-- [RA-RUN] ... -->` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`). In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. When `{headless_mode}` or `{run_dir}` is no longer bound, read it from the `<!-- [RA-RUN] ... -->` block of the RA state file (`{forge_data_folder}/ra-state-{project_name}.md`). In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>"}`, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-refine-architecture --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 ### 2. Extract Integration Claims from Architecture
 
-**Run the mentions helper once.** Resolve `{comentionHelper}` from `{comentionProbeOrder}`; first existing path wins. If no candidate exists, `uv` cannot start it, or the command below exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `gap-analysis:comention`: "Refine Architecture cannot find the skills the document names: {its first stderr line, or with no candidate: `skf-comention-pairs.py` is not installed. Re-install SKF (`npx bmad-module-skill-forge install`).}" On exit 1 (its stderr names a staged input it refuses), fix that file and run the command once more before halting; a refused `{run_dir}/skill-terms.json` is not edited but written again with the enumerate helper (`{enumerateStackSkillsHelper}`, resolved from `{enumerateStackSkillsProbeOrder}`), as Step 01 §2 did: `uv run {enumerateStackSkillsHelper} terms --inventory "{run_dir}/skill-inventory.json" -o "{run_dir}/skill-terms.json"`. No step finds the mentions by hand. It reads the skill names and aliases Step 01 §2 wrote to `{run_dir}/skill-terms.json`, and one input this step stages first:
+**Run the mentions helper once.** `{comentionHelper}` is SKF's `skf-comention-pairs.py` helper under the module root. If it is missing, `uv` cannot start it, or the command below exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `gap-analysis:comention`: "Refine Architecture cannot find the skills the document names: {its first stderr line, or with the helper missing: `skf-comention-pairs.py` is not installed. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run Refine Architecture.}" On exit 1 (its stderr names a staged input it refuses), fix that file and run the command once more before halting; a refused `{run_dir}/skill-terms.json` is not edited but written again with the enumerate helper (`{enumerateStackSkillsHelper}`, SKF's `skf-enumerate-stack-skills.py` helper under the module root), as Step 01 §2 did: `uv run {enumerateStackSkillsHelper} terms --inventory "{run_dir}/skill-inventory.json" -o "{run_dir}/skill-terms.json"`. No step finds the mentions by hand. It reads the skill names and aliases Step 01 §2 wrote to `{run_dir}/skill-terms.json`, and one input this step stages first:
 
 - `{run_dir}/technologies.json`: a JSON array of the libraries, frameworks, databases, services and tools the document names, each as the document writes it, in order of first mention. Programming languages, protocols and data formats do not count, and neither does a technology the document marks as deprecated, removed or being replaced, since no skill should exist for it.
 
@@ -49,6 +41,8 @@ uv run {comentionHelper} mentions --doc "{analysis_doc}" --skills "{run_dir}/ski
 ```
 
 Its module docstring gives the contract. Cache its JSON as `{doc_mentions}`: §2b builds the document scope and the technologies with no skill from it too.
+
+**Match the technologies left uncovered, then run the helper again.** The helper covers a technology only by a skill's name or alias, so judge each name of `{doc_mentions}.unverified_technologies` against the inventory skills: it matches a skill under a common alias of the skill's name ("ReactJS" for a `react` skill, "PostgreSQL" for a `postgres` skill, "BMAD" for a `bmad-method-modules` skill), or as a framework name for the skill of a library it encompasses ("Tauri" for the Tauri ecosystem). A `covered_by` entry of kind `alias-contained` or `name-contained` (an alias or a skill name found only inside a longer name) matches only when the document shows that term is that technology (`next` for Next.js, `vue` for "Vue 3"; React Native and React Query are not `react`). For each match, add the technology's term, as the document writes it, to that skill's `aliases` in `{run_dir}/skill-terms.json`, keeping a version written onto the name (`Vue3`, not `Vue`); never add a generic word the `terms` call leaves out (`cli`, `core`, `docs` and the like). Once every name is judged, run the command above once more and cache its JSON as `{doc_mentions}` in place of the first: each matched skill is then in `mentioned`, its technology is covered, and the pairs the document names through that term are in `candidates[]`. With no match, skip this run. This judgment reads the inventory, not the scope, so it never depends on `--scope-skills` or §2b.
 
 **Documented pairs.** `{doc_mentions}.candidates[]` holds each pair of skills that a body paragraph names in one unit (a run of prose, a list item, a table row) or through a lead-in (prose that names one skill, with a list item under it that names the other), each with those paragraphs as `evidence[]`. Judge every candidate, a lead-in one included, from its evidence (`unit_excerpt`, with its `header` and `unit_line`): it is a documented pair when an entry describes an *integration relationship* (data flowing between the two, one wrapping, bridging, extending or consuming the other, or a layer boundary connecting them), not mere co-mention in the same text. Record each documented pair as `{library_a, library_b, architectural_context}`, its context the quoted `unit_excerpt` of the entry that shows the relationship. A pair outside `candidates[]` is not documented: no paragraph names both, or they are only ever listed together (`list_only_pair_count` counts those pairs).
 
@@ -61,7 +55,7 @@ The skill inventory (Step 01 §2) can span a wider product surface than the arch
 Resolve the in-scope skill set:
 
 - **If `{scope_skills}` was provided** (via `--scope-skills`, resolved in Step 01 §1): take it as `{in_scope_skills}`: it is authoritative. §3 checks each name against the inventory and names any that is not an inventory skill, so a mistyped name is reported instead of used.
-- **Otherwise derive:** `{in_scope_skills}` = `{doc_mentions}.mentioned` plus `{doc_mentions}.fenced_only`: every inventory skill whose name or alias a body paragraph or a heading of the architecture document names, and every skill it names only inside fenced blocks, such as a diagram (the document still names it). Add an unmentioned skill only when its relevance is ambiguous (the document describes its technology without naming it, say): be conservative and treat it as **in-scope**. Surfacing a borderline gap is safer than burying a real one. A skill the document names only through a repository or folder alias that is also a common word (its `terms[]` holds only `alias` entries, such as `core`, `ai`, `sdk` or `src`, matched in "core services" or "AI features") is ambiguous too: it stays in scope, but the confirmation below lists it as ambiguous, not as named.
+- **Otherwise derive:** `{in_scope_skills}` = `{doc_mentions}.mentioned` plus `{doc_mentions}.fenced_only`: every inventory skill whose name or alias a body paragraph or a heading of the architecture document names, and every skill it names only inside fenced blocks, such as a diagram (the document still names it). Add an unmentioned skill only when its relevance is ambiguous (the document describes its technology without naming it, say): be conservative and treat it as **in-scope**. Surfacing a borderline gap is safer than burying a real one. The `terms` call already leaves out the generic repository and folder names (`cli`, `core`, `ai`, `sdk`, `src` and the like, listed in the helper's module docstring). A skill the document names only through another alias that is also a common word (its `terms[]` holds only `alias` entries, such as `router` or `query`, matched in "the router" or "a query") is ambiguous too: it stays in scope, but the confirmation below lists it as ambiguous, not as named.
 
 `{out_of_scope_skills}` = inventory skills not in `{in_scope_skills}`. A library pair is **out-of-scope** when either of its libraries is in `{out_of_scope_skills}`.
 
@@ -97,19 +91,19 @@ uv run {emitEnvelopeHelper} record --workflow skf-refine-architecture --run-dir 
 - IF the input names skills: each skill name moves that skill into `{in_scope_skills}` and each `-skill_name` moves it out; recompute `{out_of_scope_skills}`. Name any entry that is not an inventory skill, and refuse an edit that would leave `{in_scope_skills}` empty. Then redisplay the table and the menu.
 - IF anything else: answer it (a question about the split, say), then redisplay the menu.
 
-**Technologies with no skill.** `{unverified_technologies}` = `{doc_mentions}.unverified_technologies`: the technologies §2 listed that no inventory skill covers, read in `{analysis_doc}` so an earlier Refine Architecture pass never adds a name. The helper decides what a skill covers (its `technologies[]` names, for each technology, the skill, term and `kind` of each match), so no step compares a technology with a skill by hand. A `covered_by` entry of kind `alias-contained` or `name-contained` (an alias such as `ai` or `core`, or a skill name such as `react`, found only inside a longer name) does not cover the technology, which stays in `{unverified_technologies}` unless the document shows that term is that technology (`next` for Next.js, `vue` for "Vue 3"; React Native and React Query are not `react`), as the derived scope above judges common-word aliases. No step can check what the document says about these technologies: §6 names them, and Step 05 lists them in the Refinement Summary as not verified. The list depends on the inventory, not on the scope, so `--scope-skills` and the edits above leave it unchanged.
+**Technologies with no skill.** `{unverified_technologies}` = `{doc_mentions}.unverified_technologies`, from the last run of §2: the technologies §2 listed that no inventory skill covers, read in `{analysis_doc}` so an earlier Refine Architecture pass never adds a name. The helper decides what a skill covers (its `technologies[]` names, for each technology, the skill, term and `kind` of each match), so no step compares a technology with a skill by hand: §2 added the term of each technology it matched by judgment to that skill's aliases before that run, so a technology whose skill the document names another way, or keeps in scope through its description, is covered and never listed here. A `covered_by` entry of kind `alias-contained` or `name-contained` still covers nothing. No step can check what the document says about these technologies: §6 names them, and Step 05 lists them in the Refinement Summary as not verified. The list depends on the inventory, not on the scope, so `--scope-skills` and the edits above leave it unchanged.
 
 Store `{in_scope_skills}`, `{out_of_scope_skills}` and `{unverified_technologies}` as workflow state; §3 settles the two sets and splits the pairs by them. Step 03 (issue detection) and Step 04 (improvements) reuse the scope sets and the pair lists §3 builds, and Step 05 (compile) reuses `{unverified_technologies}`; §3 also records them all in the RA state file, once it settles them.
 
 ### 3. Split the Library Pairs by Scope
 
-Now that §2b fixed the scope, split the library pairs once with the enumerate helper (`{enumerateStackSkillsHelper}`, resolved from `{enumerateStackSkillsProbeOrder}`). It reads every skill name from the inventory Step 01 §2 saved, builds every unique pair of those skills and splits the pairs by the scope:
+Now that §2b fixed the scope, split the library pairs once with the enumerate helper (`{enumerateStackSkillsHelper}`, SKF's `skf-enumerate-stack-skills.py` helper under the module root). It reads every skill name from the inventory Step 01 §2 saved, builds every unique pair of those skills and splits the pairs by the scope:
 
 ```bash
 uv run {enumerateStackSkillsHelper} scope --inventory "{run_dir}/skill-inventory.json" --in-scope "{in_scope_names}"
 ```
 
-`{in_scope_names}` is every name in `{in_scope_skills}`, comma-separated, and empty under the §2b safe default. If no candidate exists, `uv` cannot start it, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `gap-analysis:split`: "Refine Architecture cannot split the skill pairs by scope: {its first stderr line, or with no candidate: `skf-enumerate-stack-skills.py` is not installed. Re-install SKF (`npx bmad-module-skill-forge install`).}" No step lists the skill names or builds a pair by hand. Act on its JSON:
+`{in_scope_names}` is every name in `{in_scope_skills}`, comma-separated, and empty under the §2b safe default. If the helper is missing, `uv` cannot start it, or the command exits non-zero, HALT (exit code 3, `halt_reason: "resolution-failure"`) at phase `gap-analysis:split`: "Refine Architecture cannot split the skill pairs by scope: {its first stderr line, or with the helper missing: `skf-enumerate-stack-skills.py` is not installed. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run Refine Architecture.}" No step lists the skill names or builds a pair by hand. Act on its JSON:
 
 - Bind `{in_scope_skills}` ← `in_scope`, `{out_of_scope_skills}` ← `out_of_scope`, `{in_scope_pairs}` ← `in_scope_pairs` and `{out_of_scope_pairs}` ← `out_of_scope_pairs`. A pair is in scope when both of its libraries are, and each pair lands in exactly one list.
 - When `unknown` is not empty, name those entries once: "Not an inventory skill, left out of the scope: {unknown}." They come from `--scope-skills`, since a derived scope and the §2b edits hold only inventory skills. Record the warning `unknown_scope_skills: <the unknown names, comma-separated>`.

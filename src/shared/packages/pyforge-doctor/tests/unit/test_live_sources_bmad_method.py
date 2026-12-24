@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import io
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
 
+from pyforge.doctor.models import DoctorStatus
 from pyforge.doctor.sources import bmad_method
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -84,3 +86,40 @@ def test_the_check_on_this_tree_reads_the_skills_lock_and_names_no_manifest_yaml
             drift.evidence["installed"]
             == min((tuple(int(part) for part in ref.lstrip("v").split(".")), ref.lstrip("v")) for ref in refs)[1]
         )
+
+
+# --- steward Story 173.1: Skill Forge is compared with upstream at its module-set row's tag -------------------------
+
+
+def test_skill_forge_on_this_tree_is_compared_with_upstream_at_its_row_s_ref(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The version expected is the module set's row, the one read is the lock's, and neither is written here. Upstream
+    # answers one major above the row for Skill Forge and nothing for any other member, so the one comparison made is
+    # Skill Forge's.
+    repo_root = Path(__file__).resolve().parents[6]
+    package = "bmad-module-skill-forge"
+    module_set = tomllib.loads((repo_root / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8"))
+    (row,) = [row for row in module_set["source"] if row["repo"] == f"armelhbobdad/{package}"]
+    version = row["ref"].removeprefix("v")
+    newer = (int(version.split(".")[0]) + 1, 0, 0)
+    asked: list[str] = []
+
+    def _latest(name: str, target: Path, *, timeout: float | None = None) -> tuple[int, int, int] | None:
+        asked.append(name)
+        return newer if name == package else None
+
+    def _refuse(*args: object, **kwargs: object):
+        raise OSError("network refused in the live-tree half")
+
+    monkeypatch.setattr(bmad_method, "_resolve_upstream_latest", _latest)
+    monkeypatch.setattr(bmad_method.urllib.request, "urlopen", _refuse)
+
+    lock = bmad_method._read_skills_lock(repo_root)
+    installed = bmad_method._installed_suite_versions(repo_root, (package,), lock)
+    assert installed[package][1] == version
+
+    findings = bmad_method.gather(repo_root)
+    assert package in asked
+    drift = [f for f in findings if f.check == "bmad-suite-upstream-drift"]
+    assert [(f.status, f.evidence["package"], f.evidence["installed"]) for f in drift] == [
+        (DoctorStatus.WARN, package, version)
+    ]

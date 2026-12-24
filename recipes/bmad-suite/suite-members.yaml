@@ -85,14 +85,14 @@ members:
     urls:
       - https://github.com/bmad-code-org/bmad-method-ui
       - https://github.com/bmad-code-org/bmad-method-ui#readme
-    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): the second 2026-12-06 Dream entry's ruling (b) removes the dashboard; a VS Code extension for BMad Method V6 projects. Recipe kept; the opt-in bmad-ui pixi environment still installs it"
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): the second 2026-12-06 Dream entry's ruling (b) removes the dashboard; a VS Code extension for BMad Method V6 projects. Recipe kept; no pixi environment installs it since the opt-in bmad-ui left the workspace (steward Story 173.2, 2026-12-24)"
   - name: mybmad-dashboard
     deprecated: true
     description: Self-hosted web dashboard for BMad Method V6 projects (linux/osx per upstream).
     urls:
       - https://github.com/bmad-code-org/bmad-method-ui
       - https://github.com/bmad-code-org/bmad-method-ui/tree/main/web
-    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (aq), 'All four leave (Recommended)'; a dashboard for BMad Method V6 projects. Recipe kept; the opt-in bmad-ui pixi environment still installs it"
+    notes: "left the suite's active set at the move to BMAD v7 (steward Story 164.6): operator ruling 2026-12-07 (aq), 'All four leave (Recommended)'; a dashboard for BMad Method V6 projects. Recipe kept; no pixi environment installs it since the opt-in bmad-ui left the workspace (steward Story 173.2, 2026-12-24)"
   # Retired before the move:
   - name: bmad-method-wds-expansion
     deprecated: true

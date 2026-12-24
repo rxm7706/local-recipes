@@ -16181,3 +16181,45 @@ So:
 Stories 141.1, 141.2 and 141.3 are `done` (pull request 12, merged 2026-12-23).
 
 Owner `spec-pyforge-marshal` (Epic 141; MARSHL-CAP-309).
+
+## 2026-12-24 — Marshal reads the file a v7.3.0 build writes, by the operator's ruling
+
+Epic 141 made a dispatch launch `bmad-agent-dev` and read the Story's status from its plan or its result file. Read on 2026-12-24, on `main` at `c8d9f0e1`: marshal still reads three frontmatter keys and two headings that a v7.3.0 build never writes. The keys are `followup_review_recommended` and `risk`, and the list `deferred:`; the headings are `## Auto Run Result` and `## Review Triage Log`. `bmad-agent-dev`'s own text names none of the five; its result file carries `title`, `ticket`, `source`, `status`, `interactive`, `review`, `review_model` and `baseline_revision`, and the headings `## Review` and `## Verification & AC Proof`.
+
+What follows, read in the code and not yet seen in a run: a build that stops `blocked` without a commit is not read as blocked, because that reading needs `## Auto Run Result`; a review that fails under `## Review` is not seen by the land gate, which reads `## Review Triage Log`; a follow-up review never starts; a Story's review depth never reads low; and a deferral a build names reaches no ledger.
+
+The operator was asked on 2026-12-24 how this should be fixed, with three options: marshal reads what v7.3.0 writes; the team's build settings make a build write the old keys; or wait for bmad-loop. The answer: "Marshal reads 7.3.0's file (Recommended)".
+
+So:
+
+- Marshal reads a build's status, its blocked reason and its review's verdict from the keys and headings v7.3.0 writes.
+- Where v7.3.0 has no twin, marshal takes the careful reading: with no `risk` a Story is reviewed in full, and no follow-up review is asked for by a key.
+- A deferral a build records reaches the initiative's deferred-work ledger from the file v7.3.0 writes it to.
+- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name `bmad-build-auto`; each is reworded or dropped through the product owner.
+- The compiled `pyforge-marshal` skill says why the loop is parked and where a session's result is, as the code has them.
+
+`AGENTS.md` item 3 offers `spin`, which is parked (MARSHL-CAP-309). The steward Dream's entry of this date holds the operator's ruling to reword it.
+
+Owner `spec-pyforge-marshal` (Epic 142; MARSHL-CAP-314, MARSHL-REQ-267 to MARSHL-REQ-269; MARSHL-CAP-313 stands as written).
+
+## 2026-12-24 — A review's verdict is one exact line, and marshal's verification binds to the proof table
+
+Story 142.1's first build read a review's verdict out of the prose under `## Review`, because BMAD v7.3.0 defines no verdict words. An independent review failed it: a later line such as "Tests: PASS" cleared a failure, "NO-GO" read as a pass, an empty section landed, and a file with a failing `## Review Triage Log` and a later passing-looking line landed where the code before the Story refused it.
+
+The lead's design for the rebuild, under the operator's ruling of this date that marshal reads the file v7.3.0 writes and takes the careful reading where v7.3.0 has no twin (this is the lead's design, not the operator's words):
+
+- The rule reads only a file whose frontmatter carries the key `review`; a file without the key reads as it did before the Story.
+- A review section is a level-2 heading that holds the word `review` or `re-review`, singular or plural, in any letter case; `## Review Triage Log` keeps its own reader.
+- A verdict is the exact line `Verdict: PASS` or `Verdict: FAIL`, after an optional list marker, outside a code fence.
+- The closing line of the last review section decides: `Verdict: PASS` permits, `Verdict: FAIL` refuses, and any other closing line refuses.
+- A line of a review section that begins with the word `verdict` and a colon and is not one of the two exact forms refuses, wherever it stands.
+- A `review` key that reads `none`, or is empty, owes nothing; a file whose key names a level and that holds no review section is refused.
+- A file that carries `## Review Triage Log` reads as it did before the Story, and a verdict line never clears a failing log.
+- A blocked stop is read from the keys alone, without the heading `## Auto Run Result`, only for a result file; a plan reads as it did before the Story.
+- The team's build settings file tells a build that runs a review to end its review section with the line and to write nothing below it.
+
+The design reached this form in three steps, each after a builder or a reviewer showed a fault in the one before. The first form let the last exact line in the file decide, and a failed review written in looser words after a passing one landed. Reading every file by the rule refused five finished steward plans whose review sections were written before the line existed, so the rule reads only a file that carries the `review` key, which the v7.3.0 build skill writes and the ticket script does not. The rule guards against a careless record, not a hostile one: Story 142.1's result file lists the forms it still lets through.
+
+The same build found that marshal's verification binds to a `## Verification` section with a `**Commands:**` list, while a v7.3.0 build writes `## Verification & AC Proof` with a table, so a v7.3.0 build that ends `built` would be refused (the row DW-marshal-142-1). Marshal binds to the table's commands; Story 142.4 carries it.
+
+Owner `spec-pyforge-marshal` (Epic 142, Stories 142.1 and 142.4; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-270).

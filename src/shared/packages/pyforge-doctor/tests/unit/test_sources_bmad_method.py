@@ -3529,24 +3529,98 @@ def test_bmad_loop_s_installed_version_is_its_locked_tag_not_its_conda_pin(
     assert [(f.evidence["package"], f.evidence["installed"]) for f in floor] == [("bmad-loop", "0.13.2")]
 
 
-def test_skill_forge_s_installed_version_is_its_pixi_lock_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Ruling (y): Skill Forge stays outside the lock, laid from its conda package, so its installed version is the
-    # pixi.lock pin -- the newest across the lock's records, and ahead of whatever an environment holds.
-    _write_pixi(tmp_path, _PIXI_V7 + 'bmad-module-skill-forge = ">=13.0.0,<14"\n')
+#: The mapping keys of ``recipes/bmad-module-skill-forge/recipe.yaml``: its releases are asked of npm, and its
+#: repository is named by ``cfe-upstream-repo``.
+_RECIPE_NPM_SKILL_FORGE = """
+extra:
+  cfe-upstream-registry: npm
+  cfe-upstream-name: bmad-module-skill-forge
+  cfe-upstream-repo: https://github.com/armelhbobdad/bmad-module-skill-forge
+  cfe-source-kind: npm-registry
+"""
+
+_SKILL_FORGE_LOCKED = {
+    skill: _lock_entry("armelhbobdad/bmad-module-skill-forge", "v14.2.0", f"skills/{skill}/SKILL.md")
+    for skill in ("bmod-skf", "skf-create-skill")
+}
+
+
+@pytest.mark.parametrize(
+    ("latest", "status"), [((14, 3, 0), DoctorStatus.WARN), ((14, 2, 0), DoctorStatus.OK)], ids=["behind", "current"]
+)
+def test_skill_forge_is_compared_with_upstream_at_the_tag_its_skills_are_locked_at(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, latest: tuple[int, int, int], status: DoctorStatus
+) -> None:
+    # Steward Story 173.1: the lock names the module's GitHub repository and the recipe's registry is npm, so the
+    # recipe's repository is what joins the two. The build a stale environment still holds is not what is installed.
+    _write_pixi(tmp_path, _PIXI_V7)
+    _write_installed(tmp_path, "7.2.0", extra=_SKILL_FORGE_LOCKED)
+    _write_recipe_yaml(tmp_path, "bmad-module-skill-forge", _RECIPE_NPM_SKILL_FORGE)
+    _write_conda_meta(tmp_path, "default", "bmad-module-skill-forge", "12.0.0")
+    _stub_fetch_by_package(monkeypatch, {"bmad-module-skill-forge": latest})
+
+    findings = bmad_method.gather(tmp_path)
+
+    drift = [f for f in findings if f.check == "bmad-suite-upstream-drift"]
+    assert [f.status for f in drift] == [status]
+    if status is DoctorStatus.WARN:
+        assert drift[0].evidence == {
+            "package": "bmad-module-skill-forge",
+            "probe_class": "npm",
+            "installed": "14.2.0",
+            "latest_upstream": "14.3.0",
+        }
+    else:
+        assert drift[0].evidence == {"packages_checked": 1, "packages_watched": 1}
+
+
+@pytest.mark.parametrize(
+    "repo_line",
+    [
+        "",
+        "  cfe-upstream-repo:\n",
+        "  cfe-upstream-repo: 7\n",
+        "  cfe-upstream-repo: https://gitlab.com/armelhbobdad/bmad-module-skill-forge\n",
+        "  cfe-upstream-repo: https://github.com/armelhbobdad\n",
+        "  cfe-upstream-repo: https://github.com/someone-else/bmad-module-skill-forge\n",
+    ],
+    ids=["absent", "null", "a-number", "another-host", "an-owner-alone", "another-repository"],
+)
+def test_a_recipe_whose_repository_is_not_a_lock_source_gives_no_installed_version(
+    tmp_path: Path, repo_line: str
+) -> None:
+    # The homepage names the lock source, so the text is parsed; what maps is the repository key, read whole.
+    recipe = (
+        "about:\n  homepage: https://github.com/armelhbobdad/bmad-module-skill-forge\n"
+        "extra:\n  cfe-upstream-registry: npm\n" + repo_line
+    )
+    _write_installed(tmp_path, "7.2.0", extra=_SKILL_FORGE_LOCKED)
+    _write_recipe_yaml(tmp_path, "bmad-module-skill-forge", recipe)
+    lock = bmad_method._read_skills_lock(tmp_path)
+
+    assert bmad_method._installed_suite_versions(tmp_path, ("bmad-module-skill-forge",), lock) == {}
+
+
+def test_a_member_the_skills_lock_does_not_hold_is_installed_at_its_pixi_lock_pin(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Its installed version is the pixi.lock pin -- the newest across the lock's records, and ahead of whatever an
+    # environment holds.
+    _write_pixi(tmp_path, _PIXI_V7 + 'bmad-eval-quality = ">=13.0.0,<14"\n')
     _write_installed(tmp_path, "7.2.0")
     _write_pixi_lock(
         tmp_path,
-        "bmad-module-skill-forge-11.0.0-h5585027_0.conda",
-        "bmad-module-skill-forge-12.0.0-h5585027_0.conda",
-        "bmad-module-skill-forge-12.0.0-h3ae0c29_0.tar.bz2",
+        "bmad-eval-quality-11.0.0-h5585027_0.conda",
+        "bmad-eval-quality-12.0.0-h5585027_0.conda",
+        "bmad-eval-quality-12.0.0-h3ae0c29_0.tar.bz2",
     )
-    _write_conda_meta(tmp_path, "default", "bmad-module-skill-forge", "13.1.0")
+    _write_conda_meta(tmp_path, "default", "bmad-eval-quality", "13.1.0")
     _no_network(monkeypatch)
 
     findings = bmad_method.gather(tmp_path, offline=True)
 
     floor = [f for f in findings if f.check == "bmad-suite-floor-drift"]
-    assert [(f.evidence["package"], f.evidence["installed"]) for f in floor] == [("bmad-module-skill-forge", "12.0.0")]
+    assert [(f.evidence["package"], f.evidence["installed"]) for f in floor] == [("bmad-eval-quality", "12.0.0")]
     assert ">=13.0.0" in floor[0].message
 
 

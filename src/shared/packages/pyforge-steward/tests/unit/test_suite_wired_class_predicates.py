@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pyforge.steward.provision import _SKIPPED_MODULES, _SUPPORTED_MODULES, _V6_MODULE_NAMES, module_install_states
+from pyforge.steward.provision import _V6_MODULE_NAMES, module_install_states
 from pyforge.steward.suite import (
     INSTALL_CLASS_CLI,
     INSTALL_CLASS_INSTALLER_TREE,
@@ -117,11 +117,12 @@ def test_dashboard_docs_surface_alone_is_not_wired(tmp_path: Path):
     probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
     assert probe.value != "wired"
     assert probe.value == "missing"
+    assert probe.detail == "VS Code extension / web: pixi.toml declares no task bmad-dashboard-install"
 
 
 def test_dashboard_pixi_task_is_runnable(tmp_path: Path):
     (tmp_path / "pixi.toml").write_text(
-        '[feature.bmad-ui.tasks.bmad-dashboard-install]\ncmd = "bmad-dashboard-install"\n',
+        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "bmad-dashboard-install"\n',
         encoding="utf-8",
     )
     probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
@@ -231,20 +232,11 @@ def test_module_code_on_a_partial_v7_install_names_what_disagrees(tmp_path: Path
     )
 
 
-def test_cap3_five_and_skip_class_untouched():
-    assert set(_SUPPORTED_MODULES) == {
-        "bmb",
-        "tea",
-        "cis",
-        "utility-skills",
-        "manticore",
-    }
-    assert "wds" in _SKIPPED_MODULES
+def test_the_skip_class_stays_after_its_last_member_left_the_roster():
     # WDS left the roster 2026-09-05 (Story 45.1); the skip class itself stays.
     assert "bmad-method-wds-expansion" not in _by_name()
     retired = SuitePackageDef(name="retired-module", install_class=INSTALL_CLASS_SKIP)
     assert probe_wired(Path("."), retired).value == "skip"
-    assert "skf" not in _SUPPORTED_MODULES
 
 
 def test_cli_class_is_runnable_only_when_bin_on_path(tmp_path: Path, monkeypatch):
@@ -287,7 +279,7 @@ def test_report_names_each_of_the_six_by_class(tmp_path: Path):
     playbook.parent.mkdir(parents=True)
     playbook.write_text("npx skills add bmad-labs/skills\n", encoding="utf-8")
     (tmp_path / "pixi.toml").write_text(
-        '[feature.bmad-ui.tasks.bmad-dashboard-install]\ncmd = "x"\n[feature.bmad-ui.tasks.mybmad]\ncmd = "y"\n',
+        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "x"\n[feature.any-feature.tasks.mybmad]\ncmd = "y"\n',
         encoding="utf-8",
     )
 
@@ -387,23 +379,21 @@ def test_bmb_partial_dirs_stays_unwired_even_with_the_config_key_present(tmp_pat
     assert probe.value == "unwired"
 
 
-def test_module_code_roster_wires_tea_cis_utility_skills(tmp_path: Path):
-    """`tea`/`utility-skills` via `_bmad/custom/config.toml` (AD-9); `cis`
-    via the still-unmigrated legacy `_bmad/config.yaml` fallback -- exactly
-    the two-location read `module_install_states` already implements."""
+def test_a_6x_roster_wires_no_module_code(tmp_path: Path):
+    """Story 173.2: steward can no longer install what a 6.x roster names, so `_bmad/custom/config.toml` and
+    `_bmad/config.yaml` are not read; only the install record wires a module."""
     config_toml = tmp_path / "_bmad" / "custom" / "config.toml"
     config_toml.parent.mkdir(parents=True)
-    config_toml.write_text(
-        '[modules.tea]\nprovisioned_by = "steward"\n\n[modules.utility-skills]\nprovisioned_by = "steward"\n',
-        encoding="utf-8",
-    )
-    config_yaml = tmp_path / "_bmad" / "config.yaml"
-    config_yaml.write_text("cis:\n  provisioned_by: steward\n", encoding="utf-8")
+    config_toml.write_text('[modules.tea]\nprovisioned_by = "steward"\n', encoding="utf-8")
+    (tmp_path / "_bmad" / "config.yaml").write_text("cis:\n  provisioned_by: steward\n", encoding="utf-8")
 
     by_name = _by_name()
-    assert probe_wired(tmp_path, by_name["bmad-method-test-architecture-enterprise"]).value == "wired"
-    assert probe_wired(tmp_path, by_name["bmad-creative-intelligence-suite"]).value == "wired"
-    assert probe_wired(tmp_path, by_name["bmad-utility-skills"]).value == "wired"
+    for name, code in (
+        ("bmad-method-test-architecture-enterprise", "tea"),
+        ("bmad-creative-intelligence-suite", "cis"),
+    ):
+        probe = probe_wired(tmp_path, by_name[name])
+        assert (probe.value, probe.detail) == ("unwired", f"install record: {code} not installed")
 
 
 def test_module_code_roster_absent_is_unwired_even_with_stray_skill_dirs(tmp_path: Path):

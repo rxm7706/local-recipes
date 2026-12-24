@@ -210,32 +210,18 @@ entry = "marshal seed state"
 evidence = ".marshal/seed-state.yml:73 -- skips list names the v6 top-level _bmad-output/implementation-artifacts link; data only"
 
 [[reader]]
-path = "_bmad/_config/skf-manifest.yaml"
-touch = "inert"
-handling = "inert"
-entry = "SKF installer manifest; skf-setup"
-evidence = "_bmad/_config/skf-manifest.yaml:11 -- forge_data_folder value (:11) and listed output .gitkeep (:487); skf-setup creates the folder with mkdir -p (skf-setup/references/write-config.md:59)"
-
-[[reader]]
 path = "_bmad/config.toml"
 touch = "inert"
 handling = "inert"
 entry = "BMAD config resolve_config.py -> skf-* skills"
-evidence = "_bmad/config.toml:21 -- forge_data_folder config value under pyforge-atlas Tier 3; skf-setup creates it (write-config.md:59)"
+evidence = "_bmad/config.toml:21 -- forge_data_folder config value under pyforge-atlas Tier 3; skf-init-forge creates it if missing (.agents/skills/skf-init-forge/references/detect-and-tier.md:74, read 2026-12-24)"
 
 [[reader]]
 path = "_bmad/custom/config.toml"
 touch = "inert"
 handling = "inert"
 entry = "BMAD config resolve_config.py -> skf-* skills"
-evidence = "_bmad/custom/config.toml:28 -- forge_data_folder override value; skf-setup creates it (write-config.md:59)"
-
-[[reader]]
-path = "_bmad/skf/config.yaml"
-touch = "inert"
-handling = "inert"
-entry = "BMAD config resolve_config.py -> skf-* skills"
-evidence = "_bmad/skf/config.yaml:32 -- forge_data_folder config value; skf-setup creates it (write-config.md:59)"
+evidence = "_bmad/custom/config.toml:25 -- forge_data_folder override value; skf-init-forge creates it if missing (.agents/skills/skf-init-forge/references/detect-and-tier.md:74, read 2026-12-24)"
 
 [[reader]]
 path = "pixi.toml"

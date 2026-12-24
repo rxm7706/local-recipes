@@ -7,7 +7,7 @@ Read `AGENTS.md` at the repo root first.
 
 - **Everything starts with a Dream in `docs/dreams/*.md`** — the raw aspiration; the station's
   initiative ticket is the Spec (its requirement lines change only through `bmad-agent-po`), and an
-  entry of its ticket tree is the Story, whose plan's own `status` is the only status.
+  entry of its ticket tree is the Story, whose only status sits in its plan, or in its result file where it has no plan.
 - **The active spec is a BMAD artifact** in the planning store, `_bmad-output/program-pyforge/`.
 - Tiers, do not cross them: Tier-0 Dream = `docs/dreams/`; Tier-2 spec & planning =
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`; Tier-3 execution output =

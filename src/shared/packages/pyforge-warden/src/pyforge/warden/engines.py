@@ -87,11 +87,12 @@ from __future__ import annotations
 import dataclasses
 import os
 import re
-import shutil
+import shlex
+import stat
 import subprocess
 import tempfile
 import tomllib
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -302,12 +303,19 @@ def pixi_build_refusal(root: Path) -> str | None:
     return None
 
 
-# Story 11.3: ``tea-test-review`` advisory spawn budget — mirrors the CLI's
-# own ``--timeout-ms`` default (1800 s). Not in {1, 2, 130}, same sole-
+# Story 11.3: the TEA advisory's spawn budget. Not in {1, 2, 130}, same sole-
 # ownership exit-literal guard rationale as ``DEPTRY_TIMEOUT_SECONDS``.
 TEA_TEST_REVIEW_TIMEOUT_SECONDS = 1800.0
+# Story 13.1: the full remote-tracking ref, never a short ``origin/main``.
 _TEA_DEFAULT_BASE_REF = "refs/remotes/origin/main"
-_TEA_DEFAULT_AGENT = "claude"
+# Story 40.1: the skill warden asks for, and the setting that names the command to run it.
+TEA_TEST_REVIEW_SKILL = "bmad-tea-test-review"
+WARDEN_TEA_REVIEW_RUNNER_ENV = "WARDEN_TEA_REVIEW_RUNNER"
+# The two settings that make a scan start the runner. The runner does not inherit them: with them, a ``warden scan``
+# inside its session would start it again.
+_TEA_ENABLING_SETTINGS = ("WARDEN_OPTIONAL_SCANNERS", WARDEN_TEA_REVIEW_RUNNER_ENV)
+# The most a runner's JSON may hold. A verdict is a score, a word or two and four counts.
+TEA_TEST_REVIEW_MAX_OUTPUT_BYTES = 1_048_576
 
 # Story 15.1: opengrep SAST advisory spawn budget (local rules only).
 OPENGREP_TIMEOUT_SECONDS = 300.0
@@ -357,6 +365,24 @@ def registered_engines() -> tuple[Engine, ...]:
     return tuple(factory() for factory in _ENGINE_FACTORIES)
 
 
+def _read_engine_output(path: str, max_bytes: int | None) -> bytes:
+    """The machine output an engine left at ``path``.
+
+    ``max_bytes`` (Story 40.1) is for a command whose output the scanned project can steer: a file that is not a
+    regular one, or that holds more, is refused with a ``ValueError`` that says so. The engine's timeout does not
+    cover this read, and reading a pipe or a device might not end."""
+    if max_bytes is None:
+        return Path(path).read_bytes()
+    nonblocking = getattr(os, "O_NONBLOCK", 0)  # opening a pipe nobody writes to must not wait
+    with open(path, "rb", opener=lambda name, flags: os.open(name, flags | nonblocking)) as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise ValueError("left something that is not a regular file as its output")
+        output = handle.read(max_bytes + 1)
+    if len(output) > max_bytes:
+        raise ValueError(f"wrote more than {max_bytes} bytes of output")
+    return output
+
+
 def _engine_env(
     build_argv: Callable[[str], list[str]],
     *,
@@ -365,6 +391,8 @@ def _engine_env(
     timeout: float = DEPTRY_TIMEOUT_SECONDS,
     extra_env: dict[str, str] | None = None,
     scrub_credentials: bool = False,
+    drop_env: Sequence[str] = (),
+    max_output_bytes: int | None = None,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
     """Run one engine subprocess under a normalized environment.
 
@@ -375,14 +403,16 @@ def _engine_env(
     ``NO_COLOR=1`` merged with an optional ``extra_env`` (Story 1.5: e.g.
     ``OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY``) over a COPY of the parent
     environment -- with ``scrub_credentials``, the copy
-    ``scrubbed_environment`` returns (EGM S56) --, ``stdin=DEVNULL``, and its own stdout/stderr routed to
+    ``scrubbed_environment`` returns (EGM S56), and without the names in
+    ``drop_env`` (Story 40.1) --, ``stdin=DEVNULL``, and its own stdout/stderr routed to
     ``DEVNULL`` — an engine's human chatter never reaches our contract
     streams, and only the output file is read.
 
     Returns ``(decoded-machine-output-text, None, exit_code)`` on success, or
     ``(None, ErrorRecord, exit_code)`` on a typed failure:
     ``FileNotFoundError`` → ``engine-unavailable``; ``TimeoutExpired`` →
-    ``engine-timeout``; an undecodable (non-utf-8) machine-output file →
+    ``engine-timeout``; an undecodable (non-utf-8) machine-output file, or
+    one ``_read_engine_output`` refuses under ``max_output_bytes`` →
     ``engine-output-unparseable``; any other OS failure spawning the child →
     ``engine-execution-failed``. ``exit_code`` is ``None`` on every
     EARLY-RETURN path (mkstemp failure, spawn ``FileNotFoundError``/
@@ -410,6 +440,8 @@ def _engine_env(
         #                    try so the finally's unlink runs even if close
         #                    raises (Gemini PR #54: no temp-file leak).
         env = scrubbed_environment(os.environ) if scrub_credentials else dict(os.environ)
+        for dropped in drop_env:
+            env.pop(dropped, None)
         env["NO_COLOR"] = "1"
         if extra_env:
             env.update(extra_env)
@@ -476,7 +508,7 @@ def _engine_env(
         try:
             # utf-8-sig tolerates a leading BOM some tools prepend, then
             # decodes as utf-8; genuinely non-utf-8 bytes still raise below.
-            text = Path(output_path).read_bytes().decode("utf-8-sig")
+            text = _read_engine_output(output_path, max_output_bytes).decode("utf-8-sig")
         except UnicodeDecodeError:
             return (
                 None,
@@ -484,6 +516,16 @@ def _engine_env(
                     kind=ErrorKind.ENGINE_OUTPUT_UNPARSEABLE,
                     owner=owner,
                     message=f"engine {owner!r} produced non-utf-8 output",
+                ),
+                completed.returncode,
+            )
+        except ValueError as exc:
+            return (
+                None,
+                ErrorRecord(
+                    kind=ErrorKind.ENGINE_OUTPUT_UNPARSEABLE,
+                    owner=owner,
+                    message=f"engine {owner!r} {exc}",
                 ),
                 completed.returncode,
             )
@@ -566,53 +608,64 @@ def run_pixi_lock(*, cwd: Path, timeout: float = PIXI_LOCK_TIMEOUT_SECONDS) -> t
     return None, exit_code
 
 
+def tea_review_runner(environ: Mapping[str, str] | None = None) -> tuple[tuple[str, ...], str | None]:
+    """Story 40.1 (WARDEN-REQ-51): the runner the operator names for the TEA advisory, as ``(words, None)``, or
+    ``((), reason)`` when ``WARDEN_TEA_REVIEW_RUNNER`` names none that warden may start.
+
+    The variable is the only place warden reads a runner from: there is no default, and no configuration key or file
+    of the scanned project is asked. It is split into words as a POSIX shell splits them and never handed to a shell.
+    Its first word must be an absolute path: a bare word would be looked up on PATH, and warden would then run what it
+    found there, not what the operator named. The later words are not checked: a command that looks one of them up in
+    its working folder, as ``python -m <name>`` does, finds the empty folder ``run_tea_test_review_engine`` makes."""
+    env = os.environ if environ is None else environ
+    try:
+        words = tuple(shlex.split(env.get(WARDEN_TEA_REVIEW_RUNNER_ENV, "")))
+    except ValueError as exc:
+        return (), f"{WARDEN_TEA_REVIEW_RUNNER_ENV} cannot be read as a command line: {exc}"
+    if not words:
+        return (), (
+            f"no runner is named: set {WARDEN_TEA_REVIEW_RUNNER_ENV} to a command that runs the skill "
+            f"{TEA_TEST_REVIEW_SKILL}"
+        )
+    if not os.path.isabs(words[0]):
+        return (), f"{WARDEN_TEA_REVIEW_RUNNER_ENV} must start with the absolute path of a command"
+    return words, None
+
+
 def run_tea_test_review_engine(
     *,
-    binary: str,
-    cwd: Path,
+    runner: Sequence[str],
+    project_root: Path,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
-    """Story 11.3: run ``tea-test-review`` through ``_engine_env`` (the sole
-    subprocess seam). ``--json`` names ``_engine_env``'s machine-output
-    tempfile; ``--output`` names a scratch markdown report in system temp
-    that this call creates and removes — never ``cwd``. Returns the decoded
-    ``--json`` text, a typed ``ErrorRecord`` (or ``None``), and the child's
-    exit code — same triple shape as ``_engine_env`` itself."""
-    try:
-        handle, report_path = tempfile.mkstemp(suffix=".md", prefix="pdos-tea-report-")
-    except OSError as exc:
-        return (
-            None,
-            ErrorRecord(
-                kind=ErrorKind.ENGINE_EXECUTION_FAILED,
-                owner="tea-test-review",
-                message=f"could not create a temp report file: {exc.__class__.__name__}",
-            ),
-            None,
-        )
-    try:
-        os.close(handle)
-        text, error, exit_code = _engine_env(
+    """Run the operator's TEA runner through ``_engine_env`` (the sole subprocess seam; Story 11.3, Story 40.1).
+
+    ``runner`` is the operator's words, from ``tea_review_runner``. Warden appends the skill to run, the scanned
+    project's root, the base ref to diff from and ``--json`` with ``_engine_env``'s machine-output tempfile. The
+    runner starts in an empty folder made for the run and deleted after it, not in the project, so that a module or
+    script it names is not loaded from the project. Returns the decoded ``--json`` text, a typed ``ErrorRecord`` (or
+    ``None``), and the child's exit code, the same triple as ``_engine_env`` itself. The runner's whole contract is in
+    ``tea_advisory``'s module docstring."""
+    root = str(project_root.resolve())
+    # A runner may leave files warden cannot delete; that must not cost the verdict it returned.
+    with tempfile.TemporaryDirectory(prefix="pdos-tea-", ignore_cleanup_errors=True) as folder:
+        return _engine_env(
             lambda json_output_path: [
-                binary,
+                *runner,
+                "--skill",
+                TEA_TEST_REVIEW_SKILL,
+                "--project-root",
+                root,
                 "--base",
                 _TEA_DEFAULT_BASE_REF,
-                "--output",
-                report_path,
                 "--json",
                 json_output_path,
-                "--agent",
-                _TEA_DEFAULT_AGENT,
             ],
             owner="tea-test-review",
-            cwd=cwd,
+            cwd=Path(folder),
             timeout=TEA_TEST_REVIEW_TIMEOUT_SECONDS,
+            drop_env=_TEA_ENABLING_SETTINGS,
+            max_output_bytes=TEA_TEST_REVIEW_MAX_OUTPUT_BYTES,
         )
-        return text, error, exit_code
-    finally:
-        try:
-            os.unlink(report_path)
-        except OSError:
-            pass
 
 
 def build_opengrep_scan_argv(
@@ -976,21 +1029,13 @@ def _doctor_check_feed(
 
 
 def _doctor_check_tea(target: Path) -> DoctorCheck:
-    """Story 11.2 (suite:AD-9): the ``tea-test-review`` advisory scanner's
-    presence self-check -- ALWAYS ``ok=True`` (mirrors ``_doctor_check_feed``'s
-    own "operating air-gapped" convention one level up): an advisory lens
-    has no default gate to fail against, so there is nothing for
-    ``--doctor`` to flag even when TEA is fully absent (the shipped
-    default: this repo's own ``pyforge-warden`` pixi environment does not
-    depend on the ``bmad-method-test-architecture-enterprise`` conda
-    package). Names which HALF is present/absent -- the suite:AD-9 roster entry
-    (``target/_bmad/custom/config.toml``'s ``[modules.tea]`` table, written
-    by ``steward provision --module tea``) and the ``tea-test-review``
-    binary on PATH -- so an operator can tell "never provisioned" apart
-    from "provisioned but not installed in THIS environment". A malformed
-    or unreadable ``config.toml`` degrades to "no roster entry" (informational,
-    not a doctor problem — the same fail-open posture ``run_tea_test_review``
-    itself uses for a broken binary)."""
+    """Story 11.2 (suite:AD-9), Story 40.1: what the ``tea-test-review`` advisory scanner still needs -- ALWAYS
+    ``ok=True`` (mirrors ``_doctor_check_feed``'s own "operating air-gapped" convention one level up): an advisory
+    lens has no default gate to fail against, so there is nothing for ``--self-check`` to flag even when TEA is
+    fully absent. Names which HALF is missing -- the suite:AD-9 roster entry (``target/_bmad/custom/config.toml``'s
+    ``[modules.tea]`` table, written by ``steward provision --module tea``) and the runner the operator names
+    (``tea_review_runner``) -- and does not start the runner. A malformed or unreadable ``config.toml`` degrades to
+    "no roster entry" (informational, not a doctor problem)."""
     config_path = target / "_bmad" / "custom" / "config.toml"
     roster_present = False
     if config_path.is_file():
@@ -1002,29 +1047,16 @@ def _doctor_check_tea(target: Path) -> DoctorCheck:
         modules = document.get("modules")
         if isinstance(modules, Mapping):
             roster_present = "tea" in modules
-    binary_present = shutil.which("tea-test-review") is not None
-    if roster_present and binary_present:
-        message = (
-            "tea-test-review: [modules.tea] roster entry and binary both "
-            "present -- the advisory scanner can run when enabled via "
-            "WARDEN_OPTIONAL_SCANNERS=tea-test-review"
-        )
-    elif roster_present:
-        message = (
-            "tea-test-review: [modules.tea] roster entry present but the "
-            "binary is not on PATH -- the advisory scanner contributes "
-            "nothing until it is installed"
-        )
-    elif binary_present:
-        message = (
-            "tea-test-review: binary on PATH but no [modules.tea] roster "
-            "entry -- steward provision --module tea has not run here"
-        )
+    _runner, no_runner = tea_review_runner()
+    missing = [] if roster_present else ["no [modules.tea] roster entry: run steward provision --module tea"]
+    if no_runner is not None:
+        missing.append(no_runner)
+    if missing:
+        message = "operating without tea-test-review: " + "; ".join(missing)
     else:
         message = (
-            "operating without tea-test-review: no [modules.tea] roster "
-            "entry and no binary on PATH -- the advisory scanner "
-            "contributes nothing"
+            "tea-test-review: [modules.tea] roster entry present and a runner named -- the advisory scanner can "
+            "run when enabled via WARDEN_OPTIONAL_SCANNERS=tea-test-review"
         )
     return DoctorCheck(name="tea", ok=True, message=message)
 

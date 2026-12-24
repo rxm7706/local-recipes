@@ -7,8 +7,6 @@ stateScript: 'scripts/campaign-state.py'
 validateScript: 'scripts/campaign-validate-state.py'
 ---
 
-<!-- Config: communicate in {communication_language}. -->
-
 # Export
 
 ## STEP GOAL:
@@ -39,7 +37,7 @@ Classify every completed skill against its quality gate, passing `--directive-fi
 uv run {gateScript} classify --state-file {stateFile} [--directive-file <campaign.directive_path>]
 ```
 
-Each completed skill gets a `verdict`: `pass` (score at or above its `soft_target`), `fallback` (at or above its `soft_fallback`) or `fail` (below the fallback, or no score). Only `pass` and `fallback` skills are export candidates (`export[]`); `excluded[]` lists the others with their `reason`, and they stay on disk and in the report. Each row's `export_name` is the skill folder its build wrote, the name `skf-export-skill` resolves: for a Tier B skill quick-skill names it after the library, not the campaign target. A Tier B score is the skill-check score QS records, not a test-skill score. Log each `excluded[]` skill to the decision log, and the call's `directive_notice`, when not null, with `--once` as step-05 does: `uv run {stateScript} log --log-file {decisionLogFile} --type event --once --text '<directive_notice>'`. On exit 2 (an override that breaks the gate, or a directive that cannot be read), HALT (exit code 2, `invalid-input`) with its `error`.
+Each completed skill gets a `verdict`: `pass` (score at or above its `soft_target`), `fallback` (at or above its `soft_fallback`) or `fail` (below the fallback, or no score). Only `pass` and `fallback` skills are export candidates (`export[]`); `excluded[]` lists the others with their `reason`, and they stay on disk and in the report. Each row's `export_name` is the skill folder its build wrote, the name `skf-export-skill` resolves: for a Tier B skill quick-skill names it after the library, not the campaign target. A Tier B score is the SKF Skill Check score QS records, not a test-skill score. Log each `excluded[]` skill to the decision log, and the call's `directive_notice`, when not null, with `--once` as step-05 does: `uv run {stateScript} log --log-file {decisionLogFile} --type event --once --text '<directive_notice>'`. On exit 2 (an override that breaks the gate, or a directive that cannot be read), HALT (exit code 2, `invalid-input`) with its `error`.
 
 If `export[]` is empty (no completed skill, or none clears the gate), display a warning naming any `excluded[]` skills and proceed directly to §6 (stage completion): there is nothing to export.
 
@@ -49,7 +47,7 @@ Show one row per `skills[]` entry with its name, tier, quality score, verdict, `
 
 Present the export confirmation gate:
 
-"**Export Gate — Confirm before writing files**
+"**Export Gate: Confirm before writing files**
 
 {N} skill(s) that clear the quality gate, listed in the §3 view, will be exported via `skf-export-skill`:
 
@@ -64,7 +62,7 @@ Choose [E] or [C]:"
 
 #### On `[C]ancel`:
 
-Display: "Export cancelled by operator. Campaign halted gracefully — no files written. Resume later to retry export."
+Display: "Export cancelled by operator. Campaign halted gracefully (no files written). Resume later to retry export."
 
 Log the cancellation (type `decision`), then HALT with exit code 11 (`export-cancelled`). Do NOT mark the campaign as failed: this is a graceful, resumable halt, and nothing of this stage is written, so the operator may resume later at this gate.
 

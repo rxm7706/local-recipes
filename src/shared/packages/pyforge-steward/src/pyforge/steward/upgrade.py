@@ -14,12 +14,13 @@ the add form writes the moved rows' ``ref`` and skill names into the module set 
 Skills CLI the locked bmad-method package carries (``DO_NOT_TRACK=1``, stdin closed, the install ids the module
 set names), removes each retired name and writes each row's ``commit`` from the lock; ``--restore`` restores from the
 lock by the frozen form; ``--update`` moves skills by the update form. Each then runs the estate's setup step with the
-tracked answers, the override check (a render that halts stops it), lays Skill Forge's folders from the conda package
-``pixi.lock`` pins (CAP-15), and holds the tree to the lock check, which stops it on a finding, so an update that moves
-a skill to a ref no row names stops there. An apply whose installs change nothing is a refusal (trap 12), never a
-green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts
-``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers (CAP-11), and
-``_bmad/skf/**`` keep their bytes. The 6.x installer drive, its release catalogs (archived under
+tracked answers and the override check (a render that halts stops it), records in each row the digest of the scripts
+setup laid for its module (Story 173.1), and holds the tree to the lock check, which stops it on a finding, so an
+update that moves a skill to a ref no row names stops there. An apply whose installs change nothing is a refusal
+(trap 12), never a green. ``_bmad/custom/**`` changes only by a rename the pre-flight named; the scripts
+``docs/governance/bmad-estate-scripts.toml`` lists, which carry the estate's multi-project layers (CAP-11), keep their
+bytes. Skill Forge is a row like any other (CAP-15; operator ruling 2026-12-24, Story 173.1): the
+step that laid its folders from a conda package is retired. The 6.x installer drive, its release catalogs (archived under
 ``data/bmad_core_releases/``, read by no steward code), the local-customization re-apply (STEWRD-CAP-16)
 and the shim retirement (STEWRD-CAP-17) are gone: v7 keeps no manifest, ships no shims, and its package
 carries no skill source to merge against.
@@ -52,7 +53,6 @@ and apply surface an operator runs.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import functools
 import hashlib
 import json
@@ -135,119 +135,8 @@ def repo_root() -> Path:
     raise UpgradeError("cannot locate repo root (scripts/bmad-loop-worktree not found walking up)")
 
 
-# ── Skill Forge, the one custom module (CAP-15) ─────────────────────────────
-
-
-@dataclass(frozen=True)
-class SkillDirVerification:
-    """``.agents/skills/<name>-*`` and the catalog's ``beside_skills`` folders compared
-    against the catalog's packaged source (CAP-15).
-
-    A finding, never a gate: a missing pixi env must not turn a coherent apply red.
-    The apply lays a folder that differs before it verifies (Story 100.12), so a
-    mismatch here means the lay step could not run or could not write.
-    """
-
-    packaged_source: str
-    expected: int
-    equal: int
-    mismatched: tuple[str, ...]
-    missing: tuple[str, ...]
-    ok: bool
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "packaged_source": self.packaged_source,
-            "expected": self.expected,
-            "equal": self.equal,
-            "mismatched": list(self.mismatched),
-            "missing": list(self.missing),
-            "ok": self.ok,
-        }
-
-
-@dataclass(frozen=True)
-class CustomModuleDef:
-    """One release-catalog ``custom_modules`` entry (CAP-15, Story 14.7).
-
-    The catalog only ANNOTATES: selection comes from the installed manifest.
-    ``own_installer`` is the argv steward runs from the repo root after the
-    core apply; ``config_paths`` are the module-owned files steward snapshots
-    before and restores verbatim after; ``pin`` (optional) lands on the core
-    argv as ``--pin <name>=<pin>``, which the 6.12 core installer does not apply
-    to a custom module's skills; ``packaged_source`` (optional, repo-relative) is
-    the locked package's source tree, which the apply lays ``.agents/skills/<name>-*``
-    from, linking each into the harness folders, and verifies them against (Stories
-    100.12 and 164.13); ``beside_skills`` (optional)
-    names the folders the module's skill scripts load from beside the skills
-    (skf: ``shared``, ``knowledge``), laid and verified the same way.
-    """
-
-    name: str
-    own_installer: tuple[str, ...]
-    config_paths: tuple[str, ...]
-    pin: str | None
-    packaged_source: str | None
-    notes: str
-    beside_skills: tuple[str, ...] = ()
-
-
-def load_custom_modules(catalog: Mapping[str, Any]) -> tuple[CustomModuleDef, ...]:
-    """Parse ``custom_modules`` from a loaded catalog (tolerant of a missing key).
-
-    Raises ``UpgradeError`` naming the catalog key on a non-list value, a
-    non-mapping entry, an empty ``name``, or an ``own_installer`` that is not a
-    non-empty list of strings. ``pin`` is ``None`` unless a non-empty string.
-    """
-    raw = catalog.get("custom_modules") or []
-    if not isinstance(raw, list):
-        raise UpgradeError(f"release catalog key `custom_modules` must be a list, got {type(raw).__name__}")
-    out: list[CustomModuleDef] = []
-    for index, entry in enumerate(raw):
-        key = f"custom_modules[{index}]"
-        if not isinstance(entry, Mapping):
-            raise UpgradeError(f"release catalog key `{key}` is not a mapping")
-        name = entry.get("name")
-        if not isinstance(name, str) or not name.strip():
-            raise UpgradeError(f"release catalog key `{key}.name` must be a non-empty string")
-        own = entry.get("own_installer")
-        if not isinstance(own, list) or not own or not all(isinstance(part, str) and part.strip() for part in own):
-            raise UpgradeError(
-                f"release catalog key `{key}.own_installer` must be a non-empty list "
-                "of argv strings (e.g. [bmad-module-skill-forge, update])"
-            )
-        config_paths_raw = entry.get("config_paths") or []
-        if not isinstance(config_paths_raw, list):
-            raise UpgradeError(f"release catalog key `{key}.config_paths` must be a list")
-        config_paths = tuple(str(p).replace("\\", "/") for p in config_paths_raw if str(p).strip())
-        pin_raw = entry.get("pin")
-        pin = pin_raw.strip() if isinstance(pin_raw, str) and pin_raw.strip() else None
-        source_raw = entry.get("packaged_source")
-        packaged_source = (
-            str(source_raw).replace("\\", "/") if isinstance(source_raw, str) and source_raw.strip() else None
-        )
-        beside_raw = entry.get("beside_skills") or []
-        if not isinstance(beside_raw, list) or not all(_is_plain_folder_name(part) for part in beside_raw):
-            raise UpgradeError(
-                f"release catalog key `{key}.beside_skills` must be a list of plain folder names "
-                "(no path separator, no leading dot), e.g. [shared, knowledge]"
-            )
-        out.append(
-            CustomModuleDef(
-                name=name.strip(),
-                own_installer=tuple(part.strip() for part in own),
-                config_paths=config_paths,
-                pin=pin,
-                packaged_source=packaged_source,
-                notes=str(entry.get("notes") or "").strip(),
-                beside_skills=tuple(dict.fromkeys(beside_raw)),
-            )
-        )
-    return tuple(out)
-
-
 def _is_plain_folder_name(value: object) -> bool:
-    """A single path component the apply may lay under ``.agents/skills`` — never a way out of it."""
+    """A single path component under ``.agents/skills`` the apply may remove — never a way out of it."""
     return (
         isinstance(value, str)
         and bool(value)
@@ -326,8 +215,7 @@ def _walk_files(folder: Path, ancestors: frozenset[str]) -> Iterator[Path]:
 def _fingerprint_tree(repo: Path, root: Path) -> dict[str, str]:
     """``{path relative to repo: sha256-hex}`` for every file under *root*, read through its links.
 
-    Pass ``root`` as *repo* too to key a tree by its own root (CAP-15 compares an
-    installed skill dir against the packaged copy that way). Since Story 164.13 the
+    Pass ``root`` as *repo* too to key a tree by its own root. Since Story 164.13 the
     walk enters links (``_walk_files``): ``Path.rglob`` entered none, so a folder of
     links fingerprinted as empty and two skills whose ``active`` links reach
     different versions fingerprinted as equal.
@@ -408,218 +296,12 @@ def list_changed_paths(repo: Path) -> tuple[str, ...]:
     return tuple(paths)
 
 
-_PYCACHE_DIR_NAME = "__pycache__"
-
-
-_EXECUTABLE_MARK = ":x"
-
-
-def _fingerprint_skill_dir(root: Path) -> dict[str, str]:
-    """``_fingerprint_tree`` keyed by *root*, without ``__pycache__`` (a helper that ran is no difference), and with an
-    executable file's digest marked: a folder that lost a script's executable bit is a changed folder
-    (DW-steward-164-7-9). Only this fingerprint reads a mode; ``_fingerprint_tree`` stays the content of a file."""
-    return {
-        rel: digest + (_EXECUTABLE_MARK if (root / rel).stat().st_mode & 0o111 else "")
-        for rel, digest in _fingerprint_tree(root, root).items()
-        if _PYCACHE_DIR_NAME not in rel.split("/")
-    }
-
-
-def _packaged_skill_dir_names(source: Path, module: CustomModuleDef) -> tuple[list[str], list[str]]:
-    """``(names to compare, beside_skills names the package does not ship)`` for one module."""
-    prefix = f"{module.name}-"
-    names = sorted(p.name for p in source.iterdir() if p.is_dir() and p.name.startswith(prefix))
-    absent: list[str] = []
-    for name in module.beside_skills:
-        if name in names:
-            continue
-        if (source / name).is_dir():
-            names.append(name)
-        else:
-            absent.append(name)
-    return names, absent
-
-
-def _verify_custom_module_skill_dirs(
-    repo: Path, module: CustomModuleDef
-) -> tuple[SkillDirVerification | None, tuple[str, ...]]:
-    """Compare every packaged ``<name>-*`` dir, and every ``beside_skills`` dir, with ``.agents/skills/<dir>``."""
-    if not module.packaged_source:
-        return None, (f"{module.name}: no packaged_source in the catalog — skill-dir verification skipped",)
-    source = repo / module.packaged_source
-    if not source.is_dir():
-        return None, (
-            f"{module.name}: packaged source {module.packaged_source} absent — skill-dir verification skipped",
-        )
-    prefix = f"{module.name}-"
-    installed_root = repo / skill_tree.CANONICAL
-    names, absent = _packaged_skill_dir_names(source, module)
-    if not names:
-        return None, (
-            f"{module.name}: packaged source {module.packaged_source} holds no "
-            f"{prefix}* dirs — skill-dir verification skipped",
-        )
-    equal = 0
-    mismatched: list[str] = []
-    missing: list[str] = []
-    unreadable: list[str] = []
-    for name in names:
-        installed = installed_root / name
-        if not installed.is_dir():
-            missing.append(name)
-            continue
-        packaged = source / name
-        try:
-            same = _fingerprint_skill_dir(installed) == _fingerprint_skill_dir(packaged)
-        except OSError as exc:
-            unreadable.append(f"{name} ({exc})")
-            same = False
-        if same:
-            equal += 1
-        else:
-            mismatched.append(name)
-    verification = SkillDirVerification(
-        packaged_source=module.packaged_source,
-        expected=len(names),
-        equal=equal,
-        mismatched=tuple(mismatched),
-        missing=tuple(missing),
-        ok=not mismatched and not missing,
-    )
-    notes: list[str] = []
-    if absent:
-        notes.append(
-            f"{module.name}: the catalog names {', '.join(absent)} beside the skills, but the packaged "
-            f"source {module.packaged_source} holds no such folder — not compared"
-        )
-    if unreadable:
-        notes.append(f"{module.name}: could not read {'; '.join(unreadable)} — counted as mismatched")
-    if not verification.ok:
-        notes.append(
-            f"{module.name}: {skill_tree.CANONICAL.as_posix()}/{prefix}* differs from the packaged "
-            f"source {module.packaged_source} — mismatched: {', '.join(mismatched) or '(none)'}; "
-            f"missing: {', '.join(missing) or '(none)'} (finding only — does not gate ok)"
-        )
-    return verification, tuple(notes)
-
-
 def _remove_path(path: Path) -> None:
     """Remove a file, a link or a whole folder. A link is unlinked, never followed."""
     if path.is_symlink() or path.is_file():
         path.unlink()
     elif path.is_dir():
         shutil.rmtree(path)
-
-
-def _replace_skill_dir(packaged: Path, installed: Path) -> str | None:
-    """Make *installed* a copy of *packaged* by a swap; the old copy is moved aside, never deleted in place.
-
-    The packaged copy is written beside *installed* first. Then the old copy is
-    renamed aside and the new one renamed in; when the second rename fails the
-    old copy is renamed back. So *installed* is the whole old copy or the whole
-    new one, with one exception the error names: when the way back fails too,
-    the old copy stays beside the folder as ``.<name>.replaced``. A run that
-    finds that copy and no folder puts it back before anything else, so neither
-    such a failure nor a run killed between the two renames loses it. Raises
-    ``OSError``. Returns a note when the swap held but the old copy could not be
-    removed afterwards, else ``None``. Refuses, with nothing written, an *installed*
-    that is a link (Story 164.13): a writer never writes through a link.
-    """
-    staging = installed.with_name(f".{installed.name}.laying")
-    retired = installed.with_name(f".{installed.name}.replaced")
-    if (retired.is_symlink() or retired.exists()) and not (installed.is_symlink() or installed.exists()):
-        retired.rename(installed)  # an interrupted swap: the only copy goes back first
-    if installed.is_symlink():
-        raise skill_tree.SkillWriteRefused(
-            f"{installed.name} is a link (-> {os.readlink(installed)}); a writer never writes through a link"
-        )
-    _remove_path(staging)  # what an interrupted run left
-    _remove_path(retired)
-    try:
-        shutil.copytree(packaged, staging, ignore=shutil.ignore_patterns(_PYCACHE_DIR_NAME))
-        had_old = installed.is_symlink() or installed.exists()
-        if had_old:
-            installed.rename(retired)
-        try:
-            staging.rename(installed)
-        except OSError as exc:
-            if had_old:
-                try:
-                    retired.rename(installed)
-                except OSError as back:
-                    raise OSError(
-                        f"{exc}; and the copy it replaced could not be put back ({back}): it is kept at "
-                        f"{retired.name} beside the folder, and the next run restores it"
-                    ) from exc
-            raise
-    except OSError as exc:
-        with contextlib.suppress(OSError):
-            _remove_path(staging)
-        if staging.is_symlink() or staging.exists():
-            raise OSError(f"{exc}; a partial copy stays at {staging.name} beside the folder") from exc
-        raise
-    try:
-        _remove_path(retired)
-    except OSError as exc:
-        return f"the copy it replaced could not be removed and stays at {retired.name}: {exc}"
-    return None
-
-
-def _lay_custom_module_skill_dirs(repo: Path, module: CustomModuleDef) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """Lay ``.agents/skills/<name>-*`` and the ``beside_skills`` dirs from the packaged source (Stories 100.12, 164.13).
-
-    The lock pins the module's package; the core installer clones the module's
-    repository at a ref of its own choosing, and on this estate no installer
-    writes the folders beside the skills. So after both installers a dir that
-    differs from the packaged source, or is missing, is replaced whole by the
-    packaged copy. A dir that already equals it is not touched. Since Story
-    164.13 the dir is the real one under ``.agents/skills/``, and each missing
-    link to it in ``.claude/skills/`` and ``.devin/skills/`` is made after it
-    (``skill_tree``): a name whose write would go through a link, whose harness
-    entry is a real folder, or that a locked module owns is refused and noted,
-    and a link that resolves is never removed. Returns ``(names laid, notes)``;
-    no packaged source means nothing is laid.
-    """
-    if not module.packaged_source:
-        return (), ()
-    source = repo / module.packaged_source
-    if not source.is_dir():
-        return (), ()
-    installed_root = repo / skill_tree.CANONICAL
-    shown = skill_tree.CANONICAL.as_posix()
-    names, _absent = _packaged_skill_dir_names(source, module)
-    laid: list[str] = []
-    notes: list[str] = []
-    for name in names:
-        packaged = source / name
-        installed = installed_root / name
-        try:
-            skill_tree.refuse_write(repo, (name,))
-            same = (
-                installed.is_dir()
-                and not installed.is_symlink()
-                and _fingerprint_skill_dir(installed) == _fingerprint_skill_dir(packaged)
-            )
-            leftover = None if same else _replace_skill_dir(packaged, installed)
-        except (OSError, skill_tree.SkillWriteRefused) as exc:
-            # A refusal, or a read, a copy or a swap that failed: the folder is as it was, and the verification
-            # reports it.
-            notes.append(f"{module.name}: could not lay {shown}/{name} from the packaged source: {exc}")
-            continue
-        if not same:
-            laid.append(name)
-        if leftover:
-            notes.append(f"{module.name}: {shown}/{name} was laid, but {leftover}")
-        try:
-            notes.extend(f"{module.name}: {note}" for note in skill_tree.link_harnesses(repo, name))
-        except (OSError, skill_tree.SkillWriteRefused) as exc:
-            notes.append(f"{module.name}: {shown}/{name} is in place, but could not be linked: {exc}")
-    if laid:
-        notes.append(
-            f"{module.name}: laid from the packaged source {module.packaged_source} (each differed from it "
-            f"or was missing after the installers ran): {', '.join(laid)}"
-        )
-    return tuple(laid), tuple(notes)
 
 
 # ============================================================================ BMAD v7: one move = a change of pinned refs
@@ -636,7 +318,6 @@ _SETUP_ANSWERS_RELATIVE_PATH = Path("docs/governance/bmad-setup-answers.toml")
 _ESTATE_SCRIPTS_RELATIVE_PATH = Path("docs/governance/bmad-estate-scripts.toml")
 _SETUP_STEP_RELATIVE_PATH = Path("scripts/bmad_setup.py")
 _OVERRIDE_CHECK_RELATIVE_PATH = Path("scripts/bmad_override_check.py")
-_SKF_RELATIVE_PATH = Path("_bmad/skf")
 _SKILL_ROOTS = (skill_tree.CANONICAL, *skill_tree.HARNESS_FOLDERS)
 # The rows a move takes by default: BMAD-METHOD's modules, which share one ref.
 _BMAD_METHOD_REPO = "bmad-code-org/BMAD-METHOD"
@@ -649,17 +330,6 @@ _GITHUB_CLONE_URL = "https://github.com/{repo}.git"
 # Overrides that are not a skill's layer (the override check's NOT_SKILL_LAYERS).
 _NOT_SKILL_LAYERS = frozenset({"config", "rules"})
 _APPLY_FORMS = ("add", "restore", "update")
-
-#: Skill Forge, the one custom module (CAP-15; STEWRD-CAP-193): outside the lock (operator ruling 2026-12-07 (y)), its
-#: folders laid under ``.agents/skills/`` from the conda package ``pixi.lock`` pins. Since Story 165.1 this is its
-#: definition; the 6.x release catalogs that carried it are archived.
-SKILL_FORGE_MODULE: dict[str, Any] = {
-    "name": "skf",
-    "own_installer": ["bmad-module-skill-forge", "update"],
-    "config_paths": ["_bmad/skf/config.yaml"],
-    "packaged_source": ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src",
-    "beside_skills": ["shared", "knowledge"],
-}
 
 #: Runs one argv in a folder with an environment (``None``: the caller's); tests pass a fake.
 ToolRunner = Callable[[Sequence[str], Path, Mapping[str, str] | None], subprocess.CompletedProcess[str]]
@@ -1310,9 +980,7 @@ class ApplyReport:
     zero_diff: bool
     custom_changes: tuple[str, ...]
     estate_scripts_changed: tuple[str, ...]
-    skf_changed: tuple[str, ...]
     lock_findings: tuple[str, ...]
-    skf_laid: tuple[str, ...]
     notes: tuple[str, ...] = ()
 
     @property
@@ -1322,7 +990,6 @@ class ApplyReport:
             and not self.zero_diff
             and not self.custom_changes
             and not self.estate_scripts_changed
-            and not self.skf_changed
             and not self.lock_findings
         )
 
@@ -1340,9 +1007,7 @@ class ApplyReport:
             "trap_id": TRAP_SILENT_NOOP_APPLY if self.zero_diff else None,
             "custom_changes": list(self.custom_changes),
             "estate_scripts_changed": list(self.estate_scripts_changed),
-            "skf_changed": list(self.skf_changed),
             "lock_findings": list(self.lock_findings),
-            "skf_laid": list(self.skf_laid),
             "notes": list(self.notes),
             "ok": self.ok,
         }
@@ -1382,9 +1047,17 @@ def _toml_string(value: str) -> str:
 
 
 def write_module_set_row(
-    repo: Path, name: str, *, ref: str | None = None, commit: str | None = None, skills: Sequence[str] | None = None
+    repo: Path,
+    name: str,
+    *,
+    ref: str | None = None,
+    commit: str | None = None,
+    skills: Sequence[str] | None = None,
+    scripts_digest: str | None = None,
 ) -> bool:
-    """Rewrite the ``ref``, ``commit`` or ``skills`` line of the row *name* in place; every other byte stays.
+    """Rewrite the ``ref``, ``commit``, ``skills`` or ``scripts_digest`` line of the row *name* in place; every other
+    byte stays. A row with no ``scripts_digest`` line gets one after its ``commit``; an empty *scripts_digest* takes the
+    line away.
 
     Returns whether the file changed. Raises ``UpgradeError`` when the row or one of its lines is not found.
     """
@@ -1417,6 +1090,16 @@ def write_module_set_row(
         replace_scalar("ref", ref)
     if commit is not None:
         replace_scalar("commit", commit)
+    if scripts_digest is not None:
+        text = f"scripts_digest = {_toml_string(scripts_digest)}\n" if scripts_digest else ""
+        held = next((i for i in range(start, end) if re.match(r"\s*scripts_digest\s*=", out[i])), None)
+        after = next((i for i in range(start, end) if re.match(r"\s*commit\s*=", out[i])), None)
+        if held is not None:
+            out[held] = text
+        elif after is None:
+            raise UpgradeError(f"the row {name!r} of {_MODULE_SET_RELATIVE_PATH.as_posix()} has no commit line")
+        elif text:
+            out[after] = out[after].rstrip("\n") + "\n" + text  # one item, so the lines after it keep their numbers
     if skills is not None:
         first = next((i for i in range(start, end) if re.match(r"\s*skills\s*=", out[i])), None)
         if first is None:
@@ -1434,6 +1117,31 @@ def write_module_set_row(
         return False
     path.write_text("".join(out), encoding="utf-8")
     return True
+
+
+def record_scripts_digests(repo: Path) -> tuple[str, ...]:
+    """Write into each row of the module set the digest of the scripts setup laid for its module; a row whose module
+    has none loses the line. Returns a note for each row it changed.
+
+    Agent sessions run the files setup copies to ``_bmad/<row name>/scripts/`` (Story 173.1). The digest and the
+    folder are the lock check's own functions, whose ``scripts`` rule then holds the folder to the row. The apply calls
+    this after setup exits 0. Setup compares a folder with the installed skills' scripts leaving ``__pycache__``,
+    ``.pyc`` and ``.pyo`` out on both sides, so a folder that differs in such a file alone reads as current and keeps
+    it. The digest leaves out ``__pycache__`` alone: a ``.pyc`` or ``.pyo`` beside the scripts is recorded with them.
+    """
+    check = _layout_check(repo)
+    notes: list[str] = []
+    for row in read_module_set(repo)[1]:
+        rel = check.laid_scripts(row.name)
+        folder = repo / rel
+        laid = folder.is_dir() and not folder.is_symlink()
+        if write_module_set_row(repo, row.name, scripts_digest=check.scripts_digest(folder) if laid else ""):
+            notes.append(
+                f"row {row.name}: scripts_digest is that of {rel} as setup laid it"
+                if laid
+                else f"row {row.name}: scripts_digest is taken away, since setup lays no {rel}"
+            )
+    return tuple(notes)
 
 
 def _custom_changes(
@@ -1458,10 +1166,6 @@ def _custom_changes(
         {k: v for k, v in before.items() if k not in moved}, {k: v for k, v in after.items() if k not in moved}
     )
     return differs, tuple(notes)
-
-
-def _tree_changes(before: Mapping[str, str], after: Mapping[str, str]) -> tuple[str, ...]:
-    return compare_custom_fingerprints(before, after)[1]
 
 
 def default_skills_cli(repo: Path) -> Path:
@@ -1496,13 +1200,12 @@ def apply_bmad_core_upgrade(
     - ``update``: the update form, ``update -p -y``, which can move a skill to a ref no row names.
 
     Each form then runs the estate's setup step with the tracked answers and the override check (a halting render
-    stops it), lays Skill Forge's folders from the conda package, stages the skill folders, the lock and the module
-    set, and runs the lock check, which stops it on a finding.
+    stops it), records the digest of the scripts setup laid for each module (``record_scripts_digests``), stages the
+    skill folders, the lock and the module set, and runs the lock check, which stops it on a finding.
 
     An apply whose installs change nothing is a refusal (``zero_diff``): what only the apply's own removal of a
     retired skill changed is no install's change. ``_bmad/custom/**`` may change only by a rename the pre-flight
-    named; the scripts the estate's list names and ``_bmad/skf/**`` keep their bytes. The checkout stays on the
-    review branch, uncommitted.
+    named; the scripts the estate's list names keep their bytes. The checkout stays on the review branch, uncommitted.
     """
     if form not in _APPLY_FORMS:
         raise UpgradeError(f"unknown apply form {form!r}; one of {', '.join(_APPLY_FORMS)}")
@@ -1550,7 +1253,6 @@ def apply_bmad_core_upgrade(
             raise UpgradeError("refuse to apply before any review branch exists: " + "; ".join(preflight.blocking))
 
     custom_before = fingerprint_custom_tree(repo)
-    skf_before = _fingerprint_tree(repo, repo / _SKF_RELATIVE_PATH)
     script_paths = _estate_script_paths(repo)
     scripts_before = {rel: _read_bytes(repo / rel) for rel in script_paths}
     review_branch = branch or default_apply_branch(ref or form)
@@ -1634,21 +1336,12 @@ def apply_bmad_core_upgrade(
             tool_env=None,
         )
 
-    laid: tuple[str, ...] = ()
     lock_findings: tuple[str, ...] = ()
     if stopped is None:
-        skill_forge = load_custom_modules({"custom_modules": [SKILL_FORGE_MODULE]})[0]
-        laid, lay_notes = _lay_custom_module_skill_dirs(repo, skill_forge)
-        verification, verify_notes = _verify_custom_module_skill_dirs(repo, skill_forge)
-        notes.extend(lay_notes)
-        notes.extend(verify_notes)
-        detail = f"laid {', '.join(laid)}" if laid else "nothing to lay"
-        if verification is None:
-            detail += " (no packaged source in this checkout)"
-        steps.append(ApplyStep("skill-forge", (), None, True, detail))
         staged = [p.as_posix() for p in (*_SKILL_ROOTS, _LOCK_RELATIVE_PATH, _MODULE_SET_RELATIVE_PATH)]
-        _git("add", "-A", "--", *(p for p in staged if os.path.lexists(repo / p)), cwd=repo, check=False)
         try:
+            notes.extend(record_scripts_digests(repo))
+            _git("add", "-A", "--", *(p for p in staged if os.path.lexists(repo / p)), cwd=repo, check=False)
             lock_findings = tuple(finding.line() for finding in _layout_check(repo).check(repo))
         except Exception as exc:  # the check's CannotJudge, or a load failure: no verdict is a stop
             lock_findings = (f"skill-lock-check: cannot judge -- {exc}",)
@@ -1669,7 +1362,6 @@ def apply_bmad_core_upgrade(
     custom_changes, custom_notes = _custom_changes(custom_before, fingerprint_custom_tree(repo), renames)
     notes.extend(custom_notes)
     scripts_changed = tuple(rel for rel in script_paths if _read_bytes(repo / rel) != scripts_before[rel])
-    skf_changed = _tree_changes(skf_before, _fingerprint_tree(repo, repo / _SKF_RELATIVE_PATH))
     return ApplyReport(
         form=form,
         target_ref=ref,
@@ -1682,9 +1374,7 @@ def apply_bmad_core_upgrade(
         zero_diff=not [path for path in changed if path not in own_removals],
         custom_changes=custom_changes,
         estate_scripts_changed=scripts_changed,
-        skf_changed=skf_changed,
         lock_findings=lock_findings,
-        skf_laid=laid,
         notes=tuple(notes),
     )
 
@@ -1720,7 +1410,6 @@ def format_apply(report: ApplyReport, *, as_json: bool) -> str:
         "estate scripts: "
         + (", ".join(report.estate_scripts_changed) if report.estate_scripts_changed else "unchanged")
     )
-    lines.append("_bmad/skf: " + ("; ".join(report.skf_changed) if report.skf_changed else "unchanged"))
     if report.notes:
         lines.append("notes:")
         lines.extend(f"  - {note}" for note in report.notes)
@@ -2349,19 +2038,28 @@ class NativePathClassDef:
     citation: str
 
 
-# Cited only from install-matrix.md Class → gate spot-check candidates.
+#: Skill Forge's preflight, where setup copies the scripts of its record.
+_SKF_PREFLIGHT = "_bmad/skf/scripts/skf-preflight.py"
+
+# Cited only from install-matrix.md Class → gate spot-check candidates. prove-landed runs these by default, so none
+# starts a package runner (`npx`, `uvx` and the like), which downloads a package it does not find and runs it (Story
+# 173.1). A command named without a path is looked up on PATH, and the copy found there is what runs:
+# `installer-selection` names `bmad-tea-install`, which the lock holds no package for, so that check fails to start
+# unless the machine has a copy of its own.
 NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="npm-cli",
         mode="executable",
-        argv=("npx", "bmad-method", "--version"),
-        citation="install-matrix.md Class → gate: npm CLI → npx bmad-method --version",
+        argv=("bmad-method", "--version"),
+        citation="install-matrix.md Class → gate: npm CLI → bmad-method --version (the locked package's command)",
     ),
     NativePathClassDef(
         class_id="own-npx",
         mode="executable",
-        argv=("npx", "bmad-module-skill-forge", "--help"),
-        citation=("install-matrix.md Class → gate: own-npx → npx bmad-module-skill-forge --help"),
+        # Skill Forge's skills come from its module-set row, and no environment holds its npm command. Its own
+        # preflight, as setup laid it, shows that its config resolves; whether the npm command answers is not checked.
+        argv=(sys.executable, _SKF_PREFLIGHT, "--project-root", ".", "--config-only"),
+        citation=(f"install-matrix.md Class → gate: own-npx → python {_SKF_PREFLIGHT} --project-root . --config-only"),
     ),
     NativePathClassDef(
         class_id="installer-selection",
@@ -2375,7 +2073,6 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
         # Matrix table: npx bmad-method install --custom-source <manticore URL>.
         # --help keeps the citation intact without mutating (dry-run surrogate).
         argv=(
-            "npx",
             "bmad-method",
             "install",
             "--custom-source",
@@ -2390,8 +2087,11 @@ NATIVE_PATH_SPOT_CHECK_CATALOG: tuple[NativePathClassDef, ...] = (
     NativePathClassDef(
         class_id="plugin-marketplace",
         mode="executable",
-        argv=("npx", "skills", "add", "--help"),
-        citation=("install-matrix.md Class → gate: plugin-marketplace → labs npx skills add --help"),
+        argv=("node", _SKILLS_CLI_RELATIVE_PATH.as_posix(), "add", "--help"),
+        citation=(
+            "install-matrix.md Class → gate: plugin-marketplace → labs, by the Skills CLI the locked bmad-method "
+            f"carries: node {_SKILLS_CLI_RELATIVE_PATH.as_posix()} add --help"
+        ),
     ),
     NativePathClassDef(
         class_id="uv-from-git",
@@ -2448,6 +2148,7 @@ def _default_command_runner(argv: Sequence[str], cwd: Path) -> subprocess.Comple
             list(argv),
             cwd=cwd,
             check=False,
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=_NATIVE_SPOT_CHECK_TIMEOUT_SEC,

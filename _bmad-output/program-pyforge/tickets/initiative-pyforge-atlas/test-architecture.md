@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 23bf13e3581c1fe1
+source_fingerprint: a7503e87ccad9190
 story_count: 185
-test_file_count: 192
+test_file_count: 195
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 185
 - **Epics parsed:** 58
-- **Test files inventoried:** 192 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 195 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `23bf13e3581c1fe1`
+- **Source fingerprint:** `a7503e87ccad9190`
 
 ## Risk Assessment
 
@@ -103,6 +103,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_controls.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py` | integration | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py` | integration | 54.2 |
+| `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_page_load.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py` | integration | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_identity_catalog_page.py` | integration | none observed |
 | `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_identity_gist_markdown.py` | integration | none observed |
@@ -119,6 +120,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/meta/test_cli_tool_parity.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 54.1 |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_foundry_full_mypy_lane.py` | meta | none observed |
+| `src/shared/packages/pyforge-atlas/tests/meta/test_kedro_skills_tasks.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_planning_record.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_portal_inventory_row.py` | meta | none observed |
 | `src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py` | meta | 47.1 |
@@ -272,6 +274,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_import_smoke.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_main_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_main_version.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_no_deprecated_kedro_call.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_one_duckdb_writer.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_pipeline_inventory.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py` | unit | 48.2 |

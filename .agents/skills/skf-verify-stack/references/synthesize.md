@@ -4,17 +4,11 @@ verdictRollupScript: 'scripts/skf-verdict-rollup.py'
 reportDeltaScript: 'scripts/skf-report-delta.py'
 coverageTallyScript: 'scripts/skf-coverage-tally.py'
 reportUpdateScript: 'scripts/skf-report-update.py'
-feasibilitySchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/references/feasibility-report-schema.md'
-  - '{project-root}/src/shared/references/feasibility-report-schema.md'
+feasibilitySchemaHelper: '{project-root}/_bmad/skf/scripts/shared/references/feasibility-report-schema.md'
 outputFile: '{outputFolderPath}/feasibility-report-{project_slug}-{timestamp}.md'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 inventoryFile: '{run_dir}/skill-inventory.json'
 ---
-
-<!-- Config: communicate in {communication_language}. Append the Executive Summary, synthesized verdict, and Recommendations to the report in {document_output_language}. -->
 
 # Step 5: Synthesize Verdict
 
@@ -24,18 +18,18 @@ Calculate the overall feasibility verdict based on all three analysis passes, ge
 
 ## Rules
 
-- Focus only on synthesizing findings from Steps 02-04 into a verdict — do not discover new findings
+- Focus only on synthesizing findings from Steps 02-04 into a verdict; do not discover new findings
 - Recommendations must name specific tools, libraries, or actions
 
 ## MANDATORY SEQUENCE
 
-**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, resolve `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound (first existing path wins), then run:
+**Halt envelope.** Every HALT in this step names its exit code, `halt_reason` and phase. In headless mode, stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "report_path": "{outputFile}"}`, adding `"path"` when the halt names one, read `{emitEnvelopeHelper}` from the frontmatter if it is not bound, then run:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-verify-stack --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If no candidate exists, or the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+Display the line it prints, then stop with the halt's exit code (`references/exit-codes.md` describes the envelope). If the emitter is missing, or it exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
 ### 1. Calculate Overall Verdict
 
@@ -66,8 +60,8 @@ For each non-verified finding across all passes, generate one actionable next st
 - "Run **[CS] Create Skill** or **[QS] Quick Skill** for `{library_name}`, then re-run **[VS]** to verify coverage."
 
 **Replaced / being-removed technology (from Step 02):**
-- "`{library_name}` is marked for removal/replacement in the architecture document — no skill is needed. Remove it from the architecture document (or, if it is in fact staying, correct the document to drop the removal marker), then re-run **[VS]**."
-- Do not emit a [CS]/[QS] recommendation for a Replaced technology — forging a skill for a technology that is being deleted is exactly the misfire this category prevents.
+- "`{library_name}` is marked for removal/replacement in the architecture document; no skill is needed. Remove it from the architecture document (or, if it is in fact staying, correct the document to drop the removal marker), then re-run **[VS]**."
+- Do not emit a [CS]/[QS] recommendation for a Replaced technology: forging a skill for a technology that is being deleted is exactly the misfire this category prevents.
 
 **Risky integration (from Step 03):**
 - If a protocol, type or language gap → name the specific bridge for `{lib_a}` ↔ `{lib_b}`: one already in the stack (Tauri's JS↔Rust IPC, say), else a named library, codec or adapter that closes the gap, and where the architecture document records it, or must add it. If no bridge can be named, write "No named bridge identified: manual research required" and one sentence on the selection criteria the user should apply.
@@ -80,7 +74,7 @@ For each non-verified finding across all passes, generate one actionable next st
 
 **Blocked integration (from Step 03):**
 - Name a replacement for `{blocked_lib}` (whichever of the pair's two libraries gives way) or the bridge that lets it work with `{other_lib}`, and the integration path the architecture document must change; a replacement follows the Named-candidate requirement below, and a bridge is named as the Risky line above names one.
-- **Named-candidate requirement:** For every Blocked integration where the recommendation proposes replacement, propose AT LEAST ONE named alternative library with a one-line justification (e.g., "Consider `{candidate_name}` — same domain as `{blocked_lib}`, native {target_language} support, compatible with `{other_lib}` via {mechanism}."). If you cannot name at least one concrete candidate, state explicitly: "No named candidate identified — manual research required" and still include one sentence on the selection criteria the user should apply. A Blocked recommendation without either a named candidate or the explicit no-candidate notice is a schema violation.
+- **Named-candidate requirement:** For every Blocked integration where the recommendation proposes replacement, propose AT LEAST ONE named alternative library with a one-line justification (e.g., "Consider `{candidate_name}`: same domain as `{blocked_lib}`, native {target_language} support, compatible with `{other_lib}` via {mechanism}."). If you cannot name at least one concrete candidate, state explicitly: "No named candidate identified; manual research required" and still include one sentence on the selection criteria the user should apply. A Blocked recommendation without either a named candidate or the explicit no-candidate notice is a schema violation.
 
 **Not Addressed requirement (from Step 04):**
 - "No library in the stack covers `{requirement}`. Evaluate `{category}` libraries that provide this capability, generate a skill, then re-run **[VS]**."
@@ -137,7 +131,7 @@ Assemble the following for the report:
 
 ### 5. Append to Report
 
-**Resolve `{feasibilitySchemaRef}`** from `{feasibilitySchemaProbeOrder}`; first existing path wins (installed SKF module path first, dev-checkout `src/` fallback).
+`{feasibilitySchemaRef}` is `{feasibilitySchemaHelper}`, the module root's `shared/references/feasibility-report-schema.md`.
 
 Write the synthesis to `{outputFile}` (per the fixed heading order in `{feasibilitySchemaRef}`), each part to its own file first:
 - `{run_dir}/executive-summary.md`: the overall verdict with its rationale, which replaces the template's placeholder text under `## Executive Summary`
