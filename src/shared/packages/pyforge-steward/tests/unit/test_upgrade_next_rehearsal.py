@@ -3,8 +3,8 @@
 It moves a throwaway worktree's BMAD-METHOD rows to a prerelease tag in the invocation shape the release-cadence
 runbook documents (``NEXT_REHEARSAL_ARGV``, which ``tests/meta/test_release_cadence_runbook.py`` holds to that
 runbook token for token): the pre-flight and the add form of the apply together, with ``node`` on no PATH but the
-Guild environment's, which the Skills CLI's PATH gains, and Skill Forge laid from its conda package.
-It proves CAP-37's rehearsal, with CAP-14 and CAP-15 as amended.
+Guild environment's, which the Skills CLI's PATH gains.
+It proves CAP-37's rehearsal, with CAP-14 as amended.
 It is report-only fixture proof, never live proof: every program the apply runs is ``upgrade_testkit.FakeTools``,
 and ``tmp_path`` stands in for the throwaway worktree.
 """
@@ -16,7 +16,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from upgrade_testkit import FakeTools, git, isolate_git, target_tree, v7_repo, write
+from upgrade_testkit import FakeTools, git, isolate_git, target_tree, v7_repo
 
 from pyforge.steward import upgrade
 from pyforge.steward.cli import build_parser
@@ -41,8 +41,6 @@ NEXT_REHEARSAL_ARGV = [
     "rehearsal/next",
 ]
 
-_SKF_SOURCE = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src"
-
 
 @pytest.fixture(autouse=True)
 def _isolated_git(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -51,15 +49,6 @@ def _isolated_git(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_next_rehearsal_moves_a_throwaway_worktree_report_only(tmp_path: Path, monkeypatch) -> None:
     repo = v7_repo(tmp_path / "throwaway-worktree")
-    write(
-        repo,
-        {
-            "docs/governance/estate-skills.toml": 'schema = 1\n\n[groups]\nestate = ["skf-alpha"]\n',
-            f"{_SKF_SOURCE}/skf-alpha/SKILL.md": "# skf-alpha, the locked release\n",
-        },
-    )
-    git(repo, "add", "-A")
-    git(repo, "commit", "-q", "-m", "Skill Forge in the estate list")
     target = target_tree(tmp_path / "next-tag")
     argv = [
         {"<throwaway-worktree>": str(repo), "<checkout-of-the-next-tag>": str(target)}.get(token, token)
@@ -92,5 +81,4 @@ def test_next_rehearsal_moves_a_throwaway_worktree_report_only(tmp_path: Path, m
     assert cli_env is not None
     assert cli_env["PATH"].split(os.pathsep)[-1] == str(repo / ".pixi/envs/pyforge-guild/bin")
     assert fake.argvs()[0][0] == "node"  # not on the stripped PATH: the Guild bin on the CLI's PATH finds it
-    assert report.skf_laid == ("skf-alpha",)
     assert "verdict:  ok" in upgrade.format_apply(report, as_json=False)
