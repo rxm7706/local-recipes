@@ -53,6 +53,8 @@ on:
       # The two companions of steward's Spec in the steward initiative (steward Story 165.11).
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md'
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-matrix.md'
+      # The module set, which the fresh-clone proof below reads (steward Story 173.3).
+      - 'docs/governance/bmad-module-set.toml'
       - 'pixi.toml'
       - '.github/workflows/kedro-viz-publish.yml'
       - '.github/workflows/pyforge-pip-install.yml'
@@ -80,6 +82,8 @@ on:
       # The two companions of steward's Spec in the steward initiative (steward Story 165.11).
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md'
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-matrix.md'
+      # The module set, which the fresh-clone proof below reads (steward Story 173.3).
+      - 'docs/governance/bmad-module-set.toml'
       - 'pixi.toml'
       - '.github/workflows/kedro-viz-publish.yml'
       - '.github/workflows/pyforge-pip-install.yml'

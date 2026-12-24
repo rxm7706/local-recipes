@@ -171,7 +171,7 @@ _HELP = {
     ),
     "suite": (
         "bmad-suite channel product — pipeline-truth (CAP-21) reports "
-        "upstream/recipe/channel/installed/wired for all 13 suite packages "
+        "upstream/recipe/channel/installed/wired for the {active} active suite packages "
         "with per-stage drift and fail-open probes; advance (CAP-22) chains "
         "autotick→build→test→publish→listing→reviewable PR (never auto-merged)"
     ),
@@ -235,17 +235,16 @@ _HELP = {
 }
 
 
-# Story 31.1 / STEWRD-CAP-27: operator path for
-# the six non-module suite pieces. Cited from install-class-playbook.md;
-# native commands live there (and in install-matrix.md), never invented here.
+# Story 31.1 / STEWRD-CAP-27: how each piece of the BMAD suite is installed is in install-class-playbook.md, which this
+# text points at and does not repeat; native commands live there (and in install-matrix.md), never invented here. It
+# names no piece: which are module-set rows changes, and the module set says it (Story 173.3).
 # The companion sits where the fold (Story 164.4) left it: the initiative's ``pyforge-steward/`` folder (Story 165.5).
 INSTALL_CLASS_PLAYBOOK = (
     planning_store.initiative_dir(Path(), "steward") / "pyforge-steward" / "install-class-playbook.md"
 ).as_posix()
 _PROVISION_PLAYBOOK_EPILOG = (
-    "Non-module suite pieces (bmad-method, bmad-loop, skill-forge, labs, "
-    "dashboards, module-template) are not --module targets. Follow the "
-    "class-keyed playbook — pixi path, cited native wire, and steward "
+    "The rows of the module set are the --module targets; --list-modules prints them. How each piece of the BMAD "
+    "suite is installed, a row or not, is in the class-keyed playbook — pixi path, cited native wire, and steward "
     f"verb/task per class: {INSTALL_CLASS_PLAYBOOK}"
 )
 
@@ -335,6 +334,18 @@ def require_retrofit_flags(ns: argparse.Namespace) -> None:
         require(key, RETROFIT_DEFAULT, flags_path=tree)
 
 
+def _active_suite_count() -> int:
+    """How many members ``suite pipeline-truth`` reports, read from its roster, so no help text types the number."""
+    from .suite import ACTIVE_SUITE_PACKAGES
+
+    return len(ACTIVE_SUITE_PACKAGES)
+
+
+def _duty_help(name: str) -> str:
+    """The duty's line of ``_HELP``, the suite's with its number of members."""
+    return _HELP[name].format(active=_active_suite_count()) if name == "suite" else _HELP[name]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="steward",
@@ -343,7 +354,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"steward {__version__}")
     subs = parser.add_subparsers(dest="duty", metavar="{" + ",".join(DUTIES) + "}")
     for name in DUTIES:
-        duty_help = retrofit_help((name,), _HELP[name])
+        duty_help = retrofit_help((name,), _duty_help(name))
         duty_parser = subs.add_parser(name, help=duty_help, description=duty_help)
         if name == "keys":
             _add_keys_subparsers(duty_parser)
@@ -1196,8 +1207,8 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
         action="store_true",
         help=(
             "prove the documented fresh-clone class-path (CAP-29): "
-            "method core, loop --runner, skill-forge own installer, labs plugin "
-            "docs, the Kedro-Viz producer (kedro-viz-export artifact), template N/A"
+            "method core installed, loop home script present, Skill Forge's skills present, the consented labs "
+            "skills present, the Kedro-Viz producer (kedro-viz-export artifact), template N/A"
         ),
     )
     provision_parser.add_argument(
@@ -1223,7 +1234,7 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     provision_parser.add_argument(
         "--runner",
         choices=["bmad-loop"],
-        help="materialize a runner's worktree together with --env (Story 3.2)",
+        help="retired (Story 5.1): it makes no loop home and answers with the marshal init command that does",
     )
     provision_parser.add_argument(
         "--list", action="store_true", help="list every environment in pixi.toml's [environments] table"
@@ -1845,7 +1856,7 @@ def _add_suite_subparsers(suite_parser: argparse.ArgumentParser) -> None:
         "pipeline-truth",
         help=(
             "CAP-21: report upstream (npm/GitHub), recipe, channel, installed, "
-            "and wired-or-not for all 13 bmad-suite packages — drift named "
+            f"and wired-or-not for the {_active_suite_count()} active suite packages — drift named "
             "per stage; every probe fail-open"
         ),
     )

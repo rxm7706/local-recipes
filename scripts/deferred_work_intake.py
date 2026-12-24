@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mutation-only: ingest spec-frontmatter ``deferred:`` into tracked ledgers.
+"""Mutation-only: ingest the deferrals a build or a review wrote into tracked ledgers.
 
 Hand-driven ``bmad-build-auto`` runs record deferrals in spec frontmatter (BMAD
 6.11 era). bmad-loop's ``Engine._harvest_spec_deferrals`` bridges loop runs into
@@ -8,11 +8,16 @@ findings into each initiative's tracked ``deferred-work-ledger.md`` without a
 human relay (marshal Story 25.6 / CAP-6). Doctor Story 83.7: a build writes its
 deferrals as a ``deferred:`` list in its plan, so every plan and story file of
 the initiative is read, and the ledger is the initiative's, both from the store
-adapter (``pyforge.doctor.sources.store``).
+adapter (``pyforge.doctor.sources.store``). Marshal Story 142.2: BMAD v7.3.0
+writes no such list, so a bullet under ``## Follow-ups`` of a Story's
+``-result.md``, or anywhere in the initiative's ``deferred-work.md``, is a
+deferral too. That section of a ``-plan.md`` is not read.
 
 Story 21.8 / CAP-9: a deferral citing no resolvable repo path is **refused**
-(not appended). Refusals go to stderr and count toward exit code 1 when nothing
-ingestible remains for a project; partial batches still ingest resolvable rows.
+(not appended), and so is a bullet whose last sentence begins with ``Severity``
+and does not give one of ``low``, ``medium`` and ``high`` (marshal Story 142.2).
+Refusals go to stderr and count toward exit code 1 when nothing ingestible
+remains for a project; partial batches still ingest the rows not refused.
 
 Imports the pure helpers from ``pyforge.doctor.sources.chain`` — the same
 algorithms the ``deferred-work`` detector uses — rather than duplicating
@@ -41,10 +46,9 @@ from pyforge.doctor.sources.chain import (  # noqa: E402
     DeferredWorkHome,
     deferred_work_homes,
     discover_plan_deferrals,
-    finding_has_resolvable_location,
     format_frontmatter_intake_entry,
-    format_intake_location_refusal,
     frontmatter_deferral_in_tracked,
+    intake_refusal,
     legacy_entry_for_frontmatter_deferral,
     mint_id_for_entry,
 )
@@ -71,7 +75,7 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
 
     findings = discover_plan_deferrals(REPO_ROOT, home.initiative)
     if not findings:
-        return _Outcome(slug, "no-op", f"{slug}: no spec-frontmatter deferrals found")
+        return _Outcome(slug, "no-op", f"{slug}: no deferrals found")
 
     tracked_existed = tracked_path.is_file()
     tracked_text = tracked_path.read_text(encoding="utf-8") if tracked_existed else ""
@@ -80,7 +84,7 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
         return _Outcome(
             slug,
             "no-op",
-            f"{slug}: all {len(findings)} spec-frontmatter deferral(s) already in tracked ledger",
+            f"{slug}: all {len(findings)} deferral(s) already in tracked ledger",
         )
 
     already_minted: set[str] = set()
@@ -88,8 +92,8 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
     minted_ids: list[str] = []
     refused: list[str] = []
     for finding in to_ingest:
-        if not finding_has_resolvable_location(finding):
-            refused.append(format_intake_location_refusal(finding))
+        if refusal := intake_refusal(finding):
+            refused.append(refusal)
             continue
         try:
             new_id = mint_id_for_entry(
@@ -119,7 +123,7 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
         return _Outcome(
             slug,
             "refused",
-            f"{slug}: refused {len(refused)} spec-frontmatter deferral(s) — no resolvable `location:`",
+            f"{slug}: refused {len(refused)} deferral(s), each for the reason on stderr",
             refused=len(refused),
         )
 
@@ -144,14 +148,14 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
 
     ids_str = ", ".join(minted_ids)
     refused_note = (
-        f"; refused {len(refused)} with no resolvable `location:`"
+        f"; refused {len(refused)}, each for the reason on stderr"
         if refused
         else ""
     )
     return _Outcome(
         slug,
         "ingested",
-        f"{slug}: ingested {len(minted_ids)} spec-frontmatter deferral(s) — "
+        f"{slug}: ingested {len(minted_ids)} deferral(s) — "
         f"{ids_str}{refused_note}",
         refused=len(refused),
     )
@@ -162,7 +166,7 @@ def main() -> int:
     ap.add_argument(
         "--fix",
         action="store_true",
-        help="append missing spec-frontmatter deferrals into tracked ledgers",
+        help="append missing deferrals into tracked ledgers",
     )
     ap.add_argument(
         "--project",
@@ -178,10 +182,11 @@ def main() -> int:
 
     if not args.fix:
         print(
-            "this script ingests spec-frontmatter `deferred:` lists into each "
-            "project's tracked deferred-work-ledger.md — the hand-driven "
-            "build-auto gap bmad-loop's harvest does not cover. Nothing is "
-            "written without --fix. Pass --fix [--project SLUG ...].",
+            "this script ingests a plan's `deferred:` list, the bullets under "
+            "`## Follow-ups` of a result file and every bullet of an "
+            "initiative's deferred-work.md into each project's tracked "
+            "deferred-work-ledger.md. Nothing is written without --fix. Pass "
+            "--fix [--project SLUG ...].",
             file=sys.stderr,
         )
         return 2
@@ -224,9 +229,9 @@ def main() -> int:
             exit_code = 1
     if refused_total:
         print(
-            f"\n{refused_total} spec-frontmatter deferral(s) refused — each "
-            f"cited no resolvable `location:`. Add a repo file path before "
-            f"intake can promote the entry into the tracked ledger."
+            f"\n{refused_total} deferral(s) refused, each for the reason on "
+            f"stderr. Correct the text it names, then run this again: this run "
+            f"wrote no row for a refused deferral."
         )
     return exit_code
 

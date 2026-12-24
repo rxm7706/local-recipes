@@ -1,14 +1,16 @@
 """The plan's ``risk:`` frontmatter reader (Story 33.5, spec-risk-tiered-review-depth enablement; marshal Story 139.9,
 MARSHL-CAP-310).
 
-Under v7 the build skill's plan template carries ``risk: low | medium | high``, which the build's step 2 sets; the
-review-weight classifier (``core/gate.py::classify_review_tier``) reads it in place of v6's own low-risk declaration,
-which no v7 template carries. ``parse_plan_risk`` mirrors ``core/spec_difficulty.py`` and ``core/spec_surface.py``'s
-established frontmatter discipline: a minimal, dependency-free parser over the ``---``-delimited block every plan
-carries. No ``pyyaml``/``ruamel.yaml``.
+A plan that a build before BMAD v7.3.0 wrote carries ``risk: low | medium | high``; the review-weight classifier
+(``core/gate.py::classify_review_tier``) reads it in place of v6's own low-risk declaration. v7.3.0 ships no plan
+template, and the result file its ``bmad-agent-dev`` writes has no ``risk``: ``None`` here, and so the full review
+(marshal Story 142.2, MARSHL-REQ-268). ``parse_plan_risk`` mirrors ``core/spec_difficulty.py`` and
+``core/spec_surface.py``'s established frontmatter discipline: a minimal, dependency-free parser over the
+``---``-delimited block every plan carries. No ``pyyaml``/``ruamel.yaml``.
 
-``risk:`` is a string scalar, quoted or bare, compared without case. An absent key, an empty value (the template's
-``''``) or a value that is none of the three levels returns ``None``: the classifier reads that as not low.
+``risk:`` is a string scalar, quoted or bare, compared without case. An absent key, an empty value (``''``, which the
+plan template before v7.3.0 held) or a value that is none of the three levels returns ``None``: the classifier reads
+that as not low.
 
 A ``risk:`` key with no inline value whose next frontmatter line is indented (a multi-line YAML block) raises
 ``RiskParseError``, mirroring ``DifficultyParseError`` / AD-27: callers must report it, never swallow it into "not
@@ -27,7 +29,7 @@ from pyforge.core.errors import PyforgeError
 
 _FRONTMATTER_DELIMITER = "---"
 _RISK_KEY = "risk:"
-#: The levels v7's plan template allows (``risk: '' # low | medium | high``).
+#: The levels a plan written before BMAD v7.3.0 may name.
 RISK_LEVELS = frozenset({"low", "medium", "high"})
 LOW_RISK = "low"
 

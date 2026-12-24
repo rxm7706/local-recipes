@@ -2654,6 +2654,28 @@ def test_gate_evaluate_story_on_a_ticket_with_no_plan_reads_no_risk_and_the_stan
     assert depth["max_review_cycles"] == depth["default_max_review_cycles"] == 3
 
 
+@pytest.mark.parametrize(
+    ("key", "risk", "tier", "cycles"), [("", None, "standard", 3), ('risk: "low"\n', "low", "low", 1)]
+)
+def test_gate_evaluate_story_on_a_v7_3_0_result_file_reviews_in_full(
+    tmp_path, capsys, monkeypatch, key, risk, tier, cycles
+):
+    """Marshal Story 142.2 (MARSHL-REQ-268): the result file a v7.3.0 build writes has no ``risk``, and on a one-file
+    diff the Story gets the standard tier and the policy's full cycles. The same file with the key reads low, so the
+    file is the one the gate reads."""
+    built = _ticket_gate_env(tmp_path, monkeypatch, plan=None)
+    story = built.story_files["steward:7.3"]
+    story.with_name(f"{story.stem}-result.md").write_text(
+        f'---\ntitle: "A ticket"\nticket: 3\nstatus: built\n{key}interactive: false\nreview: "medium"\n'
+        f'review_model: "a"\nbaseline_revision: "{"a" * 40}"\n---\n\n{_TICKET_VERIFICATION}',
+        encoding="utf-8",
+    )
+    _code, payload = _ticket_gate(capsys, changed=("src/steward/a.py",))
+    depth = payload["data"]["review_depth"]
+    assert depth["checked"] is True
+    assert (depth["risk"], depth["tier"], depth["max_review_cycles"]) == (risk, tier, cycles)
+
+
 def test_gate_evaluate_story_on_a_plan_whose_risk_is_a_block_is_unchecked_and_says_malformed(
     tmp_path, capsys, monkeypatch
 ):

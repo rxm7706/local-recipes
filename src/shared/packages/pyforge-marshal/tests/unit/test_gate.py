@@ -455,8 +455,8 @@ def test_check_spec_binding_never_classifies_warn():
 
 
 def test_classify_review_tier_low_risk_and_small_diff_is_low():
-    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which v7's build
-    step 2 writes, in place of the v6 declaration."""
+    """Marshal Story 139.9 (MARSHL-CAP-310): the classifier reads the plan's ``risk``, which a build before
+    BMAD v7.3.0 wrote, in place of the v6 declaration."""
     report = gate.classify_review_tier(risk="low", changed_files=("a.py", "b.py"))
     assert report == {
         "tier": "low",

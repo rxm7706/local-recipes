@@ -5,8 +5,8 @@ Marshal Story 141.1 (MARSHL-CAP-313): the build session is ``bmad-agent-dev`` in
 builds with and the one a dispatch launches. It is installed from a pinned source, so marshal edits none of its files.
 Each rule marshal adds to a build session is an entry of the tracked override ``_bmad/custom/bmad-agent-dev.toml``
 (``RULES`` below: output compression runs first, the structure graph is the first place to look for code,
-planning-graph retrieval runs before the session routes its request, the five facts, and the line a review ends with)
-or a gate in marshal's own code: the one follow-up review of a ``built`` or ``done`` plan is the relaunch gate's alone
+planning-graph retrieval runs before the session routes its request, the five facts, the line a review ends with, and
+the form of a problem the build leaves) or a gate in marshal's own code: the one follow-up review of a ``built`` or ``done`` plan is the relaunch gate's alone
 (``core/dispatch_harness_done.py``), and the review weight reads the plan's ``risk`` (``core/spec_low_risk.py``).
 Until Story 141.1 this file rendered the v7.2.1 build skill, which v7.3.0 keeps as a deprecated alias.
 
@@ -87,7 +87,10 @@ FIVE_FACTS = (
 #: Marshal Story 142.1 (MARSHL-CAP-314): v7.3.0 gives a review's verdict no words, so the override gives the one line
 #: marshal's land gate reads (``core/dispatch_harness_done.py``, ``last_review_verdict``).
 REVIEW_VERDICT = Rule("the review verdict line", FACTS, "Review verdict line (marshal Story 142.1, MARSHL-CAP-314)")
-RULES = (COMPRESSION, STRUCTURE_GRAPH, RETRIEVAL, *FIVE_FACTS, REVIEW_VERDICT)
+#: Marshal Story 142.2 (MARSHL-REQ-269): v7.3.0 tells a build to put a problem it leaves in the result and gives it no
+#: form, so the override gives the one the deferred-work intake reads.
+FOLLOW_UPS = Rule("the follow-up items", FACTS, "Follow-up items (marshal Story 142.2, MARSHL-REQ-269)")
+RULES = (COMPRESSION, STRUCTURE_GRAPH, RETRIEVAL, *FIVE_FACTS, REVIEW_VERDICT, FOLLOW_UPS)
 
 #: A part of the printed workflow ends at the next heading or at the words that open another part.
 _PART_END = re.compile(

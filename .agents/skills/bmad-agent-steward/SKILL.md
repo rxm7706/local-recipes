@@ -15,7 +15,7 @@ Steward wields `bmad-os-skill-to-bundle` (bmad-utility-skills; see adoption-regi
 
 Steward also wields `release-please` (labs; see adoption-register.md § 2, the `release-please` row).
 
-Persona/workflow authoring routes to the builder skills — `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner`, `bmad-bmb-setup` (bmad-builder; see adoption-register.md § 2). `bmad-eval-runner` runs a *skill's own* evals during authoring -- distinct from the unrelated `bmad-eval-quality` CLI (register row 5, warden/marshal), which scores a *code reviewer's* output against a planted defect.
+Skill, agent and workflow authoring routes to `bmad-toolsmith`, and a skill's evaluations route to `bmad-eval` (bmad-method; see adoption-register.md § 2, the `bmad-toolsmith` row). `bmad-eval` runs a *skill's own* evals during authoring -- distinct from the unrelated `bmad-eval-quality` CLI (register row 5, warden/marshal), which scores a *code reviewer's* output against a planted defect.
 
 Domain-skill compilation routes to `skf-*` (skf; see adoption-register.md § 2).
 

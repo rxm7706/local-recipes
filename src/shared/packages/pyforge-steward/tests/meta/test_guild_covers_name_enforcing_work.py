@@ -38,6 +38,8 @@ STATUS = re.compile(r"^status:\s*(\S+)\s*$", re.M)
 TICKET = re.compile(r"^ticket:\s*(\S+)\s*$", re.M)
 #: ``tickets.py`` takes a file whose ``type`` is story, spike or bug for the ticket itself, not for its record.
 TICKET_FILE = re.compile(r"^type:\s*(?:story|spike|bug)\s*$", re.M)
+#: From a first line ``---`` to the next line that is ``---``.
+FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.M | re.S)
 
 
 def _guild_entries(root: Path) -> list[tuple[str, dict, Path]]:
@@ -56,14 +58,24 @@ def _guild_entries(root: Path) -> list[tuple[str, dict, Path]]:
 
 
 def _head(path: Path) -> str:
-    """The frontmatter of the file at ``path``, or ``""`` when it has none."""
+    """The frontmatter of the file at ``path``, or ``""`` when it has none or never closes it."""
+    match = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+    return match.group(1) if match else ""
+
+
+def _is_unclosed(path: Path) -> bool:
+    """Whether the file at ``path`` opens a frontmatter that no later ``---`` line closes."""
     text = path.read_text(encoding="utf-8")
-    return text.split("---", 2)[1] if text.startswith("---") else ""
+    return text.startswith("---") and FRONTMATTER.match(text) is None
+
+
+def _records(tickets: Path) -> list[Path]:
+    return sorted([*tickets.glob("*-plan.md"), *tickets.glob("*-result.md")])
 
 
 def _record_of(tickets: Path, entry_id: object) -> str | None:
     """The text of the plan or result file whose ``ticket`` is ``entry_id``, or ``None``."""
-    for record in sorted([*tickets.glob("*-plan.md"), *tickets.glob("*-result.md")]):
+    for record in _records(tickets):
         match = TICKET.search(_head(record))
         if match and match.group(1) == str(entry_id):
             return record.read_text(encoding="utf-8")
@@ -107,7 +119,8 @@ def cover_problems(root: Path) -> list[str]:
     entry with no plan, a plan that names another Story or cites no plan of the Story's station, and a cited plan that
     is missing, not ``done`` or the plan of another Story than the one named (``_station_entry_key`` must start
     ``<N>-<M>-`` for ``<station> Story N.M``). A result file counts as a plan does, on both sides; a
-    cited file with an unquoted ``type: story``, ``spike`` or ``bug`` line is a ticket, not one."""
+    cited file with an unquoted ``type: story``, ``spike`` or ``bug`` line is a ticket, not one. A plan that does not
+    close its frontmatter is a problem on both sides."""
     problems: list[str] = []
     for slug, entry, tickets in _guild_entries(root):
         ids = [cover for cover in entry.get("covers", []) if GUILD_ID.fullmatch(cover)]
@@ -121,7 +134,9 @@ def cover_problems(root: Path) -> list[str]:
         station, story = named.group(1), named.group(2)
         plan = _record_of(tickets, entry.get("id"))
         if plan is None:
-            problems.append(f"{who} has no plan")
+            unclosed = ", ".join(record.name for record in _records(tickets) if _is_unclosed(record))
+            why = f" whose frontmatter is closed: that of {unclosed} is not" if unclosed else ""
+            problems.append(f"{who} has no plan{why}")
             continue
         if f"{station} Story {story}" not in plan:
             problems.append(f"{who}: its plan names no {station} Story {story}")
@@ -139,12 +154,19 @@ def cover_problems(root: Path) -> list[str]:
             path = root / match.group(0)
             if not path.is_file():
                 problems.append(f"{who}: its plan cites a plan that does not exist: {match.group(0)}")
+            elif _is_unclosed(path):
+                problems.append(f"{who}: its plan cites a plan whose frontmatter is not closed: {match.group(0)}")
             elif (state := STATUS.search(_head(path))) is None or state.group(1) != "done":
                 problems.append(f"{who}: its plan cites a plan that is not done: {match.group(0)}")
             else:
                 number, _, position = story.partition(".")
                 key = _station_entry_key(path)
-                if not key:
+                if key is None:
+                    problems.append(
+                        f"{who}: no entry beside the cited plan is its ticket, so nothing ties {match.group(0)} "
+                        f"to {station} Story {story}"
+                    )
+                elif not key:
                     problems.append(
                         f"{who}: the cited plan's entry carries no v6_key and no listed epic number "
                         f"to tie it to {station} Story {story}"
@@ -318,11 +340,14 @@ def _plant_v7(
     status: str = "done",
     listed: str = "epic-x",
     v6_key: str | None = None,
+    ticket: str = "1",
+    story_type: str = "story",
 ) -> None:
     """A guild entry, and a doctor epic as BMAD v7 mints one. Doctor's listing gives the folder ``listed`` the id 89.
     The epic's entries 1, 2 and 3 carry no ``v6_key`` (``v6_key`` gives entry 1 one); their records, which read
-    ``status``, are a result file, a plan and a result file. The guild entry names ``named``, and its own record, a
-    ``record`` file, cites ``cites``."""
+    ``status``, are a result file, a plan and a result file; the first one's ``ticket`` line reads ``ticket``. The guild
+    entry names ``named``, and its own record, a ``record`` file, cites ``cites``. ``STORY_FILE`` is a ticket file of
+    type ``story_type``."""
     epic = "epic-the-coverage-gate-rule-is-enforced"
     _write(root / GUILD / "tickets/tickets.toml", f'[[epic]]\nid = 1\nslug = "{epic}"\n')
     folder = root / GUILD / "tickets" / epic / "tickets"
@@ -335,9 +360,9 @@ def _plant_v7(
     key = f'v6_key = "{v6_key}"\n' if v6_key is not None else ""
     breakdown = f"[[entry]]\nid = 1\n{key}\n[[entry]]\nid = 2\n\n[[entry]]\nid = 3\n"
     _write(root / DOCTOR / "epic-x/tickets/tickets.toml", breakdown)
-    for path, ticket in ((READER, 1), (GATE_PLAN, 2), (STANDARD, 3)):
-        _write(root / path, f"---\nticket: {ticket}\nstatus: {status}\n---\n\nThe doctor record.\n")
-    _write(root / STORY_FILE, "---\nid: 1\ntype: story\n---\n\nThe Story itself.\n")
+    for path, of in ((READER, ticket), (GATE_PLAN, 2), (STANDARD, 3)):
+        _write(root / path, f"---\nticket: {of}\nstatus: {status}\n---\n\nThe doctor record.\n")
+    _write(root / STORY_FILE, f"---\nid: 1\ntype: {story_type}\n---\n\nThe Story itself.\n")
 
 
 @pytest.mark.parametrize(
@@ -347,6 +372,8 @@ def _plant_v7(
         {"record": "plan"},
         {"named": "doctor Story 89.2", "cites": (GATE_PLAN,)},
         {"cites": (STORY_FILE, READER)},
+        {"cites": (STORY_FILE, READER), "story_type": "spike"},
+        {"cites": (STORY_FILE, READER), "story_type": "bug"},
         {"named": "doctor Story 24.1", "v6_key": "24-1-the-evaluator"},
     ],
     ids=[
@@ -354,6 +381,8 @@ def _plant_v7(
         "plan-cites-result-file",
         "result-file-cites-plan",
         "a-story-file-beside-the-result-file",
+        "a-spike-file-beside-the-result-file",
+        "a-bug-file-beside-the-result-file",
         "a-v6-key-gives-the-number",
     ],
 )
@@ -372,6 +401,9 @@ def test_a_cover_may_rest_on_a_result_file(tmp_path: Path, plant: dict) -> None:
         ({"named": "doctor Story 90.1"}, "is the plan of another Story (89-1-)"),
         ({"named": "the reader"}, "names no station Story"),
         ({"listed": "epic-y"}, "carries no v6_key"),
+        ({"ticket": '"1"'}, "no entry beside the cited plan is its ticket"),
+        ({"ticket": "89.1"}, "no entry beside the cited plan is its ticket"),
+        ({"ticket": "a-reader"}, "no entry beside the cited plan is its ticket"),
         ({"cites": (STORY_FILE,)}, "cites no plan of the station"),
         ({"v6_key": "24-1-the-evaluator"}, "is the plan of another Story (24-1-the-evaluator)"),
     ],
@@ -382,12 +414,37 @@ def test_a_cover_may_rest_on_a_result_file(tmp_path: Path, plant: dict) -> None:
         "the-same-entry-of-another-epic",
         "entry-names-no-story",
         "epic-not-listed",
+        "a-quoted-ticket",
+        "a-dotted-ticket",
+        "a-slug-for-a-ticket",
         "a-story-file-is-not-a-record",
         "a-v6-key-outranks-the-epic-number",
     ],
 )
 def test_a_cover_that_rests_on_the_wrong_result_file_is_a_problem(tmp_path: Path, plant: dict, needle: str) -> None:
     _plant_v7(tmp_path, **plant)
+    problems = cover_problems(tmp_path)
+    assert len(problems) == 1 and needle in problems[0], problems
+
+
+@pytest.mark.parametrize(
+    ("record", "body", "needle"),
+    [
+        (READER, "The doctor record.\nstatus: done", "cites a plan whose frontmatter is not closed"),
+        (
+            f"{GUILD}/tickets/epic-the-coverage-gate-rule-is-enforced/tickets/story-the-entry-result.md",
+            f"Built by doctor Story 89.1. Its record: {READER}",
+            "has no plan whose frontmatter is closed: that of story-the-entry-result.md is not",
+        ),
+    ],
+    ids=["the-cited-record", "the-guild-entrys-own-record"],
+)
+def test_a_record_whose_frontmatter_is_not_closed_is_a_problem(
+    tmp_path: Path, record: str, body: str, needle: str
+) -> None:
+    """Steward Story 173.3: the reader took the whole file for its frontmatter, so a line of the body counted."""
+    _plant_v7(tmp_path)
+    _write(tmp_path / record, f"---\nticket: 1\n\n{body}\n")
     problems = cover_problems(tmp_path)
     assert len(problems) == 1 and needle in problems[0], problems
 

@@ -4,6 +4,7 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-bmad-suite-is-wielded-by-the-fleet/tickets/story-herald-s-manticore-studio-has-a-root-and-a-prove-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
+  - docs/governance/bmad-module-set.toml
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
 verified: 2026-12-24
 ---
@@ -16,11 +17,15 @@ Use the lock's `bmad-method` installer and the Skills CLI it carries to set up H
 
 - You are setting up a machine that will render a station video.
 - The `## bmad-manticore` block of `steward suite pipeline-truth` reads `studio-module | unwired` and you want it wired.
-- You are re-running the install to pick up a newer manticore.
+- You are re-running the install to pick up a newer manticore. Read the caution below first.
 
 ## When to Skip This
 
 Skip it on a machine that never renders video. One other thing reads it: steward's live suite checks the adoption register's `wired` row against this install on any machine where `CI` is unset ([How to run and read the pre-push preflight](run-and-read-pr-preflight.md)). Otherwise nothing from it is provisioned into this repository's `.agents/skills/`, `_bmad/` or `_bmad-output/`.
+
+:::caution[An upgrade can cost the studio its work]
+Manticore's own README treats the upgrade to 3.0 as a reinstall: it tells the reader to back up anything custom they want to keep, then to remove the studio's `_bmad/` and `_bmad-output/` folders and reinstall. The first holds the studio's settings and the second its output, so copy both out of the studio before you move it to another manticore, and compare them after the install. This was read on 2026-09-06, and again on 2026-12-24 in the README of 3.1.0.dev0 (commit `c9bcf759`).
+:::
 
 :::note[Prerequisites]
 - The `pyforge-guild` pixi environment, installed from this repository's lock. Its `bmad-method` is 7.3.0 (`pixi run -e pyforge-guild bmad-method --version`).
@@ -40,10 +45,10 @@ The studio root is declared once per machine by `$PYFORGE_STUDIO_ROOT`; unset or
 From the repository root:
 
 ```bash
-pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio" --modules core-tools --yes --tools claude-code
+pixi run -e pyforge-guild bmad-method install --directory "$HOME/pyforge-studio" --modules core-tools#v7.3.0 --yes --tools claude-code
 ```
 
-If you set `$PYFORGE_STUDIO_ROOT`, pass that path to `--directory` instead. Pass the ids of the coding agents you use to `--tools`; `pixi run -e pyforge-guild bmad-method install --list-tools` prints them. The command runs without prompts and exits `0`. It installs the `core-tools` module, which carries the `bmad` skill, and it does not create `_bmad/`: its closing line says to start your coding agent in the studio root and say `bmad setup`.
+If you set `$PYFORGE_STUDIO_ROOT`, pass that path to `--directory` instead. `v7.3.0` is the `ref` of the row `core-tools` in `docs/governance/bmad-module-set.toml`; without a ref, the installer takes the module from the default branch of its repository. Pass the ids of the coding agents you use to `--tools`; `pixi run -e pyforge-guild bmad-method install --list-tools` prints them. The command runs without prompts and exits `0`. It installs the `core-tools` module, which carries the `bmad` skill, and it does not create `_bmad/`: its closing line says to start your coding agent in the studio root and say `bmad setup`.
 
 :::caution
 Use the installer the lock carries, as shown. The Node package-runner form of the same command is an ad hoc install, and this repository's session hook denies it. The 6.x installer's `--custom-source` flag is gone from `bmad-method` 7.3.0: it stops with "--custom-source is gone. Install those with npx skills add <source>."
