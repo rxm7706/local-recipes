@@ -5064,13 +5064,46 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: medium
   status: open
 
-### DW-doctor-2026-12-24-6: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
+### DW-doctor-89-3: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/tickets/epic-the-one-chain-rule-is-enforced/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
   summary: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
-  evidence: Counted on 2026-12-24 over the eight tracked ledgers, one family for each run of letters an id opens with, station names left out. That gives 33 families with 1,307 rows, 378 of them with a last status of open. `FU` holds 946 rows and `FRR` 206. The rest are AD, AUD, BL, BMAD, BOARD, CANOPY, CC, CHAIN, COVERAGE, CROSS, DASHBOARD, HYGIENE, LEDGER, OM, OPS, PRESENTON, RT, SPRINTPLAN, STATUS, SURFACE, SYNC, VOCAB and the lane letters A to I. A further 448 rows have an id that opens with a number and are not among the 33. The promise is the success clause of CHNSTN-CAP-9 in the companion, and section 6 of the standard says the families were to re-key through the fold map. The stations' folds were on 2026-09-16 and 2026-09-17.
+  evidence: Counted on 2026-12-24 on branch `w46-guild` over the eight tracked ledgers. A row is a heading of level two to four that starts with `DW-`; its family is the run of letters its id opens with, station names left out; its status is the last status line of its block. That gives 33 families with 1,307 rows, 377 of them open. `FU` holds 946 rows and `FRR` 206. The others are AD, AUD, BL, BMAD, BOARD, CANOPY, CC, CHAIN, COVERAGE, CROSS, DASHBOARD, HYGIENE, LEDGER, OM, OPS, PRESENTON, RT, SPRINTPLAN, STATUS, SURFACE, SYNC, VOCAB and the lane letters A to I. A further 448 rows have an id that opens with a number and are not among the 33. The promise is the success clause of CHNSTN-CAP-9 at `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133`, and section 6 of the chain standard says the families were to re-key through the fold map. Fix: either re-key the families to station ids through a re-key map for each initiative, or change the clause through `bmad-agent-po` with a memlog decision.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133
-  origin: guild Story 4.15, its build, 2026-12-24
-  fix: either re-key the families to station ids through a re-key map for each initiative, or change the clause through `bmad-agent-po` with a memlog decision.
+  origin: spec-deferred ee80e34b0f59 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-2: Three persona overrides and one how-to page still teach the v6 arrow form `← CAP-m`, which doctor's resolver reads as unprefixed
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Three persona overrides and one how-to page still teach the v6 arrow form `← CAP-m`, which doctor's resolver reads as unprefixed
+  evidence: Read on 2026-12-24. `_bmad/custom/bmad-agent-pm.toml:19` tells a PRD author to write `← CAP-m` or `← spec-<x> CAP-m`; `_bmad/custom/bmad-agent-po.toml:14` writes `FR-n ← CAP-m`; `_bmad/custom/bmad-agent-dev.toml:55` asks a reviewer about an added `← CAP-m` arrow; `docs/how-to/one-chain-station-ops.md:52` writes `FR-n ← CAP-m`. Section 12 of the chain standard says the v6 forms no longer resolve, reason `unprefixed`. Run on this tree: `_SpecIndex.resolve` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py:705`) returns `unprefixed` for the cites of `← CAP-1` and `← spec-pyforge-doctor CAP-1`, and resolves `← DOCTOR-CAP-1`. Line 19 of the pm override also names the skill `bmad-spec` and the file `spec-pyforge-<s>/SPEC.md`: `.agents/skills/bmad-spec` does not exist, and a `find` for folders named `spec-pyforge-*` lists none outside `archive-v6/` and `archive/`. DW-steward-165-9-5 holds the same arrow form for `_bmad/custom/bmad-build.toml`, a file that `ls _bmad/custom/` does not list. Fix: write `← <PREFIX>-CAP-m` in the four places.
+  location: _bmad/custom/bmad-agent-pm.toml:19
+  origin: spec-deferred 741b78aaa825 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-3: Three rules of the chain standard are not met on the tree and each needs a ruling: station Dreams that read `realized`, a roster comment that calls `in-progress` grandfathered, and memlog types outside the closed thirteen
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: Three rules of the chain standard are not met on the tree and each needs a ruling: station Dreams that read `realized`, a roster comment that calls `in-progress` grandfathered, and memlog types outside the closed thirteen
+  evidence: Read on 2026-12-24. (1) Section 4 of the chain standard says a station Dream never reads `realized`; `docs/dreams/pyforge-doctor.md:5`, `docs/dreams/pyforge-herald.md:5` and `docs/dreams/pyforge-warden.md:5` read `status: realized`. (2) Section 4 says the rebase ended the grandfathering of `in-progress` and that it is the station ticket's word now; `docs/governance/guild-roster.json:205` and `:230` to `:233` call it grandfathered and say no new Spec may be minted at it, and `:252` to `:254` list it in `spec_statuses_grandfathered`. (3) Section 5 gives the memlog entry type as a live enum of 13. A scan of the nine initiative memlogs finds 12,420 entry lines. 17 of them open with a word outside the thirteen: gap (`initiative-pyforge-marshal/.memlog.md:179`), finding (`initiative-pyforge-scribe/.memlog.md:116`), requirement (`initiative-pyforge-doctor/.memlog.md:1658`), amendment-proposed and open (`initiative-pyforge-guild/.memlog.md:6` and `:10`), input and fix (`initiative-pyforge-marshal/.memlog.md:116` and `:1286`), shipped (`initiative-pyforge-steward/.memlog.md:2541`). One more opens `(event,` followed by a date (`initiative-pyforge-doctor/.memlog.md:434`). The memlogs of PRDs, briefs, spines and epics were not scanned. Fix: a ruling for each, then change the standard or the tree to match.
+  location: docs/governance/guild-roster.json:230
+  origin: spec-deferred 49ba2c2379ad — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-3-4: The Dreams README still sends a reader to each station's `sprint-status-ledger.yaml` for live status, and the tree keeps those files as `archive-v6/` copies
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: The Dreams README still sends a reader to each station's `sprint-status-ledger.yaml` for live status, and the tree keeps those files as `archive-v6/` copies
+  evidence: Read on 2026-12-24. `docs/dreams/README.md:37`, `:105` and `:109` name `sprint-status-ledger.yaml` as where epic and story progress is read, and line 109 says `fleet-picture` derives its report from it. A `find` for `sprint-status-ledger.yaml` outside `.pixi` lists eight files, each under an initiative's `archive-v6/`, and `scripts/fleet_picture.py:10` to `:12` says the report is measured from the ticket tree. Fix: name the ticket tree and `fleet-picture` in the three places.
+  location: docs/dreams/README.md:37
+  origin: spec-deferred 09bd94febd59 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
