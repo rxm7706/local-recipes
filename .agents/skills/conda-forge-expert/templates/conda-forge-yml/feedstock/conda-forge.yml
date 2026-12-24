@@ -13,7 +13,7 @@ github:
 bot:
   automerge: true
   check_solvable: true
-  inspection: update-grayskull           # noarch:python. Use `hint-all` for compiled/maturin/npm/Go/CRAN
+  inspection: update                     # noarch:python. Use `hint` for compiled/maturin/npm/Go/CRAN
   run_deps_from_wheel: true               # Python wheels only (noarch:python + maturin); drop for npm/Go/CRAN
   # version_updates:
   #   exclude:

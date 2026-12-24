@@ -137,13 +137,13 @@ class TestRecipeGenerator:
         # Critical: must NOT use v0's bld.bat
         assert not (pkg_dir / "bld.bat").exists()
         # Universal conda-forge.yml pre-seed (G83) — emitted for every recipe
-        # now. npm = per-platform JS CLI: hint-all, no run_deps_from_wheel, no
+        # now. npm = per-platform JS CLI: inspection: hint, no run_deps_from_wheel, no
         # ARM block, and none of the no-op keys.
         cfy = (pkg_dir / "conda-forge.yml").read_text()
         assert "conda_build_tool: rattler-build" in cfy
         assert "conda_install_tool: pixi" in cfy
         assert "automerge: true" in cfy
-        assert "inspection: hint-all" in cfy
+        assert "inspection: hint\n" in cfy
         assert "run_deps_from_wheel" not in cfy   # no wheel for an npm CLI
         assert "build_platform:" not in cfy        # no ARM block for npm
         assert "provider:" not in cfy
@@ -333,7 +333,7 @@ class TestRecipeGenerator:
         cfy = (recipe_path.parent / "conda-forge.yml").read_text()
         # Universal pre-seed + feedstock-root keys (output_validation + github).
         for field_name in (
-            "bot:", "automerge:", "inspection: hint-all", "check_solvable:",
+            "bot:", "automerge:", "inspection: hint\n", "check_solvable:",
             "github:", "branch_name:", "tooling_branch_name:",
             "conda_forge_output_validation: true",
             "conda_install_tool: pixi", "conda_build_tool: rattler-build",
@@ -353,7 +353,7 @@ class TestRecipeGenerator:
     ):
         """Default (per-platform inline) npm mode now emits the universal
         conda-forge.yml pre-seed (G83) — reverses the v8.11.0 omission. npm is
-        non-Python/non-noarch → hint-all, no run_deps_from_wheel, no ARM."""
+        non-Python/non-noarch → hint, no run_deps_from_wheel, no ARM."""
         mod = load_module("recipe-generator.py")
         info = mod.NpmPackageInfo(
             raw_name="thing", conda_name="thing", version="1.0.0",
@@ -368,7 +368,7 @@ class TestRecipeGenerator:
         cfy = (recipe_path.parent / "conda-forge.yml").read_text()
         assert "conda_build_tool: rattler-build" in cfy
         assert "conda_install_tool: pixi" in cfy
-        assert "inspection: hint-all" in cfy
+        assert "inspection: hint\n" in cfy
         assert "run_deps_from_wheel" not in cfy
         assert "build_platform:" not in cfy
         assert "workflow_settings" not in cfy
@@ -380,7 +380,7 @@ class TestRecipeGenerator:
         self, load_module, tmp_path,
     ):
         """noarch:python pypi recipe → universal conda-forge.yml pre-seed (G83):
-        update-grayskull + run_deps_from_wheel, NO ARM block, none of the
+        inspection: update + run_deps_from_wheel, NO ARM block, none of the
         no-op keys (workflow_settings/error_overlinking/shellcheck)."""
         mod = load_module("recipe-generator.py")
         info = mod.PackageInfo(name="rich", version="13.0.0", summary="x")
@@ -388,7 +388,7 @@ class TestRecipeGenerator:
         cfy = (recipe_path.parent / "conda-forge.yml").read_text()
         assert "conda_build_tool: rattler-build" in cfy
         assert "conda_install_tool: pixi" in cfy
-        assert "inspection: update-grayskull" in cfy   # noarch:python → grayskull
+        assert "inspection: update\n" in cfy   # noarch:python → the bot rewrites requirements
         assert "run_deps_from_wheel: true" in cfy
         assert "build_platform:" not in cfy             # noarch → no ARM block
         assert "provider:" not in cfy
@@ -401,15 +401,15 @@ class TestRecipeGenerator:
         self, load_module, tmp_path,
     ):
         """maturin/PyO3 compiled recipe → universal pre-seed + the full ARM
-        platform block (build_platform + provider + test), inspection: hint-all
-        (grayskull mangles hand-tuned host pins), run_deps_from_wheel."""
+        platform block (build_platform + provider + test), inspection: hint
+        (the bot must not rewrite hand-tuned host pins), run_deps_from_wheel."""
         mod = load_module("recipe-generator.py")
         info = mod.PackageInfo(
             name="thing", version="1.0.0", summary="x", build_backend="maturin",
         )
         recipe_path = mod.generate_recipe_yaml(info, tmp_path)  # routes to maturin
         cfy = (recipe_path.parent / "conda-forge.yml").read_text()
-        assert "inspection: hint-all" in cfy
+        assert "inspection: hint\n" in cfy
         assert "run_deps_from_wheel: true" in cfy
         assert "build_platform:" in cfy
         assert "linux_aarch64: linux_64" in cfy

@@ -1526,7 +1526,7 @@ extra:
     recipe_path.write_text(recipe)
 
     # Universal conda-forge.yml pre-seed (G83): noarch:python → no ARM block,
-    # bot.inspection: update-grayskull, run_deps_from_wheel.
+    # bot.inspection: update, run_deps_from_wheel.
     (output_dir / "conda-forge.yml").write_text(
         render_conda_forge_yml(
             compiled=False, noarch_python=True, python_wheel=True,
@@ -1676,8 +1676,8 @@ extra:
     recipe_path.write_text(recipe)
 
     # Universal conda-forge.yml pre-seed (G83): maturin/PyO3 is a compiled,
-    # per-platform Python wheel → ARM block + bot.inspection: hint-all
-    # (grayskull mangles hand-tuned host pins) + run_deps_from_wheel.
+    # per-platform Python wheel → ARM block + bot.inspection: hint
+    # (the bot must not rewrite hand-tuned host pins) + run_deps_from_wheel.
     (output_dir / "conda-forge.yml").write_text(
         render_conda_forge_yml(
             compiled=True, noarch_python=False, python_wheel=True,
@@ -2615,7 +2615,7 @@ def generate_npm_recipe_yaml(
     # ── conda-forge.yml ───────────────────────────────────────────────────
     # Universal pre-seed (G83) — always emitted now (reverses the v8.11.0
     # default-mode omission). npm is a per-platform JS CLI: not noarch, not a
-    # Python wheel → bot.inspection: hint-all (grayskull is PyPI-only), NO
+    # Python wheel → bot.inspection: hint (hints only, no rewrite), NO
     # run_deps_from_wheel (no wheel), NO ARM block (ARM left to a deliberate
     # expansion). feedstock_mode also emits the feedstock-root keys
     # (conda_forge_output_validation + github.*).

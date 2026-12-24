@@ -186,21 +186,21 @@ in the conda-forge Zulip channel before doubling timeouts.
 
 ### `bot.inspection`
 
-Tells the autotick bot how to regenerate the recipe on a version bump.
-The schema enum has 7 values:
+Tells the autotick bot what to do with the recipe's requirements on a version bump.
+The schema enum has 3 values (`BotConfigInspectionChoice` in regro/cf-scripts' `cf_tick_schema.json`, read 2026-12-23):
 
 | Value | Behavior | When to choose |
 |---|---|---|
-| `hint` | Bot only opens a hint PR with the new version; doesn't modify files | Recipe needs human attention on every bump (complex patches, multi-output) |
-| `hint-all` | Like `hint` but inspects multiple sources (grayskull, upstream changelog, …) | Same as `hint` but you want richer notes from the bot |
-| `hint-source` | Hints by inspecting source archive only | Rarely used; mostly subsumed by `hint-all` |
-| `hint-grayskull` | Hints by running grayskull against the new release | Same as `hint-all` but constrained to grayskull's view |
-| `update-source` | Bot regenerates `source.url` + `sha256` only, no further changes | Recipe is hand-tuned and only the source block should change |
-| `update-grayskull` | Bot regenerates dependencies via grayskull | **Most common modern choice** — works well for pure-Python and most compiled recipes if `requirements:` doesn't carry hand-crafted constraints |
-| `update-all` | Bot runs all available updaters | Aggressive; use only when you actively want bot-managed deps + source + tests |
+| `hint` | Bot generates hints about the requirements and leaves them as written. The schema's default | Compiled, maturin and non-Python recipes, and any recipe with hand-tuned `host:` or `run:` pins |
+| `update` | Bot updates the recipe's requirements in its version PR | noarch:python recipes whose requirements follow upstream's metadata |
+| `disabled` | Bot generates no hints and updates nothing | Requirements the bot cannot derive at all |
 
-Default for a freshly-generated recipe: `update-grayskull`. Switch to
-`hint-all` if grayskull keeps fighting hand-tuned constraints (typical
+Both `hint` and `update` inspect with rattler-build. Every other value fails conda-smithy's lint ("is not valid
+under any of the given schemas"), the retired `hint-all`, `hint-grayskull`, `update-all` and `update-grayskull`
+included: write `hint` for a retired `hint-*` value and `update` for a retired `update-*` one.
+
+Default for a freshly-generated recipe: `update` for noarch:python, `hint` for everything else. Switch a
+noarch:python recipe to `hint` if the bot keeps fighting hand-tuned constraints (typical
 for recipes with vendored deps or selective `host:` pins).
 
 ### `conda_install_tool` / `conda_build_tool`
@@ -318,7 +318,7 @@ provider:
   linux_aarch64: default
 bot:
   automerge: true
-  inspection: update-grayskull
+  inspection: update
   check_solvable: true
   run_deps_from_wheel: true
 ```
@@ -402,7 +402,7 @@ provider:
 test: native_and_emulated
 bot:
   automerge: true
-  inspection: update-grayskull   # or hint-all if grayskull fights hand-tuned deps
+  inspection: update   # or hint if the bot fights hand-tuned deps
   check_solvable: true
   run_deps_from_wheel: true
 ```
@@ -509,16 +509,16 @@ bot:
   # feedstock-platform-expansion PR) still merge by hand.
   automerge: true
 
-  # How the bot regenerates the recipe on a version bump. 7 enum values:
-  #   hint / hint-all / hint-source / hint-grayskull
-  #     → bot opens a hint PR; doesn't modify files
-  #   update-source       → bot regenerates source.url + sha256 only
-  #   update-grayskull    → bot regenerates deps via grayskull (modern default)
-  #   update-all          → bot runs every available updater
-  # Use `update-grayskull` when the recipe's `requirements:` are
-  # grayskull-derivable. Switch to `hint-all` if grayskull keeps
+  # What the bot does with the recipe's requirements on a version bump.
+  # 3 enum values, each inspecting with rattler-build:
+  #   hint      → bot generates hints; the requirements stay as written
+  #   update    → bot updates the requirements in its version PR
+  #   disabled  → no hints and no updates
+  # (hint-all, hint-grayskull, update-all, update-grayskull are retired.)
+  # Use `update` when the recipe's `requirements:` follow upstream's
+  # metadata. Switch to `hint` if the bot keeps
   # fighting hand-tuned constraints (vendored deps, selective pins).
-  inspection: update-grayskull
+  inspection: update
 
   # Before opening a bump PR, the bot solves the environment to verify
   # the new version actually resolves on conda-forge. Saves CI minutes
@@ -700,7 +700,7 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 | `conda_build.error_overlinking: true` | `False` | **conda-build compiled** only · NO-OP on noarch · **NO-OP on rattler-build/v1** (verified: conda-smithy's `rattler_render` path doesn't thread the `conda_build:` block, and rattler-build reads overlinking from the recipe's `build.dynamic_linking` field — `pydantic-core` omits the key). On rattler-build, configure overlinking in `recipe.yaml`'s `build.dynamic_linking`, not here. | NO-OP | NO-OP on rattler-build; honored only on conda-build |
 | `workflow_settings.store_build_artifacts` | `[]` | convenience (any type); **`win_64` must be ABSENT** for build-time-HTTPS recipes (Rust/Go-modules/npm/cgo — G18) | **NO-OP** (pipeline publishes `conda_pkgs_*` regardless) | convenience-only; win-absent is load-bearing |
 | `bot.automerge: true` | `False` | POLICY — any type (CI-gated); risk scales with surface (compiled/cross/CUDA/multi-output > noarch:python) | INERT (no autotick on staged-recipes) | active POLICY |
-| `bot.inspection: update-grayskull` | `hint` | **noarch:python** (grayskull's home) · ⚠ **maturin/compiled-python** can mangle hand-tuned host pins on bump → prefer `hint-all`/`update-source` · NO-OP/wrong for **non-python** (npm/Go/Rust-CLI/R → `disabled`/`hint-*`) | INERT | active (riskiest line; pairs badly with `automerge`) |
+| `bot.inspection: update` | `hint` | **noarch:python** · ⚠ **maturin/compiled-python**: the bot can rewrite hand-tuned host pins on bump → prefer `hint` · wrong for **non-python** (npm/Go/Rust-CLI/R → `hint`/`disabled`) | INERT | active (riskiest line; pairs badly with `automerge`) |
 | `bot.check_solvable: true` | `True` | protective, any type | INERT | active but REDUNDANT-DEFAULT |
 | `bot.run_deps_from_wheel: true` | `False` | **python-wheel w/ real `Requires-Dist`** (noarch:python, maturin) · NO-OP for non-python (no wheel) and ~no-op for dep-less extensions | INERT | active (wheel-only) |
 | `bot.version_updates.exclude` | `[]` | any feedstock skipping bad upstream tags | INERT | active |
@@ -715,7 +715,7 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 3. **`conda_build.error_overlinking: true` on any noarch** (no binaries) **or any rattler-build/v1 recipe** (wrong config namespace — likely ignored).
 4. **`noarch_platforms` on any compiled recipe** (it's not noarch) and on plain pure-python noarch with no platform branching (default `[linux_64]` is right).
 5. **`provider`/`build_platform`/`test: native_and_emulated` on any noarch recipe** (one artifact; no cross-arch; no emulated legs).
-6. **`bot.run_deps_from_wheel: true`** on non-python (no wheel); **`bot.inspection: update-grayskull`** on non-python (→ `disabled`/`hint-*`) and on maturin/compiled-python (→ `hint-all`/`update-source`, so grayskull can't auto-rewrite hand-tuned host pins — amplified by `automerge`).
+6. **`bot.run_deps_from_wheel: true`** on non-python (no wheel); **`bot.inspection: update`** on non-python (→ `hint`/`disabled`) and on maturin/compiled-python (→ `hint`, so the bot can't auto-rewrite hand-tuned host pins — amplified by `automerge`).
 7. **`github.branch_name`/`tooling_branch_name`** — redundant defaults (rerender re-stamps them; deleting is cosmetic churn — they earn nothing).
 
 ### Minimal-correct baselines by recipe type
@@ -745,7 +745,7 @@ conda_install_tool: pixi
 bot:
   automerge: true
   check_solvable: true
-  inspection: <update-grayskull for noarch:python | hint-all for everything else>
+  inspection: <update for noarch:python | hint for everything else>
   run_deps_from_wheel: <true for Python wheels (noarch:python + maturin) | omit otherwise>
 ```
 
@@ -765,19 +765,19 @@ test: native_and_emulated
 
 | Recipe type | `bot.inspection` | `run_deps_from_wheel` | ARM block |
 |---|---|---|---|
-| noarch:python | `update-grayskull` | yes | **no** (one artifact) |
-| maturin / PyO3 (compiled Python) | `hint-all` | yes | **yes** |
-| compiled C/C++ / Go / Rust-CLI | `hint-all` | (omit; no wheel) | **yes** |
-| CRAN / CPAN / LuaRocks | `hint-all` | (omit) | **yes** (unless the recipe is noarch) |
-| npm (per-platform JS) | `hint-all` | (omit) | **no** (left to a deliberate expansion) |
-| noarch:generic | `hint-all` | (omit) | **no** |
+| noarch:python | `update` | yes | **no** (one artifact) |
+| maturin / PyO3 (compiled Python) | `hint` | yes | **yes** |
+| compiled C/C++ / Go / Rust-CLI | `hint` | (omit; no wheel) | **yes** |
+| CRAN / CPAN / LuaRocks | `hint` | (omit) | **yes** (unless the recipe is noarch) |
+| npm (per-platform JS) | `hint` | (omit) | **no** (left to a deliberate expansion) |
+| noarch:generic | `hint` | (omit) | **no** |
 
 **Never in the default:** `workflow_settings` (no-op in PR, convenience-only at
 the feedstock), `conda_build.error_overlinking` (no-op on rattler-build — use the
 recipe's `build.dynamic_linking`), `shellcheck` (no-op without a `build.sh`),
 `github.*` (redundant default — the staged-recipes file omits it; the
-feedstock-root file may carry it). `inspection: hint-all` (not `update-grayskull`)
-on compiled/maturin recipes is deliberate — grayskull re-deriving deps on a bump
+feedstock-root file may carry it). `inspection: hint` (not `update`)
+on compiled/maturin recipes is deliberate — the bot re-deriving deps on a bump
 mangles hand-tuned host/Rust pins (especially paired with `automerge: true`).
 
 **Caveat — ARM is pre-seeded but untested in the PR** ([G82](../SKILL.md)):

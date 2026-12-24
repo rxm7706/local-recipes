@@ -108,16 +108,16 @@ The conda-forge bot automatically creates PRs for new versions.
 # conda-forge.yml
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: true
 ```
 
 **Inspection levels:**
 | Level | Description |
 |-------|-------------|
-| `hint-all` | Shows hints, manual merge |
-| `update-grayskull` | Auto-updates using grayskull |
-| `update-all` | Comprehensive auto-updates |
+| `hint` | Generates hints; the recipe's requirements stay as written |
+| `update` | Updates the recipe's requirements in the version PR |
+| `disabled` | No hints and no updates |
 
 ### Manual Version Updates
 
@@ -383,7 +383,7 @@ build:
 # Bot settings
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
   check_solvable: true
   run_deps_from_wheel: true
 

@@ -1557,7 +1557,7 @@ These are resolved by the `compiler()` macro — never pin manually:
 # conda-forge.yml — exclude erroneous upstream tags
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
   version_updates:
     exclude:
       - "1.0.0rc1"    # Skip pre-releases the bot incorrectly picks up

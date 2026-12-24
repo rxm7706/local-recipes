@@ -662,7 +662,7 @@ diff -r my-recipe similar-package-feedstock/recipe
 # conda-forge.yml
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
 
 build:
   error_overlinking: true

@@ -123,7 +123,7 @@ bot:
   automerge: true
 
   # Inspection level for version updates
-  inspection: hint-all      # hint-all, update-grayskull, update-all
+  inspection: hint          # hint, update, disabled
 
   # Check if package is solvable
   check_solvable: true
@@ -136,9 +136,9 @@ bot:
 
 | Level | Description |
 |-------|-------------|
-| `hint-all` | Provides hints about updates (default) |
-| `update-grayskull` | Uses grayskull to update recipe |
-| `update-all` | Attempts comprehensive updates |
+| `hint` | Generates hints about the requirements; changes nothing (default) |
+| `update` | Updates the recipe's requirements in the version PR |
+| `disabled` | No hints and no updates |
 
 ### Selecting a CI Provider per Platform (conda-smithy 3.57.1+, Mar 2026)
 

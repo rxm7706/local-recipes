@@ -10,7 +10,7 @@ conda_install_tool: pixi
 bot:
   automerge: true
   check_solvable: true
-  inspection: update-grayskull   # noarch:python. Use `hint-all` for compiled/maturin/npm/Go/CRAN
+  inspection: update             # noarch:python. Use `hint` for compiled/maturin/npm/Go/CRAN
   run_deps_from_wheel: true        # Python wheels only (noarch:python + maturin); drop for npm/Go/CRAN
 
 # COMPILED recipes (maturin/PyO3, C/C++, Go, Rust-CLI, CRAN/CPAN/LuaRocks) — pre-seed

@@ -35,9 +35,12 @@ def render_conda_forge_yml(
             Go, Rust-CLI, compiled CRAN/CPAN/LuaRocks). Adds the ARM platform
             matrix (``build_platform`` + ``provider`` + ``test``). noarch
             (python/generic) and npm omit it (one artifact / per-platform JS).
-        noarch_python: noarch:python recipe → ``bot.inspection: update-grayskull``;
-            everything else → ``hint-all`` (grayskull is PyPI-only — it mangles
-            hand-tuned compiled/maturin host pins and is a no-op for npm/Go/CRAN).
+        noarch_python: noarch:python recipe → ``bot.inspection: update`` (the bot
+            rewrites the recipe's requirements on a version PR); everything else →
+            ``hint`` (the bot only lists what it would change, so hand-tuned
+            compiled/maturin host pins and npm/Go/CRAN requirements stay as written).
+            The bot schema allows ``hint``, ``update`` and ``disabled`` and nothing
+            else: the ``-grayskull``, ``-all`` and ``-source`` forms are retired.
         python_wheel: Python wheel-producing recipe (noarch:python + maturin) →
             emit ``bot.run_deps_from_wheel: true``; omit for npm/Go/CRAN (no wheel).
         feedstock: emit the feedstock-root-only keys
@@ -49,7 +52,7 @@ def render_conda_forge_yml(
     ``shellcheck`` — per the Jun-2026 per-setting audit they are no-op /
     convenience-only / inert for these recipe shapes.
     """
-    inspection = "update-grayskull" if noarch_python else "hint-all"
+    inspection = "update" if noarch_python else "hint"
     # --- Submitted portion: trim comment + keys -------------------------------
     lines = [
         "# conda-forge.yml — pre-seeds the feedstock",
