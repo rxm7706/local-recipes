@@ -15,9 +15,10 @@ generator's (``cutover_ledger.live_caps``, Story 121.1), so the generator and th
   The message names how the second addendum settles the row.
 * ``stale-ready-marker`` (steward Story 179.1, STEWRD-REQ-87) is a live capability whose id-map marker reads
   ``(ready`` while each of its covering Stories reads ``done``. A covering Story is an entry of the live ticket tree, of
-  any initiative, whose ``covers`` names the capability (``covering_stories``); a capability with none is not reported,
-  nor is one whose marker says ``not met`` or ``operator act open``. ``why_not_shipped`` is the rule, and
-  ``scripts/bmad_v7_fold.py --ship`` moves a marker by the same function.
+  any initiative, whose ``covers`` names the capability or a requirement whose line names it after its arrow
+  (``covering_stories``); a capability with none is not reported, nor is one whose marker says ``not met`` or
+  ``operator act open``. ``why_not_shipped`` is the rule, and ``scripts/bmad_v7_fold.py --ship`` moves a marker by the
+  same function.
 * A row's id is the map's prefixed id: a row written with the id of before the move is ``unprefixed-id``, a
   requirement line the map lacks and a map row no ticket holds are ``unmapped-capability``, and a row whose ``path``
   is not the ticket that holds its capability is ``path-drift``.
@@ -63,6 +64,7 @@ from .cutover_ledger import (
     id_map,
     live_caps,
     marker,
+    requirement_lines,
     unmapped,
 )
 
@@ -174,6 +176,10 @@ _LEDGER_KEY_RE = re.compile(r"^(?P<epic>\d+)-(?P<story>\d+)-")
 # What a ready marker says when a clause of the success, or an act of the operator, is still open (chain standard § 4).
 _STILL_OPEN_RE = re.compile(r"\b(?:not met|operator act open)\b", re.IGNORECASE)
 _NO_TICKET = "no ticket"
+# A requirement line and what follows its last arrow, `- STEWRD-REQ-45 (FR-45): ... ← STEWRD-CAP-172`; doctor's
+# chain-completeness reads the same trace (`_traced_capabilities`), every capability id after that arrow.
+_TRACE_RE = re.compile(r"^-[ \t]+(?P<id>[A-Z][A-Z0-9]*-REQ-\d+)\b.*(?:←|<-)(?P<trace>.*)$")
+_CAPABILITY_RE = re.compile(r"\b[A-Z][A-Z0-9]*-CAP-\d+\b")
 # A short prefix that names a Spec of its own (extract.md § Id rule); `pap` names a heading, not a Spec context.
 _SHORT_PREFIX_SPEC: Mapping[str, str] = {prefix: spec for spec, prefix in CUTOVER_PREFIXES.items()}
 _HEADING_PREFIX = "pap"
@@ -334,6 +340,16 @@ def _covers(folder: Path) -> dict[str, list[str]]:
     return cites
 
 
+def _traces(folder: Path) -> Iterator[tuple[str, list[str]]]:
+    """Each requirement of the initiative ticket with the capabilities its line names after its arrow."""
+    path = folder / f"{folder.name}.md"
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    for line in requirement_lines(text):
+        hit = _TRACE_RE.match(line)
+        if hit:
+            yield hit.group("id"), _CAPABILITY_RE.findall(hit.group("trace"))
+
+
 def _ticket_rows(root: Path, initiative: str) -> list[ticket_tree.TicketRow]:
     try:
         return ticket_tree.read_statuses(root, initiative)
@@ -343,11 +359,15 @@ def _ticket_rows(root: Path, initiative: str) -> list[ticket_tree.TicketRow]:
 
 
 def covering_stories(root: Path) -> dict[str, tuple[tuple[str, str], ...]]:
-    """Each capability the ``covers`` of an entry of the live ticket tree names, mapped to its covering Stories: a
-    ``(reference, status)`` for each, the reference ``<initiative> <epic id>.<entry id>`` and the status the ticket
-    tree gives that reference. An entry of any initiative counts, since a Story of one station may build part of
-    another's capability; a citation in an archived ``epics.md`` does not."""
+    """Each id the ``covers`` of an entry of the live ticket tree names, a capability's or a requirement's, mapped to
+    its covering Stories: a ``(reference, status)`` for each, the reference ``<initiative> <epic id>.<entry id>`` and
+    the status the ticket tree gives that reference. A Story that covers a requirement covers each capability the
+    requirement's line names after its arrow too. An entry of any initiative counts, since a Story of one station may
+    build part of another's capability; a citation in an archived ``epics.md`` does not. Three covers are not read: one
+    a story file alone holds, one of an entry at initiative level, and one in an epic folder the initiative's
+    ``tickets.toml`` does not list."""
     found: dict[str, list[tuple[str, str]]] = {}
+    traces: list[tuple[str, list[str]]] = []
     for initiative in planning_store.initiatives():
         folder = planning_store.initiative_dir(root, initiative)
         if not folder.is_dir():
@@ -357,6 +377,13 @@ def covering_stories(root: Path) -> dict[str, tuple[tuple[str, str], ...]]:
         for cap, refs in covers.items():
             held = found.setdefault(cap, [])
             held.extend((f"{initiative} {ref}", statuses.get(ref, _NO_TICKET)) for ref in refs)
+        traces.extend(_traces(folder))
+    for requirement, caps in traces:
+        for story in found.get(requirement, ()):
+            for cap in caps:
+                held = found.setdefault(cap, [])
+                if story not in held:
+                    held.append(story)
     return {cap: tuple(stories) for cap, stories in found.items()}
 
 

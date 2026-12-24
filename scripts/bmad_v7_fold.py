@@ -65,9 +65,9 @@ each refused, and nothing is written.
 `(shipped <today>`, the text after the date kept, and writes the marker's line alone. The rule is steward's
 (`pyforge.steward.cutover_ledger_check`: `covering_stories` and `why_not_shipped`), the one by which
 `steward cutover plan --check` reports a `stale-ready-marker`: the marker reads ready, it says neither `not met` nor
-`operator act open`, at least one entry of the live ticket tree names the capability in its `covers`, and each entry
-that does reads `done`. Every id named is judged before the map is written: an id with no row, an id named twice and an
-id the rule does not move are each refused with the reason, and nothing is written.
+`operator act open`, and at least one Story of the live ticket tree covers the capability (its `covers` names it, or a
+requirement whose line names it after its arrow), each reading `done`. Every id is judged before the map is written: one
+with no row, one named twice and one the rule does not move are each refused with the reason, and nothing is written.
 
 Exit 0 folded, nothing to fold, (with --check) no finding, (with --append-row) every row appended, or (with --ship)
 every marker moved; 1 refused or a finding (each on stderr); 2 bad usage.
@@ -1330,7 +1330,7 @@ def ship_markers(root: Path, ids: list[str], today: str | None = None) -> list[s
     rule = cutover_check()
     try:
         rows, covering = rule.id_map(root), rule.covering_stories(root)
-    except rule.CutoverLedgerError as exc:
+    except (rule.CutoverLedgerError, OSError, UnicodeDecodeError) as exc:
         raise Refusal(str(exc)) from exc
     day = today or datetime.date.today().isoformat()
     new: dict[str, str] = {}
@@ -1848,8 +1848,8 @@ def main(argv: list[str] | None = None) -> int:
                              "initiative ticket its prefix names (Story 167.1); repeatable; an id that has a row, has no "
                              "line or whose prefix the table lacks is refused, and nothing is written")
     parser.add_argument("--ship", action="append", metavar="<PREFIX>-CAP-<n>",
-                        help="move a capability's map marker from ready to shipped, today's date, once each Story whose "
-                             "`covers` names it is done (Story 179.1); repeatable; an id with no row, with no such "
+                        help="move a capability's map marker from ready to shipped, today's date, once each Story that "
+                             "covers it is done (Story 179.1); repeatable; an id with no row, with no covering "
                              "Story, with one that is not done, or whose marker is not ready or says `not met` or "
                              "`operator act open` is refused, and nothing is written")
     args = parser.parse_args(argv)

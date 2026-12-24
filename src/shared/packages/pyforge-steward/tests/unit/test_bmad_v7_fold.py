@@ -1977,6 +1977,25 @@ def test_ship_reads_a_covering_story_of_another_initiative(folded) -> None:
     assert tree(root) == held
 
 
+def test_ship_reads_a_story_that_covers_the_capability_through_a_requirement_line(folded) -> None:
+    # warden's ticket holds `- WARDEN-REQ-1 ... ← WARDEN-CAP-2`, and steward's entry covers the requirement
+    _before, root = folded
+    set_marker(root, "WARDEN-CAP-2", "(ready 2026-08-02)")
+    (toml,) = (root / STEWARD / "tickets").glob("epic-*/tickets/tickets.toml")
+    held = toml.read_text(encoding="utf-8")
+    assert held.count('covers = ["STEWRD-REQ-1", ') == 1 and "WARDEN-" not in held
+    toml.write_text(held.replace('covers = ["STEWRD-REQ-1", ', 'covers = ["WARDEN-REQ-1", "STEWRD-REQ-1", '), "utf-8")
+    set_status(root, STEWARD, "in-progress")
+    before = tree(root)
+    proc = run(FOLD, root, "--ship", "WARDEN-CAP-2")
+    assert proc.returncode == 1, proc.stdout
+    assert "WARDEN-CAP-2: covering Story not done: steward 1.1 (in-progress)" in proc.stderr, proc.stderr
+    assert tree(root) == before
+    set_status(root, STEWARD, "done")
+    assert run(FOLD, root, "--ship", "WARDEN-CAP-2").returncode == 0
+    assert marker_of(root, "WARDEN-CAP-2") == f"(shipped {today()})"
+
+
 @pytest.mark.parametrize("order", [1, -1], ids=["refused-last", "refused-first"])
 def test_one_refused_id_ships_none_of_the_others_and_every_refusal_is_named(folded, order: int) -> None:
     _before, root = folded
@@ -2007,6 +2026,33 @@ def test_ship_refuses_a_ticket_tree_it_cannot_read(folded) -> None:
     proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
     assert proc.returncode == 1 and proc.stderr.startswith("refused: ") and "TOML" in proc.stderr, proc.stderr
     assert tree(root) == held
+
+
+@pytest.mark.parametrize("name", ["tickets.toml", "initiative-pyforge-warden.md"])
+def test_ship_refuses_a_ticket_file_that_is_not_utf_8(folded, name: str) -> None:
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    path = root / WARDEN / ("tickets" if name == "tickets.toml" else "") / name
+    path.write_bytes(path.read_bytes() + b"\n# \xff\n")
+    held = tree(root)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
+    assert proc.returncode == 1 and proc.stderr.startswith("refused: ") and "utf-8" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+def test_ship_refuses_a_marker_line_it_cannot_write(folded) -> None:
+    """The row is valid YAML and its marker reads ready, but its line is not one `write_map` writes."""
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    set_marker(root, "WARDEN-CAP-1", "(ready 2026-08-01)")
+    held = text(root, ID_MAP)
+    block = row_block(held, "STEWRD-CAP-1")
+    write(root, ID_MAP, held.replace(block, block.replace("    marker: ", '    "marker": ')))
+    assert marker_of(root, "STEWRD-CAP-1") == "(ready 2026-09-01)"
+    before = tree(root)
+    proc = run(FOLD, root, "--ship", "STEWRD-CAP-1", "--ship", "WARDEN-CAP-1")
+    assert proc.returncode == 1 and "no marker line as `write_map` writes one for STEWRD-CAP-1" in proc.stderr
+    assert tree(root) == before
 
 
 @pytest.mark.parametrize("other", ["--repair", "--check", "--append-row", "--station"])

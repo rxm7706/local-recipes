@@ -202,15 +202,18 @@ def _store(
     covers: dict[int, list[str]] | None = None,
     statuses: dict[int, str | None] | None = None,
     others: tuple[kit.Initiative, ...] = (),
+    requirements: tuple[str, ...] = (),
 ) -> None:
     """The atlas initiative of a kit-built store: its requirement lines and the id map from ``body``'s v6 headings,
     the archived ``epics.md`` (``None`` writes none) and the entries ``sprint`` gives; ``covers`` adds an epic 7 whose
     entry ``n`` covers the ids given, its plan ``done`` or as ``statuses`` gives it (``None``: no plan, which the
-    ticket tree reads as ``planned``). ``others`` are further initiatives of the store."""
+    ticket tree reads as ``planned``). ``others`` are further initiatives of the store, and ``requirements`` lines
+    written after the capability lines."""
     caps = extract_caps(body)
     lines = [
         f"- {PREFIXES[cap.prefix]}-CAP-{cap.n}: {cap.heading or 'a capability'}. Success: it holds." for cap in caps
     ]
+    lines.extend(requirements)
     rows = [
         {
             "id": f"{PREFIXES[cap.prefix]}-CAP-{cap.n}",
@@ -532,6 +535,91 @@ def test_a_covering_status_is_read_by_the_entrys_own_reference(tmp_path: Path) -
     toml.write_text(toml.read_text(encoding="utf-8").replace('v6_key = "2-1-', 'v6_key = "7-1-'), encoding="utf-8")
     assert covering_stories(tmp_path) == {"ATLAS-CAP-2": (("atlas 7.1", "in-progress"),)}
     assert "stale-ready-marker" not in {code for code, _ in _findings(tmp_path)}
+
+
+def _covered_through(root: Path, status: str, *lines: str, steward: str = "") -> None:
+    """A clean ledger tree whose ready ATLAS-CAP-2 is named by the ``covers`` of the done entry 7.1; entry 7.2, of
+    ``status``, covers ATLAS-REQ-1 alone. ``lines`` are written under atlas's ``## Requirements``, and ``steward`` under
+    steward's."""
+    _tree(root)
+    covers, statuses = {1: ["ATLAS-CAP-2"], 2: ["ATLAS-REQ-1"]}, {1: "done", 2: status}
+    others = (kit.Initiative(name="steward", body=f"## Requirements\n\n{steward}\n"),) if steward else ()
+    _store(root, ATLAS, EPICS, SPRINT, covers, statuses, others, lines)
+
+
+def test_a_story_that_covers_a_requirement_whose_line_names_the_capability_covers_it(tmp_path: Path) -> None:
+    line = "- ATLAS-REQ-1 (FR-1): All IO shall be declared. ← ATLAS-CAP-2"
+    _covered_through(tmp_path, "in-progress", line)
+    assert covering_stories(tmp_path)["ATLAS-CAP-2"] == (("atlas 7.1", "done"), ("atlas 7.2", "in-progress"))
+    assert check(tmp_path, LEDGER) == CheckReport()
+    _covered_through(tmp_path, "done", line)
+    (found,) = check(tmp_path, LEDGER).findings
+    assert found[:2] == ("stale-ready-marker", "ATLAS-CAP-2") and "atlas 7.1, atlas 7.2" in found[2]
+
+
+@pytest.mark.parametrize(
+    ("line", "named"),
+    [
+        ("- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-1, ATLAS-CAP-2", {"ATLAS-CAP-1", "ATLAS-CAP-2"}),
+        ("- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-1, spec-pyforge-core:CORE-CAP-2", {"ATLAS-CAP-1", "CORE-CAP-2"}),
+        ("- ATLAS-REQ-1 ← ATLAS-CAP-1: IO is declared.", {"ATLAS-CAP-1"}),
+        ("- ATLAS-REQ-1: IO is declared. <- ATLAS-CAP-1", {"ATLAS-CAP-1"}),
+        ("- ATLAS-REQ-1: IO is declared, as ATLAS-CAP-2 says. ← ATLAS-CAP-1", {"ATLAS-CAP-1"}),
+        ("- ATLAS-REQ-1: IO is declared, as ATLAS-CAP-1 says.", set()),
+        ("- ATLAS-REQ-11: IO is declared. ← ATLAS-CAP-1", set()),
+        ("\n## Notes\n\n- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-1", set()),
+    ],
+    ids=[
+        "two",
+        "of-another-spec",
+        "arrow-first",
+        "ascii",
+        "text-before",
+        "no-arrow",
+        "another-id",
+        "not-a-requirement",
+    ],
+)
+def test_a_requirement_line_names_the_capabilities_after_its_arrow(tmp_path: Path, line: str, named: set[str]) -> None:
+    _covered_through(tmp_path, "in-progress", line)
+    held = covering_stories(tmp_path)
+    assert {cap for cap, stories in held.items() if "-CAP-" in cap and ("atlas 7.2", "in-progress") in stories} == named
+
+
+def test_a_requirement_line_of_another_initiative_counts(tmp_path: Path) -> None:
+    """Steward's ticket holds the line of the requirement that atlas's entry 7.2 covers."""
+    _covered_through(tmp_path, "in-progress")
+    assert _findings(tmp_path) == [("stale-ready-marker", "ATLAS-CAP-2")]
+    _covered_through(tmp_path, "in-progress", steward="- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-2")
+    assert dict(covering_stories(tmp_path)["ATLAS-CAP-2"]) == {"atlas 7.1": "done", "atlas 7.2": "in-progress"}
+    assert check(tmp_path, LEDGER) == CheckReport()
+
+
+def test_a_story_that_covers_the_capability_both_ways_is_named_once(tmp_path: Path) -> None:
+    _tree(tmp_path)
+    line = "- ATLAS-REQ-1: IO is declared. ← ATLAS-CAP-2"
+    _store(tmp_path, ATLAS, EPICS, SPRINT, {1: ["ATLAS-REQ-1", "ATLAS-CAP-2"]}, requirements=(line,))
+    assert covering_stories(tmp_path)["ATLAS-CAP-2"] == (("atlas 7.1", "done"),)
+
+
+def test_an_entry_whose_id_the_ticket_tree_spells_another_way_does_not_read_done(tmp_path: Path) -> None:
+    """The ticket tree reads the entry id ``"02"`` as ``2``, so no status answers the reference ``7.02``."""
+    _covered(tmp_path, "done", "done")
+    (toml,) = [path for path in tmp_path.rglob("tickets.toml") if "ATLAS-CAP-2" in path.read_text(encoding="utf-8")]
+    held = toml.read_text(encoding="utf-8")
+    assert held.count("\nid = 2\n") == 1
+    toml.write_text(held.replace("\nid = 2\n", '\nid = "02"\n'), encoding="utf-8")
+    assert covering_stories(tmp_path)["ATLAS-CAP-2"] == (("atlas 7.1", "done"), ("atlas 7.02", "no ticket"))
+    assert check(tmp_path, LEDGER) == CheckReport()
+
+
+def test_a_ticket_tree_core_refuses_is_a_named_error(tmp_path: Path) -> None:
+    """Every file parses, and two plans name one Story, which ``pyforge.core.ticket_tree`` refuses."""
+    _covered(tmp_path, "done")
+    (plan,) = (path for path in tmp_path.rglob("*-plan.md") if "epic-7" in path.as_posix())
+    (plan.parent / "second-plan.md").write_text(plan.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(CutoverLedgerError, match="the ticket tree cannot be read .*are both plans for ticket"):
+        covering_stories(tmp_path)
 
 
 def test_an_unreadable_tree_of_another_initiative_is_a_named_error(tmp_path: Path) -> None:
