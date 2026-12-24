@@ -14,8 +14,8 @@ and agent tooling (`kedro-ecosystem-knowledge-base.md`); Vizro (`vizro-knowledge
 ## 0. Sources, coverage and marks
 
 Verified with `kedro-viz` 12.6.0 beside `kedro` 1.9.0, `kedro-datasets` 9.6.0 and `kedro-telemetry` 0.9.0 on Python
-3.14, the newest that conda-forge solves together; this repository's atlas environment still resolved `kedro` 1.6.0 on
-2026-12-24 and is to be moved.
+3.14, the newest that conda-forge solves together; this repository's atlas environments hold these four versions in the
+lock.
 
 ### 0.1 What was read
 

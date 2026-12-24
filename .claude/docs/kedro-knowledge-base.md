@@ -14,7 +14,7 @@ Vizro.
 
 ## 0. Sources, coverage and marks
 
-This repository's atlas environment still resolved `kedro` 1.6.0 on 2026-12-24 and is to be moved; this page describes 1.9.0.
+This repository's atlas environments hold `kedro` 1.9.0 in the lock, the version this page describes.
 
 ### 0.1 What was read
 

@@ -333,8 +333,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
   describes the EGM review plugin as installed. Three parts of the newest set do not work as shipped (`kedro-mcp`
   fails to import beside `fastmcp` 4.2.11; `kedro-mlflow` and `kedro-docker` as conda-forge has them do not fit
   Kedro 1.9.0), and a fourth fault, Ibis 12 with DuckDB 2 in `ibis.TableDataset`, is read from the code and not
-  run. The spine still starts from Kedro 1.6.0, and the estate's atlas environments still resolve older
-  versions; both are to move.
+  run. The spine still starts from Kedro 1.6.0 and is to move. The estate's atlas environments moved to
+  these versions the same day, in a change of their own.
 - **2026-12-24, documentation and the public face.** The operator asked that the herald work be part of the
   plan. The PRD gained `E33`, the product's own public site, and steward's ticket a thirty-ninth line,
   `DJKDRO-CAP-39`, parked like the other later lines. The estate's own deck, poster and docs pages for this

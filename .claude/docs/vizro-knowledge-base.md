@@ -5,8 +5,8 @@ knowledge base that lets an AI coding agent build, test, embed and operate Vizro
 dashboards fed by Kedro pipelines.
 
 This page describes one version: `vizro` 1.0.1, the newest release and the newest on conda-forge on that day, with `vizro-mcp`
-0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment still resolved `vizro` 0.1.60 on 2026-12-24 and is to be
-moved; section 2 is for that move.
+0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment holds `vizro` 1.0.1 in the lock. It moved there from
+0.1.60 on 2026-12-24; section 2 says what a move from 0.1.x takes and what this one took.
 
 Agents: read section 1 first. For an error message go to section 13. For a task from start to finish go to section 14.
 
@@ -66,7 +66,7 @@ Short names used in citations:
 | Release notes from 0.1.60 to 1.0.1; the core changelog back to 0.1.1 | whole for the gap; first lines before it |
 | Issues 587, 902, 1157, 1211, 1476 | the maintainers' answers |
 | Dash 4.5.2, Flask-Caching 2.4.1, kedro 1.9.0 | only the symbols cited |
-| `atlas/src/pyforge/atlas/dashboard/`, its tests, and `src/platform/` | in part, as a worked example. That code was written for 0.1.60 |
+| `atlas/src/pyforge/atlas/dashboard/`, its tests, and `src/platform/` | in part, as a worked example. That code was written for 0.1.60 and moved to 1.0.1 on 2026-12-24 |
 
 ### 0.4 Marks
 - **[run]**: also observed on 2026-12-24 with the versions of section 0.1, in process or through Flask's test client. No server
@@ -190,15 +190,18 @@ These change behaviour and raise nothing, so a test must catch them:
 - Page structure: `#nav-control-panel` became `#left-side-inner`; `#theme-selector` is a `dcc.Store` (read `data`, not `value`)
   with the button `#theme-toggle`; the reset button says "Reset all".
 
-Steps for this repository:
-1. The dependencies must move together: `flask-caching` below 2.5 (the atlas environment has 2.5.1), `dash-mantine-components`
-   below 3, and the floor `vizro>=0.1.59` in `atlas/pyproject.toml`.
+Steps for a project on 0.1.x, with what this repository's move of 2026-12-24 took:
+1. The dependencies must move together: `flask-caching` below 2.5 and `dash-mantine-components` below 3. Here the lock
+   went from `flask-caching` 2.5.1 to 2.4.1 and holds `dash-mantine-components` 2.8; the floor in `atlas/pyproject.toml`
+   is `vizro>=1.0.1`.
 2. 0.1.62 accepts both the old and the new names and warns for each old one. It is a safe half-way stop, with `FutureWarning`
    turned into an error in the tests.
-3. Rename `vm.AgGrid`: six places in `atlas/src/pyforge/atlas/dashboard/app.py`, one in `static_export.py`, fifteen in six test
-   modules. No use of the other removed names was found under `atlas/` or `src/platform/`.
-4. `app.py:LandmarkDashboard` already accepts both navigation containers. The browser tests must be run again, because the page
-   structure changed.
+3. Rename `vm.AgGrid` to `vm.Table`. Here that was 22 places: six in `atlas/src/pyforge/atlas/dashboard/app.py`, one in
+   `static_export.py`, fifteen in six test modules. None is left, and no use of the other removed names was found under
+   `atlas/` or `src/platform/`.
+4. `app.py:LandmarkDashboard` already accepted both navigation containers. Run the browser tests again, because the page
+   structure changed. The session that did the move reported atlas's suite green on `vizro` 1.0.1 with `pandas` 3.0.6
+   after the rename alone.
 5. If agent skills are used, take `vizro-e2e-flow` 0.1.9. The lock file held 0.1.7, which teaches the 0.1.x names.
 
 ## 3. The model system

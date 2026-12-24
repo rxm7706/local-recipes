@@ -41,8 +41,10 @@ was observed in it.
 | `kedro-mlflow` | 1.0.2 | no | Read at its upstream tag. Unusable with this Kedro (section 5.2) |
 | `openlineage-python` | 1.56.0 | no | |
 
-This repository's atlas environment still resolved older versions on 2026-12-24 (`kedro` 1.6.0, `kedro-telemetry` 0.8.0,
-`dagster` 1.13.28) and is to be moved; this page describes the newest.
+This repository's atlas environments (`pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`) hold in
+the lock the versions this page describes: `kedro` 1.9.0, `kedro-datasets` 9.6.0, `kedro-dagster` 0.8.1,
+`kedro-telemetry` 0.9.0 and `kedro-viz` 12.6.0. Two differ: `dagster` is 1.13.28 (section 11.3 says why) and `pandas`
+is 3.0.6, where this page was verified on 2.3.3.
 
 ### 0.2 Combinations that do not work
 
