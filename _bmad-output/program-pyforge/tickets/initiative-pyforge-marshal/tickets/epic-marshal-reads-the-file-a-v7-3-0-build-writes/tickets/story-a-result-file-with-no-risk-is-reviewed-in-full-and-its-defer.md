@@ -8,6 +8,7 @@ after: [1]
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # marshal's review depth and the deferral intake read the result file; no command or option is added
 ---
 
 # a result file with no `risk` is reviewed in full, and its deferrals reach the ledger

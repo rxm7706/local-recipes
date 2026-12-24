@@ -7,6 +7,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # readers take the station list from the roster, and a test reports a hand-typed copy
 ---
 
 # no reader keeps a hand-typed copy of a value the Charter fixes

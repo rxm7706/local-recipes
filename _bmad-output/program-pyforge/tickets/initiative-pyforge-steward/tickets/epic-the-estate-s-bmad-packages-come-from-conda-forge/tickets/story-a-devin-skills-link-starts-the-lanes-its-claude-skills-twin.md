@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: no-new-user-surface   # path filters of the workflows that test this repository
 ---
 
 # a `.devin/skills` link starts the lanes its `.claude/skills` twin starts

@@ -8,6 +8,7 @@ after: [1, 2]
 refined: false
 hitl: false
 risk: medium
+flag-exempt: no-new-user-surface   # the adoption register, the install texts and the checks that read them follow the tree
 ---
 
 # the adoption register and the install texts say what the tree does

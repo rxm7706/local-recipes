@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: detector-or-gate   # the test that judges the guild's covers
 ---
 
 # a guild cover may rest on a Story's result file
