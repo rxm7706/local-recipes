@@ -2986,3 +2986,24 @@ So:
 Out of scope: `kedro-datasets` 10.0.0, which conda-forge does not have; `dagster` beyond 1.13.28, which steward's entry holds; the six other skills `kedro-skills` 0.3.0 ships, until an audit asks for one; `vizro-e2e-flow`, a plugin of the operator's lab environment.
 
 Owner `spec-pyforge-atlas` (Epic 59; ATLAS-REQ-79, ATLAS-REQ-80; ATLAS-CAP-8, ATLAS-CAP-9 and ATLAS-CAP-70 stand as written).
+
+## 2026-12-24 — The observability hook takes the call `kedro-dagster` makes, and atlas's Dagster jobs run no pipeline hook
+
+The closure of Epic 59 on 2026-12-24 left one thing open by name: on the Dagster plane `after_pipeline_run` raises, by a reading of `kedro-dagster`'s after-op (`DW-AD23-2`, residual 1). Nobody had run a Dagster job to see it. The operator chose the fix on the same day: "Fix Dagster after-op".
+
+**Found on 2026-12-24**, by running `kedro-dagster` 0.8.1's own ops in one process on the code as it stood:
+
+- The job `kedro-dagster` translates from atlas's project, `local____default__`, has 94 nodes, and two of them are hook ops: `before_pipeline_run_hook___default__` and `after_pipeline_run_hook___default__`. Run with the before-op, or alone, the after-op fails: `HookCallError: hook call must provide argument 'run_result'`. The op calls `after_pipeline_run` with `run_results=None` and no `run_result` (`kedro_dagster/pipelines.py:322`). `AtlasObservabilityHooks.after_pipeline_run` declares `run_result`, and pluggy refuses an implementation whose declared argument the call lacks. The implementation reads none of its four arguments.
+- None of the fifteen jobs atlas defines holds either hook op. `build_definitions` makes each Kedro job a selection of node ops (`orchestration/definitions.py`, `node_ops`), and the translated job is not among the definitions. So on a Dagster run of an atlas job no `before_pipeline_run` and no `after_pipeline_run` fires: run admission takes no lock, and no pipeline span opens or closes. By a reading of `kedro_dagster/nodes.py`, the node hooks do fire, inside each node's op. The failure above therefore reaches no job atlas runs today. It waits for the day the hook ops join one.
+- `kedro-dagster`'s sensor for `on_pipeline_error` is not among atlas's four sensors. By a reading of `kedro_dagster/kedro.py:252` it would fail if it were: it calls the error's class name, which is a string.
+- Comments in `settings.py`, `admission.py` and `conf/base/dagster.yml`, and the ledger row `DW-AD23-2`, say that on the Dagster plane admission takes its locks inside the before-op. That holds for the translated job, which atlas does not expose, and for none of atlas's own.
+
+So:
+
+- **`AtlasObservabilityHooks.after_pipeline_run` declares no argument** (ATLAS-REQ-12), so it takes Kedro's call and `kedro-dagster`'s. A test runs `kedro-dagster`'s own before-op and after-op, taken from the job it translates from atlas's project, in one process: it fails when an op fails and holds the pipeline span closed. It is shown red on the code as it stood.
+- **A test holds what atlas's jobs run**: no job holds a hook op. When that changes, the test fails and names what must be decided first.
+- **The records say what runs.** The comments named above are corrected, the row `DW-AD23-2` gains a dated line, and a new deferral row, `DW-atlas-6-3`, carries the missing hook ops.
+
+Not done here, and why: the hook ops do not join atlas's jobs. `kedro-dagster` builds each hook op once, for the whole `__default__` pipeline, and admission locks every output of the pipeline it is handed. A job that runs three nodes would then lock every output of the DAG, and two cadence jobs could no longer overlap. The same op names every such run `__default__`. That is a decision on AD-23 for the operator; the remedy the ledger row gives for its residuals 2 and 4, a run-scoped Dagster resource, is the likely place for it. Residuals 2, 3 and 4 of `DW-AD23-2` stay open.
+
+Owner `spec-pyforge-atlas` (Epic 6, Story 6.3; ATLAS-REQ-12 stands as written).
