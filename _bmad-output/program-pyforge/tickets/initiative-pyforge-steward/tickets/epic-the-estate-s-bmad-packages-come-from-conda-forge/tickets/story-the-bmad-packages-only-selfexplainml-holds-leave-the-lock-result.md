@@ -142,3 +142,20 @@ Gates run in the second round, each read from its exit code, the red ones first:
 `docs-currency` pages that this Story made stale, by a source it changed: `docs/tutorials/getting-started.md`, `onboard-a-machine.md` and `local-platform-development.md`; `docs/how-to/adopt-the-operating-model-with-marshal-seed.md`, `ai-engine-operations.md`, `bootstrap-a-machine-with-steward.md`, `build-a-story-on-the-bmad-v7-execution-branch.md`, `deploy-the-docs-site-to-github-enterprise-pages.md`, `host-nebari.md`, `move-vendor-extracts-through-the-corridor.md`, `read-steward-registers.md`, `refresh-the-estate.md`, `run-a-deferral-burn-down.md`, `run-and-read-pr-preflight.md`, `run-herald-live-backend-locally.md`, `station-cli-operations.md`, `troubleshooting-recipe-builds.md`, `upgrade-bmad-core.md` and `use-steward-duties-that-need-operator-consent.md`; `docs/reference/agent-instruction-notes.md`, `bmad-v7-agent-card.md` and `marshal-seed-managed-regions.md`; `docs/explanation/enterprise-deployment.md`. `docs/how-to/scan-for-compliance-with-warden.md` and `docs/how-to/presentation-deck.md` were stale before the Story, which also changed a source of each.
 
 Not tested in the second round: a `warden scan` of a folder with source files or findings, or with a `tea-test-review` command on `PATH`; `marshal seed check` on another repository. Not run again in the second round: the whole suites of steward and marshal and the live suites, `pixi lock --check`, `scripts-lib-test`, `llms-full-check`, the red runs against the old trees, and the full `pr-preflight`.
+
+## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `b5d4c824`: FAIL, on two major findings. Warden's optional scanner still ran the command that left the lock, with two capabilities resting on it and nothing recording that; and marshal's seed manifest still listed TEA and manticore as referenced dependencies. It found the lock change sound record by record (ten records removed, none added, six with only a `source=` label changed; 36 environments to 34), no caller left of what was deleted from `provision.py`, and the lens in step with the skill.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `e03b6e10`: FAIL, on false statements only. It found both of the first review's major findings answered and no behaviour changed but for the dashboards' probe, and it agreed with the second builder that the readiness probe for `manticore-studio` ran the same command before the Story. The false statements: a row of the ledger said steward's calls of the conda installers were gone while `upgrade.py` still names one; a test docstring, a line of warden's README and a row of marshal's manifest each said more than the tree bears out.
+
+Verdict: FAIL
+
+Third independent review, 2026-12-24, by another session, read-only, on `be043368`: PASS, with two minor findings, both on the row DW-steward-173-2-2. The row ties the `mybmad` launcher to the environment `bmad-ui` alone, and the environment `bmad-suite-full` held it too before this Story removed both; and the row's list of what remains leaves out `src/platform/db/sqlmigrate-map.yaml:32` and the `mybmad-dashboard` row at `suite.py:251-256`. The review found no behaviour changed in the commits it read, the second review's findings answered, both new rows equal to what the intake script writes, and the test counts this file gives reproduced (59, 89, 69 and 27 passed).
+
+Neither finding of the third review is fixed by this Story's commits.
+
+Verdict: PASS
+
