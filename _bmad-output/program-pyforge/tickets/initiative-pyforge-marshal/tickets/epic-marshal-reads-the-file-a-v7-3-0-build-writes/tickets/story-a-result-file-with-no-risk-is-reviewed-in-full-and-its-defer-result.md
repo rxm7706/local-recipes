@@ -16,12 +16,12 @@ The paths are short: `chain.py` and `store.py` are in `src/shared/packages/pyfor
 | MARSHL-REQ-268, no follow-up review by key | `dispatch_harness_done.py:177`, `:199` | R `:921`, a `built` and a `done` result file with and without the key | mutants that read a missing key as true, one for each line: exit 1, `assert True is False` and a candidate that is not `None`; this source: none asked without the key, both with it |
 | MARSHL-REQ-269, a deferral in the result file reaches the ledger | `chain.py:3981`, `:4065`, `:4169` | F `:135`, `finalize_dispatch_land` over a real git store and a bare remote, with the item the build settings give as their example | base: exit 1, the ledger on the remote's `main` holds no row (`assert [] == [('DW-marshal-1-1', ...`); this source: the row `DW-marshal-1-1` with its location and severity |
 | MARSHL-REQ-269, a bullet in the initiative's `deferred-work.md` reaches the ledger. A v7.3.0 build or review writes there when `core.active_initiative` is set, which this checkout does not set (`DW-marshal-142-2-1`) | `chain.py:4065`, `:4196`, `store.py:929` | F `:135`, a bullet under `## Deferred from: code review (2026-12-24)`; D `:112`; D `:129`, bullets under no heading, a title, `## Follow-ups` and a level-3 heading | base: no row; reviewed: D `:129` exit 1, `assert [] == ['With no hea...`; this source: the row `DW-marshal-deferred-work`, and four rows |
-| a deferral in the ledger is not ingested twice | `chain.py:4079` | F `:135`, a second finalize; I `:397`, a second `--fix`; D `:376`, after the named file is deleted and after the bullet's lines are broken another way, 4 files, `Makefile`, `scripts/tool` and `web/Footer.astro` among them | `255d62da`: D `:376` exit 1 for three of the four, the check has a finding again; this source: the ledger text is equal after the second run, and the check has no finding |
-| two bullets with one first sentence are two rows, and a bullet written twice is one | `chain.py:4079`, `:4082` | I `:447`, another file and another problem of the same file, each written twice after the first has its row; D `:410`, 24 cases, the second below and above the first, and after the first is deleted; D `:428` | `255d62da` and `cb5693a1`: exit 1, the logs under `## Review`; this source: two rows, and one |
+| a deferral in the ledger is not ingested twice | `chain.py:4079` | F `:135`, a second finalize; I `:397`, a second `--fix`; D `:376`, after the named file is deleted and after the bullet's line breaks and blanks change, 4 files, `Makefile`, `scripts/tool` and `web/Footer.astro` among them | `255d62da`: D `:376` exit 1 for three of the four, the check has a finding again; this source: the ledger text is equal after the second run, and the check has no finding |
+| two bullets with one first sentence are two rows, and a bullet written twice is one | `chain.py:4079`, `:4082` | I `:447`, another file and another problem of the same file, each written twice after the first has its row; D `:411`, 28 cases, the second below and above the first, one pair with other words after 8000 characters, and after the first is deleted; D `:429` | `255d62da` and `cb5693a1`: exit 1, the logs under `## Review`; this source: two rows, and one |
 | a bullet that names no file of the repository is refused | `chain.py:4259`, `:4275`, `:4293` | I `:423`; D `:287`; D `:277`, 20 ways to name a file | this source: exit 1 from the script, `missing resolvable ` with `location:` on stderr, the ledger as it was, and the check still fails on the bullet |
 | a severity is read with marks around it, and one that is none of the three is refused | `chain.py:4038`, `:4293` | D `:322`, 20 endings; D `:345`, 7 last sentences; I `:473`, `Severity: critical` | reviewed: `assert '' == 'medium'`, and the script exits 0 with a row; this source: the value, and exit 1 with the sentence on stderr |
 | a thematic break is no bullet | `chain.py:4016` | D `:226`, 8 forms | reviewed: exit 1, a finding `('* *', '')`, or the break in the text of the bullet above it; this source: the two bullets |
-| the frontmatter `deferred:` list reads as before | `chain.py:4169` | D `:434`, the whole ledger row of a `deferred:` item; `test_sources_chain_deferred_work.py` and the 11 earlier tests of I | this source: passed |
+| the frontmatter `deferred:` list reads as before | `chain.py:4169` | D `:435`, the whole ledger row of a `deferred:` item; `test_sources_chain_deferred_work.py` and the 11 earlier tests of I | this source: passed |
 | a build is told the form | `_bmad/custom/bmad-agent-dev.toml:48`, `docs/governance/bmad-override-dispositions.toml:256` | B `:92`, `:183`, the rendered session | base settings: exit 1, 2 failed; this source: passed |
 | the module text says what v7.3.0 writes | `spec_low_risk.py:4`, `:32`, `gate.py:844` | `git grep -nE "plan template carries\|build step 2\|build's step 2" -- src/shared/packages/pyforge-marshal` | `5e7752a4`: three lines; now: exit 1, no line |
 | marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test`, on `93494a6a` | exit 0, 14339 passed, 17 skipped and 27 passed, 4 skipped; exit 0, 744 passed. Not run on the second pass |
@@ -84,7 +84,7 @@ Gates of the first pass:
 - Forms the reader takes otherwise than their writer may mean, from `pass2/probe-forms.py` and `pass2/probe.py` in the scratch folder:
   - A severity with a sentence after it is not read, with no message: `Severity: high. Found by hand.`
   - A last sentence that is about severity itself is read as one: `Severity is lost when it is high in ...` gives `high`, and with no value in it the bullet is refused.
-  - A bullet whose words change after it has its row is a finding again, and the intake adds a second row for it; the first stays (D `:390`). A line number is a word.
+  - A bullet whose words change after it has its row is a finding again (D `:390`). The intake adds a second row for it, or refuses it when it then names no file of the repository or its severity cannot be read; the first row stays. A line number is a word.
   - A bullet with the same words in two result files of one initiative is taken for one when the ledger names both files.
 - The reader looks for a named file on disk: the probe's folder is no git repository, and its `pixi.toml` is accepted. A file git ignores was not tested.
 
@@ -144,7 +144,7 @@ The first run of the four `tests/scripts/` files exited 1: `test_race_condition_
 
 ### Third pass
 
-A second independent review read `255d62da` and ended with PASS, with four minor findings: two problems with one first sentence could still be one row, the second lost with no message (R1); a row did not outlive a file with an unlisted extension (R2); `Severity: medium, in `spec_low_risk.py`.` is refused (R3); a comment said too much (R4). The lead's first change for R1 and R2, `cb5693a1`, failed the third review on its wording, and that review found cases in which a problem was still lost (C1, C3) or a row came back (C2).
+The same reviewer read `255d62da` and ended with PASS, with four minor findings: two problems with one first sentence could still be one row, the second lost with no message (R1); a row did not outlive a file with an unlisted extension (R2); `Severity: medium, in `spec_low_risk.py`.` is refused (R3); a comment said too much (R4). The lead's first change for R1 and R2, `cb5693a1`, failed the next pass on its wording, and that pass found cases in which a problem was still lost (C1, C3) or a row came back (C2).
 
 | Finding | Change |
 | --- | --- |
@@ -166,3 +166,13 @@ The rows `DW-marshal-142-2-1` and `DW-marshal-142-2-2` carry the fingerprints of
 | `green-marshal.log` | this source | B, F | 0 | 20 passed |
 
 `python scripts/bmad_override_check.py` and `python scripts/deferred_work_check.py`, on this source: exit 0 each. `lint-types`: not run on this source; `ruff check` and `ruff format --check` with the station's configuration exit 0 on `chain.py` and D.
+
+The fourth pass read `bb257544` and ended with PASS, with two gaps in the tests and one sentence of this file. The lead corrected the sentence and added a case to D for each gap: two bullets that differ after the evidence limit, and a bullet with other blanks.
+
+| Mutant of `chain.py:4079` | D | Exit |
+| --- | --- | --- |
+| `harvest_fingerprint(_flatten_deferred_scalar(bullet, _EVIDENCE_LIMIT))` | 4 failed, 108 passed | 1 |
+| `harvest_fingerprint(bullet)` | 4 failed, 108 passed | 1 |
+| none | 112 passed | 0 |
+
+- Verdict: PASS

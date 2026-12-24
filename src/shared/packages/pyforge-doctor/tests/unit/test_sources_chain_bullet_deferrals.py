@@ -373,9 +373,9 @@ def _locations(ledger: str) -> list[str]:
 
 
 @pytest.mark.parametrize("name", ["src/a.py:1", "Makefile", "scripts/tool", "web/Footer.astro:1"])
-def test_a_row_outlives_the_file_it_names_and_new_line_breaks(tmp_path: Path, name: str) -> None:
-    """A row is known by the text of its bullet, so neither the fix that removes the file nor a text wrapped another
-    way brings a second one."""
+def test_a_row_outlives_the_file_it_names_and_new_blanks(tmp_path: Path, name: str) -> None:
+    """A row is known by the text of its bullet, so neither the fix that removes the file nor a text with other line
+    breaks and blanks brings a second one."""
     _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `{name}` has no caller.\n")
     assert "### DW-doctor-14-1: A dead file.\n" in _ingest(tmp_path)
     assert _open(tmp_path) == []
@@ -383,7 +383,7 @@ def test_a_row_outlives_the_file_it_names_and_new_line_breaks(tmp_path: Path, na
     (tmp_path / name.partition(":")[0]).unlink()
     assert _open(tmp_path) == []
 
-    _rewrite(tmp_path, " has no caller.", "\n  has no\n  caller.")
+    _rewrite(tmp_path, " has no caller.", "\n  has  no\n  caller.")
     assert _open(tmp_path) == []
 
 
@@ -402,6 +402,7 @@ _PAIRS = [
     ("`self.lock` is lost in `src/a.py`.", "`self.lock` is lost in `src/b.py`."),
     ("lost in `Makefile`.", "lost in `scripts/tool:7`."),
     ("lost in `web/Footer.astro`. See `src/b.py`.", "lost in `web/Header.astro`. See `src/b.py`."),
+    (f"lost in `src/a.py`. {'x ' * 4000}one.", f"lost in `src/a.py`. {'x ' * 4000}two."),
 ]
 
 
