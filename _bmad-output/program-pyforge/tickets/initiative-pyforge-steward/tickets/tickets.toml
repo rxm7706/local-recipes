@@ -1235,3 +1235,10 @@ slug = "epic-a-commit-under-a-fixture-identity-is-refused"
 title = "A commit under a fixture identity is refused (STEWRD-CAP-212)"
 description = "Minted 2026-12-23 from the station Dream's entry of that date, \"A commit under a fixture identity is refused\"."
 covers = ["STEWRD-CAP-212", "STEWRD-REQ-79"]
+
+[[epic]]
+id = 172
+slug = "epic-build-1-of-bmad-method-and-three-install-ids"
+title = "Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)"
+description = "Minted 2026-12-23 from the station Dream's entry of that date, \"conda-forge's build 1 of bmad-method 7.3.0, and the operator rules how the estate installs\"."
+covers = ["STEWRD-CAP-213", "STEWRD-REQ-80", "STEWRD-REQ-81", "STEWRD-CAP-167"]

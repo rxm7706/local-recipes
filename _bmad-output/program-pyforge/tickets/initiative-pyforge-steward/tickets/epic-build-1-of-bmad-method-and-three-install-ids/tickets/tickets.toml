@@ -1,0 +1,37 @@
+# The entries of Epic 172, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the lock holds bmad-method 7.3.0 build 1, and the module set names the locked records"
+description = "`pixi.lock` moves every `bmad-method` record from build 0 to build 1 of 7.3.0, by a spec that leaves out build 0 while the lock is solved and is taken back afterwards. The module set's Skills CLI table names the records the lock then holds, and a test reads both files and holds them together."
+verify = "a test that reads `pixi.lock` and the module set fails on the lock at build 0 and passes after the move: no `bmad-method` record is below 7.3.0 build 1, and the table's record names are the lock's; `pixi lock --check` exits 0 with the pinned pixi; `pixi.toml` keeps `>=7.3.0,<8` at both sites; `environment.yaml` is as its export writes it; `skill-lock-check`, `pin-policy-check` and `bmad-estate-check` exit 0"
+covers = ["STEWRD-REQ-80"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the Skills CLI is given the module set's install ids"
+description = "The module set gains `install_ids`, the three ids the Skills CLI is given (`claude-code`, `devin`, `universal`), beside `harnesses`, the seven names the estate serves. The BMAD apply's add, remove and restore forms, module provisioning and the command steward prints for a paste read `install_ids`; none of them passes a harness name, and a module set with no `install_ids` is refused."
+verify = "tests of the apply's three forms and of module provisioning fail with the change reverted and pass with it: each Skills CLI call carries the install ids after `-a` and no harness name, and a module set that names no install id is refused before anything runs; a test holds the live module set's ids to the folders the locked installer lays for them, which are the estate's three skill folders; a restore from the lock on a scratch clone, with the three ids, changes no tracked file; both steward suites and `skill-lock-check` exit 0"
+covers = ["STEWRD-CAP-213", "STEWRD-REQ-81"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the upstream to-do list names what bmad-loop must release"
+description = "The upstream to-do list gains one item: bmad-loop's module record, on its `main`, requires the skill `bmad-build-auto`, which the estate dropped. The item says the fix is the project's own, what the estate holds meanwhile (three skills at `v0.13.2`, no module record) and what it does when a release lifts the requirement."
+verify = "`upstream-todos-check` exits 0 with the item in the list; the item's `fix_kind` is `source`, its state `proposed` and its target the bmad-loop repository; its evidence names the record's file and what it requires, as read on 2026-12-23"
+covers = ["STEWRD-CAP-167"]
+after = []
+hitl = false
+risk = "low"
+refine = true

@@ -40,6 +40,8 @@ LAYOUT_CHECK = REPO_ROOT / "scripts" / "skill_lock_check.py"
 CANONICAL = ".agents/skills"
 HARNESS_FOLDERS = (".claude/skills", ".devin/skills")
 SEVEN = ("claude-code", "cursor", "antigravity", "codex", "github-copilot", "devin", "gemini-cli")
+#: The ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213).
+THREE = ("claude-code", "devin", "universal")
 SHA = "1" * 40
 PACKAGED_SOURCE = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src"
 LABS_SHARE = ".pixi/envs/pyforge-guild/share/bmad-labs-skills/skills"
@@ -223,7 +225,8 @@ def _one_tree(
         {
             "docs/governance/bmad-module-set.toml": (
                 "schema = 1\n"
-                "harnesses = [" + ", ".join(f'"{harness}"' for harness in SEVEN) + "]\n\n"
+                "harnesses = [" + ", ".join(f'"{harness}"' for harness in SEVEN) + "]\n"
+                "install_ids = [" + ", ".join(f'"{agent}"' for agent in THREE) + "]\n\n"
                 '[[source]]\nname = "mod"\nrepo = "acme/upstream"\npath = "skills"\nref = "v1.0.0"\n'
                 f'commit = "{SHA}"\nskills = [{quoted}]\n' + "".join(_row_text(name, ROW_SKILLS[name]) for name in rows)
             ),
@@ -472,7 +475,7 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Story 165.3: `--plugin labs --skill mcp-builder` installs the labs row's skill through the Skills CLI, for the
-    seven harnesses, into the real tree; the layout check exits 0 after it, and a second run runs nothing."""
+    module set's install ids, into the real tree; the layout check exits 0 after it, and a second run runs nothing."""
     root = _one_tree(tmp_path / "repo", rows=("labs",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
@@ -486,7 +489,7 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
     prefix = root / ".pixi/envs/pyforge-guild"
     assert calls == [
         [str(prefix / "bin/node"), str(root / SKILLS_CLI), "add", "acme/labs/skills#v2.0.0", "-s", "mcp-builder"]
-        + ["-a", *SEVEN, "-y", "--json"]
+        + ["-a", *THREE, "-y", "--json"]
     ]
     _git(root, "commit", "-q", "-m", "provisioned")
 

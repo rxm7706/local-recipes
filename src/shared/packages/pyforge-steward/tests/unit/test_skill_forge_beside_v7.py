@@ -160,7 +160,8 @@ def _v7_tree(root: Path) -> Path:
         {
             "docs/governance/bmad-module-set.toml": (
                 "schema = 1\n"
-                "harnesses = [" + ", ".join(f'"{harness}"' for harness in SEVEN) + "]\n\n"
+                "harnesses = [" + ", ".join(f'"{harness}"' for harness in SEVEN) + "]\n"
+                'install_ids = ["claude-code", "devin", "universal"]\n\n'
                 '[[source]]\nname = "mod"\nrepo = "acme/upstream"\npath = "skills"\nref = "v1.0.0"\n'
                 f'commit = "{SHA}"\nskills = ["locked-one"]\n'
             ),

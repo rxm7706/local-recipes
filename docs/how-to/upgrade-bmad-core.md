@@ -94,7 +94,7 @@ pixi run -e pyforge-guild pyforge steward upgrade bmad-core --target <tag-or-com
 The apply refuses, before any branch exists, a ref that is a branch name, a dirty tree, the `main` branch, and a pre-flight that names a question without an answer or an override that would stop rendering. Then it creates a review branch (`steward/bmad-core-upgrade-<target>`, or `--branch NAME`) and:
 
 1. writes the moved rows' `ref` and skill names into the module set, every other line kept;
-2. installs each row with the Skills CLI's add form, for the seven harnesses the module set names, with `DO_NOT_TRACK=1` and stdin closed, and removes each retired name with its remove form;
+2. installs each row with the Skills CLI's add form, for the install ids the module set names (`claude-code`, `devin` and `universal`, one for each skill folder; the seven harness names are never passed), with `DO_NOT_TRACK=1` and stdin closed, and removes each retired name with its remove form;
 3. writes each moved row's `commit` from the lock;
 4. runs the estate's setup step (`scripts/bmad_setup.py`) with the tracked answers, and stops if it fails;
 5. runs the override check (`scripts/bmad_override_check.py`), and stops on a render that halts;

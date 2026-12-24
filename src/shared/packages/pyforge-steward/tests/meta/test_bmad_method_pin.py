@@ -12,7 +12,10 @@ gives every environment that composes ``python`` one version. The operator ruled
 * the policy row is a ``cap`` hold with that same ceiling, for those two features, with this Story and ruling (ac)
   as its authority;
 * every environment that composes ``python`` locks the package once on each platform it locks, at one version
-  inside the declared range, and no environment locks another version.
+  inside the declared range, and no environment locks another version;
+* no environment locks a record below 7.3.0 build 1, the build that adds ``git`` and ``python`` to the run
+  requirements and ships ``bmad-install-all`` (Story 172.1, STEWRD-REQ-80; operator 2026-12-23), and the module
+  set's Skills CLI table names the records the lock holds, and the version they carry.
 
 The floor rises with each later move inside 7.x, so the tests read it from the declarations and hold it at or above
 the Story's. The module reads the manifest, the policy and the lock, so it is a live-tree test.
@@ -41,6 +44,11 @@ PLATFORMS = frozenset({"linux-64", "osx-arm64-min", "win-64"})
 
 _CLAUSE = re.compile(r">=(\d+(?:\.\d+)*),(<\d+)")
 _RECORD = re.compile(rf"/{re.escape(PACKAGE)}-(\d+(?:\.\d+)*)-[^-/]+\.conda$")
+#: Operator 2026-12-23, after conda-forge published build 1 of 7.3.0: the lock holds that build or a later one.
+BUILD_FLOOR = ((7, 3, 0), 1)
+MODULE_SET = "docs/governance/bmad-module-set.toml"
+#: A record's name, its version and the number its build string ends with.
+_RECORD_NAME = re.compile(rf"/({re.escape(PACKAGE)}-(\d+(?:\.\d+)*)-[^-/]*_(\d+))\.conda$")
 
 
 @functools.cache
@@ -98,6 +106,20 @@ def _locked() -> dict[str, dict[str, list[str]]]:
         }
         for name, block in environments.items()
     }
+
+
+@functools.cache
+def _locked_records() -> dict[str, tuple[tuple[int, ...], int]]:
+    """``{record name: (version, build number)}`` for every record of the package the lock's environments name."""
+    head = (_repo_root() / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
+    records: dict[str, tuple[tuple[int, ...], int]] = {}
+    for block in yaml.safe_load(head)["environments"].values():
+        for entries in block["packages"].values():
+            for entry in entries:
+                match = _RECORD_NAME.search(str(entry.get("conda", "")))
+                if match:
+                    records[match.group(1)] = (_version(match.group(2)), int(match.group(3)))
+    return records
 
 
 def _python_environments() -> list[str]:
@@ -158,4 +180,24 @@ def test_every_environment_that_composes_python_locks_one_version_inside_the_ran
     assert version >= STORY_FLOOR, f"the locked {PACKAGE} {version} is below 7.3.0 (operator 2026-12-23)"
     assert floor <= version < (int(CEILING.removeprefix("<")),), (
         f"the locked {PACKAGE} {version} is outside the declared range >={floor},{CEILING}"
+    )
+
+
+def test_no_environment_locks_a_record_below_7_3_0_build_1() -> None:
+    records = _locked_records()
+    assert records, f"the lock names no {PACKAGE} record"
+    below = sorted(name for name, key in records.items() if key < BUILD_FLOOR)
+    assert not below, f"the lock holds {PACKAGE} below 7.3.0 build 1 (STEWRD-REQ-80): {below}"
+
+
+def test_the_module_sets_skills_cli_table_names_the_records_the_lock_holds() -> None:
+    table = tomllib.loads((_repo_root() / MODULE_SET).read_text(encoding="utf-8"))["skills_cli"]
+    records = _locked_records()
+    named = sorted(str(item).split(" (", 1)[0] for item in table["records"])
+    assert named == sorted(records), (
+        f"{MODULE_SET} [skills_cli].records names {named}, and the lock holds {sorted(records)} (STEWRD-REQ-80)"
+    )
+    versions = sorted({".".join(str(part) for part in version) for version, _build in records.values()})
+    assert [table["carried_by"]] == [f"{PACKAGE} {version}" for version in versions], (
+        f"{MODULE_SET} [skills_cli].carried_by is {table['carried_by']!r}, and the lock holds {PACKAGE} {versions}"
     )

@@ -11,24 +11,33 @@
 
 schema = 1
 
-# The seven harness ids the set is installed for: operator rulings 2026-12-07 (x), 'Several harnesses', and (aa),
-# 'All seven'. The lock records no harness, so this file holds the list. `claude-code` reads `.claude/skills/`,
-# `devin` reads `.devin/skills/`, and the other five read `.agents/skills/`, where the CLI lays every skill.
+# The seven harnesses the estate serves: operator rulings 2026-12-07 (x), 'Several harnesses', and (aa), 'All seven'.
+# The lock records no harness, so this file holds the list. `claude-code` reads `.claude/skills/`, `devin` reads
+# `.devin/skills/`, and the other five read `.agents/skills/`, where the CLI lays every skill.
 harnesses = ["claude-code", "cursor", "antigravity", "codex", "github-copilot", "devin", "gemini-cli"]
+
+# The ids the Skills CLI is given, one for each of those three folders: operator ruling 2026-12-23, 'Three to install,
+# seven named' (steward Story 172.2, STEWRD-CAP-213). `universal` is the CLI's id for `.agents/skills/`, so a harness
+# that reads that folder needs no id of its own. Steward passes these after `-a`, never a name from `harnesses`.
+install_ids = ["claude-code", "devin", "universal"]
 
 # The Skills CLI that installs the set is the copy the locked `bmad-method` conda package carries
 # (`lib/node_modules/bmad-method/node_modules/skills/`), never `npx` (the station Dream's 2026-12-11 entry "The Skills
 # CLI that writes the lock is the copy inside the bmad-method package"). `pixi.lock` fixes it through the sha256 of
-# the `bmad-method` record; these lines name it so a reader need not open the package.
+# the `bmad-method` record; these lines name it so a reader need not open the package. The lock holds 7.3.0 at build 1
+# or later, the build that adds `git` and `python` to the run requirements and ships `bmad-install-all` (operator
+# 2026-12-23, steward Story 172.1, STEWRD-REQ-80); steward's `test_bmad_method_pin.py` holds `records` and
+# `carried_by` to the lock. `bmad-install-all`, and `bmad-method install` with a module code that carries no `#ref`,
+# install branch heads: neither is run against this tree (STEWRD-CAP-196).
 [skills_cli]
 package = "skills"
 version = "1.9.1"
 carried_by = "bmad-method 7.3.0"
-records = ["bmad-method-7.3.0-h1f5b060_0 (linux-64, osx-arm64)", "bmad-method-7.3.0-h3ae0c29_0 (win-64)"]
+records = ["bmad-method-7.3.0-hb68f8a3_1 (linux-64, osx-arm64)", "bmad-method-7.3.0-h3ae0c29_1 (win-64)"]
 
 # BMAD-METHOD's five modules at v7.3.0 (operator ruling 2026-12-22, which replaces the ref of ruling 2026-12-11 (by);
 # steward Story 170.2, STEWRD-CAP-210), core tools first. The installer names each by its code:
-# `bmad-method install -m core-tools#v7.3.0,<code>#v7.3.0 -t <the seven> -y --no-telemetry`. The `bmad-method` conda
+# `bmad-method install -m core-tools#v7.3.0,<code>#v7.3.0 -t <the install ids> -y --no-telemetry`. The `bmad-method` conda
 # package is 7.3.0 (operator 2026-12-23, Story 170.4); its Skills CLI is still 1.9.1. v7.3.0 adds `bmad-distill`
 # and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`. The estate also drops `bmad-build` and
 # `bmad-build-auto` though v7.3.0 still ships them (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): the

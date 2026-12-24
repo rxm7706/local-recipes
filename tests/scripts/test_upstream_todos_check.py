@@ -477,3 +477,29 @@ def test_subprocess_main_json_smoke() -> None:
         cwd=REPO_ROOT,
     )
     assert proc.returncode == 0
+
+
+def test_the_live_registry_names_what_bmad_loop_must_release_while_its_row_holds_no_module_record() -> None:
+    """Steward Story 172.3 (operator 2026-12-23, "Wait for upstream (Recommended)"): while the module set holds
+    bmad-loop without its module record, an open item of the registry names bmad-loop's repository as the one that
+    has to change. Once the row takes ``bmod-bmad-loop`` the item has done its work, and this test asks nothing."""
+    import tomllib
+
+    import yaml
+
+    module_set = tomllib.loads((REPO_ROOT / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8"))
+    rows = [row for row in module_set["source"] if row["name"] == "bmad-loop"]
+    assert len(rows) == 1, f"the module set holds {len(rows)} rows named bmad-loop"
+    if "bmod-bmad-loop" in rows[0]["skills"]:
+        return
+    items = yaml.safe_load(REGISTRY_PATH.read_text(encoding="utf-8"))["items"]
+    waiting = [
+        item["id"]
+        for item in items
+        if item["target"]["repo"] == "bmad-code-org/bmad-loop" and item["state"] not in ("resolved", "retired")
+    ]
+    assert waiting, (
+        "the module set holds bmad-loop with no module record, and no open item of "
+        "docs/foundry/upstream-todos.yaml names bmad-code-org/bmad-loop as the repository that has to change"
+    )
+    assert all(item["fix_kind"] == "source" for item in items if item["id"] in waiting)

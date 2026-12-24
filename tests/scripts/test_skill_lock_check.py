@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -44,6 +45,8 @@ SEVEN = (
     "devin",
     "gemini-cli",
 )
+#: The ids the Skills CLI is given (operator ruling 2026-12-23, 'Three to install, seven named'; Story 172.2).
+THREE = ("claude-code", "devin", "universal")
 SHA_A = "1" * 40
 SHA_B = "2" * 40
 
@@ -65,6 +68,7 @@ def _toml_list(names: tuple[str, ...]) -> str:
 
 def _module_set(
     harnesses: tuple[str, ...] = SEVEN,
+    install_ids: tuple[str, ...] | None = THREE,
     mod_ref: str = "v1.2.3",
     mod_commit: str = SHA_A,
     mod_skills: tuple[str, ...] = ("alpha", "bmod-mod"),
@@ -83,6 +87,7 @@ def _module_set(
     lines = [
         "schema = 1",
         "harnesses = " + _toml_list(harnesses),
+        *(["install_ids = " + _toml_list(install_ids)] if install_ids is not None else []),
         "",
         "[skills_cli]",
         'package = "skills"',
@@ -494,6 +499,26 @@ def test_a_module_set_whose_harness_list_is_not_the_seven_ids_is_named(
 ) -> None:
     _write(tree, m.MODULE_SET, _module_set(harnesses=harnesses))
     _assert_names(tree, "harness")
+
+
+@pytest.mark.parametrize(
+    "install_ids",
+    [
+        None,  # the key is absent
+        (),
+        THREE[:-1],
+        (*THREE, "cursor"),
+        ("claude-code", "devin", "cursor"),  # a served harness's name where the id of its folder belongs
+        SEVEN,
+        # The three ids and one of them again: the same set, so only the list's length tells it apart.
+        (*THREE, "universal"),
+    ],
+)
+def test_a_module_set_whose_install_ids_are_not_the_three_ids_is_named(
+    tree: Path, install_ids: tuple[str, ...] | None
+) -> None:
+    _write(tree, m.MODULE_SET, _module_set(install_ids=install_ids))
+    _assert_only_rule(tree, "install", m.MODULE_SET)
 
 
 def test_a_lock_entry_whose_source_differs_from_its_row_is_named(tree: Path) -> None:
@@ -1181,3 +1206,22 @@ def test_this_repository_passes() -> None:
     """The lock here was written by the real Skills CLI, so a pass also holds this check's hash to the CLI's."""
     code, out = _run(REPO_ROOT)
     assert code == 0, out
+
+
+def test_this_repositorys_install_ids_lay_the_three_skill_folders_by_the_installers_own_table() -> None:
+    """Story 172.2 (STEWRD-CAP-213): the three ids the Skills CLI is given lay the three skill folders, one each, and
+    every harness the module set serves reads one of them. The folder of an id is read from ``agents.json`` of the
+    ``bmad-method`` package this environment holds, the table the installer itself reads, so an id whose folder a
+    later installer moves fails here."""
+    table = Path(sys.prefix) / "lib/node_modules/bmad-method/agents.json"
+    assert table.is_file(), f"{table} is missing: this module runs in an environment that carries bmad-method"
+    data = json.loads(table.read_text(encoding="utf-8"))
+    agents = data["agents"] if isinstance(data, dict) else data
+    folder_of = {agent["id"]: agent["skillsDir"] for agent in agents}
+    module_set = tomllib.loads((REPO_ROOT / m.MODULE_SET).read_text(encoding="utf-8"))
+
+    laid = [folder_of.get(agent) for agent in module_set["install_ids"]]
+    assert sorted(str(folder) for folder in laid) == sorted(m.FOLDERS), dict(zip(module_set["install_ids"], laid))
+    served = {name: folder_of.get(name) for name in module_set["harnesses"]}
+    outside = {name: folder for name, folder in served.items() if folder not in m.FOLDERS}
+    assert not outside, f"a served harness reads a folder no install id lays: {outside}"

@@ -35,6 +35,8 @@ CURRENT_SHA = "1" * 40
 TARGET_SHA = "2" * 40
 TEA_SHA = "3" * 40
 SEVEN = ("claude-code", "cursor", "antigravity", "codex", "github-copilot", "devin", "gemini-cli")
+#: The ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213): one for each of the three skill folders.
+THREE = ("claude-code", "devin", "universal")
 ESTATE_SCRIPT = "_bmad/scripts/estate_tool.py"
 
 # (row name, repo, path, ref, commit, skills)
@@ -131,6 +133,7 @@ def _module_set_text(rows: Sequence[tuple[str, str, str, str, str, Sequence[str]
         "# The BMAD module set of the fixture: a comment the apply keeps.\n",
         "schema = 1\n",
         "harnesses = [" + ", ".join(f'"{harness}"' for harness in SEVEN) + "]\n",
+        "install_ids = [" + ", ".join(f'"{agent}"' for agent in THREE) + "]\n",
         '\n[skills_cli]\npackage = "skills"\nversion = "1.9.1"\n',
     ]
     for name, repo, path, ref, commit, skills in rows:
