@@ -3417,3 +3417,20 @@ def test_a_feature_story_of_v6_keeps_its_scope_when_v7_builds_it(
     rel = built.story_files[V7_REF].relative_to(root).as_posix()
     assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
     assert "type: feature" in payload["findings"][0]["message"]
+
+
+def test_a_v7_storys_key_is_read_from_its_story_file_and_not_from_the_plan_beside_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    keyed = {"flag-exempt": "alpha"}
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Key in the plan", story={}, plan=kit.Plan(frontmatter=keyed)),
+        kit.Entry(id=2, title="Key in the story file", story=keyed, plan=kit.Plan()),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
