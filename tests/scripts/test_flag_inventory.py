@@ -1289,6 +1289,107 @@ def test_in_a_git_checkout_the_header_names_head(tmp_path: Path, capsys: pytest.
     assert f"- Read at SHA: `{head}`" in report
 
 
+# --- what git tracks (doctor Story 89.2) -------------------------------------------------------
+# A Surface that names a folder is resolved on disk, where a checkout also holds caches and builds that git ignores. A
+# report that lists them differs from the report of another checkout at the same commit.
+
+
+def _checkout(root: Path) -> None:
+    for args in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_a_surface_folder_lists_what_git_tracks_and_not_what_it_ignores(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    _spec(root, caps=(1, 2, 3))
+    _entries(root, (1, "`tools/*`"), (2, "`tools/**`"), (3, "`tools/.cache/`"))
+    _write(root, "tools/kept.py")
+    _write(root, "tools/deep/kept.py")
+    _write(root, "tools/.cache/one.bin")
+    _write(root, ".gitignore", ".cache/\n*.bin\n")
+    everything = _report(root, tmp_path, capsys)
+    assert "`tools/.cache`" in _row(everything, 1)  # no checkout: every path on disk counts
+
+    _checkout(root)
+    before = _report(root, tmp_path, capsys)
+    for n in range(8):
+        _write(root, f"tools/.cache/{n}/stray.bin")
+        _write(root, f"tools/deep/stray-{n}.bin")
+
+    assert _row(before, 1) == (
+        f"| {_cap(1)} | module | code with no entry point: `tools/deep`, `tools/kept.py` | n/a |"
+    )
+    assert _row(before, 2) == (
+        f"| {_cap(2)} | module | code with no entry point: "
+        "`tools`, `tools/deep`, `tools/deep/kept.py`, `tools/kept.py` | n/a |"
+    )
+    assert _row(before, 3) == f"| {_cap(3)} | unresolved | no `Surface:` code path exists: `tools/.cache/` | n/a |"
+    assert _report(root, tmp_path, capsys) == before
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_an_entry_folder_names_no_verb_of_a_file_git_ignores(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    _spec(root)
+    _entries(root, (1, "`cli/`"))
+    _code(root, "cli/run.py", 'sub.add_parser("frobnicate")\n')
+    _code(root, "cli/_built.py", 'sub.add_parser("stray")\n')
+    _write(root, ".gitignore", "_built.py\n")
+    _checkout(root)
+
+    assert "CLI `cli/` (frobnicate) |" in _row(_report(root, tmp_path, capsys), 1)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_in_a_checkout_a_path_below_a_link_counts_when_git_tracks_the_link_and_the_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """The skills under `.claude/skills/` are links to the folders of `.agents/skills/`; git lists the link alone."""
+    root = _fixture(tmp_path)
+    _spec(root, caps=(1, 2, 3))
+    _entries(root, (1, "`links/skill/v1/run.py`"), (2, "`links/skill/v1/run.bin`"), (3, "`links/stray/v1/run.py`"))
+    _write(root, "real/skill/v1/run.py")
+    _write(root, "real/skill/v1/run.bin")
+    (root / "links").mkdir()
+    for name in ("skill", "stray"):
+        (root / "links" / name).symlink_to("../real/skill")
+    _write(root, ".gitignore", "*.bin\nlinks/stray\n")
+    _checkout(root)
+
+    report = _report(root, tmp_path, capsys)
+
+    assert "| module | code with no entry point: `links/skill/v1/run.py` |" in _row(report, 1)
+    assert "| unresolved |" in _row(report, 2)
+    assert "| unresolved |" in _row(report, 3)
+
+
+@pytest.mark.skipif(git is None, reason="git is not installed")
+def test_a_listing_that_fails_for_the_surfaces_alone_exits_2_and_writes_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+):
+    root = _fixture(tmp_path)
+    _checkout(root)
+    real = flag_gate_check.subprocess.run
+
+    def run(cmd, **kwargs):
+        if cmd[3:] == ["ls-files", "-z", "--", "."]:
+            return subprocess.CompletedProcess(cmd, 128, b"", b"fatal: index file corrupt")
+        return real(cmd, **kwargs)
+
+    monkeypatch.setattr(flag_gate_check.subprocess, "run", run)
+
+    rc, _stdout, err = _run(root, tmp_path / "out", capsys)
+
+    assert rc == 2
+    assert "index file corrupt" in err
+    assert not (tmp_path / "out").exists()
+
+
 # --- rerun ----------------------------------------------------------------------------------
 
 

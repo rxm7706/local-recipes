@@ -291,23 +291,30 @@ def load_tree(root: Path) -> dict[str, Any]:
     return flag_rule.load_flags(root)
 
 
+def tracked_names(root: Path, prefixes: Sequence[str]) -> list[str] | None:
+    """What git tracks under ``prefixes``, repo-relative, a link under its own name; None when ``root`` is no git
+    checkout. Raises ``ListingFailed`` when git cannot say."""
+    if not (root / ".git").exists():
+        return None
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--", *prefixes],
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        raise ListingFailed(f"cannot run `git ls-files` in {root}: {exc}") from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.decode("utf-8", "replace").strip() or f"exit {proc.returncode}"
+        raise ListingFailed(f"`git ls-files` failed in {root}: {detail}")
+    return [r for r in proc.stdout.decode("utf-8", "surrogateescape").split("\0") if r]
+
+
 def _list_files(root: Path, prefixes: Sequence[str]) -> list[str]:
     """Repo-relative posix paths under ``prefixes``: tracked files when ``root`` is a git checkout,
     else a filesystem walk (a fixture tree). A tracked file deleted from the working tree is skipped."""
-    if (root / ".git").exists():
-        try:
-            proc = subprocess.run(
-                ["git", "-C", str(root), "ls-files", "-z", "--", *prefixes],
-                capture_output=True,
-                check=False,
-            )
-        except OSError as exc:
-            raise ListingFailed(f"cannot run `git ls-files` in {root}: {exc}") from exc
-        if proc.returncode != 0:
-            detail = proc.stderr.decode("utf-8", "replace").strip() or f"exit {proc.returncode}"
-            raise ListingFailed(f"`git ls-files` failed in {root}: {detail}")
-        rels = [r for r in proc.stdout.decode("utf-8", "surrogateescape").split("\0") if r]
-    else:
+    rels = tracked_names(root, prefixes)
+    if rels is None:
         rels = [
             Path(dirpath, name).relative_to(root).as_posix()
             for prefix in prefixes
