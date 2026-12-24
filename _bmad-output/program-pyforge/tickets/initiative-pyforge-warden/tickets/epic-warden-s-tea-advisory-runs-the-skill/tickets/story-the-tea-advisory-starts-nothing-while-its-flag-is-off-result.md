@@ -1,7 +1,7 @@
 ---
 title: "the TEA advisory starts nothing while its flag is off"
 ticket: 2
-status: in-review
+status: done
 ---
 
 # 40.2 result
