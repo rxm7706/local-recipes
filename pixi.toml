@@ -2914,6 +2914,7 @@ pytest-split = ">=0.11.0"         # Story 117.10 (STEWRD-CAP-175): --splits N --
 attrs = ">=26.1.0"                # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; observability.py's own run-dep, undocumented in root pixi.toml until 2026-09-12
 filelock = ">=3.32.6"             # spec-library-catalog-manifest-sync CAP-1 (scoping correction): duckdb_writer.py + admission.py's own run-dep, undocumented in root pixi.toml until 2026-09-12 -- distinct from the separate marshal/scribe filelock *adoption* question tracked in pyforge-unifying-strategy's Estate leverage table
 kedro-viz = ">=12.6.0"            # C2 `viz` task + test_viz_loadable smoke — NOT a pyforge-atlas run-dep so not pulled transitively; the lean no-default-feature env needs it explicitly (Gemini #85)
+kedro-telemetry = ">=0.9.0"       # steward Story 180.1 (STEWRD-REQ-88): reaches the environment through kedro-viz, and no manifest named it, so the lock kept 0.8.0; atlas never imports it. 0.9.0 lets plugins send events: atlas's project tracks `.telemetry` with `consent: false`, and its tests set KEDRO_DISABLE_TELEMETRY and DO_NOT_TRACK.
 # AUD-ATLAS-010 (2026-07-27): G1 `wasm-smoke` + the D2 dashboard e2e test drive headless
 # Chromium. TEST-ONLY — deliberately NOT package run-deps (the shipped package never drives
 # a browser), so they live here rather than in the member pixi.toml run-dependencies.
