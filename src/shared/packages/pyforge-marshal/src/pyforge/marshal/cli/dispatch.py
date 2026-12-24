@@ -2754,7 +2754,7 @@ def station_story_block_facts(
                 spec_text = fs.read_text(worktree_spec_path)
                 if spec_text is not None:
                     spec_status = parse_spec_status(spec_text)
-                    spec_blocking_condition = parse_blocking_condition(spec_text)
+                    spec_blocking_condition = parse_blocking_condition(spec_text, path=worktree_spec_path)
                 try:
                     spec_relative_path = str(worktree_spec_path.resolve().relative_to(worktree_path.resolve()))
                 except ValueError:
@@ -3760,7 +3760,7 @@ def dispatch_once(
     # branch above, this never attempts a CAP-4 land either.
     if parse_spec_status(live_spec_text) == "blocked":
         data["harness_blocked_no_relaunch"] = True
-        data["blocked_reason"] = parse_blocking_condition(live_spec_text)
+        data["blocked_reason"] = parse_blocking_condition(live_spec_text, path=spec_path)
         findings.append(
             Finding(
                 code="MRS-DISP-045",
@@ -3769,7 +3769,7 @@ def dispatch_once(
                     f"story {render_feed_key(story_key)!r} worktree spec is "
                     f"status: blocked -- not relaunching bmad-agent-dev without "
                     f"an operator decision (blocking condition: "
-                    f"{parse_blocking_condition(live_spec_text) or 'not stated'})"
+                    f"{parse_blocking_condition(live_spec_text, path=spec_path) or 'not stated'})"
                 ),
             )
         )

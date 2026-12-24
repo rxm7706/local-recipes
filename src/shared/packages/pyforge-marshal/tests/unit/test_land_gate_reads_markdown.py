@@ -4,11 +4,19 @@ Story 142.1 found the sections, code and headings of a file with line rules of i
 those rules read unlike markdown (``DW-marshal-142-1-3``). A shape here is a body the gate got wrong, or one near it:
 where markdown shows no exact verdict line at the end of the last review section, the file is refused. The rule itself
 is held by ``test_dispatch_reads_the_v7_3_0_result_file.py``, whose helpers these tests use.
+
+The last part holds a plan's ``blocked_reason`` to the reading it had before Story 142.1.
 """
 
 from __future__ import annotations
 
+import textwrap
+from pathlib import Path
+
 import pytest
+from pyforge.core import ticket_tree
+from pyforge.testing_kit import ticket_store as kit
+from test_dispatch_fleet import FakeFs, FakeVcs, _seed_live_dispatch_journal
 from test_dispatch_reads_the_v7_3_0_result_file import (
     _FAIL,
     _PASS,
@@ -16,9 +24,19 @@ from test_dispatch_reads_the_v7_3_0_result_file import (
     _assert_failed,
     _assert_malformed,
     _assert_no_verdict,
+    _halt_reason,
     _result_file,
     _rounds,
 )
+from test_dispatch_supervisor_main_loop import _SLUG, FakeProcess
+
+from pyforge.marshal.adapters.fs_local import LocalFs
+from pyforge.marshal.cli import dispatch as dispatch_cli
+from pyforge.marshal.cli import status as status_cli
+from pyforge.marshal.core import dispatch_harness_done
+from pyforge.marshal.core.dispatch_completion import DispatchGitFacts
+from pyforge.marshal.core.dispatch_harness_done import parse_blocking_condition
+from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 _FAILED_ROUND = f"## Re-review\n\n{_FAIL}"
 _FAILED_ROUND_ENTRY = "## Re-review: Verdict: FAIL"
@@ -338,3 +356,138 @@ def test_a_review_key_yaml_cannot_give_is_read_as_written(written: str) -> None:
     """Each of these lines made the gate raise."""
     head = _result_file("built", review="x").replace('review: "x"', written)
     _assert_no_verdict(_rounds("## Review", head=head), "'## Review', holds no line")
+
+
+# -- a plan's blocked reason (the three forms of DW-marshal-142-1-3) -----------------------------------------------
+
+_PLAN, _RESULT = Path("story-halt-plan.md"), Path("story-halt-result.md")
+
+
+@pytest.mark.parametrize(
+    ("written", "of_a_plan", "of_a_result"),
+    [
+        ('x:\n  blocked_reason: "nested"', "nested", None),
+        ('  blocked_reason: "indented"', "indented", None),
+        ("blocked_reason: waits on a ruling", None, "waits on a ruling"),
+        ("blocked_reason: null", "null", None),
+        ('"blocked_reason": "x y"', None, "x y"),
+        ('blocked_reason : "x y"', None, "x y"),
+        ("blocked_reason: |\n  a\n  b", None, "a b"),
+        ('blocked_reason: "x y"', "x y", "x y"),
+    ],
+    ids=["nested", "indented", "sentence", "null", "quoted-key", "blank-colon", "block", "quoted"],
+)
+def test_a_plan_s_blocked_reason_reads_as_before_story_142_1(
+    written: str, of_a_plan: str | None, of_a_result: str | None
+) -> None:
+    """Each value of a plan is what the reader of ``dab3ff93`` gave for the text."""
+    text = f'---\nstatus: blocked\n{written}\nblocking_condition: "the fallback"\n---\n'
+    assert parse_blocking_condition(text) == (of_a_plan or "the fallback")
+    assert parse_blocking_condition(text, path=_PLAN) == (of_a_plan or "the fallback")
+    assert parse_blocking_condition(text, path=_RESULT) == (of_a_result or "the fallback")
+
+
+@pytest.mark.parametrize(
+    ("name", "result"),
+    [
+        ("story-read-it-result.md", True),
+        ("bug-read-it-result.md", True),
+        ("story-read-it-plan.md", False),
+        ("story-read-it.md", False),
+        ("spec-12-3-read-the-result.md", False),
+    ],
+)
+def test_a_result_file_is_known_by_its_name(name: str, result: bool) -> None:
+    """A v6 story spec, ``spec-<key>-<title>.md``, is none, though its title may end in that word."""
+    assert dispatch_harness_done.is_result_file(Path("tickets") / name) is result
+
+
+_UNQUOTED = "waits on a ruling"
+#: A blocked stop whose reason is a sentence without quotes: a result file's reader reads it, a plan's does not.
+_UNQUOTED_STOP = textwrap.dedent(f"""\
+    ---
+    ticket: 11
+    status: blocked
+    blocked_reason: {_UNQUOTED}
+    baseline_revision: {"a" * 40}
+    ---
+    """)
+
+
+@pytest.mark.parametrize(
+    ("kind", "read"),
+    [("plan", "harness halted on its own tracked spec's status: blocked"), ("result", _UNQUOTED)],
+)
+def test_the_supervisor_reads_a_halt_s_reason_by_the_file_s_name(tmp_path: Path, kind: str, read: str) -> None:
+    assert _halt_reason(tmp_path, f"{_UNQUOTED_STOP}\n## Auto Run Result\n", kind=kind) == (read, False)
+
+
+@pytest.mark.parametrize(
+    ("kind", "read"), [("plan", "harness produced no changes beyond the tracked spec"), ("result", _UNQUOTED)]
+)
+def test_the_supervisor_s_stop_before_verification_does_too(tmp_path: Path, kind: str, read: str) -> None:
+    entry = kit.Entry(1, "One", story={"surface": ["src/**"], "difficulty": "low"})
+    store = [kit.Initiative("marshal", [kit.Epic(7, "Epic", [entry])])]
+    kit.build_store(tmp_path / "checkout", store)
+    worktree = tmp_path / "worktree"
+    (story_file,) = kit.build_store(worktree, store).story_files.values()
+    ticket_file = story_file.with_name(f"{story_file.stem}-{kind}.md")
+    ticket_file.write_text(_UNQUOTED_STOP.replace("ticket: 11", "ticket: 1"), encoding="utf-8")
+    reason = supervisor_main._spec_land_block_reason(
+        fs=LocalFs(),
+        repo_root=tmp_path / "checkout",
+        slug=_SLUG,
+        story_key="7.1",
+        worktree=worktree,
+        git_facts=DispatchGitFacts(
+            baseline_head_sha="a" * 40,
+            current_head_sha="a" * 40,
+            changed_paths=(),
+            branch_merged=False,
+            story_merged_on_main=False,
+        ),
+    )
+    assert reason == read
+
+
+@pytest.mark.parametrize(("kind", "shown"), [("plan", {}), ("result", {"7.1": _UNQUOTED})])
+def test_the_board_does_too(tmp_path: Path, kind: str, shown: dict[str, str]) -> None:
+    file = tmp_path / f"story-one-{kind}.md"
+    file.write_text(_UNQUOTED_STOP, encoding="utf-8")
+    row = ticket_tree.TicketRow(ref="7.1", title="One", type="story", v6_key=None, status="blocked", plan=file)
+    assert status_cli._blocked_reasons([row]) == shown
+
+
+_BY_NAME = pytest.mark.parametrize(("kind", "said"), [("plan", None), ("result", _UNQUOTED)])
+
+
+@_BY_NAME
+def test_a_drain_s_block_facts_do_too(tmp_path: Path, kind: str, said: str | None) -> None:
+    entry = kit.Entry(1, "One", story={"surface": ["src/**"], "difficulty": "low"})
+    store = [kit.Initiative("marshal", [kit.Epic(7, "Epic", [entry])])]
+    worktree = tmp_path / ".worktrees" / f"dispatch-{_SLUG}"
+    (story_file,) = kit.build_store(tmp_path, store).story_files.values()
+    kit.build_store(worktree, store)
+    ticket_file = story_file.with_name(f"{story_file.stem}-{kind}.md")
+    ticket_file.write_text("---\nticket: 1\nstatus: in-progress\n---\n", encoding="utf-8")
+    (worktree / ticket_file.relative_to(tmp_path)).write_text(
+        _UNQUOTED_STOP.replace("ticket: 11", "ticket: 1"), encoding="utf-8"
+    )
+    _seed_live_dispatch_journal(
+        tmp_path, slug=_SLUG, run_id="run-7-1", story_key="7.1", baseline_head_sha="baseline1234"
+    )
+
+    facts = dispatch_cli.station_story_block_facts(
+        fs=FakeFs(),
+        vcs=FakeVcs(tmp_path),
+        process=FakeProcess(alive=False),
+        repo_root=tmp_path,
+        slug=_SLUG,
+        story_key="7.1",
+        effective_policy=dispatch_cli._compose_policy(_SLUG),
+    )
+
+    assert facts is not None
+    assert "status: blocked" in facts.reason
+    assert (said or "not stated") in facts.reason
+    assert (_UNQUOTED in facts.reason) is (kind == "result")

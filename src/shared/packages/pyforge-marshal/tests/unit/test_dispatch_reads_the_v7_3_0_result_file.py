@@ -53,6 +53,8 @@ from pyforge.marshal.core.identity import normalize
 from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 _REASON = "the ticket contradicts the code: which of the two is right?"
+#: A path named as a result file is, for the reader of a blocked reason.
+_RESULT_PATH = Path("story-halt-result.md")
 
 
 def _result_file(
@@ -287,7 +289,7 @@ def test_a_blocked_result_file_is_this_run_s_whatever_baseline_it_names(tmp_path
 )
 def test_a_reason_is_read_in_each_form_a_session_may_write_it(tmp_path: Path, written: str, read: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {written}")
-    assert parse_blocking_condition(text) == read
+    assert parse_blocking_condition(text, path=_RESULT_PATH) == read
     assert _halt_reason(tmp_path, text) == (read, False)
 
 
@@ -301,7 +303,7 @@ def test_a_blocked_status_with_no_reason_is_no_signal(tmp_path: Path, line: str)
 @pytest.mark.parametrize("null", ["null", "Null", "NULL", "~", "null # not stated"])
 def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {null}")
-    assert parse_blocking_condition(text) is None
+    assert parse_blocking_condition(text, path=_RESULT_PATH) is None
     assert _halt_reason(tmp_path, text) == (None, False)
 
 

@@ -35,6 +35,7 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import takewhile, zip_longest
+from pathlib import PurePath
 
 import yaml
 from markdown_it import MarkdownIt
@@ -377,15 +378,21 @@ def is_followup_review_spec(text: str) -> bool:
     return found is not None and found.count is ticket_status.Count.DONE and followup_review_recommended(text)
 
 
+def is_result_file(path: PurePath | None) -> bool:
+    """True when ``path`` is named as a v7.3.0 result file, ``<stem>-result.md`` (marshal Story 142.5). A v6 story
+    spec, ``spec-<key>-<title>.md``, is none, though its title may end in that word."""
+    return path is not None and path.name.endswith("-result.md") and not path.name.startswith("spec-")
+
+
 def parse_blocked_reason(text: str) -> str | None:
-    """The ``blocked_reason:`` a build leaves beside ``status: blocked``, or ``None``.
+    """The ``blocked_reason:`` a build leaves beside ``status: blocked`` in a v7.3.0 result file, or ``None``.
 
     ``tickets.py mark --blocked`` writes it quoted (marshal Story 139.2). A v7.3.0 build may also write the key
     itself (its ``references/verify-review.md``), in any form YAML has for a text."""
     return _frontmatter_text(text, _BLOCKED_REASON_KEY) or None
 
 
-def parse_blocking_condition(text: str) -> str | None:
+def parse_blocking_condition(text: str, *, path: PurePath | None = None) -> str | None:
     """The spec's own stated reason for ``status: blocked`` (Story 51.4).
 
     Checked in two forms, since the convention is not universal: a
@@ -394,9 +401,12 @@ def parse_blocking_condition(text: str) -> str | None:
     the value sometimes is). ``None`` when neither is present so callers
     fall back to a generic message rather than inventing one. A v7 plan's
     ``blocked_reason:`` (marshal Story 139.2), which ``tickets.py mark
-    --blocked`` writes, is read before both.
+    --blocked`` writes, is read before both: as a scalar like the other, or,
+    when ``path``, the file ``text`` came from, is a v7.3.0 result file, by
+    ``parse_blocked_reason`` (marshal Story 142.5).
     """
-    value = parse_blocked_reason(text) or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
+    reason = parse_blocked_reason(text) if is_result_file(path) else _frontmatter_scalar(text, _BLOCKED_REASON_KEY)
+    value = reason or _frontmatter_scalar(text, _BLOCKING_CONDITION_KEY)
     if value is not None:
         return value
     matches = list(_BLOCKING_CONDITION_BODY_RE.finditer(text))

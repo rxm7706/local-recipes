@@ -421,7 +421,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
                         "MRS-DISP-045",
                         f"story {feed!r} worktree spec is status: blocked -- not relaunching "
                         "bmad-agent-dev without an operator decision "
-                        f"(blocking condition: {parse_blocking_condition(live) or 'not stated'})",
+                        f"(blocking condition: {parse_blocking_condition(live, path=plan_in_worktree) or 'not stated'})",
                     )
 
     verify_commands = reads.verify_commands()
