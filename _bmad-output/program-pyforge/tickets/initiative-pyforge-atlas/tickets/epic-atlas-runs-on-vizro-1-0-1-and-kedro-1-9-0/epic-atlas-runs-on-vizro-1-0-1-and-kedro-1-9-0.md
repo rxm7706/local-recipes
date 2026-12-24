@@ -6,6 +6,7 @@ covers: [ATLAS-REQ-79, ATLAS-REQ-80, ATLAS-REQ-61]
 sources: [docs/dreams/pyforge-atlas.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---
@@ -14,11 +15,11 @@ refined: true
 
 ## Description
 
-Minted 2026-12-24 from the station Dream's entry of that date, "Atlas runs on Vizro 1.0.1 and Kedro 1.9.0". Steward's Epic 180 moves the floors and the lock of the environments that carry atlas to `kedro` 1.9.0 and `vizro` 1.0.1. Vizro 1.0 removed `vm.AgGrid`, which atlas names on 22 lines, and answers a failing page load with HTTP 200 and a notification; Kedro has deprecated the call atlas's MCP runner makes; and `kedro-skills` 0.3.0 renamed the one skill atlas's tasks name.
+Minted 2026-12-24 from the station Dream's entry of that date, "Atlas runs on Vizro 1.0.1 and Kedro 1.9.0". Steward's Epic 180 moves the floors and the lock of the environments that carry atlas to `kedro` 1.9.0 and `vizro` 1.0.1. Vizro 1.0 removed `vm.AgGrid`, which atlas named on 22 lines, and answers a failing page load with HTTP 200 and a notification; Kedro had deprecated the call atlas's MCP runner made; and `kedro-skills` 0.3.0 had renamed the one skill atlas's tasks named.
 
 ## Outcome
 
-Atlas's dashboard builds and renders every page under Vizro 1.0.1, and a page whose data fails is caught by a test, not by a reader. Atlas's pipelines and MCP runner run on Kedro 1.9.0 with no deprecated call, and the kedro-skills tasks name the skills 0.3.0 ships.
+Atlas's dashboard builds and renders every page under Vizro 1.0.1. A page whose data fails on opening, over the fixture data or a missing data root, is caught by a test, not by a reader; the page-load test runs no filter's or reset's callback. Atlas's pipelines run on Kedro 1.9.0 through a Kedro session and the MCP runner with no deprecated call, and the kedro-skills tasks name the skills 0.3.0 ships. On the Dagster plane the pipeline span carries the run's name, and `after_pipeline_run` still raises there (`DW-AD23-2`, residual 1, open since before this epic).
 
 ## Requirements
 
@@ -39,6 +40,8 @@ Atlas's dashboard builds and renders every page under Vizro 1.0.1, and a page wh
 
 - Non-goal: the floors and the lock, which steward's Epic 180 owns; `kedro-datasets` 10.0.0, which conda-forge does not have; the six other skills `kedro-skills` 0.3.0 ships; a redesign of any page.
 - The tracked copy of the catalog skill keeps the audited 0.1.1 text and its Atlas overrides: no text of 0.3.0 lands in atlas's skill folders without an audit (ATLAS-CAP-70).
+- Not closed here: on the Dagster plane `kedro-dagster` fires `after_pipeline_run` without `run_result`, which `AtlasObservabilityHooks` declares, so the hook raises there and the pipeline span stays open (`DW-AD23-2`, residual 1, in atlas's deferred-work ledger; `tests/unit/test_admission.py` pins the raise).
+- The four screenshots of the headless render are the building session's files, outside the repository; the epic's retrospective says where.
 - Touch point: `pixi.toml` holds the two kedro-skills tasks in the atlas feature; steward's Epic 180 edits the same file for the floors.
 
 ## References

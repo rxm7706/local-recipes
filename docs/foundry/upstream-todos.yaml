@@ -374,7 +374,7 @@ items:
       - the same requirement is in the projects' own metadata on PyPI (dagster-dg-core 1.13.29 and 1.13.35 ask typer<0.26,>=0.15.1), so the recipe copied it
       - the estate's solve group locks typer 0.27.2 on linux-64 and win-64 and 0.29.2 on osx-arm64-min, and src/shared/packages/pyforge-scribe/pixi.toml floors typer >=0.27.0
       - kedro-dagster 0.8.1 needs dagster-dg-cli, so a trial lock with dagster >=1.13.35 failed on osx-arm64-min (2026-12-24, under pixi 0.85.0)
-      - held environments are pyforge-atlas, pyforge-container, pyforge-foundry-full and pyforge-foundry-full-stack, on every platform; conda-forge's newest that day was 1.13.35
+      - held environments are pyforge-atlas, pyforge-container, pyforge-foundry-full and pyforge-foundry-full-stack, on every platform they lock, and local-recipes, the lab environment, which locks dagster, dagster-dg-cli and dagster-dg-core 1.13.28 beside typer 0.27.3 on every platform; conda-forge's newest that day was 1.13.35
       - src/shared/packages/pyforge-atlas/pixi.toml floors dagster >=1.13.28 with no cap; clears when a dagster release accepts the estate's typer. A lock keeps a record its spec allows, so the floor is then raised to that release and the lock written again
     target:
       tracker: github

@@ -6,6 +6,7 @@ covers: [STEWRD-REQ-88, STEWRD-CAP-167]
 sources: [docs/dreams/pyforge-steward.md]
 companions: []
 after: []
+status: done
 risk: medium
 refined: true
 ---
@@ -14,7 +15,7 @@ refined: true
 
 ## Description
 
-Minted 2026-12-24 from the station Dream's entry of that date, "The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer". The operator ruled that the estate starts from the newest versions conda-forge has, for all libraries, and that the environments that carry atlas move as a separate effort. Those four environments locked `kedro` 1.6.0 and `vizro` 0.1.60 because the atlas member's own manifests floor them loosely, and the estate refresh does not move a member's floors.
+Minted 2026-12-24 from the station Dream's entry of that date, "The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer". The operator ruled that the estate starts from the newest versions conda-forge has, for all libraries, and that the environments that carry atlas move as a separate effort. Those four environments locked `kedro` 1.6.0 and `vizro` 0.1.60 because the atlas member's own manifests floored them loosely, and the estate refresh does not move a member's floors.
 
 ## Outcome
 
@@ -37,7 +38,8 @@ The four environments that carry atlas lock `kedro` 1.9.0, `vizro` 1.0.1 and `ke
 
 - Non-goal: atlas's own code, which atlas's Epic 59 moves; the floors other member packages declare in their own manifests; the lab environment's floors; `recipes/`; a cap on `typer`, `fastmcp` or `dagster`.
 - `dagster` keeps the floor `>=1.13.28` with no cap. When its command-line packages accept the estate's `typer`, the floor is raised to that release and the lock written again: a lock keeps a record its spec allows.
-- Touch point: the four knowledge bases under `.claude/docs/` (Kedro, its ecosystem, Kedro-Viz, Vizro) belong to the django-kedro planning change. Their lines on what atlas's environment resolves are corrected here once `main` holds the files.
+- Left for the operator's ruling: in `pyforge-atlas` on linux-64, nine libraries the atlas member floors are locked below conda-forge's newest (`pandas`, `pydantic`, `pandera`, `numpy`, `filelock`, `openlineage-python`, `opentelemetry-api`, `opentelemetry-sdk`, `a2a-sdk`); on osx-arm64-min `pydantic` is at the newest already, and on win-64 `opentelemetry-api` and `opentelemetry-sdk` are. The Dream entry gives each version and the trial that failed with all of them raised, and names what it did not compare at all: what the atlas feature of the root `pixi.toml` declares for itself, and `python`, held at 3.14.10. `flask-caching` moved back from 2.5.1 to 2.4.1, since `vizro` 1.0.1 asks for it below 2.5.
+- Touch point: the four knowledge bases under `.claude/docs/` (Kedro, its ecosystem, Kedro-Viz, Vizro) belong to the django-kedro planning change. The django-kedro change, merged as `f41c55f5` before this close, carries their corrected lines on what atlas's environments hold.
 
 ## References
 
