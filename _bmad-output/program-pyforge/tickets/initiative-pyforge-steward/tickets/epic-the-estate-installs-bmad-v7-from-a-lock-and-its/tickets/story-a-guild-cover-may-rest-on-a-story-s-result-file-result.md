@@ -6,6 +6,8 @@ status: done
 
 # 164.20 result
 
+The entry covers `STEWRD-CAP-194`, `STEWRD-CAP-195` and `STEWRD-CAP-200`.
+
 ## Verification & AC Proof
 
 `T` is `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py`. `S` is the builder's
