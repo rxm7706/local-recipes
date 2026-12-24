@@ -1004,4 +1004,4 @@ id = 142
 slug = "epic-marshal-reads-the-file-a-v7-3-0-build-writes"
 title = "Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Marshal reads the file a v7.3.0 build writes, by the operator's ruling\"."
-covers = ["MARSHL-CAP-314", "MARSHL-REQ-267", "MARSHL-REQ-268", "MARSHL-REQ-269", "MARSHL-CAP-313"]
+covers = ["MARSHL-CAP-314", "MARSHL-REQ-267", "MARSHL-REQ-268", "MARSHL-REQ-269", "MARSHL-REQ-270", "MARSHL-CAP-313"]

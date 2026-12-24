@@ -49,21 +49,21 @@ Each station reads its shared rules from one initiative of the program.
 - GATCOV-CAP-2: A station shall not lower the thresholds `coverage_thresholds.toml` sets for it without the judging station's verdict.
 - GATCOV-CAP-3: An import-linter contract shall forbid any `pyforge.<station>` module from evaluating that station's own CI gate.
 - GATCOV-CAP-4: The base normalizer of `scripts/coverage_gates_ci.py` shall name `refs/remotes/origin/<name>` for a bare branch name and for `origin/<name>`, never a local branch or tag.
-- FTFLAG-CAP-1: Every story spec of `type: feature` minted on or after 2026-09-28 shall carry a `flag:` block or a `flag-exempt:` value from the roster's closed list.
+- FTFLAG-CAP-1: Every `type: feature` story spec, and every v7 Story of `type: story` minted from 2026-12-24, shall carry a `flag:` block or a listed `flag-exempt:` value.
 - FTFLAG-CAP-2: A check in `scripts/` shall red each flag-rule violation: no block or exemption, an unlisted exemption, a stray or unread key, a stale flag.
 - FTFLAG-CAP-3: Marshal shall consult the FTFLAG-CAP-2 gate in dispatch preflight and refuse a story the gate would red before any session starts.
 - FTFLAG-CAP-4: `pyforge-testing-kit` shall ship a flag fixture and an ON/OFF parametrize helper for unit, integration and Playwright tests.
 - FTFLAG-CAP-5: The one flag tree shall hold per-environment overlays and, in flagd `metadata`, each flag's owner, story key and lifecycle dates.
-- FTFLAG-CAP-6: The `_bmad/custom/` overrides `bmad-spec.toml`, `bmad-build.toml` and `bmad-tea.toml` shall carry the Architect, Builder and TEA flag mandates.
+- FTFLAG-CAP-6: The `_bmad/custom/` overrides `bmad-agent-po.toml`, `bmad-agent-dev.toml` and `bmad-tea.toml` shall carry the author's, the builder's and TEA's flag mandates.
 - FTFLAG-CAP-7: Doctor shall inventory each station's runtime-reachable capabilities against the flag tree, so each Smith can retrofit one flag per capability.
 - CHNSTN-CAP-1: Each station chain shall take new work as a dated Dream section, memlog append, `CAP-n` and Story, and a new folder only with `fold-exemption:`.
 - CHNSTN-CAP-2: A doctor source shall fail, in `detectors-ci`, any new Dream or Spec folder that lacks a valid `fold-exemption:`, judged against a dated baseline.
 - CHNSTN-CAP-3: Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
 - CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP.
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
-- CHNSTN-CAP-6: Each of the eight `spec-pyforge-<s>` Specs shall read `ready` and stay there, `shipped` belonging to capabilities and stories.
+- CHNSTN-CAP-6: Each of the eight station initiatives shall stay `in-progress`, `done` belonging to its epics, its Stories and its capabilities.
 - CHNSTN-CAP-7: The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
-- CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, sharding live, PRD re-derived.
+- CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.
 - CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.

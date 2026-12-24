@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: b489baba413a887d
-story_count: 687
+source_fingerprint: 94574e178adf5cbf
+story_count: 688
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 687
+- **Stories parsed:** 688
 - **Epics parsed:** 173
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b489baba413a887d`
+- **Source fingerprint:** `94574e178adf5cbf`
 
 ## Risk Assessment
 
@@ -1083,6 +1083,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 164.16 | `uv` is in each environment that runs a ticket script | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` |
 | 164.17 | the ticket script runs on pixi's Python by default, and `uv` on request | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed_v7_tree.py` |
 | 164.18 | Each upstream to-do says who has to fix it | none observed |
+| 164.19 | the upstream to-do check reports a malformed field as a finding, and its rule... | none observed |
 | 165.1 | the upgrade duty moves BMAD by pinned refs: its pre-flight and its apply read v7 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py` |
 | 165.2 | prove-landed and estate realize judge a v7 tree, and a parked loop home is ne... | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py` |
 | 165.3 | module provisioning, the suite's pipeline-truth and the session check read th... | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_list_modules.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |

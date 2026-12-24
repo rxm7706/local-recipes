@@ -270,3 +270,10 @@ slug = "epic-warden-s-converted-history-passes-v7-s-rules"
 title = "Warden's converted history passes v7's rules (spec-pyforge-steward:CAP-200)"
 description = "Minted 2026-12-07 from the station Dream's entry of the same date, \"warden's converted history passes v7's rules\", on the operator's rulings of that day (recorded on `docs/dreams/pyforge-steward.md`, the entry \"The operator answers what the plan of the move to BMAD v7 left open\"): (am) 'Judge everything by v7 rules', (an) 'Rewrite until clean', (au) 'After the merge; gates flip when clean (Recommended)' and (bf) 'Confirm all seven (Recommended)', which confirms as written \"The history rewrite runs station by station through the v7 dispatch, as its own Epics on main.\" The Epic realizes `spec-pyforge-steward:CAP-200` (converted history is rewritten until it passes v7's rules), which steward's lane mints in the same change."
 covers = []
+
+[[epic]]
+id = 40
+slug = "epic-warden-s-tea-advisory-runs-the-skill"
+title = "Warden's TEA advisory runs the skill (WARDEN-REQ-51)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Warden's TEA advisory runs the skill, by the operator's ruling\"."
+covers = ["WARDEN-REQ-51", "WARDEN-CAP-23"]

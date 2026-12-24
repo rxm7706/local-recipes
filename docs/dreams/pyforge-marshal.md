@@ -16201,3 +16201,18 @@ So:
 `AGENTS.md` item 3 offers `spin`, which is parked (MARSHL-CAP-309). The steward Dream's entry of this date holds the operator's ruling to reword it.
 
 Owner `spec-pyforge-marshal` (Epic 142; MARSHL-CAP-314, MARSHL-REQ-267 to MARSHL-REQ-269; MARSHL-CAP-313 stands as written).
+
+## 2026-12-24 — A review's verdict is one exact line, and marshal's verification binds to the proof table
+
+Story 142.1's first build read a review's verdict out of the prose under `## Review`, because BMAD v7.3.0 defines no verdict words. An independent review failed it: a later line such as "Tests: PASS" cleared a failure, "NO-GO" read as a pass, an empty section landed, and a file with a failing `## Review Triage Log` and a later passing-looking line landed where the code before the Story refused it.
+
+The lead's design for the rebuild, under the operator's ruling of this date that marshal reads the file v7.3.0 writes and takes the careful reading where v7.3.0 has no twin (this is the lead's design, not the operator's words):
+
+- Only the exact line `Verdict: PASS` or `Verdict: FAIL`, in a section whose level-2 heading begins `Review`, is a verdict; the last one in the file decides.
+- A result file whose `review` key names a level other than `none` and that holds no verdict line is refused by the land gate.
+- A file that carries `## Review Triage Log` reads as it did before the Story, and a later verdict line never clears a failing log.
+- The team's build settings file tells a build that runs a review to write the line.
+
+The same build found that marshal's verification binds to a `## Verification` section with a `**Commands:**` list, while a v7.3.0 build writes `## Verification & AC Proof` with a table, so a v7.3.0 build that ends `built` would be refused (the row DW-marshal-142-1-1). Marshal binds to the table's commands; Story 142.4 carries it.
+
+Owner `spec-pyforge-marshal` (Epic 142, Stories 142.1 and 142.4; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-270).

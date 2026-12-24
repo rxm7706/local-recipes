@@ -2,7 +2,7 @@
 type: epic
 title: "Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)"
 parent: initiative-pyforge-marshal
-covers: [MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-268, MARSHL-REQ-269, MARSHL-CAP-313]
+covers: [MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-268, MARSHL-REQ-269, MARSHL-REQ-270, MARSHL-CAP-313]
 sources: [docs/dreams/pyforge-marshal.md]
 companions: []
 after: []
@@ -26,11 +26,13 @@ A dispatch of a v7.3.0 build is read as it ended: blocked when it stopped blocke
 - MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its `## Review` heading ← MARSHL-CAP-314
 - MARSHL-REQ-268 (FR-268): WHEN a result file carries no `risk`, Marshal shall review the Story in full and ask for no follow-up review by key ← MARSHL-CAP-314
 - MARSHL-REQ-269 (FR-269): WHEN a build records a deferral, Marshal shall carry it to the initiative's deferred-work ledger from the file v7.3.0 writes ← MARSHL-CAP-314
+- MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314
 - MARSHL-CAP-313: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
 
 ## Done when
 
-- Stories 142.1 to 142.3 are done.
+- Stories 142.1 to 142.4 are done.
+- A v7.3.0 result file that ends `built`, with its proof table, passes marshal's verification binding in a test that fails on the code as it stood.
 - A v7.3.0 result file that reads `blocked`, and one whose review failed, are each read so by a test that fails on the code as it stood.
 - A deferral a v7.3.0 build records reaches the initiative's deferred-work ledger in a test.
 - `test_skill_follows_the_v7_store.py` passes on the rebuilt skill.

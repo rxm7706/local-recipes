@@ -13277,3 +13277,17 @@ So:
 Story 173.2, which removes the ten bmad packages that only SelfExplainML holds, also removed the environment `bmad-ui`: it held the two dashboards among the seven deprecated members, and both its tasks ran commands that left with them.
 
 Owner `spec-pyforge-steward` (Epic 173, Story 173.1; STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193, STEWRD-CAP-15).
+
+## 2026-12-24 — The operator rules on what the reviews and the closure checks found
+
+Four Stories of this effort were built and each was read by a session that had not built it. One passed (doctor 88.1). Three were sent back: scribe 49.1, because seven live lines outside `AGENTS.md` still said a Story's status is its plan's; steward 173.2, because warden's optional scanner and marshal's seed manifest still depended on TEA's command-line tools, which the operator had not been told when the tools were ruled out of the lock; and marshal 142.1, because a verdict read out of free prose was wrong in both directions. Twenty-three epics got a retrospective and a closure check.
+
+**The operator's rulings of 2026-12-24 on these**, each by the label of the option chosen:
+
+- **Nineteen epics close.** Asked whether to close the nineteen epics the checks cleared, accepting each one's listed remaining scope: "Close all 19". Each epic's closing line, on its own memlog or its initiative's, names that scope.
+- **The four that could not close are fixed in this effort.** Asked what should happen to guild Epics 1, 3 and 4 and scribe Epic 46, whose checks found a covered requirement unmet with nothing tracking it: "All four now".
+- **Warden's TEA advisory runs the skill.** Asked what should happen to warden's optional scanner, which ran the removed command: "Run it through the skill". The card said this needs a design, and that no harness session starts without the operator's ask; warden's Dream holds the entry.
+- **Guideline 6 follows item 2.** Asked whether `AGENTS.md` behavioural guideline 6 should be reworded too: "Reword it too (Recommended)".
+- **Story 164.18's findings are fixed before it is marked.** Asked whether to mark Story 164.18 done after its review passed with three minor findings: "Fix the findings first". Story 164.19 carries them.
+
+Owner `spec-pyforge-steward` (Epic 164, Story 164.19; STEWRD-CAP-167 stands as written).

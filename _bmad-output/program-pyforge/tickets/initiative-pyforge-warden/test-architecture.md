@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: warden
-source_fingerprint: f2491d02637c7f36
-story_count: 103
+source_fingerprint: 98d54bfe8e354c95
+story_count: 104
 test_file_count: 97
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-warden`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 103
-- **Epics parsed:** 38
+- **Stories parsed:** 104
+- **Epics parsed:** 39
 - **Test files inventoried:** 97 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f2491d02637c7f36`
+- **Source fingerprint:** `98d54bfe8e354c95`
 
 ## Risk Assessment
 
@@ -71,6 +71,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 37: The deferral burn-down closes what is done and fixes what is small
 - Epic 38: A Cursor pilot burns down four small warden rows under the new gates
 - Epic 39: Warden's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 40: Warden's TEA advisory runs the skill (WARDEN-REQ-51)
 
 ### Low-risk epics
 
@@ -285,6 +286,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 38.1 | the Cursor pilot's four warden fixes | `src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py`, `src/shared/packages/pyforge-warden/tests/unit/test_config.py`, `src/shared/packages/pyforge-warden/tests/unit/test_config_currency_policy_share.py`, `src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py`, `src/shared/packages/pyforge-warden/tests/unit/test_report.py`, `src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py`, `src/shared/packages/pyforge-warden/tests/unit/test_waiver.py`, `src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py` |
 | 39.1 | warden's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 39.2 | warden's plans and entries pass the ticket trace | none observed |
+| 40.1 | the TEA advisory runs the skill through a runner the operator names | none observed |
 
 ## Quality Gates
 

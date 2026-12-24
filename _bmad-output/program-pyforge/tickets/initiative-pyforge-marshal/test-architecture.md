@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 9976b9bda08d3461
-story_count: 630
+source_fingerprint: c47a358895b3534e
+story_count: 631
 test_file_count: 344
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 630
+- **Stories parsed:** 631
 - **Epics parsed:** 140
 - **Test files inventoried:** 344 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9976b9bda08d3461`
+- **Source fingerprint:** `c47a358895b3534e`
 
 ## Risk Assessment
 
@@ -1161,6 +1161,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.1 | a blocked build and a failed review are read from the v7.3.0 result file | none observed |
 | 142.2 | a result file with no `risk` is reviewed in full, and its deferrals reach the... | none observed |
 | 142.3 | the compiled skill and the seed template say what the code does | none observed |
+| 142.4 | marshal's verification binds to the proof table a v7.3.0 build writes | none observed |
 
 ## Quality Gates
 
