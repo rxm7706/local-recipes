@@ -3,7 +3,7 @@ title: "48.1: every harness finds current conda-forge facts"
 type: docs
 ticket: 1
 created: '2026-12-23'
-status: built
+status: done
 story: 48-1-every-harness-finds-current-conda-forge-facts
 spec: spec-pyforge-scribe
 difficulty: easy
