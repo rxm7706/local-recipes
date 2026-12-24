@@ -6656,8 +6656,9 @@ capabilities:
     station: pyforge-steward
     heading: Steward shall install the BMAD module set through the ids `claude-code`, `devin` and `universal`, the module set still naming each served harness
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: no Story that carries it reads done yet; steward Story 172.2 (minted 2026-12-23) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    note: built by steward Story 172.2 (done 2026-12-24); modes.md rule 10
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
