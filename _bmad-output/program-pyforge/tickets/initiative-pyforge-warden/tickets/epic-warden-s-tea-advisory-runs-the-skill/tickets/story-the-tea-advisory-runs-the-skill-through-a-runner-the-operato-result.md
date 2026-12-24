@@ -1,7 +1,7 @@
 ---
 title: "the TEA advisory runs the skill through a runner the operator names"
 ticket: 1
-status: in-review
+status: done
 deferred:
   - summary: >-
       Warden does not confine the TEA runner: it can write to the terminal and into warden's own output, and it can
@@ -193,3 +193,19 @@ The opengrep test is the one that failed once in the first round too, where the 
 - The report schema's description of `advisory` says "null unless one actually ran". With no runner named the slot holds a skip record. The schema is frozen at 1.1.0 and was left as it is.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `8041c978`: FAIL, on one major finding with security weight. A runner could change the scan's verdict by writing into the scanned project, since warden read the waivers and the baseline after the runner had run; a runner named by a relative module or script name loaded a file of that name from the project; the runner inherited the two settings that started it; and what it returned was neither bounded nor cleaned.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `6662010a`: PASS, with four minor findings. It traced the scan and found no read of the project after the runner starts, the fix planner running before the runner, and the exit code unchanged by stand-in runners that wrote or deleted project files; signals sent to warden gave exit codes 130, 143 and 137, never 0. Its findings: the part of the `verify` line about steward's ledger row was open; the warning named scripts alone among the ways the project steers the session; a stand-in wrote a forged status line into warden's own output through `/proc/<ppid>/fd/1`, which the record did not say; and one line of the test fixture had no test.
+
+Third independent review, 2026-12-24, by another session, read-only, on `8e5be73b`: FAIL, on one point of the warning's text. It listed the project's files that steer the session as if the list were whole and left out the two rules files under `_bmad/custom/` and the `bmod.toml` of a skill folder. It found no behaviour of the scanner changed, the new fixture test red with its line deleted, and the row `DW-warden-40-1` true.
+
+Verdict: FAIL
+
+Fourth independent review, 2026-12-24, by another session, read-only, on `68f14c93`: PASS, with four minor findings, all on text. Three sentences of this file had been made untrue by the text commits that followed the third round, and the how-to's sentence that a review's writes never change the exit code did not say that a project holding warden's own installed files was not tested; `eeec3fd4` corrects the three and adds that clause. The review found the commit it read to change text only, the two copies of the warning to carry the same words, each example the warning names to be true of the skill's resolver, and no sentence left that claims a whole list.
+
+Steward's ledger row `DW-steward-173-2-1` closed in the commit that added this section, as already fixed by this Story.
+
+Verdict: PASS

@@ -14,7 +14,7 @@ risk: medium
 
 ## Description
 
-Since the move to BMAD v7 a capability's dated marker is the `marker` field of `docs/foundry/capability-id-map.yaml`, and nothing moves it: seven capabilities built by Stories that read `done` still read `(ready …)`. The fold tool gains an option that writes a capability's `shipped` marker and refuses a capability with a covering Story that does not read `done`. Steward's cutover check gains a finding for a `ready` marker whose covering Stories all read `done`. Every marker the finding reports on the tree is moved through the tool. `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it. It builds after doctor Story 89.3, which corrects the same section of the chain standard.
+Since the move to BMAD v7 a capability's dated marker is the `marker` field of `docs/foundry/capability-id-map.yaml`, and nothing moves it: six capabilities built by Stories that read `done` still read `(ready …)`, and the tool's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47; no step of the tool may write over a `retired` marker. The fold tool gains an option that writes a capability's `shipped` marker and refuses a capability with a covering Story that does not read `done`. Steward's cutover check gains a finding for a `ready` marker whose covering Stories all read `done`. Every marker the finding reports on the tree is moved through the tool. `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it. It builds after doctor Story 89.3, which corrects the same section of the chain standard.
 
 ## Requirements
 

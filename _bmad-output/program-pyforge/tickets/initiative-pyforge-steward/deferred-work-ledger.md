@@ -11615,7 +11615,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred d25f1d30b6d5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — already fixed: warden Story 40.1 (commits 4933c93132bdbe8c57443f054af086be3186c1dd and 08ae3ee7cf2475fc89453f84980c0d4eedd3ef6a). The scanner no longer looks a command up on `PATH`: it runs the skill `bmad-tea-test-review` through the runner the operator names in `WARDEN_TEA_REVIEW_RUNNER` (src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:611), and with no runner named the report carries a skip record that names the setting (src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py:953), both read 2026-12-24. The gap this row names, a command that no environment holds, is closed. That a real harness meets the runner's contract is not shown, and DW-warden-40-1 records that warden does not confine the runner.
 
 ### DW-steward-173-2-2: No environment of the workspace holds the `mybmad` launcher since the environment `bmad-ui` left, while STEWRD-CAP-125 and STEWRD-CAP-126 speak of mybmad, and its database schema, a comment in the chart's values and its host tile remain.
 
