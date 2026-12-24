@@ -7,6 +7,9 @@ baseline_revision: "dab3ff93975bf8163a434dfd9dc1c9b4dbb47136"
 
 ## What changed
 
+The Story covers SCRIBE-REQ-29 (`AGENTS.md` names a Story's result file beside its plan, and names `spin` as parked)
+under SCRIBE-CAP-27 (`AGENTS.md` is the one place the cross-tool contract is written).
+
 `AGENTS.md` item 2 of the Dream-first workflow says a Story's only status sits in its plan where it has one, else in its
 result file. `_bmad/method/scripts/tickets.py` reads it that way: `plan_path` returns the joined file, else
 `<stem>-result.md`, and `join_plans` refuses two files for one ticket. Item 3 says `spin` is parked, with its code
