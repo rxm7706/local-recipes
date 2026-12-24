@@ -47,7 +47,9 @@ on:
       - '.agents/skills/pyforge-*/**'
       - '.agents/skills/bmad-agent-*/**'
       - '.claude/skills/pyforge-*'
+      - '.devin/skills/pyforge-*'
       - '.claude/skills/bmad-agent-*'
+      - '.devin/skills/bmad-agent-*'
       # The two companions of steward's Spec in the steward initiative (steward Story 165.11).
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md'
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-matrix.md'
@@ -72,7 +74,9 @@ on:
       - '.agents/skills/pyforge-*/**'
       - '.agents/skills/bmad-agent-*/**'
       - '.claude/skills/pyforge-*'
+      - '.devin/skills/pyforge-*'
       - '.claude/skills/bmad-agent-*'
+      - '.devin/skills/bmad-agent-*'
       # The two companions of steward's Spec in the steward initiative (steward Story 165.11).
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-class-playbook.md'
       - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/install-matrix.md'

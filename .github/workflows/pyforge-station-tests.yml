@@ -48,6 +48,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.devin/**'
       - '.agents/hooks.json'
       - '.agents/hooks/**'
       - '.agents/mcp/**'
@@ -120,6 +121,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.devin/**'
       - '.agents/hooks.json'
       - '.agents/hooks/**'
       - '.agents/mcp/**'
@@ -307,6 +309,7 @@ jobs:
           atlas_live_paths=(
             .agents/skills
             .claude/skills
+            .devin/skills
             .github/workflows
             .gitignore
             AGENTS.md
@@ -336,6 +339,7 @@ jobs:
             .agents/skills
             .agents/memory
             .claude/skills
+            .devin/skills
             .cursor/rules
             .dockerignore
             .github/copilot-instructions.md
@@ -385,6 +389,7 @@ jobs:
             src/shared/packages/pyforge-herald
             .agents/skills
             .claude/skills
+            .devin/skills
             .github/workflows
             .gitignore
             AGENTS.md
@@ -414,6 +419,7 @@ jobs:
             .agents/memory
             .agents/skills
             .claude
+            .devin
             .cursor
             .gemini
             .github/copilot-instructions.md
@@ -471,6 +477,7 @@ jobs:
             .agents/scripts/conda-forge-expert
             .agents/skills
             .claude/skills
+            .devin/skills
             AGENTS.md
             CLAUDE.md
             _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
@@ -499,6 +506,7 @@ jobs:
             .agents/memory
             .claude/settings.json
             .claude/skills
+            .devin/skills
             .cursor/hooks.json
             '.cursor/rules/*.mdc'
             .cursor/rules/scribe-recall.mdc
@@ -571,6 +579,7 @@ jobs:
             .claude/settings.json
             .agents/skills
             .claude/skills
+            .devin/skills
             .agents/mcp
             .agents/mcp_config.json
             .cursor/environment.json
@@ -657,6 +666,7 @@ jobs:
             src/shared/packages/pyforge-warden
             .agents/skills
             .claude/skills
+            .devin/skills
             AGENTS.md
             CLAUDE.md
             '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/initiative-pyforge-*.md'

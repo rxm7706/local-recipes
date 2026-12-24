@@ -2357,6 +2357,11 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "path and glob oracle-map.md names, steward's and the CFE, workflow, recipe, script and platform tests that "
             "prove other Specs' capabilities",
         ),
+        "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py": (
+            (".claude/skills/**", ".devin/skills/**"),
+            "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
+            "array matches among them",
+        ),
         "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
