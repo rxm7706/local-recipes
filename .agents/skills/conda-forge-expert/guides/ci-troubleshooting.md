@@ -24,12 +24,12 @@ Comprehensive guide for diagnosing and fixing conda-forge CI build failures.
 | Category | Typical Pattern | Likely Fix |
 |----------|----------------|-----------|
 | `MISSING_DEPENDENCY` | `PackagesNotFoundError` | `check_dependencies()` → add missing dep or loosen pin |
-| `HASH_MISMATCH` | `SHA256 mismatch` | Recalculate with `curl -sL \| sha256sum` |
+| `HASH_MISMATCH` | `sha256 checksum validation failed` | Recalculate with `curl -sL \| sha256sum` |
 | `COMPILER_ERROR` | `error: unknown type` | Missing header, wrong C standard, or stdlib not declared |
 | `STDLIB_MISSING` | `missing stdlib` | Add `${{ stdlib("c") }}` alongside every `compiler()` |
 | `LINKER_ERROR` | `undefined reference` | Add library to `host:` requirements |
 | `TEST_FAILURE` | `ModuleNotFoundError` | Missing `run:` dep; check `pip_check` output |
-| `NETWORK_BLOCKED` | `curl/git during build` | Network is isolated in CI; fetch at source, not build time |
+| `NETWORK_BLOCKED` | curl/git fails under `--sandbox` or in tests | Build-time network is on by default; a test must not fetch |
 | `BUILD_TOOLS` | `meson: command not found` | Add `meson`, `ninja`, or `autotools` to `build:` requirements |
 | `ENV_ISOLATION` | `command not found` | Tool missing from `build:` requirements (not on PATH in sysroot) |
 | `RESOURCE` | `MemoryError`, `Errno 28` | Reduce `-j` parallelism; clean intermediate files |
@@ -51,7 +51,7 @@ Before opening any PR to staged-recipes, verify all of these:
 | Correctness | License file present, SHA256 correct, version matches | `validate_recipe()` |
 | Security | No CVEs in deps, no git URLs for releases | `scan_for_vulnerabilities()` |
 | Build | All target platforms pass locally | `get_build_summary()` all green |
-| Standards | `stdlib()` present with compilers, no format mixing, `python_min ≥ 3.10` | `optimize_recipe()` — no STD-001/STD-002/SEL-002 |
+| Standards | `stdlib()` present with compilers, no format mixing, no `context.python_min` unless above conda-forge's floor (or `run` caps Python below it) | `optimize_recipe()` — no STD-001/STD-002/SEL-002 |
 | Submission | `gh auth` ok, fork exists, branch clean | `submit_pr(dry_run=True)` |
 
 ---
@@ -73,15 +73,17 @@ gh run watch
 
 ### CI Platform Assignment
 
-conda-forge defaults to **Azure Pipelines** for builds. As of **March 8, 2026** GitHub Actions is also available as an opt-in build provider for `linux_64` (requires conda-smithy ≥ 3.57.1 and a `provider:` entry in `conda-forge.yml`). Windows and macOS builds remain on Azure. GitHub Actions still handles rerendering and automerge for every feedstock.
+By conda-smithy's defaults, Linux, Windows and osx-arm64 (once enabled) build on GitHub Actions, osx-64 builds on Azure Pipelines, and ppc64le and s390x are emulated on GitHub Actions. `provider:` in `conda-forge.yml` picks the service for a build platform. GitHub Actions also handles rerendering and automerge for every feedstock.
 
 | Platform | Default CI Provider | Build limit | Notes |
 |----------|---------------------|------------|-------|
-| Linux x86_64 | Azure Pipelines (or GitHub Actions, opt-in) | 6 hours | GA opt-in via `provider: { linux_64: github_actions }` |
-| Linux aarch64, ppc64le | Azure Pipelines (emulated) or Cirun (native) | 6 hours | |
-| macOS x86_64, arm64 | Azure Pipelines | 6 hours | |
-| Windows x86_64 | Azure Pipelines | 6 hours | |
-| Windows ARM64 | Azure Pipelines | 6 hours | Python 3.14 cross-builds |
+| Linux x86_64 | GitHub Actions | 6 hours | |
+| Linux aarch64 | GitHub Actions | 6 hours | Opt-in |
+| Linux ppc64le | GitHub Actions (emulated) | 6 hours | Opt-in |
+| macOS x86_64 | Azure Pipelines | 6 hours | |
+| macOS arm64 | GitHub Actions | 6 hours | Opt-in |
+| Windows x86_64 | GitHub Actions | 6 hours | |
+| Windows ARM64 | GitHub Actions | 6 hours | Opt-in; Python 3.14 cross-builds |
 | Rerendering / automerge | GitHub Actions | N/A | Always |
 
 ### Common Status Indicators
@@ -123,9 +125,7 @@ mamba search -c conda-forge my-dependency
 
 **Error:**
 ```
-SHA256 mismatch:
-  Expected: abc123...
-  Got: def456...
+× sha256 checksum validation failed for "<output-dir>/src_cache/<key>_<file>"
 ```
 
 **Causes:**
@@ -317,14 +317,11 @@ SDK does not support deployment target
 
 **Solution:**
 ```yaml
-# conda_build_config.yaml
-MACOSX_SDK_VERSION:
-  - "11.0"      # [osx and arm64]
-  - "10.15"     # [osx and x86_64]
-
-c_stdlib_version:
-  - "11.0"      # [osx and arm64]
-  - "10.15"     # [osx and x86_64]
+# conda_build_config.yaml — 11.0 is conda-forge's macOS floor; set these only to raise it
+c_stdlib_version:          # [osx]
+  - "12.0"                 # [osx]
+MACOSX_SDK_VERSION:        # [osx]
+  - "12.0"                 # [osx]
 ```
 
 #### Code Signing
@@ -354,20 +351,14 @@ version `GLIBC_2.28' not found
 
 **Solution:**
 ```yaml
-# conda-forge.yml — request a newer Linux base image
-os_version:
-  linux_64: alma8    # glibc 2.28
-  # alma9            # glibc 2.34 (current recommended)
-  # cos7             # glibc 2.17 (default, most compatible)
-
-# conda_build_config.yaml — match c_stdlib_version to your os_version
-c_stdlib_version:
-  - "2.17"      # cos7 (default)
-  - "2.28"      # alma8
-  - "2.34"      # alma9
+# recipe/conda_build_config.yaml — raise the glibc floor (default 2.17)
+c_stdlib_version:   # [linux]
+  - "2.28"          # [linux]
 ```
 
-**Available OS versions** (Apr 2026): `cos7` (default), `alma8`, `alma9`, `ubi8`, `alma10`, `rocky10`
+Keep `${{ stdlib("c") }}` in `requirements.build`. `os_version` in `conda-forge.yml` only picks the build image (AlmaLinux by default, not cos7); it does not raise the glibc floor.
+
+**`os_version` values** in conda-smithy's schema: `alma10`, `rocky10`, `alma9`, `alma8`, `ubi8`, `cos7`.
 
 #### Missing Libraries
 
@@ -465,10 +456,6 @@ Test timed out after 600 seconds
 tests:
   - script:
       - pytest -k "not slow" tests/
-
-# Or increase timeout in conda-forge.yml
-test:
-  timeout: 7200  # 2 hours
 ```
 
 ### Network-Dependent Tests
@@ -505,10 +492,6 @@ Killed (signal 9)
 build:
   script:
     - make -j2  # Instead of -j$CPU_COUNT
-
-# Or request more resources in conda-forge.yml
-build:
-  memory: 8GB
 ```
 
 ### Disk Space
@@ -591,9 +574,7 @@ Check feedstock permissions and re-authenticate.
 
 ### Close Bad Bot PR
 
-```
-@conda-forge-admin, please close
-```
+Close the PR with the GitHub button; no admin command does it.
 
 ## Debugging Strategies
 
@@ -650,7 +631,7 @@ diff -r my-recipe similar-package-feedstock/recipe
 
 ### Pre-Submit Checklist
 
-1. ✅ Lint locally: `conda-smithy recipe-lint`
+1. ✅ Lint locally: `pixi run -e cfe validate recipes/<name>` (the pinned conda-smithy)
 2. ✅ Build locally: `python build-locally.py`
 3. ✅ Test all platforms if possible
 4. ✅ Check dependencies exist on conda-forge
@@ -664,13 +645,7 @@ bot:
   automerge: true
   inspection: hint
 
-build:
-  error_overlinking: true
-
-test:
-  timeout: 3600
-
-azure:
+workflow_settings:
   store_build_artifacts: true  # For debugging
 ```
 

@@ -20,14 +20,11 @@ bot:
 # build_platform:
 #   linux_aarch64: linux_64
 #   osx_arm64: osx_64
-# provider:
-#   linux_aarch64: azure
-#   osx_arm64: azure
 # test: native_and_emulated
 
 # Optional extras (NOT defaults):
-# os_version:                        # compiled recipes needing glibc > 2.17
-#   linux_64: alma9                  # cos7 (2.17, default) | alma8 (2.28) | alma9 (2.34)
+# os_version:                        # build image only; a glibc floor above 2.17 is
+#   linux_64: alma9                  # c_stdlib_version in recipe/conda_build_config.yaml
 # workflow_settings:                 # downloadable .conda from the FEEDSTOCK's CI (no-op in
 #   store_build_artifacts:           # the staged-recipes PR). EXCLUDE win_64 for build-time-
 #     - platform: [linux_64, linux_aarch64, osx_64, osx_arm64]   # HTTPS recipes (Rust/Go/npm — G18)

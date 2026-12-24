@@ -126,9 +126,11 @@ build:
 # recipe.yaml
 build:
   skip:
-    - py < 39
+    - match(python, "<3.9")
     - win
 ```
+
+`py < 39` is accepted in `recipe.yaml` and skips nothing; write `match(python, "<3.9")`.
 
 ### Tests Section
 
@@ -156,16 +158,13 @@ tests:
 
 ## Automated Conversion
 
-### Using rattler-build
-
-```bash
-rattler-build generate-recipe convert meta.yaml > recipe.yaml
-```
+rattler-build has no `meta.yaml` converter: `generate-recipe convert` does not exist, and redirecting it into `recipe.yaml` empties the file. `rattler-build migrate-recipe` only converts the old `cache:` key.
 
 ### Using conda-recipe-manager
 
 ```bash
 pip install conda-recipe-manager
+# Exit status 100 means it converted with warnings: read them.
 conda-recipe-manager convert meta.yaml > recipe.yaml
 ```
 
@@ -256,7 +255,7 @@ build:
 build:
   number: 0
   skip:
-    - py < 39
+    - match(python, "<3.9")
   script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
@@ -499,11 +498,13 @@ requirements:
 requirements:
   build:
     - ${{ compiler("c") }}
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 ```
+
+In `recipe.yaml` the platform a package installs on is `host_platform`; v0 recipes call it `target_platform`.
 
 ## Field Name Changes
 
@@ -512,7 +513,7 @@ requirements:
 | `home:` | `homepage:` |
 | `doc_url:` | `documentation:` |
 | `dev_url:` | `repository:` |
-| `license_family:` | (removed) |
+| `license_family:` | `license_family:` (deprecated, still accepted; omit in new recipes) |
 | `max_pin:` | `upper_bound:` |
 | `min_pin:` | `lower_bound:` |
 | `folder:` | `target_directory:` |
@@ -532,8 +533,8 @@ python -c "import yaml; yaml.safe_load(open('recipe.yaml'))"
 # Render recipe
 rattler-build build -r recipe.yaml --render-only
 
-# Full lint
-conda-smithy recipe-lint .
+# Full lint with the pinned conda-smithy (from the repository root)
+pixi run -e cfe validate recipes/my-package
 ```
 
 ### Common Conversion Errors
@@ -563,6 +564,10 @@ diff <(conda-render recipes/my-package-legacy) \
 
 ## Feedstock Migration
 
+### Ask the Bot
+
+`@conda-forge-admin, please convert to v1`, as the title of an issue or as a comment on a PR of the feedstock, converts the recipe with conda-recipe-manager. Review the result before you merge it (SKILL.md G87, G93).
+
 ### Full Feedstock Conversion
 
 1. **Verify the feedstock's CURRENT version first** (discipline #6 below — the local mirror can be stale → a silent downgrade).
@@ -576,7 +581,7 @@ diff <(conda-render recipes/my-package-legacy) \
    ```yaml
    conda_build_tool: rattler-build
    conda_install_tool: pixi
-   # + bot policy; + the ARM block (build_platform/provider/test) for compiled recipes
+   # + bot policy; + the ARM block (build_platform/test) for compiled recipes
    ```
 5. **Bump `build.number`** to supersede the feedstock's current artifact (discipline #2).
 6. **Rerender**: `conda-smithy rerender --feedstock_directory <fork> -c auto` — regenerates the v1 CI (`pixi.toml` + rattler-build `.ci_support`, incl. any new ARM legs). Done against current pinning, no separate `@conda-forge-admin rerender` is needed.

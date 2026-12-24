@@ -26,7 +26,7 @@ tests:
 
 **GREEN** — Iterate `trigger_build()` → `get_build_summary()` until all tests pass.
 
-**REFACTOR** — Once green, tighten: remove duplicate imports, ensure `python_version: ${{ python_min }}.*` in tests for noarch packages.
+**REFACTOR** — Once green, tighten: remove duplicate imports, ensure every `python` test of a `noarch: python` package lists both `${{ python_min }}.*` and `"*"` under `python_version`.
 
 ### Prove-It Pattern: Fixing Failing Tests
 
@@ -47,7 +47,7 @@ When a test fails, apply this sequence — never skip a step:
 Every recipe submitted to staged-recipes must have at minimum:
 
 ```yaml
-# Python packages
+# Python packages (noarch: python also needs python_version, see below)
 tests:
   - python:
       imports:
@@ -67,18 +67,17 @@ Recipes with no `tests:` section are flagged by `optimize_recipe()` with TEST-00
 
 ### CFEP-25 Test Requirement for noarch: python
 
-For `noarch: python` packages, the tests section **must** include `python_version` to verify the package works at the declared minimum:
+For `noarch: python` packages, every `python` test **must** name two Pythons, the floor and a newest one. The conda-forge lint fails a test that names one, or none, unless `run` caps Python with a `<` bound. The floor is conda-forge-pinning's `python_min`: declare no `python_min` unless upstream needs a higher one.
 
 ```yaml
-context:
-  python_min: "3.10"
-
 tests:
   - python:
       imports:
         - mypackage
       pip_check: true
-      python_version: ${{ python_min }}.*   # REQUIRED for noarch:python
+      python_version:
+        - ${{ python_min }}.*   # floor
+        - "*"                   # latest
 ```
 
 Missing `python_version` in tests means the CFEP-25 triad is incomplete — `optimize_recipe()` SEL-002 will flag it.
@@ -98,8 +97,8 @@ Missing `python_version` in tests means the CFEP-25 triad is incomplete — `opt
 ## Quick Test Commands
 
 ```bash
-# Lint
-conda-smithy recipe-lint recipes/my-package
+# Lint with the pinned conda-smithy (from the repository root)
+pixi run -e cfe validate recipes/my-package
 
 # Render only (check variables)
 rattler-build build -r recipe.yaml --render-only
@@ -124,15 +123,11 @@ Linting catches:
 ### Running Linter
 
 ```bash
-# Single recipe
-conda-smithy recipe-lint recipes/my-package
-
-# Multiple recipes
-conda-smithy recipe-lint recipes/*
-
-# Pedantic mode (more warnings)
-conda-smithy recipe-lint --pedantic recipes/my-package
+# From the repository root; one recipe per call
+pixi run -e cfe validate recipes/my-package
 ```
+
+`validate` lints with the conda-smithy that `CFE_CONDA_SMITHY_SPEC` in `pixi.toml` pins.
 
 ### Common Lint Errors
 
@@ -141,7 +136,7 @@ conda-smithy recipe-lint --pedantic recipes/my-package
 | `missing license_file` | Add `license_file: LICENSE` |
 | `missing maintainers` | Add `recipe-maintainers` in extra |
 | `should be noarch` | Add `noarch: python` or justify arch-specific |
-| `uses deprecated URL` | Use `pypi.org` not `pypi.io` |
+| `uses deprecated URL` | Use `files.pythonhosted.org`, not `pypi.io` |
 | `missing stdlib` | Add `${{ stdlib("c") }}` with compilers |
 
 ## Local Building
@@ -332,9 +327,8 @@ tests:
       source:
         - tests/unit/
 
-  # 4. Downstream test
-  - downstream:
-      - dependent-package
+  # 4. Downstream test (one `downstream:` item per package)
+  - downstream: dependent-package
 ```
 
 ### Skip Problematic Tests
@@ -376,12 +370,10 @@ tests:
 ### Test Multiple Python Versions
 
 ```bash
-# Build for specific Python
-rattler-build build -r recipe.yaml -c conda-forge \
-  --variant-config <(echo "python: ['3.10']")
-
-rattler-build build -r recipe.yaml -c conda-forge \
-  --variant-config <(echo "python: ['3.12']")
+# Build a compiled recipe for one Python. Leave the pinning file out: overlaid
+# on it, a single-value override fails on the is_python_min zip key.
+rattler-build build -r recipe.yaml -c conda-forge --variant python=3.12
+rattler-build build -r recipe.yaml -c conda-forge --variant python=3.13
 ```
 
 ### Test with conda_build_config.yaml
@@ -389,8 +381,8 @@ rattler-build build -r recipe.yaml -c conda-forge \
 ```yaml
 # conda_build_config.yaml for testing
 python:
-  - "3.10"
   - "3.12"
+  - "3.13"
 
 numpy:
   - "1.26"
@@ -459,10 +451,7 @@ gh run view <run-id> --job=<job-id> --log
 
 ```yaml
 # conda-forge.yml
-test:
-  timeout: 3600  # Increase timeout
-
-azure:
+workflow_settings:
   store_build_artifacts: true  # Save for debugging
 ```
 
@@ -589,6 +578,6 @@ didn't.
 ## Resources
 
 - [conda-build Testing](https://docs.conda.io/projects/conda-build/en/latest/resources/define-metadata.html#test-section)
-- [rattler-build Tests](https://rattler-build.prefix.dev/latest/reference/recipe_schema/#tests)
+- [rattler-build Tests](https://rattler-build.prefix.dev/latest/reference/recipe_file/#tests-section)
 - [pytest Documentation](https://docs.pytest.org/)
 - [Azure DevOps Build Artifacts REST API](https://learn.microsoft.com/en-us/rest/api/azure/devops/build/artifacts/list)

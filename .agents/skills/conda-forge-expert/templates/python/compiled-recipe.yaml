@@ -33,10 +33,10 @@ requirements:
     - ${{ compiler("cxx") }}
     - ${{ stdlib("c") }}
     # Cross-compilation support
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
   host:
     - python
     - pip
@@ -46,7 +46,9 @@ requirements:
     - numpy
   run:
     - python
-    - ${{ pin_compatible("numpy") }}
+    # host numpy's run_export sets the runtime range; add "numpy >=X" only when
+    # upstream needs a higher floor. Do not pin_compatible numpy.
+    - numpy
     # Add runtime dependencies here
 
 tests:

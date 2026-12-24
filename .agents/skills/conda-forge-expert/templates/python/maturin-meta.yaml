@@ -7,14 +7,14 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
 build:
   number: 0
-  # Conda-forge floor is Python 3.10 (Aug 2025); only set a skip if the
-  # upstream package requires a higher floor (e.g. py<311 for tomllib).
-  # skip: true  # [py<311]
+  # conda-forge builds every Python from its pinning's python_min up; only set
+  # a skip if the upstream package requires a higher floor.
+  # skip: true  # [py<312]
   script:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation

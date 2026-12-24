@@ -45,17 +45,17 @@ build:
       - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   # OPT-IN: When Cargo.toml declares pyo3 abi3 feature (e.g.
-  # `default = ["abi3"]` + `abi3 = ["pyo3/abi3-py310"]`), the wheel is
-  # CPython-stable-ABI and works across Python 3.10+. Uncomment to mark it.
+  # `default = ["abi3"]` + `abi3 = ["pyo3/abi3-py3XY"]`), the wheel is
+  # CPython-stable-ABI and works from Python 3.XY up. Uncomment to mark it.
   # python:
   #   version_independent: true
 
 requirements:
   build:
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
         - crossenv
         - maturin >=1,<2
     - ${{ compiler("c") }}

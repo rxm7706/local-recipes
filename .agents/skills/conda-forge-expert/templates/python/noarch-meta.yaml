@@ -1,14 +1,15 @@
 # Template: Python noarch package (pure Python, no compiled extensions)
 {% set name = "REPLACE_NAME" %}
 {% set version = "REPLACE_VERSION" %}
-{% set python_min = "3.10" %}
+# python_min comes from conda-forge-pinning. Set it here only when upstream
+# needs a higher floor than conda-forge's.
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
 build:
@@ -20,7 +21,7 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
     # Build backend - choose one:
     - hatchling
@@ -40,7 +41,7 @@ test:
     - {{ name }} --help
   requires:
     - pip
-    - python {{ python_min }}
+    - python {{ python_min }}.*
 
 about:
   home: REPLACE_HOMEPAGE
