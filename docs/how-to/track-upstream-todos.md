@@ -23,7 +23,17 @@ Every item says who has to act, in `fix_kind`:
 | `feedstock` | conda-forge rebuilds or corrects its package; the project needs no change |
 | `ours` | Our own act, such as closing a pull request the operator opened |
 
-When both would work, name the one that has to come first. A cap that conda-forge copies from the project is `source`.
+An item that more than one change would clear takes its kind this way (operator ruling of 2026-12-24):
+
+- A cap that conda-forge copies from the project is `source`.
+- A dependency or a cap that a recipe adds on its own is `feedstock`. It stays `feedstock` when a release of another
+  project would clear the item too, because the recipe's own project needs no change.
+- `ours` is for an item that no release and no recipe change would clear.
+
+When two have to change one after the other, name the one that has to change first.
+
+A `feedstock` item's `target.repo` is a conda-forge feedstock, the one that has to change. A `target` of kind
+`pr-close`, which closes a pull request of ours, goes with `ours`. The check reports an item that breaks either rule.
 
 Run the check:
 
