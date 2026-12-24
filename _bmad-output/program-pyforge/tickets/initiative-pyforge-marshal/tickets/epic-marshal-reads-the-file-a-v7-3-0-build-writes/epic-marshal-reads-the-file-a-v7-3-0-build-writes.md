@@ -23,7 +23,7 @@ A dispatch of a v7.3.0 build is read as it ended: blocked when it stopped blocke
 ## Requirements
 
 - MARSHL-CAP-314: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
-- MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its `## Review` heading ← MARSHL-CAP-314
+- MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its Markdown-parsed `## Review` heading ← MARSHL-CAP-314
 - MARSHL-REQ-268 (FR-268): WHEN a result file carries no `risk`, Marshal shall review the Story in full and ask for no follow-up review by key ← MARSHL-CAP-314
 - MARSHL-REQ-269 (FR-269): WHEN a build records a deferral, Marshal shall carry it to the initiative's deferred-work ledger from the file v7.3.0 writes ← MARSHL-CAP-314
 - MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314
