@@ -67,8 +67,9 @@ FLAG_FIELDS = ("key", "provider", "default", "scope", "fallback", "cleanup")
 # Doctor Story 83.6: a story file's `type` is its ticket's kind; the build type its v6 story spec declared is kept here.
 V6_TYPE_FIELD = "v6_type"
 
-# Doctor Story 89.2: the ticket kinds of BMAD v7 that need no key (FTFLAG-CAP-1), and the baseline's list of the v7
-# Stories minted before the rule reached v7.
+# Doctor Story 89.2: the ticket kinds BMAD v7 writes (`tickets.py`'s `LEAF_TYPES`), the two that need no key
+# (FTFLAG-CAP-1), and the baseline's list of the v7 Stories minted before the rule reached v7.
+V7_KINDS = ("story", "spike", "bug")
 V7_KINDS_OUT_OF_SCOPE = frozenset({"spike", "bug"})
 V7_STORIES_FIELD = "v7_stories"
 

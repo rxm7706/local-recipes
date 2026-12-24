@@ -2676,6 +2676,7 @@ def test_the_live_tree_has_no_unknown_exemption_no_landed_key_missing_and_no_orp
     owned = {
         flag_gate_check.K_MISSING,
         flag_gate_check.K_NO_STORY_FILE,  # the same story, with no file to carry the block (doctor Story 89.2)
+        flag_gate_check.K_STORY_TYPE,  # the same story, in a file `tickets.py` does not read as its own
         flag_gate_check.K_NO_TEST,
         flag_gate_check.K_TEST_MISSING,
         flag_gate_check.K_NOT_TWO_STATE,
@@ -3434,3 +3435,84 @@ def test_a_v7_storys_key_is_read_from_its_story_file_and_not_from_the_plan_besid
 
     rel = built.story_files[V7_REF].relative_to(root).as_posix()
     assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+
+
+@pytest.mark.parametrize(
+    ("line", "named"),
+    [("type: Story\n", "`type: Story`"), ("type: task\n", "`type: task`"), ("", "no `type`")],
+    ids=["capital", "another-word", "none"],
+)
+def test_a_story_file_of_a_type_v7_does_not_write_is_refused_in_both_modes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], line: str, named: str
+):
+    """The ticket tree reads such a file as no ticket's, so its entry has no Story file: `--spec`, which marshal's launch
+    reads, passed the file, and the tree mode said the Story had none. The file holds a listed value, and one finding
+    names what is wrong with it."""
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Native", story={"flag-exempt": "alpha"}),
+        files={"tickets/story-native-result.md": _result(1, "in-progress")},
+    )
+    story = built.story_files[V7_REF]
+    text = story.read_text(encoding="utf-8")
+    assert text.count('type: "story"\n') == 1
+    story.write_text(text.replace('type: "story"\n', line), encoding="utf-8")
+    rel = story.relative_to(root).as_posix()
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert (rc, _found(payload)) == (1, [("flag-story-type-unknown", rel)])
+    message = payload["findings"][0]["message"]
+    assert named in message
+    assert all(f"`{kind}`" in message for kind in ("story", "spike", "bug"))
+
+    rc, out, _ = _run(root, "--spec", rel, capsys=capsys)
+    assert (rc, json.loads(out)["verdict"], _found(json.loads(out))) == (
+        1,
+        "red",
+        [("flag-story-type-unknown", rel)],
+    )
+
+
+def test_a_story_file_of_an_unknown_type_answers_for_its_own_entry_alone(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """The second Story has no file at all, and keeps its own finding. The third entry is a spike, which needs no key:
+    its file is refused for its type."""
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Capital", story={"type": "Story"}),
+        kit.Entry(id=2, title="Bare entry"),
+        kit.Entry(id=3, title="A spike", type="spike", story={"type": "Spike"}),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    capital, spike = (
+        built.story_files[f"doctor:89.{n}"].relative_to(root).as_posix() for n in (1, 3)
+    )
+    breakdown = (Path(capital).parent / "tickets.toml").as_posix()
+    assert rc == 1
+    assert sorted(_found(payload)) == [
+        ("flag-story-file-missing", f"{breakdown}#2"),
+        ("flag-story-type-unknown", spike),
+        ("flag-story-type-unknown", capital),
+    ]
+
+
+@pytest.mark.skipif(git is None, reason="git is not on PATH")
+def test_an_untracked_story_file_of_an_unknown_type_leaves_its_entrys_own_finding(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(root, kit.Entry(id=1, title="Capital", story={"type": "Story"}))
+    story = built.story_files[V7_REF]
+    subprocess.run([git, "init", "-q", str(root)], check=True)
+    subprocess.run([git, "-C", str(root), "add", "-A"], check=True)
+    assert _kinds(_tree_json(root, capsys)[1]) == ["flag-story-type-unknown"]
+
+    subprocess.run([git, "-C", str(root), "rm", "-q", "--cached", str(story)], check=True)
+
+    assert _kinds(_tree_json(root, capsys)[1]) == ["flag-story-file-missing"]
