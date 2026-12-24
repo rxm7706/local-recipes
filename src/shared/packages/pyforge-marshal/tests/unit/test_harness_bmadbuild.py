@@ -266,9 +266,8 @@ def test_dispatch_renders_profile_argv_env_and_detaches(tmp_path: Path, bare_pat
 
 def test_spec_surface_obligation_states_the_full_s13_7_contract() -> None:
     """Story 53.1 (spec-53-1, CAP-261a), "Always" bullet 4: the prompt text
-    is a tested constant asserting the obligation, the co-governor rule, the
-    ``--write-baseline`` prohibition, and the ``location:`` rule are all
-    present -- a dispatched session never reads ``policy.toml`` and has no
+    is a tested constant asserting the obligation, the co-governor rule, and
+    the ``--write-baseline`` prohibition are all present -- a dispatched session never reads ``policy.toml`` and has no
     other way to learn the guard is coming (see the constant's own
     docstring)."""
     from pyforge.marshal.adapters.harness_bmadloop import _SURFACE_RECONCILE_COMMAND
@@ -277,17 +276,16 @@ def test_spec_surface_obligation_states_the_full_s13_7_contract() -> None:
     assert ".memlog.md" in _SPEC_SURFACE_OBLIGATION
     assert "co-governor" in _SPEC_SURFACE_OBLIGATION
     assert "--write-baseline" in _SPEC_SURFACE_OBLIGATION
-    assert "location:" in _SPEC_SURFACE_OBLIGATION
 
 
-def test_the_prompt_says_how_each_file_records_a_problem_left() -> None:
-    """Marshal Story 142.4 (MARSHL-REQ-269): a plan takes a `deferred:` entry; the result file of a v7.3.0 build takes
-    a list item under `## Follow-ups`, as the ``Follow-up items`` fact of ``_bmad/custom/bmad-agent-dev.toml`` says."""
+def test_the_prompt_says_how_a_build_records_a_problem_left() -> None:
+    """Marshal Story 142.4 (MARSHL-REQ-269): the form is the one the ``Follow-up items`` fact of
+    ``_bmad/custom/bmad-agent-dev.toml`` gives for a result file and for a plan."""
     said = " ".join(_SPEC_SURFACE_OBLIGATION.split())
-    assert "in a plan, as a `deferred:` entry that cites a real repo path in `location:`" in said
-    assert "in a result file, as one list item under the level-2 heading `## Follow-ups`" in said
-    assert "names the file by its path from the repository root" in said
-    assert "Every `deferred:` entry you write" not in said
+    assert "as your `Follow-up items` fact says" in said
+    assert "one list item under the level-2 heading `## Follow-ups` of the result file or plan you write" in said
+    assert "names the file the problem is in by its path from the repository root" in said
+    assert "deferred:" not in said and "location:" not in said
 
 
 def test_dispatch_prompt_carries_the_spec_surface_obligation(tmp_path: Path, bare_path: Path) -> None:
