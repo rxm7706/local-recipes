@@ -98,9 +98,9 @@ _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
 #: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
 #: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
-_RESULT_SUFFIX = "-result.md"
+RESULT_SUFFIX = "-result.md"
 #: How the name of a file that holds a Story's status ends: its plan's, ``<leaf stem>-plan.md``, or its result file's.
-PLAN_SUFFIXES = ("-plan.md", _RESULT_SUFFIX)
+PLAN_SUFFIXES = ("-plan.md", RESULT_SUFFIX)
 #: The frontmatter keys a revision's plans are read for by one ``git grep`` (``plan_grep_argv``).
 _PLAN_GREP_KEYS = ("status", "story", "ticket")
 #: Statuses an epic's entries end in: ``done``, and ``dropped``, which is terminal (operator ruling 2026-12-07 (af)).
@@ -867,7 +867,7 @@ def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[
                     key, _, value = text.partition(":")
                     if key in _PLAN_GREP_KEYS and key not in values:
                         values[key] = _scalar(value)
-        if rel.endswith(_RESULT_SUFFIX) and not values.get("ticket"):
+        if rel.endswith(RESULT_SUFFIX) and not values.get("ticket"):
             continue
         out.setdefault(hit[0], []).append(
             PlanAtRevision(
