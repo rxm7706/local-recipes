@@ -7,7 +7,7 @@ deferred:
       Warden does not confine the TEA runner: it can write to the terminal and into warden's own output, and it can
       leave a process behind that writes to the project after the scan.
     evidence: >-
-      The runner is started by `subprocess.run` at engines.py:449, called for the runner from engines.py:664, as
+      The runner is started by `subprocess.run` at engines.py:449, called for the runner from engines.py:651, as
       warden's own user and with warden's environment less `WARDEN_OPTIONAL_SCANNERS` and
       `WARDEN_TEA_REVIEW_RUNNER`. Stand-in runners through `warden scan` on
       2026-12-24, with no session: one wrote a line holding a clean status into warden's standard output through
