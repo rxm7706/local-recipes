@@ -300,31 +300,41 @@ class BlameTreeVcs(TreeVcs):
         return dict.fromkeys(range(1, 100), ("c" * 40, 100))
 
 
-@pytest.mark.parametrize("passed", [True, False], ids=["passed", "failed"])
+@pytest.mark.parametrize(
+    ("review", "code"),
+    [
+        ("- Level: medium\n- Verdict: PASS", None),
+        ("- Two confirmed defects are open.\n- Verdict: FAIL", "MRS-DISP-063"),
+        ("- Verdict: FAIL, two confirmed defects are open\n- Tests: PASS", "MRS-DISP-074"),
+        ("", "MRS-DISP-074"),
+    ],
+    ids=["passed", "failed", "prose", "empty"],
+)
 def test_a_built_result_file_is_landed_only_when_the_review_it_records_passed(
-    checkout: Path, monkeypatch: pytest.MonkeyPatch, passed: bool
+    checkout: Path, monkeypatch: pytest.MonkeyPatch, review: str, code: str | None
 ) -> None:
     """Marshal Story 142.1 (MARSHL-CAP-314): the land gate reads the review from the ``## Review`` section of the file
-    a v7.3.0 build writes, ``<stem>-result.md``."""
+    a v7.3.0 build writes, ``<stem>-result.md``, and the refusal is journaled under the code the operator is shown."""
     vcs, harness, process = BlameTreeVcs(checkout), RecordingHarness(checkout), ScriptProcess()
     landing = FakeLanding()
     monkeypatch.setattr(dispatch_cli, "_attempt_harness_done_cap4", landing)
     result = _launched(checkout, vcs, harness, process)
     assert result.name.endswith("-result.md")
-    verdict = "PASS" if passed else "FAIL, two confirmed defects are open"
     result.write_text(
         '---\ntitle: "Ready one"\nticket: 1\nstatus: built\ninteractive: false\nreview: "medium"\n---\n\n'
-        f"## Verification & AC Proof\n\n## Review\n\n- Level: medium\n- Verdict: {verdict}\n",
+        f"## Verification & AC Proof\n\n## Review\n\n{review}\n",
         encoding="utf-8",
     )
 
     attempt = _dispatch(checkout, "7.1", vcs=vcs, harness=harness, process=process)
 
-    assert _codes(attempt) == ([] if passed else ["MRS-DISP-063"])
-    assert len(landing.calls) == (1 if passed else 0)
+    assert _codes(attempt) == ([] if code is None else [code])
+    assert len(landing.calls) == (1 if code is None else 0)
     assert len(harness.launches) == 1
-    if not passed:
-        assert "two confirmed defects are open" in attempt.findings[-1].message
+    (journal,) = dispatch_core.dispatch_runs_dir(checkout, _STEWARD).glob("*/journal.jsonl")
+    entries = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+    blocked = [entry["payload"]["code"] for entry in entries if entry["kind"] == dispatch_core.KIND_DISPATCH_BLOCKED]
+    assert blocked == ([] if code is None else [code, code])
 
 
 def test_the_stop_tickets_py_records_is_read_as_blocked(checkout: Path) -> None:

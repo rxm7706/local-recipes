@@ -421,6 +421,8 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-DISP-071",
             "MRS-DISP-072",
             "MRS-DISP-073",
+            # Marshal Story 142.1 (CAP-314): the review a file names states no verdict.
+            "MRS-DISP-074",
             "MRS-DRAIN-016",
             "MRS-DRAIN-017",
             # Story 73.2 (MARSHL-CAP-281): follow-up review scheduling -- 018

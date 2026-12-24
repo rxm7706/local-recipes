@@ -878,6 +878,15 @@ def _journal_dispatch_blocked(
     return counter
 
 
+def _ticket_file_is_a_result(*, repo_root: Path, slug: str, story_key: str, worktree: Path) -> bool:
+    """True when the ticket's file in the worktree is a v7.3.0 result file, ``<stem>-result.md`` (marshal Story
+    142.1), and not a plan or a v6 story spec."""
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
+        return False
+    ticket_file = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    return ticket_file is not None and ticket_file.name.endswith("-result.md")
+
+
 def _blocked_halt_reason(
     *,
     fs: FsPort,
@@ -891,13 +900,13 @@ def _blocked_halt_reason(
     spec (Story 51.11, MARSHL-CAP-258).
 
     Returns ``(reason, stale)``:
-    - ``(reason, False)`` -- the worktree file reads ``status: blocked`` and
-      gives a ``blocked_reason`` (marshal Story 142.1, MARSHL-CAP-314): the
-      stop of a v7.3.0 build, which writes no ``## Auto Run Result``. Its
-      ``baseline_revision`` is not compared. v7.3.0 keeps the first run's when
-      a build resumes and writes none on an early stop, and marshal starts no
-      session on a file that reads ``blocked`` (``MRS-DISP-045``), so the
-      status was written during the run that ends on it.
+    - ``(reason, False)`` -- a v7.3.0 result file, ``<stem>-result.md``, that
+      reads ``status: blocked`` and gives a ``blocked_reason`` (marshal Story
+      142.1, MARSHL-CAP-314): v7.3.0 writes no ``## Auto Run Result``. The
+      file's ``baseline_revision`` is not compared. v7.3.0 keeps the first
+      run's when a build resumes and writes none on an early stop, and marshal
+      starts no session on a file that reads ``blocked`` (``MRS-DISP-045``),
+      so the status was written during the run that ends on it.
     - ``(reason, False)`` -- a plan an earlier build wrote: ``status: blocked`` with
       an ``## Auto Run Result`` whose ``baseline_revision`` matches this
       run's own baseline: a genuine self-halt the session never got to
@@ -909,8 +918,8 @@ def _blocked_halt_reason(
       left over from an earlier dispatch pass on the same story (Never
       bullet 3) -- advisory only, never a block.
     - ``(None, False)`` -- no reliable blocked signal (missing spec, a
-      different status, no Auto Run Result section, or no recorded
-      baseline to verify against).
+      different status, a result file with no reason, a plan with no Auto
+      Run Result section, or no recorded baseline to verify against).
     """
     _, spec_text = _worktree_story_spec(
         fs=fs,
@@ -921,10 +930,9 @@ def _blocked_halt_reason(
     )
     if spec_text is None or parse_spec_status(spec_text) != "blocked":
         return None, False
-    blocked_reason = parse_blocked_reason(spec_text)
-    if blocked_reason is not None:
-        return blocked_reason, False
     if not has_auto_run_result(spec_text):
+        if _ticket_file_is_a_result(repo_root=repo_root, slug=slug, story_key=story_key, worktree=worktree):
+            return parse_blocked_reason(spec_text), False
         return None, False
     baseline = parse_baseline_revision(spec_text)
     if baseline is None:

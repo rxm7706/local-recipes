@@ -1967,9 +1967,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # gate findings were produced -- ERROR, same tier as a refused gate.
         "MRS-DISP-062",
         # Story 89.1: land-only re-dispatch refused — worktree spec not in-review/built/done, or its latest
-        # review entry records a failed review (ERROR, exit before verify/land). Marshal Story 142.1: an entry is
-        # a `## Review Triage Log` heading or a verdict line under `## Review`, and a file whose `review` key names
-        # a review it does not record is refused too.
+        # Review Triage Log entry records a failed review (ERROR, exit before verify/land). Marshal Story 142.1:
+        # or the last verdict line of its review sections is `Verdict: FAIL`.
         "MRS-DISP-063",
         # Story 93.1: scribe recall failed on factory dispatch -- WARN, launch proceeds.
         "MRS-DISP-064",
@@ -1999,6 +1998,10 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-071",
         "MRS-DISP-072",
         "MRS-DISP-073",
+        # Marshal Story 142.1 (CAP-314): the land-only re-dispatch of a file whose `review` key names a level other
+        # than `none` and that holds no line `Verdict: PASS` or `Verdict: FAIL` in a review section -- ERROR, exit
+        # before verify/land, as MRS-DISP-063 does.
+        "MRS-DISP-074",
         # Story 28.2, the same layer on the OTHER engine: `marshal factory
         # spin` launches `bmad-loop run`, and bmad-loop -- not marshal --
         # launches the coding CLI, so marshal's harness-seam wrapper has no
