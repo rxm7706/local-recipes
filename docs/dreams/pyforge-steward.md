@@ -13278,6 +13278,8 @@ Story 173.2, which removes the ten bmad packages that only SelfExplainML holds, 
 
 The review of Story 173.1 found that the two version 12 files mason had edited, kept under `_bmad/skf/shared/scripts/`, were no longer neutral: Skill Forge 14 runs its own copies, so the edits had no effect, and the kept folder is what made Skill Forge's own migration from version 12 apply, so that BMAD's setup, update and repair each offered it, and a yes would have fetched a package from npm and moved both files. Asked "Drop mason's two edited version 12 Skill Forge files, which now keep a migration on offer?", the operator chose on 2026-12-24: "Drop them". Story 173.1 deletes them with their test. The row DW-steward-164-7 stays open for the one rule lost, which limited an amendment's `action` and which Skill Forge 14 does not enforce (the lead's reading of the review, not the operator's words).
 
+The row holds the tag `v14.2.0`, the newest version 14 tag when Story 173.1 laid it and a few hours old then; conda-forge's newest build of the package was 14.1.6. Told of both and of the tag's age, the operator wrote on 2026-12-24: "keep v14.2.0".
+
 Owner `spec-pyforge-steward` (Epic 173, Story 173.1; STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193, STEWRD-CAP-15).
 
 ## 2026-12-24 — The operator rules on what the reviews and the closure checks found
