@@ -1,6 +1,8 @@
 """`gen_yml_reference.py` reads the shape the recipe-format schema has today."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 # The recipe schema keeps its top-level keys in two branches: a single-output and a
@@ -40,3 +42,36 @@ def test_the_recipe_reference_names_the_default_the_schema_has_wrong(generator):
 
     assert "`overlinking_behavior`" in doc
     assert "`ignore`" in doc
+
+
+def _anchor(heading: str) -> str:
+    """The anchor GitHub gives a heading: lower case, spaces to hyphens, every other sign but `_` and `-` gone."""
+    kept = "".join(c for c in heading.lower() if c.isalnum() or c in "_- ")
+    return kept.replace(" ", "-")
+
+
+def test_every_link_of_the_page_leads_somewhere(generator):
+    """Upstream's descriptions link to its own site as `/docs/...`, which is no page here."""
+    schema = {
+        "properties": {
+            "$schema": {"type": "string"},
+            "build_platform": {
+                "type": "object",
+                "description": "See [the matrix](/docs/maintainer/knowledge_base/#build-matrices).",
+                "properties": {
+                    "linux_64": {"type": "string", "description": "See [output](/docs/maintainer/infrastructure#o)."}
+                },
+            },
+            "os version": {"type": "string"},
+        },
+    }
+
+    doc = generator.render_doc("conda-forge", schema)
+
+    anchors = {_anchor(heading) for heading in re.findall(r"(?m)^#+ (.+)$", doc)}
+    links = re.findall(r"\]\(#([^)]+)\)", doc)
+    assert len(links) == 3
+    assert [link for link in links if link not in anchors] == []
+    assert "](/" not in doc
+    assert "[the matrix](https://conda-forge.org/docs/maintainer/knowledge_base/#build-matrices)" in doc
+    assert "[output](https://conda-forge.org/docs/maintainer/infrastructure#o)" in doc

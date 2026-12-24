@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from unittest import mock
+
+import pytest
+import yaml
 
 
 COMPILED_RECIPE_YAML = """\
@@ -614,6 +618,59 @@ class TestVariantFiles:
         assert "-c" in mod._build_command(recipe, "linux-64", is_native=True)
         pinning.write_text("channel_sources:\n  - conda-forge\n", encoding="utf-8")
         assert "-c" not in mod._build_command(recipe, "linux-64", is_native=True)
+
+    @staticmethod
+    def _channel_sources(result) -> list[str]:
+        """`channel_sources` of the last variant file that sets it: the one in force."""
+        in_force: list[str] = []
+        for path in _variant_files(result["command"]):
+            in_force = (yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}).get(
+                "channel_sources", in_force
+            )
+        return in_force
+
+    @pytest.mark.parametrize(
+        ("own", "asked", "expected"),
+        [
+            (None, ("bioconda",), ["bioconda,conda-forge"]),
+            (None, ("file:///x/art", "bioconda"), ["file:///x/art,bioconda,conda-forge"]),
+            (None, ("conda-forge",), ["conda-forge"]),
+            (["conda-forge/label/rust_dev,conda-forge"], ("bioconda",),
+             ["bioconda,conda-forge/label/rust_dev,conda-forge"]),
+            (["conda-forge", "conda-forge/label/x, conda-forge"], ("bioconda",),
+             ["bioconda,conda-forge", "bioconda,conda-forge/label/x,conda-forge"]),
+        ],
+    )
+    def test_an_asked_for_channel_joins_the_channel_sources_in_force(
+        self, load_module, monkeypatch, tmp_path, own, asked, expected
+    ):
+        """`-c` is refused next to `channel_sources`, so the channel goes in a last variant file."""
+        mod, recipe, _, _ = self._setup(
+            load_module, monkeypatch, tmp_path, "channel_sources:\n  - conda-forge\n"
+        )
+        monkeypatch.setattr(mod.tempfile, "tempdir", str(tmp_path))
+        if own:
+            (recipe.parent / "conda_build_config.yaml").write_text(
+                yaml.safe_dump({"channel_sources": own}), encoding="utf-8"
+            )
+        result = mod.build_one_platform(recipe, "linux-64", channels=asked, dry_run=True)
+        assert "-c" not in result["command"]
+        assert self._channel_sources(result) == expected
+
+    def test_the_command_line_reaches_the_channel_file(self, load_module, monkeypatch, tmp_path, capsys):
+        mod, recipe, _, _ = self._setup(
+            load_module, monkeypatch, tmp_path, "channel_sources:\n  - conda-forge\n"
+        )
+        monkeypatch.setattr(mod.tempfile, "tempdir", str(tmp_path))
+        seen = []
+        for argv in ([], ["--channel", "bioconda"]):
+            monkeypatch.setattr(mod.sys, "argv", ["local_builder.py", str(recipe), "--dry-run", *argv])
+            with pytest.raises(SystemExit) as stop:
+                mod.main()
+            assert stop.value.code == 0
+            result = json.loads(capsys.readouterr().out)
+            seen.append((len(_variant_files(result["command"])), self._channel_sources(result)))
+        assert seen == [(2, ["conda-forge"]), (3, ["bioconda,conda-forge"])]
 
 
 class TestCrossBuildsOnAUnixHost:

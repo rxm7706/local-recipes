@@ -103,12 +103,50 @@ _REAL_ERRORS = {
 }
 
 
+# What rattler-build 0.81.0 printed on 2026-12-23 for an `if:` or `skip:` it could not use. A syntax
+# error stops the parse, so the parse pattern names it as well.
+_SELECTOR = "RATTLER_SELECTOR_SYNTAX_ERROR"
+_SELECTOR_ERRORS = {
+    "unknown name": (
+        [_SELECTOR],
+        "Error:   × Failed to render recipe with variants\n"
+        "  ╰─▶ Jinja template error: undefined variable in condition 'windoze'\n",
+    ),
+    "v0 form": (
+        [_SELECTOR],
+        "Error:   × Failed to render recipe with variants\n"
+        "  ╰─▶ Jinja template error: Failed to evaluate condition 'py<310': undefined\n"
+        "      value (in <expression>:1)\n",
+    ),
+    "if syntax": (
+        ["RATTLER_YAML_PARSE_ERROR", _SELECTOR],
+        "Error:   × Failed to parse recipe\n"
+        "  ╰─▶ Jinja template error: Failed to parse if: Failed to parse Jinja\n"
+        "      expression: syntax error: unexpected end of input, expected expression\n"
+        "      (in <expression>:1)\n",
+    ),
+    "skip syntax": (
+        ["RATTLER_YAML_PARSE_ERROR", _SELECTOR],
+        "Error:   × Failed to parse recipe\n"
+        "  ╰─▶ Jinja template error: invalid `skip` expression: Failed to parse Jinja\n"
+        "      expression: syntax error: unexpected input after expression (in\n      <expression>:1)\n",
+    ),
+}
+
+
 class TestRealRattlerBuildErrors:
     @pytest.mark.parametrize("case", _REAL_ERRORS)
     def test_the_error_is_classified(self, load_module, case):
         expected, log = _REAL_ERRORS[case]
         found = [m["error_class"] for m in load_module("failure_analyzer.py").analyze_log(log)]
         assert found == [expected]
+
+    @pytest.mark.parametrize("case", _SELECTOR_ERRORS)
+    def test_a_selector_error_is_classified(self, load_module, case):
+        expected, log = _SELECTOR_ERRORS[case]
+        found = load_module("failure_analyzer.py").analyze_log(log)
+        assert [m["error_class"] for m in found] == expected
+        assert "match(python" in found[-1]["suggestion"]["comment"]
 
     def test_the_symlink_error_is_found_when_a_long_name_wraps_the_line(self, load_module):
         log = (

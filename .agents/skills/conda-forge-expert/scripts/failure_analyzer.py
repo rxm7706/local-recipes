@@ -557,17 +557,18 @@ ERROR_LIBRARY: list[ErrorPattern] = [
         name="RATTLER_SELECTOR_SYNTAX_ERROR",
         category="RATTLER_SCHEMA",
         regex=re.compile(
-            r"error.*evaluating selector expression"
-            r"|unrecognized selector.*\[.*\]"
-            r"|SelectorConfig.*unknown variable",
+            r"undefined variable in\s+condition '.+'"
+            r"|Failed to evaluate condition '.+'"
+            r"|Failed to parse Jinja\s+expression",
             re.IGNORECASE,
         ),
-        diagnosis="A selector expression in recipe.yaml references an unknown variable or uses incorrect syntax.",
+        diagnosis="An if: or skip: expression in recipe.yaml names an unknown variable or has a syntax error.",
         suggestion={
             "action": "informational",
             "comment": (
                 "In recipe.yaml (v1), use 'if/then/else' or skip list syntax. "
                 "Comment-bracket selectors like '# [win]' are only valid in meta.yaml (v0). "
+                "'py<312' is a v0 form too: write match(python, \"<3.12\"). "
                 "Available context variables: linux, osx, win, unix, aarch64, x86_64."
             ),
         },

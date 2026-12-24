@@ -34,6 +34,7 @@ from __future__ import annotations
 import contextlib as _contextlib
 import netrc as _netrc_mod
 import os
+import ssl
 import sys
 import urllib.request
 from base64 import b64encode
@@ -44,6 +45,32 @@ from urllib.parse import quote as _url_quote, urlparse
 # ── SSL / truststore injection ───────────────────────────────────────────────
 
 _TRUSTSTORE_INJECTED = False
+_TRUSTED_CA_BUNDLE = ""
+
+
+def _trust_requests_ca_bundle() -> None:
+    """Make urllib trust the CAs of ``REQUESTS_CA_BUNDLE`` (a file or a folder), beside the ones it has.
+
+    ``requests`` reads that variable and OpenSSL reads ``SSL_CERT_FILE``; urllib reads neither
+    by itself, so the opener behind every ``urlopen`` of this process is given the bundle.
+    """
+    global _TRUSTED_CA_BUNDLE
+    bundle = os.environ.get("REQUESTS_CA_BUNDLE", "")
+    if not bundle or bundle == _TRUSTED_CA_BUNDLE:
+        return
+    context = ssl.create_default_context()
+    try:
+        if os.path.isdir(bundle):
+            context.load_verify_locations(capath=bundle)
+        else:
+            context.load_verify_locations(cafile=bundle)
+    except OSError as exc:  # no such file, or no certificate in it
+        _log(f"_http: cannot load $REQUESTS_CA_BUNDLE={bundle} ({exc}) — continuing without it")
+        return
+    urllib.request.install_opener(
+        urllib.request.build_opener(urllib.request.HTTPSHandler(context=context))
+    )
+    _TRUSTED_CA_BUNDLE = bundle
 
 
 def inject_ssl_truststore() -> bool:
@@ -51,8 +78,8 @@ def inject_ssl_truststore() -> bool:
     Inject the system OS trust store into Python's ssl module.
 
     Priority:
-      1. REQUESTS_CA_BUNDLE / SSL_CERT_FILE — already handled by urllib automatically
-         if set, so only need to notify.
+      1. REQUESTS_CA_BUNDLE / SSL_CERT_FILE — an explicit CA bundle. OpenSSL reads
+         SSL_CERT_FILE itself; _trust_requests_ca_bundle() adds the other one.
       2. truststore.inject_into_ssl() — hooks system trust into ssl.create_default_context()
       3. No-op if truststore is not installed.
 
@@ -63,8 +90,7 @@ def inject_ssl_truststore() -> bool:
     if _TRUSTSTORE_INJECTED:
         return True
 
-    # Explicit CA bundle env vars — urllib/ssl picks these up automatically;
-    # just log so users know it's active.
+    # Log the explicit CA bundle env vars so users know they are active.
     for var in ("REQUESTS_CA_BUNDLE", "SSL_CERT_FILE"):
         if os.environ.get(var):
             _log(f"_http: using CA bundle from ${var}={os.environ[var]}")
@@ -74,16 +100,15 @@ def inject_ssl_truststore() -> bool:
         truststore.inject_into_ssl()
         _TRUSTSTORE_INJECTED = True
         _log("_http: truststore injected system SSL trust anchors")
-        return True
     except ImportError:
         _log(
             "_http: truststore not available — using default certifi bundle "
             "(set REQUESTS_CA_BUNDLE for enterprise CA, or: pip install truststore)"
         )
-        return False
     except Exception as exc:
         _log(f"_http: truststore injection failed ({exc}) — continuing without it")
-        return False
+    _trust_requests_ca_bundle()  # after the injection, so the bundle joins the OS trust anchors
+    return _TRUSTSTORE_INJECTED
 
 
 # ── Atomic file writes ──────────────────────────────────────────────────────

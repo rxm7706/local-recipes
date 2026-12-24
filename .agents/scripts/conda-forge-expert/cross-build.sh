@@ -18,7 +18,8 @@
 #   1. Loads the right .ci_support/<config>.yaml + conda-forge-pinning
 #      overlay so target-platform variant resolution mirrors upstream CI.
 #   2. Sets CONDA_OVERRIDE_OSX / CONDA_OVERRIDE_GLIBC so the host
-#      virtual-package solve succeeds on a cross host.
+#      virtual-package solve succeeds on a cross host. The value is the
+#      c_stdlib_version of that .ci_support file.
 #   3. For osx-arm64 / osx-64 cross builds: injects `cctools_<arch>` +
 #      `ld64_<arch>` into requirements.build (provides the cross
 #      install_name_tool) and appends a shim to build.sh that symlinks
@@ -69,32 +70,27 @@ NEEDS_MACH_O_SHIM=0
 NEEDS_BUILD_SH=0
 CROSS_TOOLS_ARCH=""
 CONDA_OVERRIDE_KEY=""
-CONDA_OVERRIDE_DEFAULT=""
 
 case "${TARGET_PLATFORM}" in
   osx-arm64)
     CONFIG=osxarm64
     CONDA_OVERRIDE_KEY=OSX
-    CONDA_OVERRIDE_DEFAULT=11.0
     CROSS_TOOLS_ARCH=osx-arm64
     NEEDS_MACH_O_SHIM=1
     ;;
   osx-64)
     CONFIG=osx64
     CONDA_OVERRIDE_KEY=OSX
-    CONDA_OVERRIDE_DEFAULT=10.13
     CROSS_TOOLS_ARCH=osx-64
     NEEDS_MACH_O_SHIM=1
     ;;
   linux-aarch64)
     CONFIG=linux_aarch64
     CONDA_OVERRIDE_KEY=GLIBC
-    CONDA_OVERRIDE_DEFAULT=2.17
     ;;
   linux-64)
     CONFIG=linux64
     CONDA_OVERRIDE_KEY=GLIBC
-    CONDA_OVERRIDE_DEFAULT=2.17
     ;;
   win-64)
     CONFIG=win64
@@ -215,12 +211,19 @@ if [[ -n "${CONDA_OVERRIDE_KEY}" ]]; then
   EXISTING_VAR="CONDA_OVERRIDE_${CONDA_OVERRIDE_KEY}"
   # Indirect expansion: keep existing override if user set one
   CURRENT="${!EXISTING_VAR:-}"
-  if [[ -z "${CURRENT}" ]]; then
-    export "${EXISTING_VAR}=${CONDA_OVERRIDE_DEFAULT}"
-    echo "→ ${EXISTING_VAR}=${CONDA_OVERRIDE_DEFAULT} (cross-host override)" >&2
-  else
+  # The first list item of the platform file's c_stdlib_version, with its quotes and comment off
+  STDLIB_VERSION="$(awk '
+    found { sub(/#.*/, ""); gsub(/[^0-9.]/, ""); print; exit }
+    /^c_stdlib_version:/ { found = 1 }
+  ' "${VARIANT_PLATFORM}")"
+  if [[ -n "${CURRENT}" ]]; then
     export "${EXISTING_VAR}=${CURRENT}"
     echo "→ ${EXISTING_VAR}=${CURRENT} (inherited from environment)" >&2
+  elif [[ -n "${STDLIB_VERSION}" ]]; then
+    export "${EXISTING_VAR}=${STDLIB_VERSION}"
+    echo "→ ${EXISTING_VAR}=${STDLIB_VERSION} (c_stdlib_version of ${VARIANT_PLATFORM})" >&2
+  else
+    echo "WARN: no c_stdlib_version in ${VARIANT_PLATFORM}; ${EXISTING_VAR} is not set" >&2
   fi
 fi
 

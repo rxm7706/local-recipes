@@ -16,8 +16,8 @@ import pytest
 from test_templates_and_examples_render import PLATFORMS, REPO_ROOT, _pinning, _rattler_build
 
 
-def _render(folder: Path, platform: str) -> list[dict]:
-    """The rendered recipes, with the variant files `native-build.sh` passes, in its order."""
+def _outputs(folder: Path, platform: str) -> list[dict]:
+    """What a render-only run prints, with the variant files `native-build.sh` passes, in its order."""
     variant_files = [REPO_ROOT / ".ci_support" / f"{PLATFORMS[platform]}.yaml", _pinning()]
     own = folder / "conda_build_config.yaml"
     if own.is_file():
@@ -34,7 +34,11 @@ def _render(folder: Path, platform: str) -> list[dict]:
         capture_output=True, text=True, timeout=120, check=False,
     )
     assert result.returncode == 0, result.stderr[-2000:]
-    return [output["recipe"] for output in json.loads(result.stdout)]
+    return json.loads(result.stdout)
+
+
+def _render(folder: Path, platform: str) -> list[dict]:
+    return [output["recipe"] for output in _outputs(folder, platform)]
 
 
 @pytest.mark.integration
@@ -56,6 +60,27 @@ def test_the_local_builder_command_renders_python_min(load_module, monkeypatch, 
         capture_output=True, text=True, timeout=120, check=False,
     )
     assert result.returncode == 0, result.stderr[-2000:]
+
+
+@pytest.mark.integration
+def test_the_local_builder_hands_an_extra_channel_to_rattler_build(load_module, monkeypatch, tmp_path):
+    builder = load_module("local_builder.py")
+    monkeypatch.setattr(builder, "get_pinning_config", _pinning)
+    recipe = tmp_path / "recipe.yaml"
+    recipe.write_text("package:\n  name: demo\n  version: 1.0.0\n"
+                      "requirements:\n  build:\n    - ${{ compiler('c') }}\n", encoding="utf-8")
+    cmd = builder._build_command(
+        recipe, "linux-64", is_native=True, channels=("bioconda",), output_dir=tmp_path / "out"
+    )
+    result = subprocess.run(
+        [_rattler_build(), cmd[1], "--render-only", *cmd[2:]],
+        capture_output=True, text=True, timeout=120, check=False,
+    )
+    assert result.returncode == 0, result.stderr[-2000:]
+    (output,) = json.loads(result.stdout)
+    assert [url.rsplit("/", 1)[1] for url in output["build_configuration"]["channels"]] == [
+        "bioconda", "conda-forge",
+    ]
 
 
 def _info(rg, **kw):
@@ -80,6 +105,30 @@ def test_an_abi3_recipe_builds_once_per_platform(load_module, tmp_path, platform
     assert len(rendered) == 1
     assert f"python {floor}.*" in rendered[0]["requirements"]["host"]
     assert f"python >={floor}" in rendered[0]["requirements"]["run"]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_a_maturin_recipe_without_abi3_skips_the_pythons_upstream_does_not_support(
+    load_module, tmp_path, platform
+):
+    rg = load_module("recipe-generator.py")
+    major, minor = rg._CONDA_FORGE_PYTHON_FLOOR.split(".")
+    above = f"{major}.{int(minor) + 1}"
+
+    def pythons(requires: str) -> list[str]:
+        folder = tmp_path / requires.strip(">=")
+        rg.generate_recipe_yaml(
+            _info(rg, build_backend="maturin", python_requires=requires), folder
+        )
+        return [
+            output["build_configuration"]["variant"]["python"].split(".*")[0]
+            for output in _outputs(folder, platform)
+        ]
+
+    matrix = pythons(f">={rg._CONDA_FORGE_PYTHON_FLOOR}")
+    assert matrix[:2] == [rg._CONDA_FORGE_PYTHON_FLOOR, above]
+    assert pythons(f">={above}") == matrix[1:]
 
 
 @pytest.mark.integration

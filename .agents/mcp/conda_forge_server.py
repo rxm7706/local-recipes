@@ -319,18 +319,20 @@ def _strip_belt_and_suspenders_host(recipe_path: Path) -> bool:
 
 
 _RUN_PYTHON_LOW_FLOOR_RE = re.compile(
-    r"^(?P<indent>[ \t]+)-[ \t]+python[ \t]+>=3\.(?P<minor>[0-9])(?:[ \t]*,[ \t]*<4(?:\.0)?)?[ \t]*$",
+    r"^(?P<indent>[ \t]+)-[ \t]+python[ \t]+>=3\.(?P<minor>[0-9]+)(?:[ \t]*,[ \t]*<4(?:\.0)?)?[ \t]*$",
     re.MULTILINE,
 )
 
 
 def _clamp_run_python_floor(recipe_path: Path) -> bool:
-    """Item 6 — clamp ``- python >=3.X`` (X<10) in run to ``>=${{ python_min }}``
-    (or literal ``>=3.10`` when python_min is not declared in context).
+    """Item 6 — clamp a ``- python >=3.X`` below the conda-forge floor in run to
+    ``>=${{ python_min }}`` (or to the floor itself when python_min is not
+    declared in context).
 
-    Conda-forge floor is 3.10; emitting ``>=3.9`` invites the solver to consider
-    Python versions the build matrix no longer ships. Grayskull echoes upstream's
-    ``python_requires`` verbatim; this clamps it.
+    The floor is read from the pinning (``_read_conda_forge_python_floor``): a
+    bound below it invites the solver to consider Python versions the build matrix
+    no longer ships. Grayskull echoes upstream's ``python_requires`` verbatim;
+    this clamps it.
 
     Returns True if any line was rewritten.
     """
@@ -340,11 +342,12 @@ def _clamp_run_python_floor(recipe_path: Path) -> bool:
         return False
 
     has_python_min_ctx = bool(re.search(r"^context:\s*\n(?:[ \t]+[^\n]*\n)*?[ \t]+python_min:", text, re.MULTILINE))
-    replacement = "${{ python_min }}" if has_python_min_ctx else "3.10"
+    floor = _read_conda_forge_python_floor()
+    floor_minor = int(floor.split(".")[1])
+    replacement = "${{ python_min }}" if has_python_min_ctx else floor
 
     def _sub(m: re.Match[str]) -> str:
-        minor = int(m.group("minor"))
-        if minor >= 10:
+        if int(m.group("minor")) >= floor_minor:
             return m.group(0)  # already at/above floor
         return f'{m.group("indent")}- python >={replacement}'
 
@@ -461,9 +464,9 @@ def _read_conda_forge_python_floor() -> str:
     what local rattler-build resolves at build time, so
     the post-processors stay consistent with the build matrix.
 
-    Falls back to the literal default (``3.10`` as of 2026-06-11) if the file
-    is missing or unparseable — never blocks the generator path. The floor
-    moves over time; the fallback is a snapshot, not a contract.
+    Falls back to ``_DEFAULT_CONDA_FORGE_PYTHON_FLOOR`` if the file is missing
+    or unparseable — never blocks the generator path. The floor moves over
+    time; the fallback is a snapshot, not a contract.
     """
     pinning = _pinning_config_path()
     try:
@@ -736,8 +739,8 @@ def generate_recipe_from_pypi(package_name: str, version: str | None = None) -> 
     - Belt-and-suspenders ``wheel`` + ``setuptools`` are stripped from host
       when a PEP-517 backend (poetry-core / hatchling / flit-core / ...) is
       declared. G8 / item 5.
-    - Run ``python >=3.X`` lower bounds below 3.10 are clamped to the
-      conda-forge floor. Item 6.
+    - Run ``python >=3.X`` lower bounds below the conda-forge floor (read from
+      the pinning) are clamped to it. Item 6.
     - Trailing ``(V1.0)``-style version tags on ``about.summary`` are stripped
       and grayskull's stray ``# readme`` comment artifacts are removed. Item 8.
     - ``about.repository`` is fetched from PyPI's project_urls when grayskull

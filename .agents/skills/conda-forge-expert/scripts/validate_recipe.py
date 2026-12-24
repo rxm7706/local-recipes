@@ -89,6 +89,14 @@ def conda_smithy_spec() -> str | None:
     return value if isinstance(value, str) and value else None
 
 
+# pypi.io and pypi.org/packages/ only redirect to the host the files are on.
+_LEGACY_PYPI_SOURCE = re.compile(r"https?://pypi\.(?:io|org)/packages/")
+PYPI_SOURCE_HOST_RULE = (
+    "a PyPI source URL is https://files.pythonhosted.org/packages/source/<letter>/<name>/<file>, "
+    "not pypi.io or pypi.org/packages"
+)
+
+
 def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     """
     Run an external schema linter on the recipe.
@@ -271,8 +279,8 @@ def validate_recipe_yaml(path: Path) -> ValidationResult:
     for i, src in enumerate(flatten_sources(content.get("source"))):
         if "url" in src:
             url = src.get("url", "")
-            if "pypi.io" in url:
-                warnings.append(f"Source {i}: Prefer pypi.org over pypi.io (pypi.io redirects but pypi.org is canonical)")
+            if _LEGACY_PYPI_SOURCE.search(str(url)):
+                warnings.append(f"Source {i}: {PYPI_SOURCE_HOST_RULE}")
             if "sha1" in src:
                 errors.append(f"Source {i}: sha1 is not a recipe.yaml key (rattler-build refuses it); use sha256")
             if "sha256" not in src and "md5" not in src:
@@ -427,9 +435,11 @@ def validate_meta_yaml(path: Path) -> ValidationResult:
     if "license_file" not in content:
         errors.append("Missing license_file")
 
-    # Check for deprecated pypi.io
+    # Check for an older route to a PyPI sdist
     if "pypi.io" in content:
-        errors.append("Use pypi.org instead of deprecated pypi.io")
+        errors.append(PYPI_SOURCE_HOST_RULE)
+    elif _LEGACY_PYPI_SOURCE.search(content):
+        warnings.append(PYPI_SOURCE_HOST_RULE)
 
     # Check for git_url usage
     if "git_url" in content and "git_tag" in content:

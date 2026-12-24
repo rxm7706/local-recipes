@@ -141,7 +141,7 @@ class PackageInfo:
     sha256: str = ""
     dependencies: list[str] = field(default_factory=list)
     entry_points: list[str] = field(default_factory=list)
-    python_requires: str = ">=3.10"
+    python_requires: str = ""
     author: str = ""
     build_backend: str = "setuptools" # Default to setuptools
     # v8.9.0 additions — populated from sdist inspection when available.
@@ -1211,7 +1211,7 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
             sdist_path = _ensure_sdist_cached(concrete_source_url, info["name"], version)
 
     if not source_url:
-        # Wheel-only fallback: synthesise a pypi.org wheel URL from the
+        # Wheel-only fallback: synthesise the predictable wheel URL from the
         # first wheel in the release. The Python-tag segment (`py3`,
         # `py2.py3`, `cp310`, …) is extracted from the wheel filename per
         # PEP 425; it is upstream-specific, so a comment in the recipe
@@ -1224,7 +1224,9 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
                 parts = stem.split("-")
                 if len(parts) >= 5:
                     py_tag = parts[-3]
-                    source_url = f"https://pypi.org/packages/{py_tag}/{first_letter}/{pkg_name}/{filename}"
+                    source_url = (
+                        f"https://files.pythonhosted.org/packages/{py_tag}/{first_letter}/{pkg_name}/{filename}"
+                    )
                     sha256 = release["digests"]["sha256"]
                     break
 
@@ -1271,7 +1273,7 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
                 build_backend = "maturin"
 
     # Parse python_requires
-    python_requires = info.get("requires_python", ">=3.10") or ">=3.10"
+    python_requires = info.get("requires_python") or ""
 
     # Entry points from sdist's [project.scripts] (G4 / Wave D S18).
     entry_points = _extract_entry_points_from_sdist(sdist_path) if sdist_path else []
@@ -1565,10 +1567,13 @@ def _generate_maturin_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
     - No Windows CARGO_HOME block (0/25 CLI Rust adoption + 1/27 PyO3
       adoption with package-specific cause; not canonical).
     - Without abi3, no CFEP-25 dual-version test matrix (1/27 PyO3 adoption;
-      the build matrix already exercises each Python version).
+      the build matrix already exercises each Python version) and no
+      ``python_min``: a skip leaves out the Pythons upstream does not support
+      (reference/python-min-policy.md).
     """
     python_min = info.python_min or _resolve_python_min(info.python_requires)
-    context_python_min_line = f'  python_min: "{python_min}"\n' if python_min != _CONDA_FORGE_PYTHON_FLOOR else ""
+    above_floor = python_min != _CONDA_FORGE_PYTHON_FLOOR
+    context_python_min_line = f'  python_min: "{python_min}"\n' if above_floor and info.has_abi3 else ""
 
     # Source URL: sdist filename may use underscore-form even when PyPI name uses hyphens.
     # Prefer the actual filename from info.source_url; otherwise synthesise a
@@ -1584,7 +1589,7 @@ def _generate_maturin_recipe_yaml(info: PackageInfo, output_dir: Path) -> Path:
     # version_independent block: gated on Cargo.toml abi3 feature (v8.9.0 G3.c).
     # Includes the trailing blank line that separates the `build:` section
     # from `requirements:` in the assembled f-string when this block is emitted.
-    skip_line = ""
+    skip_line = f'  skip: match(python, "<{python_min}")\n' if above_floor else ""
     version_independent_block = "\n"
     host_python = "    - python\n"
     run_python = "python"
@@ -1701,7 +1706,7 @@ extra:
     recipe_path = output_dir / "recipe.yaml"
     recipe_path.write_text(recipe)
 
-    if info.has_abi3 and python_min != _CONDA_FORGE_PYTHON_FLOOR:
+    if info.has_abi3 and above_floor:
         # The raised floor goes in the variant file too (abi3-matrix-collapse.md, Variant B).
         (output_dir / "conda_build_config.yaml").write_text(
             f'python_min:\n  - "{python_min}"\n', encoding="utf-8"

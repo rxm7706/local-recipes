@@ -296,3 +296,36 @@ class TestExternalLintOfADualFormatFolder:
         monkeypatch.setattr(mod.subprocess, "run", fake_run)
         mod.run_external_lint(folder / "recipe.yaml")
         assert seen == [str(folder)]
+
+
+class TestPypiSourceHost:
+    """The source host is files.pythonhosted.org; pypi.io and pypi.org/packages are older routes to it."""
+
+    HOST = "https://files.pythonhosted.org/packages/source/"
+
+    @staticmethod
+    def _findings(load_module, monkeypatch, tmp_path, name, text):
+        mod = load_module("validate_recipe.py")
+        monkeypatch.setattr(mod, "run_external_lint", lambda path: ([], [], False))
+        recipe = tmp_path / name
+        recipe.write_text(text, encoding="utf-8")
+        validate = mod.validate_meta_yaml if name == "meta.yaml" else mod.validate_recipe_yaml
+        result = validate(recipe)
+        return [line for line in result.errors + result.warnings if "pypi" in line.lower()]
+
+    @pytest.mark.parametrize("name", ["recipe.yaml", "meta.yaml"])
+    @pytest.mark.parametrize("old", ["https://pypi.io/packages/source/", "https://pypi.org/packages/source/"])
+    def test_an_older_host_is_sent_to_the_source_host(self, load_module, monkeypatch, tmp_path, name, old):
+        text = f"source:\n  url: {old}d/demo/demo-1.0.tar.gz\n  sha256: {'0' * 64}\n"
+        (finding,) = self._findings(load_module, monkeypatch, tmp_path, name, text)
+        assert self.HOST in finding
+        assert "pypi.org is canonical" not in finding
+        assert "Use pypi.org" not in finding
+
+    @pytest.mark.parametrize("name", ["recipe.yaml", "meta.yaml"])
+    def test_the_source_host_and_a_project_page_are_not_flagged(self, load_module, monkeypatch, tmp_path, name):
+        text = (
+            f"source:\n  url: {self.HOST}d/demo/demo-1.0.tar.gz\n  sha256: {'0' * 64}\n"
+            "about:\n  homepage: https://pypi.org/project/demo\n"
+        )
+        assert self._findings(load_module, monkeypatch, tmp_path, name, text) == []

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -101,7 +102,8 @@ def repr_default(v: Any) -> str:
 
 
 def slugify(name: str) -> str:
-    return name.lower().replace(" ", "-").replace("_", "-").replace(".", "")
+    """The anchor GitHub gives a heading: it keeps the underscore and drops ``$`` and ``.``."""
+    return re.sub(r"[^\w\- ]", "", name.lower()).replace(" ", "-")
 
 
 def describe_type(schema: dict, root: dict, *, depth: int = 0) -> str:
@@ -181,6 +183,8 @@ def collect_nested_properties(body: dict, root: dict, *, depth: int = 0) -> dict
 def clean_desc(text: str | None) -> str:
     if not text:
         return ""
+    # Upstream writes its descriptions for its own site.
+    text = text.replace("](/docs/", "](https://conda-forge.org/docs/")
     return " ".join(text.split()).replace("|", "\\|")
 
 

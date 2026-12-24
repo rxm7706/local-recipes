@@ -25,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import os
 import platform
@@ -32,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -84,6 +86,10 @@ _HOST_TO_NATIVE = {
     ("Darwin", "arm64"): "osx-arm64",
     ("Windows", "AMD64"): "win-64",
 }
+
+
+#: What a build resolves against when neither a variant file nor the caller names a channel.
+DEFAULT_CHANNELS = ("conda-forge",)
 
 
 def detect_native_platform() -> str:
@@ -287,6 +293,28 @@ def _variant_has_channel_sources(variant_path: Path) -> bool:
     return "channel_sources" in text
 
 
+def _channel_variant_file(channels: tuple[str, ...], variant_files: list[Path]) -> Path:
+    """A variant file that puts ``channels`` in front of the ``channel_sources`` in force.
+
+    A later variant file wins, so the last one that sets the key is the one in force.
+    Each entry of its list is a build of its own and stays one: rattler-build reads
+    the channels of one build from one comma-separated entry.
+    """
+    assert yaml is not None
+    entries: list[str] = []
+    for path in variant_files:
+        config = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        entries = config.get("channel_sources") or entries
+    joined = [
+        ",".join(dict.fromkeys([*channels, *(name.strip() for name in entry.split(","))]))
+        for entry in entries or DEFAULT_CHANNELS
+    ]
+    handle, name = tempfile.mkstemp(prefix="cfe-channel-sources-", suffix=".yaml")
+    with open(handle, "w", encoding="utf-8") as stream:
+        yaml.safe_dump({"channel_sources": joined}, stream)
+    return Path(name)
+
+
 def _resolve_variant_config(
     target_platform: str, repo_root: Path | None = None,
 ) -> Path | None:
@@ -309,9 +337,10 @@ def _build_command(
     target_platform: str,
     *,
     is_native: bool,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     variant_config: Path | None = None,
+    keep_channel_file: bool = False,
 ) -> list[str]:
     """Construct the rattler-build invocation for this platform.
 
@@ -324,6 +353,9 @@ def _build_command(
     per-platform one (the ``stdlib('c')`` / ``compiler('c')`` macros need
     it), the conda-forge pinning (``python_min`` and the compiler versions)
     and the recipe's own ``conda_build_config.yaml``.
+    ``channels`` are the ones the caller asked for. Where a variant file sets
+    ``channel_sources`` they go in one more variant file, passed last; it is
+    removed when this process ends unless ``keep_channel_file`` is set.
     """
     cmd = [
         "rattler-build", "build",
@@ -348,11 +380,16 @@ def _build_command(
     # When a variant file provides ``channel_sources:`` (the project's
     # ``.ci_support/*.yaml`` files and the pinning all do), passing ``-c``
     # again would duplicate channel input and rattler-build refuses with
-    # ``channel_sources and channels cannot both be set``. Skip the
-    # ``-c`` flags in that case.
+    # ``channel_sources and channels cannot both be set``. The caller's
+    # channels join ``channel_sources`` in that case.
     if not any(_variant_has_channel_sources(path) for path in variant_files):
-        for ch in channels:
+        for ch in channels or DEFAULT_CHANNELS:
             cmd += ["-c", ch]
+    elif channels:
+        channel_file = _channel_variant_file(channels, variant_files)
+        if not keep_channel_file:
+            atexit.register(channel_file.unlink, missing_ok=True)
+        variant_files.append(channel_file)
 
     cmd += ["--target-platform", target_platform]
     for path in variant_files:
@@ -401,7 +438,7 @@ def build_one_platform(
     recipe_path: Path,
     target_platform: str,
     *,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     dry_run: bool = False,
     timeout: int = 3600,
@@ -416,6 +453,7 @@ def build_one_platform(
     cmd = _build_command(
         recipe_path, target_platform,
         is_native=is_native, channels=channels, output_dir=output_dir,
+        keep_channel_file=dry_run,  # the printed command has to run
     )
 
     if (
@@ -529,7 +567,7 @@ def build_all_platforms(
     recipe_path: Path,
     *,
     platforms: tuple[str, ...] = ALL_PLATFORMS,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     dry_run: bool = False,
     timeout: int = 3600,
@@ -653,7 +691,8 @@ def main() -> None:
     )
     parser.add_argument(
         "--channel", "-c", action="append", default=None,
-        help="Conda channel (default: conda-forge). Pass multiple times to add.",
+        help="Extra conda channel, searched before the ones the variant files set "
+             "(channel_sources; conda-forge by default). Pass multiple times to add.",
     )
     parser.add_argument(
         "--output-dir", "-o", type=Path, default=None,
@@ -719,7 +758,7 @@ def main() -> None:
         print(json.dumps({"success": False, "error": str(exc)}, indent=2))
         sys.exit(1)
 
-    channels = tuple(args.channel) if args.channel else ("conda-forge",)
+    channels = tuple(args.channel or ())
 
     if args.all_platforms:
         result = build_all_platforms(

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from unittest import mock
 
 import pytest
 
@@ -1042,6 +1043,36 @@ class TestMaturinAbi3Collapse:
         assert "python" not in recipe["build"]
         assert "python" in recipe["requirements"]["host"]
         assert recipe["requirements"]["run"] == ["python", "click"]
+
+    def test_without_abi3_a_raised_floor_is_a_skip(self, rg, tmp_path):
+        """A compiled recipe has no `python_min`; it leaves out the Pythons upstream does not support."""
+        major, minor = rg._CONDA_FORGE_PYTHON_FLOOR.split(".")
+        above = f"{major}.{int(minor) + 1}"
+        recipe = self._generate(rg, tmp_path, python_requires=f">={above}")
+        assert recipe["build"]["skip"] == f'match(python, "<{above}")'
+        assert "python_min" not in recipe["context"]
+        assert not (tmp_path / "conda_build_config.yaml").exists()
+
+    def test_a_package_that_names_no_python_gets_the_floor(self, load_module, monkeypatch, tmp_path):
+        """No `requires_python` upstream means the floor of the pinning, not a number written here."""
+        rg = load_module("recipe-generator.py")
+        monkeypatch.setattr(rg, "_CONDA_FORGE_PYTHON_FLOOR", "3.8")
+        recipe = self._generate(rg, tmp_path)
+        assert "skip" not in recipe["build"]
+        assert "python_min" not in recipe["context"]
+
+
+def test_a_wheel_only_package_gets_the_predictable_wheel_url(load_module, monkeypatch):
+    rg = load_module("recipe-generator.py")
+    wheel = "runcell-0.1.15-py3-none-any.whl"
+    data = {
+        "info": {"name": "runcell", "version": "0.1.15"},
+        "urls": [{"packagetype": "bdist_wheel", "filename": wheel, "digests": {"sha256": "0" * 64}}],
+    }
+    answer = mock.Mock(status_code=200, json=lambda: data)
+    monkeypatch.setattr(rg.requests, "get", lambda *args, **kwargs: answer)
+    info = rg.fetch_pypi_info("runcell", "0.1.15")
+    assert info.source_url == f"https://files.pythonhosted.org/packages/py3/r/runcell/{wheel}"
 
 
 class TestCranAndCpanOptions:
