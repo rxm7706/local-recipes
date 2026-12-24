@@ -106,18 +106,97 @@ None of the last three gaps is fixed here.
 
 ## Verification & AC Proof
 
-The rows were run on branch `w46-guild` after the integration branch was merged in.
+The commands in this table were run on branch `w46-guild` after the integration branch was merged in.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | A test fails on a path, skill or script the standard names that does not exist, and passes after | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py:115` | `pixi run --frozen -e pyforge-doctor python -m pytest <module> -q -p no:randomly`, with the page as at `d0845972` and then as on this branch | Base page: exit 1, `3 failed`; 26 names resolve to nothing, among them `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`. Branch page: exit 0, `3 passed` |
 | The drawing matches `_bmad-output/program-pyforge/` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:70` to `:98` | `test_the_drawn_planning_tree_is_the_tree_the_repository_holds`, at `test_live_sources_one_chain_standard.py:126` | Exit 0 on the branch page: each drawn line matches at least one path, and the twelve kinds of file the test lists are drawn |
 | The page names no `bmad-spec`, `scripts/bmad-switch` or `_bmad/custom/bmad-prd.toml` | the same page | `grep -c -E "bmad-spec\|bmad-switch\|bmad-prd"` on the page | `0`, exit 1 (the base page: `6`) |
-| The deferred-work row for the topic-word families exists | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5067` | `grep -n "^### DW-doctor-89-3:"` on the ledger; `pixi run --frozen -e pyforge-guild deferred-work-check` | @@ROW4@@ |
-| `detectors-ci` shows no new finding for the page | the same page | `pixi run --frozen -e pyforge-guild detectors-ci`; `python -m pyforge.doctor.sources docs-currency --json` | @@ROW5@@ |
+| The deferred-work row for the topic-word families exists | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5067` | `grep -n "^### DW-doctor-89-3:"` on the ledger; `pixi run --frozen -e pyforge-guild deferred-work-check` | Line 5067; `deferred-work-check` exit 0, `every Tier-3 deferral has a tracked twin` |
+| `detectors-ci` shows no new finding for the page | the same page | `pixi run --frozen -e pyforge-guild detectors-ci`; `python -m pyforge.doctor.sources docs-currency --json` | At `5168ab74`: no `docs-currency` finding has the standard as its page, and the `detectors-ci` output does not name `CHAIN-STANDARD`. `detectors-ci` exits 1 for other findings (Checks). The standard is a stale source of four pages, listed under Checks, so this ask is met for the page and not for the pages that cite it |
 
 ## Checks
 
-@@CHECKS@@
+### After the re-home
+
+`5168ab74` is the commit that moved this file, added the four rows and renamed the row on the page. Red first.
+
+| Check | Tree | Exit | What it printed |
+| --- | --- | --- | --- |
+| `detectors-ci` | `5168ab74` | 1 | 59 detectors selected. `spec-surface` (one `drift` line for mason, five for warden), `docs-currency` (39 red findings) and `ticket-trace` have findings; `platform-policy-suite` measured nothing |
+| `python -m pyforge.doctor.sources ticket-trace` | `5168ab74` | 2 | `ticket-trace-plan-missing-id: fail` for steward, `first 173.1 STEWRD-CAP-15`; and a warning that warden's trace timed out waiting for the ticket store (inside `detectors-ci` warden read `ok`) |
+| `pyforge-doctor-live-test`, three runs, the third with `PYTEST_XDIST_AUTO_NUM_WORKERS=4` | `5168ab74` | 1 | in each, 1 failed and 1664 passed: `test_live_sources_ticket_trace.py`, `timed out waiting for ticket store` |
+| `pyforge-doctor-live-test`, a fourth run, four workers | `5168ab74` | 1 | 1665 passed; then `test_check_speed_budget.py`, 1 failed and 3 passed: median 6.19 s of CPU against 5.0 s |
+| `pyforge-doctor-live-test`, four workers | `68ce93b0`, before the re-home | 1 | 1 failed, 1664 passed: `test_live_sources_board.py`, `ledger-key-without-story: pyforge-guild: a plan no entry names`, citing this file at its old path |
+| `test_check_speed_budget.py` alone | `5168ab74` | 0 | 4 passed |
+| `test_live_sources_ticket_trace.py` alone | `5168ab74` | 0 | 1 passed |
+| `test_live_sources_one_chain_standard.py` | `5168ab74` | 0 | 3 passed |
+| steward `test_station_tests_trigger_map.py` and `test_guild_covers_name_enforcing_work.py` | `5168ab74` | 0 | 79 passed |
+| `deferred-work-check` | `5168ab74` | 0 | `every Tier-3 deferral has a tracked twin` |
+| `lint-types` | `5168ab74` | 0 | the ruff, ruff-format and mypy lines read `ok`; `[target-version] ok`; `[precommit-config] ok` |
+
+The machine was loaded while these ran: on 16 CPUs `uptime` read a one-minute load average near 30 to 41 around the
+first three live runs and near 23 to 25 around the fourth. The ticket-store test passed in the fourth run and alone, and
+the speed budget test passed alone.
+
+The `ticket-trace` finding is not from this file: the steward Story 173.1 result file in this tree does not name
+`STEWRD-CAP-15`, which `d020649c` added to that entry's `covers`, and
+`git diff --quiet 68ce93b0 5168ab74 -- _bmad-output/program-pyforge/tickets/initiative-pyforge-steward` exits 0. That file
+was not edited here.
+
+`docs-currency` pages that name a source this Story changed, or derive from one, read from
+`python -m pyforge.doctor.sources docs-currency --json` at `5168ab74`:
+
+- `docs/how-to/one-chain-station-ops.md`: the standard is its one stale source.
+- `docs/how-to/run-and-understand-detectors.md`: the standard and one other source.
+- `docs/explanation/one-chain-lock-and-mop.md` and `docs/explanation/the-tier-model-and-data-flow.md`: the standard and
+  two other sources each.
+- `docs/reference/roadmap.md`: stale against its generator. The page says 88 open doctor entries and
+  `scripts/docs_roadmap.py --emit` says 92; the four rows of this Story are four of them.
+
+Not run: `spec_surface_check.py` by itself, the roadmap regeneration, the full `pr-preflight` and `pyforge-doctor-test`.
+
+### The build's own record, made before the re-home
+
+These rows and the notes under them are the build's; the commands were not run again at those commits. "First commits"
+means the two commits that were recommitted with new messages before the build's hand-back.
+
+| Check | Commit | Exit | What it printed |
+| --- | --- | --- | --- |
+| `pyforge-doctor-live-test` | `072e9307` | 1 | 1 failed, 1657 passed: the ticket-store lock again |
+| `pyforge-doctor-live-test`, one of three runs in a row | `072e9307` | 1 | 1658 passed; then the speed budget test failed, median 5.34 s of CPU |
+| `detectors-ci` | `072e9307` | 1 | `docs-currency` is the one with findings |
+| `detectors-ci` | `0328a5fd` | 1 | `docs-currency`, and `home-path-citations`: this file cited a path under a home folder. Fixed in the next commit |
+| `detectors-ci` | `42a8b0ab` | 1 | 59 detectors selected; `docs-currency` is the one with findings; `platform-policy-suite` measured nothing |
+| `detectors-ci` | `5696fdee` | 1 | `docs-currency`, and `ticket-trace`: this file did not name `CHNSTN-CAP-9`. Fixed in `42a8b0ab` |
+| `detectors-ci` | `3ff574c3` | 1 | `docs-currency`; this file was not tracked yet |
+| `pyforge-doctor-live-test` | `5696fdee` | 1 | 1658 passed; then 1 failed, 3 passed: the speed budget test, median 7.92 s of CPU against 5.0 s |
+| `pyforge-doctor-live-test` | `3ff574c3` | 1 | 1 failed, 1657 passed: `test_live_sources_ticket_trace.py`, `timed out waiting for ticket store` |
+| `pyforge-doctor-live-test` | first commits | 1 | 1 failed, 1657 passed: the same test and message |
+| steward trigger map | before `0857934f` | 1 | 3 failed, 66 passed: the new module was not in `ROOT_HANDOFF_INPUTS` |
+| `test_check_speed_budget.py` alone | `42a8b0ab` | 0 | 4 passed |
+| `pyforge-doctor-live-test`, the other two of those three runs | `072e9307` | 0 | 1658 passed, then 4 passed, in each |
+| `pyforge-doctor-live-test`, three runs in a row | `d0845972`, the base | 0 | each of the three exit 0 |
+| `pyforge-doctor-test` | `072e9307` | 0 | 3514 passed |
+| `pyforge-doctor-live-test` | `3ff574c3` | 0 | 1658 passed, then 4 passed |
+| `pyforge-doctor-live-test` | first commits | 0 | 1658 passed, then 4 passed |
+| `test_live_sources_ticket_trace.py` alone | first commits | 0 | 1 passed |
+| `pyforge-doctor-test` | `3ff574c3` | 0 | 3514 passed |
+| steward trigger map | `0857934f` | 0 | 69 passed; `git diff 0857934f 3ff574c3 --stat` names the standard and nothing else |
+| steward `test_cap_citations.py` | `3ff574c3` | 0 | 23 passed |
+| `lint-types` | `3ff574c3` | 0 | the `[lint-types]` ruff, ruff-format and mypy lines read `ok`; `[target-version] ok`; `[precommit-config] ok` |
+| `deferred-work-check` | before the row's title was reworded | 0 | `every Tier-3 deferral has a tracked twin` |
+| `ticket-trace` | the tree of `42a8b0ab` | 0 | `guild: 30 requirement ids declared` and no gap |
+
+The ticket store lock waits 30 seconds (`_bmad/method/scripts/tickets.py:3152`). Counting the nine full live runs of the
+build, three were red on the lock timeout and two on the speed budget test. Both tests passed when their module ran alone,
+and the three runs at `d0845972` passed. The lock timeout also happens without this change: doctor Story 88.2's lane logs
+the same test and message (`gate-doctor-live.txt` in that lane's scratch folder).
+`test_live_sources_one_chain_standard.py` starts `git check-ignore` and no `tickets.py`. The build did not show whether
+three more tests in the suite change how often `tickets.py` callers overlap.
+
+The build also measured `doctor check` CPU, one warm-up and five runs a side, alternating (`ab_check.py` in its scratch
+folder): median 3.84 s and 4.37 s on the branch, 3.96 s and 4.33 s at `d0845972`. The budget is 5.0 s.
 
 ## Review
