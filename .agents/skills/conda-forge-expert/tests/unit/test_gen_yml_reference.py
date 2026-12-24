@@ -36,12 +36,14 @@ def test_a_schema_with_plain_properties_reads_as_before(generator):
     assert [name for name, _ in generator.collect_top_level_keys(schema)] == ["bot", "provider"]
 
 
-def test_the_recipe_reference_names_the_default_the_schema_has_wrong(generator):
-    """The schema says `error`; rattler-build's default is `ignore`."""
+def test_the_recipe_reference_names_the_two_defaults_the_schema_has_wrong(generator):
+    """The schema says `error` for both; rattler-build's default for both is `ignore`."""
     doc = generator.render_doc("recipe", _RECIPE_SCHEMA)
+    note = next(line for line in doc.splitlines() if "in the schema" in line and "wrong" in line)
 
-    assert "`overlinking_behavior`" in doc
-    assert "`ignore`" in doc
+    assert "`overlinking_behavior`" in note
+    assert "`overdepending_behavior`" in note
+    assert "`ignore`" in note
 
 
 def _anchor(heading: str) -> str:

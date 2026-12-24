@@ -20,49 +20,49 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 | [`appveyor`](#appveyor) | object \| `null` | — |
 | [`azure`](#azure) | `AzureConfig` \| `null` | — |
 | [`bot`](#bot) | `cf_tick_schema.json` | — |
-| [`build_platform`](#build-platform) | `build_platform` \| `null` | — |
-| [`build_with_mambabuild`](#build-with-mambabuild) | `boolean` \| `null` | `true` |
-| [`channel_priority`](#channel-priority) | `ChannelPriorityConfig` \| `null` | `"strict"` |
+| [`build_platform`](#build_platform) | `build_platform` \| `null` | — |
+| [`build_with_mambabuild`](#build_with_mambabuild) | `boolean` \| `null` | `true` |
+| [`channel_priority`](#channel_priority) | `ChannelPriorityConfig` \| `null` | `"strict"` |
 | [`choco`](#choco) | array of `string` \| `null` | — |
 | [`circle`](#circle) | object \| `null` | — |
-| [`clone_depth`](#clone-depth) | `integer` \| `Nullable` \| `null` | `null` |
-| [`compiler_stack`](#compiler-stack) | `string` \| `null` | `"comp7"` |
-| [`conda_build`](#conda-build) | `CondaBuildConfig` \| `null` | — |
-| [`conda_build_tool`](#conda-build-tool) | enum: `"conda-build"`, `"conda-build+classic"`, `"conda-build+conda-libmamba-solver"`, `"mambabuild"`, `"rattler-build"` \| `null` | `"conda-build"` |
-| [`conda_forge_output_validation`](#conda-forge-output-validation) | `boolean` \| `null` | `false` |
-| [`conda_install_tool`](#conda-install-tool) | enum: `"conda"`, `"mamba"`, `"micromamba"`, `"pixi"` \| `null` | `"micromamba"` |
-| [`conda_solver`](#conda-solver) | enum: `"libmamba"`, `"classic"` \| `Nullable` \| `null` | `"libmamba"` |
-| [`config_version`](#config-version) | `string` \| `null` | `"2"` |
+| [`clone_depth`](#clone_depth) | `integer` \| `Nullable` \| `null` | `null` |
+| [`compiler_stack`](#compiler_stack) | `string` \| `null` | `"comp7"` |
+| [`conda_build`](#conda_build) | `CondaBuildConfig` \| `null` | — |
+| [`conda_build_tool`](#conda_build_tool) | enum: `"conda-build"`, `"conda-build+classic"`, `"conda-build+conda-libmamba-solver"`, `"mambabuild"`, `"rattler-build"` \| `null` | `"conda-build"` |
+| [`conda_forge_output_validation`](#conda_forge_output_validation) | `boolean` \| `null` | `false` |
+| [`conda_install_tool`](#conda_install_tool) | enum: `"conda"`, `"mamba"`, `"micromamba"`, `"pixi"` \| `null` | `"micromamba"` |
+| [`conda_solver`](#conda_solver) | enum: `"libmamba"`, `"classic"` \| `Nullable` \| `null` | `"libmamba"` |
+| [`config_version`](#config_version) | `string` \| `null` | `"2"` |
 | [`docker`](#docker) | `CondaForgeDocker` \| `null` | — |
 | [`drone`](#drone) | mapping str → `string` \| `null` | — |
-| [`exclusive_config_file`](#exclusive-config-file) | `string` \| `Nullable` \| `null` | `null` |
+| [`exclusive_config_file`](#exclusive_config_file) | `string` \| `Nullable` \| `null` | `null` |
 | [`github`](#github) | `GithubConfig` \| `null` | — |
-| [`github_actions`](#github-actions) | `GithubActionsConfig` \| `null` | — |
-| [`idle_timeout_minutes`](#idle-timeout-minutes) | `integer` \| `Nullable` \| `null` | `null` |
+| [`github_actions`](#github_actions) | `GithubActionsConfig` \| `null` | — |
+| [`idle_timeout_minutes`](#idle_timeout_minutes) | `integer` \| `Nullable` \| `null` | `null` |
 | [`linter`](#linter) | `LinterConfig` \| `null` | — |
 | [`matrix`](#matrix) | object \| `null` | — |
-| [`max_py_ver`](#max-py-ver) | `string` \| `null` | `"37"` |
-| [`max_r_ver`](#max-r-ver) | `string` \| `null` | `"34"` |
-| [`min_py_ver`](#min-py-ver) | `string` \| `null` | `"27"` |
-| [`min_r_ver`](#min-r-ver) | `string` \| `null` | `"34"` |
-| [`noarch_platforms`](#noarch-platforms) | `Platforms` \| array of `Platforms` \| `null` | — |
-| [`os_version`](#os-version) | `os_version` \| `null` | — |
+| [`max_py_ver`](#max_py_ver) | `string` \| `null` | `"37"` |
+| [`max_r_ver`](#max_r_ver) | `string` \| `null` | `"34"` |
+| [`min_py_ver`](#min_py_ver) | `string` \| `null` | `"27"` |
+| [`min_r_ver`](#min_r_ver) | `string` \| `null` | `"34"` |
+| [`noarch_platforms`](#noarch_platforms) | `Platforms` \| array of `Platforms` \| `null` | — |
+| [`os_version`](#os_version) | `os_version` \| `null` | — |
 | [`package`](#package) | `string` \| `Nullable` \| `null` | `null` |
-| [`private_upload`](#private-upload) | `boolean` \| `null` | `false` |
+| [`private_upload`](#private_upload) | `boolean` \| `null` | `false` |
 | [`provider`](#provider) | `provider` \| `null` | — |
-| [`recipe_dir`](#recipe-dir) | `string` \| `null` | `"recipe"` |
-| [`remote_ci_setup`](#remote-ci-setup) | `string` \| array of `string` \| `null` | — |
+| [`recipe_dir`](#recipe_dir) | `string` \| `null` | `"recipe"` |
+| [`remote_ci_setup`](#remote_ci_setup) | `string` \| array of `string` \| `null` | — |
 | [`secrets`](#secrets) | array of `string` \| `null` | — |
 | [`shellcheck`](#shellcheck) | `ShellCheck` \| `Nullable` \| `null` | — |
-| [`skip_render`](#skip-render) | array of `string` \| `null` | — |
+| [`skip_render`](#skip_render) | array of `string` \| `null` | — |
 | [`templates`](#templates) | mapping str → `string` \| `null` | — |
 | [`test`](#test) | `DefaultTestPlatforms` \| `Nullable` \| `null` | `null` |
-| [`test_on_native_only`](#test-on-native-only) | `boolean` \| `null` | `false` |
+| [`test_on_native_only`](#test_on_native_only) | `boolean` \| `null` | `false` |
 | [`travis`](#travis) | object \| `null` | — |
-| [`trusted_publishers`](#trusted-publishers) | array of `GitHubTrustedPublisher` *or* `GitLabTrustedPublisher` \| `null` | — |
-| [`upload_on_branch`](#upload-on-branch) | `string` \| `Nullable` \| `null` | `null` |
+| [`trusted_publishers`](#trusted_publishers) | array of `GitHubTrustedPublisher` *or* `GitLabTrustedPublisher` \| `null` | — |
+| [`upload_on_branch`](#upload_on_branch) | `string` \| `Nullable` \| `null` | `null` |
 | [`woodpecker`](#woodpecker) | mapping str → `string` \| `null` | — |
-| [`workflow_settings`](#workflow-settings) | `WorkflowSettings` \| `null` | — |
+| [`workflow_settings`](#workflow_settings) | `WorkflowSettings` \| `null` | — |
 
 ---
 
@@ -217,7 +217,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 - **Type**: `boolean` \| `null`
 - **Default**: `false`
-- **Description**: This field must be set to `True` for feedstocks in the `conda-forge` GitHub organization. It enables the required feedstock artifact validation as described in [Output Validation and Feedstock Tokens](/docs/maintainer/infrastructure#output-validation).
+- **Description**: This field must be set to `True` for feedstocks in the `conda-forge` GitHub organization. It enables the required feedstock artifact validation as described in [Output Validation and Feedstock Tokens](https://conda-forge.org/docs/maintainer/infrastructure#output-validation).
 
 ---
 
@@ -345,7 +345,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 > **⚠️ Deprecated.**
 
 - **Type**: object \| `null`
-- **Description**: Build matrices were used to specify a set of build configurations to run for each package pinned dependency. This has been deprecated in favor of the `provider` field. More information can be found in the [Build Matrices](/docs/maintainer/knowledge_base/#build-matrices) section of the conda-forge docs.
+- **Description**: Build matrices were used to specify a set of build configurations to run for each package pinned dependency. This has been deprecated in favor of the `provider` field. More information can be found in the [Build Matrices](https://conda-forge.org/docs/maintainer/knowledge_base/#build-matrices) section of the conda-forge docs.
 
 ---
 

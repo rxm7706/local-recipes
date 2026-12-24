@@ -97,6 +97,11 @@ PYPI_SOURCE_HOST_RULE = (
 )
 
 
+#: The files conda-smithy's linter looks for in a recipe folder, its parent and its grandparent
+#: (`find_local_config_file`, conda-smithy 2026.12.22).
+_LINT_CONTEXT_FILES = ("conda-forge.yml", "conda_build_config.yaml", "variants.yaml")
+
+
 def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     """
     Run an external schema linter on the recipe.
@@ -115,6 +120,8 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     A folder that holds both formats is linted as a temporary copy without the
     other format's file: conda-smithy stops at "contains both `meta.yaml` and
     `recipe.yaml`" and reports nothing about the recipe itself.
+    The copy keeps the configuration files the linter reads from the two folders
+    above the recipe; a copy that fails is reported as an error.
     """
     pixi = shutil.which("pixi")
     spec = conda_smithy_spec()
@@ -128,10 +135,24 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
         with tempfile.TemporaryDirectory() as tmp:
             lint_dir = recipe_dir
             if other and (recipe_dir / other).is_file():
-                lint_dir = Path(tmp) / recipe_dir.resolve().name
-                shutil.copytree(
-                    recipe_dir, lint_dir, ignore=shutil.ignore_patterns(other), ignore_dangling_symlinks=True
-                )
+                # conda-smithy also reads `_LINT_CONTEXT_FILES` from the recipe's parent and
+                # grandparent. The copy sits two private folders deep, with the real ones'
+                # files beside it: nothing is lost, and nothing is read from the shared
+                # temporary folder, where another user could leave such a file.
+                real = recipe_dir.resolve()
+                lint_dir = Path(tmp) / real.parent.name / real.name
+                try:
+                    shutil.copytree(
+                        recipe_dir, lint_dir, ignore=shutil.ignore_patterns(other), ignore_dangling_symlinks=True
+                    )
+                    for source_dir, target_dir in ((real.parent, lint_dir.parent), (real.parent.parent, Path(tmp))):
+                        for name in _LINT_CONTEXT_FILES:
+                            if (source_dir / name).is_file():
+                                shutil.copy2(source_dir / name, target_dir / name)
+                except (shutil.Error, OSError) as exc:
+                    return [
+                        f"conda-smithy: could not copy {recipe_dir} to lint it without {other}: {exc}"
+                    ], [], True
             proc = subprocess.run(
                 [pixi, "exec", "--spec", spec, "conda-smithy", "recipe-lint", "--conda-forge", str(lint_dir)],
                 capture_output=True,

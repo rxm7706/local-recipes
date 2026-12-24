@@ -14,6 +14,9 @@ source:
   url: https://github.com/REPLACE_ORG/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
+build:
+  number: 0
+
 outputs:
   # Shared build - a staging output, compiled once; each package output that
   # names it under `inherit:` gets its files

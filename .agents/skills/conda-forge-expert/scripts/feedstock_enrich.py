@@ -67,7 +67,7 @@ def _normalize_about(about: dict) -> dict:
     out = {}
     for key, value in about.items():
         out[_V0_TO_V1_ABOUT.get(key, key)] = value
-    # license_family was removed in v1 — drop it silently.
+    # license_family is deprecated in v1 (still accepted); a refreshed recipe omits it.
     out.pop("license_family", None)
     return out
 

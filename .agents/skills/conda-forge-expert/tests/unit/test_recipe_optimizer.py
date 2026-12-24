@@ -73,6 +73,18 @@ class TestRecipeOptimizer:
         codes = [s["code"] for s in result["suggestions"]]
         assert "LIC-001" in codes
 
+    def test_lic_001_reads_a_license_source_under_a_condition(self, load_module):
+        """A second source written as `if:` / `then:` is still a source."""
+        optimizer = load_module("recipe_optimizer.py")
+        license_source = {"url": "https://raw.githubusercontent.com/example/foo/abc/LICENSE", "file_name": "LICENSE"}
+        data = {
+            "source": [
+                {"url": "https://files.pythonhosted.org/packages/source/f/foo/foo-1.0.0.tar.gz"},
+                {"if": "unix", "then": [license_source]},
+            ]
+        }
+        assert [s.code for s in optimizer.analyze_license_placement(data)] == ["LIC-001"]
+
     def test_fmt_001_non_canonical_list_indent(self, tmp_path, script_runner):
         """FMT-001 — list items at parent-key depth should be flagged."""
         recipe = tmp_path / "recipe.yaml"
@@ -274,6 +286,39 @@ class TestDep002SpeculativePython4:
             }
             codes = [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
             assert "DEP-002" not in codes, key
+
+    def test_a_cap_that_exempts_a_one_python_test_is_left_in_run(self, load_module):
+        """conda-smithy's R1-004 lets a `noarch: python` recipe test one Python only while `run`
+        caps Python with `<`. Moved to `run_constraints`, the cap no longer exempts the recipe and
+        the lint turns red; and the one-Python test under that cap is the form the lint allows."""
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": "${{ python_min }}.*"}}],
+        }
+        assert "DEP-002" not in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+        assert "TEST-002" not in [s.code for s in optimizer.analyze_noarch_python_test_matrix(data)]
+
+    def test_a_cap_beside_a_two_python_test_is_still_moved(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": ["${{ python_min }}.*", "*"]}}],
+        }
+        assert "DEP-002" in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
+    def test_a_one_python_test_with_no_real_cap_is_still_flagged(self, load_module):
+        """`<4.0` is the caret default, not a range that ends: it exempts nothing here."""
+        optimizer = load_module("recipe_optimizer.py")
+        for run in (["python >=3.11"], ["python >=3.11,<4.0"]):
+            data = {
+                "build": {"noarch": "python"},
+                "requirements": {"run": run},
+                "tests": [{"python": {"imports": ["x"], "python_version": "${{ python_min }}.*"}}],
+            }
+            assert "TEST-002" in [s.code for s in optimizer.analyze_noarch_python_test_matrix(data)], run
 
     def test_the_advice_names_the_key_recipe_yaml_accepts(self, load_module):
         """rattler-build refuses `run_constrained` in a recipe.yaml as an unknown field."""

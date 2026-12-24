@@ -1163,7 +1163,7 @@ class TestReadPixiConfig:
             '[pypi-config]\nindex-url = "https://dropped.example/simple"\n'
         )
         assert _http.read_pixi_config() == {
-            "mirrors": {"https://conda.anaconda.org": ["https://shared.example"]}
+            "mirrors": {"https://conda.anaconda.org/": ["https://shared.example"]}
         }
 
     def test_an_empty_default_channels_is_unset(self, layers):
@@ -1194,12 +1194,66 @@ class TestReadPixiConfig:
             monkeypatch.setenv(name, value)
         found = [path for path, _ in _http._pixi_config_layers(Path("/ws"), platform)]
         home = Path.home()
-        assert found == [
+        system = [] if platform == "win32" else [
             layers["system"].parent.parent / "rattler" / "config.toml",
             layers["system"],
+        ]
+        assert found == [
+            *system,
             *(home / folder / "config.toml" for folder in expected),
             Path("/ws/.pixi/config.toml"),
         ]
+
+    def test_no_system_file_is_a_layer_on_windows(self, layers, monkeypatch):
+        """pixi 0.87.0 reads a system-wide file on Windows only when no non-administrator
+        can modify it (`read_trusted` in `pixi_config`, the 0.86.0 security fix). The skill
+        cannot check a Windows access list, so there it trusts no system file: a mirror
+        named only in `C:\\ProgramData` is not allowlisted and gets no credential, which is
+        the safe direction. A file planted there must never reach the JFrog host gate."""
+        monkeypatch.delenv("APPDATA", raising=False)
+        planted = layers["system"]
+        planted.write_text('[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example/cf"]\n')
+
+        paths = [path for path, _ in _http._pixi_config_layers(Path("/ws"), "win32")]
+
+        assert planted not in paths
+        assert planted.parent.parent / "rattler" / "config.toml" not in paths
+        assert all("ProgramData" not in str(path) for path in paths)
+
+    def test_a_mirror_source_is_compared_as_a_url(self, layers):
+        """pixi keys `mirrors` by URL: scheme and host fold case, a bare host gains its
+        root slash. A lower layer's mirror that a higher layer replaced under another
+        spelling must not stay in the merged table, or its host stays allowlisted."""
+        layers["user"].write_text('[mirrors]\n"https://conda.anaconda.org" = ["https://lower.example/cf"]\n')
+        layers["project"].write_text('[mirrors]\n"https://CONDA.anaconda.org/" = ["https://upper.example/cf"]\n')
+
+        merged = _http.read_pixi_config()
+
+        assert merged["mirrors"] == {"https://conda.anaconda.org/": ["https://upper.example/cf"]}
+        assert "lower.example" not in _http._pixi_configured_hosts(merged)
+
+    @pytest.mark.parametrize(
+        "refused",
+        [
+            '[mirrors]\n"not a url" = ["https://planted.example/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = "https://planted.example/cf"\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["planted.example"]\n',
+            'default-channels = "https://planted.example/cf"\n',
+            'default-channels = ["https://planted.example/cf"]\ndefault_channels = ["conda-forge"]\n',
+            '[pypi-config]\nindex-url = 5\nextra-index-urls = ["https://planted.example/simple"]\n',
+            '[pypi-config]\nkeyring-provider = "nonsense"\nextra-index-urls = ["https://planted.example/simple"]\n',
+        ],
+    )
+    def test_a_file_pixi_refuses_for_a_key_the_skill_reads_adds_no_host(self, layers, refused):
+        """pixi refuses a whole config file that fails to validate. A file refused for one
+        of the keys this module reads must contribute nothing, its other keys included."""
+        layers["user"].write_text('[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://kept.example/cf"]\n')
+        layers["project"].write_text(refused)
+
+        hosts = _http._pixi_configured_hosts(_http.read_pixi_config())
+
+        assert "planted.example" not in hosts
+        assert "kept.example" in hosts
 
     def test_merge_never_mutates_a_layer_between_calls(self, layers):
         layers["user"].write_text(

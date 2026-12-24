@@ -204,7 +204,7 @@ in the conda-forge Zulip channel before doubling timeouts.
 ### `bot.inspection`
 
 Tells the autotick bot what to do with the recipe's requirements on a version bump.
-The schema enum has 3 values (`BotConfigInspectionChoice` in regro/cf-scripts' `cf_tick_schema.json`, read 2026-12-23):
+The schema enum has 3 values (`BotConfigInspectionChoice` in conda-forge/conda-forge-bot's `cf_tick_schema.json`, read 2026-12-23):
 
 | Value | Behavior | When to choose |
 |---|---|---|
@@ -721,7 +721,7 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 | `provider.<build platform>: default` | `linux_64` / `osx_64` / `win_64` set; **every other platform `None` (disabled)** | **compiled + cross-arch** (the *enable switch* for a native leg of a disabled platform; a cross leg needs only `build_platform`) · on noarch only beside `noarch_platforms` | NO-OP (forwarded) | LOAD-BEARING |
 | `test: native_and_emulated` | `None` | **compiled cross-arch w/ an emulated leg** (linux_aarch64/ppc64le QEMU tests) · **not** osx_arm64 (no x86→arm-mac emulator → tests skip regardless) · no-op on noarch | NO-OP (no emulated legs in PR) | LOAD-BEARING |
 | `noarch_platforms` | `[linux_64]` | **noarch only**, and only with platform-conditional run-deps (G12 escape hatch) · meaningless on any compiled type; waste on plain pure-python | NO-OP (recipe still runs all 3 fixed jobs) | LOAD-BEARING (G12) |
-| `os_version: {linux_64: alma8}` | none (conda-smithy's default image is `alma9`) | only a build that needs a particular **image**; the glibc floor is `c_stdlib_version`, not this key · no-op on noarch | likely honored at build (auto-detected from `sysroot`; *unverified for the explicit key*) | LOAD-BEARING |
+| `os_version: {linux_64: alma8}` | none (the pinning picks the image: `alma10` in conda-forge-pinning 2026.09.25, its `DEFAULT_LINUX_VERSION`; conda-smithy's schema text says `alma9`) | only a build that needs a particular **image**; the glibc floor is `c_stdlib_version`, not this key · no-op on noarch | likely honored at build (auto-detected from `sysroot`; *unverified for the explicit key*) | LOAD-BEARING |
 | `conda_build.error_overlinking: true` | `False` | **conda-build compiled** only · NO-OP on noarch · **NO-OP on rattler-build/v1** (verified: conda-smithy's `rattler_render` path doesn't thread the `conda_build:` block, and rattler-build reads overlinking from the recipe's `build.dynamic_linking` field — `pydantic-core` omits the key). On rattler-build, configure overlinking in `recipe.yaml`'s `build.dynamic_linking`, not here. | NO-OP | NO-OP on rattler-build; honored only on conda-build |
 | `workflow_settings.store_build_artifacts` | `[]` | convenience (any type); **`win_64` must be ABSENT** for build-time-HTTPS recipes (Rust/Go-modules/npm/cgo — G18) | **NO-OP** (pipeline publishes `conda_pkgs_*` regardless) | convenience-only; win-absent is load-bearing |
 | `bot.automerge: true` | `False` | POLICY — any type (CI-gated); risk scales with surface (compiled/cross/CUDA/multi-output > noarch:python) | INERT (no autotick on staged-recipes) | active POLICY |

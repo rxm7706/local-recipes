@@ -176,7 +176,7 @@ pixi run -e cfe recipe-build-cross recipes/<name> osx-64
 pixi run -e cfe recipe-build-cross recipes/<name> linux-aarch64
 pixi run -e cfe recipe-build-cross recipes/<name> win-64
 
-# CI-fidelity build inside Docker (alma9 sysroot)
+# CI-fidelity build inside Docker (the alma9 build image)
 pixi run -e cfe recipe-build-docker linux64
 
 # Download CI-published .conda artifacts from a PR (v8.14.0; inverse of
@@ -351,15 +351,15 @@ https://files.pythonhosted.org/packages/source/r/requests/requests-2.31.0.tar.gz
 
 **Wheel (only when no sdist exists):**
 ```
-https://pypi.org/packages/{py_tag}/{first_letter}/{name}/{name}-{version}-{py_tag}-none-any.whl
+https://files.pythonhosted.org/packages/{py_tag}/{first_letter}/{name}/{name}-{version}-{py_tag}-none-any.whl
 ```
 
 Example:
 ```
-https://pypi.org/packages/py3/r/runcell/runcell-0.1.15-py3-none-any.whl
+https://files.pythonhosted.org/packages/py3/r/runcell/runcell-0.1.15-py3-none-any.whl
 ```
 
-**Never** use the hashed `https://files.pythonhosted.org/packages/<aa>/<bb>/<longhash>/...` URL — it bypasses standard JFrog Artifactory PyPI proxies in air-gapped corporate setups. See `docs/enterprise-deployment.md` §3.
+**Never** use the hashed `https://files.pythonhosted.org/packages/<aa>/<bb>/<longhash>/...` URL — it bypasses standard JFrog Artifactory PyPI proxies in air-gapped corporate setups. See `docs/explanation/enterprise-deployment.md` §3.
 
 ### Check package exists on conda-forge
 ```bash
@@ -837,8 +837,10 @@ See `docs/explanation/enterprise-deployment.md` for the full air-gapped setup.
 In the pixi config it is `[mirrors]` that redirects the install:
 `pypi-config.index-url` does not reach an existing workspace, and `UV_INDEX_URL`,
 `UV_NATIVE_TLS` and `UV_KEYRING_PROVIDER` do nothing. For a corporate CA set
-`tls-root-certs = "system"` or `SSL_CERT_FILE`; for keyring auth set
-`pypi-config.keyring-provider = "subprocess"`.
+`tls-root-certs = "system"` or `SSL_CERT_FILE`. For auth use
+`pixi auth login --token <token> https://<jfrog-host>` or `~/.netrc`, keyed by the
+mirror's host: `pypi-config.keyring-provider = "subprocess"` does not reach a mirror
+(the request arrives with no `Authorization` header).
 
 ```bash
 # Start from the example. Never copy over the project's .pixi/config.toml:
@@ -848,7 +850,7 @@ In the pixi config it is `[mirrors]` that redirects the install:
 # it: a recipe build takes a mirror from ~/.config/rattler/config.toml.
 mkdir -p ~/.pixi
 cp docs/reference/pixi-config-jfrog.example.toml ~/.pixi/config.toml
-$EDITOR ~/.pixi/config.toml    # set JFrog URL + auth + tls-root-certs, add the two PyPI mirrors
+$EDITOR ~/.pixi/config.toml    # set JFrog URLs + tls-root-certs, add the two PyPI mirrors; auth: pixi auth login or ~/.netrc
 pixi config list mirrors       # check what pixi read
 pixi install -e vuln-db
 ```

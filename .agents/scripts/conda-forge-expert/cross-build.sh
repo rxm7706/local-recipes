@@ -146,7 +146,7 @@ import re, sys
 path, arch = sys.argv[1], sys.argv[2]
 text = open(path).read()
 inject = (
-    "    - if: build_platform != target_platform\n"
+    "    - if: build_platform != host_platform\n"
     "      then:\n"
     f"        - cctools_{arch}\n"
     f"        - ld64_{arch}\n"

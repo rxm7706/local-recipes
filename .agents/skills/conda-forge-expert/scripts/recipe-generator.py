@@ -1163,7 +1163,7 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
     # re-upload and bypasses a JFrog Artifactory PyPI remote proxy.
     # Store the predictable files.pythonhosted.org/packages/source/ URL
     # instead (pypi.org/packages/source/ is the legacy host). See
-    # docs/enterprise-deployment.md §3 for the proxy rationale.
+    # docs/explanation/enterprise-deployment.md §3 for the proxy rationale.
     pkg_name = info["name"]
     first_letter = pkg_name[0].lower()
     source_url = ""           # templated URL emitted into the recipe (v8.9.1)
@@ -1648,10 +1648,10 @@ build:
       - ${{{{ PYTHON }}}} -m pip install . -vv --no-deps --no-build-isolation
 {version_independent_block}requirements:
   build:
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{{{ target_platform }}}}
+        - cross-python_${{{{ host_platform }}}}
         - crossenv
         - maturin >=1,<2
     - ${{{{ compiler("c") }}}}
@@ -2747,7 +2747,10 @@ def _run_rattler_generate(
     ``-w``, several with ``--tree``) or prints one recipe to stdout (LuaRocks by
     default). Each one is installed as ``<output_dir>/<conda-name>/recipe.yaml``;
     a recipe already there is kept beside it as ``recipe.yaml.bak``, as
-    rattler-build does when it overwrites one.
+    rattler-build does when it overwrites one, and a ``conda-forge.yml`` already
+    there stays. The tool's folder holds an empty folder for each one of
+    ``output_dir``, so a ``--tree`` run skips the dependencies that have a recipe
+    folder already, as it did when it ran inside ``output_dir``.
     """
     import shutil
     import subprocess
@@ -2760,6 +2763,13 @@ def _run_rattler_generate(
         )
 
     with tempfile.TemporaryDirectory(prefix="cfe-generate-recipe-") as staging:
+        # rattler-build skips a `--tree` dependency whose folder exists where it runs
+        # (`cran.rs`). Show it the names `output_dir` already holds, as empty folders,
+        # so it regenerates no recipe somebody wrote; an empty folder is not a result.
+        if output_dir.is_dir():
+            for existing in output_dir.iterdir():
+                if existing.is_dir():
+                    (Path(staging) / existing.name).mkdir()
         proc = subprocess.run(
             [rattler, "generate-recipe", ecosystem, *args],
             cwd=staging,
@@ -2800,14 +2810,17 @@ def _run_rattler_generate(
 
         # Universal conda-forge.yml pre-seed (G83). CRAN/CPAN/LuaRocks commonly
         # ship compiled code → ARM block unless the generated recipe is noarch.
-        (recipe_path.parent / "conda-forge.yml").write_text(
-            render_conda_forge_yml(
-                compiled="noarch:" not in text,
-                noarch_python=False,
-                python_wheel=False,
-            ),
-            encoding="utf-8",
-        )
+        # A conda-forge.yml already there was set by somebody: it stays.
+        cfy_path = recipe_path.parent / "conda-forge.yml"
+        if not cfy_path.exists():
+            cfy_path.write_text(
+                render_conda_forge_yml(
+                    compiled="noarch:" not in text,
+                    noarch_python=False,
+                    python_wheel=False,
+                ),
+                encoding="utf-8",
+            )
         recipe_paths.append(recipe_path)
     return recipe_paths
 

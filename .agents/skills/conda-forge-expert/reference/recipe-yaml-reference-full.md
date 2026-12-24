@@ -13,13 +13,13 @@
 
 Recipe v1 spec. Consumed by `rattler-build` and the conda-forge v1 recipe pipeline.
 
-One default in the schema is wrong: it gives `error` for `overlinking_behavior`; rattler-build's own default is `ignore`.
+Two defaults in the schema are wrong: it gives `error` for `overlinking_behavior` and `overdepending_behavior`; rattler-build's own default for both is `ignore`.
 
 ## Top-level keys (12)
 
 | Key | Type | Default |
 |---|---|---|
-| [`$schema`](#$schema) | `string` \| `null` | `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"` |
+| [`$schema`](#schema) | `string` \| `null` | `"https://raw.githubusercontent.com/prefix-dev/recipe-format/refs/heads/main/schema.json"` |
 | [`about`](#about) | `About` \| `null` | `null` |
 | [`build`](#build) | `Build` \| `null` | `null` |
 | [`context`](#context) | object \| `null` | `null` |
@@ -28,7 +28,7 @@ One default in the schema is wrong: it gives `error` for `overlinking_behavior`;
 | [`package`](#package) | `SimplePackage` | — |
 | [`recipe`](#recipe) | `ComplexPackage` \| `null` | `null` |
 | [`requirements`](#requirements) | `Requirements` \| `null` | `null` |
-| [`schema_version`](#schema-version) | `integer` | `1` |
+| [`schema_version`](#schema_version) | `integer` | `1` |
 | [`source`](#source) | `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| array of `UrlSource` \| `GitRev` \| `GitTag` \| `GitBranch` \| `BaseGitSource` \| `LocalSource` \| `IfStatement_Union_UrlSource__GitRev__GitTag__GitBranch__BaseGitSource__LocalSource__` \| `null` | `null` |
 | [`tests`](#tests) | `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| array of `ScriptTestElement` \| `PythonTestElement` \| `PerlTestElement` \| `RTestElement` \| `RubyTestElement` \| `DownstreamTestElement` \| `PackageContentTest` \| `IfStatement` \| `null` | `null` |
 

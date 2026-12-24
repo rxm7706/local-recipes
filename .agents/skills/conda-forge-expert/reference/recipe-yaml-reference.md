@@ -321,6 +321,9 @@ build:
       - MY_TOKEN                     # must be set in the environment running rattler-build
 ```
 
+`interpreter: brush` runs one Bash-compatible script on every platform, Windows included; put `brush` in
+`requirements.build` (upstream `docs/windows_quirks.md`, "Using `brush` on Windows"; not built here).
+
 ### Run Exports
 
 A key of `requirements`, not of `build`: under `build` rattler-build refuses the
@@ -602,6 +605,9 @@ recipe:
   name: mypackage-split
   version: ${{ version }}
 
+build:
+  number: 0
+
 outputs:
   - staging:
       name: build-cache
@@ -740,7 +746,8 @@ extra:
 | Variable | Description |
 |----------|-------------|
 | `build_platform` | Platform of build machine |
-| `target_platform` | Platform of target |
+| `host_platform` | Platform the package installs on; use it in recipe.yaml conditions |
+| `target_platform` | Platform of target (`noarch` for a noarch output) |
 | `PYTHON` | Python interpreter path |
 | `PREFIX` | Install prefix |
 | `SRC_DIR` | Source directory |
@@ -803,7 +810,7 @@ ${{ stdlib("m2w64_c") }}           # MinGW-w64 stdlib (Windows)
 ### Pin Functions
 
 ```yaml
-# Pin to current version
+# Default: a range, not an exact pin
 ${{ pin_subpackage("pkg") }}
 
 # Pin with bounds

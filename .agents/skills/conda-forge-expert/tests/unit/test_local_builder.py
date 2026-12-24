@@ -720,3 +720,37 @@ class TestCrossBuildsOnAUnixHost:
                 mod.build_one_platform(recipe, "osx-arm64")
             seen[system] = fake_run.call_args.kwargs["env"].get("RATTLER_BUILD_BUILTIN_CODESIGN")
         assert seen == {"Linux": "1", "Darwin": None}
+
+
+_BAT_ONLY_HEAD = "schema_version: 1\npackage:\n  name: demo\n  version: 1.0.0\n"
+
+
+@pytest.mark.parametrize(
+    ("body", "refused"),
+    [
+        # a test's script, with the keys in either order, is not a build script
+        ("tests:\n  - script:\n      - demo --help\n", True),
+        ("tests:\n  - requirements:\n      run:\n        - python\n    script:\n      - demo --help\n", True),
+        # a build script of the recipe or of an output is one
+        ("build:\n  script: python -m pip install .\n", False),
+        ("build:\n  script:\n    - if: win\n      then: build.bat\n", False),
+        ("outputs:\n  - package:\n      name: demo-a\n    build:\n      script: install.sh\n", False),
+    ],
+)
+def test_the_win64_guard_reads_the_build_script_and_no_other(load_module, monkeypatch, tmp_path, body, refused):
+    """On a Unix host rattler-build never runs `build.bat`, so a win-64 build of a recipe that has
+    only that file and declares no build script gives an empty package. The guard must not be
+    switched off by a `script:` that belongs to a test."""
+    mod = load_module("local_builder.py")
+    monkeypatch.setattr(mod.platform, "system", lambda: "Linux")
+    folder = tmp_path / "demo"
+    folder.mkdir()
+    (folder / "build.bat").write_text("echo hi\n", encoding="utf-8")
+    recipe = folder / "recipe.yaml"
+    recipe.write_text(_BAT_ONLY_HEAD + body, encoding="utf-8")
+
+    result = mod.build_one_platform(recipe, "win-64", dry_run=True)
+
+    assert (result["success"] is False) is refused
+    if refused:
+        assert "build.bat" in result["error"]

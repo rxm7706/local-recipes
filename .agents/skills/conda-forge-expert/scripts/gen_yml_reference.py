@@ -55,8 +55,8 @@ SCHEMAS = {
         "curated": "recipe-yaml-reference.md",
         "intent": (
             "Recipe v1 spec. Consumed by `rattler-build` and the conda-forge v1 recipe pipeline.\n\n"
-            "One default in the schema is wrong: it gives `error` for `overlinking_behavior`; "
-            "rattler-build's own default is `ignore`."
+            "Two defaults in the schema are wrong: it gives `error` for `overlinking_behavior` and "
+            "`overdepending_behavior`; rattler-build's own default for both is `ignore`."
         ),
     },
 }

@@ -98,7 +98,7 @@ requirements:
   build:
     - gcc       # [linux]
     - clang     # [osx]
-    - vs2019    # [win]
+    - vs2022    # [win]
 ```
 
 ```yaml
@@ -110,7 +110,7 @@ requirements:
     - if: osx
       then: clang
     - if: win
-      then: vs2019
+      then: vs2022
 ```
 
 ### Skip Conditions
@@ -632,29 +632,19 @@ The reasoning: conda-forge's solver chooses among build variants of the same `<n
 
 This isn't documented in any conda-forge schema or tool; reviewers will ask for it on the PR if you forget.
 
-### 3. Stash `meta.yaml` aside during local validation — don't pre-delete
+### 3. Leave `meta.yaml` in place during local validation: no stashing, no pre-delete
 
-The CRITICAL CONSTRAINT in SKILL.md is "Never Mix Formats in a Build Run" — `meta.yaml` and `recipe.yaml` cannot coexist for an active build. But the Migration Protocol also says "Remove `meta.yaml` only after step 4 succeeds — never before." How do you run steps 2-4 without both files being present and triggering `STD-002`?
-
-The practical pattern:
+The CRITICAL CONSTRAINT in SKILL.md is "Never Mix Formats in a Build Run", and the Migration Protocol says "Remove `meta.yaml` only after step 4 succeeds — never before." Both hold with the two files side by side, because each tool is pointed at one of them:
 
 ```bash
-# Before running validate / optimize / build:
-mv recipes/<name>/meta.yaml recipes/<name>/meta.yaml.bak
-
-# Now optimize_recipe stops emitting STD-002, build sees only recipe.yaml.
-pixi run -e cfe validate recipes/<name>
-pixi run -e cfe lint-optimize recipes/<name>
-pixi run -e cfe recipe-build recipes/<name>
-
-# After the green build, restore meta.yaml in the local mirror as the
-# pre-migration reference; only the feedstock fork drops it.
-mv recipes/<name>/meta.yaml.bak recipes/<name>/meta.yaml
+pixi run -e cfe validate recipes/<name>/recipe.yaml      # lints a temporary copy without meta.yaml
+pixi run -e cfe lint-optimize recipes/<name>             # STD-002 is the expected warning here
+pixi run -e cfe recipe-build recipes/<name>              # the builders name recipe.yaml
 ```
 
-Keep the v0 copy in the local mirror until the feedstock PR merges — it's a useful before/after reference during PR review. When the PR merges and the migration is done, `git rm recipes/<name>/meta.yaml` in the local-recipes repo too.
+A bare `conda-smithy recipe-lint` on the folder stops at "contains both `meta.yaml` and `recipe.yaml`" and reports nothing else; use `validate`. Do not rename `meta.yaml` aside: a run that stops half way leaves the mirror without the file the feedstock still ships.
 
-The fork branch is where `meta.yaml` actually disappears (`git rm recipe/meta.yaml` + commit). Two different deletes: the fork branch deletes it on the migration PR; the local mirror deletes it at PR-merge time.
+Keep the v0 copy in the local mirror until the feedstock PR merges — it is the before/after reference during PR review. When the PR merges and the migration is done, `git rm recipes/<name>/meta.yaml`.
 
 ### 4. `conda_build_tool: rattler-build` MUST ship paired with `conda_install_tool: pixi`
 

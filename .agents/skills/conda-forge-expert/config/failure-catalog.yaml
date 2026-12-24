@@ -4,7 +4,7 @@
 # "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —
 # regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.
 schema_version: 1
-source_sha256: "c263f1ede6f0ab1d5253f6deef18f5e067e2691ab653a0ab20deff95bacc31b4"
+source_sha256: "b29fcf47affb9239eb32e515fc9ada5952e3d62b2b75f57f1a65bd007a5081d4"
 rows:
   - id: G1
     title: "Don't rely on env vars carrying across `script:` list entries — older rattler-build ran each entry in its own shell"
@@ -483,7 +483,7 @@ rows:
       - "@conda-forge/help-<lang>, ready for review!"
     enforced_by: null
   - id: G65
-    title: "Local-vs-CI linter parity — lint with the CURRENT conda-smithy via `pixi exec`, and run the `linter.py` checks conda-smithy doesn't"
+    title: "Local-vs-CI linter parity — lint with the pinned conda-smithy via `pixi exec`, and run the `linter.py` checks conda-smithy doesn't"
     symptom_signature:
       - "conda-forge-linter"
       - "linter"

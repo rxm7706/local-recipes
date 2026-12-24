@@ -421,6 +421,16 @@ class TestRecipeGenerator:
         assert "workflow_settings" not in cfy
         assert "error_overlinking" not in cfy
 
+    def test_the_maturin_recipe_conditions_its_cross_tools_on_the_host_platform(self, load_module, tmp_path):
+        """`host_platform` is the variable a recipe.yaml condition reads for the platform the
+        package installs on; `target_platform` is `noarch` for a noarch output."""
+        mod = load_module("recipe-generator.py")
+        info = mod.PackageInfo(name="thing", version="1.0.0", summary="x", build_backend="maturin")
+        text = mod.generate_recipe_yaml(info, tmp_path).read_text(encoding="utf-8")
+        assert "    - if: build_platform != host_platform\n" in text
+        assert "cross-python_${{ host_platform }}" in text
+        assert "target_platform" not in text
+
     def test_npm_no_third_party_licenses_zero_dep_pattern(
         self, load_module, tmp_path
     ):

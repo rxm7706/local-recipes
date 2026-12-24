@@ -85,6 +85,9 @@ workstation:
   # pixi configuration to distribute to developers
   pixi_config: |
     # ~/.pixi/config.toml
+    # default_channels covers `pixi exec`, `pixi init` and `pixi global install` only. A workspace
+    # install still goes to the channel its manifest names: it needs `[mirrors]`. Copy
+    # docs/reference/pixi-config-jfrog.example.toml for the full file.
     default_channels = ["https://artifactory.your-company.com/artifactory/conda-forge-virtual"]
     tls_no_verify = false
 

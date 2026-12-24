@@ -280,6 +280,61 @@ class TestExternalLintOfADualFormatFolder:
         assert seen == {"name": "demo", "files": sorted([linted, "build.sh"])}
         assert sorted(p.name for p in folder.iterdir()) == sorted([linted, other, "build.sh"])
 
+    def test_the_copy_keeps_the_config_files_an_in_place_lint_finds(self, load_module, monkeypatch, tmp_path):
+        """conda-smithy reads `conda-forge.yml`, `conda_build_config.yaml` and `variants.yaml` from the
+        recipe folder, its parent and its grandparent. The copy sits two private folders deep, with the
+        real parent's and grandparent's files beside it, so the lint neither loses the repository's own
+        files nor picks up one that another user left in the shared temporary folder."""
+        mod = load_module("validate_recipe.py")
+        root = tmp_path / "repo"
+        folder = root / "recipes" / "demo"
+        folder.mkdir(parents=True)
+        for name in ("recipe.yaml", "meta.yaml"):
+            (folder / name).write_text("x: 1\n", encoding="utf-8")
+        (root / "conda-forge.yml").write_text("from: grandparent\n", encoding="utf-8")
+        (root / "recipes" / "conda_build_config.yaml").write_text("from: parent\n", encoding="utf-8")
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            lint_dir = Path(cmd[-1])
+            seen["parent"] = sorted(p.name for p in lint_dir.parent.iterdir())
+            seen["grandparent"] = sorted(p.name for p in lint_dir.parent.parent.iterdir())
+            seen["cfy"] = (lint_dir.parent.parent / "conda-forge.yml").read_text(encoding="utf-8")
+            seen["shared"] = lint_dir.parent.parent == Path(mod.tempfile.gettempdir())
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        monkeypatch.setenv(mod.SMITHY_SPEC_ENV, "conda-smithy==0")
+        monkeypatch.setattr(mod.shutil, "which", lambda name: "/bin/pixi")
+        monkeypatch.setattr(mod.subprocess, "run", fake_run)
+
+        assert mod.run_external_lint(folder / "recipe.yaml") == ([], [], True)
+        assert seen == {
+            "parent": ["conda_build_config.yaml", "demo"],
+            "grandparent": ["conda-forge.yml", "recipes"],
+            "cfy": "from: grandparent\n",
+            "shared": False,
+        }
+
+    def test_a_copy_that_fails_is_an_error_not_a_missing_linter(self, load_module, monkeypatch, tmp_path):
+        mod = load_module("validate_recipe.py")
+        folder = tmp_path / "demo"
+        folder.mkdir()
+        for name in ("recipe.yaml", "meta.yaml"):
+            (folder / name).write_text("x: 1\n", encoding="utf-8")
+
+        def refuse(*args, **kwargs):
+            raise mod.shutil.Error([("a", "b", "Permission denied")])
+
+        monkeypatch.setenv(mod.SMITHY_SPEC_ENV, "conda-smithy==0")
+        monkeypatch.setattr(mod.shutil, "which", lambda name: "/bin/pixi")
+        monkeypatch.setattr(mod.shutil, "copytree", refuse)
+        monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: pytest.fail("the lint ran without a copy"))
+
+        errors, warnings, ran = mod.run_external_lint(folder / "recipe.yaml")
+
+        assert ran is True
+        assert len(errors) == 1 and "could not copy" in errors[0] and "Permission denied" in errors[0]
+
     def test_a_single_format_folder_is_linted_in_place(self, load_module, monkeypatch, tmp_path):
         mod = load_module("validate_recipe.py")
         folder = tmp_path / "demo"

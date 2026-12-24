@@ -46,9 +46,13 @@ build:
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   # OPT-IN: When Cargo.toml declares pyo3 abi3 feature (e.g.
   # `default = ["abi3"]` + `abi3 = ["pyo3/abi3-py3XY"]`), the wheel is
-  # CPython-stable-ABI and works from Python 3.XY up. Uncomment to mark it.
-  # python:
-  #   version_independent: true
+  # CPython-stable-ABI and works from Python 3.XY up. The opt-in is four changes
+  # together (reference/abi3-matrix-collapse.md, Variant B); `version_independent`
+  # alone still builds one artifact a Python:
+  #   build.skip: not (match(python, python_min ~ ".*") and is_abi3)
+  #   build.python.version_independent: ${{ is_abi3 }}
+  #   host: python ${{ python_min }}.* and python-abi3 ${{ python_min }}.*
+  #   run: python >=${{ python_min }}
 
 requirements:
   build:

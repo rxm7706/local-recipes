@@ -7,7 +7,7 @@ Comprehensive guide for conditional logic in conda recipes.
 Selectors allow recipes to adapt based on:
 - **Operating System**: Linux, macOS, Windows
 - **Architecture**: x86_64, ARM64, PowerPC
-- **Python Version**: py>=39, py<312
+- **Python Version**: `match(python, ">=3.12")` in recipe.yaml; `py>=312` in meta.yaml only
 - **Build Configuration**: CUDA, MPI variants
 
 ## Format Comparison
@@ -479,7 +479,7 @@ conda-render recipes/mypackage --variants "{'target_platform': 'linux-64'}"
 
 ### Common mistakes
 
-1. **Incorrect operator precedence**
+1. **Incorrect operator precedence** (meta.yaml only: in recipe.yaml the comment is ignored and `skip: true` skips every build)
    ```yaml
    # Wrong - ambiguous
    skip: true  # [linux and x86_64 or osx]
@@ -499,7 +499,7 @@ conda-render recipes/mypackage --variants "{'target_platform': 'linux-64'}"
      - cuda_compiler_version == "None"
    ```
 
-3. **Using py37 instead of py==37**
+3. **Using py37 instead of py==37** (meta.yaml only)
    ```yaml
    # Old syntax (deprecated)
    skip: true  # [py37]

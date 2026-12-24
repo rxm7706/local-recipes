@@ -21,19 +21,22 @@ Comprehensive guide for diagnosing and fixing conda-forge CI build failures.
 
 ### Failure Category Quick-Lookup
 
+The first column is the category `analyze_build_failure` returns for a log line of that shape (each row was run
+through the analyzer on 2026-12-23). `BAT_SILENT_EXIT` is this guide's name for a cause, not an analyzer category.
+
 | Category | Typical Pattern | Likely Fix |
 |----------|----------------|-----------|
-| `MISSING_DEPENDENCY` | `PackagesNotFoundError` | `check_dependencies()` → add missing dep or loosen pin |
-| `HASH_MISMATCH` | `sha256 checksum validation failed` | Recalculate with `curl -sL \| sha256sum` |
-| `COMPILER_ERROR` | `error: unknown type` | Missing header, wrong C standard, or stdlib not declared |
-| `STDLIB_MISSING` | `missing stdlib` | Add `${{ stdlib("c") }}` alongside every `compiler()` |
-| `LINKER_ERROR` | `undefined reference` | Add library to `host:` requirements |
-| `TEST_FAILURE` | `ModuleNotFoundError` | Missing `run:` dep; check `pip_check` output |
-| `NETWORK_BLOCKED` | curl/git fails under `--sandbox` or in tests | Build-time network is on by default; a test must not fetch |
+| `MISSING_DEPENDENCY` | `Cannot solve the request because of`, `No candidates were found for` | `check_dependencies()` → add missing dep or loosen pin |
+| `SOURCE` | `sha256 checksum validation failed` | Recalculate with `curl -sL \| sha256sum` |
+| `COMPILER` | `gcc: command not found`, `No CMAKE_C_COMPILER could be found` | Add `${{ compiler("c") }}` to `build:` requirements |
+| `COMPILER` | `missing stdlib('c')` | Add `${{ stdlib("c") }}` alongside every `compiler()` |
+| `LINKER` | `undefined reference to` | Add library to `host:` requirements |
+| `PYTHON` | `ModuleNotFoundError: No module named '...'` | Missing `run:` dep; check `pip_check` output |
+| `TEST_FAILURE` | `FAILED tests/test_x.py::test_y - AssertionError` | Run the tests locally; a test that needs the network is skipped in the recipe's test command |
+| `ENV_ISOLATION` | `curl ... failed ... sandbox`, `Cannot fetch ... during build phase` | Build-time network is on by default; a test must not fetch |
 | `BUILD_TOOLS` | `meson: command not found` | Add `meson`, `ninja`, or `autotools` to `build:` requirements |
-| `ENV_ISOLATION` | `command not found` | Tool missing from `build:` requirements (not on PATH in sysroot) |
-| `RESOURCE` | `MemoryError`, `Errno 28` | Reduce `-j` parallelism; clean intermediate files |
-| `BAT_SILENT_EXIT` | win-64 only: `× No license files were copied` (or other "this never ran") despite seemingly clean log; script halts after `pnpm`/`npm`/`yarn` line | `.cmd` shim invoked from `.bat` without `call` — see Windows § "Silent build.bat Termination" |
+| `SYSTEM` | `No space left on device` | Reduce `-j` parallelism; clean intermediate files |
+| `PACKAGING` (cause: `BAT_SILENT_EXIT`) | win-64 only: `× No license files were copied` (or other "this never ran") despite seemingly clean log; script halts after `pnpm`/`npm`/`yarn` line | `.cmd` shim invoked from `.bat` without `call` — see Windows § "Silent build.bat Termination" |
 
 ### Max Iteration Rule
 
@@ -238,12 +241,15 @@ The filename or extension is too long
 
 **Solution:**
 ```yaml
-# Use shorter paths (recipe.yaml; in meta.yaml the key is build.script_env)
-build:
-  script:
-    env:
+# conda-forge.yml: a shorter build folder on the Windows agents. A variable under
+# build.script.env does not move the build folder.
+azure:
+  settings_win:
+    variables:
       CONDA_BLD_PATH: C:\bld
 ```
+
+For a local build pass a short `--output-dir`.
 
 #### Line Ending Issues
 

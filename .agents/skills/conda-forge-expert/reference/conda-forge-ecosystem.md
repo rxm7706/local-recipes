@@ -43,7 +43,6 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 | [`conda-forge/conda-forge-repodata-patches-feedstock`](https://github.com/conda-forge/conda-forge-repodata-patches-feedstock) | Post-publish fix mechanism — yanks, dep-pin tweaks, and metadata corrections applied to published packages without rebuilding |
 | [`regro/conda-forge-feedstock-check-solvable`](https://github.com/regro/conda-forge-feedstock-check-solvable) | Tool used by webservices/CI to confirm a feedstock's dep tree is satisfiable before merging migration PRs |
 | [`conda-forge/conda-forge-feedstock-ops`](https://github.com/conda-forge/conda-forge-feedstock-ops) | Shared Python toolkit for feedstock automation (rerendering, version updates, lint, solvability); imported by webservices, conda-smithy, and the autotick bot |
-| [`regro/regro-cf-autotick-bot-action`](https://github.com/regro/regro-cf-autotick-bot-action) | GitHub Action wrapper that runs autotick-bot logic inside a feedstock's own CI workflow |
 | [`prefix-dev/parselmouth`](https://github.com/prefix-dev/parselmouth) | PyPI ↔ conda-forge name-mapping data service; powers `mapping_manager.py` in this project's skill (`pypi_mapping_source: parselmouth` in `skill-config.yaml`) |
 
 ## Post-Submission
@@ -62,10 +61,8 @@ The submission-to-feedstock workflow spans two GitHub orgs: **conda-forge** (the
 | [conda-forge Status Dashboard](https://conda-forge.org/status/) | Currently active migrations |
 | [conda-forge Knowledge Base](https://conda-forge.org/docs/maintainer/knowledge_base/) | Common patterns: NumPy, BLAS/LAPACK, multi-output, CUDA, MPI |
 | [v1 Recipe Support Announcement](https://conda-forge.org/blog/2025/02/27/conda-forge-v1-recipe-support/) | Why and how conda-forge adopted rattler-build / `recipe.yaml` |
-| [Rattler-Build on Conda-Forge](https://prefix.dev/blog/rattler_build_in_conda_forge) | Practical walkthrough for migrating recipes to v1 |
 | [CFEPs](https://github.com/conda-forge/cfep) | Conda-Forge Enhancement Proposals — accepted policy decisions (e.g., CFEP-25 `python_min`, CFEP-26 naming) |
 | [Recipe Format Schema](https://github.com/prefix-dev/recipe-format) | JSON schema for `recipe.yaml` — referenced via `# yaml-language-server: $schema=...` at the top of v1 recipes |
-| [Publishing to conda-forge (Rattler-Build docs)](https://rattler-build.prefix.dev/latest/publishing/) | End-to-end publishing walkthrough using the Rust toolchain |
 | [pixi-build-rattler-build](https://github.com/prefix-dev/pixi/tree/main/crates/pixi_build_rattler_build) | Configure pixi to call rattler-build as a build backend in `pixi.toml` |
 | [conda-forge Blog](https://conda-forge.org/blog/) | Long-form posts (deep-dives, retrospectives); distinct from News (terse announcements) |
 | [conda-forge User Docs](https://conda-forge.org/docs/user/) | End-user channel docs (install, configure); distinct from Maintainer Docs |

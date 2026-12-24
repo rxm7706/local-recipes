@@ -119,6 +119,40 @@ def analyze_dependencies(data: Dict) -> List[OptimizationSuggestion]:
     return suggestions
 
 
+def _python_run_upper_bound(data: Dict) -> str | None:
+    """The `run` entry that caps Python with `<`, or None.
+
+    `<4.0` is the grayskull/poetry caret default, not a range that ends: it is no cap here.
+    """
+    reqs = data.get("requirements", {}) or {}
+    for req in _flatten_reqs(reqs.get("run", [])):
+        parts = req.strip().split()
+        if not parts or parts[0].lower() != "python":
+            continue
+        spec = " ".join(parts[1:])
+        if re.fullmatch(r"<4\.0(?:\.0)?", spec.strip().split(",")[-1].strip()):
+            continue
+        if len(parts) > 1 and "<" in spec:
+            return req
+    return None
+
+
+def _tests_one_python(data: Dict) -> bool:
+    """Whether a python test of the recipe runs on one Python only (no `"*"` entry)."""
+    tests = data.get("tests") or []
+    if not isinstance(tests, list):
+        return False
+    for entry in tests:
+        block = entry.get("python") if isinstance(entry, dict) else None
+        if not isinstance(block, dict):
+            continue
+        versions = block.get("python_version")
+        listed = versions if isinstance(versions, list) else [versions]
+        if not any(str(v).strip() == "*" or "python_check_max" in str(v) for v in listed):
+            return True
+    return False
+
+
 def analyze_noarch_python_constraints(data: Dict) -> List[OptimizationSuggestion]:
     """Check noarch:python recipes for Python constraint best practices (DEP-002)."""
     suggestions = []
@@ -131,21 +165,13 @@ def analyze_noarch_python_constraints(data: Dict) -> List[OptimizationSuggestion
     # recipe.yaml spells the key run_constraints, meta.yaml run_constrained.
     flat_constrained = _flatten_reqs(reqs.get("run_constraints") or reqs.get("run_constrained") or [])
 
-    # Detect Python entry in run that carries an upper bound.
-    python_run_with_upper: str | None = None
-    for req in flat_run:
-        parts = req.strip().split()
-        if not parts or parts[0].lower() != "python":
-            continue
-        spec = " ".join(parts[1:])
-        # <4.0 / <4.0.0 is the grayskull/poetry caret default, not an
-        # upstream maximum. Drop it; do not suggest moving it to
-        # run_constraints.
-        if re.fullmatch(r"<4\.0(?:\.0)?", spec.strip().split(",")[-1].strip()):
-            continue
-        if len(parts) > 1 and "<" in spec:
-            python_run_with_upper = req
-            break
+    # Detect Python entry in run that carries an upper bound (`<4.0` is none:
+    # drop it; do not suggest moving it to run_constraints).
+    python_run_with_upper = _python_run_upper_bound(data)
+    # conda-smithy's R1-004 lets a recipe test one Python only while `run` caps
+    # Python with `<`: moved to run_constraints, the cap exempts nothing.
+    if python_run_with_upper and _tests_one_python(data):
+        return suggestions
 
     # Check whether Python already appears in run_constraints.
     python_in_constrained = any(
@@ -749,6 +775,10 @@ def analyze_noarch_python_test_matrix(data: Dict) -> List[OptimizationSuggestion
     tests = data.get("tests") or []
     if not isinstance(tests, list):
         return suggestions
+    # A recipe whose own range ends (`run` caps Python with `<`) tests the Python
+    # that still solves; conda-smithy's R1-004 allows the one-version test there.
+    if _python_run_upper_bound(data):
+        return suggestions
 
     for idx, test_entry in enumerate(tests):
         if not isinstance(test_entry, dict):
@@ -933,7 +963,7 @@ def analyze_license_placement(data: Dict) -> List[OptimizationSuggestion]:
     if not isinstance(sources, list):
         return suggestions  # single-URL source can't be pattern (3) by definition
 
-    for i, src in enumerate(sources):
+    for i, src in enumerate(flatten_sources(sources)):
         if not isinstance(src, dict):
             continue
         url = str(src.get("url", "")).strip()

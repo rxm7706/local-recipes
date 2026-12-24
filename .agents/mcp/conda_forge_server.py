@@ -902,7 +902,7 @@ async def trigger_build(
       Auto-detects the host platform from `uname -ms` if `config` is omitted.
 
     - **'docker'**: runs `python build-locally.py <config>`. Full conda-forge CI
-      fidelity (alma9 sysroot, isolated build env). Requires Docker daemon
+      fidelity (the alma9 build image, isolated build env). Requires Docker daemon
       access. Should only be invoked when the user explicitly asks for it —
       never as the default verification step (see SKILL.md Step 7a vs 7b).
 

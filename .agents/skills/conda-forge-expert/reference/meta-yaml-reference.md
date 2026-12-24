@@ -483,7 +483,7 @@ extra:
 ```yaml
 - package          # [x86_64]
 - package          # [aarch64]
-- package          # [arm64]   (same as aarch64)
+- package          # [arm64]   (osx-arm64, win-arm64; not linux-aarch64, which is [aarch64])
 - package          # [ppc64le]
 ```
 
@@ -539,7 +539,7 @@ requirements:
 ### pin_subpackage
 
 ```yaml
-# Default (x.x.x.x.x.x)
+# Default (min_pin x.x.x.x.x.x, max_pin x)
 {{ pin_subpackage('pkg') }}
 
 # With max_pin

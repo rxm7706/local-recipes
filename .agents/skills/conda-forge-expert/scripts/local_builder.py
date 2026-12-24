@@ -434,6 +434,28 @@ def loaded_rattler_config(output: str) -> str | None:
     return None
 
 
+def _declares_build_script(recipe_path: Path) -> bool:
+    """Whether the recipe, or one of its outputs, sets ``build.script``.
+
+    A ``script:`` under ``tests:`` is not a build script. A recipe that cannot be
+    parsed is read line by line, as before, so the guard never hides a parse error
+    that rattler-build would report better.
+    """
+    text = recipe_path.read_text(encoding="utf-8")
+    if YAML_AVAILABLE:
+        try:
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError:
+            doc = None
+        if isinstance(doc, dict):
+            sections = [doc.get("build")]
+            outputs = doc.get("outputs")
+            if isinstance(outputs, list):
+                sections += [output.get("build") for output in outputs if isinstance(output, dict)]
+            return any(isinstance(section, dict) and section.get("script") for section in sections)
+    return bool(re.search(r"(?m)^\s+script:", text))
+
+
 def build_one_platform(
     recipe_path: Path,
     target_platform: str,
@@ -461,7 +483,7 @@ def build_one_platform(
         and platform.system() != "Windows"
         and (recipe_path.parent / "build.bat").is_file()
         and not (recipe_path.parent / "build.sh").is_file()
-        and not re.search(r"(?m)^\s+script:", recipe_path.read_text(encoding="utf-8"))
+        and not _declares_build_script(recipe_path)
     ):
         return {
             "platform": target_platform,

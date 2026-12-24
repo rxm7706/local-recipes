@@ -96,7 +96,7 @@ These tools wrap the cf_atlas data layer (~16 schema versions, 15 pipeline phase
 
 - **`submit_pr` and `update_recipe_from_github`** — always run `dry_run=True` first to verify prerequisites (gh auth, fork presence, branch state).
 - **`migrate_to_v1`** — preserves the original `meta.yaml`. Validate the converted `recipe.yaml` first, then remove `meta.yaml` manually. Never leave both files in the same recipe directory at build time.
-- **`check_dependencies` JFrog support** — for air-gapped or corporate environments, pass `channel="https://your-jfrog-host/conda-forge"` plus the `JFROG_API_KEY` env var (or `JFROG_USERNAME` + `JFROG_PASSWORD`). See `docs/enterprise-deployment.md`.
+- **`check_dependencies` JFrog support** — for air-gapped or corporate environments, pass `channel="https://your-jfrog-host/conda-forge"` plus the `JFROG_API_KEY` env var (or `JFROG_USERNAME` + `JFROG_PASSWORD`). See `docs/explanation/enterprise-deployment.md`.
 - **`update_cve_database`** — runs offline-friendly (downloads OSV.dev's full database to `~/.cache/conda-forge-skill/`); use during initial setup or to refresh CVE feed. Not needed before each scan if the database is recent.
 
 ## See also

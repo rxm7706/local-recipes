@@ -87,6 +87,14 @@ def test_osx_builds_off_a_mac_use_the_built_in_signer(tmp_path, target, system, 
     assert f"SIGNER {signer}" in done.stdout
 
 
+def test_the_injected_cross_tools_are_conditioned_on_the_host_platform(tmp_path):
+    done = _run(tmp_path, "osx-arm64")
+
+    assert done.returncode == 0, done.stderr
+    assert "    - if: build_platform != host_platform\n      then:\n        - cctools_osx-arm64\n" in done.stdout
+    assert "target_platform" not in done.stdout
+
+
 @pytest.mark.parametrize("variants", ["c_stdlib_version:\n- 12.3\n", "c_stdlib_version:  # [unix]\n  - '12.3'  # [x86_64]\n"])
 @pytest.mark.parametrize(
     ("target", "overrides"),

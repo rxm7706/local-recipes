@@ -67,6 +67,7 @@ build:
 
 ```yaml
 context:
+  name: mypackage
   version: "1.2.3"
   major_minor: ${{ (version | split('.'))[0:2] | join('.') }}
   first_letter: ${{ name[0] }}

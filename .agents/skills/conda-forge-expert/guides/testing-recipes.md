@@ -370,10 +370,13 @@ tests:
 ### Test Multiple Python Versions
 
 ```bash
-# Build a compiled recipe for one Python. Leave the pinning file out: overlaid
-# on it, a single-value override fails on the is_python_min zip key.
-rattler-build build -r recipe.yaml -c conda-forge --variant python=3.12
-rattler-build build -r recipe.yaml -c conda-forge --variant python=3.13
+# Build a compiled recipe for one Python. Pass the platform file, which names
+# c_stdlib (without it `stdlib("c")` does not render) and the channel (so no
+# `-c`: "channel_sources and channels cannot both be set"), and leave the
+# pinning file out: overlaid on it, a single-value override fails on the
+# is_python_min zip key.
+rattler-build build -r recipe.yaml -m .ci_support/linux64.yaml --variant python=3.12
+rattler-build build -r recipe.yaml -m .ci_support/linux64.yaml --variant python=3.13
 ```
 
 ### Test with conda_build_config.yaml

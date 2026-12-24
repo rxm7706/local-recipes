@@ -40,7 +40,7 @@ import urllib.request
 from base64 import b64encode
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote as _url_quote, urlparse
+from urllib.parse import quote as _url_quote, urlparse, urlsplit, urlunsplit
 
 # ── SSL / truststore injection ───────────────────────────────────────────────
 
@@ -733,6 +733,68 @@ def _merge_pixi_layer(merged: dict, layer: dict) -> None:
             merged[key] = value
 
 
+def _normalise_mirror_source(url: str) -> str:
+    """A `mirrors` source as pixi compares it: a URL, so scheme and host fold
+    case and a bare host has its root slash."""
+    parts = urlsplit(url)
+    if not parts.scheme or not parts.netloc:
+        return url
+    userinfo, at, hostport = parts.netloc.rpartition("@")
+    netloc = f"{userinfo}{at}{hostport.lower()}"
+    return urlunsplit((parts.scheme.lower(), netloc, parts.path or "/", parts.query, parts.fragment))
+
+
+def _is_url(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    parts = urlsplit(value)
+    return bool(parts.scheme) and (bool(parts.netloc) or parts.scheme == "file")
+
+
+_PIXI_KEYRING_PROVIDERS: frozenset[str] = frozenset({"disabled", "subprocess"})
+
+
+def _pixi_layer_refusal(layer: dict) -> str | None:
+    """Why pixi would refuse this config file, judged on the keys this module
+    reads, else None.
+
+    pixi refuses a whole file that fails to validate, so none of its keys applies.
+    Only `mirrors`, `default-channels` and `pypi-config` are judged here: a file
+    pixi refuses for another key is still read, which can allowlist a host pixi
+    does not use. Such a file is one the operator wrote and pixi itself reports.
+    """
+    mirrors = layer.get("mirrors")
+    if mirrors is not None:
+        if not isinstance(mirrors, dict):
+            return "`mirrors` is not a table"
+        for source, targets in mirrors.items():
+            if not _is_url(source):
+                return f"mirror source {source!r} is not a URL"
+            if not isinstance(targets, list) or not all(_is_url(t) for t in targets):
+                return f"the targets of mirror {source!r} are not a list of URLs"
+    if "default-channels" in layer and "default_channels" in layer:
+        return "`default-channels` and `default_channels` are both set"
+    for spelling in ("default-channels", "default_channels"):
+        channels = layer.get(spelling)
+        if channels is not None and not (
+            isinstance(channels, list) and all(isinstance(c, str) for c in channels)
+        ):
+            return f"`{spelling}` is not a list of strings"
+    pypi = layer.get("pypi-config")
+    if pypi is not None:
+        if not isinstance(pypi, dict):
+            return "`pypi-config` is not a table"
+        if "index-url" in pypi and not _is_url(pypi["index-url"]):
+            return "`pypi-config.index-url` is not a URL"
+        extra = pypi.get("extra-index-urls")
+        if extra is not None and not (isinstance(extra, list) and all(_is_url(u) for u in extra)):
+            return "`pypi-config.extra-index-urls` is not a list of URLs"
+        provider = pypi.get("keyring-provider")
+        if provider is not None and provider not in _PIXI_KEYRING_PROVIDERS:
+            return f"`pypi-config.keyring-provider` is {provider!r}"
+    return None
+
+
 # The spellings pixi reads as true in a boolean env var.
 _PIXI_TRUE: frozenset[str] = frozenset({"y", "yes", "t", "true", "on", "1"})
 
@@ -747,9 +809,12 @@ def _pixi_config_layers(root: Path, platform: str = sys.platform) -> list[tuple[
     `PIXI_NO_CONFIG` leaves the project file; `PIXI_CONFIG_FILE` stands for
     every system and user file.
 
-    One deliberate difference: an empty `PIXI_HOME` makes pixi read
-    `./config.toml`. No file is read for it here, so a checkout cannot add a
-    host to the JFrog allowlist (see `_configured_enterprise_hosts`).
+    Three deliberate differences, each on the side of withholding a credential
+    (see `_configured_enterprise_hosts`): an empty `PIXI_HOME` or `RATTLER_HOME`
+    makes pixi read `./config.toml`, and no file is read for either here, so a
+    checkout cannot add a host to the JFrog allowlist; and on Windows pixi reads
+    the two `C:\\ProgramData` files when no non-administrator can modify them,
+    which cannot be checked from here, so neither is read.
     """
     project = (root / ".pixi" / "config.toml", False)
     if os.environ.get("PIXI_NO_CONFIG", "").lower() in _PIXI_TRUE:
@@ -778,9 +843,16 @@ def _pixi_config_layers(root: Path, platform: str = sys.platform) -> list[tuple[
     elif pixi_home:
         own.append(Path(pixi_home) / "config.toml")
 
-    return [
+    # pixi reads a system-wide file on Windows only when no non-administrator can
+    # modify it (`read_trusted`, the 0.86.0 security fix). An access list cannot be
+    # checked from here, so on Windows no system file is a layer: a mirror named
+    # only there is not allowlisted and gets no credential, the safe direction.
+    system = [] if platform == "win32" else [
         (_PIXI_SYSTEM_CONFIG.parent.parent / "rattler" / "config.toml", True),
         (_PIXI_SYSTEM_CONFIG, False),
+    ]
+    return [
+        *system,
         *((path, True) for path in shared if path not in own),
         *((path, False) for path in own),
         project,
@@ -797,8 +869,9 @@ def read_pixi_config() -> dict:
 
     * a non-empty `default-channels` replaces the lower list whole; an empty
       one is unset, and `default_channels` is another spelling of the key;
-    * `mirrors` is a union over its source-URL keys; a source named in two
-      layers takes the later layer's target list whole;
+    * `mirrors` is a union over its source-URL keys, compared as URLs (scheme
+      and host fold case, a bare host has its root slash); a source named in
+      two layers takes the later layer's target list whole;
     * `pypi-config` merges per key (`index-url`: the latest layer that sets
       one), except `extra-index-urls`, which concatenates, earlier layer
       first. pixi drops the table from a shared `rattler` file.
@@ -832,6 +905,14 @@ def read_pixi_config() -> dict:
         except Exception as e:
             _log(f"_http: skipping malformed pixi config at {p}: {e}")
             continue
+        refusal = _pixi_layer_refusal(layer)
+        if refusal:
+            _log(f"_http: skipping pixi config at {p}, which pixi refuses: {refusal}")
+            continue
+        if isinstance(layer.get("mirrors"), dict):
+            layer["mirrors"] = {
+                _normalise_mirror_source(source): targets for source, targets in layer["mirrors"].items()
+            }
         if shared:
             layer.pop("pypi-config", None)
         alias = layer.pop("default_channels", None)

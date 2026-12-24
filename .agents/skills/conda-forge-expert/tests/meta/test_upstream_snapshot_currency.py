@@ -11,7 +11,10 @@ this folder:
 - ``rattler-build``: the highest version among the packages of ``pixi.lock``;
 - ``conda-smithy``: the version ``CFE_CONDA_SMITHY_SPEC`` pins in ``pixi.toml``;
 - ``pixi``: the ``requires-pixi`` floor of ``pixi.toml``, which may be below the recorded version and not above it;
-- ``python-min``: the first ``python_min`` of the repository's ``conda_build_config.yaml``.
+- ``conda-forge-pinning``: the highest version of that package in ``pixi.lock``. It is the pinning a build
+  reads, installed as ``<env>/conda_build_config.yaml``; a lock refresh that moves it moves every global pin;
+- ``python-min``: the first ``python_min`` of the repository's ``conda_build_config.yaml``, the tracked copy of
+  that pinning, which is re-synced by hand and can lag the installed one.
 """
 from __future__ import annotations
 
@@ -28,7 +31,7 @@ from packaging.version import Version
 _REPO_ROOT = Path(__file__).resolve().parents[5]
 _SNAPSHOT = _REPO_ROOT / ".claude" / "docs" / "cfe-upstream-knowledge-base.md"
 _CARD = "docs/reference/cfe-upstream-agent-card.md"
-_PINS = ("rattler-build", "conda-smithy", "pixi", "python-min")
+_PINS = ("rattler-build", "conda-smithy", "pixi", "conda-forge-pinning", "python-min")
 _NEXT_STEP = (
     "A pin moved and the snapshot has not. Read what changed upstream between the two versions, correct "
     f"{_SNAPSHOT.relative_to(_REPO_ROOT)} (a dated addendum) and {_CARD}, then move the recorded version. "
@@ -85,6 +88,7 @@ def _estate() -> dict[str, tuple[str, str]]:
         "rattler-build": (_highest_locked(_REPO_ROOT / "pixi.lock", "rattler-build"), "pixi.lock"),
         "conda-smithy": (_exact(spec), "CFE_CONDA_SMITHY_SPEC in pixi.toml"),
         "pixi": (_floor(manifest["workspace"]["requires-pixi"]), "requires-pixi in pixi.toml"),
+        "conda-forge-pinning": (_highest_locked(_REPO_ROOT / "pixi.lock", "conda-forge-pinning"), "pixi.lock"),
         "python-min": (str(pinning["python_min"][0]), "python_min in conda_build_config.yaml"),
     }
 
@@ -132,9 +136,13 @@ def test_a_pixi_floor_below_the_record_is_covered(tmp_path):
     [
         ("# no frontmatter\n", "no `verified-against:` record"),
         ("---\nverified: 2026-12-23\n---\n", "no `verified-against:` record"),
-        ("---\nverified-against:\n  pixi: '0.87.0'\n---\n", "rattler-build, conda-smithy, python-min"),
         (
-            "---\nverified-against: {rattler-build: '1', conda-smithy: '1', pixi: '1', python-min: 3.10}\n---\n",
+            "---\nverified-against:\n  pixi: '0.87.0'\n---\n",
+            "rattler-build, conda-smithy, conda-forge-pinning, python-min",
+        ),
+        (
+            "---\nverified-against: {rattler-build: '1', conda-smithy: '1', pixi: '1', "
+            "conda-forge-pinning: '1', python-min: 3.10}\n---\n",
             "quote the version of python-min",
         ),
     ],

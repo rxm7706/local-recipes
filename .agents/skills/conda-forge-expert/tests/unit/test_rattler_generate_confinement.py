@@ -10,7 +10,8 @@ recipe that was already in the folder, rewrote its first line and replaced its
 The stub below stands in for rattler-build and follows what the real 0.81.0 binary
 did on 2026-12-23: `cran -w` and `cpan -w` write `<name>/recipe.yaml` under the
 working directory, and `luarocks` prints the recipe unless `--write-to` names
-something other than `.`.
+something other than `.`. With `--tree` it skips a dependency whose folder exists
+under its working directory (`cran.rs`, read at v0.82.0).
 """
 from __future__ import annotations
 
@@ -70,8 +71,10 @@ def main() -> int:
     if override:
         names = [override]
 
-    for name in names:
+    for position, name in enumerate(names):
         text = RECIPE.format(name=name)
+        if writes and position > 0 and Path(name).exists():
+            continue  # rattler-build skips a dependency whose folder exists in its working directory
         if writes:
             target = Path(name) / "recipe.yaml"
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -278,3 +281,42 @@ def test_the_cran_tree_command_reports_every_recipe_it_wrote(
         assert f"Generated: {output_dir / name / 'recipe.yaml'}" in out
     after = _tree(output_dir)
     assert {key: after[key] for key in _OTHER_TREE} == _OTHER_TREE
+
+
+def test_a_tree_run_leaves_a_dependency_that_already_has_a_folder_alone(
+    generator, stub_rattler, output_dir
+):
+    """rattler-build skips a dependency whose folder exists where it runs.
+
+    The tool runs in a folder of its own, so that folder has to show it which
+    names the output folder already holds; otherwise every dependency is generated
+    again and replaces a recipe somebody wrote.
+    """
+    kept = output_dir / "r-dependency"
+    kept.mkdir()
+    (kept / "recipe.yaml").write_bytes(b"# written by hand\n")
+    (kept / "conda-forge.yml").write_bytes(b"# tuned by hand\n")
+
+    produced = generator._run_rattler_generate("cran", ["-w", "--tree", "glue"], output_dir)
+
+    assert produced == [output_dir / "r-glue" / "recipe.yaml"]
+    assert (kept / "recipe.yaml").read_bytes() == b"# written by hand\n"
+    assert (kept / "conda-forge.yml").read_bytes() == b"# tuned by hand\n"
+    assert not (kept / "recipe.yaml.bak").exists()
+    after = _tree(output_dir)
+    assert {key: after[key] for key in _OTHER_TREE} == _OTHER_TREE
+
+
+def test_a_regenerated_recipe_keeps_the_conda_forge_yml_it_already_had(
+    generator, stub_rattler, output_dir
+):
+    earlier = output_dir / "r-glue"
+    earlier.mkdir()
+    (earlier / "recipe.yaml").write_bytes(b"# edited by hand\n")
+    (earlier / "conda-forge.yml").write_bytes(b"# tuned by hand\n")
+
+    generator._run_rattler_generate("cran", ["-w", "glue"], output_dir)
+
+    assert "name: r-glue\n" in (earlier / "recipe.yaml").read_text(encoding="utf-8")
+    assert (earlier / "recipe.yaml.bak").read_bytes() == b"# edited by hand\n"
+    assert (earlier / "conda-forge.yml").read_bytes() == b"# tuned by hand\n"
