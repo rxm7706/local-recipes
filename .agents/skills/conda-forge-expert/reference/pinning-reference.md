@@ -12,16 +12,16 @@ Version pinning ensures:
 ## Pinning Hierarchy
 
 ```
-Global Pins (conda-forge-pinning)
-    ↓
-feedstock conda_build_config.yaml
-    ↓
-recipe conda_build_config.yaml
-    ↓
+Global pins (conda-forge-pinning)      <- base
+    ↓ overridden by
+recipe/conda_build_config.yaml
+    ↓ narrowed by
 inline requirements
 ```
 
-Higher levels override lower levels.
+Each lower level overrides or tightens the one above. On a feedstock the
+"feedstock" and "recipe" variant files are the same
+`recipe/conda_build_config.yaml`.
 
 ## Pin Expression Syntax
 
@@ -42,7 +42,7 @@ Higher levels override lower levels.
 requirements:
   run:
     - numpy >=2.0
-    - python >=3.10
+    - python >=3.12
     - click >=8.0,<9
 ```
 
@@ -50,42 +50,23 @@ requirements:
 
 ### Global Pins (Root Level)
 
-```yaml
-# conda_build_config.yaml (root of repo)
-# Current conda-forge build matrix (as of Apr 2026):
-python:
-  - "3.10"
-  - "3.11"
-  - "3.12"
-  - "3.13"
-  # "3.14" added for win-arm64; Python 3.9 dropped Aug 2025
+The global values live in conda-forge-pinning's `conda_build_config.yaml`.
+Read them there; a copy on this page goes stale. In a `cfe` environment the
+file is installed at the environment root:
 
-# NumPy 2.x is the global default since Jun 2025; 1.26 no longer in the matrix
-numpy:
-  - "2"
-
-python_min:
-  - "3.10"   # conda-forge floor; use this for noarch:python (CFEP-25)
+```bash
+grep -A6 -E '^(python|python_min|numpy):' "$CONDA_PREFIX/conda_build_config.yaml"
 ```
 
-### Current Global Pins (Apr 2026)
+The floor for `noarch: python` (CFEP-25) is its `python_min`.
 
-Key pins from conda-forge-pinning feedstock — these are managed globally and propagate via migrators:
+### Current Global Pins
 
-| Package | Current Pin | Notes |
-|---------|-------------|-------|
-| **Python** | 3.10, 3.11, 3.12, 3.13 | 3.14 for win-arm64; 3.9 dropped Aug 2025 |
-| **NumPy** | 2 | 1.26 removed from matrix Jun 2025 |
-| **GCC (Linux)** | 14 | Updated; do not pin compiler version manually |
-| **Clang (macOS)** | 19 | Updated; use `${{ compiler("c") }}` macro |
-| **MSVC (Windows)** | 2022 | VS2022; `compiler_stack` deprecated |
-| **CUDA** | 12.9 | Latest stable |
-| **OpenSSL** | 3.5 | |
-| **Boost** | 1.88 | |
-| **HDF5** | 1.14.6 | |
-| **Arrow** | 20.0–23.0 | Multiple variants supported |
-| **PyTorch** | 2.9 | |
-| **Qt5** | 5.15 | Qt6: 6.10 |
+These are managed globally and propagate via migrators. Read today's values:
+
+```bash
+grep -A6 -E '^(c_compiler_version|cxx_compiler_version|cuda_compiler_version|openssl|libboost_devel|hdf5|libarrow|pytorch):' "$CONDA_PREFIX/conda_build_config.yaml"
+```
 
 > **Important**: Never pin compiler versions manually in recipes. Use `${{ compiler("c") }}` and let the global pin resolve the version. The `compiler_stack` config option is deprecated.
 
@@ -94,7 +75,7 @@ Key pins from conda-forge-pinning feedstock — these are managed globally and p
 ```yaml
 # recipes/mypackage/conda_build_config.yaml
 python_min:
-  - "3.11"  # Override global 3.10 minimum
+  - "3.12"  # Above the global floor: upstream requires it
 
 numpy:
   - "2.0"   # Only build against numpy 2.0
@@ -144,7 +125,8 @@ Pin outputs within the same recipe.
 ```yaml
 requirements:
   run:
-    # Default - pins to exact build
+    # Default - a range, not an exact pin: version 1.2.3 gives >=1.2.3,<2.0a0.
+    # The exact build needs exact=true.
     - ${{ pin_subpackage("libmypackage") }}
 
     # Upper bound only
@@ -175,12 +157,14 @@ requirements:
 
 For package version `1.2.3`:
 
-| Bound | Result |
-|-------|--------|
-| `x` | `>=1,<2` |
-| `x.x` | `>=1.2,<1.3` |
-| `x.x.x` | `>=1.2.3,<1.2.4` |
-| `exact=true` | `==1.2.3` |
+| `upper_bound` | Result |
+|---------------|--------|
+| `x` (default) | `>=1.2.3,<2.0a0` |
+| `x.x` | `>=1.2.3,<1.3.0a0` |
+| `x.x.x` | `>=1.2.3,<1.2.4.0a0` |
+| `exact=true` | `==1.2.3` plus the build string |
+
+The lower bound stays the full version unless `lower_bound` shortens it.
 
 ## pin_compatible
 
@@ -191,11 +175,11 @@ Pin to a package from host requirements.
 ```yaml
 requirements:
   host:
-    - numpy
+    - plotly
   run:
-    - ${{ pin_compatible("numpy") }}
-    - ${{ pin_compatible("numpy", upper_bound="x.x") }}
-    - ${{ pin_compatible("numpy", lower_bound="x.x", upper_bound="x.x.x") }}
+    - ${{ pin_compatible("plotly") }}
+    - ${{ pin_compatible("plotly", upper_bound="x.x") }}
+    - ${{ pin_compatible("plotly", lower_bound="x.x", upper_bound="x.x.x") }}
 ```
 
 ### meta.yaml Syntax
@@ -203,11 +187,14 @@ requirements:
 ```yaml
 requirements:
   host:
-    - numpy
+    - plotly
   run:
-    - {{ pin_compatible('numpy') }}
-    - {{ pin_compatible('numpy', max_pin='x.x') }}
+    - {{ pin_compatible('plotly') }}
+    - {{ pin_compatible('plotly', max_pin='x.x') }}
 ```
+
+The package name is a placeholder for one with no `run_exports`. Do not do this
+with `numpy` (see § NumPy ABI Compatibility).
 
 ## run_exports
 
@@ -217,27 +204,24 @@ Automatically add runtime dependencies when package is used.
 
 | Type | When applied |
 |------|--------------|
-| `strong` | Always propagated to run |
-| `weak` | Propagated to run unless overridden |
+| `strong` | Added to run when the package is a build or host dependency |
+| `weak` | Added to run only when the package is a host dependency |
+| `weak_constraints` | As `weak`, but into `run_constraints` |
+| `strong_constraints` | As `strong`, but into `run_constraints` |
+| `noarch` | Added only for downstream `noarch` packages |
 
 ### recipe.yaml
 
-```yaml
-build:
-  run_exports:
-    strong:
-      - ${{ pin_subpackage(name, upper_bound="x.x") }}
-    weak:
-      - ${{ pin_subpackage(name, upper_bound="x") }}
-```
-
-Or in requirements section:
+`run_exports` is a key of `requirements`. Under `build` rattler-build refuses the
+recipe (`unknown field 'run_exports'`).
 
 ```yaml
 requirements:
   run_exports:
     strong:
       - ${{ pin_subpackage(name, upper_bound="x.x") }}
+    weak:
+      - ${{ pin_subpackage(name, upper_bound="x") }}
 ```
 
 ### meta.yaml
@@ -285,14 +269,12 @@ build:
 
 ## CFEP-25: python_min
 
-Required for `noarch: python` packages.
+Required for `noarch: python` packages. Declare no `python_min` at the floor:
+conda-forge-pinning supplies it (see `python-min-policy.md`).
 
 ### recipe.yaml
 
 ```yaml
-context:
-  python_min: "3.10"
-
 build:
   noarch: python
 
@@ -312,7 +294,7 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
   run:
     - python >={{ python_min }}
@@ -323,7 +305,7 @@ requirements:
 ```yaml
 # recipes/mypackage/conda_build_config.yaml
 python_min:
-  - "3.11"  # Package requires Python 3.11+
+  - "3.12"  # Package requires Python 3.12+
 ```
 
 ## Common Pinning Patterns
@@ -335,7 +317,7 @@ python_min:
 outputs:
   - package:
       name: libmypackage
-    build:
+    requirements:
       run_exports:
         - ${{ pin_subpackage("libmypackage", upper_bound="x.x") }}
 
@@ -374,7 +356,7 @@ requirements:
     - numpy
   run:
     - python
-    - ${{ pin_compatible("numpy") }}
+    - numpy
 
 # meta.yaml
 requirements:
@@ -383,14 +365,18 @@ requirements:
     - numpy
   run:
     - python
-    - {{ pin_compatible('numpy') }}
+    - numpy
 ```
+
+`numpy` in `host` is enough: its `run_exports` sets the runtime range. Add
+`numpy >=X` to `run` only when upstream needs a higher floor. Never
+`pin_compatible` numpy: it makes the build's numpy the runtime floor.
 
 ### C/C++ Library ABI
 
 ```yaml
 # recipe.yaml
-build:
+requirements:
   run_exports:
     # Major version compatibility
     - ${{ pin_subpackage(name, upper_bound="x") }}
@@ -405,7 +391,7 @@ build:
 
 ```yaml
 # recipe.yaml
-build:
+requirements:
   run_exports:
     strong:
       - ${{ pin_subpackage(name, exact=true) }}
@@ -417,7 +403,7 @@ build:
       - {{ pin_subpackage(name, exact=True) }}
 ```
 
-## run_constrained
+## run_constraints (meta.yaml: run_constrained)
 
 Optional/soft dependencies with version constraints.
 
@@ -425,7 +411,7 @@ Optional/soft dependencies with version constraints.
 
 ```yaml
 requirements:
-  run_constrained:
+  run_constraints:
     - scipy >=1.0           # If scipy installed, must be >=1.0
     - matplotlib >=3.0      # If matplotlib installed, must be >=3.0
 ```
@@ -446,13 +432,13 @@ requirements:
 ```yaml
 # conda_build_config.yaml
 python:
-  - "3.10"
-  - "3.11"
   - "3.12"
+  - "3.13"
+  - "3.14"
 
 numpy:
-  - "1.26"
-  - "2.0"
+  - "2.1"
+  - "2.3"
 
 # Creates 6 variants: 3 python x 2 numpy
 ```
@@ -464,66 +450,71 @@ Build specific combinations only:
 ```yaml
 # conda_build_config.yaml
 python:
-  - "3.10"
-  - "3.11"
   - "3.12"
+  - "3.13"
+  - "3.14"
 
 numpy:
-  - "1.26"
-  - "1.26"
-  - "2.0"
+  - "2.1"
+  - "2.1"
+  - "2.3"
 
 zip_keys:
   - [python, numpy]
 
-# Creates 3 variants: (3.10, 1.26), (3.11, 1.26), (3.12, 2.0)
+# Creates 3 variants: (3.12, 2.1), (3.13, 2.1), (3.14, 2.3)
 ```
 
 ### Excluding Combinations
 
-```yaml
-# conda_build_config.yaml
-python:
-  - "3.10"
-  - "3.11"
-  - "3.12"
+rattler-build loads `variants.yaml` (or `conda_build_config.yaml`) found next
+to `recipe.yaml`. To drop a combination use `build.skip` in the recipe; variant
+files have no skip key:
 
-# Skip Python 3.10 on Windows
-skip:
-  - python == "3.10"  # [win]
+```yaml
+# recipe.yaml
+build:
+  skip:
+    - win and match(python, "3.12.*")
 ```
 
 ## Platform-Specific Pins
 
 ```yaml
 # conda_build_config.yaml
-# CUDA — active variants are 12.9 and 13.0 as of May 2026.
-# CUDA 11.8 was removed Jun 2025; the legacy opt-back via .ci_support/migrations/cuda118.yaml
-# no longer works (the migrations entry was removed from staged-recipes upstream).
-cuda_compiler_version:
-  - "12.9"          # [linux or win]
-  - "13.0"          # [linux or win]
-
 # macOS SDK — minimum is 11.0 since Feb 2026.
 MACOSX_SDK_VERSION:
   - "11.0"          # [osx]
 ```
 
+**CUDA.** The active variants are the pinning's `cuda_compiler_version` list; do
+not copy it into a recipe. CUDA 11.8 was removed Jun 2025, and the old opt-back
+through `.ci_support/migrations/cuda118.yaml` no longer works.
+
+**Minimum GPU architecture** (optional): add `cuda_arch_version` to
+`recipe/conda_build_config.yaml` and `cuda-arch ${{ cuda_arch_version }}.*` to the
+`host` and test requirements; conda-forge CI sets `CONDA_OVERRIDE_CUDA_ARCH`
+from it. Without the `.*` rattler-build refuses the spec ("missing range
+specifier").
+
 ### Active Variant Matrix (May 2026)
 
-The conda-forge staged-recipes repo ships these `.ci_support/*.yaml` variant configs:
+This repository's `.ci_support/` holds these variant configs:
 
 | Variant config | Platform | Purpose |
 |---|---|---|
 | `linux64.yaml` | linux-64 | Default Linux x86_64 build (no CUDA) |
 | `linux64_cuda129.yaml` | linux-64 | Linux x86_64 with CUDA 12.9 |
 | `linux64_cuda130.yaml` | linux-64 | Linux x86_64 with CUDA 13.0 |
-| `linux_aarch64.yaml` | linux-aarch64 | Linux ARM64 (no CUDA, NVIDIA Tegra excepted) |
-| `osx_64.yaml` | osx-64 | macOS Intel |
-| `osx_arm64.yaml` | osx-arm64 | macOS Apple Silicon (added May 2026) |
+| `linux64_cuda102.yaml`, `linux64_cuda110.yaml`, `linux64_cuda111.yaml`, `linux64_cuda112.yaml`, `linux64_cuda118.yaml`, `linux64_cuda120.yaml` | linux-64 | Older CUDA configs still on disk; do not build a new recipe against them |
+| `linux_aarch64.yaml` | linux-aarch64 | Linux ARM64 (no CUDA) |
+| `osx64.yaml` | osx-64 | macOS Intel |
+| `osxarm64.yaml` | osx-arm64 | macOS Apple Silicon; the file the skill's local builder reads |
+| `osx_arm64.yaml` | osx-arm64 | Same content as `osxarm64.yaml` |
 | `win64.yaml` | win-64 | Windows x86_64 |
+| `local_testing_overrides.yaml` | linux, osx | `c_stdlib_version` values for local builds, not for CI |
 
-`linux64.yaml` and `linux_aarch64.yaml` no longer pin `python: 3.12.* *_cpython` or set `python_min: '3.10'` (May 2026 upstream change). Recipes are now responsible for declaring their own `python_min` and Python matrix expectations — see SKILL.md § Python Version Policy rule #6.
+`linux64.yaml` and `linux_aarch64.yaml` no longer pin a Python or a `python_min` (May 2026 upstream change). A recipe at the default floor declares no `python_min`: conda-forge-pinning supplies it (SKILL.md § Python Version Policy rule 6).
 
 ### NVIDIA Tegra (ARM aarch64 SOC)
 
@@ -549,7 +540,7 @@ conda install -c conda-forge -c conda-forge/label/mpi-external mpich
 
 ## CI Support Files
 
-Platform-specific configs in `.ci_support/`:
+Platform-specific configs a rerender writes into a feedstock's `.ci_support/`:
 
 ```
 .ci_support/
@@ -558,21 +549,21 @@ Platform-specific configs in `.ci_support/`:
 ├── osx_64_.yaml
 ├── osx_arm64_.yaml
 ├── win_64_.yaml
-└── linux_64_python3.10.yaml
+└── linux_64_python3.12.yaml
 ```
 
 ### Example ci_support file
 
 ```yaml
-# .ci_support/linux_64_python3.12.yaml
+# .ci_support/linux_64_python3.12.yaml (rerender writes it; never edit it)
 c_compiler:
   - gcc
 c_compiler_version:
-  - "14"          # GCC 14 as of Apr 2026
+  - "<the pinning's c_compiler_version on the day of the rerender>"
 cxx_compiler:
   - gxx
 cxx_compiler_version:
-  - "14"
+  - "<the pinning's cxx_compiler_version>"
 python:
   - "3.12"
 target_platform:
@@ -626,7 +617,7 @@ requirements:
 ### 2. Pin Libraries by Major.Minor
 
 ```yaml
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 ```
@@ -657,13 +648,17 @@ requirements:
 
 ### 5. Test Pin Ranges
 
-Before submission:
+Before submission, read the versions conda-forge builds today from the pinning
+(`python_min` is the oldest Python, the last `python` entry the newest; `numpy`
+is the version builds compile against), then test both ends:
 ```bash
-# Test with oldest supported version
-mamba create -n test python=3.10 numpy=1.26 mypackage
+grep -A6 -E '^(python|python_min|numpy):' "$CONDA_PREFIX/conda_build_config.yaml"
 
-# Test with newest
-mamba create -n test python=3.12 numpy=2.0 mypackage
+# Oldest Python
+mamba create -n test-floor python=<python_min> mypackage
+
+# Newest
+mamba create -n test-newest python=<newest python> mypackage
 ```
 
 ## Common Issues
@@ -700,11 +695,11 @@ requirements:
 
 ```yaml
 # Problem: downstream packages don't get runtime dep
-build:
+requirements:
   # No run_exports
 
 # Solution: add run_exports for libraries
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 ```
@@ -714,4 +709,4 @@ build:
 - [conda-forge Pinning Policy](https://conda-forge.org/docs/maintainer/pinning_deps/)
 - [conda-forge-pinning Feedstock](https://github.com/conda-forge/conda-forge-pinning-feedstock)
 - [CFEP-25: python_min](https://github.com/conda-forge/cfep/blob/main/cfep-25.md)
-- [rattler-build Pinning](https://rattler-build.prefix.dev/latest/reference/variants/)
+- [rattler-build Pinning](https://rattler-build.prefix.dev/latest/variants/)

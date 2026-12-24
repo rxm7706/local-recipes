@@ -42,7 +42,13 @@ requirements:
     - ninja
   host:
     - if: cuda_compiler_version != "None"
-      then: cuda-version ${{ cuda_compiler_version }}
+      then: cuda-version ${{ cuda_compiler_version }}.*
+    # Minimum GPU architecture (optional): add cuda_arch_version to
+    # recipe/conda_build_config.yaml and cuda-arch to the host and test
+    # requirements. conda-forge CI sets CONDA_OVERRIDE_CUDA_ARCH from it.
+    # The `.*` matters: recipe.yaml refuses a bare version as a match spec.
+    # - if: cuda_compiler_version != "None"
+    #   then: cuda-arch ${{ cuda_arch_version }}.*
   run:
     - if: cuda_compiler_version != "None"
       then: __cuda >=${{ cuda_compiler_version_min }}
@@ -50,6 +56,10 @@ requirements:
 tests:
   - script:
       - ${{ name }} --version
+    # requirements:
+    #   run:
+    #     - if: cuda_compiler_version != "None"
+    #       then: cuda-arch ${{ cuda_arch_version }}.*
   - python:
       imports:
         - ${{ name }}

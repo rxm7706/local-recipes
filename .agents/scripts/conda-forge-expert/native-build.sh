@@ -87,10 +87,10 @@ else
 fi
 RECIPE_CBC="${RECIPE_DIR}/conda_build_config.yaml"
 
-# Honor the recipe's own conda_build_config.yaml when present. Passing explicit
-# --variant-config flags disables rattler-build's auto-discovery, so without
-# this line keys like c_stdlib_version / MACOSX_SDK_VERSION / channel_sources
-# from the recipe would be silently dropped (see the getdaft rust_dev case).
+# Pass the recipe's own conda_build_config.yaml last. rattler-build loads it
+# without this line too, but ranks it below every --variant-config, so the
+# pinning would override its c_stdlib_version / MACOSX_SDK_VERSION /
+# channel_sources (see the getdaft rust_dev case).
 if [[ -f "${RECIPE_CBC}" ]]; then
   CMD+=(--variant-config "${RECIPE_CBC}")
   echo "→ recipe-level variant config: ${RECIPE_CBC}" >&2
@@ -158,6 +158,17 @@ PY
   else
     echo "→ auto-injected local channel: file://${LOCAL_CHANNEL_ROOT}" >&2
   fi
+fi
+
+# CFE_RATTLER_NO_CONFIG=1: build without the rattler and rattler-build
+# configuration (~/.config/rattler/config.toml, ~/.config/rattler-build/config.toml
+# and the system files), so a mirror or a default channel there cannot change what
+# the build resolves against. rattler-build does not read pixi's ~/.pixi/config.toml.
+# Off by default: where a rattler configuration carries a mirror, it is the only
+# route to conda-forge behind a firewall (operator decision of 2026-12-23).
+if [[ "${CFE_RATTLER_NO_CONFIG:-}" == "1" ]]; then
+  CMD+=(--no-config)
+  echo "→ --no-config (CFE_RATTLER_NO_CONFIG=1): no rattler or rattler-build configuration is loaded" >&2
 fi
 
 # Pass through any extra args after the recipe path straight to rattler-build

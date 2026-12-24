@@ -6,7 +6,7 @@ conda_install_tool: pixi
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: false   # not a Python wheel
 
 # Deliberately NATIVE, not cross-compiled: omitting build_platform leaves the

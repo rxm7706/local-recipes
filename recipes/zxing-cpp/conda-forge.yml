@@ -1,7 +1,7 @@
 bot:
   automerge: true
   check_solvable: true
-  inspection: update-all
+  inspection: update
   run_deps_from_wheel: true
 build_platform:
   linux_ppc64le: linux_64

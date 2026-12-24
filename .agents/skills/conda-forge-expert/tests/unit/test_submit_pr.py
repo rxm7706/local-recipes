@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 class TestForkSyncIsNotDestructive:
@@ -100,3 +101,80 @@ class TestSubmitPr:
         """
         mod = load_module("submit_pr.py")
         assert mod is not None
+
+
+_NOARCH = "package:\n  name: demo\nbuild:\n  noarch: python\nrequirements:\n  host:\n    - pip\n  run:\n    - python\n"
+_COMPILED = (
+    "package:\n  name: demo\nrequirements:\n  build:\n    - ${{ compiler('c') }}\n  host:\n    - zlib\n"
+)
+
+
+class TestSeededCondaForgeYml:
+    """What a recipe with no `conda-forge.yml` is given, by the kind of recipe it is."""
+
+    @staticmethod
+    def _seed(load_module, tmp_path, text, name="recipe.yaml"):
+        recipe = tmp_path / name
+        recipe.write_text(text, encoding="utf-8")
+        return yaml.safe_load(load_module("submit_pr.py").seed_conda_forge_yml(recipe))
+
+    @pytest.mark.parametrize(
+        ("text", "inspection", "wheel", "arm"),
+        [
+            (_NOARCH, "update", True, False),
+            (_NOARCH.replace("noarch: python", "noarch: generic").replace("    - pip\n", "    - tzcode\n"),
+             "hint", False, False),
+            (_COMPILED, "hint", False, True),
+            (_COMPILED.replace("- zlib", "- python\n    - pip"), "hint", True, True),
+            (_COMPILED + "extra:\n  cfe-noarch: compiled\n", "hint", False, True),
+            (_COMPILED + "build:\n  noarch: ${{ 'python' if use_noarch else '' }}\n", "hint", False, True),
+            ("package:\n  name: demo\nrequirements:\n  build:\n    - nodejs\n", "hint", False, False),
+            ("package:\n  name: demo\nextra:\n  cfe-noarch: python\n", "hint", False, False),
+        ],
+        ids=["noarch-python", "noarch-generic", "compiled", "compiled-python", "compiled-with-cfe-block",
+             "compiled-with-a-noarch-variant", "neither", "neither-with-cfe-block"],
+    )
+    def test_each_kind_gets_its_own_keys(self, load_module, tmp_path, text, inspection, wheel, arm):
+        seeded = self._seed(load_module, tmp_path, text)
+        assert seeded["bot"]["inspection"] == inspection
+        assert ("run_deps_from_wheel" in seeded["bot"]) is wheel
+        assert ("build_platform" in seeded) is arm
+        assert "noarch_platforms" not in seeded
+
+    @pytest.mark.parametrize(
+        ("run", "expected"),
+        [
+            ("    - if: unix\n      then: __unix\n    - if: win\n      then:\n        - __win\n        - colorama\n",
+             ["linux_64", "win_64"]),
+            ("    - if: linux\n      then: [__linux, a]\n    - if: osx\n      then: __osx\n"
+             "    - if: win\n      then: __win\n", ["linux_64", "osx_64", "win_64"]),
+            ("    - if: win\n      then: __win\n      else: __unix\n", ["linux_64", "win_64"]),
+            ("    - if: win\n      then: __win\n", ["linux_64", "win_64"]),
+            ("    - __win\n", ["win_64"]),
+            ("    - __osx >=11\n", ["osx_64"]),
+            ("    - __unix\n", None),
+            ("    - __glibc >=2.28\n", None),
+        ],
+    )
+    def test_a_noarch_recipe_is_built_once_per_guarded_branch(self, load_module, tmp_path, run, expected):
+        text = _NOARCH + run
+        assert self._seed(load_module, tmp_path, text).get("noarch_platforms") == expected
+        outputs = "outputs:\n  - package:\n      name: one\n    build:\n      noarch: python\n    requirements:\n      run:\n"
+        nested = outputs + "".join(f"    {line}\n" for line in run.splitlines())
+        assert self._seed(load_module, tmp_path, nested).get("noarch_platforms") == expected
+
+    @pytest.mark.parametrize(
+        ("run", "expected"),
+        [
+            ("    - __unix  # [unix]\n    - __win  # [win]\n    - colorama  # [win]\n", ["linux_64", "win_64"]),
+            ("    - __win\n", ["win_64"]),
+            ("    # - __win  # [win]\n", None),
+        ],
+    )
+    def test_a_v0_recipe_branches_by_selector(self, load_module, tmp_path, run, expected):
+        seeded = self._seed(load_module, tmp_path, _NOARCH.replace("name: demo", "name: {{ name }}") + run, "meta.yaml")
+        assert seeded.get("noarch_platforms") == expected
+
+    def test_a_per_platform_recipe_has_no_noarch_platforms(self, load_module, tmp_path):
+        text = _COMPILED + "  run:\n    - if: win\n      then: __win\n"
+        assert "noarch_platforms" not in self._seed(load_module, tmp_path, text)

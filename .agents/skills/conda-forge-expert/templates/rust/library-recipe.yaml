@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
-# Template: Rust library with C bindings (cdylib / staticlib)
+# Template: Rust library with C bindings (cdylib). It ships no static library;
+# if consumers need one, follow CFEP-18.
 #
 # Unlike CLI recipes, libraries do not use `cargo install` — the build is driven
 # by the upstream `build.rs` / `cargo build --release` flow followed by manual
@@ -34,9 +35,7 @@ build:
       # - cargo build --release --lib
       # - if: unix
       #   then:
-      #     - install -Dm755 target/release/lib${{ name }}${{ shlib_ext }} ${{ PREFIX }}/lib/lib${{ name }}${{ shlib_ext }}
-  run_exports:
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
+      #     - install -Dm755 target/release/lib${{ name }}${{ SHLIB_EXT }} ${{ PREFIX }}/lib/lib${{ name }}${{ SHLIB_EXT }}
 
 requirements:
   build:
@@ -44,11 +43,13 @@ requirements:
     - ${{ compiler('c') }}
     - ${{ compiler('rust') }}
     - cargo-bundle-licenses
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - package_contents:
       lib:
-        - lib${{ name }}${{ shlib_ext }}
+        - lib${{ name }}${{ SHLIB_EXT }}
 
 about:
   homepage: REPLACE_HOMEPAGE

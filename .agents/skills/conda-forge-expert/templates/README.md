@@ -31,7 +31,7 @@ Each language folder contains:
 1. Copy the appropriate template to your recipe folder
 2. Replace placeholder values (marked with `REPLACE_`)
 3. Update checksums and dependencies
-4. Run linting: `conda-smithy recipe-lint recipes/mypackage`
+4. Run linting: `pixi run -e cfe validate recipes/mypackage` (the pinned conda-smithy)
 5. Build locally: `python build-locally.py`
 
 ## Template Variables
@@ -46,6 +46,9 @@ Templates use these placeholder patterns:
 | `REPLACE_LICENSE` | SPDX license identifier |
 | `REPLACE_HOMEPAGE` | Project homepage URL |
 | `REPLACE_MAINTAINER` | Your GitHub username |
+| `REPLACE_FIRST_LETTER` | First letter of the PyPI name (a path segment of the source URL) |
+| `REPLACE_SDIST_STEM` | File name stem of the sdist (often the name with underscores) |
+| `REPLACE_IMPORT_NAME` | Top-level import name (often not the distribution name) |
 
 ## Choosing Between Formats
 
@@ -90,15 +93,15 @@ requirements:
 build:
   skip:
     - win
-    - py < 311      # only if upstream actually requires Python >= 3.11
+    - match(python, "<3.12")   # only if upstream actually requires Python >= 3.12
 
 # meta.yaml
 build:
   skip: true  # [win]
-  skip: true  # [py<311]
+  skip: true  # [py<312]
 ```
 
-> Note: the conda-forge build matrix already starts at Python 3.10 (3.9 dropped Aug 2025), so `py < 310` is a no-op. Use `py < 311`/`py < 312` only when upstream genuinely requires that floor.
+> Note: the conda-forge build matrix starts at conda-forge-pinning's `python_min`, so a skip below it does nothing. In `recipe.yaml` write `match(python, "<3.x")`: `py < N` is accepted and skips nothing. Skip only when upstream genuinely needs a higher floor.
 
 ## Testing Templates
 

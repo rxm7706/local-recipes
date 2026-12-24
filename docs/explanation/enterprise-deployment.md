@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - .agents/skills/conda-forge-expert/scripts/vulnerability_scanner.py
   - .agents/skills/conda-forge-expert/scripts/cve_manager.py
-verified: 2026-12-19
+verified: 2026-12-23
 ---
 
 # Enterprise Deployment & Air-Gapped Environments
@@ -87,7 +87,7 @@ Follow the same pattern for `conda-internal` (rclass: local) and `conda-all` (rc
 ### Which repository types to provision for full air-gap
 
 Beyond the conda-forge Remote/Local/Virtual trio above, a fully air-gapped deployment needs these
-JFrog repository types. The first two cover the `local-recipes` recipe-factory env; the rest are optional
+JFrog repository types. The first two cover the `cfe` recipe-factory env; the rest are optional
 depending on which atlas phases and recipe ecosystems you use:
 
 - **conda-forge mirror** — JFrog "Conda Remote Repository" pointing at `https://conda.anaconda.org/conda-forge`
@@ -119,7 +119,7 @@ ssl_verify: /etc/pki/tls/certs/company-ca-bundle.crt
 
 **pixi.toml**
 ```toml
-[project]
+[workspace]
 channels = ["https://artifactory.company.com/artifactory/api/conda/conda-all"]
 ```
 
@@ -138,6 +138,13 @@ curl -X POST \
   -H "Authorization: Bearer $ARTIFACTORY_TOKEN" \
   "https://artifactory.company.com/artifactory/api/conda/conda-internal/reindex"
 ```
+
+**Via pixi** (estate or private channels, not conda-forge)
+
+- `pixi upload artifactory --url <url> --channel <channel> <file>`, or `pixi upload anaconda --owner <owner> <file>`, uploads a built package.
+- `pixi publish --to <channel>` builds the workspace's packages and uploads them.
+
+These are the forms `--help` shows on pixi 0.87.0; none was run against a server. A conda-forge CI-parity build still goes through `pixi run -e cfe recipe-build <recipe>`, which layers the pinning files.
 
 ### CI/CD Integration Example (GitHub Actions)
 
@@ -161,10 +168,10 @@ jobs:
         env:
           ARTIFACTORY_TOKEN: ${{ secrets.ARTIFACTORY_TOKEN }}
         run: |
-          for pkg in output/*.conda; do
+          for pkg in output/*/*.conda; do
             curl -H "Authorization: Bearer $ARTIFACTORY_TOKEN" \
               -T "$pkg" \
-              "${{ secrets.ARTIFACTORY_URL }}/artifactory/conda-internal/linux-64/$(basename $pkg)"
+              "${{ secrets.ARTIFACTORY_URL }}/artifactory/conda-internal/$(basename "$(dirname "$pkg")")/$(basename "$pkg")"
           done
 ```
 
@@ -182,7 +189,7 @@ Three exposures remain:
 
 - **Subshell scoping (for one-off external calls):**
   ```bash
-  ( unset JFROG_API_KEY; pixi run -e local-recipes submit-pr <recipe> --dry-run )
+  ( unset JFROG_API_KEY; pixi run -e cfe submit-pr <recipe> --dry-run )
   ```
 - **Per-shell discipline**: export `JFROG_API_KEY` only in shells that exclusively touch JFrog-mirrored URLs (typically a dedicated terminal pane for `bootstrap-data`, `update-cve-db`, etc., with the corresponding `*_BASE_URL` env vars also set).
 - **Direnv / shell hook**: scope the export to a `.envrc` file in directories that touch JFrog only.
@@ -209,45 +216,39 @@ This document is the canonical source for the leak and its mitigations; the reti
 
 ## 3. PyPI Source URLs in Recipes
 
-Recipes that pull source from PyPI must use a URL pattern that flows through a standard JFrog Artifactory PyPI Remote Repository (or any other `pypi.org` proxy). Only `pypi.org/packages/...` paths are proxied by the typical Remote Repository setup. Hashed `files.pythonhosted.org/packages/<aa>/<bb>/<longhash>/...` URLs bypass that proxy and require the org to configure a *second* Remote Repository pointing at `files.pythonhosted.org` — uncommon and easy to forget.
+The rule is the skill's: `.agents/skills/conda-forge-expert/SKILL.md` § *PyPI `source.url` Must Use the Predictable `files.pythonhosted.org/packages/source/...` Pattern* (skill v8.109.1, 2026-12-08). A recipe stores the predictable path on `files.pythonhosted.org` and never the hashed one. This section says what that asks of a proxy.
 
 ### Required URL patterns
 
-**Sdists (`*.tar.gz`)**
+**Sdists**
 ```yaml
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/m/my-package/my-package-${{ version }}.tar.gz
 ```
-For projects whose sdist filename uses underscores instead of hyphens (e.g. `litellm_proxy_extras-0.4.69.tar.gz` for project `litellm-proxy-extras`), hard-code the underscore form in the filename:
-```yaml
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/litellm_proxy_extras-{{ version }}.tar.gz
-```
+The path is literal and only the version interpolates. Where the sdist's file name uses underscores (`litellm_proxy_extras-0.4.69.tar.gz` for project `litellm-proxy-extras`), the folder keeps the hyphens and the file name keeps the underscores.
 
-**Wheels (`*.whl`)** — use only when upstream publishes no sdist
+**Wheels (`*.whl`)** — only when there is no usable sdist and no GitHub source archive
 ```yaml
 source:
-  url: https://pypi.org/packages/{{ py_tag }}/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}-{{ py_tag }}-none-any.whl
+  url: https://files.pythonhosted.org/packages/<py-tag>/m/my-package/my-package-${{ version }}-<py-tag>-none-any.whl
 ```
-where `{{ py_tag }}` is the Python wheel tag (`py3`, `py2.py3`, `cp310`, etc.). The `<py-tag>` segment is **upstream-specific** — when the upstream package changes its supported Python range, the tag in the URL changes and the recipe must be updated. Add a comment to that effect in the recipe.
+where `<py-tag>` is the wheel's Python tag (`py3`, `py2.py3`, `cp310`, etc.). The tag is upstream's: when the package changes its supported Python range, the tag in the URL changes and the recipe is updated with it.
 
 ### Anti-pattern
 
-**Do not use** the hashed `files.pythonhosted.org` URL that PyPI's web UI shows in the "Download files" tab:
+**Do not use** the hashed URL that PyPI's "Download files" tab and its JSON API show:
 ```yaml
-# WRONG — bypasses Artifactory PyPI proxy
+# WRONG: the hash changes when the file is uploaded again
 url: https://files.pythonhosted.org/packages/86/8c/3d6c606c.../ayx_plugin_cli-1.1.0-py3-none-any.whl
 ```
 
-This URL was generated by `grayskull` and many older recipes carry it; rewrite to the `pypi.org` form on touch.
+Older recipes carry it; rewrite to the predictable form on touch.
 
-### Why pypi.org over files.pythonhosted.org?
+### What the proxy has to serve
 
-Both serve the same bytes (Warehouse 301-redirects `pypi.org/packages/<py-tag>/...` to `files.pythonhosted.org/packages/<py-tag>/...`), but:
+Every form ends on `files.pythonhosted.org`. On 2026-12-23 `https://pypi.org/packages/source/r/requests/requests-2.31.0.tar.gz` answered 301 to the same path on `files.pythonhosted.org`, and that path answered 302 to the hashed object. So a recipe's source fetch needs a route to `files.pythonhosted.org`: the second remote that § 4 sets up for `pixi install`.
 
-- `pypi.org/packages/...` requests flow through Artifactory's PyPI Remote Repository unchanged — the proxy passes the full path under `<artifactory>/api/pypi/<repo>/...`.
-- `files.pythonhosted.org/packages/<hash>/...` requests do **not** map to a `pypi.org` proxy — they require a separate `files.pythonhosted.org` proxy or an HTTP-level transparent proxy.
-
-In an air-gapped network with only the standard `pypi.org` proxy configured, a `files.pythonhosted.org` URL in a recipe causes `rattler-build` (or `conda-build`) to fail at the source-fetch step with a connection error.
+An earlier version of this section required `pypi.org/packages/...`, on the ground that one `pypi.org` remote proxies it and a `files.pythonhosted.org` URL bypasses that remote. Neither that claim nor the layout of a `files.pythonhosted.org` remote behind Artifactory was run for this page. Check your own proxy with the commands below before a build queue depends on it.
 
 ### Verification
 
@@ -257,7 +258,7 @@ Before merging a recipe with a PyPI source URL, run:
 curl -sILo /dev/null -w "%{http_code}\n" "<your URL>"
 ```
 
-A `200` (or `301` if not following redirects) confirms PyPI serves the file. Then verify content integrity:
+A `200` (or `302` if not following redirects) confirms PyPI serves the file. Then verify content integrity:
 
 ```bash
 curl -sSL "<your URL>" | sha256sum
@@ -275,18 +276,29 @@ The skill's runtime HTTP helper (`.agents/skills/conda-forge-expert/scripts/_htt
 
 ### Why `files.pythonhosted.org` shows up here
 
-Same mechanism as recipe sources (§3): PyPI's Simple index returns wheel/sdist URLs at `files.pythonhosted.org/packages/<a>/<b>/<hash>/...`, and a standard JFrog "PyPI Remote Repository" proxies `pypi.org` but not `files.pythonhosted.org`. The fix is to make uv resolve **against JFrog's PyPI Simple endpoint instead of `pypi.org/simple`** — JFrog's index then rewrites those URLs to flow through itself, and `files.pythonhosted.org` is never contacted.
+Same mechanism as recipe sources (§3): PyPI's Simple index returns wheel/sdist URLs at `files.pythonhosted.org/packages/<a>/<b>/<hash>/...`, and a standard JFrog "PyPI Remote Repository" proxies `pypi.org` but not `files.pythonhosted.org`. Where the index hands out those URLs, a lock file records them, and `pixi install` asks for them as recorded. So **both hosts need a mirror**: with only the index mirrored, the download from `files.pythonhosted.org` still failed (run on pixi 0.87.0).
 
 ### Fix: pixi config (recommended, no committed edit)
 
-Pixi supports a `[pypi-config]` table in its config files. Settings here apply to the resolver before any pixi env is created — no changes to the committed `pixi.toml` needed.
+Add `[mirrors]` entries to a pixi config file. pixi sends a request for a mirrored URL to the mirror instead, appending the rest of the path, so the committed `pixi.toml` needs no change:
+
+```toml
+[mirrors]
+"https://pypi.org/simple" = ["https://artifactory.example.com/artifactory/api/pypi/pypi/simple"]
+# PLACEHOLDER: replace the whole URL, and check it against your own Artifactory.
+"https://files.pythonhosted.org/packages" = ["https://REPLACE-ME.example.com/serves-files-pythonhosted-org-packages"]
+```
+
+No layout for the second URL was checked here (there is no Artifactory to check against). It is right when that URL, plus the part of a lock file's download URL that follows `/packages/`, returns the file.
+
+`pypi-config.index-url` is not this fix. It routes the conda-forge-expert scripts and seeds `pixi init`, but does not redirect `pixi install` in an existing workspace. Neither does `UV_INDEX_URL`, which pixi does not read.
 
 A ready-to-edit template lives at **[`docs/reference/pixi-config-jfrog.example.toml`](../reference/pixi-config-jfrog.example.toml)**. Copy it into your per-user pixi config:
 
 ```bash
 mkdir -p ~/.pixi
 cp docs/reference/pixi-config-jfrog.example.toml ~/.pixi/config.toml
-$EDITOR ~/.pixi/config.toml    # set your JFrog URL + auth
+$EDITOR ~/.pixi/config.toml    # set your JFrog URLs
 pixi install -e vuln-db        # should now succeed
 ```
 
@@ -302,50 +314,51 @@ Other locations:
 - `/etc/pixi/config.toml` — system-wide (needs root).
 - `.pixi/config.toml` — the tracked project file; leave it as it is.
 
-Pixi **merges** the layers, `system → user → project`, with the later layer winning per key (checked on pixi 0.84.2 with `pixi config list`: a user file's keys appear beside the project file's `run-post-link-scripts`). The `_http.py` runtime layer follows the same rule: `read_pixi_config()` reads `/etc/pixi/config.toml`, `~/.pixi/config.toml` and `.pixi/config.toml` at the repository root (found from the script's own location, so the working directory does not matter; it stands in only when no root is found) and merges them in that order. A mirror set in `~/.pixi/config.toml` therefore reaches pixi, uv **and** the conda-forge-expert scripts, beside the tracked project file's own key. The merge, as `pixi config list` shows it on 0.84.2:
+Pixi **merges** its config files, the later one winning per key. The `_http.py` runtime layer follows it: `read_pixi_config()` reads what pixi 0.87.0 reads, in pixi's order — the `rattler` and `pixi` system files, the `rattler` and `pixi` user files (`$RATTLER_HOME`, `$XDG_CONFIG_HOME`, `$PIXI_HOME`, the macOS and Windows folders), then `.pixi/config.toml` at the repository root (found from the script's own location, so the working directory does not matter; it stands in only when no root is found) — and `PIXI_NO_CONFIG` and `PIXI_CONFIG_FILE` apply. Two differences are deliberate. On Windows the scripts read no system file: pixi reads its two `C:\ProgramData` files only when no non-administrator can modify them, a check the scripts cannot make, so a mirror named only there does not reach them. And a file pixi itself would refuse for one of the keys the scripts read (a `mirrors` key that is no URL, a `keyring-provider` pixi does not know) is skipped whole, as pixi skips it. A mirror set in `~/.pixi/config.toml` therefore reaches pixi **and** the conda-forge-expert scripts, beside the tracked project file's own key. It does **not** reach a recipe build (see below). For the keys the scripts read, the merge, as `pixi config list` shows it on 0.87.0:
 
-- a top-level key, including a list such as `default-channels`, takes the latest layer's value whole;
+- a non-empty `default-channels` replaces the lower list whole; an empty one is unset;
 - `[mirrors]` is a union over its source URLs, and a source named in two layers takes the later layer's target list whole;
-- `[pypi-config]` merges per key, except `extra-index-urls`, which concatenates, earlier layer first.
+- `[pypi-config]` merges per key, except `extra-index-urls`, which concatenates, earlier layer first. pixi drops the table from a `rattler` file.
 
-Two limits. `_http.py` reads those three paths only; pixi's other user-level locations (`$PIXI_HOME/config.toml`, `$XDG_CONFIG_HOME/pixi/config.toml`) reach pixi but not the scripts. And the scripts use only `mirrors`, `default-channels` and `pypi-config` from the file (conda-forge and PyPI routing, plus the JFrog host gate of § 2); every other upstream is routed by its `*_BASE_URL` env var (§ 6).
+The scripts use only `mirrors`, `default-channels` and `pypi-config` from these files (conda-forge and PyPI routing, plus the JFrog host gate of § 2); every other upstream is routed by its `*_BASE_URL` env var (§ 6).
 
-### Verified pixi 0.84.2 config schema
+### Recipe builds read the rattler configuration
 
-Probed against the running pixi binary on 2026-11-17 (`pixi config list` over a scratch config); values that are accepted:
+rattler-build 0.81.0 loads `~/.config/rattler/config.toml`, `~/.config/rattler-build/config.toml` and the system files. It does not read `~/.pixi/config.toml`, although its `--help` mentions the pixi configuration files. Behind a firewall, put the conda `[mirrors]` entries in `~/.config/rattler/config.toml` as well; pixi reads that file too. `CFE_RATTLER_NO_CONFIG=1` makes the skill's builds pass `--no-config`.
+
+### Verified pixi 0.87.0 config schema
+
+Probed against the pixi 0.87.0 binary on 2026-12-23 (`pixi config list` over a scratch config); values that are accepted:
 
 | Key | Type | Notes |
 |---|---|---|
-| `pypi-config.index-url` | URL string | Primary PyPI index. Set to `https://<jfrog-host>/artifactory/api/pypi/<repo>/simple`. |
+| `pypi-config.index-url` | URL string | Primary PyPI index for `pixi init` and the conda-forge-expert scripts. Set to `https://<jfrog-host>/artifactory/api/pypi/<repo>/simple`. It does not redirect `pixi install` in an existing workspace; `mirrors` does. |
 | `pypi-config.extra-index-urls` | list of URL | Fallback indexes; uv tries each in order. |
-| `pypi-config.keyring-provider` | enum | Only `"disabled"` or `"subprocess"` are accepted. |
+| `pypi-config.keyring-provider` | enum | Only `"disabled"` or `"subprocess"` are accepted. It did not reach a mirrored request (see Auth below). |
 | `pypi-config.allow-insecure-host` | list of host | Skip TLS verification for specific hosts (foot-gun — prefer `tls-root-certs`). |
 | `tls-root-certs` | enum | `"webpki"` (Mozilla bundle) or `"system"` (OS trust store). `"native"` still parses but warns that it is deprecated and renamed to `"system"`; `"all"` also parses with a warning. Most enterprise users want `"system"` to pick up corporate CA roots. |
 | `tls-no-verify` | bool | Global TLS bypass — never set this in prod. |
 | `run-post-link-scripts` | enum | `"insecure"` or `"false"`. The tracked project config already sets `"insecure"`. Set to `"insecure"` when packages fail because post-link / activation scripts didn't run — common with Intel MKL, CUDA, and internal tooling wheels. Pixi disables them by default for safety; opting in is reasonable on a curated internal JFrog feed. |
 | `proxy-config.{http,https,non-proxy-hosts}` | strings / list | Only if you're behind an HTTP CONNECT forward proxy. |
-| `default-channels` | list of URL/spec | Channels pixi resolves against by default. Set to your JFrog Conda Virtual Repository (e.g., `https://<jfrog-host>/artifactory/api/conda/conda-forge-external-virtual`) so the resolver hits the internal mirror first. |
+| `default-channels` | list of URL/spec | Channels for commands that take none from a workspace (`pixi exec`, `init`, `global install`). A workspace install ignores it; route installs with `mirrors`. Set to your JFrog Conda Virtual Repository (e.g., `https://<jfrog-host>/artifactory/api/conda/conda-forge-external-virtual`). |
 | `repodata-config.disable-sharded` | bool | Set to `true` so pixi requests classic `repodata.json` instead of sharded repodata. Most JFrog Conda Remote Repository deployments don't proxy the sharded protocol correctly (404s during solve). |
-| `repodata-config.disable-{zstd,bzip2}` | bool | Companion toggles for compressed repodata formats; flip to `true` if your JFrog returns 404s on `.json.zst` or `.json.bz2` requests. `disable-jlap` is no longer a key: pixi 0.84.2 ignores it with a warning. |
-| `mirrors` | table | Conda channel mirrors: `{ "https://conda.anaconda.org/conda-forge" = ["https://<jfrog>/artifactory/api/conda/conda-forge-external-virtual"] }`. Catches anything that bypasses `default-channels` (e.g., recipe-pinned channel URLs). Separate from PyPI. |
+| `repodata-config.disable-{zstd,bzip2}` | bool | Companion toggles for compressed repodata formats; flip to `true` if your JFrog returns 404s on `.json.zst` or `.json.bz2` requests. `disable-jlap` is no longer a key: pixi 0.87.0 ignores it with a warning. |
+| `mirrors` | table | URL mirrors, what routes `pixi install` through JFrog: `{ "https://conda.anaconda.org/conda-forge" = ["https://<jfrog>/artifactory/api/conda/conda-forge-external-virtual"] }`, one entry per channel the workspace uses, plus the two PyPI hosts above. |
 | `authentication-override-file` | path | JSON file mapping hosts to tokens. |
 
-### Env-var alternative (one-shot)
+### Auth
 
-If you can't (or don't want to) drop a config file:
+pixi picks the credential by the **mirror's** host. Pick **one** (both run on pixi 0.87.0 against a local mirror that required auth, for a conda channel, the PyPI index and the download):
 
-```bash
-export UV_INDEX_URL="https://artifactory.example.com/artifactory/api/pypi/pypi/simple"
-export UV_NATIVE_TLS=true            # use OS trust store (corporate CA)
-export UV_KEYRING_PROVIDER=subprocess # or embed creds in the URL — see below
-pixi install -e vuln-db
-```
+- **`pixi auth login --token <token> https://<jfrog-host>`** — sent as `Authorization: Bearer`. Stored in the OS keyring, or in `~/.rattler/credentials.json` where there is none; `RATTLER_AUTH_FILE` points elsewhere.
+- **`~/.netrc`.** Add: `machine artifactory.example.com login alice password <api-key>`.
 
-Auth: pick **one**.
+Credentials written into a mirror URL did not reach the mirror, and neither did `pypi-config.keyring-provider = "subprocess"`: the requests arrived with no `Authorization` header. The keyring provider is asked for an index URL that itself names a user.
 
-- **Keyring (recommended).** `pip install keyring`, then `keyring set artifactory.example.com <username>` and paste your API key as the password. Set `UV_KEYRING_PROVIDER=subprocess`.
-- **`~/.netrc`.** Add: `machine artifactory.example.com login alice password <api-key>`. uv reads it automatically.
-- **URL-embedded.** `export UV_INDEX_URL="https://USER:TOKEN@artifactory.example.com/.../simple"`. Quick, but the token leaks into shell history and process listings.
+### Air-gap check and config isolation
+
+- `pixi install --offline` uses cached data only, so it fails on anything the cache lacks.
+- `--config-file <file>` (`PIXI_CONFIG_FILE`) reads that file instead of the system and user files; `--no-config` skips them. The project's `.pixi/config.toml` applies either way.
 
 ### Diagnostic: trace a failing install
 
@@ -355,14 +368,14 @@ pixi install -e vuln-db -vvv 2>&1 | grep -E "files.pythonhosted|artifactory|TLS|
 
 Common signatures:
 
-- **`files.pythonhosted.org` connection timeout/refused** → uv is still hitting public PyPI; your `pypi-config.index-url` (or `UV_INDEX_URL`) didn't take effect. Verify with `pixi config list pypi-config`.
-- **TLS / `unable to get local issuer certificate`** → corporate CA root not trusted. Set `tls-root-certs = "system"` in pixi config (or `UV_NATIVE_TLS=true`), or point to your bundle: `REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt`.
+- **`files.pythonhosted.org` connection timeout/refused** → no mirror covers it. Add `[mirrors]` entries for `https://pypi.org/simple` and `https://files.pythonhosted.org/packages`; check them with `pixi config list mirrors`.
+- **TLS / `unable to get local issuer certificate`** → corporate CA root not trusted. Set `tls-root-certs = "system"` in pixi config when the CA is in the OS trust store, or point pixi at your CA file: `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`. pixi does not read `REQUESTS_CA_BUNDLE`.
 - **HTTP 401/403** → JFrog needs auth. Use one of the auth methods above.
 - **HTTP 404 on `appthreat-vulnerability-db`** → JFrog's PyPI Remote Repository is configured with a curated allow-list that doesn't include the package. Ask your JFrog admin to verify the upstream URL is `https://pypi.org/simple/` and remove the allow-list (or add the package).
 
 ### Org-level alternative (if you have JFrog admin)
 
-Add a **second** Remote Repository targeting `https://files.pythonhosted.org/`. With both `pypi.org` and `files.pythonhosted.org` proxied, every Python tool — pip, uv, poetry, pixi, conda-build sources — works without per-developer config. This is the same fix referenced in §3 for recipe source URLs.
+Add a **second** Remote Repository targeting `https://files.pythonhosted.org/`, and use it as the target of the second `[mirrors]` entry above. A lock file that records `files.pythonhosted.org` URLs needs that entry. This is the same repository §3 refers to for recipe source URLs.
 
 ## 5. `detail-cf-atlas` build-matrix fallback (v6.1.0+)
 
@@ -391,8 +404,8 @@ When Stage 1 returns any error, `fetch_repodata_build_matrix` walks `_http.resol
 | Priority | Source | Notes |
 |---------:|--------|-------|
 | 1 | `CONDA_FORGE_BASE_URL` env var | Set this to your JFrog conda-forge mirror |
-| 2 | Pixi `mirrors["https://conda.anaconda.org/conda-forge"][*]` | From `/etc/pixi/config.toml`, `~/.pixi/config.toml` and `.pixi/config.toml`, merged in that order, the later file winning per source URL (§ 4) |
-| 3 | Pixi `default-channels` containing `"conda-forge"` | Same merged config as row 2; the latest file that sets the key supplies the whole list |
+| 2 | Pixi `mirrors` of `https://conda.anaconda.org/conda-forge` or of a folder above it; the longest key wins, and `oci://` and `s3://` targets are skipped | Every config file pixi reads, merged as pixi merges them, the later file winning per source URL (§ 4) |
+| 3 | Pixi `default-channels` URL entries containing `conda-forge` (a bare channel name is skipped) | Same merged config as row 2; the latest file that sets the key supplies the whole list |
 | 4 | `https://repo.prefix.dev/conda-forge` | Public CDN mirror |
 | 5 | `https://conda.anaconda.org/conda-forge` | Last-resort default |
 
@@ -428,7 +441,7 @@ Build matrix (7 subdirs, latest per subdir from anaconda.org)
 
 ```bash
 # Force the files API to fail and confirm the channel mirror picks up the slack:
-ANACONDA_API_BASE=https://nope.invalid pixi run -e local-recipes detail-cf-atlas django
+ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-cf-atlas django
 
 # Check the source-summary footer — you should see anaconda failing AND
 # conda-forge channel (repodata) succeeding, with the resolved base URL.
@@ -442,7 +455,7 @@ ANACONDA_API_BASE=https://nope.invalid pixi run -e local-recipes detail-cf-atlas
 ANACONDA_API_BASE=https://nope.invalid \
 CONDA_FORGE_BASE_URL=https://artifactory.corp/artifactory/conda-forge-remote \
 JFROG_API_KEY=$MY_TOKEN \
-  pixi run -e local-recipes detail-cf-atlas django
+  pixi run -e cfe detail-cf-atlas django
 ```
 
 ## 6. Runtime enterprise routing — the `*_BASE_URL` override family
@@ -460,7 +473,7 @@ Each `resolve_*_urls()` helper in `_http.py` reads one env var. Three are read o
 
 | Env var | Upstream it redirects | Used by |
 |---|---|---|
-| `PYPI_BASE_URL` | `pypi.org/packages` (sdist/wheel source) | recipe source fetch |
+| `PYPI_BASE_URL` | `pypi.org/simple` | the scripts' index lookups; a recipe build does not read it and takes its source through `[mirrors]` (§ 3) |
 | `PYPI_JSON_BASE_URL` | `pypi.org/pypi/<pkg>/json` | `generate_recipe_from_pypi`, version checks |
 | `CONDA_FORGE_BASE_URL` | `conda.anaconda.org/conda-forge` repodata | atlas build-matrix, feedstock reuse |
 | `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-cf-atlas` reads `ANACONDA_API_BASE` (§5) |
@@ -489,8 +502,8 @@ Enterprise CA roots are honored in **two separate layers** — set both if the
 corporate CA is not in the default bundle:
 
 1. **The resolver layer (pixi/uv)** — `tls-root-certs = "system"` in
-   pixi config, or `UV_NATIVE_TLS=true`. Applies to `pixi install` / dependency
-   solves *before* any script runs (see § 4).
+   pixi config, or `SSL_CERT_FILE` naming the CA file. Applies to `pixi install` /
+   dependency solves *before* any script runs (see § 4).
 2. **The runtime layer (`_http.py`)** — `inject_ssl_truststore()` runs at script
    start and honors `REQUESTS_CA_BUNDLE` / `SSL_CERT_FILE` first, then falls back
    to `truststore.inject_into_ssl()` (OS trust anchors). Applies to every

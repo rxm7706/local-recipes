@@ -10,7 +10,7 @@ remote lint files (mason Story 26.2: a DNS failure for
   ``linter_hints/hints.toml`` (``load_linter_toml_metadata``) and its global
   ``conda_build_config.yaml`` (``get_global_pinning_python_min``). The stub
   answers ``None``, conda-smithy's own answer when a fetch fails, which the
-  pinned version (``CFE_CONDA_SMITHY_SPEC`` in pixi.toml, 2026.12.2; steward
+  pinned version (``CFE_CONDA_SMITHY_SPEC`` in pixi.toml, 2026.12.22; steward
   Story 159.3) handles: no hints, no global ``python_min``. The 3.62.0 stub
   replaced ``load_linter_toml_metdata_internal``, which that line renamed.
 - ``validate_schema.validate_json_schema`` resolves the ``bot`` property of a

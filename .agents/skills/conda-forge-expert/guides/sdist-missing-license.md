@@ -1,6 +1,6 @@
-# Sdist omits LICENSE — secondary source pattern
+# Sdist omits LICENSE
 
-When a PyPI sdist doesn't ship a LICENSE file, rattler-build fails at the "Copying license files" step. This guide shows how to fetch LICENSE from the upstream GitHub tag as a secondary source.
+When a PyPI sdist doesn't ship a LICENSE file, rattler-build fails at the "Copying license files" step. conda-forge's fix is to ship LICENSE in the recipe folder. This guide also shows the fallback: fetching LICENSE from the upstream GitHub tag as a secondary source.
 
 ## When this happens
 
@@ -34,7 +34,11 @@ tar tzf /tmp/sdist-check/<pkg>-<ver>.tar.gz | grep -iE "license|copying|notice"
 
 If the output is empty (or shows only `THIRD_PARTY_NOTICES.html`-style files but no `LICENSE`), the sdist is missing it.
 
-## Fix: secondary source
+## Fix: ship LICENSE in the recipe folder
+
+Copy the upstream `LICENSE` into `recipes/<name>/`, set `about.license_file: LICENSE`, and ask upstream to include the file in the sdist. The conda-forge docs name this fix; rattler-build looks for `license_file` in the recipe folder too.
+
+## Fallback: secondary source (non-canonical)
 
 Add a second entry to `source:` (which becomes a list):
 
@@ -48,7 +52,7 @@ source:
     file_name: LICENSE
 ```
 
-`file_name: LICENSE` extracts the URL content as `$SRC_DIR/LICENSE`, where `license_file:` finds it.
+`file_name: LICENSE` saves the download as `$SRC_DIR/LICENSE`, where `license_file:` finds it.
 
 ### Compute the LICENSE sha256
 

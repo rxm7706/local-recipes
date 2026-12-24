@@ -14,7 +14,7 @@ The tools fall into three layers:
 | `generate_recipe_from_pypi` | Create a new recipe from a PyPI package. |
 | `edit_recipe` | Programmatically modify a recipe file using structured actions. **Preferred method for all edits.** |
 | `check_dependencies` | Verify dependencies exist on conda-forge or a custom channel. Uses batch repodata.json fetching (fast, air-gapped-friendly). Supports JFrog Artifactory via `channel` param + auth env vars (`JFROG_API_KEY`, etc.). |
-| `validate_recipe` | Lint a recipe against conda-forge standards; also runs `rattler-build lint` when available. |
+| `validate_recipe` | Lint a recipe against conda-forge standards; also runs `conda-smithy recipe-lint --conda-forge` when `pixi` is on PATH. |
 | `optimize_recipe` | Lint for quality and best practices. Check codes: DEP-001 (dev dep in run), DEP-002 (noarch Python upper bound), PIN-001 (exact pin), ABT-001 (missing license_file), SCRIPT-001/002 (build.sh anti-patterns), SEL-001/002 (redundant selectors, CFEP-25 python_min). |
 | `lookup_feedstock` | Look up an existing `conda-forge/<pkg_name>-feedstock` and return its parsed recipe (v0 Jinja2 placeholders stripped to bare tokens). Cached 1h. Used by `enrich_from_feedstock` / `get_feedstock_context`; also callable directly. |
 | `enrich_from_feedstock` | Enrich a freshly-generated recipe with metadata merged in from an existing feedstock (maintainers union, homepage/description fallback, license cross-check). |
@@ -96,7 +96,7 @@ These tools wrap the cf_atlas data layer (~16 schema versions, 15 pipeline phase
 
 - **`submit_pr` and `update_recipe_from_github`** — always run `dry_run=True` first to verify prerequisites (gh auth, fork presence, branch state).
 - **`migrate_to_v1`** — preserves the original `meta.yaml`. Validate the converted `recipe.yaml` first, then remove `meta.yaml` manually. Never leave both files in the same recipe directory at build time.
-- **`check_dependencies` JFrog support** — for air-gapped or corporate environments, pass `channel="https://your-jfrog-host/conda-forge"` plus the `JFROG_API_KEY` env var (or `JFROG_USERNAME` + `JFROG_PASSWORD`). See `docs/enterprise-deployment.md`.
+- **`check_dependencies` JFrog support** — for air-gapped or corporate environments, pass `channel="https://your-jfrog-host/conda-forge"` plus the `JFROG_API_KEY` env var (or `JFROG_USERNAME` + `JFROG_PASSWORD`). See `docs/explanation/enterprise-deployment.md`.
 - **`update_cve_database`** — runs offline-friendly (downloads OSV.dev's full database to `~/.cache/conda-forge-skill/`); use during initial setup or to refresh CVE feed. Not needed before each scan if the database is recent.
 
 ## See also

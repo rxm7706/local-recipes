@@ -21,9 +21,10 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
-from typing import NamedTuple
+from typing import Iterator, NamedTuple
 
 try:
     import yaml
@@ -88,6 +89,19 @@ def conda_smithy_spec() -> str | None:
     return value if isinstance(value, str) and value else None
 
 
+# pypi.io and pypi.org/packages/ only redirect to the host the files are on.
+_LEGACY_PYPI_SOURCE = re.compile(r"https?://pypi\.(?:io|org)/packages/")
+PYPI_SOURCE_HOST_RULE = (
+    "a PyPI source URL is https://files.pythonhosted.org/packages/source/<letter>/<name>/<file>, "
+    "not pypi.io or pypi.org/packages"
+)
+
+
+#: The files conda-smithy's linter looks for in a recipe folder, its parent and its grandparent
+#: (`find_local_config_file`, conda-smithy 2026.12.22).
+_LINT_CONTEXT_FILES = ("conda-forge.yml", "conda_build_config.yaml", "variants.yaml")
+
+
 def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     """
     Run an external schema linter on the recipe.
@@ -102,6 +116,12 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     Returns (errors, warnings, ran).
     ``ran`` is False only when ``pixi`` is not on PATH or no pin is spelled;
     a timeout is a reported failure.
+
+    A folder that holds both formats is linted as a temporary copy without the
+    other format's file: conda-smithy stops at "contains both `meta.yaml` and
+    `recipe.yaml`" and reports nothing about the recipe itself.
+    The copy keeps the configuration files the linter reads from the two folders
+    above the recipe; a copy that fails is reported as an error.
     """
     pixi = shutil.which("pixi")
     spec = conda_smithy_spec()
@@ -109,14 +129,36 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
         return [], [], False
 
     recipe_dir = recipe_path.parent if recipe_path.is_file() else recipe_path
+    other = {"recipe.yaml": "meta.yaml", "meta.yaml": "recipe.yaml"}.get(recipe_path.name)
 
     try:
-        proc = subprocess.run(
-            [pixi, "exec", "--spec", spec, "conda-smithy", "recipe-lint", "--conda-forge", str(recipe_dir)],
-            capture_output=True,
-            text=True,
-            timeout=LINT_TIMEOUT_S,
-        )
+        with tempfile.TemporaryDirectory() as tmp:
+            lint_dir = recipe_dir
+            if other and (recipe_dir / other).is_file():
+                # conda-smithy also reads `_LINT_CONTEXT_FILES` from the recipe's parent and
+                # grandparent. The copy sits two private folders deep, with the real ones'
+                # files beside it: nothing is lost, and nothing is read from the shared
+                # temporary folder, where another user could leave such a file.
+                real = recipe_dir.resolve()
+                lint_dir = Path(tmp) / real.parent.name / real.name
+                try:
+                    shutil.copytree(
+                        recipe_dir, lint_dir, ignore=shutil.ignore_patterns(other), ignore_dangling_symlinks=True
+                    )
+                    for source_dir, target_dir in ((real.parent, lint_dir.parent), (real.parent.parent, Path(tmp))):
+                        for name in _LINT_CONTEXT_FILES:
+                            if (source_dir / name).is_file():
+                                shutil.copy2(source_dir / name, target_dir / name)
+                except (shutil.Error, OSError) as exc:
+                    return [
+                        f"conda-smithy: could not copy {recipe_dir} to lint it without {other}: {exc}"
+                    ], [], True
+            proc = subprocess.run(
+                [pixi, "exec", "--spec", spec, "conda-smithy", "recipe-lint", "--conda-forge", str(lint_dir)],
+                capture_output=True,
+                text=True,
+                timeout=LINT_TIMEOUT_S,
+            )
     except subprocess.TimeoutExpired:
         return [
             f"conda-smithy: lint timed out after {LINT_TIMEOUT_S} s ({spec}; a machine's first `pixi exec` "
@@ -146,6 +188,18 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
             errors.append(f"conda-smithy: {line}")
 
     return errors, warnings, True
+
+
+def flatten_sources(items: object) -> Iterator[dict]:
+    """Every source mapping of a v1 ``source:`` value, those inside if/then/else included."""
+    for item in items if isinstance(items, list) else [items]:
+        if not isinstance(item, dict):
+            continue
+        if "if" in item:
+            for key in ("then", "else"):
+                yield from flatten_sources(item.get(key))
+        else:
+            yield item
 
 
 _OBJECT_REPR_RE = re.compile(
@@ -243,24 +297,17 @@ def validate_recipe_yaml(path: Path) -> ValidationResult:
             errors.append(f"Missing {section_name}.version")
 
     # Check source section
-    source = content.get("source", {})
-    if isinstance(source, dict):
-        sources = [source]
-    elif isinstance(source, list):
-        sources = source
-    else:
-        sources = []
-
-    for i, src in enumerate(sources):
-        if isinstance(src, dict):
-            if "url" in src:
-                url = src.get("url", "")
-                if "pypi.io" in url:
-                    warnings.append(f"Source {i}: Prefer pypi.org over pypi.io (pypi.io redirects but pypi.org is canonical)")
-                if "sha256" not in src and "sha1" not in src and "md5" not in src:
-                    errors.append(f"Source {i}: Missing checksum (sha256 recommended)")
-            elif "git" in src or "git_url" in src:
-                warnings.append(f"Source {i}: Using git source - prefer URL with checksum for reproducibility")
+    for i, src in enumerate(flatten_sources(content.get("source"))):
+        if "url" in src:
+            url = src.get("url", "")
+            if _LEGACY_PYPI_SOURCE.search(str(url)):
+                warnings.append(f"Source {i}: {PYPI_SOURCE_HOST_RULE}")
+            if "sha1" in src:
+                errors.append(f"Source {i}: sha1 is not a recipe.yaml key (rattler-build refuses it); use sha256")
+            if "sha256" not in src and "md5" not in src:
+                errors.append(f"Source {i}: Missing checksum (sha256 recommended)")
+        elif "git" in src or "git_url" in src:
+            warnings.append(f"Source {i}: Using git source - prefer URL with checksum for reproducibility")
 
     # Check requirements section
     reqs = content.get("requirements", {})
@@ -324,7 +371,12 @@ def validate_recipe_yaml(path: Path) -> ValidationResult:
         info.append("noarch: python detected")
 
     # Check tests section
-    tests = content.get("tests", [])
+    tests = content.get("tests") or [
+        test
+        for output in outputs or []
+        if isinstance(output, dict)
+        for test in output.get("tests") or []
+    ]
     if not tests:
         warnings.append("No tests section defined - add tests for quality assurance")
     else:
@@ -404,9 +456,11 @@ def validate_meta_yaml(path: Path) -> ValidationResult:
     if "license_file" not in content:
         errors.append("Missing license_file")
 
-    # Check for deprecated pypi.io
+    # Check for an older route to a PyPI sdist
     if "pypi.io" in content:
-        errors.append("Use pypi.org instead of deprecated pypi.io")
+        errors.append(PYPI_SOURCE_HOST_RULE)
+    elif _LEGACY_PYPI_SOURCE.search(content):
+        warnings.append(PYPI_SOURCE_HOST_RULE)
 
     # Check for git_url usage
     if "git_url" in content and "git_tag" in content:

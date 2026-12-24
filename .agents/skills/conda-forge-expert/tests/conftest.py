@@ -158,6 +158,12 @@ def copy_recipe(tmp_path, monkeypatch):
     return _copy
 
 
+#: The env vars that decide which config files pixi 0.87.0 reads.
+PIXI_CONFIG_ENV_VARS = (
+    "XDG_CONFIG_HOME", "PIXI_HOME", "RATTLER_HOME", "PIXI_NO_CONFIG", "PIXI_CONFIG_FILE",
+)
+
+
 @functools.cache
 def _extra_mirror_env_vars() -> tuple[str, ...]:
     """The non-`*_BASE_URL` mirror vars the credential host gate also scans.
@@ -258,12 +264,14 @@ def clean_mirror_env(monkeypatch):
     or on a class. Deliberately not autouse suite-wide: the `network`-marked
     tests should keep an operator's real mirror routing. Pixi config is the
     gate's other source; a test asserting the whole allowlist must also stub
-    `read_pixi_config` (see `unit/test_http_jfrog_host_gate.py`).
+    `read_pixi_config` (see `unit/test_http_jfrog_host_gate.py`). The env vars
+    that move or switch off pixi's config files go too, so a test that pins
+    HOME reads the files it wrote and no others.
     """
     for key in list(os.environ):
         if key.endswith("_BASE_URL"):
             monkeypatch.delenv(key)
-    for key in _extra_mirror_env_vars():
+    for key in (*_extra_mirror_env_vars(), *PIXI_CONFIG_ENV_VARS):
         monkeypatch.delenv(key, raising=False)
 
 

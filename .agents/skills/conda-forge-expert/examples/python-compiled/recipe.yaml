@@ -17,10 +17,10 @@ source:
 build:
   number: 0
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  # No skip needed: conda-forge build matrix starts at Python 3.10 (Aug 2025).
+  # No skip needed: conda-forge builds every Python from its pinning's python_min up.
   # Add a skip only if upstream requires a higher floor:
   #   skip:
-  #     - match(python, "<3.11")
+  #     - match(python, "<3.12")
   # `py < N` is silently ignored by rattler-build v1 — always use match(python, ...).
 
 requirements:
@@ -28,10 +28,10 @@ requirements:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
     # Cross-compilation support
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
         - cython
         - numpy
   host:
@@ -42,7 +42,7 @@ requirements:
     - numpy
   run:
     - python
-    - ${{ pin_compatible("numpy") }}
+    - numpy   # host numpy's run_export sets the range
 
 tests:
   - python:

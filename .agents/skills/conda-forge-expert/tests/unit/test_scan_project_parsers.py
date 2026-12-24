@@ -415,3 +415,54 @@ def test_recipe_yaml_manifest(sp):
     assert by_key[("httpx", "recipe.yaml#demo-suite-extra#run")].version == "0.27.0"
     # templated names (${{ pin_subpackage(...) }}) skipped
     assert not any("pin_subpackage" in d.name for d in deps)
+
+
+# ── pixi ─────────────────────────────────────────────────────────────────────
+
+def test_pixi_lock_reads_source_packages(sp, tmp_path):
+    """A package built from a folder of the workspace is a `conda_source` record."""
+    lock = tmp_path / "pixi.lock"
+    lock.write_text(
+        "version: 6\n"
+        "packages:\n"
+        "- conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhd8ed1ab_0.conda\n"
+        "- conda_source: My-Tool[0f1e2d3c] @ src/my-tool\n"
+        "- conda_source: other @ https://example.org/other.git\n",
+        encoding="utf-8",
+    )
+    found = {d.name: d for d in sp.parse_pixi_lock(lock)}
+    assert set(found) == {"six", "my-tool", "other"}
+    assert found["my-tool"].ecosystem == "conda"
+    assert found["my-tool"].version is None
+    assert found["my-tool"].extras == {"source": "src/my-tool"}
+
+
+def test_pixi_toml_reads_every_dependency_table(sp, tmp_path):
+    manifest = tmp_path / "pixi.toml"
+    manifest.write_text(
+        '[workspace]\nname = "w"\nchannels = ["conda-forge"]\nplatforms = ["linux-64"]\n'
+        '[workspace.dependencies]\nzlib = "1.3.*"\n'
+        '[dependencies]\nnumpy = { version = ">=2", channel = "conda-forge" }\n'
+        'zlib = { workspace = true }\nlocal = { path = "src/local" }\nsix = "*"\n'
+        '[host-dependencies]\npip = "*"\n'
+        '[build-dependencies]\nmake = "4.*"\n'
+        '[pypi-dependencies]\nrequests = { version = "==2.32.0", extras = ["socks"] }\n'
+        '[target.linux-64.dependencies]\npatchelf = "0.18.*"\n'
+        '[feature.f.dependencies]\nruff = "0.9.*"\n'
+        '[feature.f.target.linux-64.dependencies]\ngcc = "15.*"\n'
+        '[environments]\nf = ["f"]\n',
+        encoding="utf-8",
+    )
+    found = {d.name: (d.version, d.ecosystem, d.manifest) for d in sp.parse_pixi_toml(manifest)}
+    assert found == {
+        "numpy": (">=2", "conda", "pixi.toml"),
+        "zlib": ("1.3.*", "conda", "pixi.toml"),
+        "local": (None, "conda", "pixi.toml"),
+        "six": ("*", "conda", "pixi.toml"),
+        "pip": ("*", "conda", "pixi.toml"),
+        "make": ("4.*", "conda", "pixi.toml"),
+        "requests": ("==2.32.0", "pypi", "pixi.toml"),
+        "patchelf": ("0.18.*", "conda", "pixi.toml#target.linux-64"),
+        "ruff": ("0.9.*", "conda", "pixi.toml#feature.f"),
+        "gcc": ("15.*", "conda", "pixi.toml#feature.f.target.linux-64"),
+    }

@@ -34,16 +34,43 @@ from __future__ import annotations
 import contextlib as _contextlib
 import netrc as _netrc_mod
 import os
+import ssl
 import sys
 import urllib.request
 from base64 import b64encode
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote as _url_quote, urlparse
+from urllib.parse import quote as _url_quote, urlparse, urlsplit, urlunsplit
 
 # ── SSL / truststore injection ───────────────────────────────────────────────
 
 _TRUSTSTORE_INJECTED = False
+_TRUSTED_CA_BUNDLE = ""
+
+
+def _trust_requests_ca_bundle() -> None:
+    """Make urllib trust the CAs of ``REQUESTS_CA_BUNDLE`` (a file or a folder), beside the ones it has.
+
+    ``requests`` reads that variable and OpenSSL reads ``SSL_CERT_FILE``; urllib reads neither
+    by itself, so the opener behind every ``urlopen`` of this process is given the bundle.
+    """
+    global _TRUSTED_CA_BUNDLE
+    bundle = os.environ.get("REQUESTS_CA_BUNDLE", "")
+    if not bundle or bundle == _TRUSTED_CA_BUNDLE:
+        return
+    context = ssl.create_default_context()
+    try:
+        if os.path.isdir(bundle):
+            context.load_verify_locations(capath=bundle)
+        else:
+            context.load_verify_locations(cafile=bundle)
+    except OSError as exc:  # no such file, or no certificate in it
+        _log(f"_http: cannot load $REQUESTS_CA_BUNDLE={bundle} ({exc}) — continuing without it")
+        return
+    urllib.request.install_opener(
+        urllib.request.build_opener(urllib.request.HTTPSHandler(context=context))
+    )
+    _TRUSTED_CA_BUNDLE = bundle
 
 
 def inject_ssl_truststore() -> bool:
@@ -51,8 +78,8 @@ def inject_ssl_truststore() -> bool:
     Inject the system OS trust store into Python's ssl module.
 
     Priority:
-      1. REQUESTS_CA_BUNDLE / SSL_CERT_FILE — already handled by urllib automatically
-         if set, so only need to notify.
+      1. REQUESTS_CA_BUNDLE / SSL_CERT_FILE — an explicit CA bundle. OpenSSL reads
+         SSL_CERT_FILE itself; _trust_requests_ca_bundle() adds the other one.
       2. truststore.inject_into_ssl() — hooks system trust into ssl.create_default_context()
       3. No-op if truststore is not installed.
 
@@ -63,8 +90,7 @@ def inject_ssl_truststore() -> bool:
     if _TRUSTSTORE_INJECTED:
         return True
 
-    # Explicit CA bundle env vars — urllib/ssl picks these up automatically;
-    # just log so users know it's active.
+    # Log the explicit CA bundle env vars so users know they are active.
     for var in ("REQUESTS_CA_BUNDLE", "SSL_CERT_FILE"):
         if os.environ.get(var):
             _log(f"_http: using CA bundle from ${var}={os.environ[var]}")
@@ -74,16 +100,15 @@ def inject_ssl_truststore() -> bool:
         truststore.inject_into_ssl()
         _TRUSTSTORE_INJECTED = True
         _log("_http: truststore injected system SSL trust anchors")
-        return True
     except ImportError:
         _log(
             "_http: truststore not available — using default certifi bundle "
             "(set REQUESTS_CA_BUNDLE for enterprise CA, or: pip install truststore)"
         )
-        return False
     except Exception as exc:
         _log(f"_http: truststore injection failed ({exc}) — continuing without it")
-        return False
+    _trust_requests_ca_bundle()  # after the injection, so the bundle joins the OS trust anchors
+    return _TRUSTSTORE_INJECTED
 
 
 # ── Atomic file writes ──────────────────────────────────────────────────────
@@ -663,7 +688,22 @@ _S3_PARQUET_KEY_RE = _re.compile(
 _S3_MONTH_RE = _re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 
-_PIXI_SYSTEM_CONFIG = Path("/etc/pixi/config.toml")
+def _pixi_system_config_path(platform: str = sys.platform) -> Path:
+    """pixi's system config file on this operating system.
+
+    pixi reads ``C:\\ProgramData\\pixi\\config.toml`` on Windows and
+    ``/etc/pixi/config.toml`` elsewhere (``config_path_system``, pixi 0.87.0,
+    which hardcodes the Windows base). On Windows ``/etc/pixi/config.toml`` is
+    ``\\etc\\pixi\\config.toml`` on the current drive, a folder an ordinary user
+    may be able to create; a layer read from there could name a host that then
+    receives the JFrog credential (see ``_configured_enterprise_hosts``).
+    """
+    if platform == "win32":
+        return Path("C:\\ProgramData") / "pixi" / "config.toml"
+    return Path("/etc/pixi/config.toml")
+
+
+_PIXI_SYSTEM_CONFIG = _pixi_system_config_path()
 
 # Tables pixi merges key by key instead of replacing whole (see
 # `read_pixi_config`). These are the two tables this module's resolvers and
@@ -693,30 +733,164 @@ def _merge_pixi_layer(merged: dict, layer: dict) -> None:
             merged[key] = value
 
 
+def _normalise_mirror_source(url: str) -> str:
+    """A `mirrors` source as pixi compares it: a URL, so scheme and host fold
+    case and a bare host has its root slash."""
+    parts = urlsplit(url)
+    if not parts.scheme or not parts.netloc:
+        return url
+    userinfo, at, hostport = parts.netloc.rpartition("@")
+    netloc = f"{userinfo}{at}{hostport.lower()}"
+    return urlunsplit((parts.scheme.lower(), netloc, parts.path or "/", parts.query, parts.fragment))
+
+
+def _is_url(value: object) -> bool:
+    """Whether pixi would read this value as a URL.
+
+    An unclosed IPv6 bracket and a port that is no number make `urlsplit` raise
+    `ValueError`; pixi refuses both, and a host with a space in it.
+    """
+    if not isinstance(value, str):
+        return False
+    try:
+        parts = urlsplit(value)
+        parts.port  # noqa: B018 - reading it is what validates the port
+    except ValueError:
+        return False
+    if any(char.isspace() for char in parts.netloc):
+        return False
+    return bool(parts.scheme) and (bool(parts.netloc) or parts.scheme == "file")
+
+
+_PIXI_KEYRING_PROVIDERS: frozenset[str] = frozenset({"disabled", "subprocess"})
+
+
+def _pixi_layer_refusal(layer: dict) -> str | None:
+    """Why pixi would refuse this config file, judged on the keys this module
+    reads, else None.
+
+    pixi refuses a whole file that fails to validate, so none of its keys applies.
+    Only `mirrors`, `default-channels` and `pypi-config` are judged here: a file
+    pixi refuses for another key is still read, which can allowlist a host pixi
+    does not use. Such a file is one the operator wrote and pixi itself reports.
+    """
+    mirrors = layer.get("mirrors")
+    if mirrors is not None:
+        if not isinstance(mirrors, dict):
+            return "`mirrors` is not a table"
+        for source, targets in mirrors.items():
+            if not _is_url(source):
+                return f"mirror source {source!r} is not a URL"
+            if not isinstance(targets, list) or not all(_is_url(t) for t in targets):
+                return f"the targets of mirror {source!r} are not a list of URLs"
+    if "default-channels" in layer and "default_channels" in layer:
+        return "`default-channels` and `default_channels` are both set"
+    for spelling in ("default-channels", "default_channels"):
+        channels = layer.get(spelling)
+        if channels is not None and not (
+            isinstance(channels, list) and all(isinstance(c, str) for c in channels)
+        ):
+            return f"`{spelling}` is not a list of strings"
+    pypi = layer.get("pypi-config")
+    if pypi is not None:
+        if not isinstance(pypi, dict):
+            return "`pypi-config` is not a table"
+        if "index-url" in pypi and not _is_url(pypi["index-url"]):
+            return "`pypi-config.index-url` is not a URL"
+        extra = pypi.get("extra-index-urls")
+        if extra is not None and not (isinstance(extra, list) and all(_is_url(u) for u in extra)):
+            return "`pypi-config.extra-index-urls` is not a list of URLs"
+        provider = pypi.get("keyring-provider")
+        if provider is not None and provider not in _PIXI_KEYRING_PROVIDERS:
+            return f"`pypi-config.keyring-provider` is {provider!r}"
+    return None
+
+
+# The spellings pixi reads as true in a boolean env var.
+_PIXI_TRUE: frozenset[str] = frozenset({"y", "yes", "t", "true", "on", "1"})
+
+
+def _pixi_config_layers(root: Path, platform: str = sys.platform) -> list[tuple[Path, bool]]:
+    """`(path, shared)` for each config file pixi reads, lowest priority first.
+
+    pixi 0.87.0, `config_search_locations` in `crates/pixi_config/src/lib.rs`;
+    the Linux files were traced on the binary, the macOS and Windows ones read
+    from that source. `shared` marks a `rattler` file, which pixi shares with
+    rattler-build and where it honours only the keys both know.
+    `PIXI_NO_CONFIG` leaves the project file; `PIXI_CONFIG_FILE` stands for
+    every system and user file.
+
+    Three deliberate differences, each on the side of withholding a credential
+    (see `_configured_enterprise_hosts`): an empty `PIXI_HOME` or `RATTLER_HOME`
+    makes pixi read `./config.toml`, and no file is read for either here, so a
+    checkout cannot add a host to the JFrog allowlist; and on Windows pixi reads
+    the two `C:\\ProgramData` files when no non-administrator can modify them,
+    which cannot be checked from here, so neither is read.
+    """
+    project = (root / ".pixi" / "config.toml", False)
+    if os.environ.get("PIXI_NO_CONFIG", "").lower() in _PIXI_TRUE:
+        return [project]
+    only = os.environ.get("PIXI_CONFIG_FILE")
+    if only:
+        return [(Path(only), False), project]
+
+    home = Path.home()
+    xdg = os.environ.get("XDG_CONFIG_HOME", "")
+    if platform == "darwin":
+        folders = [home / "Library" / "Application Support"]
+        if xdg:
+            folders.insert(0, Path(xdg))
+    elif platform == "win32":
+        folders = [Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming")]
+    else:  # an empty or relative XDG_CONFIG_HOME is ignored
+        folders = [Path(xdg) if os.path.isabs(xdg) else home / ".config"]
+    shared = [folder / "rattler" / "config.toml" for folder in folders]
+    own = [folder / "pixi" / "config.toml" for folder in folders]
+    if os.environ.get("RATTLER_HOME"):
+        shared.append(Path(os.environ["RATTLER_HOME"]) / "config.toml")
+    pixi_home = os.environ.get("PIXI_HOME")
+    if pixi_home is None:
+        own.append(home / ".pixi" / "config.toml")
+    elif pixi_home:
+        own.append(Path(pixi_home) / "config.toml")
+
+    # pixi reads a system-wide file on Windows only when no non-administrator can
+    # modify it (`read_trusted`, the 0.86.0 security fix). An access list cannot be
+    # checked from here, so on Windows no system file is a layer: a mirror named
+    # only there is not allowlisted and gets no credential, the safe direction.
+    system = [] if platform == "win32" else [
+        (_PIXI_SYSTEM_CONFIG.parent.parent / "rattler" / "config.toml", True),
+        (_PIXI_SYSTEM_CONFIG, False),
+    ]
+    return [
+        *system,
+        *((path, True) for path in shared if path not in own),
+        *((path, False) for path in own),
+        project,
+    ]
+
+
 def read_pixi_config() -> dict:
     """Read pixi config — every layer that exists, merged the way pixi merges.
 
-    Layers, lowest priority first: system `/etc/pixi/config.toml`, user
-    `~/.pixi/config.toml`, project `<repo>/.pixi/config.toml` (the repository
-    root, or the working directory when that root cannot be found). A later layer wins per key, as `pixi config list`
-    reports its own merged view (probed on pixi 0.84.2):
+    Layers, lowest priority first: `_pixi_config_layers`. The project layer is
+    `<repo>/.pixi/config.toml` (the repository root, or the working directory
+    when that root cannot be found). For the keys the scripts read, as
+    `pixi config list` reports its own merged view (0.87.0):
 
-    * a top-level key — a scalar, a list such as `default-channels`, or any
-      table not named below — takes the latest layer's value whole;
-    * `mirrors` is a union over its source-URL keys; a source named in two
-      layers takes the later layer's target list whole;
+    * a non-empty `default-channels` replaces the lower list whole; an empty
+      one is unset, and `default_channels` is another spelling of the key;
+    * `mirrors` is a union over its source-URL keys, compared as URLs (scheme
+      and host fold case, a bare host has its root slash); a source named in
+      two layers takes the later layer's target list whole;
     * `pypi-config` merges per key (`index-url`: the latest layer that sets
       one), except `extra-index-urls`, which concatenates, earlier layer
-      first.
+      first. pixi drops the table from a shared `rattler` file.
 
     Merging rather than "first file found" is load-bearing in this
     repository: it tracks a project `.pixi/config.toml` holding one unrelated
     key, so stopping at the first file hid every mirror an operator set in
     `~/.pixi/config.toml` from the resolvers and from the JFrog host gate.
-
-    Only these three paths are read; pixi's further user-level locations
-    (`$PIXI_HOME`, `$XDG_CONFIG_HOME/pixi`, the platform config directory)
-    are not.
 
     Silent-on-error: a malformed layer is logged and skipped, the other
     layers still apply, and with nothing readable we return {} and let the
@@ -732,13 +906,8 @@ def read_pixi_config() -> dict:
         root = get_repo_root() or Path.cwd()
     except ImportError:
         root = Path.cwd()
-    layers = [
-        _PIXI_SYSTEM_CONFIG,
-        Path.home() / ".pixi" / "config.toml",
-        root / ".pixi" / "config.toml",
-    ]
     merged: dict = {}
-    for p in layers:
+    for p, shared in _pixi_config_layers(root):
         try:
             if not p.is_file():
                 continue
@@ -747,6 +916,23 @@ def read_pixi_config() -> dict:
         except Exception as e:
             _log(f"_http: skipping malformed pixi config at {p}: {e}")
             continue
+        if shared:
+            # pixi ignores this table in a file it shares with other tools, whatever
+            # it holds, so it is gone before the file is judged.
+            layer.pop("pypi-config", None)
+        refusal = _pixi_layer_refusal(layer)
+        if refusal:
+            _log(f"_http: skipping pixi config at {p}, which pixi refuses: {refusal}")
+            continue
+        if isinstance(layer.get("mirrors"), dict):
+            layer["mirrors"] = {
+                _normalise_mirror_source(source): targets for source, targets in layer["mirrors"].items()
+            }
+        alias = layer.pop("default_channels", None)
+        if alias is not None:
+            layer.setdefault("default-channels", alias)
+        if layer.get("default-channels") == []:
+            del layer["default-channels"]
         _merge_pixi_layer(merged, layer)
     return merged
 
@@ -765,13 +951,38 @@ def _dedup_strip(urls: Iterable[str | None]) -> list[str]:
     return out
 
 
+def _mirrored_urls(mirrors: dict, url: str) -> list[str]:
+    """Where pixi sends a request for `url`: the targets of the longest `mirrors`
+    key that is a folder of it, each with the rest of the path appended.
+
+    `oci://` and `s3://` targets are left out: urllib cannot fetch them.
+    """
+    wanted = url.rstrip("/") + "/"
+    folders = {
+        key.rstrip("/") + "/": targets
+        for key, targets in mirrors.items()
+        if isinstance(key, str) and isinstance(targets, list)
+    }
+    matching = [folder for folder in folders if wanted.startswith(folder)]
+    if not matching:
+        return []
+    folder = max(matching, key=len)
+    return [
+        f"{target.rstrip('/')}/{wanted[len(folder):]}"
+        for target in folders[folder]
+        if isinstance(target, str) and not target.startswith(("oci://", "s3://"))
+    ]
+
+
 def resolve_conda_forge_urls(config: dict | None = None) -> list[str]:
     """Ordered chain for the conda-forge channel.
 
     Priority:
       1. CONDA_FORGE_BASE_URL env var
-      2. Pixi `mirrors["https://conda.anaconda.org/conda-forge"][*]`
-      3. Pixi `default-channels` entries containing "conda-forge"
+      2. Pixi `mirrors` of https://conda.anaconda.org/conda-forge, or of a
+         folder above it such as the whole host
+      3. Pixi `default-channels` entries containing "conda-forge" that are URLs
+         (a bare channel name is not)
       4. https://repo.prefix.dev/conda-forge      (public CDN mirror)
       5. https://conda.anaconda.org/conda-forge   (last resort)
 
@@ -783,18 +994,12 @@ def resolve_conda_forge_urls(config: dict | None = None) -> list[str]:
 
     mirrors = cfg.get("mirrors") if isinstance(cfg, dict) else None
     if isinstance(mirrors, dict):
-        for src, targets in mirrors.items():
-            if not isinstance(src, str) or not isinstance(targets, list):
-                continue
-            if src.rstrip("/").endswith("conda.anaconda.org/conda-forge"):
-                for t in targets:
-                    if isinstance(t, str):
-                        candidates.append(t)
+        candidates.extend(_mirrored_urls(mirrors, "https://conda.anaconda.org/conda-forge"))
 
     chans = cfg.get("default-channels") if isinstance(cfg, dict) else None
     if isinstance(chans, list):
         for c in chans:
-            if isinstance(c, str) and "conda-forge" in c:
+            if isinstance(c, str) and "://" in c and "conda-forge" in c:
                 candidates.append(c)
 
     candidates.extend(_DEFAULT_CONDA_FORGE_FALLBACKS)

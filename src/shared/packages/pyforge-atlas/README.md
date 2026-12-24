@@ -220,8 +220,9 @@ disabling sharded repodata against JFrog remotes, and why hashed
 `files.pythonhosted.org` URLs bypass the standard `pypi.org` proxy (§ 3).
 
 ```bash
-cp docs/reference/pixi-config-jfrog.example.toml .pixi/config.toml   # from the repo root
-$EDITOR .pixi/config.toml                                  # set JFrog URL + auth
+mkdir -p ~/.pixi                                           # the user file: the project's .pixi/config.toml is tracked
+cp docs/reference/pixi-config-jfrog.example.toml ~/.pixi/config.toml   # from the repo root
+$EDITOR ~/.pixi/config.toml                                # set JFrog URL + auth
 ```
 
 ### 2. Runtime layer — `_http.py`-style `resolve_*_urls` overrides

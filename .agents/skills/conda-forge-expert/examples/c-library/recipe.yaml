@@ -16,9 +16,6 @@ source:
 
 build:
   number: 0
-  run_exports:
-    # Allow linking against minor versions
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 requirements:
   build:
@@ -29,12 +26,15 @@ requirements:
     - pkg-config
   host:
     - zlib
+  run_exports:
+    # Allow linking against minor versions
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - script:
       - if: unix
         then:
-          - test -f $PREFIX/lib/lib${{ name }}${{ shlib_ext }}
+          - test -f $PREFIX/lib/lib${{ name }}${{ SHLIB_EXT }}
           - test -f $PREFIX/include/${{ name }}.h
       - if: win
         then:
@@ -43,7 +43,7 @@ tests:
   - package_contents:
       lib:
         - if: unix
-          then: lib${{ name }}${{ shlib_ext }}
+          then: lib${{ name }}${{ SHLIB_EXT }}
         - if: win
           then: ${{ name }}.dll
       include:

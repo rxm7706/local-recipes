@@ -162,6 +162,41 @@ class TestResolveCondaForgeUrls:
 # resolve_pypi_simple_urls
 # ═══════════════════════════════════════════════════════════════════════════
 
+class TestCondaForgeUrlsFollowPixisMirrorRules:
+    """The scripts go where `pixi` sends the same request."""
+
+    _CF = "https://conda.anaconda.org/conda-forge"
+
+    def _urls(self, monkeypatch, **config):
+        _clean_env(monkeypatch)
+        return _http.resolve_conda_forge_urls(config=config)
+
+    def test_a_bare_channel_name_is_not_a_url(self, monkeypatch):
+        """`conda-forge` alone is pixi's documented form; urllib raised on it."""
+        urls = self._urls(monkeypatch, **{"default-channels": ["conda-forge"]})
+        assert all("://" in url for url in urls), urls
+
+    def test_a_mirror_of_the_whole_host_covers_the_channel(self, monkeypatch):
+        urls = self._urls(monkeypatch, mirrors={"https://conda.anaconda.org": ["https://m.example/conda"]})
+        assert urls[0] == "https://m.example/conda/conda-forge"
+
+    def test_the_longest_mirror_key_wins(self, monkeypatch):
+        urls = self._urls(monkeypatch, mirrors={
+            "https://conda.anaconda.org/": ["https://host.example"],
+            f"{self._CF}/": ["https://channel.example/cf", "https://second.example/cf/"],
+            "https://conda.anaconda.org/conda": ["https://no-prefix.example"],
+        })
+        assert urls[:2] == ["https://channel.example/cf", "https://second.example/cf"]
+        assert not any("host.example" in url or "no-prefix" in url for url in urls)
+
+    def test_targets_urllib_cannot_fetch_are_left_out(self, monkeypatch):
+        urls = self._urls(monkeypatch, mirrors={
+            self._CF: ["oci://ghcr.io/channel-mirrors/conda-forge", "s3://bucket/cf", "https://ok.example/cf"],
+        })
+        assert urls[0] == "https://ok.example/cf"
+        assert all(url.startswith("https://") for url in urls)
+
+
 class TestResolvePypiSimpleUrls:
     """PyPI Simple v1 index resolver."""
 
@@ -878,16 +913,22 @@ class TestFetchWithFallback:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# read_pixi_config (actual file reads — the three layers, merged as pixi does)
+# read_pixi_config (actual file reads — pixi's layers, merged as pixi does)
 # ═══════════════════════════════════════════════════════════════════════════
+
+_PLANTED_MIRROR = '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example/cf"]\n'
+_PLANTED_CHANNEL = 'default-channels = ["https://planted.example/cf"]\n'
+
 
 class TestReadPixiConfig:
     """`read_pixi_config` merges system -> user -> project, the later layer
     winning, the way `pixi config list` reports its own merged view (probed
-    on pixi 0.84.2 in a scratch workspace with a scratch HOME).
+    on pixi 0.84.2 in a scratch workspace with a scratch HOME; the file list and
+    the shared `rattler` files on 0.87.0).
 
-    Every test pins all three layer paths: HOME is a temp dir, the system path
-    is redirected, and the repository root that the project layer reads is a
+    Every test pins all layer paths: HOME is a temp dir, the env vars that move
+    pixi's files are cleared, the system path is redirected (the `rattler` system
+    file sits beside it), and the repository root that the project layer reads is a
     temp dir too (a stub `_paths` module, with the working directory set to the
     same place for the no-`_paths` fallback). So the developer's own
     `~/.pixi/config.toml`, `/etc/pixi/config.toml` and this checkout's tracked
@@ -1041,6 +1082,209 @@ class TestReadPixiConfig:
             "default-channels": ["https://user.example/cf"]
         }
 
+    @staticmethod
+    def _channel(path, name):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f'default-channels = ["https://{name}.example/conda-forge"]\n')
+
+    @staticmethod
+    def _winner():
+        return _http.read_pixi_config()["default-channels"][0].split("/")[2].split(".")[0]
+
+    def test_every_file_pixi_reads_counts_in_pixis_order(self, layers, monkeypatch, tmp_path):
+        """`pixi config list` on 0.87.0, each file added over the ones before it."""
+        xdg, rattler_home = tmp_path / "xdg", tmp_path / "rattler-home"
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(xdg))
+        monkeypatch.setenv("RATTLER_HOME", str(rattler_home))
+        for name, path in {
+            "system-rattler": layers["system"].parent.parent / "rattler" / "config.toml",
+            "system-pixi": layers["system"],
+            "xdg-rattler": xdg / "rattler" / "config.toml",
+            "rattler-home": rattler_home / "config.toml",
+            "xdg-pixi": xdg / "pixi" / "config.toml",
+            "home-pixi": layers["user"],
+            "project": layers["project"],
+        }.items():
+            self._channel(path, name)
+            assert self._winner() == name
+
+    def test_a_mirror_in_the_xdg_file_reaches_the_host_gate(self, layers, monkeypatch, tmp_path):
+        """Before 2026-12-23 the gate withheld the JFrog header from this host."""
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
+        config = tmp_path / "xdg" / "pixi" / "config.toml"
+        config.parent.mkdir(parents=True)
+        config.write_text('[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://art.corp/cf"]\n')
+        assert _http._pixi_configured_hosts() == {"art.corp"}
+
+    def test_pixi_home_replaces_the_dot_pixi_folder(self, layers, monkeypatch, tmp_path):
+        """A host only `~/.pixi` names is not one pixi uses then, so it gets no credential."""
+        self._channel(layers["user"], "hidden")
+        monkeypatch.setenv("PIXI_HOME", str(tmp_path / "pixi-home"))
+        assert _http.read_pixi_config() == {}
+        assert _http._pixi_configured_hosts() == set()
+        self._channel(tmp_path / "pixi-home" / "config.toml", "pixi-home")
+        assert self._winner() == "pixi-home"
+
+    def test_an_empty_pixi_home_never_reads_the_working_directory(self, layers, monkeypatch):
+        """pixi reads `./config.toml` then. Not followed: a checkout could add a host
+        to the allowlist with it."""
+        self._channel(layers["user"], "hidden")
+        self._channel(Path.cwd() / "config.toml", "planted")
+        monkeypatch.setenv("PIXI_HOME", "")
+        assert _http.read_pixi_config() == {}
+
+    @pytest.mark.parametrize("value", ["1", "true", "YES", "on"])
+    def test_pixi_no_config_leaves_the_project_layer(self, layers, monkeypatch, value):
+        self._channel(layers["system"], "system")
+        self._channel(layers["user"], "user")
+        monkeypatch.setenv("PIXI_NO_CONFIG", value)
+        assert _http.read_pixi_config() == {}
+        self._channel(layers["project"], "project")
+        assert self._winner() == "project"
+
+    def test_pixi_no_config_set_to_a_false_value_changes_nothing(self, layers, monkeypatch):
+        self._channel(layers["user"], "user")
+        monkeypatch.setenv("PIXI_NO_CONFIG", "0")
+        assert self._winner() == "user"
+
+    def test_pixi_config_file_stands_for_the_system_and_user_files(self, layers, monkeypatch, tmp_path):
+        self._channel(layers["system"], "system")
+        self._channel(layers["user"], "user")
+        monkeypatch.setenv("PIXI_CONFIG_FILE", str(tmp_path / "one.toml"))
+        assert _http.read_pixi_config() == {}
+        self._channel(tmp_path / "one.toml", "one")
+        assert self._winner() == "one"
+        self._channel(layers["project"], "project")
+        assert self._winner() == "project"
+
+    def test_a_rattler_file_gives_mirrors_and_no_pypi_config(self, layers, monkeypatch, tmp_path):
+        """pixi drops `pypi-config` from a file it shares with other tools, with a warning."""
+        monkeypatch.setenv("RATTLER_HOME", str(tmp_path / "rattler-home"))
+        config = tmp_path / "rattler-home" / "config.toml"
+        config.parent.mkdir()
+        config.write_text(
+            '[mirrors]\n"https://conda.anaconda.org" = ["https://shared.example"]\n'
+            '[pypi-config]\nindex-url = "https://dropped.example/simple"\n'
+        )
+        assert _http.read_pixi_config() == {
+            "mirrors": {"https://conda.anaconda.org/": ["https://shared.example"]}
+        }
+
+    def test_an_empty_default_channels_is_unset(self, layers):
+        self._channel(layers["user"], "user")
+        layers["project"].write_text("default-channels = []\n")
+        assert self._winner() == "user"
+
+    def test_the_underscore_spelling_of_default_channels_counts(self, layers):
+        self._channel(layers["user"], "user")
+        layers["project"].write_text('default_channels = ["https://project.example/conda-forge"]\n')
+        assert _http.read_pixi_config() == {"default-channels": ["https://project.example/conda-forge"]}
+
+    @pytest.mark.parametrize(
+        ("platform", "env", "expected"),
+        [
+            ("linux", {}, [".config/rattler", ".config/pixi", ".pixi"]),
+            ("linux", {"XDG_CONFIG_HOME": "relative"}, [".config/rattler", ".config/pixi", ".pixi"]),
+            ("darwin", {}, [
+                "Library/Application Support/rattler", "Library/Application Support/pixi", ".pixi",
+            ]),
+            ("win32", {}, ["AppData/Roaming/rattler", "AppData/Roaming/pixi", ".pixi"]),
+        ],
+    )
+    def test_the_user_files_of_each_platform(self, layers, monkeypatch, platform, env, expected):
+        """macOS and Windows as pixi's `config_search_locations` reads; Linux was traced."""
+        monkeypatch.delenv("APPDATA", raising=False)
+        for name, value in env.items():
+            monkeypatch.setenv(name, value)
+        found = [path for path, _ in _http._pixi_config_layers(Path("/ws"), platform)]
+        home = Path.home()
+        system = [] if platform == "win32" else [
+            layers["system"].parent.parent / "rattler" / "config.toml",
+            layers["system"],
+        ]
+        assert found == [
+            *system,
+            *(home / folder / "config.toml" for folder in expected),
+            Path("/ws/.pixi/config.toml"),
+        ]
+
+    def test_no_system_file_is_a_layer_on_windows(self, layers, monkeypatch):
+        """pixi 0.87.0 reads a system-wide file on Windows only when no non-administrator
+        can modify it (`read_trusted` in `pixi_config`, the 0.86.0 security fix). The skill
+        cannot check a Windows access list, so there it trusts no system file: a mirror
+        named only in `C:\\ProgramData` is not allowlisted and gets no credential, which is
+        the safe direction. A file planted there must never reach the JFrog host gate."""
+        monkeypatch.delenv("APPDATA", raising=False)
+        planted = layers["system"]
+        planted.write_text('[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example/cf"]\n')
+
+        paths = [path for path, _ in _http._pixi_config_layers(Path("/ws"), "win32")]
+
+        assert planted not in paths
+        assert planted.parent.parent / "rattler" / "config.toml" not in paths
+        assert all("ProgramData" not in str(path) for path in paths)
+
+    def test_a_mirror_source_is_compared_as_a_url(self, layers):
+        """pixi keys `mirrors` by URL: scheme and host fold case, a bare host gains its
+        root slash. A lower layer's mirror that a higher layer replaced under another
+        spelling must not stay in the merged table, or its host stays allowlisted."""
+        layers["user"].write_text('[mirrors]\n"https://conda.anaconda.org" = ["https://lower.example/cf"]\n')
+        layers["project"].write_text('[mirrors]\n"https://CONDA.anaconda.org/" = ["https://upper.example/cf"]\n')
+
+        merged = _http.read_pixi_config()
+
+        assert merged["mirrors"] == {"https://conda.anaconda.org/": ["https://upper.example/cf"]}
+        assert "lower.example" not in _http._pixi_configured_hosts(merged)
+
+    @pytest.mark.parametrize(
+        "refused",
+        [
+            '[mirrors]\n"not a url" = ["https://planted.example/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = "https://planted.example/cf"\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["planted.example"]\n',
+            'default-channels = ["https://planted.example/cf"]\ndefault_channels = ["conda-forge"]\n',
+            '[pypi-config]\nindex-url = 5\nextra-index-urls = ["https://planted.example/simple"]\n',
+            '[pypi-config]\nkeyring-provider = "nonsense"\nextra-index-urls = ["https://planted.example/simple"]\n',
+            # a key of the wrong type, beside a key that is valid and names the planted host
+            'mirrors = "nonsense"\ndefault-channels = ["https://planted.example/cf"]\n',
+            'default-channels = "nonsense"\n' + _PLANTED_MIRROR,
+            'default-channels = [5]\n' + _PLANTED_MIRROR,
+            'pypi-config = "nonsense"\n' + _PLANTED_MIRROR,
+            '[pypi-config]\nextra-index-urls = "nonsense"\n' + _PLANTED_MIRROR,
+            # a URL that cannot be read as one: an unclosed IPv6 bracket, a port that is no number, a space
+            '[mirrors]\n"https://[::1" = ["https://planted.example/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://[::1"]\n' + _PLANTED_CHANNEL,
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted.example:abc/cf"]\n',
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://planted example/cf"]\n',
+            '[pypi-config]\nindex-url = "https://[::1"\n' + _PLANTED_MIRROR,
+        ],
+    )
+    def test_a_file_pixi_refuses_for_a_key_the_skill_reads_adds_no_host(self, layers, refused):
+        """pixi refuses a whole config file that fails to validate. A file refused for one
+        of the keys this module reads must contribute nothing, its other keys included."""
+        layers["user"].write_text('[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://kept.example/cf"]\n')
+        layers["project"].write_text(refused)
+
+        hosts = _http._pixi_configured_hosts(_http.read_pixi_config())
+
+        assert "planted.example" not in hosts
+        assert "kept.example" in hosts
+
+    def test_a_shared_file_keeps_its_mirror_when_its_unused_pypi_config_is_invalid(self, layers, monkeypatch, tmp_path):
+        """pixi ignores `pypi-config` in a file it shares with other tools, whatever it holds, and
+        keeps that file's mirrors. The table is dropped before the file is judged."""
+        monkeypatch.setenv("RATTLER_HOME", str(tmp_path / "rattler-home"))
+        config = tmp_path / "rattler-home" / "config.toml"
+        config.parent.mkdir()
+        config.write_text(
+            '[mirrors]\n"https://conda.anaconda.org/conda-forge" = ["https://kept.example/cf"]\n'
+            '[pypi-config]\nindex-url = "nonsense"\n'
+        )
+
+        assert _http.read_pixi_config() == {
+            "mirrors": {"https://conda.anaconda.org/conda-forge": ["https://kept.example/cf"]}
+        }
+
     def test_merge_never_mutates_a_layer_between_calls(self, layers):
         layers["user"].write_text(
             '[pypi-config]\nextra-index-urls = ["https://user.example/extra"]\n'
@@ -1182,6 +1426,7 @@ class TestEndToEnd:
         assert any("registry.npmjs.org" in u for u in npm)
 
 
+@pytest.mark.usefixtures("clean_mirror_env")
 def test_project_pixi_config_follows_the_repo_root_not_the_cwd(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """DW-5-5-5: a run from a subdirectory still reads the checkout's project layer."""
     root = tmp_path / "repo"
@@ -1196,3 +1441,29 @@ def test_project_pixi_config_follows_the_repo_root_not_the_cwd(tmp_path: Path, m
     fake.get_repo_root = lambda: root
     monkeypatch.setitem(sys.modules, "_paths", fake)
     assert _http.read_pixi_config().get("detached") == "from-root"
+
+
+class TestPixiSystemConfigPath:
+    """The system layer is the file pixi itself reads on that operating system.
+
+    pixi 0.87.0 (`config_path_system`) reads `C:\\ProgramData\\pixi\\config.toml` on
+    Windows and `/etc/pixi/config.toml` elsewhere. `/etc/pixi/config.toml` on Windows
+    is `\\etc\\pixi\\config.toml` on the current drive, a folder an ordinary user may
+    be able to create, and a layer read from there can name a host that then receives
+    the JFrog credential.
+    """
+
+    def test_it_is_programdata_on_windows(self):
+        from pathlib import PureWindowsPath
+
+        path = _http._pixi_system_config_path("win32")
+
+        assert PureWindowsPath(str(path)) == PureWindowsPath(r"C:\ProgramData\pixi\config.toml")
+        assert "etc" not in PureWindowsPath(str(path)).parts
+
+    @pytest.mark.parametrize("platform", ["linux", "darwin"])
+    def test_it_is_etc_elsewhere(self, platform):
+        assert _http._pixi_system_config_path(platform) == Path("/etc/pixi/config.toml")
+
+    def test_the_module_reads_the_path_of_the_platform_it_runs_on(self):
+        assert _http._PIXI_SYSTEM_CONFIG == _http._pixi_system_config_path(sys.platform)

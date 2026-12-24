@@ -1,0 +1,25 @@
+# The entries of Epic 48, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "every harness finds current conda-forge facts"
+description = "A dated snapshot, a harness-neutral operating card and the pointers to both let Claude, Cursor, Copilot and Devin use current conda-forge upstream facts. Story 48.2 reads the versions this Story records."
+verify = "the snapshot holds a `verified-against:` record and a table of 145 findings; the card names the skill first; the on-trigger page points at both; docs/map.yaml lists the card; one team-memory reference record names them; docs-map-hygiene and docs-currency report nothing on the new pages"
+covers = ["SCRIBE-CAP-45", "SCRIBE-REQ-28"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the snapshot's versions are held against the estate's pins"
+description = "An offline test reads the versions the snapshot records and fails, naming the pin and both versions, when an estate pin has moved past them. Builds after Story 48.1, whose snapshot holds the record."
+verify = "the test passes on the present tree, in the cfe and the pyforge-guild environments, and fails on a copy whose record is one version behind, naming the pin and both versions"
+covers = ["SCRIBE-CAP-45", "SCRIBE-REQ-28"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

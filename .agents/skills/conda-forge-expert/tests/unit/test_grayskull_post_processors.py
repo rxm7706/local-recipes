@@ -106,11 +106,20 @@ class TestStripBeltAndSuspendersHost:
 
 
 class TestClampRunPythonFloor:
-    def test_clamps_below_floor(self, cfs, tmp_path):
+    """The floor is what the pinning says, never a number written in the server."""
+
+    @pytest.fixture(autouse=True)
+    def _floor(self, cfs, monkeypatch, tmp_path):
+        pinning = tmp_path / "conda_build_config.yaml"
+        pinning.write_text("python_min:\n  - '3.13'\n", encoding="utf-8")
+        monkeypatch.setattr(cfs, "_pinning_config_path", lambda: pinning)
+
+    @pytest.mark.parametrize("below", [">=3.9,<4.0", ">=3.9", ">=3.10", ">=3.12,<4"])
+    def test_clamps_below_floor(self, cfs, tmp_path, below):
         p = tmp_path / "recipe.yaml"
-        p.write_text("requirements:\n  run:\n    - python >=3.9,<4.0\n")
+        p.write_text(f"requirements:\n  run:\n    - python {below}\n")
         assert cfs._clamp_run_python_floor(p) is True
-        assert "- python >=3.10" in p.read_text()
+        assert "    - python >=3.13\n" in p.read_text()
 
     def test_uses_python_min_template_when_declared(self, cfs, tmp_path):
         p = tmp_path / "recipe.yaml"
@@ -121,10 +130,13 @@ class TestClampRunPythonFloor:
         assert cfs._clamp_run_python_floor(p) is True
         assert "- python >=${{ python_min }}" in p.read_text()
 
-    def test_leaves_floor_alone(self, cfs, tmp_path):
+    @pytest.mark.parametrize("at_or_above", [">=3.13", ">=3.14", ">=3.14,<4.0"])
+    def test_leaves_floor_alone(self, cfs, tmp_path, at_or_above):
         p = tmp_path / "recipe.yaml"
-        p.write_text("requirements:\n  run:\n    - python >=3.10\n")
+        text = f"requirements:\n  run:\n    - python {at_or_above}\n"
+        p.write_text(text)
         assert cfs._clamp_run_python_floor(p) is False
+        assert p.read_text() == text
 
 
 class TestNormalizeSummary:

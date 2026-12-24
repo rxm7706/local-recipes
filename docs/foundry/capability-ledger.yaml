@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-22"
-source_sha: "989f9e5f764ec814cb206834cd6220a64b3303a8"
+updated: "2026-12-23"
+source_sha: "d18cf9220bd8c966ee01df921c733b116d3b7737"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -4905,6 +4905,13 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by scribe Stories 47.1 (done 2026-12-22), 47.2 and 47.3 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
+  - id: SCRIBE-CAP-45
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: 'Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: B-only
+    note: scribe Stories 48.1 and 48.2 (minted 2026-12-23 at the operator's ask) carry it; their plans read `built` and neither reads `done` yet, so rule 7 still names it never built, and the row keeps `B-only` until the operator sets the mode
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

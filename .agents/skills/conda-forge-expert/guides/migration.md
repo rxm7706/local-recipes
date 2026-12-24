@@ -98,7 +98,7 @@ requirements:
   build:
     - gcc       # [linux]
     - clang     # [osx]
-    - vs2019    # [win]
+    - vs2022    # [win]
 ```
 
 ```yaml
@@ -110,7 +110,7 @@ requirements:
     - if: osx
       then: clang
     - if: win
-      then: vs2019
+      then: vs2022
 ```
 
 ### Skip Conditions
@@ -126,9 +126,11 @@ build:
 # recipe.yaml
 build:
   skip:
-    - py < 39
+    - match(python, "<3.9")
     - win
 ```
+
+`py < 39` is accepted in `recipe.yaml` and skips nothing; write `match(python, "<3.9")`.
 
 ### Tests Section
 
@@ -156,16 +158,13 @@ tests:
 
 ## Automated Conversion
 
-### Using rattler-build
-
-```bash
-rattler-build generate-recipe convert meta.yaml > recipe.yaml
-```
+rattler-build has no `meta.yaml` converter: `generate-recipe convert` does not exist, and redirecting it into `recipe.yaml` empties the file. `rattler-build migrate-recipe` only converts the old `cache:` key.
 
 ### Using conda-recipe-manager
 
 ```bash
 pip install conda-recipe-manager
+# Exit status 100 means it converted with warnings: read them.
 conda-recipe-manager convert meta.yaml > recipe.yaml
 ```
 
@@ -256,7 +255,7 @@ build:
 build:
   number: 0
   skip:
-    - py < 39
+    - match(python, "<3.9")
   script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
@@ -346,9 +345,9 @@ build:
       - openssl
 ```
 
-**After:**
+**After** (the key moves from `build` to `requirements`):
 ```yaml
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
@@ -406,14 +405,14 @@ outputs:
       name: libfoo
     build:
       script: build-lib.sh
-      run_exports:
-        - ${{ pin_subpackage("libfoo", upper_bound="x.x") }}
     requirements:
       build:
         - ${{ compiler("c") }}
+      run_exports:
+        - ${{ pin_subpackage("libfoo", upper_bound="x.x") }}
     tests:
       - script:
-          - test -f $PREFIX/lib/libfoo${{ shlib_ext }}
+          - test -f $PREFIX/lib/libfoo${{ SHLIB_EXT }}
 ```
 
 ## Complex Conversions
@@ -499,11 +498,13 @@ requirements:
 requirements:
   build:
     - ${{ compiler("c") }}
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 ```
+
+In `recipe.yaml` the platform a package installs on is `host_platform`; v0 recipes call it `target_platform`.
 
 ## Field Name Changes
 
@@ -512,7 +513,7 @@ requirements:
 | `home:` | `homepage:` |
 | `doc_url:` | `documentation:` |
 | `dev_url:` | `repository:` |
-| `license_family:` | (removed) |
+| `license_family:` | `license_family:` (deprecated, still accepted; omit in new recipes) |
 | `max_pin:` | `upper_bound:` |
 | `min_pin:` | `lower_bound:` |
 | `folder:` | `target_directory:` |
@@ -532,8 +533,8 @@ python -c "import yaml; yaml.safe_load(open('recipe.yaml'))"
 # Render recipe
 rattler-build build -r recipe.yaml --render-only
 
-# Full lint
-conda-smithy recipe-lint .
+# Full lint with the pinned conda-smithy (from the repository root)
+pixi run -e cfe validate recipes/my-package
 ```
 
 ### Common Conversion Errors
@@ -563,6 +564,10 @@ diff <(conda-render recipes/my-package-legacy) \
 
 ## Feedstock Migration
 
+### Ask the Bot
+
+`@conda-forge-admin, please convert to v1`, as the title of an issue or as a comment on a PR of the feedstock, converts the recipe with conda-recipe-manager. Review the result before you merge it (SKILL.md G87, G93).
+
 ### Full Feedstock Conversion
 
 1. **Verify the feedstock's CURRENT version first** (discipline #6 below — the local mirror can be stale → a silent downgrade).
@@ -576,7 +581,7 @@ diff <(conda-render recipes/my-package-legacy) \
    ```yaml
    conda_build_tool: rattler-build
    conda_install_tool: pixi
-   # + bot policy; + the ARM block (build_platform/provider/test) for compiled recipes
+   # + bot policy; + the ARM block (build_platform/test) for compiled recipes
    ```
 5. **Bump `build.number`** to supersede the feedstock's current artifact (discipline #2).
 6. **Rerender**: `conda-smithy rerender --feedstock_directory <fork> -c auto` — regenerates the v1 CI (`pixi.toml` + rattler-build `.ci_support`, incl. any new ARM legs). Done against current pinning, no separate `@conda-forge-admin rerender` is needed.
@@ -627,29 +632,19 @@ The reasoning: conda-forge's solver chooses among build variants of the same `<n
 
 This isn't documented in any conda-forge schema or tool; reviewers will ask for it on the PR if you forget.
 
-### 3. Stash `meta.yaml` aside during local validation — don't pre-delete
+### 3. Leave `meta.yaml` in place during local validation: no stashing, no pre-delete
 
-The CRITICAL CONSTRAINT in SKILL.md is "Never Mix Formats in a Build Run" — `meta.yaml` and `recipe.yaml` cannot coexist for an active build. But the Migration Protocol also says "Remove `meta.yaml` only after step 4 succeeds — never before." How do you run steps 2-4 without both files being present and triggering `STD-002`?
-
-The practical pattern:
+The CRITICAL CONSTRAINT in SKILL.md is "Never Mix Formats in a Build Run", and the Migration Protocol says "Remove `meta.yaml` only after step 4 succeeds — never before." Both hold with the two files side by side, because each tool is pointed at one of them:
 
 ```bash
-# Before running validate / optimize / build:
-mv recipes/<name>/meta.yaml recipes/<name>/meta.yaml.bak
-
-# Now optimize_recipe stops emitting STD-002, build sees only recipe.yaml.
-pixi run -e cfe validate recipes/<name>
-pixi run -e cfe lint-optimize recipes/<name>
-pixi run -e cfe recipe-build recipes/<name>
-
-# After the green build, restore meta.yaml in the local mirror as the
-# pre-migration reference; only the feedstock fork drops it.
-mv recipes/<name>/meta.yaml.bak recipes/<name>/meta.yaml
+pixi run -e cfe validate recipes/<name>/recipe.yaml      # lints a temporary copy without meta.yaml
+pixi run -e cfe lint-optimize recipes/<name>             # STD-002 is the expected warning here
+pixi run -e cfe recipe-build recipes/<name>              # the builders name recipe.yaml
 ```
 
-Keep the v0 copy in the local mirror until the feedstock PR merges — it's a useful before/after reference during PR review. When the PR merges and the migration is done, `git rm recipes/<name>/meta.yaml` in the local-recipes repo too.
+A bare `conda-smithy recipe-lint` on the folder stops at "contains both `meta.yaml` and `recipe.yaml`" and reports nothing else; use `validate`. Do not rename `meta.yaml` aside: a run that stops half way leaves the mirror without the file the feedstock still ships.
 
-The fork branch is where `meta.yaml` actually disappears (`git rm recipe/meta.yaml` + commit). Two different deletes: the fork branch deletes it on the migration PR; the local mirror deletes it at PR-merge time.
+Keep the v0 copy in the local mirror until the feedstock PR merges — it is the before/after reference during PR review. When the PR merges and the migration is done, `git rm recipes/<name>/meta.yaml`.
 
 ### 4. `conda_build_tool: rattler-build` MUST ship paired with `conda_install_tool: pixi`
 

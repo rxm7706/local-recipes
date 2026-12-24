@@ -13,6 +13,9 @@ import os
 import pytest
 
 
+_PIXI_VARS = ("XDG_CONFIG_HOME", "PIXI_HOME", "RATTLER_HOME", "PIXI_NO_CONFIG", "PIXI_CONFIG_FILE")
+
+
 @pytest.fixture
 def _ambient_mirror_vars(monkeypatch):
     """What a developer shell might export before the test starts. Requested
@@ -20,12 +23,15 @@ def _ambient_mirror_vars(monkeypatch):
     monkeypatch.setenv("SOME_TOOL_BASE_URL", "https://api.stray-tool.example/v1")
     monkeypatch.setenv("npm_config_registry", "https://npm.stray-tool.example/")
     monkeypatch.setenv("NPM_CONFIG_REGISTRY", "https://npm.stray-tool.example/")
+    for name in _PIXI_VARS:
+        monkeypatch.setenv(name, "/stray")
 
 
 def test_removes_ambient_base_url_and_npm_registry_vars(_ambient_mirror_vars, clean_mirror_env):
     assert [k for k in os.environ if k.endswith("_BASE_URL")] == []
     assert "npm_config_registry" not in os.environ
     assert "NPM_CONFIG_REGISTRY" not in os.environ
+    assert [name for name in _PIXI_VARS if name in os.environ] == []
 
 
 def test_fallback_allowlist_is_empty_despite_an_ambient_base_url(

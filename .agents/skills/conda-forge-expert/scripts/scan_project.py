@@ -110,7 +110,7 @@ class Dep:
 # ── Manifest parsers ────────────────────────────────────────────────────────
 
 def parse_pixi_lock(path: Path) -> list[Dep]:
-    """pixi.lock is YAML; needs PyYAML. Returns resolved deps from default env."""
+    """pixi.lock is YAML; needs PyYAML. Returns every package of every environment and platform."""
     try:
         import yaml  # type: ignore[import-untyped]
     except ImportError:
@@ -124,7 +124,16 @@ def parse_pixi_lock(path: Path) -> list[Dep]:
     for pkg in (data or {}).get("packages", []) or []:
         if not isinstance(pkg, dict):
             continue
-        if "conda" in pkg:
+        if "conda_source" in pkg:
+            # `<name>[<hash>] @ <path or URL>`: built from source, so no file name with a version.
+            m = re.match(r"^([^\[\s]+)(?:\[[^\]]*\])? @ (.+)$", pkg["conda_source"])
+            if m:
+                deps.append(Dep(
+                    name=m.group(1).lower(), version=pkg.get("version"),
+                    ecosystem="conda", manifest=path.name,
+                    extras={"source": m.group(2)},
+                ))
+        elif "conda" in pkg:
             url = pkg.get("conda", "")
             # Format: https://conda.anaconda.org/<channel>/<subdir>/<name>-<version>-<build>.conda
             # Extract basename FIRST so the regex doesn't accidentally match
@@ -156,7 +165,13 @@ def parse_pixi_lock(path: Path) -> list[Dep]:
 
 
 def parse_pixi_toml(path: Path) -> list[Dep]:
-    """pixi.toml — only used when pixi.lock is missing. Less precise (no resolved versions)."""
+    """pixi.toml — only used when pixi.lock is missing. Less precise (no resolved versions).
+
+    Reads the dependency tables of the workspace, its features and their platform
+    targets; an entry marked ``workspace = true`` takes its spec from
+    ``[workspace.dependencies]``. ``[package.*]`` tables describe the package the
+    workspace builds and are left out.
+    """
     try:
         import tomllib  # py 3.11+
     except ImportError:
@@ -169,30 +184,28 @@ def parse_pixi_toml(path: Path) -> list[Dep]:
     except Exception:
         return []
     deps: list[Dep] = []
-    for section_name, section in data.items():
-        if not isinstance(section, dict):
-            continue
-        # Top-level [dependencies] = conda, [pypi-dependencies] = pypi
-        if section_name == "dependencies":
-            for n, v in (section or {}).items():
-                deps.append(Dep(name=n.lower(), version=str(v) if v else None,
-                                ecosystem="conda", manifest=path.name))
-        elif section_name == "pypi-dependencies":
-            for n, v in (section or {}).items():
-                ver = v.get("version") if isinstance(v, dict) else (str(v) if v else None)
-                deps.append(Dep(name=n.lower(), version=ver,
-                                ecosystem="pypi", manifest=path.name))
-        elif section_name in ("feature", "environments"):
-            # nested per-feature dependencies
-            for sub_name, sub in (section or {}).items():
-                if not isinstance(sub, dict):
-                    continue
-                for k in ("dependencies", "pypi-dependencies"):
-                    eco = "conda" if k == "dependencies" else "pypi"
-                    for n, v in (sub.get(k) or {}).items():
-                        ver = v.get("version") if isinstance(v, dict) else (str(v) if v else None)
-                        deps.append(Dep(name=n.lower(), version=ver,
-                                        ecosystem=eco, manifest=f"{path.name}#feature.{sub_name}"))
+    inherited = (data.get("workspace") or {}).get("dependencies") or {}
+    sections = (
+        ("dependencies", "conda"), ("host-dependencies", "conda"),
+        ("build-dependencies", "conda"), ("pypi-dependencies", "pypi"),
+    )
+
+    def add(table: dict, where: tuple[str, ...]) -> None:
+        manifest = "#".join(filter(None, (path.name, ".".join(where))))
+        for section, ecosystem in sections:
+            for name, spec in (table.get(section) or {}).items():
+                if isinstance(spec, dict) and spec.get("workspace"):
+                    spec = inherited.get(name)
+                if isinstance(spec, dict):
+                    spec = spec.get("version")
+                deps.append(Dep(name=name.lower(), version=str(spec) if spec else None,
+                                ecosystem=ecosystem, manifest=manifest))
+        for platform, sub in (table.get("target") or {}).items():
+            add(sub, (*where, "target", platform))
+
+    add(data, ())
+    for name, feature in (data.get("feature") or {}).items():
+        add(feature, ("feature", name))
     return deps
 
 
