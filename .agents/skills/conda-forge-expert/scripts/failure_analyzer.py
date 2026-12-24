@@ -10,7 +10,7 @@ Debugging philosophy (debugging-and-error-recovery):
   Stop-the-Line Rule — preserve the error log, localize systematically, fix root
   cause (not symptom), guard against recurrence with a note in the PR description.
 
-Pattern library: 41 patterns across 13 categories.
+The pattern library is ERROR_LIBRARY below.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ class ErrorPattern:
 
 
 # ---------------------------------------------------------------------------
-# Error library — 41 patterns across 13 categories
+# Error library
 # ---------------------------------------------------------------------------
 # Suggestion actions understood by recipe_editor.py:
 #   add_to_list   — append value to a YAML list at path
@@ -312,6 +312,112 @@ ERROR_LIBRARY: list[ErrorPattern] = [
             ),
         },
     ),
+    ErrorPattern(
+        name="OVERLINKING",
+        category="LINKER",
+        regex=re.compile(
+            r"Overlinking against: (\S+)",
+            re.IGNORECASE,
+        ),
+        diagnosis=(
+            "A packaged binary links a library that no run dependency provides."
+        ),
+        suggestion={
+            "action": "informational",
+            "comment": (
+                "Add the package that provides the library to requirements.host, so its run_exports add "
+                "it to run."
+            ),
+        },
+    ),
+
+    # -----------------------------------------------------------------------
+    # CATEGORY: PACKAGING
+    # -----------------------------------------------------------------------
+    ErrorPattern(
+        name="LICENSE_FILE_MISSING",
+        category="PACKAGING",
+        regex=re.compile(
+            r"The following license files were not found: [^\n]+"
+            r"|No license files were copied",
+            re.IGNORECASE,
+        ),
+        diagnosis=(
+            "about.license_file names a file that is in neither the source tree nor the recipe "
+            "folder."
+        ),
+        suggestion={
+            "action": "informational",
+            "comment": (
+                "Point about.license_file at a file that exists, or add the file to the recipe folder."
+            ),
+        },
+    ),
+    ErrorPattern(
+        name="WINDOWS_SYMLINK",
+        category="PACKAGING",
+        regex=re.compile(
+            r"contains symlinks which"
+            r"|use the --allow-symlinks-on-windows flag",
+            re.IGNORECASE,
+        ),
+        diagnosis=(
+            "The win package holds symlinks, which most Windows systems cannot create."
+        ),
+        suggestion={
+            "action": "informational",
+            "comment": (
+                "Ship copies or wrapper scripts instead. --allow-symlinks-on-windows is for a local build "
+                "only."
+            ),
+        },
+    ),
+
+    # -----------------------------------------------------------------------
+    # CATEGORY: MISSING_DEPENDENCY
+    # -----------------------------------------------------------------------
+    ErrorPattern(
+        name="SOLVE_NO_CANDIDATES",
+        category="MISSING_DEPENDENCY",
+        regex=re.compile(
+            r"Cannot solve the request because of"
+            r"|No candidates were found for",
+            re.IGNORECASE,
+        ),
+        diagnosis=(
+            "The solver found no package for a requirement."
+        ),
+        suggestion={
+            "action": "informational",
+            "comment": (
+                "Check the name and the pin with check_dependencies; a new dependency has to be on the "
+                "channel first."
+            ),
+        },
+    ),
+
+    # -----------------------------------------------------------------------
+    # CATEGORY: BUILD_SCRIPT
+    # -----------------------------------------------------------------------
+    ErrorPattern(
+        name="BUILD_SCRIPT_FAILED",
+        category="BUILD_SCRIPT",
+        regex=re.compile(
+            r"Script failed with status \d+"
+            r"|Script failed to execute",
+            re.IGNORECASE,
+        ),
+        diagnosis=(
+            "The build or test script exited with an error. The lines above this one hold the cause."
+        ),
+        suggestion={
+            "action": "informational",
+            "comment": (
+                "Read the output above the message. `rattler-build debug setup --recipe <dir>`, then "
+                "`rattler-build debug run`, repeats the build script alone."
+            ),
+        },
+    ),
 
     # -----------------------------------------------------------------------
     # CATEGORY: PYTHON
@@ -413,40 +519,37 @@ ERROR_LIBRARY: list[ErrorPattern] = [
         name="RATTLER_YAML_PARSE_ERROR",
         category="RATTLER_SCHEMA",
         regex=re.compile(
-            r"(?:×\s*)?Parsing: an unspecified error occurred"
-            r"|error: additional properties are not allowed"
-            r"|Schema validation failed",
+            r"Failed to parse recipe",
             re.IGNORECASE,
         ),
         diagnosis=(
-            "rattler-build could not parse the recipe.yaml. "
-            "The file has a schema violation — a missing required key, extra key, or wrong type."
+            "rattler-build could not parse recipe.yaml. The line under it names the cause: a missing "
+            "required field, an unknown field, a missing test type field or invalid YAML."
         ),
         suggestion={
             "action": "informational",
             "comment": (
-                "Validate recipe.yaml against the schema at "
-                "https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json. "
-                "Common causes: missing package.name/version, wrong key names, or mixed v0/v1 syntax."
+                "Fix the key the message names. Common causes: a meta.yaml key in a recipe.yaml "
+                "(run_constrained, about.home), or build.script.env written as build.env. Schema: "
+                "https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json."
             ),
         },
     ),
     ErrorPattern(
-        name="RATTLER_VIRTUAL_PACKAGE_IN_RUN",
+        name="RATTLER_TEMPLATE_UNDEFINED",
         category="RATTLER_SCHEMA",
         regex=re.compile(
-            r"Could not parse version spec: invalid version tree.*Tag: __\w+"
-            r"|virtual package `__\w+` in `run` requirements",
+            r"Template rendering failed: [^\n(]+",
             re.IGNORECASE,
         ),
         diagnosis=(
-            "A virtual package (e.g. __osx, __unix, __glibc) was placed in run requirements. "
-            "Virtual packages must go in run_constrained, not run — placing them in run crashes rattler-build 0.32+."
+            "A ${{ }} expression could not be rendered, most often because a variable is not defined."
         ),
         suggestion={
             "action": "informational",
             "comment": (
-                "Move virtual packages (e.g. __osx >=26) from requirements.run to requirements.run_constrained."
+                "Declare the name in context:, or pass the variant file that supplies it (-m): python_min "
+                "comes from conda-forge-pinning's conda_build_config.yaml."
             ),
         },
     ),
@@ -454,17 +557,18 @@ ERROR_LIBRARY: list[ErrorPattern] = [
         name="RATTLER_SELECTOR_SYNTAX_ERROR",
         category="RATTLER_SCHEMA",
         regex=re.compile(
-            r"error.*evaluating selector expression"
-            r"|unrecognized selector.*\[.*\]"
-            r"|SelectorConfig.*unknown variable",
+            r"undefined variable in\s+condition '.+'"
+            r"|Failed to evaluate condition '.+'"
+            r"|Failed to parse Jinja\s+expression",
             re.IGNORECASE,
         ),
-        diagnosis="A selector expression in recipe.yaml references an unknown variable or uses incorrect syntax.",
+        diagnosis="An if: or skip: expression in recipe.yaml names an unknown variable or has a syntax error.",
         suggestion={
             "action": "informational",
             "comment": (
                 "In recipe.yaml (v1), use 'if/then/else' or skip list syntax. "
                 "Comment-bracket selectors like '# [win]' are only valid in meta.yaml (v0). "
+                "'py<312' is a v0 form too: write match(python, \"<3.12\"). "
                 "Available context variables: linux, osx, win, unix, aarch64, x86_64."
             ),
         },
@@ -582,7 +686,8 @@ ERROR_LIBRARY: list[ErrorPattern] = [
         name="SHA256_MISMATCH",
         category="SOURCE",
         regex=re.compile(
-            r"(?:ChecksumMismatchError|sha256 mismatch|Hash mismatch|MD5 sums? mismatch)"
+            r"(?:sha256|md5) checksum validation failed"
+            r"|(?:ChecksumMismatchError|sha256 mismatch|Hash mismatch|MD5 sums? mismatch)"
             r".*(?:expected|got|actual)?:?\s*([0-9a-f]{40,64})?",
             re.IGNORECASE,
         ),
@@ -691,57 +796,8 @@ ERROR_LIBRARY: list[ErrorPattern] = [
     ),
 
     # -----------------------------------------------------------------------
-    # CATEGORY: ENV_ISOLATION  (rattler-build >= 0.62 strict mode)
+    # CATEGORY: ENV_ISOLATION
     # -----------------------------------------------------------------------
-    ErrorPattern(
-        name="RATTLER_ENV_VAR_NOT_AVAILABLE",
-        category="ENV_ISOLATION",
-        regex=re.compile(
-            r"(?:environment variable|env var)\s+['\"]?(\w+)['\"]?\s+"
-            r"(?:is not available|not set|not found)\s+in\s+(?:isolated|strict)\s+(?:build\s+)?environment"
-            r"|The variable `(\w+)` is not available in the build environment",
-            re.IGNORECASE,
-        ),
-        diagnosis=(
-            "rattler-build v0.62+ uses strict environment isolation by default. "
-            "A build script or recipe referenced an environment variable that is not "
-            "passed through from the host system."
-        ),
-        suggestion={
-            "action": "informational",
-            "comment": (
-                "Either (a) declare the variable in the recipe's build.env section, "
-                "or (b) add it to the variant configuration. "
-                "If the variable is a system secret (API key, token), inject it via "
-                "the pixi task env instead of relying on shell inheritance. "
-                "Temporary workaround: pass --env-isolation conda-build to rattler-build "
-                "to restore the old permissive mode while fixing the recipe."
-            ),
-        },
-    ),
-    ErrorPattern(
-        name="RATTLER_STRICT_ISOLATION_GENERIC",
-        category="ENV_ISOLATION",
-        regex=re.compile(
-            r"error\[E\d+\]:.*env(?:ironment)?\s+isolation"
-            r"|strict.*isolation.*failed"
-            r"|Cannot inherit environment.*strict",
-            re.IGNORECASE,
-        ),
-        diagnosis=(
-            "rattler-build strict environment isolation rejected an inherited host env var. "
-            "This occurs in rattler-build >= 0.62 where the default changed from "
-            "'conda-build' to 'strict' isolation mode."
-        ),
-        suggestion={
-            "action": "informational",
-            "comment": (
-                "Run with --env-isolation conda-build as a temporary workaround. "
-                "Long-term: audit the recipe's build scripts for implicit env var dependencies "
-                "and declare them explicitly in the recipe."
-            ),
-        },
-    ),
     ErrorPattern(
         name="NETWORK_ACCESS_BLOCKED",
         category="ENV_ISOLATION",
@@ -753,17 +809,16 @@ ERROR_LIBRARY: list[ErrorPattern] = [
             re.IGNORECASE,
         ),
         diagnosis=(
-            "A build script attempted network access (git clone, curl, pip install) during "
-            "the build phase. rattler-build strict isolation mode blocks outbound network calls. "
-            "All sources must be declared in the recipe's source: section."
+            "A fetch failed for lack of network. rattler-build does not block network during a "
+            "build unless --sandbox is passed (off by default); strict environment isolation "
+            "only cleans environment variables."
         ),
         suggestion={
             "action": "informational",
             "comment": (
-                "Move all fetched resources into the recipe source: section with sha256 checksums. "
-                "For vendored dependencies (Rust cargo, Go modules, Node npm), use a vendor bundle "
-                "or a pre-download step in the source section. "
-                "Never run 'pip install', 'cargo fetch', 'npm install', or 'git clone' in build.sh."
+                "Check whether the step ran under --sandbox or in the test phase. Declare the main "
+                "sources under source: with a sha256. Fetching packages with cargo, npm or pnpm "
+                "during the build is normal on conda-forge."
             ),
         },
     ),
@@ -834,8 +889,8 @@ ERROR_LIBRARY: list[ErrorPattern] = [
             "comment": (
                 "Remove any explicit MACOSX_DEPLOYMENT_TARGET=10.x from build.sh. "
                 "conda-forge sets the deployment target automatically via the SDK. "
-                "If you need a specific minimum for the package itself, use "
-                "__osx >=11.0 in run_constrained instead of setting the env var."
+                "If the package itself needs a newer macOS, keep ${{ stdlib('c') }} in build and set "
+                "c_stdlib_version in conda_build_config.yaml; never put a version on __osx."
             ),
         },
     ),

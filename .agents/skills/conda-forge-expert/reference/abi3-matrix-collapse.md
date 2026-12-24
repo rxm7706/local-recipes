@@ -25,7 +25,7 @@ For C-extension packages (no Rust), the analog is `Py_LIMITED_API` in the C sour
 
 ### Variant A — `is_abi3 and not is_python_min`
 
-Use when **the upstream's abi3 minimum matches conda-forge-pinning's `python_min` default** (currently `3.10`). Example: `pyo3/abi3-py310`.
+Use when **the upstream's abi3 minimum is at or below the conda-forge floor** (pinning's `python_min`). Example: `pyo3/abi3-py310`.
 
 ```yaml
 build:
@@ -35,13 +35,13 @@ build:
     version_independent: ${{ is_abi3 }}
 ```
 
-Mechanism: conda-forge-pinning zip-keys `python` with `is_python_min` (`[true, false, false, false]`). The skip rule keeps only the `is_python_min=true` row, which aligns with pinning's `python_min: '3.10'`. One variant survives per platform; abi3audit confirms it's a stable-ABI binary; rattler-build emits `version_independent: true` packaging metadata so the single `.conda` installs on any CPython ≥ python_min.
+Mechanism: conda-forge-pinning zip-keys `python` with `is_python_min` (`[true, false, false, false]`). The skip rule keeps only the `is_python_min=true` row, which aligns with pinning's `python_min`. One variant survives per platform; abi3audit confirms it's a stable-ABI binary; rattler-build emits `version_independent: true` packaging metadata so the single `.conda` installs on any CPython ≥ python_min.
 
 Used by: tree-sitter-typescript, fsspec-rs, openmeeg, perspective, tree-sitter-go, tree-sitter-cpp, tree-sitter-objc, tree-sitter-zig, tree-sitter-c, tree-sitter-elixir, tree-sitter-rust, tree-sitter-ruby, tree-sitter-scala, ast-serialize, reasonable.
 
 ### Variant B — `not (match(python, python_min ~ ".*") and is_abi3)`
 
-Use when **the upstream's abi3 minimum is higher than the conda-forge-pinning default** and you need to override `python_min` upward. Example: cocoindex with `pyo3/abi3-py311` while pinning's `python_min: '3.10'`.
+Use when **the upstream's abi3 minimum is higher than the conda-forge-pinning default** and you need to override `python_min` upward. Example: a `pyo3/abi3-py312` crate while the floor is below 3.12 (cocoindex needed this for `abi3-py311` while the floor was 3.10).
 
 ```yaml
 build:
@@ -56,14 +56,14 @@ Paired with a recipe-local `conda_build_config.yaml`:
 ```yaml
 # recipe/conda_build_config.yaml
 python_min:
-  - "3.11"
+  - "3.12"
 ```
 
-Mechanism: when `python_min` is overridden upward, conda-smithy correctly adopts the new value in the generated `.ci_support/*.yaml` BUT leaves the zip-keyed `python` axis pointing at the pinning's first entry (3.10) — see G21. The Variant A skip rule (`is_python_min`) then kicks in for the py3.10 variant, and the build fails at `pip install` with `requires Python >=3.11`. The Variant B skip rule sidesteps the misalignment by comparing the variant's `python` against the variant's `python_min` directly via `match()` + `~` (jinja string-concat); for non-min variants the match fails and the variant is skipped.
+Mechanism: when `python_min` is overridden upward, conda-smithy correctly adopts the new value in the generated `.ci_support/*.yaml` BUT leaves the zip-keyed `python` axis pointing at the pinning's first entry (the floor) — see G21. The Variant A skip rule (`is_python_min`) then kicks in for the floor variant, and the build fails at `pip install` with `requires Python >=3.12`. The Variant B skip rule sidesteps the misalignment by comparing the variant's `python` against the variant's `python_min` directly via `match()` + `~` (jinja string-concat); for non-min variants the match fails and the variant is skipped.
 
 Used by: rustworkx, cocoindex.
 
-**Note** — the `~` in `python_min ~ ".*"` is rattler-build's jinja string-concat (renders `"3.11" + ".*"` → `"3.11.*"`); it is NOT a regex operator. `match()` then does a substring/glob match against the variant `python` value (e.g. `"3.11.* *_cpython"`).
+**Note** — the `~` in `python_min ~ ".*"` is rattler-build's jinja string-concat (renders `"3.12" + ".*"` → `"3.12.*"`); it is NOT a regex operator. `match()` then does a version-spec match against the variant `python` value (e.g. `"3.12.* *_cpython"`); a bare `3.12` is an error, so write `3.12.*`.
 
 ## Required companion: `python.version_independent`
 
@@ -75,8 +75,7 @@ build:
 
 This tells rattler-build to:
 - Mark the output as Python-version-independent in `info/index.json` (`"noarch": "python"` with `"platform": "linux"` + `"subdir": "linux-64"` — platform-specific but ABI-portable).
-- Add `_python_abi3_support 1.*` as a runtime dependency (conda-forge ships the shim).
-- Add `cpython >=${{ python_min }}` to runtime deps so the solver refuses to install on too-low a Python.
+- Ignore the run exports of `python` itself. The `cpython >=3.X` floor comes from the run export of `python-abi3` in host.
 
 The `${{ is_abi3 }}` form is preferred over hard-coded `true` because it cleanly disables the markup if the recipe is ever rebuilt against a pinning that turns off abi3 (e.g., a freethreading variant).
 

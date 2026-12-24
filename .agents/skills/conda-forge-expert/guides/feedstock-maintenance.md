@@ -41,7 +41,7 @@ The bot and CI form an automated pipeline. Understand what each component checks
 |-------|------|---------|----------------|
 | Lint | conda-smithy | PR open/push | Recipe policy, required fields |
 | Solve | conda-build/rattler-build | Every build | Dependency availability across platforms |
-| Build | Azure Pipelines (default) or GitHub Actions (opt-in linux_64, Mar 2026) | Every push | Compilation, packaging |
+| Build | GitHub Actions; Azure Pipelines for `osx_64` (conda-smithy defaults) | Every push | Compilation, packaging |
 | Test | conda test / rattler-build test | Post-build | Import, CLI, file presence |
 | Automerge | cf-autotick-bot via GitHub Actions | After CI green | Version updates only |
 
@@ -108,16 +108,22 @@ The conda-forge bot automatically creates PRs for new versions.
 # conda-forge.yml
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: true
 ```
 
 **Inspection levels:**
 | Level | Description |
 |-------|-------------|
-| `hint-all` | Shows hints, manual merge |
-| `update-grayskull` | Auto-updates using grayskull |
-| `update-all` | Comprehensive auto-updates |
+| `hint` | Generates hints; the recipe's requirements stay as written |
+| `update` | Updates the recipe's requirements in the version PR |
+| `disabled` | No hints and no updates |
+
+### Special Cases
+
+- Upstream with no usable version: `0.0.0.YYYY.MM.DD`, the date of the pinned commit.
+- The bot stops opening version PRs when a feedstock has three or more open ones; merge or close them.
+- LTS branch: on `main`, set `bot.abi_migration_branches: ["v3.10.x"]` in `conda-forge.yml` so the branch gets migrations.
 
 ### Manual Version Updates
 
@@ -165,6 +171,7 @@ Increment build number (don't reset to 0) when:
 - Adding/removing dependencies
 - Changing build configuration
 - Applying patches
+- Rebuilding for a migration (version unchanged)
 
 ```yaml
 build:
@@ -175,7 +182,6 @@ build:
 
 Reset to 0 when:
 - Updating package version
-- After major migrations
 
 ## Handling Migrations
 
@@ -332,19 +338,27 @@ Once fixed upstream and released, we'll get the update automatically.
 about:
   summary: "[DEPRECATED] Use new-package instead. Original description..."
 
-# Add run_constrained for replacement
+# Add a constraint for the replacement (recipe.yaml key; meta.yaml spells it run_constrained)
 requirements:
-  run_constrained:
+  run_constraints:
     - new-package >=1.0  # Suggest replacement
 ```
 
 ### Archive Feedstock
 
-```bash
-@conda-forge-admin, please archive
+No admin command archives a feedstock. Open an issue on the feedstock first (CC the maintainers and `@conda-forge/core`), then a PR to `conda-forge/admin-requests` that adds `requests/<package>-archive.yml`:
+
+```yaml
+action: archive
+feedstocks:
+  - <name without -feedstock>
 ```
 
 ## Multi-Output Maintenance
+
+### Adding or Renaming an Output
+
+On an existing feedstock a new or renamed output is not registered automatically, and upload validation fails. Before you merge, request it in `conda-forge/admin-requests` (its README, "Add a package output to a feedstock"). Outputs present at feedstock creation are registered already.
 
 ### Coordinating Outputs
 
@@ -375,36 +389,18 @@ outputs:
 ### conda-forge.yml Options
 
 ```yaml
-# Build configuration
-build:
-  error_overlinking: true
-  error_overdepending: true
-
 # Bot settings
 bot:
   automerge: true
-  inspection: hint-all
+  inspection: hint
   check_solvable: true
   run_deps_from_wheel: true
 
-# Platform skipping
-skip_render:
-  - win
+# A platform is skipped in the recipe (build.skip), not in conda-forge.yml.
 
-# Extra channels
-channels:
-  targets:
-    - [main, conda-forge]
-
-# CI provider settings
-azure:
+# CI settings
+workflow_settings:
   store_build_artifacts: true
-
-github_actions:
-  triggers:
-    push:
-      branches:
-        - main
 ```
 
 ### Rerendering
@@ -431,14 +427,10 @@ conda-smithy rerender
 ### Security Best Practices
 
 ```yaml
-# Pin to secure versions
 requirements:
   run:
-    - openssl >=3.0.7  # Security fix
-
-# Use run_constrained for conflicts
-requirements:
-  run_constrained:
+    - openssl >=3.0.7          # Pin to the fixed version
+  run_constraints:             # For conflicts (meta.yaml: run_constrained)
     - vulnerable-package <1.0  # Block vulnerable versions
 ```
 

@@ -199,7 +199,7 @@ def test_linter_hints_make_no_request(github_request_trap, load_module):
 
 _BOT_SCHEMA_CHECK = (
     "from conda_smithy.validate_schema import validate_json_schema\n"
-    "errors, _hints = validate_json_schema({'bot': {'automerge': True, 'inspection': 'hint-all'}})\n"
+    "errors, _hints = validate_json_schema({'bot': {'automerge': True, 'inspection': 'hint'}})\n"
     "assert errors == [], [e.message for e in errors]\n"
     "errors, _hints = validate_json_schema({'bot': {'automerge': 'sometimes'}})\n"
     "assert errors, 'a malformed bot block validated clean: the schema is not the real one'\n"
@@ -234,7 +234,7 @@ def test_validate_recipe_lint_of_a_bot_block_makes_no_request(
         "conda_build_tool: rattler-build\n"
         "bot:\n"
         "  automerge: true\n"
-        "  inspection: hint-all\n",
+        "  inspection: hint\n",
         encoding="utf-8",
     )
     rc, out, err = script_runner("validate_recipe.py", str(recipe_dir), timeout=600)

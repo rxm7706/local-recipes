@@ -49,13 +49,12 @@ What the wrapper does on top of plain `rattler-build build` — see
    cross `<triple>-install_name_tool`), and appends a 6-line shim to
    `build.sh` that symlinks it to the plain name rattler-build's Mach-O
    relinker searches for. Source recipe is untouched.
-4. **win-64 target**: overrides `build.script` to `bash ./build.sh` so
-   rattler-build doesn't try to spawn `build.bat` under cmd.exe (absent on
-   a unix host). The recipe's `build.sh` MUST handle
-   `target_platform == "win-64"` itself — typically by writing to
-   `${PREFIX}/Library/bin` with `.exe` suffixes. The wrapper does not
-   auto-translate `build.bat`; if the recipe ships only `build.bat`, the
-   wrapper errors with a clear message.
+4. **win-64 target**: rattler-build picks the script by the build host, so
+   on a unix host it runs `build.sh` and never `build.bat`. The recipe's
+   `build.sh` MUST handle `target_platform == "win-64"` itself — typically
+   by writing to `${PREFIX}/Library/bin` with `.exe` suffixes. The wrapper
+   does not auto-translate `build.bat`; a recipe with only `build.bat` is
+   refused. A green cross build says nothing about `build.bat`.
 5. Passes `--test skip` — rattler-build can't execute foreign-arch
    binaries on the host. Verify on the target machine manually.
 
@@ -96,6 +95,8 @@ runner — the cross path doesn't touch it.
 
 ## Basic Setup
 
+In `recipe.yaml`, write conditions against `host_platform`. `meta.yaml` selectors and build scripts use `target_platform`.
+
 ### recipe.yaml
 
 ```yaml
@@ -104,10 +105,10 @@ requirements:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
     # Cross-compilation tools
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
   host:
     - python
     - numpy
@@ -151,10 +152,10 @@ requirements:
   build:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
         - numpy                    # If building against NumPy C API
         - cython                   # If using Cython
   host:
@@ -164,7 +165,7 @@ requirements:
     - cython
   run:
     - python
-    - ${{ pin_compatible("numpy") }}
+    - numpy   # host numpy's run_export sets the range
 ```
 
 ### Python with Rust (maturin)
@@ -176,10 +177,10 @@ requirements:
     - ${{ stdlib("c") }}
     - ${{ compiler("rust") }}
     - cargo-bundle-licenses
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
         - crossenv
         - maturin >=1.0,<2.0
   host:
@@ -202,10 +203,10 @@ requirements:
     - ${{ stdlib("c") }}
     - cmake
     - ninja
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
   host:
     - python
     - zlib
@@ -249,14 +250,14 @@ requirements:
     - autoconf
     - automake
     - libtool
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - gnuconfig
 
 build:
   script:
     # Update config.guess/config.sub for cross-compilation
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - cp $BUILD_PREFIX/share/gnuconfig/config.* .
     - ./configure --prefix=${{ PREFIX }} --host=${{ HOST }}
@@ -326,10 +327,10 @@ requirements:
   build:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 
 # May need SDK version
 # conda_build_config.yaml
@@ -344,10 +345,10 @@ requirements:
   build:
     - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 ```
 
 ### Windows Cross-Compilation
@@ -371,7 +372,7 @@ tests:
 ```yaml
 tests:
   - script:
-      - if: build_platform == target_platform
+      - if: build_platform == host_platform
         then:
           - pytest tests/
 ```
@@ -385,7 +386,7 @@ tests:
       imports:
         - mypackage
   - script:
-      - if: build_platform == target_platform
+      - if: build_platform == host_platform
         then:
           - pytest tests/ -v
     requirements:
@@ -400,10 +401,10 @@ tests:
 ```yaml
 requirements:
   build:
-    - if: build_platform != target_platform
+    - if: build_platform != host_platform
       then:
         - python
-        - cross-python_${{ target_platform }}
+        - cross-python_${{ host_platform }}
 ```
 
 ### "Wrong architecture" at Runtime
@@ -451,6 +452,7 @@ build:
 | Variable | Description |
 |----------|-------------|
 | `build_platform` | Platform running build (e.g., `linux-64`) |
+| `host_platform` | Platform the package installs on; use it in `recipe.yaml` conditions |
 | `target_platform` | Platform for output (e.g., `osx-arm64`) |
 | `BUILD_PREFIX` | Prefix for build tools |
 | `PREFIX` | Prefix for target package |
@@ -472,11 +474,7 @@ build_platform:
 
 ### Skip Native Build
 
-```yaml
-# Only cross-compile, don't build natively
-skip_render:
-  - osx_arm64_native
-```
+To build a target only by cross-compiling, set `build_platform`; no other key is needed.
 
 ## Best Practices
 

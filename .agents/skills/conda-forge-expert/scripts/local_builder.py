@@ -10,10 +10,10 @@ build + test.
 
 Pattern source — the user's working invocations:
     rattler-build build -r <recipe> -c conda-forge
-    rattler-build build -r <recipe> -c conda-forge --target-platform linux-aarch64 --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform osx-64    --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform osx-arm64 --no-test
-    rattler-build build -r <recipe> -c conda-forge --target-platform win-64    --no-test --allow-symlinks-on-windows
+    rattler-build build -r <recipe> -c conda-forge --target-platform linux-aarch64 --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform osx-64    --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform osx-arm64 --test skip
+    rattler-build build -r <recipe> -c conda-forge --target-platform win-64    --test skip --allow-symlinks-on-windows
 
 Usage:
     python local_builder.py recipes/<name>                     # native linux-64
@@ -25,15 +25,25 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
+
+# Sibling helper. Guarded so a re-import in a long-lived process does not
+# front-load this directory once per import.
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from _paths import get_pinning_config, rattler_no_config_args  # noqa: E402
 
 try:
     import yaml
@@ -76,6 +86,10 @@ _HOST_TO_NATIVE = {
     ("Darwin", "arm64"): "osx-arm64",
     ("Windows", "AMD64"): "win-64",
 }
+
+
+#: What a build resolves against when neither a variant file nor the caller names a channel.
+DEFAULT_CHANNELS = ("conda-forge",)
 
 
 def detect_native_platform() -> str:
@@ -279,6 +293,28 @@ def _variant_has_channel_sources(variant_path: Path) -> bool:
     return "channel_sources" in text
 
 
+def _channel_variant_file(channels: tuple[str, ...], variant_files: list[Path]) -> Path:
+    """A variant file that puts ``channels`` in front of the ``channel_sources`` in force.
+
+    A later variant file wins, so the last one that sets the key is the one in force.
+    Each entry of its list is a build of its own and stays one: rattler-build reads
+    the channels of one build from one comma-separated entry.
+    """
+    assert yaml is not None
+    entries: list[str] = []
+    for path in variant_files:
+        config = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        entries = config.get("channel_sources") or entries
+    joined = [
+        ",".join(dict.fromkeys([*channels, *(name.strip() for name in entry.split(","))]))
+        for entry in entries or DEFAULT_CHANNELS
+    ]
+    handle, name = tempfile.mkstemp(prefix="cfe-channel-sources-", suffix=".yaml")
+    with open(handle, "w", encoding="utf-8") as stream:
+        yaml.safe_dump({"channel_sources": joined}, stream)
+    return Path(name)
+
+
 def _resolve_variant_config(
     target_platform: str, repo_root: Path | None = None,
 ) -> Path | None:
@@ -301,20 +337,25 @@ def _build_command(
     target_platform: str,
     *,
     is_native: bool,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     variant_config: Path | None = None,
+    keep_channel_file: bool = False,
 ) -> list[str]:
     """Construct the rattler-build invocation for this platform.
 
-    ``--no-test`` is added for cross-platform targets (the produced
+    ``--test skip`` is added for cross-platform targets (the produced
     binaries can't run on the host).
     ``--allow-symlinks-on-windows`` is added for win-64 cross-builds —
     rattler-build needs it to materialise packages that use symlinks
     when targeting a filesystem that doesn't natively support them.
-    ``-m <variant.yaml>`` is added when a per-platform variant config is
-    available — required for any recipe that uses the ``stdlib('c')`` /
-    ``compiler('c')`` macros.
+    ``-m <variant.yaml>`` is added for each variant file there is: the
+    per-platform one (the ``stdlib('c')`` / ``compiler('c')`` macros need
+    it), the conda-forge pinning (``python_min`` and the compiler versions)
+    and the recipe's own ``conda_build_config.yaml``.
+    ``channels`` are the ones the caller asked for. Where a variant file sets
+    ``channel_sources`` they go in one more variant file, passed last; it is
+    removed when this process ends unless ``keep_channel_file`` is set.
     """
     cmd = [
         "rattler-build", "build",
@@ -324,24 +365,38 @@ def _build_command(
     if variant_config is None:
         variant_config = _resolve_variant_config(target_platform)
 
-    # When the variant config provides ``channel_sources:`` (the project's
-    # ``.ci_support/*.yaml`` files all do), passing ``-c`` again would
-    # duplicate channel input and rattler-build refuses with
-    # ``channel_sources and channels cannot both be set``. Skip the
-    # ``-c`` flags in that case.
-    skip_channel_cli = (
-        variant_config is not None and _variant_has_channel_sources(variant_config)
-    )
-    if not skip_channel_cli:
-        for ch in channels:
+    # Later files win: the platform file, then the pinning, then the recipe's
+    # own conda_build_config.yaml (the order native-build.sh uses).
+    variant_files = [
+        path
+        for path in (
+            variant_config,
+            get_pinning_config(),
+            recipe_path.parent / "conda_build_config.yaml",
+        )
+        if path is not None and path.is_file()
+    ]
+
+    # When a variant file provides ``channel_sources:`` (the project's
+    # ``.ci_support/*.yaml`` files and the pinning all do), passing ``-c``
+    # again would duplicate channel input and rattler-build refuses with
+    # ``channel_sources and channels cannot both be set``. The caller's
+    # channels join ``channel_sources`` in that case.
+    if not any(_variant_has_channel_sources(path) for path in variant_files):
+        for ch in channels or DEFAULT_CHANNELS:
             cmd += ["-c", ch]
+    elif channels:
+        channel_file = _channel_variant_file(channels, variant_files)
+        if not keep_channel_file:
+            atexit.register(channel_file.unlink, missing_ok=True)
+        variant_files.append(channel_file)
 
     cmd += ["--target-platform", target_platform]
-    if variant_config is not None:
-        cmd += ["-m", str(variant_config)]
+    for path in variant_files:
+        cmd += ["-m", str(path)]
 
     if not is_native:
-        cmd.append("--no-test")
+        cmd += ["--test", "skip"]
         # rattler-build's default --env-isolation=strict scrubs the env,
         # which strips SDKROOT and the CONDA_OVERRIDE_* vars that cross-
         # builds rely on. ``conda-build`` mode forwards a small allow-list
@@ -355,14 +410,57 @@ def _build_command(
         cmd.append("--allow-symlinks-on-windows")
     if output_dir is not None:
         cmd += ["--output-dir", str(output_dir)]
+    cmd += rattler_no_config_args()
     return cmd
+
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+_LOADED_CONFIG_RE = re.compile(r"Loaded configuration from: (.+)")
+
+
+def loaded_rattler_config(output: str) -> str | None:
+    """The configuration rattler-build said it loaded: its paths, ``"none"``, or None.
+
+    rattler-build prints one of two lines when it starts: ``Loaded configuration
+    from: <paths>`` or ``No configuration file loaded`` (0.81.0). None means the
+    output holds neither, as with a version that says nothing about it.
+    """
+    text = _ANSI_RE.sub("", output)
+    match = _LOADED_CONFIG_RE.search(text)
+    if match:
+        return match.group(1).strip()
+    if "No configuration file loaded" in text:
+        return "none"
+    return None
+
+
+def _declares_build_script(recipe_path: Path) -> bool:
+    """Whether the recipe, or one of its outputs, sets ``build.script``.
+
+    A ``script:`` under ``tests:`` is not a build script. A recipe that cannot be
+    parsed is read line by line, as before, so the guard never hides a parse error
+    that rattler-build would report better.
+    """
+    text = recipe_path.read_text(encoding="utf-8")
+    if YAML_AVAILABLE:
+        try:
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError:
+            doc = None
+        if isinstance(doc, dict):
+            sections = [doc.get("build")]
+            outputs = doc.get("outputs")
+            if isinstance(outputs, list):
+                sections += [output.get("build") for output in outputs if isinstance(output, dict)]
+            return any(isinstance(section, dict) and section.get("script") for section in sections)
+    return bool(re.search(r"(?m)^\s+script:", text))
 
 
 def build_one_platform(
     recipe_path: Path,
     target_platform: str,
     *,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     dry_run: bool = False,
     timeout: int = 3600,
@@ -377,7 +475,25 @@ def build_one_platform(
     cmd = _build_command(
         recipe_path, target_platform,
         is_native=is_native, channels=channels, output_dir=output_dir,
+        keep_channel_file=dry_run,  # the printed command has to run
     )
+
+    if (
+        target_platform == "win-64"
+        and platform.system() != "Windows"
+        and (recipe_path.parent / "build.bat").is_file()
+        and not (recipe_path.parent / "build.sh").is_file()
+        and not _declares_build_script(recipe_path)
+    ):
+        return {
+            "platform": target_platform,
+            "success": False,
+            "error": (
+                "the recipe has only build.bat, and on a Unix host rattler-build never runs it: "
+                "the package would be empty. Add a build.sh that handles win-64, or build on Windows."
+            ),
+            "command": cmd,
+        }
 
     if dry_run:
         return {
@@ -402,6 +518,8 @@ def build_one_platform(
     #  * CONDA_OVERRIDE_OSX — supplies the ``__osx`` virtual-package version
     #    so recipes with ``c_stdlib_version: 11.0`` solve correctly on Linux
     #  * CONDA_OVERRIDE_GLIBC — same idea for linux-aarch64 cross-builds
+    #  * RATTLER_BUILD_BUILTIN_CODESIGN — off a Mac there is no ``codesign``
+    #    for rattler-build to re-sign relinked binaries with
     #
     # Existing user-set values take precedence (we never overwrite).
     env = os.environ.copy()
@@ -420,6 +538,8 @@ def build_one_platform(
                 env.setdefault("SDKROOT", str(sdk_subdir))
         env.setdefault("CONDA_OVERRIDE_OSX", DEFAULT_OSX_SDK_VERSION)
         env.setdefault("MACOSX_DEPLOYMENT_TARGET", DEFAULT_OSX_SDK_VERSION)
+        if platform.system() != "Darwin":
+            env.setdefault("RATTLER_BUILD_BUILTIN_CODESIGN", "1")
         # Prepend the cross-shim dir so rattler-build's post-build
         # relink step finds an ``install_name_tool`` to call. The shim
         # re-dispatches to ``<triple>-install_name_tool`` from
@@ -457,6 +577,8 @@ def build_one_platform(
         "returncode": proc.returncode,
         "duration_s": round(duration, 1),
         "command": cmd,
+        # What the build resolved against is part of what it verified.
+        "rattler_config": loaded_rattler_config((proc.stdout or "") + "\n" + (proc.stderr or "")),
         # Tails only — full logs are noisy
         "stdout_tail": "\n".join((proc.stdout or "").splitlines()[-20:]),
         "stderr_tail": "\n".join((proc.stderr or "").splitlines()[-20:]),
@@ -467,7 +589,7 @@ def build_all_platforms(
     recipe_path: Path,
     *,
     platforms: tuple[str, ...] = ALL_PLATFORMS,
-    channels: tuple[str, ...] = ("conda-forge",),
+    channels: tuple[str, ...] = (),
     output_dir: Path | None = None,
     dry_run: bool = False,
     timeout: int = 3600,
@@ -543,21 +665,21 @@ def diagnose_environment(
             note = "native — full build + test"
         elif plat == "win-64":
             note = (
-                "cross-build with --no-test --allow-symlinks-on-windows; "
+                "cross-build with --test skip --allow-symlinks-on-windows; "
                 "MSVC-required packages may fail (use GitHub Actions for "
                 "those)"
             )
         elif plat in ("osx-64", "osx-arm64"):
             if detected_sdk:
-                note = f"cross-build with --no-test (SDK at {detected_sdk} ✓)"
+                note = f"cross-build with --test skip (SDK at {detected_sdk} ✓)"
             else:
                 note = (
-                    "cross-build with --no-test (NO macOS SDK found — run "
-                    "`pixi run build-local-setup-sdk --accept-apple-sdk-license` "
+                    "cross-build with --test skip (NO macOS SDK found — run "
+                    "`pixi run -e cfe build-local-setup-sdk --accept-apple-sdk-license` "
                     "to download MacOSX SDK to <repo>/SDKs/)"
                 )
         else:
-            note = "cross-build with --no-test"
+            note = "cross-build with --test skip"
         findings["platform_support"][plat] = note
     return findings
 
@@ -591,7 +713,8 @@ def main() -> None:
     )
     parser.add_argument(
         "--channel", "-c", action="append", default=None,
-        help="Conda channel (default: conda-forge). Pass multiple times to add.",
+        help="Extra conda channel, searched before the ones the variant files set "
+             "(channel_sources; conda-forge by default). Pass multiple times to add.",
     )
     parser.add_argument(
         "--output-dir", "-o", type=Path, default=None,
@@ -657,7 +780,7 @@ def main() -> None:
         print(json.dumps({"success": False, "error": str(exc)}, indent=2))
         sys.exit(1)
 
-    channels = tuple(args.channel) if args.channel else ("conda-forge",)
+    channels = tuple(args.channel or ())
 
     if args.all_platforms:
         result = build_all_platforms(

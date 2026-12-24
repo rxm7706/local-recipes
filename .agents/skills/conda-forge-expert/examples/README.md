@@ -65,6 +65,6 @@ CMake-based C library showing:
 ### multi-output
 
 Split package demonstrating:
-- Shared cache section
+- Shared build in a staging output
 - Subpackage pinning
 - Separate tests per output

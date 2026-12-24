@@ -50,31 +50,40 @@ mamba env export > environment.yml
 ### grayskull (Python/R packages)
 
 ```bash
+# --use-v1-format writes recipe.yaml (without it: meta.yaml); the flags are the
+# ones the `pypi` and `cran` tasks of the `grayskull` env pass
+
 # From PyPI
-grayskull pypi <package-name>
-grayskull pypi <package-name>==1.2.3        # Specific version
-grayskull pypi https://github.com/user/repo # From GitHub
+grayskull pypi --strict-conda-forge --use-v1-format <package-name>
+grayskull pypi --strict-conda-forge --use-v1-format <package-name>==1.2.3        # Specific version
+grayskull pypi --strict-conda-forge --use-v1-format https://github.com/user/repo # From GitHub
 
 # From CRAN
-grayskull cran <package-name>
+grayskull cran --strict-conda-forge --use-v1-format <package-name>
 
-# Options
-grayskull pypi <pkg> --strict-conda-forge   # Strict mode
-grayskull pypi <pkg> --output recipes/      # Output directory
+# Output directory
+grayskull pypi --strict-conda-forge --use-v1-format <pkg> --output recipes/
 ```
+
+After generating, review `context.python_min` (it can be below the conda-forge floor) and `source.url` (grayskull 3.1.1 writes `pypi.org`; use `files.pythonhosted.org`).
 
 ### rattler-build generate-recipe
 
 ```bash
-# From PyPI
-rattler-build generate-recipe pypi numpy
-rattler-build generate-recipe pypi numpy==1.26.0
+# From PyPI: without -w the recipe is printed to stdout, with -w it is written to a folder
+rattler-build generate-recipe pypi numpy -w
+rattler-build generate-recipe pypi numpy --version 1.26.0 -w
 
 # From CRAN
-rattler-build generate-recipe cran ggplot2
+rattler-build generate-recipe cran ggplot2 -w
 
-# Convert meta.yaml to recipe.yaml
-rattler-build generate-recipe convert meta.yaml
+# Convert meta.yaml to recipe.yaml (rattler-build has no converter).
+# Exit 100 with a recipe on stdout means "converted with warnings": read them.
+conda-recipe-manager convert meta.yaml > recipe.yaml
+
+# Bump version and sha256 and reset the build number (dependencies are not updated)
+rattler-build bump-recipe -r recipe.yaml --version 1.2.3 --dry-run
+rattler-build bump-recipe -r recipe.yaml --check-only
 ```
 
 ## Building
@@ -86,8 +95,12 @@ rattler-build generate-recipe convert meta.yaml
 rattler-build build -r recipe.yaml
 rattler-build build -r recipe.yaml -c conda-forge
 
-# With variant config
-rattler-build build -r recipe.yaml --variant-config .ci_support/win64.yaml
+# With variant configs. Every --variant-config file outranks the one rattler-build
+# loads beside the recipe, so a recipe's own conda_build_config.yaml goes last.
+rattler-build build -r recipes/<name>/recipe.yaml \
+  --variant-config .ci_support/win64.yaml \
+  --variant-config .pixi/envs/cfe/conda_build_config.yaml \
+  --variant-config recipes/<name>/conda_build_config.yaml   # only if the recipe has one
 
 # Target platform
 rattler-build build -r recipe.yaml --target-platform linux-64
@@ -96,16 +109,24 @@ rattler-build build -r recipe.yaml --target-platform osx-arm64
 # Debug — note: --debug flag was removed in v0.61 (Mar 2026); use the dedicated subcommand
 rattler-build build -r recipe.yaml --render-only   # Render only
 rattler-build build -r recipe.yaml --keep-build    # Keep build dir
-rattler-build debug -r recipe.yaml                 # Drop into a debug shell
+rattler-build debug setup --recipe recipe.yaml     # Prepare the build env, run nothing
+rattler-build debug shell                          # Open a shell in it
+rattler-build debug run                            # Re-run the build script
 
 # Environment isolation modes (v0.62+, Apr 2026)
 rattler-build build -r recipe.yaml --env-isolation strict       # default; remaps $HOME
 rattler-build build -r recipe.yaml --env-isolation conda-build  # legacy compat
 rattler-build build -r recipe.yaml --env-isolation none         # debug only — never ship
 
-# Test
-rattler-build test --package-file output/*.conda
+# Test (one built package file per call; packages sit in per-subdir folders)
+rattler-build test --package-file output/<subdir>/<name>-<version>-<build>.conda
+
+# Many recipes at once
+rattler-build build --recipe-dir recipes/ --continue-on-failure=skip-dependents --parallel-builds 2
 ```
+
+With `--continue-on-failure` the exit code is 0 even when builds or tests fail:
+read the log and `output/broken/`.
 
 ### conda-build (Legacy)
 
@@ -144,6 +165,8 @@ python build-locally.py --filter "win*"
 ```bash
 # Native host platform — fast, no Docker
 pixi run -e cfe recipe-build recipes/<name>
+# Same build with no rattler or rattler-build configuration loaded (no mirror from them):
+CFE_RATTLER_NO_CONFIG=1 pixi run -e cfe recipe-build recipes/<name>
 
 # Cross-platform (downloadable artifact for staged-recipes platforms the
 # Azure matrix doesn't build at PR time, e.g. osx-arm64 / linux-aarch64).
@@ -153,7 +176,7 @@ pixi run -e cfe recipe-build-cross recipes/<name> osx-64
 pixi run -e cfe recipe-build-cross recipes/<name> linux-aarch64
 pixi run -e cfe recipe-build-cross recipes/<name> win-64
 
-# CI-fidelity build inside Docker (alma9 sysroot)
+# CI-fidelity build inside Docker (the alma9 build image)
 pixi run -e cfe recipe-build-docker linux64
 
 # Download CI-published .conda artifacts from a PR (v8.14.0; inverse of
@@ -299,9 +322,10 @@ export target_platform=osx-arm64
 mamba repoquery depends my-package
 mamba repoquery whoneeds my-package
 
-# Check artifact contents
-tar -tvf package.conda
-unzip -l package.conda
+# Check artifact contents (a .conda is a zip around two .tar.zst files: tar cannot read it,
+# and unzip does not list what is in the package)
+rattler-build package inspect package.conda --paths    # or --all
+rattler-build package extract package.conda -d pkg/
 
 # Check repodata
 curl -s https://conda.anaconda.org/conda-forge/linux-64/repodata.json | jq '.packages["pkg"]'
@@ -327,15 +351,15 @@ https://files.pythonhosted.org/packages/source/r/requests/requests-2.31.0.tar.gz
 
 **Wheel (only when no sdist exists):**
 ```
-https://pypi.org/packages/{py_tag}/{first_letter}/{name}/{name}-{version}-{py_tag}-none-any.whl
+https://files.pythonhosted.org/packages/{py_tag}/{first_letter}/{name}/{name}-{version}-{py_tag}-none-any.whl
 ```
 
 Example:
 ```
-https://pypi.org/packages/py3/r/runcell/runcell-0.1.15-py3-none-any.whl
+https://files.pythonhosted.org/packages/py3/r/runcell/runcell-0.1.15-py3-none-any.whl
 ```
 
-**Never** use the hashed `https://files.pythonhosted.org/packages/<aa>/<bb>/<longhash>/...` URL — it bypasses standard JFrog Artifactory PyPI proxies in air-gapped corporate setups. See `docs/enterprise-deployment.md` §3.
+**Never** use the hashed `https://files.pythonhosted.org/packages/<aa>/<bb>/<longhash>/...` URL — it bypasses standard JFrog Artifactory PyPI proxies in air-gapped corporate setups. See `docs/explanation/enterprise-deployment.md` §3.
 
 ### Check package exists on conda-forge
 ```bash
@@ -451,10 +475,11 @@ pixi run -e cfe license-check recipes/<name>/recipe.yaml
 # Scaffold a new recipe from PyPI / template / GitHub
 pixi run -e cfe generate-recipe <pypi-name>
 
-# Per-source recipe scaffolders
+# Per-source recipe scaffolders. CRAN, CPAN and LuaRocks write
+# recipes/<conda-name>/ and keep an earlier recipe.yaml there as recipe.yaml.bak.
 pixi run -e cfe generate-cran <r-package>          # CRAN
 pixi run -e cfe generate-cpan <perl-module>        # CPAN
-pixi run -e cfe generate-luarocks <lua-rock>       # LuaRocks
+pixi run -e cfe generate-luarocks <lua-rock>       # LuaRocks; needs `lua` on PATH (the cfe env has none)
 pixi run -e cfe generate-npm <npm-package>         # npm registry
 
 # Grayskull-based scaffolding (alternative entrypoint, separate env)
@@ -800,21 +825,33 @@ See `docs/explanation/enterprise-deployment.md` for the full air-gapped setup.
 
 ### Pixi/uv install layer (separate from `_http.py`)
 
-`pixi install -e vuln-db` resolves PyPI deps via uv **before** any conda-forge-expert script runs, so `_http.py`'s auth chain doesn't apply. If install fails on `files.pythonhosted.org` behind your firewall, point uv at JFrog's PyPI Simple index:
+`pixi install -e vuln-db` resolves PyPI deps via uv **before** any conda-forge-expert script runs, so `_http.py`'s auth chain doesn't apply. If install fails on `files.pythonhosted.org` behind your firewall, add PyPI mirrors to the pixi config:
+
+```toml
+# ~/.pixi/config.toml
+[mirrors]
+"https://pypi.org/simple" = ["https://<jfrog-host>/artifactory/api/pypi/<repo>/simple"]
+"https://files.pythonhosted.org/packages" = ["https://<jfrog-host>/artifactory/<files-remote>/packages"]
+```
+
+In the pixi config it is `[mirrors]` that redirects the install:
+`pypi-config.index-url` does not reach an existing workspace, and `UV_INDEX_URL`,
+`UV_NATIVE_TLS` and `UV_KEYRING_PROVIDER` do nothing. For a corporate CA set
+`tls-root-certs = "system"` or `SSL_CERT_FILE`. For auth use
+`pixi auth login --token <token> https://<jfrog-host>` or `~/.netrc`, keyed by the
+mirror's host: `pypi-config.keyring-provider = "subprocess"` does not reach a mirror
+(the request arrives with no `Authorization` header).
 
 ```bash
-# Option A: user-level pixi config. Never copy over the project's
-# .pixi/config.toml: that file is tracked. Pixi and the CFE scripts
-# (_http.read_pixi_config) both merge system -> user -> project.
+# Start from the example. Never copy over the project's .pixi/config.toml:
+# that file is tracked. Pixi and the CFE scripts (_http.read_pixi_config)
+# both merge system -> user -> project, and both honour PIXI_CONFIG_FILE,
+# PIXI_NO_CONFIG, PIXI_HOME and XDG_CONFIG_HOME. rattler-build reads none of
+# it: a recipe build takes a mirror from ~/.config/rattler/config.toml.
 mkdir -p ~/.pixi
 cp docs/reference/pixi-config-jfrog.example.toml ~/.pixi/config.toml
-$EDITOR ~/.pixi/config.toml    # set JFrog URL + auth + tls-root-certs
-pixi install -e vuln-db
-
-# Option B: env vars (one-shot)
-export UV_INDEX_URL="https://<jfrog-host>/artifactory/api/pypi/<repo>/simple"
-export UV_NATIVE_TLS=true       # trust OS / corporate CA roots
-export UV_KEYRING_PROVIDER=subprocess
+$EDITOR ~/.pixi/config.toml    # set JFrog URLs + tls-root-certs, add the two PyPI mirrors; auth: pixi auth login or ~/.netrc
+pixi config list mirrors       # check what pixi read
 pixi install -e vuln-db
 ```
 

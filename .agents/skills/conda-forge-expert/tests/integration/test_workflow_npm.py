@@ -72,7 +72,7 @@ class TestWorkflowNpmCanonical:
         assert not (recipe_dir / "build.bat").exists()
         cfy = (recipe_dir / "conda-forge.yml").read_text()
         assert "conda_build_tool: rattler-build" in cfy
-        assert "inspection: hint-all" in cfy        # npm = non-Python
+        assert "inspection: hint\n" in cfy        # npm = non-Python
         assert "run_deps_from_wheel" not in cfy      # no wheel for a JS CLI
         assert "workflow_settings" not in cfy
 

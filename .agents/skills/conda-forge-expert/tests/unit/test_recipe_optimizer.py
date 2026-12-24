@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
+import yaml
 
 
 class TestRecipeOptimizer:
@@ -70,6 +72,18 @@ class TestRecipeOptimizer:
         result = json.loads(out)
         codes = [s["code"] for s in result["suggestions"]]
         assert "LIC-001" in codes
+
+    def test_lic_001_reads_a_license_source_under_a_condition(self, load_module):
+        """A second source written as `if:` / `then:` is still a source."""
+        optimizer = load_module("recipe_optimizer.py")
+        license_source = {"url": "https://raw.githubusercontent.com/example/foo/abc/LICENSE", "file_name": "LICENSE"}
+        data = {
+            "source": [
+                {"url": "https://files.pythonhosted.org/packages/source/f/foo/foo-1.0.0.tar.gz"},
+                {"if": "unix", "then": [license_source]},
+            ]
+        }
+        assert [s.code for s in optimizer.analyze_license_placement(data)] == ["LIC-001"]
 
     def test_fmt_001_non_canonical_list_indent(self, tmp_path, script_runner):
         """FMT-001 — list items at parent-key depth should be flagged."""
@@ -261,3 +275,199 @@ class TestDep002SpeculativePython4:
         }
         codes = [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
         assert "DEP-002" in codes
+
+    def test_a_cap_already_in_run_constraints_is_not_flagged(self, load_module):
+        """`run_constraints` is the recipe.yaml key; `run_constrained` is meta.yaml's."""
+        optimizer = load_module("recipe_optimizer.py")
+        for key in ("run_constraints", "run_constrained"):
+            data = {
+                "build": {"noarch": "python"},
+                "requirements": {"run": ["python >=3.11,<3.13"], key: ["python <3.13"]},
+            }
+            codes = [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+            assert "DEP-002" not in codes, key
+
+    def test_a_cap_that_exempts_a_one_python_test_is_left_in_run(self, load_module):
+        """conda-smithy's R1-004 lets a `noarch: python` recipe test one Python only while `run`
+        caps Python with `<`. Moved to `run_constraints`, the cap no longer exempts the recipe and
+        the lint turns red; and the one-Python test under that cap is the form the lint allows."""
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": "${{ python_min }}.*"}}],
+        }
+        assert "DEP-002" not in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+        assert "TEST-002" not in [s.code for s in optimizer.analyze_noarch_python_test_matrix(data)]
+
+    @pytest.mark.parametrize("versions", ["*", ["*"], ["${{ python_check_max }}.*"], None])
+    def test_a_cap_is_left_in_run_whenever_the_lint_would_need_it(self, load_module, versions):
+        """R1-004 wants two distinct entries that do not all name `python_min`. A lone `"*"`, a lone
+        `python_check_max` and a test with no `python_version` fail it too, so the cap stays."""
+        optimizer = load_module("recipe_optimizer.py")
+        block = {"imports": ["x"]} if versions is None else {"imports": ["x"], "python_version": versions}
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": block}],
+        }
+        assert "DEP-002" not in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
+    def test_a_cap_beside_two_explicit_versions_is_still_moved(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": ["${{ python_min }}.*", "3.12.*"]}}],
+        }
+        assert "DEP-002" in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
+    def test_a_cap_beside_a_two_python_test_is_still_moved(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+            "tests": [{"python": {"imports": ["x"], "python_version": ["${{ python_min }}.*", "*"]}}],
+        }
+        assert "DEP-002" in [s.code for s in optimizer.analyze_noarch_python_constraints(data)]
+
+    def test_a_one_python_test_with_no_real_cap_is_still_flagged(self, load_module):
+        """`<4.0` is the caret default, not a range that ends: it exempts nothing here."""
+        optimizer = load_module("recipe_optimizer.py")
+        for run in (["python >=3.11"], ["python >=3.11,<4.0"]):
+            data = {
+                "build": {"noarch": "python"},
+                "requirements": {"run": run},
+                "tests": [{"python": {"imports": ["x"], "python_version": "${{ python_min }}.*"}}],
+            }
+            assert "TEST-002" in [s.code for s in optimizer.analyze_noarch_python_test_matrix(data)], run
+
+    def test_the_advice_names_the_key_recipe_yaml_accepts(self, load_module):
+        """rattler-build refuses `run_constrained` in a recipe.yaml as an unknown field."""
+        optimizer = load_module("recipe_optimizer.py")
+        data = {
+            "build": {"noarch": "python"},
+            "requirements": {"run": ["python >=3.11,<3.13"]},
+        }
+        (suggestion,) = optimizer.analyze_noarch_python_constraints(data)
+        assert "to run_constraints" in suggestion.suggestion
+        assert "warns without blocking" not in suggestion.suggestion
+
+
+def _advised_yaml(suggestion: str) -> dict:
+    """The YAML of a suggestion: its first `requirements:` or `tests:` line to the next blank one."""
+    lines = suggestion.splitlines()
+    first = next(i for i, line in enumerate(lines) if line in ("requirements:", "tests:"))
+    return yaml.safe_load("\n".join(lines[first:]).split("\n\n")[0])
+
+
+class TestAdvisedTestBlocksParse:
+    """An expression inside a flow list, `[${{ python_min }}.*, "*"]`, is not YAML."""
+
+    def test_the_advice_of_each_tests_rule(self, load_module, tmp_path):
+        optimizer = load_module("recipe_optimizer.py")
+        noarch = {"build": {"noarch": "python"}}
+        found = [
+            *optimizer.analyze_tests_section({}),
+            *optimizer.analyze_noarch_python_test_matrix(
+                {**noarch, "tests": [{"python": {"python_version": "${{ python_min }}.*"}}]}
+            ),
+            *optimizer.analyze_noarch_python_test_type(
+                tmp_path / "recipe.yaml", {**noarch, "tests": [{"package_contents": {"site_packages": ["foo"]}}]}
+            ),
+        ]
+        assert [s.code for s in found] == ["TEST-001", "TEST-002", "TEST-003"]
+        for suggestion in found:
+            block = _advised_yaml(suggestion.suggestion)["tests"][0]["python"]
+            assert block["python_version"] == ["${{ python_min }}.*", "*"], suggestion.code
+
+    def test_no_script_text_shows_an_expression_in_a_flow_list(self, scripts_dir):
+        sources = [*scripts_dir.glob("*.py"), scripts_dir.parents[2] / "mcp" / "conda_forge_server.py"]
+        shown = [
+            f"{path.name}:{number}"
+            for path in sources
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+            if re.search(r"\[\s*\$\{\{", line)
+        ]
+        assert shown == []
+
+
+class TestSel002AdvisesARecipeThatLints:
+    """SEL-002's own advice must pass conda-smithy's R1-004 and name no literal floor."""
+
+    @staticmethod
+    def _sel002(optimizer, data):
+        return [s for s in optimizer.analyze_selectors(data) if s.code == "SEL-002"]
+
+    def test_no_python_min_at_all(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        (found,) = self._sel002(optimizer, {
+            "build": {"noarch": "python"},
+            "requirements": {"host": ["python", "pip"], "run": ["python"]},
+        })
+        assert not re.search(r"\b3\.\d+", found.suggestion), found.suggestion
+        assert "python >=${{ python_min }}" in found.suggestion
+        assert "python ${{ python_min }}.*" in found.suggestion
+
+    def test_the_incomplete_triad(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        (found,) = self._sel002(optimizer, {
+            "build": {"noarch": "python"},
+            "requirements": {"host": ["python"], "run": ["python >=${{ python_min }}"]},
+            "tests": [{"python": {"imports": ["foo"]}}],
+        })
+        assert "python_version" in found.message
+        advised = _advised_yaml(found.suggestion)
+        assert advised["requirements"] == {
+            "host": ["python ${{ python_min }}.*"], "run": ["python >=${{ python_min }}"],
+        }
+        assert advised["tests"][0]["python"]["python_version"] == ["${{ python_min }}.*", "*"]
+        assert not re.search(r"\b3\.\d+", found.suggestion), found.suggestion
+
+
+class TestTest002AcceptsTheCappedForm:
+    @staticmethod
+    def _data(python_version):
+        return {
+            "build": {"noarch": "python"},
+            "tests": [{"python": {"imports": ["foo"], "python_version": python_version}}],
+        }
+
+    def test_python_check_max_is_a_newest_python(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        capped = ["${{ python_min }}.*", "${{ python_check_max }}.*"]
+        assert optimizer.analyze_noarch_python_test_matrix(self._data(capped)) == []
+
+    def test_the_floor_alone_is_still_flagged(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        found = optimizer.analyze_noarch_python_test_matrix(self._data(["${{ python_min }}.*"]))
+        assert [s.code for s in found] == ["TEST-002"]
+
+
+class TestAbt002AboutFields:
+    @staticmethod
+    def _abt002(optimizer, **about):
+        data = {"schema_version": 1, "about": {"license_file": "LICENSE", **about}}
+        return [s for s in optimizer.analyze_about_section(data) if s.code == "ABT-002"]
+
+    def test_a_v0_field_name_is_refused_not_ignored(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        (found,) = self._abt002(optimizer, home="https://example.com")
+        assert "refuses" in found.message
+        assert "silently" not in found.message
+
+    def test_license_family_is_a_v1_field(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        assert self._abt002(optimizer, license_family="MIT") == []
+
+
+class TestSec001ConditionalSources:
+    def test_a_url_inside_if_then_else_needs_a_checksum(self, load_module):
+        optimizer = load_module("recipe_optimizer.py")
+        data = {"source": [
+            {"if": "win", "then": [{"url": "https://example.com/w.zip"}],
+             "else": {"url": "https://example.com/u.tar.gz"}},
+            {"url": "https://example.com/ok.tar.gz", "sha256": "0" * 64},
+        ]}
+        codes = [s.code for s in optimizer.analyze_source_security(data)]
+        assert codes == ["SEC-001", "SEC-001"]

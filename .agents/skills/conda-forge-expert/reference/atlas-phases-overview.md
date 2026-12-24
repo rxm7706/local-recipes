@@ -636,8 +636,9 @@ cost below $1/run.
   forge-expert invocation.
 - **Readiness formula (6-component weighted sum, max 100):**
   - `license_ok × 25` — `license_spdx IN <OSI-approved-subset>`
-  - `requires_python_ok × 20` — `>=3.10` explicit OR NULL (unspecified
-    = assumed OK; conda-forge floor is 3.10)
+  - `requires_python_ok × 20` — NULL (unspecified = assumed OK) or a
+    `>=3.1x` / `>=3.2x` floor scores 20, `>=3.9` scores 10, anything else 0
+    (a string match, not a comparison with the pinning's floor)
   - `has_repo × 15` — `repo_url` populated
   - `recent_release × 15` — `latest_upload_at` within 2 years
   - `has_sdist × 10`

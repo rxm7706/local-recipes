@@ -9,7 +9,7 @@ noarch_platforms:
   - win_64
 bot:
   automerge: false
-  inspection: update-grayskull
+  inspection: update
   check_solvable: true
   run_deps_from_wheel: true
   # Upstream tags many commits (including .dev builds and version bumps) without

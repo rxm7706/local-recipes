@@ -82,3 +82,32 @@ class TestRecipeEditor:
         monkeypatch.setattr(editor, "calculate_sha256_from_url", lambda url: seen.append(url) or "0" * 64)
         result = editor.execute_actions(recipe, [{"action": "calculate_hash", "path": "source"}])
         assert result["success"] is False and "does not render" in result["error"] and seen == []
+
+    @staticmethod
+    def _hashed_urls(editor, tmp_path, monkeypatch, url_yaml):
+        recipe = tmp_path / "recipe.yaml"
+        recipe.write_text(
+            'schema_version: 1\ncontext:\n  version: "1.2.3"\n  python: 3.11.* *_cpython\n'
+            f"source:\n  url: {url_yaml}\n"
+        )
+        monkeypatch.setenv("CFE_RECIPES_ROOT", str(tmp_path))
+        seen = []
+        monkeypatch.setattr(editor, "calculate_sha256_from_url", lambda url: seen.append(url) or "0" * 64)
+        result = editor.execute_actions(recipe, [{"action": "calculate_hash", "path": "source"}])
+        return result, seen
+
+    def test_calculate_hash_takes_the_first_mirror_of_a_list(self, tmp_path, monkeypatch, load_module):
+        result, seen = self._hashed_urls(
+            load_module("recipe_editor.py"), tmp_path, monkeypatch,
+            "\n    - https://a.invalid/p-${{ version }}.tar.gz\n    - https://b.invalid/p-${{ version }}.tar.gz",
+        )
+        assert result["success"] is True, result
+        assert seen == ["https://a.invalid/p-1.2.3.tar.gz"]
+
+    def test_calculate_hash_knows_the_filters_rattler_build_adds(self, tmp_path, monkeypatch, load_module):
+        result, seen = self._hashed_urls(
+            load_module("recipe_editor.py"), tmp_path, monkeypatch,
+            "https://x/${{ (version | split('.'))[0:2] | join('.') }}/py${{ python | version_to_buildstring }}.tar.gz",
+        )
+        assert result["success"] is True, result
+        assert seen == ["https://x/1.2/py311.tar.gz"]

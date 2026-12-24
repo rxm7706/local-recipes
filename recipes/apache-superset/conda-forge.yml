@@ -26,7 +26,7 @@ provider:
 test: native_and_emulated
 bot:
   automerge: true
-  inspection: update-grayskull
+  inspection: update
   #inspection: update-all
   #inspection: hint-all
   check_solvable: true

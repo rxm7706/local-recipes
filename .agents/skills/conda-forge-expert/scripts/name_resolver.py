@@ -210,7 +210,7 @@ def main():
         print(json.dumps({
             "success": False,
             "error": "Mapping cache not found and conda-forge-metadata is unavailable.",
-            "fix": "Run 'pixi run update-mapping-cache' to build the local cache, "
+            "fix": "Run 'pixi run -e cfe update-mapping-cache' to build the local cache, "
                    "or install 'conda-forge-metadata' in this env.",
         }))
         sys.exit(1)

@@ -54,6 +54,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-25 (FR-58): A planning recall shall answer from the ticket tree ← SCRIBE-CAP-2, SCRIBE-CAP-10, SCRIBE-CAP-12, SCRIBE-CAP-13, SCRIBE-CAP-16, SCRIBE-CAP-20
 - SCRIBE-REQ-26 (FR-59): Scribe shall derive the estate catalog from what the v7 install records ← SCRIBE-CAP-32
 - SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
+- SCRIBE-REQ-28 (FR-61): Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check ← SCRIBE-CAP-45
 - SCRIBE-CAP-1: Scribe shall let a developer or agent capture a decision into team memory with `scribe capture` and, after review, promote a user-local entry with `--promote`.
 - SCRIBE-CAP-2: `scribe graph compile --nightly` shall read the named tool surfaces the team already uses and rebuild the knowledge graph unattended, invalidating a superseded record, never deleting it.
 - SCRIBE-CAP-3: `scribe recall` shall give a developer or agent an answer grounded in the compiled graph, identically for every caller of the same store.
@@ -98,6 +99,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-42: Scribe shall render the team-memory index into each harness's always-on instruction surface, a parity test holding every copy to its source.
 - SCRIBE-CAP-43: Team memory shall live under a neutral path that no single harness owns, with every import, test and harness copy pointing there.
 - SCRIBE-CAP-44: Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces.
+- SCRIBE-CAP-45: Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check.
 
 ## Constraints
 

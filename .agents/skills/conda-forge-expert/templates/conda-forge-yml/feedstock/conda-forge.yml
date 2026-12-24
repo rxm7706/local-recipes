@@ -13,7 +13,7 @@ github:
 bot:
   automerge: true
   check_solvable: true
-  inspection: update-grayskull           # noarch:python. Use `hint-all` for compiled/maturin/npm/Go/CRAN
+  inspection: update                     # noarch:python. Use `hint` for compiled/maturin/npm/Go/CRAN
   run_deps_from_wheel: true               # Python wheels only (noarch:python + maturin); drop for npm/Go/CRAN
   # version_updates:
   #   exclude:
@@ -23,14 +23,11 @@ bot:
 # build_platform:
 #   linux_aarch64: linux_64
 #   osx_arm64: osx_64
-# provider:
-#   linux_aarch64: azure
-#   osx_arm64: azure
 # test: native_and_emulated
 
 # ── Optional ────────────────────────────────────────────────────────────────
-# os_version:                             # compiled recipes needing glibc > 2.17
-#   linux_64: alma9                       # cos7 (2.17, default) | alma8 (2.28) | alma9 (2.34)
+# os_version:                             # build image only; a glibc floor above 2.17 is
+#   linux_64: alma9                       # c_stdlib_version in recipe/conda_build_config.yaml
 # workflow_settings:                      # downloadable .conda from CI for reviewer smoke-tests.
 #   store_build_artifacts:                # EXCLUDE win_64 for build-time-HTTPS recipes (G18).
 #     - platform: [linux_64, linux_aarch64, osx_64, osx_arm64]
@@ -38,4 +35,4 @@ bot:
 # channel_priority: strict                # strict (recommended) | flexible | disabled
 # linter:
 #   skip:                                 # justify each entry in a comment
-#     # - lint_check_name
+#     # - NoarchPythonTestLatest      # message class name, not a rule code

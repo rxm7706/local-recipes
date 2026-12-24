@@ -28,7 +28,7 @@ the CLI, never to you)
 - [Writing and debugging tests](.agents/memory/hubs/test-design.md) — writing a test, or one that is red in only one environment
 - [Measuring and speeding up code](.agents/memory/hubs/perf-measurement.md) — profiling, benchmarking or speeding up code or a suite
 - [Deploy, platform and secret scans](.agents/memory/hubs/deploy-platform-security.md) — NKP on kind, secret patterns and redaction, or Langflow platform tests
-- [Skills, BMAD and lint tooling](.agents/memory/hubs/skills-tooling.md) — skill rebuilds, a BMAD upgrade or a BMAD v7 name, a conda-forge retro, or ruff/mypy by hand
+- [Skills, BMAD and lint tooling](.agents/memory/hubs/skills-tooling.md) — skill rebuilds, a BMAD upgrade or a BMAD v7 name, a conda-forge retro, a claim about rattler-build, pixi or conda-smithy, or ruff/mypy by hand
 - [Orchestration: sessions, subagents and briefs](.agents/memory/hubs/orchestration.md) — briefing, starting or coordinating another session or subagent, or acting on its report
 - [General feedback](.agents/memory/hubs/feedback.md) — no topic hub above fits
 

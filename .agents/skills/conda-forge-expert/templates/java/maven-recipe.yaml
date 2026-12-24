@@ -30,8 +30,8 @@ tests:
       - ${{ name }} --version
       - java -jar $PREFIX/share/${{ name }}/${{ name }}.jar --help
   - package_contents:
-      share:
-        - ${{ name }}/${{ name }}.jar
+      files:
+        - share/${{ name }}/${{ name }}.jar
 
 about:
   homepage: REPLACE_HOMEPAGE

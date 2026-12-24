@@ -4,7 +4,7 @@ conda_install_tool: pixi
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: true
 build_platform:
   linux_aarch64: linux_64

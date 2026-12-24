@@ -10,7 +10,7 @@ noarch_platforms:
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
 
 #### CFE metadata AND comments
 # CFE comments

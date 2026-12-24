@@ -54,19 +54,19 @@ Once all three are answered, proceed.
 ### For Python Packages (PyPI)
 
 ```bash
-# Using grayskull (generates meta.yaml)
-grayskull pypi my-package
-grayskull pypi my-package==1.2.3  # Specific version
+# Using grayskull (generates recipe.yaml; review python_min and the source URL)
+grayskull pypi --use-v1-format --strict-conda-forge my-package
+grayskull pypi --use-v1-format --strict-conda-forge my-package==1.2.3  # Specific version
 
-# Using rattler-build (generates recipe.yaml)
-rattler-build generate-recipe pypi my-package
+# Using rattler-build (generates recipe.yaml; -w writes it, else it prints to stdout)
+rattler-build generate-recipe pypi -w my-package
 ```
 
 ### For R Packages (CRAN)
 
 ```bash
-grayskull cran my-package
-rattler-build generate-recipe cran my-package
+grayskull cran --use-v1-format my-package
+rattler-build generate-recipe cran -w my-package
 ```
 
 ### From Templates
@@ -86,7 +86,7 @@ cp templates/python/noarch-recipe.yaml recipes/my-package/recipe.yaml
 context:
   name: my-package           # Package name
   version: "1.2.3"           # Version
-  python_min: "3.10"         # Minimum Python (for noarch)
+  # python_min: "3.12"       # noarch only, and only above conda-forge's floor
 
 source:
   sha256: ACTUAL_HASH        # Get from PyPI or curl
@@ -127,7 +127,8 @@ curl -s "https://conda.anaconda.org/conda-forge/noarch/repodata.json" | jq '.pac
 **Always lint before building or submitting:**
 
 ```bash
-conda-smithy recipe-lint recipes/my-package
+# From the repository root: lints with the pinned conda-smithy
+pixi run -e cfe validate recipes/my-package
 ```
 
 ### Common Lint Errors
@@ -216,18 +217,7 @@ git push origin add-my-package
 
 ### PR Checklist
 
-Include this in your PR description:
-
-```markdown
-**Checklist:**
-- [x] Title is "Add [package-name]"
-- [x] License file is included
-- [x] Source is from official source (PyPI, GitHub release)
-- [x] Build number is 0
-- [x] All dependencies exist on conda-forge
-- [x] Recipe lints successfully
-- [x] I am willing to maintain this package
-```
+Use the live template, never a hand-written list: fetch `.github/pull_request_template.md` from `conda-forge/staged-recipes` and tick its boxes ([G63](../SKILL.md)).
 
 ## Recipe Format Choice
 
@@ -253,7 +243,6 @@ schema_version: 1
 context:
   name: example-package
   version: "1.0.0"
-  python_min: "3.10"
 
 package:
   name: ${{ name | lower }}
@@ -283,6 +272,9 @@ tests:
       imports:
         - example_package
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - example-cli --version
 
@@ -318,7 +310,7 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
     - hatchling
   run:
@@ -334,6 +326,7 @@ test:
     - example-cli --version
   requires:
     - pip
+    - python {{ python_min }}.*
 
 about:
   home: https://github.com/org/example-package

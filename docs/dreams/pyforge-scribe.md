@@ -2091,3 +2091,20 @@ So:
 Out of scope: rewriting dated Dream and memlog history; deleting installer-owned 7.3.0 skill folders the lock requires.
 
 Owner `spec-pyforge-scribe` (Epic 47, Story 47.3; SCRIBE-CAP-44).
+
+## 2026-12-23 — Agents in every named harness find current conda-forge upstream knowledge
+
+The operator wrote (2026-12-23): "we developed a method for bmad-method to make agents / llms aware of all documentation / become experts - we can should use the same methodology for CFE".
+
+An audit of that day read rattler-build, pixi, the v1 recipe format and the conda-forge docs against the
+conda-forge-expert skill and named 145 findings. Five verification lanes then checked every finding by a run or a
+read. The record of both sits outside the repository, so no session on any harness can open it. Nothing tells a
+session when the estate's pins move past the versions the skill was read against: the `bot.inspection` values and the
+conda-smithy lint pin both went stale that way, and a person found each by hand.
+
+This seed binds one chain: a dated snapshot under `.claude/docs/`, a harness-neutral operating card under
+`docs/reference/`, pointers to both from the on-trigger page, and a currency check that goes red when the estate's
+pins move past the versions the snapshot records. Recipe knowledge stays in the conda-forge-expert skill: the card
+points at it and restates no rule. No dump of upstream docs. No new retrieval vendor.
+
+Owner `spec-pyforge-scribe`.

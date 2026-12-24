@@ -1,6 +1,6 @@
 # Skills, BMAD and lint tooling
 
-Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, or running ruff/mypy by hand.
+Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, checking a claim about rattler-build, pixi, conda-smithy or the conda-forge docs, or running ruff/mypy by hand.
 
 ## Entries
 
@@ -29,3 +29,5 @@ Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name,
 - [a-recipe-tests-script-list-that-runs-a-bat-entry-point-witho](../feedback/a-recipe-tests-script-list-that-runs-a-bat-entry-point-witho.md) — In a recipe script test, call each .bat entry point in the win branch; without call only the first command runs
 - [conda-smithy-recipe-lint-conda-forge-at-the-pinned-conda-smi](../feedback/conda-smithy-recipe-lint-conda-forge-at-the-pinned-conda-smi.md) — conda-smithy 2026.12.2 rejects bot.inspection update-grayskull in a recipe conda-forge.yml; update passes
 - [when-the-estate-stops-carrying-a-skill-that-its-upstream-mod](../feedback/when-the-estate-stops-carrying-a-skill-that-its-upstream-mod.md) — Removing an installed skill: sweep its readers; the module's own record keeps naming it
+- [what-rattler-build-pixi-conda-smithy-and-the-conda-forge-doc](../reference/what-rattler-build-pixi-conda-smithy-and-the-conda-forge-doc.md) — conda-forge upstream facts: after the CFE skill open docs/reference/cfe-upstream-agent-card.md; a snapshot backs it
+- [an-edit-to-agents-skills-conda-forge-expert-scripts-scan-pro](../feedback/an-edit-to-agents-skills-conda-forge-expert-scripts-scan-pro.md) — Editing scan_project.py or github_version_checker.py moves a line doctor's hygiene test pins; move the pin too

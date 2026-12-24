@@ -28,7 +28,7 @@ tests:
       - ${{ name }} --help
   - package_contents:
       bin:
-        - ${{ name }}${{ executable_ext }}
+        - ${{ name }}
 
 about:
   homepage: REPLACE_HOMEPAGE

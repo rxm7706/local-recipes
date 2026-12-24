@@ -53,8 +53,8 @@ Do **not** trigger this workflow for:
   or a Rule-2 retro discussion — not this guide).
 - **A noarch:python recipe with no platform-conditional runtime
   behavior** — adding `noarch_platforms` is pure waste here. The
-  artifact is one platform-independent `.conda` regardless; extra
-  subdirs only generate test legs that can fail from Windows-specific
+  artifact is the same platform-independent `.conda` from every subdir; extra
+  subdirs only add build-and-test legs that can fail from Windows-specific
   flakes (antivirus on the build dir, file locks, agent quirks)
   without changing what gets published. **Stop and justify each
   added subdir** against the "platform-conditional runtime behavior"
@@ -63,6 +63,10 @@ Do **not** trigger this workflow for:
   `os.name` and doesn't subprocess a native CLI, leave the matrix at
   the default `[linux_64]`.
 
+## First: ask for the migration
+
+Add the feedstock name (no `-feedstock`) to the file under `conda-forge-pinning-feedstock/recipe/migration_support/`: `osx_arm64.txt` (osx-arm64), `arch_rebuild.txt` (linux-aarch64 and ppc64le), `win_arm64.txt` (win-arm64). The bot opens the PR once dependencies are ready. Edit `conda-forge.yml` by hand only when the migration cannot be used.
+
 ## Decision matrix: which platforms to add
 
 Resolve this **before** editing `conda-forge.yml`. The decision is
@@ -70,10 +74,10 @@ recipe-shape-dependent and toolchain-dependent.
 
 | Platform | Add when | Skip when | Default provider |
 |---|---|---|---|
-| `osx_arm64` | Apple-silicon users have asked, **and** the recipe compiles on `osx-64` today | Recipe uses x86-only intrinsics (rare) or vendored Apple-x86 binaries with no arm64 mirror | Azure (native Apple-silicon runner since 2024-Q3) |
-| `linux_aarch64` | Mobile/server-arm users have asked, **and** all transitive `host:` + `run:` deps have `linux-aarch64` builds on conda-forge | Any transitive dep is `linux-64`-only on conda-forge | Azure (emulated qemu-aarch64; slow but reliable) |
-| `win_arm64` | Rare; only when Windows-on-ARM users have explicitly asked | Almost always — Azure win-arm64 leg is not routinely green in mid-2026 | Azure (when added) |
-| `linux_ppc64le` / `linux_s390x` / `linux_riscv64` | Specific institutional ask (HPC, embedded) with full transitive-dep audit | Default; transitive-dep coverage is thin | Cirun or self-hosted (no Azure leg) |
+| `osx_arm64` | Apple-silicon users have asked, **and** the recipe compiles on `osx-64` today | Recipe uses x86-only intrinsics (rare) or vendored Apple-x86 binaries with no arm64 mirror | GitHub Actions |
+| `linux_aarch64` | Mobile/server-arm users have asked, **and** all transitive `host:` + `run:` deps have `linux-aarch64` builds on conda-forge | Any transitive dep is `linux-64`-only on conda-forge | GitHub Actions |
+| `win_arm64` | Rare; only when Windows-on-ARM users have explicitly asked | No Windows-on-ARM user has asked | GitHub Actions |
+| `linux_ppc64le` / `linux_s390x` / `linux_riscv64` | Specific institutional ask (HPC, embedded) with full transitive-dep audit | Default; transitive-dep coverage is thin | GitHub Actions (ppc64le and s390x emulated) |
 
 Always **`check_dependencies(recipe_path=..., target_subdir="<new-subdir>")`**
 against each candidate subdir before adding it. A green `check_dependencies`
@@ -92,8 +96,8 @@ of the three shapes below. Brief sketch:
 ```yaml
 # Add to conda-forge.yml
 provider:
-  osx_arm64: default       # native Apple-silicon Azure runner
-  linux_aarch64: default   # qemu-emulated aarch64 Azure runner
+  osx_arm64: default       # native Apple-silicon runner (GitHub Actions)
+  linux_aarch64: default   # native aarch64 runner (GitHub Actions)
 ```
 
 **Shape 2 — Compiled, multi-arch with cross-build hosts (e.g. pixi-feedstock):**
@@ -124,16 +128,16 @@ build_platform:
   linux_aarch64: linux_64
   linux_ppc64le: linux_64
   osx_arm64: osx_64
-provider:
-  linux_ppc64le: default
-  linux_aarch64: default
 test: native_and_emulated
 ```
 
-Mixing keys across shapes is a category error — `provider:` activates a
-build leg, `build_platform:` routes the build host, `noarch_platforms:`
-declares the test matrix for a single noarch artifact, and `test:` controls
-whether emulated tests actually execute. The reference doc's "four-key
+Mixing keys across shapes is a category error. `provider:` picks the CI
+service for a **build** platform (`default` enables a native leg),
+`build_platform:` routes the build host and alone enables a cross-built leg,
+`noarch_platforms:` lists the subdirs a noarch recipe builds on (the same
+artifact from each, or one per `__unix`/`__win` branch), and `test:` controls
+whether emulated tests actually execute. A `provider:` entry for a platform
+that `build_platform` cross-builds is ignored. The reference doc's "four-key
 matrix" section explains how they interact.
 
 ## Workflow — 3 waves
@@ -318,10 +322,11 @@ either applies them or builds on them.
    # platform-expansion delta for a COMPILED recipe is just the ARM matrix:
    build_platform:
      <new-target>: <build-host>    # e.g. linux_aarch64: linux_64, osx_arm64: osx_64
-   provider:
-     <new-target>: azure           # ENABLES the otherwise-disabled arch (field default is None)
    test: native_and_emulated       # runs the emulated aarch64/ppc64le tests under QEMU
    ```
+
+   `build_platform` alone enables the leg. `provider.<build platform>` picks
+   the service that runs it.
 
    If the upstream feedstock predates the universal pre-seed and is missing the
    bot/tooling block, also add it (reference § Recommended pre-seed defaults).
@@ -341,14 +346,20 @@ either applies them or builds on them.
    `error_overlinking`, etc.). The PR should be the smallest diff that
    activates the new legs.
 
-3. **Rerender via conda-smithy** (from `pixi shell -e cfe`, where `CFE_CONDA_SMITHY_SPEC` names the one pin; the
-   `conda-smithy` environment is retired):
-   ```
+3. **Rerender via conda-smithy**, in the fork checkout. The pin is
+   `CFE_CONDA_SMITHY_SPEC`, which this repository's `pixi.toml` exports only
+   inside its `cfe` environment (the `conda-smithy` environment is retired).
+   A plain shell has it unset, and `pixi exec --spec ""` stops at "missing
+   package name", so read it from `pixi.toml` (`<repo>` is this repository's
+   checkout):
+   ```bash
+   CFE_CONDA_SMITHY_SPEC=$(sed -n 's/^CFE_CONDA_SMITHY_SPEC = "\(.*\)"$/\1/p' <repo>/pixi.toml)
    pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy rerender
    ```
    Expected new files for each compiled-recipe target:
    - `.ci_support/<target>_python<X>.<Y>.____cpython.yaml` per Python variant
-   - `.azure-pipelines/*.yml` updates for the new Azure legs
+   - `.github/workflows/conda-build.yml` or `.azure-pipelines/*.yml` updates,
+     for the service that runs the new leg
 
    If rerender produces **unrelated drift** (boilerplate refresh, new
    global pins), do not suppress it — inspect each diff, surface anything
@@ -366,6 +377,8 @@ either applies them or builds on them.
      --variant-config /tmp/<feedstock>-work/.ci_support/<target>_pythonX.Y.____cpython.yaml \
      --output-dir build_artifacts/<target>
    ```
+   Pass that one variant file: the rerender already merged the recipe's own
+   `conda_build_config.yaml` and `variants.yaml` into it.
 
    **Outcomes that are OK:**
    - Green build → cross-toolchain works locally; CI is very likely green
@@ -414,7 +427,7 @@ either applies them or builds on them.
 
    d. **Commit + push:**
       ```
-      git -C /tmp/<feedstock>-work add conda-forge.yml recipe/ .ci_support/ .azure-pipelines/
+      git -C /tmp/<feedstock>-work add -A   # after the diff above: rerender also writes .ci_support/ and CI workflow files
       git -C /tmp/<feedstock>-work commit -m "Add <target-platforms>; <secondary-deltas>"
       git -C /tmp/<feedstock>-work push -u origin add-<target-platforms-slug>
       ```
@@ -458,7 +471,7 @@ either applies them or builds on them.
    ```markdown
    ## Summary
 
-   Adds <target-platforms> to the build-matrix providers in
+   Adds <target-platforms> to the build matrix in
    `conda-forge.yml`. <secondary-delta summary, e.g. workflow_settings.store_build_artifacts>.
 
    ## Why
@@ -469,14 +482,14 @@ either applies them or builds on them.
 
    The recipe's `requirements.build:` already carries
    <cross-compile-or-noarch scaffolding>, so no recipe-code change is
-   needed — provider activation + rerender is sufficient.
+   needed — the `conda-forge.yml` change + rerender is sufficient.
 
    ## What changed
 
    - `conda-forge.yml`: <list deltas>
    - `.ci_support/*.yaml`: new variant configs for the added platforms
      (smithy rerender output)
-   - `.azure-pipelines/`: pipeline config updated by rerender
+   - CI workflow files: updated by rerender
 
    ## Local verification
 
@@ -489,8 +502,8 @@ either applies them or builds on them.
    ```
 
 4. **HALT — operator-confirm draft → ready-for-review.** Operator
-   reviews the Azure CI runs (linux-aarch64 emulated CI is the slowest
-   leg — expect 30–60 min). When **all** legs (existing + new) are
+   reviews the CI runs (an emulated leg is the slowest — expect
+   30–60 min). When **all** legs (existing + new) are
    green, operator runs `gh pr ready <PR>`. A conda-forge core member
    merges.
 
@@ -508,12 +521,12 @@ either applies them or builds on them.
 | Risk | Likelihood | Mitigation |
 |---|---|---|
 | New subdir CI fails because a transitive dep isn't built for the subdir yet | Low (if `check_dependencies` ran clean) | Pre-flight `check_dependencies` is non-optional; a green result is the prerequisite for opening the PR. If a gap exists, document the prerequisite feedstock that needs to ship first, file as a separate spec |
-| `linux-aarch64` emulated CI exceeds the 6h Azure limit | Low | Most existing 3-platform CIs complete in <1h per leg; cross-compile via crossenv stays similar. If exceeded, request native runners via `provider.linux_aarch64: github_actions` or Cirun |
+| An emulated leg exceeds the 6h job limit | Low | Most existing 3-platform CIs complete in <1h per leg; cross-compile via crossenv stays similar. If exceeded, cross-compile with `build_platform`, or take the native runner (`provider.linux_aarch64: default`) |
 | Rerender introduces unrelated drift | Medium | Inspect each rerender diff; if unrelated, document in PR body. Don't suppress — rerender output is authoritative |
 | Local cross-target build fails on host (no SDK, etc) | High (expected) | Non-gating per the "diagnostic only" rule. Document in PR body. conda-forge CI is the real gate |
 | `error_overlinking: true` surfaces previously-tolerated overlinks on a new platform | Medium | Treat as Stop-the-Line per CFE Build Failure Protocol. Fix by tightening `host:` deps or adding `build.missing_dso_whitelist` only as last resort |
 | Operator delay between draft-open and ready-for-review | Medium | Acceptable for <7 days. Past that, rebase on upstream main and re-push |
-| Wrong `provider:` resolution (azure vs github_actions vs cirun) | Low | `default` resolves to Azure for compiled subdirs in mid-2026. Verify post-rerender by inspecting `.azure-pipelines/`. GHA opt-in (per skill ecosystem update, Mar 2026) is `linux_64`-only |
+| Wrong `provider:` resolution (azure vs github_actions) | Low | `default` resolves to GitHub Actions for every platform except `osx_64` (Azure Pipelines). Verify post-rerender by inspecting `.github/workflows/conda-build.yml` and `.azure-pipelines/` |
 
 ## Stop-the-Line conditions
 
@@ -521,8 +534,8 @@ Per CFE Build Failure Protocol, **halt and surface to operator** if any
 of these surface during the workflow:
 
 - A structural recipe change appears necessary (new `build.script:`
-  branch, new `requirements:` entry, new patch). Provider activation
-  alone should be sufficient; if it isn't, the recipe wasn't actually
+  branch, new `requirements:` entry, new patch). The `conda-forge.yml`
+  change alone should be sufficient; if it isn't, the recipe wasn't actually
   cross-compile-ready and the scope expands.
 - `check_dependencies` is red on the target subdir → prerequisite
   feedstock needs to ship first.

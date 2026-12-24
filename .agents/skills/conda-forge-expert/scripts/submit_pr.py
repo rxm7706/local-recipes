@@ -20,11 +20,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 # Sibling helpers — universal conda-forge.yml pre-seed (shared with
 # recipe-generator.py) and path confinement (shared with recipe_editor.py and
@@ -146,6 +149,63 @@ def _tree_sha(fork_path: Path, ref: str) -> str:
     return sha
 
 
+# The subdir that builds a noarch recipe's branch for each platform guard.
+_GUARD_SUBDIRS = {"__unix": "linux_64", "__linux": "linux_64", "__osx": "osx_64", "__win": "win_64"}
+_GUARD = r"(__(?:unix|linux|osx|win))\b"
+
+
+def _run_guards(run: Any, branched: bool = False) -> list[tuple[str, bool]]:
+    """The platform guards of a v1 ``run`` list, each with whether it stands in an ``if:``."""
+    if isinstance(run, list):
+        return [found for item in run for found in _run_guards(item, branched)]
+    if isinstance(run, dict):
+        return _run_guards([run.get("then"), run.get("else")], branched=True)
+    match = re.match(_GUARD, run) if isinstance(run, str) else None
+    return [(match.group(1), branched)] if match else []
+
+
+def _noarch_platforms(recipe_file: Path, text: str) -> list[str]:
+    """One subdir per guarded branch of a noarch recipe; empty where the default, linux_64, does.
+
+    A branch without a guard adds nothing: its builds cannot be told apart, and
+    listing platforms would only silence the lint that says so (G111).
+    """
+    if recipe_file.name == "meta.yaml":
+        lines = re.findall(rf"(?m)^\s*-\s*{_GUARD}[^#\n]*(#\s*\[)?", text)
+        guards = [(guard, bool(selector)) for guard, selector in lines]
+    else:
+        recipe = yaml.safe_load(text)
+        guards = [
+            found
+            for output in [recipe, *(recipe.get("outputs") or [])]
+            for found in _run_guards((output.get("requirements") or {}).get("run"))
+        ]
+    subdirs = {_GUARD_SUBDIRS[guard] for guard, _ in guards}
+    if any(branched for _, branched in guards):
+        subdirs.add("linux_64")
+    return [] if subdirs == {"linux_64"} else sorted(subdirs)
+
+
+def seed_conda_forge_yml(recipe_file: Path) -> str:
+    """The ``conda-forge.yml`` pre-seed for a recipe that has none, by the kind of recipe it is.
+
+    The same keys per kind as ``recipe-generator.py`` writes: noarch Python and compiled
+    recipes have their own, and a recipe that is neither (npm, ``noarch: generic``) gets
+    the build tools and the bot policy alone.
+    """
+    text = recipe_file.read_text(encoding="utf-8")
+    # The key itself: the CFE block's `cfe-noarch: compiled` says the opposite.
+    kinds = set(re.findall(r"(?m)^\s*noarch:\s*(python|generic|true)\b", text))
+    noarch_python = "python" in kinds
+    return render_conda_forge_yml(
+        compiled=not kinds and ("compiler(" in text or "stdlib(" in text),
+        noarch_python=noarch_python,
+        # pip in the requirements is what makes the package a wheel.
+        python_wheel=noarch_python or bool(re.search(r"(?m)^\s*-\s*pip\b", text)),
+        noarch_platforms=_noarch_platforms(recipe_file, text) if kinds else None,
+    )
+
+
 def prepare_branch(
     recipe_name: str,
     branch: str | None = None,
@@ -230,17 +290,13 @@ def prepare_branch(
     # Emit-if-missing: a hand-authored recipe with no conda-forge.yml still
     # defaults to the universal feedstock pre-seed (G83). Written into the LOCAL
     # recipe_dir (so local == pushed + persistent); dry_run returned earlier, so
-    # this never fires during a dry run. Recipe shape inferred from recipe.yaml.
+    # this never fires during a dry run.
     cfy_path = recipe_dir / "conda-forge.yml"
     if not cfy_path.exists():
-        rtext = recipe_file.read_text(encoding="utf-8")
-        if "noarch: python" in rtext:
-            kwargs = dict(compiled=False, noarch_python=True, python_wheel=True)
-        elif ("compiler(" in rtext or "stdlib(" in rtext) and "noarch:" not in rtext:
-            kwargs = dict(compiled=True, noarch_python=False, python_wheel=True)
-        else:
-            kwargs = dict(compiled=False, noarch_python=True, python_wheel=True)
-        cfy_path.write_text(render_conda_forge_yml(**kwargs), encoding="utf-8")
+        try:
+            cfy_path.write_text(seed_conda_forge_yml(recipe_file), encoding="utf-8")
+        except yaml.YAMLError as e:
+            return {"success": False, "error": f"{recipe_file} does not parse: {e}"}
         print(f"  Emitted universal conda-forge.yml pre-seed → {cfy_path} (G83)")
 
     # Copy recipe into fork

@@ -27,6 +27,7 @@ each section states the v7 form of the root's rule, and what the move made moot 
 | Removing or reinstalling the SKF module | § Known pitfalls, Never run `bmad-module-skill-forge uninstall` |
 | Pinning a value in `_bmad/custom/config.toml` | § Known pitfalls, A config pin sits at the installer's own key path |
 | Meeting a BMAD v7 name or command, or installing, updating or upgrading BMAD | § Known pitfalls, BMAD v7 is installed; an upgrade goes through steward |
+| Checking a claim about rattler-build, pixi, conda-smithy or conda-forge policy, or moving one of their pins | § Known pitfalls, conda-forge upstream facts have a dated snapshot and a card |
 | Meeting the retired 6.x dev-skill name in a loop policy | § Known pitfalls, `DevPolicy.skill` is an adapter discriminator |
 | Writing a plan's status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
 | A scribe lane reds while another preflight runs | § Known pitfalls, One full `pr-preflight` at a time per machine |
@@ -189,6 +190,10 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 ### BMAD v7 is installed; an upgrade goes through steward
 
 - BMAD v7 is installed here: what and by which route is the snapshot's addendum of 2026-12-16, `.claude/docs/bmad-v7-knowledge-base.md` section 15 (its refs are that day's, v7.2.1), and the versions and refs today are the estate catalog's, `docs/reference/bmad-estate-llms-full.md`. An install, an update or a module change goes only through steward: the setup step from the tracked answers (`pixi run -e pyforge-guild bmad-setup`) and the Skills CLI the locked `bmad-method` package carries, never an unpinned `npx bmad-method`, a bare `bmad setup` or `bmad migrate` in a worktree or a loop home. The v6 store is archived, not live: each initiative's `archive-v6/` holds its v6 `epics.md` and Specs. What v7 is and how it is used: the harness-neutral card `docs/reference/bmad-v7-agent-card.md`, the snapshot's section 17 (the addendum of 2026-12-23 for v7.3.0, which replaces five rows of section 12.2), then section 12 and section 16's addendum of 2026-12-22, with section 12.4's map from the v6 names.
+
+### conda-forge upstream facts have a dated snapshot and a card
+
+- What rattler-build, pixi, conda-smithy and the conda-forge docs say was read against the conda-forge-expert skill on 2026-12-23. The skill comes first for any recipe work, `.agents/skills/conda-forge-expert/SKILL.md`; then the harness-neutral card `docs/reference/cfe-upstream-agent-card.md`, which names where each version is read and the upstream facts that are easy to get wrong; then the snapshot `.claude/docs/cfe-upstream-knowledge-base.md`, whose sections 2 to 5 hold the facts and section 6 the 145 findings with their status. A pin that moves past the snapshot's `verified-against:` record turns `.agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py` red: read what changed upstream and correct the snapshot and the card before moving the record.
 
 ### `DevPolicy.skill` is an adapter discriminator
 

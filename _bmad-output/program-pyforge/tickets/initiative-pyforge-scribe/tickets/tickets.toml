@@ -342,3 +342,10 @@ slug = "epic-every-harness-finds-current-bmad-v7-knowledge"
 title = "Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)"
 description = "Minted 2026-12-22 from the station Dream's entry of that date, \"Agents in every named harness find current BMAD v7 knowledge without a Claude-only path\"."
 covers = ["SCRIBE-CAP-44", "SCRIBE-REQ-27"]
+
+[[epic]]
+id = 48
+slug = "epic-every-harness-finds-current-conda-forge-facts"
+title = "Every harness finds current conda-forge facts (SCRIBE-CAP-45)"
+description = "Minted 2026-12-23 from the station Dream's entry of that date, \"Agents in every named harness find current conda-forge upstream knowledge\"."
+covers = ["SCRIBE-CAP-45", "SCRIBE-REQ-28"]

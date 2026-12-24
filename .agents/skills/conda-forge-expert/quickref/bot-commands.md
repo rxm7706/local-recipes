@@ -35,6 +35,11 @@ Adds `noarch: python` to the recipe.
 ```
 Triggers an automatic version update check.
 
+```
+@conda-forge-admin, please convert to v1
+```
+In a feedstock issue title or a PR comment: converts the recipe to `recipe.yaml` with conda-recipe-manager. Review the result before merging (SKILL.md G87, G93).
+
 ### Team Management
 
 ```
@@ -52,6 +57,12 @@ Removes a user from the feedstock maintainers.
 ```
 Syncs the team membership based on the recipe's `extra.recipe-maintainers` list.
 
+```
+@conda-forge-admin, please ping team
+@conda-forge-admin, please ping conda-forge/<team>
+```
+Has the admin bot mention the repo's team, or the named team, when you cannot mention it yourself.
+
 ### Automerge
 
 ```
@@ -64,54 +75,39 @@ Enables automatic merging of bot-created PRs (version updates, migrations).
 ```
 Disables automatic merging.
 
-### Archive/Transfer
+### Archiving a Feedstock
 
-```
-@conda-forge-admin, please archive
-```
-Archives the feedstock repository.
+No admin command archives a repository. Open an issue on the feedstock first (CC the maintainers and `@conda-forge/core`), then a PR to `conda-forge/admin-requests` adding `requests/<package>-archive.yml`:
 
+```yaml
+action: archive
+feedstocks:
+  - <name without -feedstock>
 ```
-@conda-forge-admin, please regenerate github actions yaml
-```
-Regenerates only the GitHub Actions workflow files.
 
 ## Review Team Mentions
 
-Request review from specialized teams:
+When a staged-recipes PR is ready, mention the team for its language in a new comment (`@conda-forge/help-python, ready for review!`):
 
-```
-@conda-forge/help-python ready for review
-```
+| Language | Review team |
+|----------|-------------|
+| c/c++ | `@conda-forge/help-c-cpp` |
+| go | `@conda-forge/help-go` |
+| java | `@conda-forge/help-java` |
+| Julia | `@conda-forge/help-julia` |
+| nodejs | `@conda-forge/help-nodejs` |
+| perl | `@conda-forge/help-perl` |
+| python | `@conda-forge/help-python` |
+| python/c hybrid | `@conda-forge/help-python-c` |
+| python/rust hybrid | `@conda-forge/help-python-rust` |
+| r | `@conda-forge/help-r` |
+| ruby | `@conda-forge/help-ruby` |
+| rust | `@conda-forge/help-rust` |
+| other | `@conda-forge/staged-recipes` |
 
-```
-@conda-forge/help-python-c ready for review
-```
+A first-time contributor cannot mention a team: use `@conda-forge-admin, please ping team`.
 
-```
-@conda-forge/help-c-cpp ready for review
-```
-
-```
-@conda-forge/help-rust ready for review
-```
-
-```
-@conda-forge/help-r ready for review
-```
-
-```
-@conda-forge/help-nodejs ready for review
-```
-
-```
-@conda-forge/staged-recipes ready for review
-```
-
-```
-@conda-forge/core
-```
-Mentions the core team (use sparingly, for important issues).
+`@conda-forge/core` mentions the core team (use sparingly, for important issues).
 
 ## Bot Configuration in conda-forge.yml
 
@@ -123,7 +119,7 @@ bot:
   automerge: true
 
   # Inspection level for version updates
-  inspection: hint-all      # hint-all, update-grayskull, update-all
+  inspection: hint          # hint, update, disabled
 
   # Check if package is solvable
   check_solvable: true
@@ -136,19 +132,21 @@ bot:
 
 | Level | Description |
 |-------|-------------|
-| `hint-all` | Provides hints about updates (default) |
-| `update-grayskull` | Uses grayskull to update recipe |
-| `update-all` | Attempts comprehensive updates |
+| `hint` | Generates hints about the requirements; changes nothing (default) |
+| `update` | Updates the recipe's requirements in the version PR |
+| `disabled` | No hints and no updates |
 
-### Selecting a CI Provider per Platform (conda-smithy 3.57.1+, Mar 2026)
+### Selecting a CI Provider per Platform
+
+The keys are build platforms. A platform that `build_platform` cross-builds needs no `provider` line.
 
 ```yaml
 # conda-forge.yml
 provider:
-  linux_64: github_actions    # opt into GitHub Actions for native Linux builds
-  # linux_aarch64: cirun       # native ARM via Cirun on supported feedstocks
-  # osx_64: azure              # default; explicit for clarity
-  # win_64: azure              # default
+  linux_aarch64: default        # turn on a native ARM leg (GitHub Actions)
+  # linux_64: github_actions    # default
+  # osx_64: azure               # default
+  # win_64: github_actions      # default
 ```
 
 Rerender after editing (`conda-smithy rerender` or `@conda-forge-admin, please rerender`) so the generated CI files match.
@@ -164,20 +162,9 @@ bot:
       - "1.0.0+post"
 ```
 
-## Useful PR Checklist Comments
+## PR Checklist
 
-When submitting to staged-recipes, include this checklist:
-
-```markdown
-Checklist:
-- [x] Title is meaningful (e.g., "Adding my-package")
-- [x] License file is packaged
-- [x] Source is from official source
-- [x] Package does not vendor other packages
-- [x] Build number is 0
-- [x] Using tarball (url) not git repository
-- [x] Maintainers have confirmed participation
-```
+Use the live template, never a hand-written list: fetch `.github/pull_request_template.md` from `conda-forge/staged-recipes` and tick its boxes ([G63](../SKILL.md)).
 
 ## Common Bot Issues
 
@@ -197,7 +184,7 @@ The bot couldn't regenerate CI files. Try:
 ### "Missing review"
 
 ```
-@conda-forge/staged-recipes ready for review
+@conda-forge/staged-recipes, ready for review!
 ```
 
 ### "Merge conflict with migrations"
@@ -215,10 +202,7 @@ The autotick bot automatically creates PRs for:
 
 ### Closing Bot PRs
 
-If a bot PR is incorrect:
-```
-@conda-forge-admin, please close
-```
+If a bot PR is incorrect, close it with the GitHub button; no admin command does it.
 
 ### Regenerating Bot PRs
 

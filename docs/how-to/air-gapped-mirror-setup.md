@@ -160,7 +160,7 @@ proxy architecture), use this checklist instead of Steps 1-6.
 ### Setup (one-time)
 
 - [ ] Confirm JFrog has remote repositories for: conda-forge, pypi.org, files.pythonhosted.org (recommended), api.anaconda.org (optional)
-- [ ] Set up corporate CA in OS trust store, or set `REQUESTS_CA_BUNDLE` env var, or pixi's `tls-root-certs = "system"`
+- [ ] Set up corporate CA in OS trust store and set pixi's `tls-root-certs = "system"`, or name the CA file in `SSL_CERT_FILE` (pixi does not read `REQUESTS_CA_BUNDLE`)
 - [ ] Author `~/.pixi/config.toml` from the template at `docs/reference/pixi-config-jfrog.example.toml` (never overwrite the tracked project file `.pixi/config.toml`)
 - [ ] Set up `*_BASE_URL` env vars in `~/.bashrc` / `.envrc` / pixi env activation (see [`docs/explanation/enterprise-deployment.md`](../explanation/enterprise-deployment.md) § 6 for the full table)
 - [ ] Bootstrap the CVE database from the internal mirror: `pixi run -e cfe update-cve-db`

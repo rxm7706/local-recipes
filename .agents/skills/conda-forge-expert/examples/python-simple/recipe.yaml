@@ -5,7 +5,6 @@ schema_version: 1
 context:
   name: example-simple
   version: "1.0.0"
-  python_min: "3.10"
 
 package:
   name: ${{ name | lower }}
@@ -13,7 +12,7 @@ package:
 
 source:
   # This is a placeholder - replace with actual source
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/e/example-simple/example_simple-${{ version }}.tar.gz
   sha256: 0000000000000000000000000000000000000000000000000000000000000000
 
 build:
@@ -35,6 +34,9 @@ tests:
       imports:
         - example_simple
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - example-simple --help
 

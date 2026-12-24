@@ -68,7 +68,14 @@ if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
 from _path_guard import recipes_root, validate_recipe_name  # noqa: E402
-from _paths import get_data_dir, get_pinning_config, get_repo_root, get_skill_root, repo_root_or_cwd  # noqa: E402
+from _paths import (  # noqa: E402
+    get_data_dir,
+    get_pinning_config,
+    get_repo_root,
+    get_skill_root,
+    rattler_no_config_args,
+    repo_root_or_cwd,
+)
 import recipe_editor  # noqa: E402
 from feedstock_enrich import _merge_maintainers  # noqa: E402
 from feedstock_lookup import feedstock_lookup  # noqa: E402
@@ -1248,6 +1255,7 @@ def _build_argv(recipe_yaml: Path, name: str) -> tuple[list[str], Path]:
     if recipe_cbc.is_file():  # last wins (landmine 8)
         argv += ["--variant-config", str(recipe_cbc)]
     argv += ["--output-dir", str(out_dir)]
+    argv += rattler_no_config_args()  # CFE_RATTLER_NO_CONFIG=1
     return argv, out_dir
 
 

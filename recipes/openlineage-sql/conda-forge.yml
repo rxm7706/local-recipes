@@ -1,6 +1,6 @@
 bot:
   automerge: true
-  inspection: update-grayskull
+  inspection: update
   check_solvable: true
   run_deps_from_wheel: true
 conda_install_tool: pixi

@@ -4,9 +4,9 @@ schema_version: 1
 
 context:
   version: "REPLACE_VERSION"
-  # `python_min` defaults to 3.10 from conda-forge-pinning. Uncomment and set
-  # only when upstream's python_requires demands a higher floor.
-  # python_min: "3.11"
+  # `python_min` comes from conda-forge-pinning. Uncomment and set it only
+  # when upstream's requires-python asks for a higher floor.
+  # python_min: "3.12"
 
 package:
   # Write the distribution name literally (already lowercase, hyphens). This
@@ -19,7 +19,7 @@ source:
   # Path segments (first letter, distribution name, sdist filename stem) are
   # literal; only `${{ version }}` interpolates. The stem may use underscores
   # while the distribution name uses hyphens (PyPI normalizes that way).
-  url: https://pypi.org/packages/source/R/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/REPLACE_FIRST_LETTER/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
 build:
@@ -45,14 +45,14 @@ requirements:
 tests:
   - python:
       imports:
-        - ${{ name | replace("-", "_") }}
+        - REPLACE_IMPORT_NAME
       pip_check: true
       python_version:
       - ${{ python_min }}.*
       - "*"
   - script:
-      - ${{ name }} --version
-      - ${{ name }} --help
+      - REPLACE_NAME --version
+      - REPLACE_NAME --help
 
 about:
   homepage: REPLACE_HOMEPAGE

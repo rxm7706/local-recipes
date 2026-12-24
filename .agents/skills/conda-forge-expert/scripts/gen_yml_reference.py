@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -52,7 +53,11 @@ SCHEMAS = {
         "out_name": "recipe-yaml-reference-full.md",
         "title": "recipe.yaml — Full Schema Reference (rattler-build / recipe-v1)",
         "curated": "recipe-yaml-reference.md",
-        "intent": "Recipe v1 spec. Consumed by `rattler-build` and the conda-forge v1 recipe pipeline.",
+        "intent": (
+            "Recipe v1 spec. Consumed by `rattler-build` and the conda-forge v1 recipe pipeline.\n\n"
+            "Two defaults in the schema are wrong: it gives `error` for `overlinking_behavior` and "
+            "`overdepending_behavior`; rattler-build's own default for both is `ignore`."
+        ),
     },
 }
 
@@ -97,7 +102,8 @@ def repr_default(v: Any) -> str:
 
 
 def slugify(name: str) -> str:
-    return name.lower().replace(" ", "-").replace("_", "-").replace(".", "")
+    """The anchor GitHub gives a heading: it keeps the underscore and drops ``$`` and ``.``."""
+    return re.sub(r"[^\w\- ]", "", name.lower()).replace(" ", "-")
 
 
 def describe_type(schema: dict, root: dict, *, depth: int = 0) -> str:
@@ -143,7 +149,16 @@ def describe_type(schema: dict, root: dict, *, depth: int = 0) -> str:
 
 
 def collect_top_level_keys(schema: dict) -> list[tuple[str, dict]]:
-    return sorted(schema.get("properties", {}).items())
+    """The schema's own ``properties`` and those of each top-level ``oneOf`` branch.
+
+    The recipe schema has no ``properties`` of its own: it is a single-output or a
+    multi-output recipe, each a ``$ref``.
+    """
+    keys = dict(schema.get("properties", {}))
+    for branch in schema.get("oneOf", []):
+        for name, body in resolve_chain(branch, schema).get("properties", {}).items():
+            keys.setdefault(name, body)
+    return sorted(keys.items())
 
 
 def collect_defs(schema: dict) -> dict[str, dict]:
@@ -168,6 +183,12 @@ def collect_nested_properties(body: dict, root: dict, *, depth: int = 0) -> dict
 def clean_desc(text: str | None) -> str:
     if not text:
         return ""
+    # Upstream writes its descriptions for its own site.
+    text = text.replace("](/docs/", "](https://conda-forge.org/docs/")
+    # The schema's own text links an anchor the page renamed (read 2026-12-23).
+    text = text.replace(
+        "infrastructure#output-validation)", "infrastructure#output-validation-and-feedstock-tokens)"
+    )
     return " ".join(text.split()).replace("|", "\\|")
 
 
