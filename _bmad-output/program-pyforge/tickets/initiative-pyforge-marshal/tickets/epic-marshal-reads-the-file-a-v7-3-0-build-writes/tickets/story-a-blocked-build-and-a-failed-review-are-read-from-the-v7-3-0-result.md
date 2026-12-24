@@ -35,7 +35,7 @@ Built on 2026-12-24 in the worktree of branch `w46-marshal`, on `dab3ff93`, in t
 **Failed reviews the gate still permits.** Each was run after a `## Review` with `- Verdict: PASS`, and the file was permitted:
 
 - a `FAIL` on a line that does not begin `Verdict:` in that spelling and place: `- verdict: FAIL`, `- VERDICT: FAIL`, `- **Verdict**: FAIL`, a quoted, numbered or indented one, a table cell, a level-3 heading, and prose such as `- Failed: two confirmed defects are open` (T1 `:459`, `:521`);
-- a `- Verdict: FAIL` under a level-2 heading without the whole word, `## Reviews` and `## Rereview` among them (T1 `:623`), and, after such a heading, under `### Re-review` or a `Re-review` underlined with dashes (a probe in the lane's scratch folder).
+- a `- Verdict: FAIL` under a level-2 heading without the whole word, `## Reviews` and `## Rereview` among them (T1 `:623`), and, after such a heading, under `### Re-review` or a `Re-review` underlined with dashes (`probe_open.py` in the lane's scratch folder).
 
 The gate is called where a dispatch lands without a session (`marshal/cli/dispatch.py:3674`) and in the drain plan (`marshal/cli/drain_plan.py:408`). The supervisor's own landing after a build does not call it.
 
@@ -68,9 +68,23 @@ T1 is `tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py`, T2 `tests/unit
 | a failed log is not cleared from a review section | `marshal/core/dispatch_harness_done.py:586` | T1 `:734`, `:740`, `:747`, `:757` | now: passed |
 | a plan's block is read by its `## Auto Run Result` | `marshal/dispatch_supervisor/__main__.py:933` | T1 `:312` | base and now: passed |
 | the reason's forms, and a stop marshal could not commit | `marshal/core/dispatch_harness_done.py:140`; `marshal/dispatch_supervisor/__main__.py:1027` | T1 `:283`, `:290`, `:297`, `:195` | base: 7 of 7 forms and 4 of 5 nulls failed; now: passed |
-| the tests that hold a plan's reading pass unchanged | `git diff --stat dab3ff93 --` over `test_dispatch_supervisor_blocked_halt.py`, `test_dispatch_land_only_spec_gate_89_1.py`, `test_dispatch_harness_done.py`, `test_ticket_dispatch_readers.py` and `test_dispatch_supervisor_main_loop.py`, all in `tests/unit/` | the five modules, in marshal's suite below | the diff is empty; passed |
+| the tests that hold a plan's reading pass unchanged | `git diff --stat dab3ff93 --` over `test_dispatch_supervisor_blocked_halt.py`, `test_dispatch_land_only_spec_gate_89_1.py`, `test_dispatch_harness_done.py`, `test_ticket_dispatch_readers.py` and `test_dispatch_supervisor_main_loop.py`, all in `tests/unit/` | the five modules, in marshal's two suites below | the diff is empty; passed |
 | a build is told what the gate reads | `_bmad/custom/bmad-agent-dev.toml:45` | `tests/unit/test_build_session_rules_render.py:129`, which renders the build session and gives the gate the two lines it is told to write | with this source and the settings text of `03613a99`: exit 1, 1 failed, 15 passed; now: exit 0, 16 passed |
 | the store's own files | the gates of `dab3ff93`, `03613a99` and this source, with git's blame for the 192 files that have a review section and one commit for every line of the others | `corpus.py` in the lane's scratch folder | the five plans named above changed, from permitted to refused |
 | one change at a time | 53 copies of the source with one change each, the mutant of the first review among them | `mut.py` in the lane's scratch folder, T1, T2 and T3 with the `-k` above | each copy failed a test; the unchanged copy: 224 passed |
+
+The checks, on `7f137c94` but for the first, each read from its exit code:
+
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, a first run on `df257c50`, whose source is the same: exit 1, 1 failed, 14273 passed, 17 skipped. `tests/unit/test_mcp_story_103.py::test_probe_server_maps_an_unexpected_exception_to_bad_reply_and_still_stops` failed with `invalid literal for int() with base 10: ''`. It waits for a file its child process writes to exist, not to be written, and the machine was under load. This Story changes neither that test nor its module.
+- `pixi run --frozen -e pyforge-guild detectors-ci`: exit 1, on `docs-currency` alone, for nine pages. Six name a file this Story changed among their sources: `docs/how-to/detect-concurrent-agent-activity.md`, `docs/how-to/manage-worktrees-with-bmad.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md`, `docs/how-to/work-from-a-fresh-clone.md`, `docs/reference/judgement-vocabulary.md` and `docs/reference/story-spec-flag-block.md`. `docs/reference/roadmap.md` is generated from the ticket tree. `docs/how-to/presentation-deck.md` and `docs/explanation/the-tier-model-and-data-flow.md` name `docs/foundry/capability-id-map.yaml`, which `dab3ff93` changed. All nine are left to the lead.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, the second run: exit 0, 14274 passed, 17 skipped, then 27 passed, 4 skipped.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`: exit 0, 728 passed.
+- `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q`: exit 0, 69 passed.
+- `pixi run --frozen -e pyforge-guild lint-types`: exit 0.
+- `pixi run --frozen -e pyforge-guild bmad-override-check`: exit 0, 8 overrides, 37 disposition rows.
+
+Also changed, beyond the `verify` line. A plan with `## Auto Run Result` and this run's baseline completes as `blocked` with the finalize switch on (T1 `:161`), where at `dab3ff93` it completed as stopped from outside. `blocked_reason` is read in the forms of T1 `:283` in a plan too, since the reader takes the text alone. `MRS-DISP-063` for a failed review now tells the operator to record a passing one.
+
+Not run: a live dispatch, which the epic's Boundaries exclude, the full `pr-preflight`, `spec_surface_check.py` and the roadmap's regeneration, which are the lead's. Not tested: the plans and result files of other worktrees under the new rules. A level-2 heading underlined with dashes, which the gate does not read as a heading, was probed and has no test in the suite.
 
 ## Review
