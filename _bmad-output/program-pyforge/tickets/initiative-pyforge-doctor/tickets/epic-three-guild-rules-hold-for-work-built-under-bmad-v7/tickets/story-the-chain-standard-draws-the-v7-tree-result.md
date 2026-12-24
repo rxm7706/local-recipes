@@ -1,7 +1,7 @@
 ---
 title: "the chain standard draws the v7 tree"
 ticket: 3
-status: in-progress
+status: in-review
 deferred:
   - summary: "The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station"
     evidence: >-
@@ -69,11 +69,12 @@ deferred:
       is not by itself proof that a success clause is met. The assignments of a row's `marker` in
       `scripts/bmad_v7_fold.py` (lines 373, 1204, 1254 and 1676) and `scripts/bmad_v7_fold_guild.py` (line 186) each
       take it from a Spec's text or a ticket line; `appended_row` writes `(ready <today>)` when the line holds none.
-      `--repair` writes a station row's marker back from its archived v6 Spec: run on a scratch copy of the map and
-      those Specs, it turned MARSHL-CAP-47's `(retired 2026-12-23: ...)` back into `(shipped 2026-09-16)`. `grep -rn
-      capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints nothing. The rule left unmet is at
-      `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and sections 2, 3 (step 7) and 4 of the chain
-      standard. Whether a tool moves the marker or the status is derived from Stories is the operator's to rule.
+      `--repair` writes a station row's marker back from its archived v6 Spec: that step (`repair_markers`, called
+      alone) run on a scratch copy of the map and those Specs turned MARSHL-CAP-47's `(retired 2026-12-23: ...)` back
+      into `(shipped 2026-09-16)`. `grep -rn capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints
+      nothing. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and
+      sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived
+      from Stories is the operator's to rule.
     location: scripts/bmad_v7_fold.py:1652
     severity: medium
   - summary: "Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers"
@@ -89,11 +90,11 @@ deferred:
     severity: low
   - summary: "Names and identifiers the tree writes do not meet sections 5 and 6 of the chain standard: deferred-work ids, station finding ids, open questions, one detector task and marshal's commit subjects"
     evidence: >-
-      Measured on 2026-12-24. Deferred work: of 2,995 `DW-` headings in the ledgers none has the form
-      `DW-<STATION>-<n>`; 1,236 open with the station in lower case (as `DW-doctor-89-3`, which
-      `scripts/deferred_work_intake.py` minted), 4 are upper case with more parts and 1,755 do not open with a station
-      name. Finding ids: section 6 gives `<STATION>-<n>` such as `MARSHAL-033`; marshal's source holds 348 distinct
-      `MRS-` ids (among them `MRS-STATUS-019`,
+      Measured on 2026-12-24. Deferred work: of the 2,995 `DW-` headings the ledgers held before this Story's six
+      further rows, none had the form `DW-<STATION>-<n>`; 1,236 open with the station in lower case (as
+      `DW-doctor-89-3`, which `scripts/deferred_work_intake.py` minted), 4 are upper case with more parts and 1,755 do
+      not open with a station name. Finding ids: section 6 gives `<STATION>-<n>` such as `MARSHAL-033`; marshal's
+      source holds 348 distinct `MRS-` ids (among them `MRS-STATUS-019`,
       `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:67`) and no `MARSHAL-<n>` one.
       Open questions: section 6 gives `OQ-n`, closed in frontmatter; the initiative tickets of doctor, herald,
       marshal, steward and warden hold `Open question:` lines in their bodies, and `grep -cE 'OQ-[0-9]+'` reads 0 on
@@ -160,17 +161,25 @@ path, a script or a `bmad-`, `bmod-` or `skf-` skill that does not resolve in th
 1 drawing that matches nothing. Five names stay on the page as history; `_HISTORY` in the module lists them with their
 sections. Steward's trigger map declares the module in `ROOT_HANDOFF_INPUTS`.
 
-Cases the test does not check, read from its code: a name written outside a code span or a fenced block; a pixi task, an
-environment or a Python identifier; and a bare file name that resolves in a folder other than the one the sentence means.
+After the review the test also reports a name that ends in `.cfg` or `.txt`, an absolute file name, a file name
+under one of the skipped prefixes (`rxm7706/`, `fold/`), and a name with a `:12` or `::name` tail that resolves to
+nothing.
 
-Four places still name guild Story 4.15: lines 7 and 256 of `CHAIN-STANDARD.md`, line 1 of the test module, and line
-1922 of steward's `test_station_tests_trigger_map.py` (`grep -rn "4\.15"` over those three files).
+Cases the test does not check. Tried on the page with `probe.py` in this lane's scratch folder, and passing:
+`spec-<key>.md` and `<anything>.md`, because a `<...>` placeholder is read as any text; a made-up file under
+`implementation-artifacts/`, which passes because git ignores that folder; a script path written outside a code span; a
+suffix the test does not list (`nope.ini`); a pixi task (`no-such-check`); and a Python name
+(`nope_module.nope_name`). Read from its code and not tried: an environment name, and a bare file name that resolves in a
+folder other than the one the sentence means.
+
+The four places that named guild Story 4.15 now name doctor Story 89.3: `grep -rn "4\.15"` over the page, the test
+module and steward's trigger map prints nothing.
 
 ## The deferred-work rows
 
 The build wrote one row into doctor's ledger by hand, under a date-numbered id. That row is removed. The four
 `deferred:` entries of this file were ingested with `python scripts/deferred_work_intake.py --fix --project doctor`,
-which printed `ingested 4` and these ids.
+which printed `ingested 4` and the first four ids below. After the review six more entries were added and the same command printed `ingested 6` and the other six.
 
 | Row | Ledger line | What it holds |
 | --- | --- | --- |
@@ -178,22 +187,114 @@ which printed `ingested 4` and these ids.
 | `DW-doctor-89-3-2` | 5078 | the v6 arrow form in three persona overrides and one how-to page |
 | `DW-doctor-89-3-3` | 5089 | three rules of the standard that the tree does not meet, each waiting for a ruling |
 | `DW-doctor-89-3-4` | 5100 | the Dreams README's pointers to the sprint ledger file |
+| `DW-doctor-89-3-5` | 5111 | no tool or step moves a capability's marker to `shipped`; `--repair` writes an archived marker back over a later one |
+| `DW-doctor-89-3-6` | 5122 | 57 capabilities with no marker, 186 markers with text outside the closed qualifiers |
+| `DW-doctor-89-3-7` | 5133 | deferred-work ids, finding ids, open questions, one detector task and marshal's commit subjects |
+| `DW-doctor-89-3-8` | 5144 | capability mints recorded as `decision`, success clauses with no exit code |
+| `DW-doctor-89-3-9` | 5155 | `archive-v6/` beside the rule that names one archive home |
+| `DW-doctor-89-3-10` | 5166 | the architect override names `bmad-spec` |
 
-None of the last three gaps is fixed here.
+The Story records these gaps and fixes none of them.
 
 ## Verification & AC Proof
 
-The commands in this table were run on branch `w46-guild` after the integration branch was merged in.
+The commands in this table were run on branch `w46-guild`; rows 1 to 4 were run again after the review, at `5b781d99`.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| A test fails on a path, skill or script the standard names that does not exist, and passes after | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py:115` | `pixi run --frozen -e pyforge-doctor python -m pytest <module> -q -p no:randomly`, with the page as at `d0845972` and then as on this branch | Base page: exit 1, `3 failed`; 26 names resolve to nothing, among them `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`. Branch page: exit 0, `3 passed` |
-| The drawing matches `_bmad-output/program-pyforge/` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:70` to `:98` | `test_the_drawn_planning_tree_is_the_tree_the_repository_holds`, at `test_live_sources_one_chain_standard.py:126` | Exit 0 on the branch page: each drawn line matches at least one path, and the twelve kinds of file the test lists are drawn |
+| A test fails on a path, skill or script the standard names that does not exist, and passes after | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py:122` | `pixi run --frozen -e pyforge-doctor python -m pytest <module> -q -p no:randomly`, with the page as at `d0845972` and then as on this branch | Base page: exit 1, `3 failed`; 26 names resolve to nothing, among them `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`. Branch page: exit 0, `3 passed`. After the review the module holds 10 tests and prints `10 passed`; the three page tests still fail on the `d0845972` page, with 26 names resolving to nothing (`probe.py`, `basecount.py`) |
+| The drawing matches `_bmad-output/program-pyforge/` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:70` to `:98` | `test_the_drawn_planning_tree_is_the_tree_the_repository_holds`, at `test_live_sources_one_chain_standard.py:141` | Exit 0 on the branch page: each drawn line matches at least one path, and the twelve kinds of file the test lists are drawn |
 | The page names no `bmad-spec`, `scripts/bmad-switch` or `_bmad/custom/bmad-prd.toml` | the same page | `grep -c -E "bmad-spec\|bmad-switch\|bmad-prd"` on the page | `0`, exit 1 (the base page: `6`) |
-| The deferred-work row for the topic-word families exists | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5067` | `grep -n "^### DW-doctor-89-3:"` on the ledger; `pixi run --frozen -e pyforge-guild deferred-work-check` | Line 5067; `deferred-work-check` exit 0, `every Tier-3 deferral has a tracked twin` |
-| `detectors-ci` shows no new finding for the page | the same page | `pixi run --frozen -e pyforge-guild detectors-ci`; `python -m pyforge.doctor.sources docs-currency --json` | At `5168ab74`: no `docs-currency` finding has the standard as its page, and the `detectors-ci` output does not name `CHAIN-STANDARD`. `detectors-ci` exits 1 for other findings (Checks). The standard is a stale source of four pages, listed under Checks, so this ask is met for the page and not for the pages that cite it |
+| The deferred-work row for the topic-word families exists | `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:5067` | `grep -n "^### DW-doctor-89-3:"` on the ledger; `pixi run --frozen -e pyforge-guild deferred-work-check` | Line 5067; `deferred-work-check` exit 0, `every Tier-3 deferral has a tracked twin`, both again at `5b781d99` |
+| `detectors-ci` shows no new finding for the page | the same page | `pixi run --frozen -e pyforge-guild detectors-ci`; `python -m pyforge.doctor.sources docs-currency --json` | At `5168ab74`: no `docs-currency` finding has the standard as its page, and the `detectors-ci` output does not name `CHAIN-STANDARD`. `detectors-ci` exits 1 for other findings (Checks). The standard is a stale source of four pages, listed under Checks, so this ask is met for the page and not for the pages that cite it. After the review `detectors-ci` was run once more: its output does not name `CHAIN-STANDARD`, and the four pages still name the standard as a stale source |
+
+## The round after the review
+
+The review of `f5522862` failed the Story on two major findings and listed four minor ones. It found the `verify` line
+met and the page still saying things about the tree that were not so.
+
+### What was measured
+
+| Figure | Value | Command, in this lane's scratch folder unless named |
+| --- | --- | --- |
+| Capability lines on the nine initiative tickets | 1,000; 18 carry a dated marker, each `retired`; 25 more carry an undated `(retired` note | `markers.py`, `grep` |
+| Requirement lines on those tickets | 685; 4 carry a `retired` note (MARSHL-REQ-54, 55 and 57, SCRIBE-REQ-19) | `markers.py` |
+| Markers in the id map | 789 shipped, 79 ready, 75 retired, 57 empty | `markers.py` |
+| Newest `shipped` date in the map | 2026-12-03 | `grep` over the map |
+| Marker moves from ready to shipped in the 13 commits that changed the map | none | `history.py` |
+| Entries, Story files, plans, result files | 2,387, 75, 2,355, 11 | `count2.py` |
+| Entries with a plan and no Story file | 2,311 | `count2.py` |
+| Epics with a retrospective | 35 of 677 | a shell loop over the epic folders |
+
+Some of what the lane was given did not hold as stated. Four requirement lines do carry a marker, all `retired`, and
+none of the 18 marked capability lines reads `shipped`. The review counted 74 Story files and 2,326 plans with no Story
+file of the same name; `tickets.py` joins files to entries by frontmatter, which gives 75 and 2,311 (one Story file's
+slug ends in `-result`). Of the seven capabilities offered as built and still `ready`, MARSHL-CAP-313 has a second
+covering entry (marshal 142.3) with no plan, so the row does not use it. `scripts/bmad_v7_fold.py` does write
+`shipped`, by copying a Spec's or a ticket line's marker; the row says that the marker each path writes comes from that
+text and not from a built Story.
+
+### What changed on the page
+
+The findings, in the review's order.
+
+1. The marker is in the `marker` field of the id map (sections 2, 3 and 4), with the row `DW-doctor-89-3-5`. The rule
+   that a capability carries one marker, `ready` until met and `shipped` once met, stands.
+2. A Story is its entry in `tickets.toml` and an entry need not have a Story file (sections 0, 1, 2, 3 and 5).
+3. The `superseded` sentence now cites ruling (af) for marshal's reading and ruling (bm) for the conversion.
+4. The architect override is recorded as `DW-doctor-89-3-10`; section 12 points at it.
+5. The test sees more shapes (above).
+6. The withdrawn id is replaced in the four places.
+
+Found by reading the rest of the page, and corrected or recorded: a retrospective was drawn in every epic; brainstorm
+sessions sit outside the initiative folders; section 7 called the whole CI `detectors` check advisory, though later steps
+of that job block; section 4 said each Spec file's frontmatter held a status word, and five archived Specs hold none;
+the open-question row (section 6) and the finding-id row (section 6) now say what the tree holds; section 2 says how
+recent capabilities were recorded; section 11 points at `archive-v6/`. Rows `DW-doctor-89-3-6` to `-9` record the other
+rules found unmet.
+
+### How the page was read
+
+Sections 0 to 12 were read in full. Sections 8, 9 and 10 are unchanged in this round (`sections.py` compares a hash of
+each section with `f5522862`). Sections 8 and 10 are records of the September folds and were left as written; section 10
+still names the v6 forms of that wave (`## Capabilities` headings, `specs/spec-*.md` slugs, seeding a feed from the
+twin). Statements were checked against the ticket tree, the id map, the capabilities companions, the initiative folders,
+the ledgers and memlogs, `_bmad/custom/`, the roster, `tickets.py`, `bmad_v7_fold.py`, the detector list and
+`.github/workflows/detectors.yml`.
+
+Not checked: the figures the page dates to an earlier amendment; how the detectors of section 12 behave, beyond their
+finding codes being present in Doctor's sources; the section 0 definitions of Path B and the two lanes against the
+platform code; and whether the tree meets the Constraint-to-AD rule, the qualified citation rule across Specs and the
+fold-PR checklist of section 7.
 
 ## Checks
+
+### After the review
+
+Run at `5b781d99`, or on the working tree that was then committed as it, unless the row says otherwise. The red rows are
+first.
+
+| Check | Exit | What it printed |
+| --- | --- | --- |
+| the module with the seven planted names, before the test was changed | 1 | `7 failed, 3 passed` |
+| `detectors-ci`, on `5b781d99` with this file and the ledger being edited | 1 | 59 detectors selected; findings from `spec-surface` (five `drift` lines: one for mason, four for warden), `docs-currency` and `ticket-trace` (the steward line below); `platform-policy-suite` measured nothing; `grep -c CHAIN-STANDARD` on the output prints 0 |
+| `python -m pyforge.doctor.sources docs-currency --json` | 2 | 39 findings; the pages that name this Story's sources are listed below |
+| `python -m pyforge.doctor.sources ticket-trace` | 2 | one `fail`, `ticket-trace-plan-missing-id` for steward, `first 173.1 STEWRD-CAP-15` |
+| `python -m pyforge.doctor.sources bmad-drift` | 0 | three `warn` lines on drifted counts |
+| `python -m pyforge.doctor.sources chain-completeness` | 0 | `every capability line is covered and entries and plans agree` |
+| `test_live_sources_one_chain_standard.py` | 0 | `10 passed` |
+| `pyforge-doctor-test` | 0 | `3517 passed` |
+| steward `test_station_tests_trigger_map.py` and `test_guild_covers_name_enforcing_work.py` | 0 | `79 passed` |
+| `deferred-work-check` | 0 | `every Tier-3 deferral has a tracked twin` |
+| `lint-types` | 0 | the ruff, ruff-format and mypy lines read `ok`; `[target-version] ok`; `[precommit-config] ok` |
+
+`docs-currency` pages that name a source this Story changed, or derive from one:
+
+- `docs/how-to/one-chain-station-ops.md`, `docs/how-to/run-and-understand-detectors.md`, `docs/explanation/one-chain-lock-and-mop.md` and `docs/explanation/the-tier-model-and-data-flow.md` name the standard among their stale sources.
+- `docs/reference/roadmap.md` is stale against its generator. The page counts 88 open deferred-work entries for doctor, and `scripts/docs_roadmap.py --emit` into the scratch folder
+  counts 98.
+
+Not run in this round: `pyforge-doctor-live-test`, `spec_surface_check.py`, the roadmap regeneration and the full `pr-preflight`.
 
 ### After the re-home
 
