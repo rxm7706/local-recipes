@@ -23,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -512,13 +513,15 @@ def _bmad_config_keys(repo: Path) -> set[str]:
 
 
 def _pixi_task_declared(repo: Path, task: str) -> bool:
-    """True when pixi.toml declares ``[*.tasks.<task>]`` (install-task runnable)."""
-    path = repo / "pixi.toml"
+    """True when pixi.toml declares ``task`` in ``[tasks]`` or in any feature's task table (install-task runnable)."""
     try:
-        text = path.read_text(encoding="utf-8")
-    except OSError:
+        document = tomllib.loads((repo / "pixi.toml").read_text(encoding="utf-8"))
+    except OSError, UnicodeDecodeError, tomllib.TOMLDecodeError:
         return False
-    return f"[feature.bmad-ui.tasks.{task}]" in text
+    features = document.get("feature")
+    holders = [document, *(features.values() if isinstance(features, dict) else ())]
+    tables = [holder.get("tasks") for holder in holders if isinstance(holder, dict)]
+    return any(isinstance(table, dict) and task in table for table in tables)
 
 
 def _plugin_path_documented(repo: Path) -> bool:
@@ -725,7 +728,7 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
             return StageProbe(
                 value="missing",
                 ok=True,
-                detail="VS Code extension / web: pixi install task not declared",
+                detail=f"VS Code extension / web: pixi.toml declares no task {task}",
             )
         # Story 46.9 (AD-9): a registered module_code reads the states
         # `--list-modules` reports, instead of re-deriving an imprecise

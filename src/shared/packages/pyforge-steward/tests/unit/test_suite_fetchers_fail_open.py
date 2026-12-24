@@ -218,8 +218,29 @@ def test_skills_census_and_config_keys_fail_open(tmp_path: Path) -> None:
     assert _skills_census(tmp_path) == {"bmad-spec"}
 
 
-def test_pixi_task_declared_reads_the_bmad_ui_task_table(tmp_path: Path) -> None:
+def test_pixi_task_declared_reads_every_task_table(tmp_path: Path) -> None:
+    """A task counts whichever table of `pixi.toml` declares it, no one feature (steward Story 173.2: the only feature
+    this read, `bmad-ui`, left the workspace)."""
     assert _pixi_task_declared(tmp_path, "labs-install") is False
-    (tmp_path / "pixi.toml").write_text("[feature.bmad-ui.tasks.labs-install]\ncmd = 'x'\n", encoding="utf-8")
-    assert _pixi_task_declared(tmp_path, "labs-install") is True
-    assert _pixi_task_declared(tmp_path, "other") is False
+    for declared in (
+        "[feature.any-feature.tasks.labs-install]\ncmd = 'x'\n",
+        "[feature.any-feature.tasks]\nlabs-install = 'x'\n",
+        "[tasks]\nlabs-install = 'x'\n",
+    ):
+        (tmp_path / "pixi.toml").write_text(declared, encoding="utf-8")
+        assert _pixi_task_declared(tmp_path, "labs-install") is True, declared
+        assert _pixi_task_declared(tmp_path, "other") is False, declared
+
+
+def test_pixi_task_declared_fails_open(tmp_path: Path) -> None:
+    for unreadable in (
+        "[feature.any",
+        "feature = 1\n",
+        "tasks = 1\n",
+        "[feature]\nx = 1\n",
+        "[feature.x]\ntasks = 1\n",
+    ):
+        (tmp_path / "pixi.toml").write_text(unreadable, encoding="utf-8")
+        assert _pixi_task_declared(tmp_path, "labs-install") is False, unreadable
+    (tmp_path / "pixi.toml").write_bytes(b"[tasks]\nlabs-install = '\xe9'\n")
+    assert _pixi_task_declared(tmp_path, "labs-install") is False

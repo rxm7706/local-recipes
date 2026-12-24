@@ -117,11 +117,12 @@ def test_dashboard_docs_surface_alone_is_not_wired(tmp_path: Path):
     probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
     assert probe.value != "wired"
     assert probe.value == "missing"
+    assert probe.detail == "VS Code extension / web: pixi.toml declares no task bmad-dashboard-install"
 
 
 def test_dashboard_pixi_task_is_runnable(tmp_path: Path):
     (tmp_path / "pixi.toml").write_text(
-        '[feature.bmad-ui.tasks.bmad-dashboard-install]\ncmd = "bmad-dashboard-install"\n',
+        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "bmad-dashboard-install"\n',
         encoding="utf-8",
     )
     probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
@@ -278,7 +279,7 @@ def test_report_names_each_of_the_six_by_class(tmp_path: Path):
     playbook.parent.mkdir(parents=True)
     playbook.write_text("npx skills add bmad-labs/skills\n", encoding="utf-8")
     (tmp_path / "pixi.toml").write_text(
-        '[feature.bmad-ui.tasks.bmad-dashboard-install]\ncmd = "x"\n[feature.bmad-ui.tasks.mybmad]\ncmd = "y"\n',
+        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "x"\n[feature.any-feature.tasks.mybmad]\ncmd = "y"\n',
         encoding="utf-8",
     )
 
