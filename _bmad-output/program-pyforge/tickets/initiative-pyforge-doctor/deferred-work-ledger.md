@@ -5206,3 +5206,13 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-doctor-89-2-1: 110 runtime capabilities have no flag in the flag inventory
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-a-story-built-under-bmad-v7-is-in-the-flag-gate-s-scope-result.md`
+  summary: 110 runtime capabilities have no flag in the flag inventory
+  evidence: 2026-12-24. `pixi run -e pyforge-guild flag-inventory` writes the eight reports under `docs/governance/flag-inventory/`, and `grep -ho "Runtime CAPs with no flag: [0-9]*" docs/governance/flag-inventory/pyforge-*.md | awk '{s+=$NF} END {print s}'` adds their counts up to 110: atlas 5, doctor 3, herald 13, marshal 50, mason 5, scribe 13, steward 19, warden 2. The reports before this Story, read at `812dd9ca`, added up to 102. The inventory is a report and the flag gate does not red on it, so a capability can stay on this list with no finding. The row of such a capability names no flag key of the tree and no exempt retrofit story, and does not say whether the capability needs one. Fix: each station's Smith reads its own list and gives a capability a flag, or a retrofit story with a value of the roster's `flag_retrofit_cover_exemptions`.
+  location: docs/governance/flag-inventory/pyforge-marshal.md:6
+  origin: doctor Story 89.2, written by hand
+  severity: low
+  status: open
