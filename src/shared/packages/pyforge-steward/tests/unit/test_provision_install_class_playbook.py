@@ -1,13 +1,14 @@
 """Story 31.1 — class-keyed playbook is the operator path (CAP-27).
 
-Locks six contracts: `steward provision --help` names the playbook;
+Locks seven contracts: `steward provision --help` names the playbook;
 the playbook's rows list pixi, cited native wire, and steward surface;
 native-wire fragments are citations of install-matrix.md, never invented;
 the help names no module the module set does not hold; each steward command
 of the register, the playbook and the matrix is one steward takes, and each
 installer command of theirs is for another project and names each module it lays
-with a ref; and the two hazards that delete a reader's work stand on each page
-that names their tool (Story 173.3).
+with a ref; the two hazards that delete a reader's work stand on each page that
+names their tool; and the module tables of `_bmad/custom/config.toml` name the
+command and the skills of their module-set row (Story 173.3).
 """
 
 from __future__ import annotations
@@ -297,3 +298,25 @@ def test_the_row_of_a_tool_that_deletes_work_says_so(page: str, piece: str):
     assert len(rows) == 1, rows
     missing = [word for word in _DELETES[piece] if word not in rows[0]]
     assert not missing, f"{page}: the {piece} row no longer says {missing}"
+
+
+#: Each table of `_bmad/custom/config.toml` that says how its module arrived, with its module-set row and the command
+#: that lays the row. Labs' skills come one at a time, by consent, so its command takes a skill.
+_PROVISIONED_TABLES = {
+    "utility-skills": ("utility", "steward provision --module utility"),
+    "tea": ("tea", "steward provision --module tea"),
+    "labs": ("labs", "steward provision --plugin labs --skill <name>"),
+}
+
+
+def test_the_config_tables_name_the_command_and_the_skills_of_their_row():
+    """No program reads `installer` or `skills` of these tables; a person does, so they are held to the module set."""
+    text = (_repo_root() / "_bmad/custom/config.toml").read_text(encoding="utf-8")
+    tables = {name: table for name, table in tomllib.loads(text)["modules"].items() if "installer" in table}
+    rows = _module_set()
+
+    assert {name: (table["installer"], table["skills"]) for name, table in tables.items()} == {
+        name: (command, rows[row]["skills"]) for name, (row, command) in _PROVISIONED_TABLES.items()
+    }
+    for table in tables.values():
+        build_parser().parse_args(shlex.split(table["installer"])[1:])

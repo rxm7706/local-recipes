@@ -18,7 +18,7 @@
 <!-- bmad-estate-digest: installed=2637bc5a0bb2 -->
 <!-- bmad-estate-digest: skills=aa44e3f4497f -->
 <!-- bmad-estate-digest: phases=1d21fa04d974 -->
-<!-- bmad-estate-digest: suite=e7f4d66889a1 -->
+<!-- bmad-estate-digest: suite=df2ce3e48dba -->
 <!-- bmad-estate-digest: pins=93c97b4b8e3a -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
@@ -320,7 +320,7 @@ None: every active member's register version, `pixi.toml` floor, local recipe an
 | `bmad-os-gh-triage` | utility-skills | marshal | marshal 31.6 |
 | `bmad-os-skill-to-bundle` | utility-skills | steward | 46.2 |
 | `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
-| `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner`, `bmad-bmb-setup` | bmad-builder | steward | 46.4, 164.1 |
+| `bmad-toolsmith`, `bmad-eval` | bmad-method (the module-set row `toolsmith`) | steward | 46.4, 164.1, 173.3 |
 | `mc-*` (15) | manticore | herald (studio only) | herald 18.1 |
 | `mcp-builder` | labs | atlas | atlas 24.1 |
 | `slides-generator` | labs | herald | herald 18.3 |

@@ -171,7 +171,7 @@ _HELP = {
     ),
     "suite": (
         "bmad-suite channel product — pipeline-truth (CAP-21) reports "
-        "upstream/recipe/channel/installed/wired for all 13 suite packages "
+        "upstream/recipe/channel/installed/wired for the {active} active suite packages "
         "with per-stage drift and fail-open probes; advance (CAP-22) chains "
         "autotick→build→test→publish→listing→reviewable PR (never auto-merged)"
     ),
@@ -334,6 +334,18 @@ def require_retrofit_flags(ns: argparse.Namespace) -> None:
         require(key, RETROFIT_DEFAULT, flags_path=tree)
 
 
+def _active_suite_count() -> int:
+    """How many members ``suite pipeline-truth`` reports, read from its roster, so no help text types the number."""
+    from .suite import ACTIVE_SUITE_PACKAGES
+
+    return len(ACTIVE_SUITE_PACKAGES)
+
+
+def _duty_help(name: str) -> str:
+    """The duty's line of ``_HELP``, the suite's with its number of members."""
+    return _HELP[name].format(active=_active_suite_count()) if name == "suite" else _HELP[name]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="steward",
@@ -342,7 +354,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"steward {__version__}")
     subs = parser.add_subparsers(dest="duty", metavar="{" + ",".join(DUTIES) + "}")
     for name in DUTIES:
-        duty_help = retrofit_help((name,), _HELP[name])
+        duty_help = retrofit_help((name,), _duty_help(name))
         duty_parser = subs.add_parser(name, help=duty_help, description=duty_help)
         if name == "keys":
             _add_keys_subparsers(duty_parser)
@@ -1844,7 +1856,7 @@ def _add_suite_subparsers(suite_parser: argparse.ArgumentParser) -> None:
         "pipeline-truth",
         help=(
             "CAP-21: report upstream (npm/GitHub), recipe, channel, installed, "
-            "and wired-or-not for all 13 bmad-suite packages — drift named "
+            f"and wired-or-not for the {_active_suite_count()} active suite packages — drift named "
             "per stage; every probe fail-open"
         ),
     )
