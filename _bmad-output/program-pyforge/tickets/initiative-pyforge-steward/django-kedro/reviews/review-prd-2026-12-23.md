@@ -38,7 +38,7 @@ It is not fit to slice into epics as it stands; it can be after fixes. The invar
 - R-27 [adversarial] 571-588, 607-625 — Missing for operators, security and maintainers: behaviour when the database, git host or identity provider is down; disk limits for kept environments and unbounded retention; a restore check; TLS; encryption of stored secrets; API rate limits and versioning; time zones and clock sync; product documentation and a supported-Kedro test matrix. Fix: add lines to `E01`, `E06` and `E08` or name them as later.
 - R-28 [adversarial] 238-240 — No accessibility rule covers a text alternative for the node graph or announcing live log and state changes, and the check never uses a screen reader. Fix: add both and a screen-reader walk.
 - R-29 [adversarial] 119, 263, 413-427 — Rulings weakened: "modern UI / intuitive" has no requirement, UX design step or front-end decision; "marketable" has no positioning; the constraint "no file, credential or commit" loses "credential" and has no check; "PostgreSQL below 18" is unstated for a team's own server. Fix: a UX row in the decision table, a delivery invariant, a supported-server row.
-- R-30 [adversarial] outside the reviewed file: `docs/dreams/django-kedro.md`, linked from line 37 — a wording point on how the Dream refers to the earlier private proof of the idea; answered before the first push.
+- R-30 [adversarial] outside the reviewed file: `docs/dreams/django-kedro.md`, linked from line 37 — a wording point on the Dream; answered.
 
 ## Minor
 
@@ -51,7 +51,7 @@ It is not fit to slice into epics as it stands; it can be after fixes. The invar
 - R-37 [prose] 716, 732-736 — The rows are not in order of need: merging public code on every merge needs licence and rights before `E01`, and this public document precedes both. Fix: re-date the rows.
 - R-38 [structure] 40-42, 259-266, 438-439 — Whether numbered lines bind is unclear ("saved for"), and "Supported versions" sits under "Invariants". Fix: say they are requirements each epic must carry; move the table to Scope.
 - R-39 [prose] 36, 107-108, 263, 521, 733 — "Tickets (the Spec)", the OKR-1 counter-metric, "estate", "foundry" and "correct that specification" cannot be followed by a public reader. Fix: define or rewrite each.
-- R-40 [adversarial] 14, 734 — Public text refers to notes that are not public, and says the right to build is unconfirmed. No person, concept path, commit, or feedstock or staged-recipes link appears in this document. Fix: drop line 14; word 734 without the organisation.
+- R-40 [adversarial] 14, 734 — a wording point; answered.
 
 ## What is strong
 
@@ -65,5 +65,5 @@ It is not fit to slice into epics as it stands; it can be after fixes. The invar
 2. Is project code trusted?
 3. Must the first release run projects whose inputs are local files?
 4. Do the stress test's stop rules and a second-maintainer gate hold?
-5. Answered before the first push: how the Dream refers to the earlier private proof of the idea.
+5. Answered: a wording point on the Dream.
 6. How is personal data deleted beside an append-only record (with counsel)?

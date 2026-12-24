@@ -1294,7 +1294,23 @@ what section 12.3 cannot: that default filters leave rows, and that every parame
 ```python
 import contextvars
 import json
-from vizro.managers import model_manager
+def first_values(app, page):
+    """The value each control of the page has when the page is first drawn."""
+    found = {}
+    def walk(node):
+        if isinstance(node, (list, tuple)):
+            for item in node:
+                walk(item)
+            return
+        fields = (getattr(node, "to_plotly_json", lambda: None)() or {}).get("props")
+        if not fields:
+            return
+        if isinstance(fields.get("id"), str) and "value" in fields:
+            found[fields["id"]] = fields["value"]
+        walk(fields.get("children"))
+    with app.dash.server.test_request_context("/"):
+        walk(page.build())
+    return found
 
 def open_page(app, page):
     """Post the page-load callback for one page and return its outputs, or None when the page has none."""
@@ -1306,7 +1322,7 @@ def open_page(app, page):
                  if f"{name}_finished" in c["output"] and not c["clientside_function"]), None)
     if call is None:
         return None
-    values = {i: getattr(model_manager[i], "value", None) for i in model_manager}
+    values = first_values(app, page)
     outputs = [ref.rsplit(".", 1) for ref in call["output"].strip(".").split("...")]
     body = json.dumps({
         "output": call["output"], "outputs": [{"id": i, "property": p} for i, p in outputs],
@@ -1324,6 +1340,10 @@ def open_page(app, page):
   (`className` `alert-error`, text "Updating figures failed."), and the figure's id is absent **[run]**. The session that
   moved this repository's atlas environments measured the same on pandas 3.0.6.
 - A parameter on an argument that does not exist gave an answer with only the notification **[run]**; the build had accepted it.
+- The helper sends each control's value as the page first draws it (`first_values`), which is what the browser sends
+  **[run]**. The session that moved this repository's atlas environments reported that a request with no value for
+  a range filter fails a healthy page (`TypeError: 'NoneType' object is not iterable`); a plain numeric filter did
+  not show it here.
 - It relies on private ids (`__on_page_load_action_<page id>`), so pin the version. A page whose `actions` you set yourself has no
   such call, and neither has a page with no figure and no dynamic filter (`vizro/models/_page.py` attaches the action
   only when it has targets): the helper returns `None` for both **[run]**.

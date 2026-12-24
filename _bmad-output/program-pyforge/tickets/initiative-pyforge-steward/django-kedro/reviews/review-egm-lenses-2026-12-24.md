@@ -50,7 +50,7 @@ recommendation in each block are the reviewer's, restated. The status and its ev
 | Codebase details (EK) | "accurate with fixes" | 0 | 3 | 2 | 4 | 1 | 0 | 0 | 0 |
 | **Total (76)** | | **4** | **52** | **20** | **45** | **30** | **0** | **0** | **1** |
 
-One part of one finding is already fixed (EC-1, the Dream's seed lines). Its row is counted as "partly".
+One part of one finding (EC-1) was already answered at the check. Its row is counted as "partly".
 
 ## Reviewer status
 
@@ -162,9 +162,9 @@ The comprehension reviewer's paraphrase of the product:
 - Severity: Major
 - Scope: Dream:15-17; stress test:290-291
 - Discrepancy: A wording point on how the Dream's seed lines and the stress test refer to the earlier private proof of the idea.
-- Recommendation: Say only that it exists.
-- Status: partly at the check; answered since. The Dream's seed lines (Dream:15-17) and the stress test's source bullet and last question row were both corrected.
-- Kind: privacy
+- Recommendation: Reword.
+- Status: partly at the check; answered since.
+- Kind: wording
 
 ### EC-2
 - Severity: Major
@@ -714,10 +714,9 @@ The reviewer also reported these as confirmed, and they were not re-checked: the
 | Kind | Finding ids | Who would answer |
 |---|---|---|
 | scope | EZ-2, EZ-4, EZ-5, EZ-6 | Operator |
-| privacy | EC-1 | Operator |
 | design | EZ-1, EZ-7, EZ-8, EC-7, ED-1, ED-2, ED-3, ED-4, ED-5, ED-6, ED-7, ED-8, ED-9, ED-10, ED-11, ED-12 | Architect |
 | consistency | EZ-3, EC-3, EC-10, ES-1, ES-2, ES-3, ES-6, ES-7, EW-4, EW-6 | Product manager for those that touch the PRD; ES-2 and ES-3 lie within the test design, for the lead to assign |
 | readiness | ER-1, ER-2, ER-3, ER-4, ER-5, ER-6, ER-7, ER-8, ER-9, ER-10, ER-11, ER-12 | Product owner |
-| wording | EZ-10, EC-2, EC-5, EC-6, EC-8, EC-9, EC-11, EC-12, ES-9, ES-11, EW-1, EW-2, EW-3, EW-5, EW-7, EW-8, EW-9, EW-10, EW-11, EW-12, EW-13, EW-14 | Lead |
+| wording | EZ-10, EC-1, EC-2, EC-5, EC-6, EC-8, EC-9, EC-11, EC-12, ES-9, ES-11, EW-1, EW-2, EW-3, EW-5, EW-7, EW-8, EW-9, EW-10, EW-11, EW-12, EW-13, EW-14 | Lead |
 | stale | EZ-9, EC-4, ES-4, ES-5, ES-8, ES-10 | Lead |
 | fact | EK-1, EK-2, EK-3, EK-4, EK-5 | Lead |

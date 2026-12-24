@@ -2230,8 +2230,8 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
   the facts band into them, then derives the Standard export set from the Marp sources: the infographic HTML and both
   pptx, each with its stamp.
 - Today the band holds the same five rows on every deck (`LEDGER_FACT_IDS`, `scripts/deck_export.py` lines 63 to 69):
-  the date of the tree, two tool versions, and the fleet's epics and stories. On the deck of a Spec unit it shows that
-  unit's rows, and on a station's deck it stays as it is.
+  the date of the tree, two tool versions, and the fleet's epics and stories. On the `django-kedro` deck it shows that
+  unit's rows. The band of every other deck stays as it is, that of `pyforge-unifying-strategy` among them.
 - A second `herald deck sync-all --slug django-kedro` reports the deck `unchanged`, and
   `python -m pyforge.herald.deck_versions` exits 0. Publishing the deck and the poster to claude.ai stays the operator's
   act (FR-16.4) and is no part of the Story. Story 76.4, which waits on the name.
