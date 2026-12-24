@@ -12112,9 +12112,9 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-result-file-with-no-risk-is-reviewed-in-full-and-its-defer-result.md`
   summary: A `## Follow-ups` section in a plan is not read.
-  evidence: A `## Follow-ups` section in a plan is not read. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4161` takes the heading from a `-result.md`, and a v7.3.0 build updates the `-plan.md` where the Story has one (`.agents/skills/bmad-agent-dev/references/finalize.md:6`). Severity: medium
-  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4161
-  origin: spec-deferred 2713440a9413 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  evidence: A `## Follow-ups` section in a plan is not read. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4202` takes the heading from a `-result.md`, and a v7.3.0 build updates the `-plan.md` where the Story has one (`.agents/skills/bmad-agent-dev/references/finalize.md:6`). Read there too, it would bring two findings on the live tree, both from one herald plan of 2026-11-25: one is `DW-herald-54-1-1`, which is resolved, and the other names no file, so the check would fail on it. Severity: medium
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4202
+  origin: spec-deferred ef876bb8ad57 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
   status: open
