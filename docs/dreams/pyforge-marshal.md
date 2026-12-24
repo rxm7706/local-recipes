@@ -16213,6 +16213,6 @@ The lead's design for the rebuild, under the operator's ruling of this date that
 - A file that carries `## Review Triage Log` reads as it did before the Story, and a later verdict line never clears a failing log.
 - The team's build settings file tells a build that runs a review to write the line.
 
-The same build found that marshal's verification binds to a `## Verification` section with a `**Commands:**` list, while a v7.3.0 build writes `## Verification & AC Proof` with a table, so a v7.3.0 build that ends `built` would be refused (the row DW-marshal-142-1-1). Marshal binds to the table's commands; Story 142.4 carries it.
+The same build found that marshal's verification binds to a `## Verification` section with a `**Commands:**` list, while a v7.3.0 build writes `## Verification & AC Proof` with a table, so a v7.3.0 build that ends `built` would be refused (the row DW-marshal-142-1). Marshal binds to the table's commands; Story 142.4 carries it.
 
 Owner `spec-pyforge-marshal` (Epic 142, Stories 142.1 and 142.4; MARSHL-CAP-314, MARSHL-REQ-267, MARSHL-REQ-270).

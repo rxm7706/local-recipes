@@ -2118,3 +2118,13 @@ The operator was asked on 2026-12-24 whether the instruction file should change,
 So item 2 names the result file beside the plan, and item 3 says `spin` is parked. Marshal's seed template for the same section says the same. Two comments in Scribe's instruction-surface test still say the Skills CLI installs for seven harnesses; it is given three ids while the module set names seven (STEWRD-CAP-213), and the comments say so.
 
 Owner `spec-pyforge-scribe` (Epic 49; SCRIBE-REQ-29; SCRIBE-CAP-27 stands as written).
+
+## 2026-12-24 — Scribe's own ticket names the neutral memory path
+
+Epic 46 moved team memory from `.claude/memory/` to `.agents/memory/` (SCRIBE-CAP-43), and its success clause says no live file names the old path outside the archive, a dated Dream entry, a memlog, a plan at done and a dated deck. The closure check of the epic on 2026-12-24 found the clause unmet in Scribe's own initiative ticket: SCRIBE-REQ-1, SCRIBE-REQ-2, SCRIBE-REQ-7 and SCRIBE-REQ-8, the invariants AD-2, AD-3 and AD-9 and two assumptions still named the old path, and AD-2 as written allowed Scribe no write under the path it writes to. The capabilities companion named it too. Story 46.5's plan had left the container ticket as a remainder for the product owner, and nothing had taken it up.
+
+The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
+
+So the nine lines of the ticket name `.agents/memory/`, with no other word changed, and the companion follows, except where SCRIBE-CAP-43's own block tells of the move. Two clauses of SCRIBE-CAP-40's companion said more than Story 46.2 built: a rule is filed under its type hub when no topic hub matches firmly, and the rule's original text is held by the private source note; both say so now.
+
+Owner `spec-pyforge-scribe` (Epic 46; SCRIBE-CAP-40 and SCRIBE-CAP-43 stand as written).
