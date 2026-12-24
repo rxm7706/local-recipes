@@ -121,10 +121,11 @@
     "conda-forge recipe build, which is not a runtime capability), planning-ledger-only (the",
     "story moves planning artifacts or ledgers and nothing else), detector-or-gate (a check",
     "that judges; a gated gate would report a silent green under fidelity-enforcement),",
-    "no-new-user-surface (operator ruling 2026-12-24: the story fixes, maintains or moves what",
-    "is already there, or changes a tool the repository runs on itself, and adds no command,",
-    "option, route, screen or setting that a user can reach at run time; a story that adds one",
-    "carries a `flag:` block). The block's shape and both spellings are written once in",
+    "no-new-user-surface (added by the operator's ruling of 2026-12-24; the name and the",
+    "meaning are the lead's: the story fixes, maintains or moves what is already there, or",
+    "changes a tool the repository runs on itself, and adds no command, option, route, screen",
+    "or setting that a user can reach at run time; a story that adds one carries a `flag:`",
+    "block). The block's shape and both spellings are written once in",
     "docs/reference/story-spec-flag-block.md."
   ],
   "flag_exemptions": [

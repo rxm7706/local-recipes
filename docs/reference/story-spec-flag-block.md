@@ -37,8 +37,9 @@ byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` 
   `flag-exempt:` value. Carrying both is a defect, and so is carrying neither.
 - **Under BMAD v7:** FTFLAG-CAP-1, reworded on 2026-12-24, also covers every v7 Story of `type: story`
   minted from 2026-12-24, whatever it changes: v7 writes no build type. A spike and a bug stay outside
-  it. The key goes in the story file, `story-<slug>.md`. A Story marked with `tickets.py mark` before it
-  has a story file is refused by name; `tickets.py pull` writes the file from the entry's own text.
+  it. The key goes in the story file, `story-<slug>.md`. A Story in scope with neither a story file nor
+  a build plan is refused by name, marked or not. So write the file with `tickets.py pull`, which copies
+  the entry's own text, and give it the key when the entry is minted.
 
 ### Pre-rule and post-rule
 
@@ -56,13 +57,15 @@ For v7 Stories the same file holds a second list, `v7_stories`: the ones in the 
 last commit on `main` before the first Story of 2026-12-24 (`v7_sha`), each written
 `<initiative>:<epic id>.<entry id>`. `scripts/flag_rule_baseline.py --stamp-v7` wrote it once from that
 commit's tree. A v7 Story of `type: story` that is not on the list is in scope. This list shrinks the same way.
+A Story of the list that `tickets.py move` gives a new reference needs a key.
 
-The gate judges one file for each story: the entry's build plan, else its story file, and any file of
-an epic's `tickets/` folder that joins no entry. A v7 Story in scope is judged from its story file, or
-from its build plan while it has none; with neither, the gate refuses it and names it. Where a result
-file stands beside the story file, the gate reads the status and the proof table from it. An entry
-from v6, a spike or a bug with no file is not yet a story to judge. The gate lists them through
-Doctor's store adapter, and a planning store it cannot read is exit `2`, never a pass over no story.
+The gate judges one file for each story, and any file of an epic's `tickets/` folder that joins no
+entry. For an entry from v6 the file is its build plan, else its story file. For a Story in scope that
+was minted under BMAD v7 it is the story file, else the build plan. A story file whose `type` is not
+`story`, `spike` or `bug` is refused, whatever key it holds. Where a result file stands beside the
+story file, the gate reads the status and the proof table from it. An entry from v6, a spike or a bug
+with no file is not yet a story to judge. The gate lists them through Doctor's store adapter, and a
+planning store it cannot read is exit `2`, never a pass over no story.
 
 ## Registering a flag
 
@@ -121,9 +124,9 @@ station only, and an earlier story is never rewritten to match.
 
 A story that adds nothing a flag could switch names why, with one value from the closed list in
 `docs/governance/guild-roster.json` (key `flag_exemptions`; its `$comment_flag_exemptions` says
-what each value means). Give a value when the story's change supports it, and a `flag:` block when the
-story adds something a user can reach at run time. The list is the roster's alone: this page does not copy it, so it cannot
-drift, and adding, renaming or removing a value is a governance act. To read it:
+what each value means). Give a value only when its meaning in the roster covers the story's change. A
+story that no value covers carries a `flag:` block. The list is the roster's alone: this page does not
+copy it, so it cannot drift, and adding, renaming or removing a value is a governance act. To read it:
 
 ```bash
 python -c "import json; print(*json.load(open('docs/governance/guild-roster.json'))['flag_exemptions'], sep='\n')"
