@@ -1,7 +1,7 @@
 ---
 sources:
   - docs/reference/bmad-v7-agent-card.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # BMAD v7 field guides

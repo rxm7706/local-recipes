@@ -2,7 +2,7 @@
 sources:
   - CLAUDE.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
-verified: 2026-12-17
+verified: 2026-12-24
 ---
 
 # How to Launch a Cost-Saving Interactive Session

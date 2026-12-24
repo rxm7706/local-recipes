@@ -11,7 +11,7 @@ sources:
   - scripts/pin_policy_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # How to refresh the estate

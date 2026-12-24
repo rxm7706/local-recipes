@@ -3,7 +3,7 @@ sources:
   - docs/foundry/upstream-todos.yaml
   - scripts/upstream_todos_check.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-upstream-to-dos-are-tracked-in-the-repo-and-only-plan.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # How to Track Upstream To-Dos

@@ -4,7 +4,7 @@ sources:
   - docs/governance/guild-roster.json
   - .agents/memory/hubs/orchestration.md
   - src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Agent brief template
@@ -18,7 +18,7 @@ restating it.
 
 Copy each quotation into the brief, in this order, and fill each field in angle brackets. Three clauses say when they
 apply (outward submission, deferral resolution lines, tests); leave one out of a brief it does not apply to, a read-only
-review's for one. A brief also names its task, its worktree and branch and the plan that specifies it; those differ per
+review's for one. A brief also names its task, its worktree and branch and the plan or ticket that specifies it; those differ per
 brief and are not clauses. `test_agent_brief_template.py` fails when a heading, a word a clause must say, a cited
 record or a link here goes missing, and when a link leaves `docs/`.
 
