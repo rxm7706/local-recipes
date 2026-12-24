@@ -474,7 +474,7 @@
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "ce6d758d949cf57a6514aea82e224d1a517685d3",
-   "docs/explanation/enterprise-deployment.md": "f353384a1eecd163734d855cbeb094d9c25b0b54",
+   "docs/explanation/enterprise-deployment.md": "23a7d84a773542966f04491280b5186b32edb420",
    "docs/explanation/herald-four-moments.md": "498fadda31d561e9d707ae53c594b9a287ffa651",
    "docs/explanation/mcp-server-architecture.md": "b3310a84e4f3514d0571a4ed48e36f0081b3e861",
    "docs/explanation/one-chain-lock-and-mop.md": "f11f6134ce843e0ed8c3422dac8209bf759d0d94",
@@ -515,7 +515,7 @@
    "docs/how-to/purge-preserved-refs.md": "660defef4b1fed00863a0f8a5c1db36699692aad",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "5339918f0b4c1cca93a36634c8aeec7d08b82603",
-   "docs/how-to/recipe-testing-and-builds.md": "75d68861839eb3714bc3f8aacace6cf3a6159ba8",
+   "docs/how-to/recipe-testing-and-builds.md": "ee391240ba6f30529c1f8df2bb7c72bb27f577f8",
    "docs/how-to/reconcile-spec-surface.md": "ad7d00283124986dd3be5a5e8497f63215df14a8",
    "docs/how-to/record-progress-claims-and-notices-with-herald.md": "ad9eab5bdd921ac95f740332452e4cb9a9f7ca66",
    "docs/how-to/refresh-the-estate.md": "0bb7f6cf06b7b17f579fbe4a1caf1fcabdd95b26",
@@ -739,7 +739,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py": "6faa4e74823115e48145b306d5a5845171354252",
    "src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py": "e3be73749d1b8c4bd7d0231374fae311bdaa3696",
    "src/shared/packages/pyforge-doctor/tests/unit/test_live_capability_ledger_case_list.py": "b67986f9a7da86965438d369094e529a718d5451",
-   "src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py": "d7793bce6c267ff72001c0dc1f47f6e2d026362b",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py": "6c3945fa18dee47e03f462f23e1ca96a5de0e737",
    "src/shared/packages/pyforge-doctor/tests/unit/test_live_cutover_ledger.py": "a19c16867de58aae8cfda8c6492027cad928eb4c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py": "cf352e78ad36861da4679553f1b1aae05ab138cc",
    "src/shared/packages/pyforge-doctor/tests/unit/test_live_hygiene_definitions.py": "c9a3d6a1df1c84053e416cce5b0ccc59312d663f",
@@ -846,7 +846,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "f4841c13e9733afd9f6671a93b1f6666dde2fe27"
+  "memlog": "d1f32a360ce600b98864cd41bc33dc0a5a0b1b3e"
  },
  "guild/coverage-gate-independence": {
   "files": {
