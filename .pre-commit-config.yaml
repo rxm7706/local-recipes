@@ -18,7 +18,7 @@ repos:
   - repo: local
     hooks:
       - id: commit-msg-no-attribution
-        name: "commit message carries no Co-Authored-By or AI-attribution line (AGENTS.md § Policy)"
+        name: "commit message carries no Co-Authored-By or AI-attribution line (AGENTS.md § Policy), and no test fixture's identity authors the commit"
         entry: scripts/commit_msg_hook.py
         language: script
         stages: [commit-msg]
