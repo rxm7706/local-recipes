@@ -74,7 +74,8 @@ deferred:
       into `(shipped 2026-09-16)`. `grep -rn capability-id-map` over `_bmad/custom` and `.agents/skills/bmad*` prints
       nothing. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and
       sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived
-      from Stories is the operator's to rule.
+      from Stories was the operator's to rule; on 2026-12-24 the operator chose the option Tool plus check, and steward
+      Story 174.1 carries it.
     location: scripts/bmad_v7_fold.py:1652
     severity: medium
   - summary: "Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers"
@@ -162,14 +163,17 @@ path, a script or a `bmad-`, `bmod-` or `skf-` skill that does not resolve in th
 sections. Steward's trigger map declares the module in `ROOT_HANDOFF_INPUTS`.
 
 After the review the test also reports a name that ends in `.cfg` or `.txt`, an absolute file name, a file name
-under one of the skipped prefixes (`rxm7706/`, `fold/`), and a name with a `:12` or `::name` tail that resolves to
-nothing.
+under one of the skipped prefixes (`rxm7706/`, `fold/`), and a name with one `:12` tail or one `::name` tail that
+resolves to nothing.
 
 Cases the test does not check. Tried on the page with `probe.py` in this lane's scratch folder, and passing:
 `spec-<key>.md` and `<anything>.md`, because a `<...>` placeholder is read as any text; a made-up file under
 `implementation-artifacts/`, which passes because git ignores that folder; a script path written outside a code span; a
 suffix the test does not list (`nope.ini`); a pixi task (`no-such-check`); and a Python name
-(`nope_module.nope_name`). Read from its code and not tried: an environment name, and a bare file name that resolves in a
+(`nope_module.nope_name`). The second review tried six more that pass: a line range (`promote_nope.py:12-14`), a tail of
+two levels (`nope.py::Cls::func`), a name with an anchor (`nope.md#section`), a name in capitals (`NOPE.MD`), a name
+shaped like a package (`pyforge-nope`), and the target of a markdown link (`[x](scripts/nope.py)`). The page uses none of
+the six today. Read from its code and not tried: an environment name, and a bare file name that resolves in a
 folder other than the one the sentence means.
 
 The four places that named guild Story 4.15 now name doctor Story 89.3: `grep -rn "4\.15"` over the page, the test
