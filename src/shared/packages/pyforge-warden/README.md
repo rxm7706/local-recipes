@@ -105,19 +105,17 @@ no adjacent Python source).
 (`scanner_plugins.py`): `checkmarx`, `sonar`, `blackduck`, `ghas` and
 `profile-local` are stubs; `opengrep` (SAST) and `tea-test-review` are
 advisory lenses that add `advisory_notes`, never `plugin_findings`.
-`tea-test-review` also needs a runner the operator names in
-`WARDEN_TEA_REVIEW_RUNNER`; without one the report says the review did not run
-(`docs/how-to/scan-for-compliance-with-warden.md`). A
-default run does not require them. Enable
-with `WARDEN_OPTIONAL_SCANNERS` (comma-separated ids). `tea-test-review` runs
-the command of that name, which no environment of this workspace installs since
-steward Story 173.2 took TEA's conda package out of the lock
-(DW-steward-173-2-1). With the command not on `PATH`, what enabling the scanner
-does depends on the target's `_bmad/custom/config.toml`. Where that file has a
-`[modules.tea]` table, as this repository's does, the report carries no note
-from the scanner and the exit code is the one the scan has without it. Where
-there is no such table, the scan records a `config-validation` error and exits
-2; a target that exits 0 without the scanner exits 2 with it. Enabling an optional
+`tea-test-review` starts a runner while three conditions hold: the flag
+`pyforge.warden.tea_test_review` is on (it is off in each environment of the
+flag tree), `WARDEN_OPTIONAL_SCANNERS` enables the scanner, and the operator
+names a runner in `WARDEN_TEA_REVIEW_RUNNER`. With the scanner enabled and the
+flag off, or no runner named, the report says the review did not run and why
+(`docs/how-to/scan-for-compliance-with-warden.md`). With the flag on, a target
+whose `_bmad/custom/config.toml` has no `[modules.tea]` table gives a
+`config-validation` error and exit 2.
+
+A default run does not require the optional scanners. Enable them with
+`WARDEN_OPTIONAL_SCANNERS` (comma-separated ids). Enabling an optional
 scanner may add `plugin_findings`; it cannot replace the Warden verdict
 (only `publish_pr_gate_verdict`, owner `"warden"`, publishes the PR-gate).
 A successful optional-plugin scan is not a competing PR-gate. Missing or
