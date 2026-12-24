@@ -108,7 +108,7 @@ The first full `pr-preflight` of this Story, on `681fd153`, exited 1 on one test
 2026-12-23, sixth round, a sixth independent reviewer on `91a35eea`: the change of design held, and no text says any more that the hook names the key that gave an address. FAIL all the same, on one narrow claim.
 
 - Minor, and false: with `GIT_CONFIG` set, `git config` reads only the file it names and a commit does not, so the hook could say no key sets an email while the repository's did. The listing is read without that variable.
-- Minor, fixed: three behaviours the removed tests had held and the new ones did not (an empty address refused, `committer.email` listed, the no-key line absent beside a listing); the `--reset-author` advice, which an amended fixture commit needs; a value split at a line tabulation.
+- Minor, fixed: an empty address refused, which a removed test had held and no new one did; `committer.email` in the listing and the no-key line absent beside a listing, which no test held; the `--reset-author` advice, which an amended fixture commit needs; a value split at a line tabulation.
 
 2026-12-23, seventh round, a seventh independent reviewer on `1a8ae5b3`: PASS, with two minor findings, both fixed after it.
 
@@ -117,6 +117,8 @@ The first full `pr-preflight` of this Story, on `681fd153`, exited 1 on one test
 
 The verdict rule of the seventh round counted a claim that fails only under an input no tracked file and no ordinary use produces as a minor finding.
 
-2026-12-23, a closing pass on the commit that marked this Story done (`d4aa3726`), by an eighth independent reviewer: the code sound, and FAIL on four statements. A team-memory record miscounted which rounds had failed on what; this table gave 9 for a change that turns 1 test red, the change having been half made; the pull request's text counted four commits where there were five; and a second record named a test as the enforcer of a rule whose other half no test holds.
+2026-12-23, a closing pass on the commit that marked this Story done (`d4aa3726`), by an eighth independent reviewer: the code sound, and FAIL on statements in the records. A team-memory record miscounted which rounds had failed on what, and said the rounds ended with a change that the sixth round had still failed on; this table gave 9 for a change that turns 1 test red, the change having been half made; the pull request's text counted four commits where there were five; and a second record named a test as the enforcer of a rule whose other half no test holds.
 
-2026-12-23, a pass on the corrections (`737bc8eb`), by a ninth independent reviewer: FAIL. The recount was wrong again: by the reports only the fifth round failed on a wrong-source input. And a sentence here said the closing pass had found this section miscounting, which it had not. This section now counts nothing across rounds; each round's note above is its record.
+2026-12-23, a pass on the corrections (`737bc8eb`), by a ninth independent reviewer: FAIL. The recount was wrong again: by the reports only the fifth round failed on a wrong-source input. And a sentence here said the closing pass had found this section miscounting, which it had not.
+
+2026-12-23, a pass on `d5068a64` after it merged, by a tenth independent reviewer: FAIL, on what the records said of the earlier passes. The record's sentence on how the two miscounts came about is removed, with the second rule it had gained; the sixth round's note now says which behaviour a removed test had held; the closing pass's note no longer counts its statements and names the one it had left out; and this section no longer says that it counts nothing.
