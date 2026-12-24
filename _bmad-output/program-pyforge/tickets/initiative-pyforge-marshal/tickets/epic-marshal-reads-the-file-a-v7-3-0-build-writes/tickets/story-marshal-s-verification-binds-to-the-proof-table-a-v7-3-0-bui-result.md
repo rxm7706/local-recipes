@@ -201,4 +201,11 @@ Two rounds by one independent reviewer, who did not build the Story. The reports
 | C, what `spec_binding_findings` reads | `dispatch_prelaunch.py:11` |
 | D, which tables pass and prove nothing | `gate.py:844` |
 
+The line of DW-marshal-142-1 reads `already fixed`, by point 3 of `.agents/memory/feedback/the-full-preflight-s-blocking-lane-preflight-prove-rows-prov.md`. The lead ran the lane and the hunk's own test after the merge:
+
+| Command | Exit | Output |
+| --- | --- | --- |
+| `pyforge steward preflight prove-rows --per-hunk` at `6e0ffbfe` | 1 | one hunk unpinned: `chain.py @@ -3997,6 +3997,7 @@ of dd08665a73`, `preparatory, not a pure add`, a commit of Story 142.2 |
+| `pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_bullet_deferrals.py` on a copy of doctor's source without that line | 1 | `test_a_fence_a_bullet_opens_with_ends_where_it_closes` failed; 111 passed |
+
 - Verdict: PASS

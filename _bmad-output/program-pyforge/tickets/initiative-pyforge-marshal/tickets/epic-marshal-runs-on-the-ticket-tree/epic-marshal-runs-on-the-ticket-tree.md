@@ -76,7 +76,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-144: A second `factory spin <slug>` shall refuse before launching anything while a prior spin run for the station is in flight, by reusing `station_in_flight_conflict`
 - MARSHL-CAP-152: Wave selection shall take its ready-set and ledger-order tie-break from the shared dependency-graph helper of Story 28.12, not duplicate them
 - MARSHL-CAP-154: `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth
-- MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-build-auto` dispatch record
+- MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-agent-dev` dispatch record
 - MARSHL-CAP-157: The `bmad-agent-marshal` persona shall offer 'watch a run' as a named menu action that dispatches `pyforge marshal watch` grammar
 - MARSHL-CAP-159: Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-build-auto` session under marshal governance
 - MARSHL-CAP-160: The driver shall judge a dispatched session's completion or failure from git facts plus running-process facts, never from harness notifications
