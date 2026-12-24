@@ -5,7 +5,7 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py
   - .agents/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # Detecting concurrent agent activity

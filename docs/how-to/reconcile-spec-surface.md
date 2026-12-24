@@ -4,14 +4,14 @@ sources:
   - scripts/spec_surface_check.py
   - scripts/memlog.py
   - .agents/memory/feedback/spec-surface-check-py-s-write-baseline-reads-git-ls-files-so.md
-verified: 2026-12-23
+verified: 2026-12-24
 ---
 
 # How to Reconcile Spec Surface Drift
 
 PyForge governs every tracked file under a Spec's *surface* (its manifest of files) or an explicit allowlist (`scripts/spec_surface_allowlist.txt`). The `spec-surface-check` detector enforces this by verifying that every change to a governed file is accompanied by a `Surface reconcile` line naming the owning Spec on its initiative's `.memlog.md`, against the hashes stamped in `scripts/.spec-surface-baseline.json`. A Spec is keyed `<initiative>/<spec slug>`, the initiative by its short name (`doctor/pyforge-doctor`, `marshal/pyforge-core`, `guild/pyforge-charter`).
 
-If you add, modify, or remove a governed file without the memlog moving, the CI `detectors-ci` lane fails with a `drift` finding. If a reconcile line for the Spec moved but none names the changed path, you get a `drift-presumed` warning instead.
+If you add, modify, or remove a governed file without the memlog moving, `spec-surface-check` reports a `drift` finding and `detectors-ci` fails. If a reconcile line for the Spec moved but none names the changed path, you get a `drift-presumed` warning instead.
 
 This guide explains how to safely reconcile that drift.
 
