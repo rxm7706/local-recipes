@@ -6247,7 +6247,7 @@
    ".github/workflows/lint-types.yml": "91837d4d3a254cede6555959fbe1fe5f44569f88",
    ".github/workflows/pages.yml": "b49800396028d2a8099538f7f66bbc2f834428ce",
    ".github/workflows/pyforge-pip-install.yml": "e599dc277113b481fdac6dfc95d3980aa157179f",
-   ".pre-commit-config.yaml": "bbf6480c30619232b0ff9bbff51af0867b0834da",
+   ".pre-commit-config.yaml": "195a92eb99a4438030fff3c7c219a725aaf82411",
    ".steward/keys-inventory.yaml": "bf804e787eef3694f18c70b2c617c22d15e640fd",
    ".steward/repo-sets.example.yaml": "b9e117fef74982791ef0276ddf2e0c84c0f5b14e",
    ".steward/sync-config.example.yaml": "0b53f4ee4a631ed12e479931c2bd53a53d6582b7",
@@ -6327,7 +6327,7 @@
    "scripts/bmad_setup.py": "09e57938ee19cd6654f89a7bf62cd82aec13fe54",
    "scripts/build-pixi-mirror.py": "9f9260ca80fabb0fa8e3d6c6e060335ecb7c7343",
    "scripts/ci_surface_gates.py": "4399015a580697ad0b515e1761b169af627d07c2",
-   "scripts/commit_msg_hook.py": "fa6b5cd4d0b5948d0426d8205169563310a205f2",
+   "scripts/commit_msg_hook.py": "eaf59219780bad4c02ba095bb1c6bc73f9eada73",
    "scripts/container-gates": "561f4a9ac95d5047cf9b675e32ab82477a6fa5b9",
    "scripts/guild_image_ci.sh": "f78c22bfd54a44ea088d2e391c50b85982c4eb6b",
    "scripts/lint_types.py": "594e6eaca18b559b1dbf1d538baa98e5c345568a",
@@ -6769,7 +6769,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "02fcd458652eedf27baf24bf7a6c7fc3f33a1614"
   },
-  "memlog": "aa450d8ad14e0ea37893df697793fca9e86a3477"
+  "memlog": "5675c341a3e91befd6a738d0326385c92f7e3d13"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

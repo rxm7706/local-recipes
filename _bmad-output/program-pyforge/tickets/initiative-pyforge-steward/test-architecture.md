@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: bcdf362932853ca6
-story_count: 679
+source_fingerprint: c6853abe50e61731
+story_count: 680
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 679
-- **Epics parsed:** 170
+- **Stories parsed:** 680
+- **Epics parsed:** 171
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `bcdf362932853ca6`
+- **Source fingerprint:** `c6853abe50e61731`
 
 ## Risk Assessment
 
@@ -193,6 +193,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 168: Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
+- Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 
 ### Low-risk epics
 
@@ -1111,6 +1112,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 170.3 | the team's build settings reach bmad-agent-dev | none observed |
 | 170.4 | the estate installs conda-forge bmad-method 7.3.0 | none observed |
 | 170.5 | the deprecated build skills leave the estate | none observed |
+| 171.1 | the commit-msg hook refuses a commit under a fixture identity | none observed |
 
 ## Quality Gates
 

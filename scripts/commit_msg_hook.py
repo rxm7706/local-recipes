@@ -17,9 +17,23 @@ auto-checkpoint marker is excluded even from the warning: it is a
 deliberately internal, never-pushed commit shape (``worktree_checkpoint.py``)
 that would otherwise warn on every idle checkpoint, drowning the signal.
 
+Also refuses a commit whose author or committer is a test fixture's identity
+(steward Story 171.1, STEWRD-CAP-212): an email with no domain, or in a domain
+reserved for documentation, tests and local names, or in a domain of one
+label. A fixture's pair, ``t`` and ``t@example.com``, sat in the clone's own
+``.git/config`` from 2026-09-20 to 2026-12-23 and authored more than ten
+thousand commits, because nothing read a commit's author. The refusal names
+the address and lists each configuration key that sets an email, as git
+reports it. Git runs this hook when ``git commit`` makes a commit and when
+``git merge`` makes a merge commit, unless ``--no-verify`` is given.
+``cherry-pick``, ``revert``, ``rebase``, ``am`` and ``commit-tree`` can each
+make a commit without it, so a wrong identity is caught at the next
+``git commit`` that runs its hooks, and may pass until then.
+
 Invoked by pre-commit with the message file as the only argument. Comment
 lines (``#``) are ignored, the way git does. Names the rule and the offending
-line for the blocking check, and exits 1; a clean message exits 0.
+line for the blocking check, and exits 1; a clean message under an identity
+the hook does not refuse exits 0.
 
     python scripts/commit_msg_hook.py .git/COMMIT_EDITMSG
 """
@@ -27,6 +41,7 @@ from __future__ import annotations
 
 import functools
 import importlib.util
+import os
 import re
 import subprocess
 import sys
@@ -39,6 +54,14 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("AI-attribution line", re.compile(r"generated (with|by) \[?(claude|copilot|gemini|cursor|codex|chatgpt|openai|anthropic)", re.I)),
     ("AI-attribution emoji line", re.compile(r"^\s*🤖")),
 )
+
+IDENTITY_RULE = "a commit's author and committer are never a test fixture's identity (STEWRD-CAP-212)"
+# RFC 2606 and RFC 6761 reserve these names for documentation and tests, and RFC 6762 keeps `local` for names on the
+# local link: mail reaches no address in or under one. Commits do carry `.local` addresses, where git guessed one from
+# a login and a host name; that guess is not the committer's address either, and it is refused with the rest.
+_RESERVED_DOMAINS = ("example.com", "example.net", "example.org", "example", "invalid", "test", "localhost", "local")
+# `git var GIT_AUTHOR_IDENT` prints `Name <email> <seconds> <zone>`.
+_IDENT_RE = re.compile(r"^.* <(?P<email>[^<>]*)> \d+ [+-]\d{4}$")
 
 _CONVENTIONAL_RE = re.compile(r"^[a-z][a-z0-9_-]*(\([\w./-]+\))?!?:\s")
 _AUTO_CHECKPOINT_MARKER = "(auto-checkpoint)"
@@ -127,6 +150,52 @@ def subject_shape_warning(subject: str, *, staged: list[str] | None) -> str | No
     return None
 
 
+def is_fixture_email(email: str) -> bool:
+    """True when ``email`` has no domain (``t``, or nothing), or sits in a reserved domain or under one, or in a
+    domain of one label (``t@t``): what a test fixture writes, or git guesses, and mail does not reach."""
+    domain = email.rpartition("@")[2].strip().lower().rstrip(".") if "@" in email else ""
+    return "." not in domain or any(domain == name or domain.endswith(f".{name}") for name in _RESERVED_DOMAINS)
+
+
+def _git_line(*args: str, env: dict[str, str] | None = None) -> str | None:
+    """One git command's output, or ``None`` when git is unavailable or the command fails. A name git holds in
+    another encoding is read with its odd bytes replaced: the address is what this hook judges. The bytes are decoded
+    here and not by ``subprocess``, whose text mode would turn a carriage return inside a name into a line break."""
+    try:
+        result = subprocess.run(["git", *args], capture_output=True, check=False, env=env)
+    except OSError:
+        return None
+    return result.stdout.decode("utf-8", errors="replace").rstrip("\n") if result.returncode == 0 else None
+
+
+def _commit_identities() -> list[tuple[str, str]]:
+    """``(role, email)`` for the author and the committer git will write. ``git var`` resolves each as the commit
+    does: from the variables ``git commit`` hands its hooks (``--author`` among them), else from configuration. A role
+    git cannot resolve is left out; git refuses that commit itself."""
+    out: list[tuple[str, str]] = []
+    for role, variable in (("author", "GIT_AUTHOR_IDENT"), ("committer", "GIT_COMMITTER_IDENT")):
+        match = _IDENT_RE.match(_git_line("var", variable) or "")
+        if match is not None:
+            out.append((role, match.group("email")))
+    return out
+
+
+def _email_keys() -> list[str]:
+    """Each configuration key that sets an email, one line a key as git reports it: its scope, its file, then the key
+    and its value. The hook does not say which of them gave an address; git's own listing is printed. ``GIT_CONFIG``
+    is left out of this one call: ``git config`` reads only the file it names, and a commit does not read it."""
+    env = {name: value for name, value in os.environ.items() if name != "GIT_CONFIG"}
+    listed = _git_line(
+        "config", "--show-scope", "--show-origin", "--get-regexp", r"^(user|author|committer)\.email$", env=env
+    )
+    return [line for line in (listed or "").split("\n") if line]
+
+
+def fixture_identities(identities: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The ``(role, email)`` pairs of ``identities`` whose address is a test fixture's."""
+    return [(role, email) for role, email in identities if is_fixture_email(email)]
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
@@ -139,13 +208,30 @@ def main(argv: list[str] | None = None) -> int:
         print(f"commit-msg warning (not refused) -- {warning}")
 
     hits = offending_lines(message)
-    if not hits:
-        return 0
-    print(f"commit refused -- {RULE}")
-    for n, name, line in hits:
-        print(f"  line {n}: {name}: {line[:100]}")
-    print("remove the line(s) and commit again (git commit --amend / re-run the commit)")
-    return 1
+    if hits:
+        print(f"commit refused -- {RULE}")
+        for n, name, line in hits:
+            print(f"  line {n}: {name}: {line[:100]}")
+        print("remove the line(s) and commit again (git commit --amend / re-run the commit)")
+
+    fixtures = fixture_identities(_commit_identities())
+    if fixtures:
+        print(f"commit refused -- {IDENTITY_RULE}")
+        for role, email in fixtures:
+            print(f"  {role}: {email or '(empty)'}")
+        keys = _email_keys()
+        if keys:
+            print("each configuration key that sets an email (scope, file, key and value):")
+            for line in keys:
+                print(f"  {line}")
+        else:
+            print("no configuration key sets an email")
+        print(
+            "correct the identity where it is set and commit again; an address that no key above sets may come from "
+            "the environment, `--author`, a commit being amended, reused or picked (`--reset-author` gives that one "
+            "your own), or git's own guess from the login and the host name"
+        )
+    return 1 if hits or fixtures else 0
 
 
 if __name__ == "__main__":
