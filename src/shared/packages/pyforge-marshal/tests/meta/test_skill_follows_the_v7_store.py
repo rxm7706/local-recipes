@@ -1,16 +1,21 @@
-"""The compiled marshal skill and its brief describe the tree the BMAD v7 move left (Story 139.20).
+"""The compiled marshal skill and its brief describe the tree the BMAD v7 move left (Story 139.20) and what the code
+does (Story 142.3).
 
-MARSHL-CAP-157, -159, -229, -307, -309 and -312. The compiled skill is the version under ``.agents/skills/pyforge-marshal/``
-that ``active`` names; it is rebuilt with ``skf-update-skill`` and ``skf-export-skill`` (never edited by hand) and this
-check holds what the rebuild must leave:
+MARSHL-CAP-157, -159, -229, -307, -309, -312 and -313. The compiled skill is the version under
+``.agents/skills/pyforge-marshal/`` that ``active`` names. A new version is built with ``skf-update-skill`` and
+``skf-export-skill``; a correction at the same version is made in place, with a dated note in ``SKILL.md`` and in
+``skill-brief.yaml``. This check holds what both must leave:
 
 * every ``[SRC:<path>:L<m>(-L<n>)]`` citation of the body and of each reference names a file of the package and lines
-  that exist (the ``[AST:...]`` anchors are held by ``test_skf_domain_skill.py``);
+  that exist (the ``[AST:...]`` anchors are held by ``test_skf_domain_skill.py``), and a citation of a TOML file lands
+  on a line that sets the key, or the value, the text before it names (Story 142.3);
 * the skill and its brief name the station contract where the conversion left it (``pyforge-marshal/contract.md`` in
   the initiative's ticket tree), name no ``planning-artifacts`` path, no sprint-status file, no ``epics.md`` and no
   ``chain-regenerate`` (Story 139.22 removed it) except on a dated line, and write no skill path under a harness folder;
-* both describe ``factory spin``, ``attach`` and ``resume`` as parked, with the condition that ends the park
-  (MARSHL-CAP-309);
+* the body and the CLI contracts reference describe ``factory spin``, ``attach`` and ``resume`` as parked, in the words
+  of ``core.status.PARKED_REASON`` itself: each cause and the condition that ends the park (MARSHL-CAP-309);
+* each top-level verb of the command line's own parser has a row in the body's verb table and a paragraph in the CLI
+  contracts reference, and that reference describes no verb the parser does not have (Story 142.3);
 * the brief's ``version`` is the active version's, the one ``metadata.json`` records;
 * the body of ``SKILL.md`` fits skill-check's limits (500 lines, 5000 whitespace-split tokens) because the detail
   lives in ``references/*.md``, each linked from the body, and the citations of a reference are held as the body's are.
@@ -29,6 +34,9 @@ from pathlib import Path
 import pytest
 from pyforge.core.planning_store import initiative_dir
 
+from pyforge.marshal.cli.main import top_level_verbs
+from pyforge.marshal.core.status import PARKED_CODE, PARKED_REASON
+
 pytestmark = pytest.mark.live_tree
 
 SKILL_NAME = "pyforge-marshal"
@@ -36,6 +44,7 @@ STATION = "marshal"
 PACKAGE_REL = Path("src") / "shared" / "packages" / SKILL_NAME
 
 _SRC_CITATION = re.compile(r"\[SRC:(?P<path>[^\]:]+):L(?P<first>\d+)(?:-L(?P<last>\d+))?\]")
+_TOML_SETTING = re.compile(r"\s*(?P<key>[\w.-]+)\s*=\s*(?P<value>\S.*)")
 _CONTRACT_PATH = re.compile(r"(?P<path>_bmad-output/program-pyforge/[^`\s]*contract\.md)")
 #: Spelled in two pieces, so this module names none.
 _HARNESS_SKILL_PATH = re.compile(r"\.(?:" + "claude" + "|" + "devin" + ")/" + "skil" + "ls/")
@@ -79,15 +88,22 @@ SKILL_CHECK_MAX_BODY_LINES = 500
 SKILL_CHECK_MAX_BODY_TOKENS = 5000
 _REFERENCE_LINK = re.compile(r"\]\((?P<path>references/[^)#\s]+)(?:#[^)\s]*)?\)")
 
-#: What a skill that describes the park must say (MARSHL-CAP-309), each fact as it is written once, after whitespace is
-#: folded: the three verbs, that they are parked, and the condition that ends it.
-PARK_FACTS = (
-    "`factory spin`, `attach` and `resume`",
-    "parked",
-    "MRS-SPIN-019",
-    "a released bmad-loop whose ticket mode marshal has verified against its harness range",
-    "one Story that proves",
-)
+#: The reference that holds each verb's paragraph, and the head such a paragraph starts with: ``**Title** (`marshal
+#: <verb> ...`)``.
+CONTRACTS = "references/full-cli-contracts.md"
+_VERB_HEAD = re.compile(r"(?m)^\*\*[^*\n]+\*\* \(`marshal (?P<verb>[a-z][\w-]*)")
+_VERB_TABLE_HEAD = "| Verb | What it does |"
+_UNESCAPED_PIPE = re.compile(r"(?<!\\)\|")
+_CODE_SPAN_VERB = re.compile(r"`(?P<verb>[a-z][\w-]*)")
+
+
+def park_facts() -> tuple[str, ...]:
+    """What a text that describes the park must say (MARSHL-CAP-309), taken from the code that parks the three verbs:
+    their names, the code they refuse with, and each clause of ``PARKED_REASON``. The reason names the retired
+    sprint-status feed; a skill may not (``stale_text_problems``), so that name is left out of the clause."""
+    reason = " ".join(PARKED_REASON.split()).replace(f"{_SPRINT} ", "")
+    clauses = tuple(re.split(r"(?<=[:;.]) ", reason))
+    return ("`factory spin`, `attach` and `resume`", PARKED_CODE, *clauses)
 
 
 def body_size(skill_md: str) -> tuple[int, int]:
@@ -116,10 +132,40 @@ def src_citation_problems(text: str, package: Path) -> list[str]:
         if not path.is_file():
             problems.append(f"{match[0]}: {rel} is not a file of the package")
             continue
-        length = len(path.read_text(encoding="utf-8").splitlines())
-        if not 1 <= first <= last <= length:
-            problems.append(f"{match[0]}: {rel} has {length} lines")
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if not 1 <= first <= last <= len(lines):
+            problems.append(f"{match[0]}: {rel} has {len(lines)} lines")
+        elif path.suffix == ".toml" and not _names_the_setting(text[: match.start()], lines[first - 1]):
+            problems.append(f"{match[0]}: the text before it does not name what line {first} of {rel} sets")
     return problems
+
+
+def _names_the_setting(before: str, line: str) -> bool:
+    """Does ``line`` of a TOML file set a key that ``before`` names, or a value it quotes? What a citation is about is
+    the text since the paragraph began or since the last ``[SRC:...]`` citation, whichever is nearer."""
+    setting = _TOML_SETTING.match(line)
+    if setting is None:
+        return False
+    about = " ".join(_SRC_CITATION.split(before.rpartition("\n\n")[2])[-1].split())
+    value = setting["value"].strip().strip("\"'").rstrip(".")
+    return re.search(rf"(?<![\w-]){re.escape(setting['key'])}(?![\w-])", about) is not None or value in about
+
+
+def verb_problems(texts: Mapping[str, str], verbs: frozenset[str]) -> list[str]:
+    """Each of ``verbs`` with no row in the verb table of ``SKILL.md`` or no paragraph in the CLI contracts reference,
+    and each verb that reference describes and ``verbs`` does not hold."""
+    rows: set[str] = set()
+    in_table = False
+    for line in texts["SKILL.md"].splitlines():
+        in_table = line.startswith("|") and (in_table or line.startswith(_VERB_TABLE_HEAD))
+        if in_table:
+            rows |= {match["verb"] for match in _CODE_SPAN_VERB.finditer(_UNESCAPED_PIPE.split(line)[1])}
+    described = {match["verb"] for match in _VERB_HEAD.finditer(texts[CONTRACTS])}
+    return [
+        *(f"SKILL.md has no row for `{verb}` in its verb table" for verb in sorted(verbs - rows)),
+        *(f"{CONTRACTS} has no paragraph on `marshal {verb}`" for verb in sorted(verbs - described)),
+        *(f"{CONTRACTS} describes `marshal {verb}`, which the parser has not" for verb in sorted(described - verbs)),
+    ]
 
 
 def contract_problems(text: str, root: Path, station: str = STATION) -> list[str]:
@@ -150,7 +196,7 @@ def stale_text_problems(text: str) -> list[str]:
 def park_problems(text: str) -> list[str]:
     """Each fact of the park that ``text`` does not state."""
     flowing = " ".join(text.split())
-    return [f"does not say: {fact!r}" for fact in PARK_FACTS if fact not in flowing]
+    return [f"does not say: {fact!r}" for fact in park_facts() if fact not in flowing]
 
 
 def version_problems(brief_text: str, active_target: str, metadata: Mapping[str, object]) -> list[str]:
@@ -213,8 +259,12 @@ def test_the_brief_names_no_harness_skill_path() -> None:
 def test_the_active_skill_describes_the_loop_homes_as_parked() -> None:
     root = _repo_root()
     texts = _skill_texts(_active_package(root))
-    assert park_problems(" ".join(texts.values())) == []
+    assert park_problems(texts[CONTRACTS]) == [], CONTRACTS
     assert park_problems(texts["SKILL.md"]) == [], "the body itself must say it, not only a reference"
+
+
+def test_the_active_skill_describes_every_verb_of_the_parser() -> None:
+    assert verb_problems(_skill_texts(_active_package(_repo_root())), top_level_verbs()) == []
 
 
 def test_the_brief_version_is_the_active_version() -> None:
@@ -283,13 +333,52 @@ def test_a_stale_line_is_named() -> None:
 
 def test_a_skill_that_does_not_say_the_park_is_named() -> None:
     v6 = "factory spin detach-launches a bmad-loop run; attach and resume follow it.\n"
-    assert park_problems(v6) == [f"does not say: {fact!r}" for fact in PARK_FACTS]
-    said = (
-        "`factory spin`, `attach` and `resume` are parked and refuse with MRS-SPIN-019 until a released\n"
-        "bmad-loop whose ticket mode marshal has verified against its harness range exists, and then one Story that\n"
-        "proves the verb."
+    assert park_problems(v6) == [f"does not say: {fact!r}" for fact in park_facts()]
+    # The code's own reason, wrapped as a page wraps it and without the retired feed's name, says every fact.
+    said = f"`factory spin`, `attach` and `resume` refuse with {PARKED_CODE}: " + PARKED_REASON.replace(
+        f"{_SPRINT} ", ""
     )
+    assert park_problems(said.replace(", ", ",\n")) == []
+
+
+def test_a_cause_the_code_adds_to_the_park_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    said = "`factory spin`, `attach` and `resume` refuse with MRS-SPIN-019: the homes are parked: one cause."
+    monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause.")
     assert park_problems(said) == []
+    monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause. A second cause.")
+    assert park_problems(said) == ["does not say: 'A second cause.'"]
+
+
+def test_a_verb_the_skill_leaves_out_or_the_parser_has_not_is_named() -> None:
+    texts = {
+        "SKILL.md": (
+            "`marshal land` is named here and has no row.\n\n"
+            "| Verb | What it does | Gotcha |\n|---|---|---|\n"
+            "| `check [--scope a\\|b]` | routes | see `watch` |\n\n"
+            "| `watch` | another table | - |\n"
+        ),
+        CONTRACTS: "**Check** (`marshal check`): routes. `marshal land` too.\n\n**Gone** (`marshal gone`): left.\n",
+    }
+    assert verb_problems(texts, frozenset({"check", "land", "watch"})) == [
+        "SKILL.md has no row for `land` in its verb table",
+        "SKILL.md has no row for `watch` in its verb table",
+        f"{CONTRACTS} has no paragraph on `marshal land`",
+        f"{CONTRACTS} has no paragraph on `marshal watch`",
+        f"{CONTRACTS} describes `marshal gone`, which the parser has not",
+    ]
+
+
+def test_a_toml_citation_that_lands_beside_its_setting_is_named(tmp_path: Path) -> None:
+    (tmp_path / "p.toml").write_text(
+        'description = "Runs it."\n\n[project.scripts]\none = "a:main"\n# a comment\none-mcp = "b:main"\n',
+        encoding="utf-8",
+    )
+    right = "Runs it [SRC:p.toml:L1]. `one = a:main` [SRC:p.toml:L4] and `one-mcp = b:main` [SRC:p.toml:L6]."
+    assert src_citation_problems(right, tmp_path) == []
+    for line in (2, 3, 5, 6):
+        assert src_citation_problems(f"The script `one` [SRC:p.toml:L{line}].", tmp_path) == [
+            f"[SRC:p.toml:L{line}]: the text before it does not name what line {line} of p.toml sets"
+        ]
 
 
 def test_a_brief_version_that_is_not_the_active_version_is_named() -> None:

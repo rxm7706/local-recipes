@@ -165,7 +165,7 @@ path = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md"
 touch = "inert"
 handling = "inert"
 entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:147 -- agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
+evidence = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md:157 -- agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
 
 [[reader]]
 path = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/references/full-api-reference.md"
