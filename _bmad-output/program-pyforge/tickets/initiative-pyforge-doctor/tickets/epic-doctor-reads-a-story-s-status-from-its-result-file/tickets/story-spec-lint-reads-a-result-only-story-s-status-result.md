@@ -26,7 +26,7 @@ A result file was never among the files the source handed the linter: core's joi
 
 The linter is no longer given a finished result-only Story, so it does not read that file's frontmatter. On a fixture whose Story frontmatter is not valid YAML, `spec-lint` reports `spec-lint-unavailable` when the Story has a done plan and `spec-lint` when it has a done result file; `ticket-trace` on the second fixture reports `ticket-trace-unavailable` and names the file.
 
-The description of the `spec-lint-check` task in `pixi.toml` said every story ticket is handed over whatever its status. It now states the exception, and `docs/how-to/pixi-tasks.md` is regenerated.
+The description of the `spec-lint-check` task in `pixi.toml` still says every story ticket is handed over whatever its status, and `docs/how-to/pixi-tasks.md` repeats it. It is not changed here: an edit of `pixi.toml` makes the authored pages that cite it stale, and the Story does not need one.
 
 ## The two findings of Story 88.1's review
 
