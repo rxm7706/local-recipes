@@ -5063,3 +5063,25 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: medium
   status: open
+
+### DW-doctor-89-1: Four shipped literals hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: Four shipped literals hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+  evidence: 2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a literal that holds five or more station names. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`), `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`) and `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words). `git grep` for the four names finds one test file, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test holds it to the roster, and a tuple of five stations at `scripts/fleet_scan.py:686`.
+  location: src/platform/mcp_host/app.py:79
+  origin: spec-deferred af4b52cdee01 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1-2: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+  evidence: 2026-12-24, found while deciding whether `django_pyforge/events/constants.py` may import core. The runtime stage of `src/platform/compose/mcp-host/Containerfile:18-28` copies the environment, `mcp_host`, `django_pyforge` and `django_marshal_portal`. The environment holds pyforge-core as an editable `.pth` naming the checkout's `src/shared/packages/pyforge-core/src`, a path the runtime stage does not copy. With those three packages copied to a scratch folder and the two `.pth` paths taken off `sys.path`, the `mcp-host` environment's Python raised `ModuleNotFoundError: No module named 'pyforge.core'` on `import mcp_host.app`; the import is `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:12`, reached from `mcp_auth.py:26`. The image itself was not built or run.
+  location: src/platform/compose/mcp-host/Containerfile:21
+  origin: spec-deferred 4586c9212915 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
