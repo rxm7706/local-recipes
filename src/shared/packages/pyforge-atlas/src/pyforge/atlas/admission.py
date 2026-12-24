@@ -778,8 +778,8 @@ class RunAdmissionHooks:
 
     @staticmethod
     def _run_id(run_params: dict[str, Any] | None) -> str:
-        # kedro 1.5.0 run_params carries `run_id` (there is NO `session_id` and NO
-        # `pipeline_name` key — session.py record_data). kedro-dagster passes its own
+        # Kedro's run_params carries `run_id` (there is NO `session_id`, and the run's pipelines
+        # are `pipeline_names` — session.py record_data). kedro-dagster passes its own
         # run_params through the same key.
         return str((run_params or {}).get("run_id") or "")
 

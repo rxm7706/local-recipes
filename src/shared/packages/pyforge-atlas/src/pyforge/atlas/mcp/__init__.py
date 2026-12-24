@@ -11,7 +11,7 @@ Design invariants honored here:
   thing: a ``_provenance.load_with_provenance(catalog, <dataset>)`` seam
   call (behind which the ``catalog.load`` itself and its AD-17 build-
   provenance envelope live, Story I4) or a
-  ``session.run(pipeline_name=<name>)`` trigger. No metric/business logic
+  ``session.run(pipeline_names=[<name>])`` trigger. No metric/business logic
   ever lives in a tool body (AST-enforced by
   ``tests/unit/mcp/test_no_business_logic_in_tool_bodies.py``).
 - **AD-23 (one execution plane)** — an MCP trigger rides the identical

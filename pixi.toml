@@ -3045,13 +3045,13 @@ cmd = "kedro viz run --no-browser"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.kedro-skills-audit]
-description = "Story 12-1: list the kedro-skills registry against the real atlas project — re-verifies the skill set didn't silently grow beyond `catalog-config` before trusting any generated guidance."
+description = "Story 12-1: list the kedro-skills registry against the real atlas project, before trusting any generated guidance. kedro-skills 0.3.0 ships seven skills, each id starting `kedro-`, and reports atlas's installed `catalog-config` as renamed to `kedro-catalog-config` (atlas Story 59.2). Atlas has audited and adopted the catalog skill only, as version 0.1.1 wrote it (ATLAS-CAP-70)."
 cmd = "kedro skills list"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.kedro-skills-install]
-description = "Story 12-1: install the `catalog-config` skill into the atlas project. --ide claude restricts the IDE-specific renderer to Claude Code (.claude/skills/); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift (both managed SKILL.md copies carry an appended Atlas-overrides correction) unless --force. See kedro-skills-audit-report.md for the audited guidance."
-cmd = "kedro skills install catalog-config --ide claude"
+description = "Story 12-1: install the catalog skill into the atlas project, under the id kedro-skills 0.3.0 gives it, `kedro-catalog-config` (0.1.1 called it `catalog-config`; atlas Story 59.2). --ide claude restricts the IDE-specific renderer to Claude Code (.claude/skills/); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift, exit 0, writing nothing (both managed SKILL.md copies carry an appended Atlas-overrides correction; measured against 0.3.0 on 2026-12-24). Never pass --force: it replaces the audited 0.1.1 text with 0.3.0's and drops the correction, and 0.3.0's text lands only after an audit (ATLAS-CAP-70). See kedro-skills-audit-report.md for the audited guidance."
+cmd = "kedro skills install kedro-catalog-config --ide claude"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.viz-build]

@@ -2,7 +2,7 @@
 
 Every function here does exactly ONE of the two allowed shapes:
 
-1. ``session.run(pipeline_name=<name>)`` — a pipeline trigger, or
+1. ``session.run(pipeline_names=[<name>])`` — a pipeline trigger, or
 2. ``_provenance.load_with_provenance(catalog, <dataset>)`` — ONE seam call
    behind which the ``catalog.load`` itself AND its build-provenance
    envelope live (Story I4, AD-17).
@@ -133,7 +133,7 @@ def run_pipeline(
     env: str | None = None,
 ) -> dict[str, Any]:
     """Trigger the named MCP-triggerable pipeline (one of ``PIPELINE_NAMES``)
-    through the ONE execution plane (AD-23): ``KedroSession.run(pipeline_name=...)``.
+    through the ONE execution plane (AD-23): ``KedroSession.run(pipeline_names=[...])``.
 
     Returns a thin advisory + timestamped receipt (AD-17) — the OUTPUT
     NAMES only, never the raw data (reads go through ``read_dataset``).
@@ -144,7 +144,7 @@ def run_pipeline(
     if name == _session.MANIFEST_INVENTORY_PIPELINE:
         _session.require_manifest_inventory()
     with _session.bootstrapped_session(project_path, extra_params, env) as s:
-        result = s.run(pipeline_name=name)
+        result = s.run(pipeline_names=[name])
     return {
         "pipeline": name,
         "triggered_at": datetime.datetime.now(datetime.UTC).isoformat(),

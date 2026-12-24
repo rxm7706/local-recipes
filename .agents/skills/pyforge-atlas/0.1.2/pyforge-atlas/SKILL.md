@@ -260,7 +260,7 @@ The thirteen MCP tools are functions nested in `build_server`, each registered w
 - `run_pipeline(name: str, *, project_path: Path | str | None = None, extra_params:
   dict[str, Any] | None = None, env: str | None = None) -> dict[str, Any]` — Trigger the
   named MCP-triggerable pipeline (one of `PIPELINE_NAMES`) through the ONE execution plane
-  (AD-23): `KedroSession.run(pipeline_name=...)`. [AST:src/pyforge/atlas/mcp/tools.py:L128]
+  (AD-23): `KedroSession.run(pipeline_names=[...])`. [AST:src/pyforge/atlas/mcp/tools.py:L128]
 - `read_dataset(name: str, *, project_path: Path | str | None = None, env: str | None =
   None) -> dict[str, Any]` — `catalog.load(<name>)` + a JSON-serializable coercion,
   wrapped in a build-provenance envelope (AD-7, AD-17).
