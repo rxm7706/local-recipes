@@ -1,21 +1,50 @@
 """``tea-test-review`` is a warden advisory finding (Story 11.2, suite:AD-4).
 
-Wraps steward 46.3's ``tea-test-review`` pixi task (TEA's headless
-test-review CLI, ``bmad-method-test-architecture-enterprise``) as a
-fail-open advisory lens beside Warden's compliance gate: the score and
-findings are surfaced, but they NEVER move a rung, the composed status, or
-the exit code (suite:AD-4: advisory lenses never gate). The scanner is optional
--- registered in ``scanner_plugins.OPTIONAL_SCANNER_IDS``, enabled only via
-``WARDEN_OPTIONAL_SCANNERS=tea-test-review`` -- because a present
-``tea-test-review`` binary spawns a real (possibly LLM-backed) review
-process; it must never run in the default bundle or inside this repo's own
-test suite.
+BMAD TEA's test review of the diff, as a fail-open advisory lens beside
+Warden's compliance gate: the score and findings are surfaced, but they NEVER
+move a rung, the composed status, or the exit code (suite:AD-4: advisory
+lenses never gate). The scanner is optional -- registered in
+``scanner_plugins.OPTIONAL_SCANNER_IDS``, enabled only via
+``WARDEN_OPTIONAL_SCANNERS=tea-test-review``.
 
-Fail-open contract: ANY subprocess/parse/binary problem (a PROVISIONED tool
-whose binary happens to be absent from PATH, non-zero exit, timeout,
-malformed JSON, an unreadable ``--json`` file) degrades to
-``TeaAdvisoryResult(ran=False, ...)`` -- never raises, and
-``TeaAdvisoryScanPlugin.call`` never raises either for any of THOSE cases
+The review is the skill ``bmad-tea-test-review`` (Story 40.1,
+WARDEN-REQ-51), and a skill is run by a harness session. No such session
+starts without the operator's explicit ask, so warden ships no runner and does
+not look for one: it runs the command the operator names in
+``WARDEN_TEA_REVIEW_RUNNER`` (``engines.tea_review_runner``), once the operator
+has also enabled the scanner.
+
+The runner's contract
+---------------------
+
+* **Command.** ``WARDEN_TEA_REVIEW_RUNNER`` holds a command line, split into
+  words as a POSIX shell splits them and run without a shell. Its first word
+  is an absolute path.
+* **Arguments.** After the operator's own words warden appends
+  ``--skill bmad-tea-test-review --base refs/remotes/origin/main --json
+  <file>``. The runner runs that skill, without prompting, on the test files
+  changed in ``<base>...HEAD``.
+* **Working folder.** The scanned project's root. The runner leaves the
+  project as it found it; warden does not check that it did.
+* **Environment.** Warden's own, credentials included, plus ``NO_COLOR=1``.
+  Standard input is empty; standard output and standard error are discarded.
+* **Output.** One JSON object, UTF-8, in ``<file>``, a temporary file warden
+  creates and deletes. A review: ``qualityScore`` (a number) and
+  ``recommendation`` (a string), at least one of them, and ``violations`` (an
+  object of severity to count), which reaches the report as the findings by
+  severity. Nothing to review: ``{"skipped": true, "reason": "<why>"}``.
+* **Exit code.** 0 or 1: the review was made, and 1 says it judged the tests
+  poor. Another code: no review, whatever ``<file>`` holds.
+* **Time.** 1800 seconds. Warden then kills the process it started, but not
+  the processes that one started, so a runner that starts a session bounds
+  that session itself.
+
+Fail-open contract: when no usable runner is named, and when the runner does
+not exist, may not be executed, exits with another code, runs out of time, or
+writes no JSON, JSON that is not an object, or an object with neither a score
+nor a recommendation, the outcome is ``TeaAdvisoryResult(ran=False, ...)``,
+reported as one skip record that says why. It is not raised, and
+``TeaAdvisoryScanPlugin.call`` does not raise for THOSE cases either
 (belt-and-suspenders: a defect in this module must never crash a PR-gate
 scan).
 
@@ -39,30 +68,23 @@ as a ``CONFIG_VALIDATION`` error (the same treatment
 ``select_scanner_plugins``'s ``PluginError`` already gets), a real ERROR
 rung -- never suite:AD-4's advisory-lens exit-code exemption, because this is a
 tool-misconfiguration refusal, not a scored finding about the scanned
-code. A roster entry that DOES name ``tea`` but whose binary is merely not
-on THIS process's PATH remains fail-open exactly as before -- that is the
-environmental case suite:AD-10 does not govern.
+code. A roster entry that DOES name ``tea``, with no runner named, is
+fail-open: suite:AD-10 governs the roster only.
 
 Testing seam: ``run_tea_test_review``'s ``runner`` parameter replaces the
-ENTIRE default-resolution path -- both the suite:AD-9 roster check and the
-``shutil.which`` presence probe run only when ``runner is None``; an
-injected ``runner`` stands in for "TEA is present and behaves this way",
-bypassing both checks. The "TEA roster missing" / "binary absent" fail-open
-scenarios therefore exercise the real roster/PATH probes directly (no
-stub); the "low score" / "runner errors" scenarios inject a ``runner``
-that writes (or fails to write) the ``--json`` file directly, without ever
-resolving or spawning the real binary.
+ENTIRE default-resolution path -- the suite:AD-9 roster check and the reading
+of ``WARDEN_TEA_REVIEW_RUNNER`` both run only when ``runner is None``. The
+tests of that path name a stand-in script as the runner.
 """
 
 from __future__ import annotations
 
 import json
 import math
-import shutil
 import tempfile
 import tomllib
 import types
-from collections.abc import Callable, Mapping, MutableMapping
+from collections.abc import Callable, Mapping, MutableMapping, Sequence
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
@@ -70,19 +92,14 @@ from typing import Any, Protocol
 
 from pyforge.core.errors import PyforgeError
 
-from .engines import run_tea_test_review_engine
+from .engines import WARDEN_TEA_REVIEW_RUNNER_ENV, run_tea_test_review_engine, tea_review_runner
 from .hooks import PR_GATE_SCAN
+from .models import ErrorKind
 
-TEA_TEST_REVIEW_BINARY = "tea-test-review"
-
-# The one skip that never reaches the report: the binary is not on PATH, so
-# no run started (Story 9.3, omit-not-error). Story 13.2: every other skip
-# (a run that started and gave no trusted verdict) does reach it.
-_BINARY_ABSENT_REASON = f"{TEA_TEST_REVIEW_BINARY} not found on PATH"
-
-# argv defaults (--base, --agent, timeout) live in ``engines.run_tea_test_
-# review_engine`` (Story 11.3); warden Story 13.1 / CAP-23 documents the
-# full remote-tracking ref for ``--base``.
+# The scanner's id and its name in the report, not a command (Story 40.1).
+# What warden hands the runner (--skill, --base, --json, the timeout) lives in
+# ``engines.run_tea_test_review_engine`` (Story 11.3).
+TEA_SCANNER_ID = "tea-test-review"
 
 
 class TeaRunOutcome(Protocol):
@@ -106,8 +123,7 @@ class TeaRosterMissingError(PyforgeError, RuntimeError):
     ``tea`` entry at all. Fail-CLOSED by architecture mandate (suite:AD-10:
     "31.1 / 11.2 refuse when the suite:AD-9 roster lacks tea", resolved
     2026-09-07 per DW-FU-11-2) -- distinct from the fail-open case where the
-    roster DOES carry ``tea`` but the binary is merely absent from THIS
-    process's PATH (an environmental blip, not a governance gap).
+    roster DOES carry ``tea`` but no runner is named (not a governance gap).
     Deliberately NOT caught by ``TeaAdvisoryScanPlugin``'s
     belt-and-suspenders fail-open net -- it must propagate out of the
     PR-gate scan so ``cli.py`` can record it as a loud ``CONFIG_VALIDATION``
@@ -153,21 +169,27 @@ class TeaAdvisoryResult:
     skipped_reason: str | None
 
 
-def _default_runner(binary: str, target: Path, json_path: Path) -> TeaRunOutcome:
-    """Invoke the real ``tea-test-review`` binary via ``engines.run_tea_test_
-    review_engine`` (Story 11.3 — the package's sole subprocess seam).
-    Markdown and JSON outputs stay out of ``target``; the engines entry
-    point owns the report scratch file. The real binary is NEVER run inside
-    this repo's own test suite: the "TEA absent" test relies on the real
-    absent binary, the "low score"/"runner errors" tests inject their own
-    ``runner``, and Story 13.1's argv test replaces ``_engine_env``."""
-    text, error, exit_code = run_tea_test_review_engine(binary=binary, cwd=target)
+def _default_runner(command: Sequence[str], target: Path, json_path: Path) -> TeaRunOutcome:
+    """Run the operator's runner via ``engines.run_tea_test_review_engine``
+    (Story 11.3 -- the package's sole subprocess seam) and hand its JSON on
+    at ``json_path``. The message for a command that does not exist names the
+    setting and leaves the command line out: the report may be published."""
+    text, error, exit_code = run_tea_test_review_engine(runner=command, cwd=target)
     if error is not None:
+        if error.kind is ErrorKind.ENGINE_UNAVAILABLE:
+            raise RuntimeError(
+                f"the command {WARDEN_TEA_REVIEW_RUNNER_ENV} names could not be started: "
+                "it, or the interpreter its first line names, does not exist"
+            )
         raise RuntimeError(error.message)
     if exit_code is None:
-        raise RuntimeError("tea-test-review did not complete")
+        raise RuntimeError("the runner did not complete")
     json_path.write_text(text or "", encoding="utf-8")
     return types.SimpleNamespace(returncode=exit_code)
+
+
+def _did_not_run(reason: str) -> TeaAdvisoryResult:
+    return TeaAdvisoryResult(ran=False, score=None, recommendation=None, summary="", skipped_reason=reason)
 
 
 def run_tea_test_review(
@@ -175,32 +197,25 @@ def run_tea_test_review(
     *,
     runner: TeaRunner | None = None,
 ) -> TeaAdvisoryResult:
-    """Wrapper over the ``tea-test-review`` CLI -- fail-open for an
+    """Run the TEA review and read its verdict -- fail-open for an
     environmental problem, fail-CLOSED for a governance gap (suite:AD-10).
 
     No ``runner`` injected (the real default-resolution path): the suite:AD-9
     roster is checked FIRST -- a roster with no ``tea`` entry at all raises
     ``TeaRosterMissingError`` (never caught by this function; it is meant
-    to propagate) regardless of whether a same-named binary happens to be
-    reachable on PATH anyway (a leaked/ambient copy from an unrelated
-    environment is exactly the ungoverned state suite:AD-10 refuses, not a reason
-    to proceed). Only once the roster confirms ``tea`` is provisioned does
-    an absent binary degrade to the ordinary fail-open ``ran=False`` (no
-    subprocess spawned) -- that combination is a transient environmental
-    gap, not a governance one. A present binary that errors (an exit code
-    outside ``{0, 1}``, a timeout, no/garbled ``--json`` output) ALSO
-    degrades to ``ran=False`` -- the advisory contract for an environmental
-    problem is "contribute no score, never error", not "assume the tool
-    works" (the plugin reports such a started-then-skipped run as a skip
-    record, Story 13.2). Exit 0 and exit 1 are BOTH trusted (``test-review.js``'s own
-    documented semantics: exit 1 is a legitimate "verdict fail" -- a real
-    score below ``--min-score`` -- never a subprocess failure); only an
-    exit code outside that pair is treated as untrusted, regardless of
-    whatever JSON happens to exist at ``json_path``. A
-    ``{"skipped": true, ...}`` or ``{"promptOnly": true, ...}`` verdict
-    (the CLI's own documented shapes for "no changed test files" /
-    ``--agent none``) is likewise treated as nothing-to-report, not a
-    failure.
+    to propagate) whether or not a runner is named. Only once the roster
+    confirms ``tea`` is provisioned is ``WARDEN_TEA_REVIEW_RUNNER`` read; with
+    no usable runner there, nothing is started and the result says what is
+    missing. A runner that errors (an exit code outside ``{0, 1}``, a
+    timeout, no or garbled ``--json`` output) ALSO degrades to ``ran=False``
+    -- the advisory contract for an environmental problem is "contribute no
+    score, never error", not "assume the tool works". Exit 0 and exit 1 are
+    BOTH trusted (exit 1 is a review that judged the tests poor, never a
+    subprocess failure); only an exit code outside that pair is treated as
+    untrusted, regardless of whatever JSON happens to exist at ``json_path``.
+    A ``{"skipped": true, ...}`` or ``{"promptOnly": true, ...}`` verdict is
+    likewise treated as nothing-to-report, not a failure, and an object with
+    neither a score nor a recommendation is no verdict.
     """
     if runner is None:
         if not _ad9_roster_has_tea(target):
@@ -210,31 +225,24 @@ def run_tea_test_review(
                 "entry -- run `steward provision --module tea` before "
                 "enabling WARDEN_OPTIONAL_SCANNERS=tea-test-review "
                 "(suite:AD-10: an unprovisioned tool refuses loudly; a "
-                "provisioned tool merely absent from this process's PATH "
-                "still fails open)"
+                "provisioned tool with no runner named still fails open)"
             )
-        binary = shutil.which(TEA_TEST_REVIEW_BINARY)
-        if binary is None:
-            return TeaAdvisoryResult(
-                ran=False,
-                score=None,
-                recommendation=None,
-                summary="",
-                skipped_reason=_BINARY_ABSENT_REASON,
-            )
-        active_runner: TeaRunner = partial(_default_runner, binary)
+        command, no_runner = tea_review_runner()
+        if no_runner is not None:
+            return _did_not_run(no_runner)
+        active_runner: TeaRunner = partial(_default_runner, command)
     else:
         active_runner = runner
     try:
         with tempfile.TemporaryDirectory() as tmp_dir:
             json_path = Path(tmp_dir) / "tea-test-review.json"
             completed = active_runner(target, json_path)
-            # test-review.js's own documented semantics: exit 0 = clean pass,
-            # exit 1 = a legitimate "verdict fail" (score below --min-score)
-            # carrying a real, trustworthy score -- neither is a subprocess
-            # failure. Any OTHER exit code is untrusted (defense in depth,
-            # belt-and-suspenders per the module docstring): whatever JSON
-            # happens to exist at json_path is not read at all.
+            # The runner's contract: exit 0 = clean pass, exit 1 = a review
+            # that judged the tests poor, carrying a real, trustworthy score
+            # -- neither is a subprocess failure. Any OTHER exit code is
+            # untrusted (defense in depth, belt-and-suspenders per the module
+            # docstring): whatever JSON happens to exist at json_path is not
+            # read at all.
             if completed is not None and completed.returncode not in (0, 1):
                 raise RuntimeError(f"tea-test-review exited {completed.returncode} -- verdict not trusted")
             with json_path.open("r", encoding="utf-8") as handle:
@@ -242,30 +250,12 @@ def run_tea_test_review(
     except Exception as exc:  # noqa: BLE001 -- fail-open: any runner/parse
         # failure (missing binary side effect, non-zero exit that wrote no
         # file, a timeout, invalid JSON, ...) is "skipped", never raised.
-        return TeaAdvisoryResult(
-            ran=False,
-            score=None,
-            recommendation=None,
-            summary="",
-            skipped_reason=(f"tea-test-review run failed: {type(exc).__name__}: {exc}"),
-        )
+        return _did_not_run(f"tea-test-review run failed: {type(exc).__name__}: {exc}")
     if not isinstance(raw, Mapping):
-        return TeaAdvisoryResult(
-            ran=False,
-            score=None,
-            recommendation=None,
-            summary="",
-            skipped_reason="tea-test-review produced a non-object verdict",
-        )
+        return _did_not_run("tea-test-review produced a non-object verdict")
     if raw.get("skipped") or raw.get("promptOnly"):
         reason = raw.get("reason")
-        return TeaAdvisoryResult(
-            ran=False,
-            score=None,
-            recommendation=None,
-            summary="",
-            skipped_reason=(str(reason) if reason else "tea-test-review reported nothing to review"),
-        )
+        return _did_not_run(str(reason) if reason else "tea-test-review reported nothing to review")
     score_raw = raw.get("qualityScore")
     score = (
         int(score_raw)
@@ -274,6 +264,8 @@ def run_tea_test_review(
     )
     recommendation_raw = raw.get("recommendation")
     recommendation = str(recommendation_raw) if isinstance(recommendation_raw, str) else None
+    if score is None and recommendation is None:
+        return _did_not_run("tea-test-review produced a verdict with neither a score nor a recommendation")
     violations = raw.get("violations")
     violations_text = ""
     if isinstance(violations, Mapping):
@@ -312,13 +304,13 @@ class TeaAdvisoryScanPlugin:
 
     ``runner`` (defaults to ``None``, forwarded verbatim to
     ``run_tea_test_review``) is the sole test-injection seam -- production
-    code never supplies one, so a shipped scan always resolves the real
-    suite:AD-9 roster + binary via ``_ad9_roster_has_tea``/``shutil.which``."""
+    code never supplies one, so a shipped scan always reads the real
+    suite:AD-9 roster and the operator's runner setting."""
 
     hook_spec: str = PR_GATE_SCAN.name
-    owner: str = "tea-test-review"
+    owner: str = TEA_SCANNER_ID
     is_default: bool = False
-    scanner_id: str = "tea-test-review"
+    scanner_id: str = TEA_SCANNER_ID
 
     def __init__(self, *, runner: TeaRunner | None = None) -> None:
         self._runner = runner
@@ -337,23 +329,21 @@ class TeaAdvisoryScanPlugin:
 
     def _contribute(self, context: MutableMapping[str, Any]) -> None:
         """Fail-open at the plugin boundary too (belt-and-suspenders): no
-        subprocess/parse/binary defect ever raises. The ONE deliberate
+        subprocess/parse/runner defect ever raises. The ONE deliberate
         exception is ``TeaRosterMissingError`` (suite:AD-10, DW-FU-11-2) --
         re-raised, not swallowed, so a genuinely unprovisioned suite:AD-9 roster
         propagates out of the PR-gate scan for ``cli.py`` to record as a
         loud ``CONFIG_VALIDATION`` error instead of a silent no-op.
 
-        Story 13.2 (WARDEN-CAP-23): a run that started and gave
-        no trusted verdict (a non-0/1 exit such as TEA's ENV_ERROR on a
-        missing ``--base`` ref, a runner error, an unparsable or non-object
-        verdict, or TEA's own skip) appends one skip record -- ``tool``,
-        ``skipped: True``, ``reason`` and a ``summary`` for the text
-        renderer, with no score and no recommendation -- so a skipped
-        review no longer looks like TEA never enabled. It supersedes
-        Story 11.2's "runner errors leave no note" row for that case. An
-        absent binary (no run started) still contributes nothing
-        (Story 9.3, omit-not-error). A skip record is advisory like every
-        note: never ``plugin_findings``, a rung or the exit code."""
+        Stories 13.2 and 40.1 (WARDEN-CAP-23): an enabled review that
+        gave no trusted verdict (no runner named, a non-0/1 exit such as
+        one on a missing ``--base`` ref, a runner error, an unparsable or
+        non-object verdict, or the skill's own skip) appends one skip
+        record -- ``tool``, ``skipped: True``, ``reason`` and a
+        ``summary`` for the text renderer, with no score and no
+        recommendation -- so the report tells a skipped review from a scan
+        with TEA not enabled. A skip record is advisory like a scored note:
+        it is not in ``plugin_findings`` and moves no rung or exit code."""
         target = context.get("target")
         if not isinstance(target, Path):
             return
@@ -363,8 +353,6 @@ class TeaAdvisoryScanPlugin:
             raise
         except Exception:  # noqa: BLE001 -- fail-open: never raise (except
             # the roster-missing refusal above, which suite:AD-10 requires loud)
-            return
-        if not result.ran and result.skipped_reason in (None, _BINARY_ABSENT_REASON):
             return
         notes = context.get("advisory_notes")
         if not isinstance(notes, list):

@@ -124,7 +124,7 @@ def test_the_fix_solver_runs_pixi_scrubbed(monkeypatch: pytest.MonkeyPatch, tmp_
 
 @pytest.mark.usefixtures("credential_env")
 def test_an_engine_that_is_not_pixi_keeps_the_parent_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-    """The scrub is pixi's alone: an engine like ``tea-test-review`` needs the agent's credentials."""
+    """The scrub is pixi's alone: the TEA advisory's runner needs the operator's credentials."""
     seen: list[dict[str, str]] = []
 
     def fake_run(argv, **kwargs):

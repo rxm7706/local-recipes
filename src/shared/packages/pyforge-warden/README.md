@@ -104,7 +104,10 @@ no adjacent Python source).
 **Optional scanners** are the seven ids in `OPTIONAL_SCANNER_IDS`
 (`scanner_plugins.py`): `checkmarx`, `sonar`, `blackduck`, `ghas` and
 `profile-local` are stubs; `opengrep` (SAST) and `tea-test-review` are
-advisory lenses that add `advisory_notes`, never `plugin_findings`. A
+advisory lenses that add `advisory_notes`, never `plugin_findings`.
+`tea-test-review` also needs a runner the operator names in
+`WARDEN_TEA_REVIEW_RUNNER`; without one the report says the review did not run
+(`docs/how-to/scan-for-compliance-with-warden.md`). A
 default run does not require them. Enable
 with `WARDEN_OPTIONAL_SCANNERS` (comma-separated ids). Enabling an optional
 scanner may add `plugin_findings`; it cannot replace the Warden verdict

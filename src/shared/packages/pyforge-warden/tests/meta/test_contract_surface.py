@@ -17,7 +17,8 @@ Derivation rules, stated so the guard is not blind:
   its ``runner`` seam (a scored run and a run that skipped); ``actuation`` from ``actuator.Actuation`` built
   once with no optional field and once with every one, walked into one record per nested object or list item.
 * Engines: every ``engines.*_VERSION_RANGE`` constant (the name, lower-cased with ``-`` for ``_``) plus
-  ``tea_advisory.TEA_TEST_REVIEW_BINARY``, which has no range; its agent is ``engines._TEA_DEFAULT_AGENT``.
+  ``tea_advisory.TEA_SCANNER_ID``, a runner the operator names (``engines.WARDEN_TEA_REVIEW_RUNNER_ENV``), which
+  has no range.
 * Bundled data: the entries of the package's ``data/`` directory; each one's readers are the kernel modules
   holding the entry's name as an exact string constant.
 * Refresh scripts: the package's ``scripts/refresh_*.py``.
@@ -387,7 +388,7 @@ def _advisory_slots() -> Slots:
     assert error is None and notes, "the synthetic opengrep run built no note"
     records: list[Mapping[str, object]] = [notes[0].to_dict()]
     for runner in (_scored_tea_run, _skipped_tea_run):
-        context: dict[str, Any] = {"enabled_optional": (tea_advisory.TEA_TEST_REVIEW_BINARY,), "target": Path("t")}
+        context: dict[str, Any] = {"enabled_optional": (tea_advisory.TEA_SCANNER_ID,), "target": Path("t")}
         tea_advisory.TeaAdvisoryScanPlugin(runner=runner).call("around", context)
         records.extend(context["advisory_notes"])
     return {_advisory_label(note): (frozenset(note), frozenset()) for note in records}
@@ -422,7 +423,7 @@ def _engines_derived() -> dict[str, str | None]:
         for name, value in vars(engines).items()
         if name.endswith("_VERSION_RANGE") and isinstance(value, SpecifierSet)
     }
-    out[tea_advisory.TEA_TEST_REVIEW_BINARY] = None
+    out[tea_advisory.TEA_SCANNER_ID] = None
     return out
 
 
@@ -806,9 +807,13 @@ def test_engines_match_contract(contract_text: str) -> None:
     assert _engines_problems(_engines_derived(), contract_text) == []
 
 
-def test_tea_row_names_its_agent(contract_text: str) -> None:
-    row = _keyed_rows(contract_text, H_ENGINES)[tea_advisory.TEA_TEST_REVIEW_BINARY]
-    assert f"--agent {engines._TEA_DEFAULT_AGENT}" in _tokens(" | ".join(row))
+def test_tea_row_names_its_runner_setting_and_arguments(contract_text: str) -> None:
+    """The row states what warden adds to the operator's command, and the setting that names the command."""
+    row = " | ".join(_keyed_rows(contract_text, H_ENGINES)[tea_advisory.TEA_SCANNER_ID])
+    assert engines.WARDEN_TEA_REVIEW_RUNNER_ENV in _tokens(row)
+    arguments = f"--skill {engines.TEA_TEST_REVIEW_SKILL} --base {engines._TEA_DEFAULT_BASE_REF} --json <file>"
+    assert arguments in _tokens(row)
+    assert f"{engines.TEA_TEST_REVIEW_TIMEOUT_SECONDS:.0f} s" in row
 
 
 def test_bundled_data_matches_contract(contract_text: str) -> None:

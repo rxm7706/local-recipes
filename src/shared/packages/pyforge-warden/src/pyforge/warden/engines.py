@@ -87,11 +87,11 @@ from __future__ import annotations
 import dataclasses
 import os
 import re
-import shutil
+import shlex
 import subprocess
 import tempfile
 import tomllib
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -302,12 +302,14 @@ def pixi_build_refusal(root: Path) -> str | None:
     return None
 
 
-# Story 11.3: ``tea-test-review`` advisory spawn budget — mirrors the CLI's
-# own ``--timeout-ms`` default (1800 s). Not in {1, 2, 130}, same sole-
+# Story 11.3: the TEA advisory's spawn budget. Not in {1, 2, 130}, same sole-
 # ownership exit-literal guard rationale as ``DEPTRY_TIMEOUT_SECONDS``.
 TEA_TEST_REVIEW_TIMEOUT_SECONDS = 1800.0
+# Story 13.1: the full remote-tracking ref, never a short ``origin/main``.
 _TEA_DEFAULT_BASE_REF = "refs/remotes/origin/main"
-_TEA_DEFAULT_AGENT = "claude"
+# Story 40.1: the skill warden asks for, and the setting that names the command to run it.
+TEA_TEST_REVIEW_SKILL = "bmad-tea-test-review"
+WARDEN_TEA_REVIEW_RUNNER_ENV = "WARDEN_TEA_REVIEW_RUNNER"
 
 # Story 15.1: opengrep SAST advisory spawn budget (local rules only).
 OPENGREP_TIMEOUT_SECONDS = 300.0
@@ -566,53 +568,54 @@ def run_pixi_lock(*, cwd: Path, timeout: float = PIXI_LOCK_TIMEOUT_SECONDS) -> t
     return None, exit_code
 
 
+def tea_review_runner(environ: Mapping[str, str] | None = None) -> tuple[tuple[str, ...], str | None]:
+    """Story 40.1 (WARDEN-REQ-51): the runner the operator names for the TEA advisory, as ``(words, None)``, or
+    ``((), reason)`` when ``WARDEN_TEA_REVIEW_RUNNER`` names none that warden may start.
+
+    The variable is the only place warden reads a runner from: there is no default, and no configuration key or file
+    of the scanned project is asked. It is split into words as a POSIX shell splits them and never handed to a shell.
+    Its first word must be an absolute path: a bare word would be looked up on PATH and a relative path in the
+    scanned project, and warden would then run what it found there, not what the operator named."""
+    env = os.environ if environ is None else environ
+    try:
+        words = tuple(shlex.split(env.get(WARDEN_TEA_REVIEW_RUNNER_ENV, "")))
+    except ValueError as exc:
+        return (), f"{WARDEN_TEA_REVIEW_RUNNER_ENV} cannot be read as a command line: {exc}"
+    if not words:
+        return (), (
+            f"no runner is named: set {WARDEN_TEA_REVIEW_RUNNER_ENV} to a command that runs the skill "
+            f"{TEA_TEST_REVIEW_SKILL}"
+        )
+    if not os.path.isabs(words[0]):
+        return (), f"{WARDEN_TEA_REVIEW_RUNNER_ENV} must start with the absolute path of a command"
+    return words, None
+
+
 def run_tea_test_review_engine(
     *,
-    binary: str,
+    runner: Sequence[str],
     cwd: Path,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
-    """Story 11.3: run ``tea-test-review`` through ``_engine_env`` (the sole
-    subprocess seam). ``--json`` names ``_engine_env``'s machine-output
-    tempfile; ``--output`` names a scratch markdown report in system temp
-    that this call creates and removes — never ``cwd``. Returns the decoded
-    ``--json`` text, a typed ``ErrorRecord`` (or ``None``), and the child's
-    exit code — same triple shape as ``_engine_env`` itself."""
-    try:
-        handle, report_path = tempfile.mkstemp(suffix=".md", prefix="pdos-tea-report-")
-    except OSError as exc:
-        return (
-            None,
-            ErrorRecord(
-                kind=ErrorKind.ENGINE_EXECUTION_FAILED,
-                owner="tea-test-review",
-                message=f"could not create a temp report file: {exc.__class__.__name__}",
-            ),
-            None,
-        )
-    try:
-        os.close(handle)
-        text, error, exit_code = _engine_env(
-            lambda json_output_path: [
-                binary,
-                "--base",
-                _TEA_DEFAULT_BASE_REF,
-                "--output",
-                report_path,
-                "--json",
-                json_output_path,
-                "--agent",
-                _TEA_DEFAULT_AGENT,
-            ],
-            owner="tea-test-review",
-            cwd=cwd,
-            timeout=TEA_TEST_REVIEW_TIMEOUT_SECONDS,
-        )
-        return text, error, exit_code
-    finally:
-        try:
-            os.unlink(report_path)
-        except OSError:
-            pass
+    """Run the operator's TEA runner through ``_engine_env`` (the sole subprocess seam; Story 11.3, Story 40.1).
+
+    ``runner`` is the operator's words, from ``tea_review_runner``. Warden appends the skill to run, the base ref to
+    diff from and ``--json`` with ``_engine_env``'s machine-output tempfile. Returns the decoded ``--json`` text, a
+    typed ``ErrorRecord`` (or ``None``), and the child's exit code, the same triple as ``_engine_env`` itself. The
+    runner's whole contract is in ``tea_advisory``'s module docstring."""
+    return _engine_env(
+        lambda json_output_path: [
+            *runner,
+            "--skill",
+            TEA_TEST_REVIEW_SKILL,
+            "--base",
+            _TEA_DEFAULT_BASE_REF,
+            "--json",
+            json_output_path,
+        ],
+        owner="tea-test-review",
+        cwd=cwd,
+        timeout=TEA_TEST_REVIEW_TIMEOUT_SECONDS,
+    )
 
 
 def build_opengrep_scan_argv(
@@ -976,21 +979,13 @@ def _doctor_check_feed(
 
 
 def _doctor_check_tea(target: Path) -> DoctorCheck:
-    """Story 11.2 (suite:AD-9): the ``tea-test-review`` advisory scanner's
-    presence self-check -- ALWAYS ``ok=True`` (mirrors ``_doctor_check_feed``'s
-    own "operating air-gapped" convention one level up): an advisory lens
-    has no default gate to fail against, so there is nothing for
-    ``--doctor`` to flag even when TEA is fully absent (the shipped
-    default: this repo's own ``pyforge-warden`` pixi environment does not
-    depend on the ``bmad-method-test-architecture-enterprise`` conda
-    package). Names which HALF is present/absent -- the suite:AD-9 roster entry
-    (``target/_bmad/custom/config.toml``'s ``[modules.tea]`` table, written
-    by ``steward provision --module tea``) and the ``tea-test-review``
-    binary on PATH -- so an operator can tell "never provisioned" apart
-    from "provisioned but not installed in THIS environment". A malformed
-    or unreadable ``config.toml`` degrades to "no roster entry" (informational,
-    not a doctor problem — the same fail-open posture ``run_tea_test_review``
-    itself uses for a broken binary)."""
+    """Story 11.2 (suite:AD-9), Story 40.1: what the ``tea-test-review`` advisory scanner still needs -- ALWAYS
+    ``ok=True`` (mirrors ``_doctor_check_feed``'s own "operating air-gapped" convention one level up): an advisory
+    lens has no default gate to fail against, so there is nothing for ``--self-check`` to flag even when TEA is
+    fully absent. Names which HALF is missing -- the suite:AD-9 roster entry (``target/_bmad/custom/config.toml``'s
+    ``[modules.tea]`` table, written by ``steward provision --module tea``) and the runner the operator names
+    (``tea_review_runner``) -- and does not start the runner. A malformed or unreadable ``config.toml`` degrades to
+    "no roster entry" (informational, not a doctor problem)."""
     config_path = target / "_bmad" / "custom" / "config.toml"
     roster_present = False
     if config_path.is_file():
@@ -1002,29 +997,16 @@ def _doctor_check_tea(target: Path) -> DoctorCheck:
         modules = document.get("modules")
         if isinstance(modules, Mapping):
             roster_present = "tea" in modules
-    binary_present = shutil.which("tea-test-review") is not None
-    if roster_present and binary_present:
-        message = (
-            "tea-test-review: [modules.tea] roster entry and binary both "
-            "present -- the advisory scanner can run when enabled via "
-            "WARDEN_OPTIONAL_SCANNERS=tea-test-review"
-        )
-    elif roster_present:
-        message = (
-            "tea-test-review: [modules.tea] roster entry present but the "
-            "binary is not on PATH -- the advisory scanner contributes "
-            "nothing until it is installed"
-        )
-    elif binary_present:
-        message = (
-            "tea-test-review: binary on PATH but no [modules.tea] roster "
-            "entry -- steward provision --module tea has not run here"
-        )
+    _runner, no_runner = tea_review_runner()
+    missing = [] if roster_present else ["no [modules.tea] roster entry: run steward provision --module tea"]
+    if no_runner is not None:
+        missing.append(no_runner)
+    if missing:
+        message = "operating without tea-test-review: " + "; ".join(missing)
     else:
         message = (
-            "operating without tea-test-review: no [modules.tea] roster "
-            "entry and no binary on PATH -- the advisory scanner "
-            "contributes nothing"
+            "tea-test-review: [modules.tea] roster entry present and a runner named -- the advisory scanner can "
+            "run when enabled via WARDEN_OPTIONAL_SCANNERS=tea-test-review"
         )
     return DoctorCheck(name="tea", ok=True, message=message)
 

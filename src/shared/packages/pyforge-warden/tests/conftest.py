@@ -403,3 +403,17 @@ def _currency_ambient_feed_env(_feed_cache_root: Path) -> None:
             "python": _clean_cycle(runtime_version),
         },
     )
+
+
+# --- Story 40.1: the operator's own shell turns no optional scanner on here --
+#
+# ``WARDEN_TEA_REVIEW_RUNNER`` names a command that starts a harness session.
+# An operator who exported it, with ``WARDEN_OPTIONAL_SCANNERS``, and then ran
+# this suite would have in-process scans start one. A test that needs either
+# variable sets it itself.
+
+
+@pytest.fixture(autouse=True)
+def _no_ambient_optional_scanner(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("WARDEN_OPTIONAL_SCANNERS", raising=False)
+    monkeypatch.delenv("WARDEN_TEA_REVIEW_RUNNER", raising=False)

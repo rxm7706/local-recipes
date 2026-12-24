@@ -1380,8 +1380,8 @@ def _run_scan(args: argparse.Namespace) -> int:
     plugin_context: dict[str, object] = {
         "plugin_findings": [],
         "enabled_optional": enabled_optional,
-        # Story 11.2: TeaAdvisoryScanPlugin needs the scan target (to shell
-        # out to tea-test-review against it) and its own note channel,
+        # Story 11.2: TeaAdvisoryScanPlugin needs the scan target (the
+        # working folder of the operator's runner) and its own note channel,
         # separate from plugin_findings -- an advisory note is never a
         # Finding, so it must never be picked up by
         # findings_from_plugin_context below.

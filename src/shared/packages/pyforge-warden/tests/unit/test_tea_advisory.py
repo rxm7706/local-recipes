@@ -1,34 +1,36 @@
 """Unit tests — ``tea-test-review`` is a warden advisory finding (Story 11.2).
 
-Covers the intent-contract I/O matrix: a provisioned-but-unreachable TEA
-(fail-open, no note, no error), an unprovisioned AD-9 roster (fail-CLOSED,
+Covers the intent-contract I/O matrix: a provisioned TEA with no runner
+named (fail-open, one skip record that names the missing setting, no error;
+Story 40.1), an unprovisioned AD-9 roster (fail-CLOSED,
 ``TeaRosterMissingError`` -- AD-10, resolved 2026-09-07 per DW-FU-11-2), an
 injected low-scoring runner (a note appears, ``compose()``'s output is
 unaffected), and a runner that errors or returns unparsable output
 (fail-open: never raises; since Story 13.2 such a started-then-skipped run
-adds one skip record to the advisory, while the provisioned-but-unreachable
-case still adds nothing). Never
-invokes a real agent-backed ``tea-test-review`` run: the "binary absent"
-scenario is exercised via a deterministic ``shutil.which`` monkeypatch (see
-its own test's docstring for why — this repo's ambient dev shells can leak
-an unrelated pixi environment's ``tea-test-review`` copy onto ``PATH``),
-and every other scenario injects a fake ``runner`` that never shells out.
+adds one skip record to the advisory).
+
+A test either injects a fake ``runner`` that never shells out, or names a
+stand-in runner: a few lines of Python written to ``tmp_path`` and run by this
+interpreter. ``conftest.py`` clears ``WARDEN_TEA_REVIEW_RUNNER`` before each
+test, because the operator's own shell may name a real one.
 """
 
 from __future__ import annotations
 
 import json
+import shlex
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
+import pytest
 from pyforge.core.hooks import PluginRegistry
 
-from pyforge.warden import tea_advisory
+from pyforge.warden import engines, tea_advisory
 from pyforge.warden.hooks import PR_GATE_SCAN, invoke_pr_gate
 from pyforge.warden.scanner_plugins import OPTIONAL_SCANNER_IDS
 from pyforge.warden.tea_advisory import (
-    TeaAdvisoryResult,
     TeaAdvisoryScanPlugin,
     TeaRosterMissingError,
     run_tea_test_review,
@@ -38,9 +40,8 @@ from pyforge.warden.tea_advisory import (
 def _write_tea_roster(target: Path) -> None:
     """Write a minimal AD-9 module roster naming ``tea`` as provisioned
     (``[modules.tea]``) -- what ``steward provision --module tea`` writes.
-    Used by every test that means to exercise the "roster present, binary
-    merely unreachable" fail-open case, as distinct from "roster lacks tea
-    entirely" (fail-closed)."""
+    Used by every test that means to exercise a provisioned TEA, as distinct
+    from "roster lacks tea entirely" (fail-closed)."""
     config_dir = target / "_bmad" / "custom"
     config_dir.mkdir(parents=True, exist_ok=True)
     (config_dir / "config.toml").write_text('[modules.tea]\nversion = "1.0"\n', encoding="utf-8")
@@ -53,8 +54,7 @@ def test_roster_missing_raises_when_scanner_would_run(tmp_path):
     """The chosen resolution for DW-FU-11-2: a target with no AD-9 roster
     at all (never provisioned via ``steward provision --module tea``)
     raises ``TeaRosterMissingError`` -- a hard refusal, never a silent
-    ``ran=False`` pass -- regardless of whether a binary happens to be on
-    PATH (not stubbed here on purpose: the roster check must fire first)."""
+    ``ran=False`` pass -- before the runner setting is read."""
     try:
         run_tea_test_review(tmp_path)
     except TeaRosterMissingError as exc:
@@ -82,9 +82,8 @@ def test_roster_present_but_empty_modules_table_still_refuses(tmp_path):
 
 
 def test_roster_missing_never_calls_runner(tmp_path):
-    """The roster check happens BEFORE any runner would be consulted --
-    the default (``runner=None``) path raises before looking at PATH at
-    all, mirroring the old presence-probe-is-the-gate pin one level up."""
+    """The roster check happens BEFORE any runner would be consulted: the
+    default (``runner=None``) path raises before it reads the runner setting."""
     try:
         run_tea_test_review(tmp_path, runner=None)
     except TeaRosterMissingError:
@@ -93,7 +92,7 @@ def test_roster_missing_never_calls_runner(tmp_path):
         raise AssertionError("expected TeaRosterMissingError, none raised")
 
 
-# --- run_tea_test_review: TEA provisioned but unreachable (fail-open) -----
+# --- run_tea_test_review: the engine seam reports a typed error (fail-open) ---
 
 
 def test_default_runner_engine_error_is_fail_open(monkeypatch, tmp_path):
@@ -101,16 +100,16 @@ def test_default_runner_engine_error_is_fail_open(monkeypatch, tmp_path):
     from pyforge.warden.models import ErrorKind, ErrorRecord
 
     _write_tea_roster(tmp_path)
-    monkeypatch.setattr(tea_advisory.shutil, "which", lambda name: "/bin/tea-test-review")
+    monkeypatch.setenv("WARDEN_TEA_REVIEW_RUNNER", "/opt/stand-in/runner")
     monkeypatch.setattr(
         tea_advisory,
         "run_tea_test_review_engine",
         lambda **_: (
             None,
             ErrorRecord(
-                kind=ErrorKind.ENGINE_UNAVAILABLE,
+                kind=ErrorKind.ENGINE_TIMEOUT,
                 owner="tea-test-review",
-                message="engine binary for 'tea-test-review' not found on PATH",
+                message="engine 'tea-test-review' exceeded the 1800.0s timeout",
             ),
             None,
         ),
@@ -119,43 +118,7 @@ def test_default_runner_engine_error_is_fail_open(monkeypatch, tmp_path):
     result = run_tea_test_review(tmp_path)
 
     assert result.ran is False
-    assert "not found on PATH" in (result.skipped_reason or "")
-
-
-def test_fail_open_when_binary_absent(monkeypatch, tmp_path):
-    """Roster present (provisioned) but the binary is not on THIS
-    process's PATH -- an environmental blip, not a governance gap (AD-10
-    only governs the roster half). Deterministic monkeypatch, not ambient
-    absence: this repo's dev shells can leak an unrelated pixi
-    environment's ``tea-test-review`` copy onto ``PATH`` even inside a
-    scoped ``pixi run -e pyforge-warden`` invocation (verified live), so
-    relying on the pyforge-warden env's own (genuinely tea-less) dependency
-    set alone would make this test environment-dependent."""
-    _write_tea_roster(tmp_path)
-    monkeypatch.setattr(tea_advisory.shutil, "which", lambda name: None)
-
-    result = run_tea_test_review(tmp_path)
-
-    assert result == TeaAdvisoryResult(
-        ran=False,
-        score=None,
-        recommendation=None,
-        summary="",
-        skipped_reason="tea-test-review not found on PATH",
-    )
-
-
-def test_absent_binary_never_calls_runner(monkeypatch, tmp_path):
-    """With the roster present, the presence probe happens BEFORE any
-    runner would be consulted -- the default (``runner=None``) path never
-    even looks at an injected runner because there isn't one; this pins
-    that ``shutil.which`` is the gate, not an incidental side effect."""
-    _write_tea_roster(tmp_path)
-    monkeypatch.setattr(tea_advisory.shutil, "which", lambda name: None)
-
-    result = run_tea_test_review(tmp_path, runner=None)
-
-    assert result.ran is False
+    assert "exceeded the 1800.0s timeout" in (result.skipped_reason or "")
 
 
 # --- run_tea_test_review: injected runner, low score ------------------------
@@ -232,8 +195,8 @@ def test_runner_that_writes_malformed_json_is_fail_open(tmp_path):
 
 
 def test_runner_that_writes_nothing_is_fail_open(tmp_path):
-    """A non-zero exit that leaves no ``--json`` output (the real CLI's
-    exit 2/3 shape) degrades exactly like a runner exception -- opening the
+    """A runner that leaves no ``--json`` output degrades exactly like a
+    runner exception -- opening the
     never-written file raises, which the same handler catches."""
 
     def no_op_runner(target: Path, json_path: Path) -> None:
@@ -255,8 +218,8 @@ def test_runner_that_writes_a_non_object_json_is_fail_open(tmp_path):
 
 
 def test_skipped_verdict_is_fail_open_not_a_score(tmp_path):
-    """The real CLI's own documented shape for "no changed test files" --
-    treated as nothing-to-report, exactly like TEA absent."""
+    """The verdict shape for "no changed test files": nothing to report,
+    never a score."""
 
     def skipped_runner(target: Path, json_path: Path) -> None:
         _write_verdict(
@@ -303,10 +266,9 @@ def test_injected_runner_with_nan_score_does_not_raise(tmp_path):
 
 
 def test_injected_runner_exit_1_with_valid_json_is_still_trusted(tmp_path):
-    """``test-review.js``'s own documented semantics: exit 1 is a
-    legitimate "verdict fail" (a real score below ``--min-score``), never a
-    generic subprocess failure -- this story's own acceptance criterion
-    requires it stays trusted (``ran=True``, real score/recommendation)."""
+    """Exit 1 is a review that judged the tests poor, never a generic
+    subprocess failure: it stays trusted (``ran=True``, a real score and
+    recommendation)."""
 
     def exit_1_runner(target: Path, json_path: Path) -> subprocess.CompletedProcess[str]:
         _write_verdict(
@@ -327,10 +289,8 @@ def test_injected_runner_exit_1_with_valid_json_is_still_trusted(tmp_path):
 
 
 def test_injected_runner_exit_2_with_valid_json_is_fail_open(tmp_path):
-    """Only an exit code outside ``{0, 1}`` is untrusted/fail-open --
-    defense in depth (the real ``tea-test-review`` binary today never
-    leaves a JSON file behind on a genuine error exit, but this must
-    degrade even when one happens to exist at ``json_path``)."""
+    """An exit code outside ``{0, 1}`` is untrusted and fail-open, even
+    when a readable verdict sits at ``json_path``."""
 
     def exit_2_runner(target: Path, json_path: Path) -> subprocess.CompletedProcess[str]:
         _write_verdict(json_path, {"recommendation": "Approve", "qualityScore": 92})
@@ -439,8 +399,8 @@ _EXIT_2_REASON = "tea-test-review exited 2 -- verdict not trusted"
 
 
 def _exit_2_runner(target: Path, json_path: Path) -> subprocess.CompletedProcess[str]:
-    """TEA's ENV_ERROR: ``refs/remotes/origin/main`` does not exist, so the
-    CLI exits 2 and leaves no ``--json`` verdict."""
+    """A runner whose base ref ``refs/remotes/origin/main`` does not exist
+    exits 2 and leaves no ``--json`` verdict."""
     return subprocess.CompletedProcess(args=["tea-test-review"], returncode=2, stdout="", stderr="")
 
 
@@ -582,52 +542,14 @@ def test_full_scan_with_tea_not_enabled_carries_no_tea_record(monkeypatch, tmp_p
     assert rc == _scan_json(monkeypatch, capsys, tmp_path, enabled=False, plugin=None)[0]
 
 
-def test_full_scan_with_the_binary_absent_writes_no_record(monkeypatch, tmp_path, capsys):
-    """AC4: a roster naming ``tea`` but no binary on PATH is Story 9.3's
-    omit-not-error -- no record, no error, the same exit code."""
-    _write_tea_roster(tmp_path)
-    real_which = tea_advisory.shutil.which
-
-    def which_without_tea(name: str, *args: Any, **kwargs: Any) -> str | None:
-        return None if name == tea_advisory.TEA_TEST_REVIEW_BINARY else real_which(name, *args, **kwargs)
-
-    monkeypatch.setattr(tea_advisory.shutil, "which", which_without_tea)
-
-    rc_disabled, _ = _scan_json(monkeypatch, capsys, tmp_path, enabled=False, plugin=None)
-    rc_absent, absent = _scan_json(monkeypatch, capsys, tmp_path, enabled=True, plugin=TeaAdvisoryScanPlugin())
-
-    assert rc_absent == rc_disabled
-    assert absent.get("advisory") is None
-    assert not any(e["owner"] == "tea-test-review" for e in absent["errors"])
-
-
-def test_enabled_plugin_absent_binary_contributes_nothing(monkeypatch, tmp_path):
-    """Roster present (provisioned), binary merely unreachable -- fail-open,
-    contributes nothing. Distinct from the roster-missing case below, which
-    must raise instead."""
-    _write_tea_roster(tmp_path)
-    monkeypatch.setattr(tea_advisory.shutil, "which", lambda name: None)
-    plugin = TeaAdvisoryScanPlugin()  # no runner injected: real presence probe
-    context: dict[str, Any] = {
-        "enabled_optional": ("tea-test-review",),
-        "plugin_findings": [],
-        "advisory_notes": [],
-        "target": tmp_path,
-    }
-
-    plugin.call("around", context)
-
-    assert context["advisory_notes"] == []
-
-
 def test_enabled_plugin_roster_missing_raises_not_fail_open(tmp_path):
     """DW-FU-11-2 / AD-10, at the plugin boundary: unlike every other
     runner/parse/binary problem, ``TeaRosterMissingError`` is NOT absorbed
     by ``_contribute``'s belt-and-suspenders fail-open net -- it escapes
     ``call()`` too, so a genuinely unprovisioned AD-9 roster cannot pass
     through this plugin silently. No runner injected -- production shape
-    (real roster/PATH resolution); the roster check gates before any
-    runner (real or injected) would ever be consulted."""
+    (the real roster check, then the runner setting); the roster check
+    gates before any runner (named or injected) would ever be consulted."""
     plugin = TeaAdvisoryScanPlugin()
     context: dict[str, Any] = {
         "enabled_optional": ("tea-test-review",),
@@ -852,10 +774,8 @@ def test_tea_roster_missing_error_is_a_pyforge_error_and_a_runtime_error():
 
 
 def test_the_default_runner_passes_the_remote_tracking_ref_as_the_base(tmp_path: Path, monkeypatch) -> None:
-    """TEA diffs ``<base>...HEAD``; a short ``origin/main`` would resolve to a local branch or tag of that name
-    first and empty the review. The real binary is never run: ``engines._engine_env``'s spawn is replaced."""
-    from pyforge.warden import engines
-
+    """The review diffs ``<base>...HEAD``; a short ``origin/main`` would resolve to a local branch or tag of that
+    name first and empty the review. No process starts: ``engines._engine_env``'s spawn is replaced."""
     captured: dict[str, Any] = {}
 
     def fake_run(argv: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
@@ -870,14 +790,253 @@ def test_the_default_runner_passes_the_remote_tracking_ref_as_the_base(tmp_path:
 
     monkeypatch.setattr(engines.subprocess, "run", fake_run)
     json_path = tmp_path / "verdict.json"
-    tea_advisory._default_runner("tea-test-review", tmp_path, json_path)
+    tea_advisory._default_runner(("/opt/stand-in/runner", "--quiet"), tmp_path, json_path)
 
     argv = captured["argv"]
     kwargs = captured["kwargs"]
+    assert argv[:2] == ["/opt/stand-in/runner", "--quiet"]
     assert argv[argv.index("--base") + 1] == "refs/remotes/origin/main"
     assert kwargs["cwd"] == str(tmp_path)
     assert kwargs["stdin"] is subprocess.DEVNULL
     assert kwargs["env"]["NO_COLOR"] == "1"
     assert kwargs["timeout"] == engines.TEA_TEST_REVIEW_TIMEOUT_SECONDS
-    assert str(tmp_path) not in argv[argv.index("--output") + 1]
+    assert str(tmp_path) not in argv[argv.index("--json") + 1]
     assert json_path.read_text(encoding="utf-8")
+
+
+# --- warden Story 40.1 (WARDEN-REQ-51): the skill runs through the runner the operator names ----
+#
+# These drive the shipped registry through ``warden scan``. PATH holds one empty folder unless a test says
+# otherwise, so a command installed on the machine that runs the suite is not found by name.
+
+_RUNNER_SETTING = "WARDEN_TEA_REVIEW_RUNNER"
+_LOW_VERDICT = {
+    "recommendation": "Request Changes",
+    "qualityScore": 40,
+    "violations": {"critical": 0, "high": 2, "medium": 1, "low": 0},
+}
+_WRITE_LOW_VERDICT = f"open(out, 'w', encoding='utf-8').write({json.dumps(_LOW_VERDICT)!r})\n"
+
+
+def _stand_in(folder: Path, body: str) -> str:
+    """Write a stand-in runner and return the command line that names it. ``out`` is the ``--json`` file and
+    ``ran`` the marker the script leaves when it starts. The script's name holds a space, so the command line
+    works only if it is split as a shell splits it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    script = folder / "stand in.py"
+    script.write_text(
+        "import json, os, sys, time\n"
+        f"ran = {str(folder / 'ran.json')!r}\n"
+        "json.dump({'argv': sys.argv[1:], 'cwd': os.getcwd()}, open(ran, 'w', encoding='utf-8'))\n"
+        "out = sys.argv[sys.argv.index('--json') + 1]\n" + body,
+        encoding="utf-8",
+    )
+    return shlex.join([sys.executable, str(script)])
+
+
+@pytest.fixture
+def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """An empty project whose roster names ``tea``, with nothing on PATH."""
+    empty = tmp_path / "empty-path"
+    empty.mkdir()
+    monkeypatch.setenv("PATH", str(empty))
+    target = tmp_path / "project"
+    _write_tea_roster(target)
+    return target
+
+
+def _scan(monkeypatch, capsys, target: Path, *, enabled: bool = True) -> tuple[int, dict[str, Any]]:
+    """``warden scan`` over the shipped registry, as the operator runs it."""
+    from pyforge.warden.cli import main
+
+    if enabled:
+        monkeypatch.setenv("WARDEN_OPTIONAL_SCANNERS", "tea-test-review")
+    else:
+        monkeypatch.delenv("WARDEN_OPTIONAL_SCANNERS", raising=False)
+    rc = main(["scan", str(target), "--format", "json", "--allow-empty"])
+    return rc, json.loads(capsys.readouterr().out)
+
+
+def _assert_only_the_advisory_differs(baseline: tuple[int, dict[str, Any]], scanned: tuple[int, dict[str, Any]]):
+    assert scanned[0] == baseline[0]
+    assert baseline[1].get("advisory") is None
+    for key in baseline[1]:
+        if key != "advisory":
+            assert scanned[1][key] == baseline[1][key], f"{key!r} differs with the TEA advisory enabled"
+
+
+def _skip_reason(report: dict[str, Any]) -> str:
+    """The reason of the report's one skip record; anything else in the slot fails the test."""
+    (record,) = report["advisory"] or [None]
+    assert record is not None
+    assert set(record) == {"tool", "skipped", "reason", "summary"}
+    assert (record["tool"], record["skipped"]) == ("tea-test-review", True)
+    assert record["summary"] == f"skipped: {record['reason']}"
+    return record["reason"]
+
+
+def test_a_named_runner_s_review_is_reported_with_its_score_and_findings(monkeypatch, capsys, tmp_path, project):
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert scanned[1]["advisory"] == [
+        {
+            "tool": "tea-test-review",
+            "score": 40,
+            "recommendation": "Request Changes",
+            "summary": (
+                "tea-test-review: recommendation=Request Changes score=40 "
+                "violations(critical=0, high=2, low=0, medium=1)"
+            ),
+        }
+    ]
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+def test_a_named_runner_is_asked_for_the_skill_the_base_and_a_file(monkeypatch, capsys, tmp_path, project):
+    """The contract's arguments and working folder: the operator's own words first, then warden's three."""
+    command = _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT)
+    monkeypatch.setenv(_RUNNER_SETTING, f"{command} --profile 'two words'")
+
+    _scan(monkeypatch, capsys, project)
+
+    ran = json.loads((tmp_path / "runner" / "ran.json").read_text(encoding="utf-8"))
+    out = ran["argv"][-1]
+    assert ran["argv"] == [
+        "--profile",
+        "two words",
+        "--skill",
+        "bmad-tea-test-review",
+        "--base",
+        "refs/remotes/origin/main",
+        "--json",
+        out,
+    ]
+    assert Path(ran["cwd"]) == project.resolve()
+    assert project.resolve() not in Path(out).resolve().parents
+    assert not Path(out).exists(), "warden left the runner's output file behind"
+
+
+def test_a_named_runner_never_starts_while_the_scanner_is_not_enabled(monkeypatch, capsys, tmp_path, project):
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+
+    _rc, report = _scan(monkeypatch, capsys, project, enabled=False)
+
+    assert report.get("advisory") is None
+    assert not (tmp_path / "runner" / "ran.json").exists()
+
+
+@pytest.mark.parametrize("value", [None, "", "   "], ids=["unset", "empty", "blank"])
+def test_with_no_runner_named_the_report_says_so_and_names_the_setting(monkeypatch, capsys, project, value):
+    if value is not None:
+        monkeypatch.setenv(_RUNNER_SETTING, value)
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    reason = _skip_reason(scanned[1])
+    assert "no runner is named" in reason
+    assert _RUNNER_SETTING in reason
+    assert "bmad-tea-test-review" in reason
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+def test_the_removed_command_on_path_is_never_run(monkeypatch, capsys, tmp_path, project):
+    """A stand-in called ``tea-test-review`` sits on PATH and no runner is named: warden does not start it."""
+    on_path = tmp_path / "bin"
+    on_path.mkdir()
+    fake = on_path / "tea-test-review"
+    fake.write_text(f"#!/bin/sh\n: > '{tmp_path / 'started'}'\nexit 0\n", encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", str(on_path))
+
+    _rc, report = _scan(monkeypatch, capsys, project)
+
+    assert not (tmp_path / "started").exists()
+    assert "no runner is named" in _skip_reason(report)
+
+
+@pytest.mark.parametrize("where", ["on-path", "in-the-scanned-project"])
+def test_a_runner_that_is_not_an_absolute_path_is_never_started(monkeypatch, capsys, tmp_path, project, where):
+    """A bare word would be looked up on PATH and a relative path in the scanned project, so warden would run what it
+    found there, not what the operator named."""
+    folder = tmp_path / "bin" if where == "on-path" else project
+    folder.mkdir(exist_ok=True)
+    fake = folder / "my-runner"
+    fake.write_text(f"#!/bin/sh\n: > '{tmp_path / 'started'}'\nexit 0\n", encoding="utf-8")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path / "bin"))
+    monkeypatch.setenv(_RUNNER_SETTING, "my-runner" if where == "on-path" else "./my-runner")
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert not (tmp_path / "started").exists()
+    reason = _skip_reason(scanned[1])
+    assert _RUNNER_SETTING in reason
+    assert "absolute path" in reason
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+def test_an_unreadable_runner_setting_is_reported(monkeypatch, capsys, project):
+    monkeypatch.setenv(_RUNNER_SETTING, "/opt/runner 'unclosed")
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    reason = _skip_reason(scanned[1])
+    assert _RUNNER_SETTING in reason
+    assert "No closing quotation" in reason
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+@pytest.mark.parametrize(
+    ("exists", "expected"),
+    [(False, f"the command {_RUNNER_SETTING} names could not be started"), (True, "PermissionError")],
+    ids=["absent", "not-executable"],
+)
+def test_a_runner_that_cannot_start_is_reported_without_its_command_line(
+    monkeypatch, capsys, tmp_path, project, exists, expected
+):
+    """The operator's command line may carry a value that is not the report's to publish."""
+    if exists:
+        (tmp_path / "private-runner").write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setenv(_RUNNER_SETTING, f"{tmp_path / 'private-runner'} --profile private-value")
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    reason = _skip_reason(scanned[1])
+    assert expected in reason
+    assert "private" not in reason
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        (_WRITE_LOW_VERDICT + "sys.exit(2)\n", "exited 2 -- verdict not trusted"),
+        ("sys.exit(3)\n", "exited 3 -- verdict not trusted"),
+        ("", "JSONDecodeError"),
+        ("open(out, 'w', encoding='utf-8').write('The review went well.')\n", "JSONDecodeError"),
+        ("open(out, 'wb').write(b'\\xff\\xfe\\x00')\n", "non-utf-8"),
+        ("open(out, 'w', encoding='utf-8').write('[]')\n", "non-object verdict"),
+        ("open(out, 'w', encoding='utf-8').write('{}')\n", "neither a score nor a recommendation"),
+    ],
+    ids=["exit-2-with-a-verdict", "exit-3", "no-output", "prose", "not-utf-8", "not-an-object", "empty-object"],
+)
+def test_a_failing_or_malformed_runner_is_a_skip_record(monkeypatch, capsys, tmp_path, project, body, expected):
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", body))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert (tmp_path / "runner" / "ran.json").exists(), "the stand-in never started, so this proves nothing"
+    assert expected in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+def test_a_slow_runner_is_stopped_and_reported(monkeypatch, capsys, tmp_path, project):
+    monkeypatch.setattr(engines, "TEA_TEST_REVIEW_TIMEOUT_SECONDS", 1.0)
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", "time.sleep(60)\n" + _WRITE_LOW_VERDICT))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert "exceeded the 1.0s timeout" in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
