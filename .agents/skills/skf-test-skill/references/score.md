@@ -1,13 +1,11 @@
 ---
 nextStepFile: 'report.md'
 outputFile: '{report_file}'
-sourceAccessProtocol: 'references/source-access-protocol.md'
+sourceAccessProtocol: 'shared/references/source-access-protocol.md'
 scoringScript: 'scripts/compute-score.py'
 # §6 writes the verdict fields and the Completeness Score section through it.
 resultContextScript: 'scripts/build-result-context.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Test report prose in {document_output_language}. -->
 
 # Step 5: Score
 
@@ -35,7 +33,8 @@ Pass `effective_threshold` into the scoring-input JSON's `threshold` field in §
 
 The category scores are never read back out of the report: each is the output file of the script that computed it, in the run folder `{run_dir}` (init.md §6b), and §3b hands the files to the scoring script by path:
 
-- `coverage.json`: Export Coverage (coverage-check §2c)
+- `coverage.json`: Export Coverage (coverage-check §2c), on the surface that decides the verdict
+- `shadow-coverage.json` and `surface-choice.json`: the surface coverage-check §2b picked to show beside the verdict, and its coverage, when it picked one
 - `signatures.json`: Signature Accuracy and Type Coverage (coverage-check §2b; there is none at Quick tier, for a docs-only skill, at States 2 to 5, or for a stack or a reference app)
 - `coherence.json`: the combined coherence (coherence-contextual.md §5c; contextual mode only)
 - `external.json`: the external validation score (external-validators §4; its `externalScore` is null when neither validator scored)
@@ -67,13 +66,15 @@ Build the flags the script reads from what the earlier steps wrote: `mode` from 
 
 #### 3b. Run the Scoring Script
 
-Pass the §3a JSON and the score files that exist: `--signatures` when coverage-check scored the signatures, `--coherence` in contextual mode, and `--surface` whenever `{run_dir}/surface.json` exists (every run but a docs-only one). The script refuses a `docsOnly` that `coverage.json` contradicts and a `state2` that `surface.json` contradicts, so a flag a long run lost cannot skip Cap 2 or the State 2 deduction:
+Pass the §3a JSON and the score files that exist: `--signatures` when coverage-check scored the signatures, `--coherence` in contextual mode, `--surface` whenever `{run_dir}/surface.json` exists (every run but a docs-only one), and `--surface-choice` whenever coverage-check §2b wrote `{run_dir}/surface-choice.json`. When the command surface decides because the export surface counts no name, `--surface-choice` has the script skip Signature Accuracy and Type Coverage, as for a reference app, since no export signature or type was compared. Left out by mistake, the script reads that file beside `coverage.json` itself, else the counts in `signatures.json`, and says so in `scoringNotes` when that file's verdict is `command` or both counts are 0; it refuses the input when neither says whether an export was compared. The script refuses a `docsOnly` that `coverage.json` contradicts and a `state2` that `surface.json` contradicts, so a flag a long run lost cannot skip Cap 2 or the State 2 deduction:
 
 ```bash
-uv run {scoringScript} --json-input '<the §3a JSON>' --coverage "{run_dir}/coverage.json" [--signatures "{run_dir}/signatures.json"] [--coherence "{run_dir}/coherence.json"] --external "{run_dir}/external.json" [--surface "{run_dir}/surface.json"] > "{run_dir}/score.json"
+uv run {scoringScript} --json-input '<the §3a JSON>' --coverage "{run_dir}/coverage.json" [--signatures "{run_dir}/signatures.json"] [--coherence "{run_dir}/coherence.json"] --external "{run_dir}/external.json" [--surface "{run_dir}/surface.json"] [--surface-choice "{run_dir}/surface-choice.json"] > "{run_dir}/score.json"
 ```
 
 Where `{scoringScript}` is the path resolved from the frontmatter variable (relative to the skill root, i.e., the skf-test-skill/ directory).
+
+**The shadow score.** When `{run_dir}/shadow-coverage.json` exists, run the same command again with `--coverage "{run_dir}/shadow-coverage.json"` and without `--surface-choice`, writing `> "{run_dir}/shadow-score.json"`. It is information only: no verdict, threshold, cap or gap below reads it, and §6 shows it beside the verdict. A refusal or a failure of this run leaves `shadow-score.json` out, and §6 shows no shadow.
 
 Read its output from `{run_dir}/score.json`, where the report step's result contract reads `activeCategories` and `inconclusiveReasons` too. The script returns:
 - `weights`: final redistributed weights per category
@@ -121,7 +122,7 @@ When `thresholdFallback` is true, the script accepted a FAIL at the 80% floor: `
 Recommend the next workflow by the **settled verdict** (§3b); §6's settle writes the `nextWorkflow` that matches it.
 
 **IF PASS:**
-- Recommend export-skill: the skill is ready for export.
+- Recommend export-skill: the skill passed the checks the Completeness Score section's **Checked:** line names, so it is ready for export.
 - **Drift override:** if the `{outputFile}` frontmatter's `workspaceDrift`
   is `overridden` (init.md §5b wrote it when the user passed
   `--allow-workspace-drift` AND the workspace HEAD did not match
@@ -137,7 +138,7 @@ Recommend the next workflow by the **settled verdict** (§3b); §6's settle writ
 - Recommend update-skill: the skill needs remediation before export.
 
 **IF FAIL with a cap** (`capReason` is non-null: a cap fired, and no run passes until the tooling it names is restored):
-- `nextWorkflow` stays `'update-skill'`, but no skill edit lifts a cap, so the step to recommend is to restore the tooling the cap names and test again. Cap 1 (`tooling degraded`): make the tool `toolingStatus` names work again; for `frontmatter-validator-timeout`, the frontmatter validator must finish within 30 seconds. Cap 2 (`docs-only without external validators`): make skill-check run and score the skill (the Gap Report's `skill-check not run` gap says how, when it did not run), or opt in to Tessl Review. When the script's `result` is `FAIL` too, the skill also scored below its threshold: recommend the **IF FAIL:** branch's update-skill as well, after restoring the tooling.
+- `nextWorkflow` stays `'update-skill'`, but no skill edit lifts a cap, so the step to recommend is to restore the tooling the cap names and test again. Cap 1 (`tooling degraded`): make the tool `toolingStatus` names work again; for `frontmatter-validator-timeout`, the frontmatter validator must finish within 30 seconds. Cap 2 (`docs-only without external validators`): make SKF Skill Check score the skill (the Gap Report's Info gap says how, when it did not run), or opt in to Tessl Review. When the script's `result` is `FAIL` too, the skill also scored below its threshold: recommend the **IF FAIL:** branch's update-skill as well, after restoring the tooling.
 
 **IF INCONCLUSIVE:**
 - Recommend manual review: the evidence base is too thin to grade the skill automatically. Surface the `inconclusiveReasons` the section lists to the user, and recommend neither export nor update.
@@ -149,6 +150,8 @@ Recommend the next workflow by the **settled verdict** (§3b); §6's settle writ
 ```bash
 uv run {resultContextScript} settle --report "{outputFile}" --score "{run_dir}/score.json" --external "{run_dir}/external.json"
 ```
+
+When coverage-check §2b wrote `{run_dir}/surface-choice.json`, add `--surface-choice "{run_dir}/surface-choice.json"`, and when §3b wrote `shadow-score.json`, add `--shadow-score "{run_dir}/shadow-score.json" --shadow-coverage "{run_dir}/shadow-coverage.json"` too: the section then ends with a **Command Surface** subsection that names the surface that decided and why, and shows both surfaces' coverage, score and verdict side by side, the shadow marked as information only. When §2b named a shadow and §3b wrote no `shadow-score.json`, leave `--surface-choice` out too.
 
 Exit 0: write its output unchanged as the **Completeness Score** section, in place of the template's `## Completeness Score` heading and the placeholder comment under it, in `{outputFile}`. Exit 2 is a usage error: correct the command and run it again. Exit 1 printed its error on stderr and left the report as it was: HALT with it (`halt_reason: "helper-failed"`, phase `score:settle`).
 
@@ -170,7 +173,7 @@ If the `analysisConfidence` §3a read is not `full`, add a degradation notice at
 
 ### 8. Report Score
 
-Report the completeness score to the user: the total percentage and PASS/FAIL verdict, the per-category weighted breakdown (already appended to the report in §6), the threshold on the section's **Threshold:** line (80 after a threshold fallback), and the next workflow §5 recommends. On a capped FAIL (§5's **IF FAIL with a cap** branch), show `capReason` and recommend restoring the tooling it names and testing again, not update-skill alone: `nextWorkflow` stays `update-skill`, but no skill edit lifts a cap, and update-skill is needed as well only when the script's `result` is `FAIL` too. When `threshold_fallback` is true, include the fallback notice:
+Report the completeness score to the user: the total percentage and PASS/FAIL verdict, the section's **Checked:** and **Not checked:** lines (what the score measured and what no step checks), the per-category weighted breakdown (already appended to the report in §6), the threshold on the section's **Threshold:** line (80 after a threshold fallback), and the next workflow §5 recommends. On a capped FAIL (§5's **IF FAIL with a cap** branch), show `capReason` and recommend restoring the tooling it names and testing again, not update-skill alone: `nextWorkflow` stays `update-skill`, but no skill edit lifts a cap, and update-skill is needed as well only when the script's `result` is `FAIL` too. When `threshold_fallback` is true, include the fallback notice:
 
 **Threshold fallback:** scored {totalScore}% against {original_threshold}% target: accepted at 80% floor (the Completeness Score section's Threshold Fallback subsection has the details)
 

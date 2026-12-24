@@ -600,7 +600,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-43"
     cited_as: ["spec-pyforge-steward CAP-43", "spec-pyforge-steward:CAP-43", "pyforge-steward:CAP-43", "spec-bmad-suite-metapackage CAP-4"]
     handle: "Channel publish + pixi feature (optional follow-on)"
-    marker: "(shipped 2026-09-09)"
+    marker: "(retired 2026-12-24: the operator ruled the `bmad-suite` metapackage out of the lock; steward Story 173.2 removed the feature and the environment `bmad-suite-full`)"
     provenance: "spec-bmad-suite-metapackage CAP-4"
   - id: "STEWRD-CAP-44"
     spec: "pyforge-steward"
@@ -1338,7 +1338,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-125"
     cited_as: ["spec-pyforge-steward CAP-125", "spec-pyforge-steward:CAP-125", "pyforge-steward:CAP-125", "spec-suite-scaffold-and-mybmad-sidecar CAP-2"]
     handle: "mybmad uses the estate PostgreSQL and OIDC, not its own"
-    marker: "(shipped 2026-09-13)"
+    marker: "(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)"
     provenance: "spec-suite-scaffold-and-mybmad-sidecar CAP-2"
   - id: "STEWRD-CAP-126"
     spec: "pyforge-steward"
@@ -1347,7 +1347,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-126"
     cited_as: ["spec-pyforge-steward CAP-126", "spec-pyforge-steward:CAP-126", "pyforge-steward:CAP-126", "spec-suite-scaffold-and-mybmad-sidecar CAP-3"]
     handle: "the host shows mybmad on the same OIDC session"
-    marker: "(shipped 2026-09-13)"
+    marker: "(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)"
     provenance: "spec-suite-scaffold-and-mybmad-sidecar CAP-3"
   - id: "STEWRD-CAP-127"
     spec: "pyforge-steward"
@@ -2131,6 +2131,24 @@ capabilities:
     cited_as: ["spec-pyforge-steward CAP-213", "spec-pyforge-steward:CAP-213", "pyforge-steward:CAP-213"]
     handle: "Steward shall install the BMAD module set through the ids `claude-code`, `devin` and `universal`, the module set still naming each served harness."
     marker: "(ready 2026-12-23)"
+    provenance: ""
+  - id: "STEWRD-CAP-214"
+    spec: "pyforge-steward"
+    n: "214"
+    initiative: "initiative-pyforge-steward"
+    ledger: "pyforge-steward:CAP-214"
+    cited_as: ["spec-pyforge-steward CAP-214", "spec-pyforge-steward:CAP-214", "pyforge-steward:CAP-214"]
+    handle: "Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks."
+    marker: "(ready 2026-12-24)"
+    provenance: ""
+  - id: "STEWRD-CAP-215"
+    spec: "pyforge-steward"
+    n: "215"
+    initiative: "initiative-pyforge-steward"
+    ledger: "pyforge-steward:CAP-215"
+    cited_as: ["spec-pyforge-steward CAP-215", "spec-pyforge-steward:CAP-215", "pyforge-steward:CAP-215"]
+    handle: "Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict."
+    marker: "(ready 2026-12-24)"
     provenance: ""
   - id: "PLTFRM-CAP-1"
     spec: "pyforge-unifying-strategy"
@@ -4624,6 +4642,15 @@ capabilities:
     cited_as: ["spec-pyforge-doctor CAP-114", "spec-pyforge-doctor:CAP-114", "pyforge-doctor:CAP-114"]
     handle: "Doctor shall run the specification linter from its own package."
     marker: "(ready 2026-12-22)"
+    provenance: ""
+  - id: "DOCTOR-CAP-115"
+    spec: "pyforge-doctor"
+    n: "115"
+    initiative: "initiative-pyforge-doctor"
+    ledger: "pyforge-doctor:CAP-115"
+    cited_as: ["spec-pyforge-doctor CAP-115", "spec-pyforge-doctor:CAP-115", "pyforge-doctor:CAP-115"]
+    handle: "Doctor shall read a Story's status from its result file wherever it reads one from a plan."
+    marker: "(ready 2026-12-24)"
     provenance: ""
   - id: "HERALD-CAP-1"
     spec: "pyforge-herald"
@@ -8053,6 +8080,15 @@ capabilities:
     cited_as: ["spec-pyforge-marshal CAP-313", "spec-pyforge-marshal:CAP-313", "pyforge-marshal:CAP-313"]
     handle: "Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode"
     marker: "(ready 2026-12-22)"
+    provenance: ""
+  - id: "MARSHL-CAP-314"
+    spec: "pyforge-marshal"
+    n: "314"
+    initiative: "initiative-pyforge-marshal"
+    ledger: "pyforge-marshal:CAP-314"
+    cited_as: ["spec-pyforge-marshal CAP-314", "spec-pyforge-marshal:CAP-314", "pyforge-marshal:CAP-314"]
+    handle: "Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries"
+    marker: "(ready 2026-12-24)"
     provenance: ""
   - id: "CORE-CAP-1"
     spec: "pyforge-core"

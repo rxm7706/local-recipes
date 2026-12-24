@@ -10,7 +10,7 @@ Pipeline Mode (references/pipeline-mode.md §1-2) turns a raw code sequence
 anti-patterns.
 Splitting the tokens, expanding aliases against a fixed table, classifying each
 bracket argument, and detecting anti-patterns (duplicates, ordering, missing
-prerequisites) is set/order plumbing with exactly one correct answer per input —
+prerequisites) is set/order plumbing with exactly one correct answer per input,
 so it runs here, not in the prompt. The prompt keeps only the judgment the
 script cannot make: interpreting the user's freeform request into a code
 sequence, and deciding whether to proceed past a warned anti-pattern.
@@ -36,7 +36,7 @@ path with a space) stays one token. Codes and the bracket keywords `min` and
 `min:<number>` is reported as malformed instead of passing on as a target.
 
 The alias-expansion and anti-pattern tables mirror
-`src/shared/references/pipeline-contracts.md` (the human-readable contract);
+`skills/bmod-skf/scripts/shared/references/pipeline-contracts.md` (the human-readable contract);
 this script is the executable form the forger consumes.
 
 CLI usage:
@@ -67,9 +67,17 @@ Output (stdout, one object):
     "malformed_brackets": [],         # e.g. "TS[min:80%]"
     "anti_patterns": [{"pattern","message","suggestion"}, ...],
     "first_input": null | {"code","input","form","halt_reason"},
-    "valid": <bool>                   # runnable: real codes, nothing unknown,
-  }                                   # unexpected, missing or malformed, not
+    "valid": <bool>,                  # runnable: real codes, nothing unknown,
+                                      # unexpected, missing or malformed, not
                                       # removed
+    "one_session": <bool>,            # --one-session: the whole chain in the
+                                      # session that starts it
+    "split": <bool>,                  # --split-sessions: one workflow per session
+    "repair": "gaps" | null,          # --repair=gaps: repair what the test finds
+    "repair_refused": "<why>" | null  # why a --repair among unexpected_args
+                                      # cannot stay; both only when a --repair
+                                      # was given
+  }
 
 A plan entry's `min`, `mode` and `target` are its bracket values, and its
 `skill` and `description` are its code's Capabilities row in SKILL.md
@@ -78,7 +86,20 @@ A plan entry's `min`, `mode` and `target` are its bracket values, and its
 `args` holds only what the invocation gave: `project_path` (forge-auto),
 `target_repo` and `skill_name` (forge), `target` (forge-quick), `skill_name`
 (maintain), and `pin`. `--headless`/`-H` is Ferris's own flag, read at
-activation, so it is accepted and not returned.
+activation, so it is accepted and not returned. `--split-sessions` and
+`--one-session` say how the forger runs the chain, not what a workflow
+takes: they set `split` and `one_session`, never `args`, and
+pipeline-journal.py `start` reads them there. `--split-sessions` runs one
+workflow per session; `--one-session`, the default, runs the whole chain in
+the session that starts it and wins when both are given.
+
+`--repair=gaps` is a switch too: the chain repairs the blocking gaps its test
+finds, then tests again (the repair loop of pipeline-journal.py). Its value is
+part of it, so another kind of repair can come later under another value:
+`--repair` alone and any other value are unexpected. So is the switch on a
+chain with no TS or several, since the loop judges by one test, and on one
+whose TS comes after a QS or an SS, since Update Skill repairs neither kind of
+skill from a test report. `repair_refused` then says why.
 
 `first_input` names the input the chain's first workflow lacks (`input`, as
 "a target"). `form` is the invocation to parse again with the answer in
@@ -141,12 +162,12 @@ KNOWN_CODES = frozenset(
     {"SF", "AN", "BS", "CS", "QS", "SS", "US", "AS", "VS", "RA", "TS", "EX", "RS", "DS"}
 )
 
-# The skill each code runs and its description, as the Capabilities rows in
-# the forger's SKILL.md give them (the dash that joins two clauses there
-# reads ": " here). Every plan entry carries both: Pipeline Mode reports the
-# description and invokes the skill by that exact name.
+# The skill each code runs and its description, exactly as the Capabilities
+# rows in the forger's SKILL.md give them. Every plan entry carries both:
+# Pipeline Mode reports the description and invokes the skill by that exact
+# name.
 SKILLS = {
-    "SF": ("skf-setup", "Initialize forge environment, detect tools, set tier"),
+    "SF": ("skf-init-forge", "Initialize forge environment, detect tools, set tier"),
     "AN": ("skf-analyze-source", "Discover what to skill in a large repo: produces recommended skill briefs"),
     "BS": ("skf-brief-skill", "Design a skill scope through guided discovery"),
     "CS": ("skf-create-skill", "Compile a skill from brief (supports --batch)"),
@@ -171,7 +192,7 @@ SKILLS = {
 # code, a `min:N` bracket is ignored (recorded as `min: null`, with a warning).
 THRESHOLD_CODES = frozenset({"AN", "TS"})
 
-# Alias table — mirrors pipeline-contracts.md. `forge-auto`'s TS[min:90] gate is
+# Alias table: mirrors pipeline-contracts.md. `forge-auto`'s TS[min:90] gate is
 # non-default and is kept in lockstep with init.md §1b's forge-auto → 90 lookup.
 ALIASES = {
     "forge-auto": ["AN[auto]", "BS[auto]", "CS", "TS[min:90]", "EX"],
@@ -180,7 +201,7 @@ ALIASES = {
     "maintain": ["AS", "US", "TS", "EX"],
 }
 DEPRECATED_ALIASES = {"deepwiki": "forge-auto"}  # renamed; still expands
-REMOVED_ALIASES = {"onboard"}  # no expansion — the forger HALTs
+REMOVED_ALIASES = {"onboard"}  # no expansion; the forger HALTs
 
 # The arguments each alias takes after it, in order. Each names the input of
 # the alias's first workflow that receives it: analyze-source's project_path,
@@ -228,9 +249,17 @@ ON_THEIR_OWN = {
 VALUE_FLAGS = {"--pin": "pin"}
 # Ferris's own flag: On Activation already read it from the invocation.
 IGNORED_FLAGS = frozenset({"--headless", "-H"})
+# Pipeline-level switches, with no value: each sets its result key true. They
+# say how the forger runs the chain, so no workflow takes them as an input.
+SWITCH_FLAGS = {"--one-session": "one_session", "--split-sessions": "split"}
+# The switch of the repair loop, and what each value repairs (`repair` in the result).
+REPAIR_FLAG = "--repair"
+REPAIR_VALUES = ("gaps",)
+# A skill one of these makes is repaired by making it again, never by Update Skill from a test report.
+NOT_REPAIRED = ("QS", "SS")
 
 _TOKEN_RE = re.compile(r"^([A-Za-z]+)(?:\[([^\]]*)\])?$")
-_ARROWS = re.compile(r"->|→|—>|»")
+_ARROWS = re.compile(r"->|→|\u2014>|»")
 _MIN_RE = re.compile(r"min:(\d+)", re.IGNORECASE)
 # `min`, `min:`, `min=80`, `MIN:80%`: a threshold written wrong. A target such
 # as `minimatch` does not match, because no `:` or `=` follows `min`.
@@ -263,13 +292,15 @@ def _tokenize(raw):
 
 
 def _split_flags(tokens):
-    """Return (other tokens, args from flags, unexpected flag tokens).
+    """Return (other tokens, args from flags, unexpected flag tokens, the switches given and their values).
 
     `--pin <version>` and `--pin=<version>` give `pin`. A flag with no value,
     one given twice or one the pipeline does not take is unexpected: which
-    value was meant has no single answer, so the parse reports it.
+    value was meant has no single answer, so the parse reports it. A switch
+    (SWITCH_FLAGS) takes no value; given twice, it is still on. So is
+    `--repair=gaps`, whose value is part of the switch.
     """
-    rest, args, unexpected = [], {}, []
+    rest, args, unexpected, switches = [], {}, [], {}
     tokens = list(tokens)
     while tokens:
         tok = tokens.pop(0)
@@ -278,7 +309,15 @@ def _split_flags(tokens):
             continue
         if tok in IGNORED_FLAGS:
             continue
+        if tok in SWITCH_FLAGS:
+            switches[SWITCH_FLAGS[tok]] = True
+            continue
         name, eq, value = tok.partition("=")
+        if name == REPAIR_FLAG and value in REPAIR_VALUES:
+            switches["repair"] = value
+            continue
+        if name == REPAIR_FLAG:
+            switches.setdefault("repair", None)
         if name not in VALUE_FLAGS:
             unexpected.append(tok)
             continue
@@ -290,7 +329,7 @@ def _split_flags(tokens):
             unexpected.append(tok)
         else:
             args[key] = value
-    return rest, args, unexpected
+    return rest, args, unexpected, switches
 
 
 def _classify_bracket(code, value):
@@ -407,7 +446,7 @@ def _detect_anti_patterns(plan, *, forge_data_folder=None, skills_output_folder=
             {
                 "pattern": "ex-before-ts",
                 "codes": ["EX", "TS"],
-                "message": "EX (export) runs before TS (test) — exporting an untested skill",
+                "message": "EX (export) runs before TS (test): exporting an untested skill",
                 "suggestion": "move TS before EX",
             }
         )
@@ -418,7 +457,7 @@ def _detect_anti_patterns(plan, *, forge_data_folder=None, skills_output_folder=
             {
                 "pattern": "cs-without-brief",
                 "codes": ["CS"],
-                "message": "CS (compile) has no preceding BS or AN — compiling without a brief",
+                "message": "CS (compile) has no preceding BS or AN: compiling without a brief",
                 "suggestion": "use QS for the quick path, or add AN/BS to produce a brief",
             }
         )
@@ -430,7 +469,7 @@ def _detect_anti_patterns(plan, *, forge_data_folder=None, skills_output_folder=
             {
                 "pattern": "us-without-audit",
                 "codes": ["US"],
-                "message": "US (update) has no preceding AS — updating without an audit",
+                "message": "US (update) has no preceding AS: updating without an audit",
                 "suggestion": "run AS first to detect what changed",
             }
         )
@@ -452,11 +491,38 @@ def _form(result, index, token):
     """The invocation again, with `token` in place of the plan entry at `index`."""
     tokens = list(result["expanded"])
     tokens[index] = token
-    return _with_pin(" ".join(tokens), result["args"])
+    return _with_pin(" ".join(tokens), result)
 
 
-def _with_pin(text, args):
-    return f"{text} --pin {shlex.quote(args['pin'])}" if args.get("pin") else text
+def _repair_refused(result):
+    """Why the `--repair` in the invocation cannot stay, or None when it can.
+
+    What the chain refuses comes first, once nothing else in the invocation is wrong: another value would not help it.
+    """
+    flag, codes, unexpected = f"{REPAIR_FLAG}=gaps", result["codes"], result["unexpected_args"]
+    bad = [tok for tok in unexpected if tok.partition("=")[0] == REPAIR_FLAG]
+    if codes and len(bad) == len(unexpected) and not (
+            result["unknown_codes"] or result["missing_args"] or result["malformed_brackets"]):
+        tests = codes.count("TS")
+        if tests != 1:
+            return f"{flag} needs a chain with one TS step, and this one has {tests or 'none'}"
+        made = next((code for code in codes[:codes.index("TS")] if code in NOT_REPAIRED), None)
+        if made:
+            return f"{flag} takes no chain where {made} comes before TS: Update Skill cannot repair the skill {made} " \
+                   "makes from a test report"
+    if not bad:
+        return None
+    return f"{REPAIR_FLAG} takes one value: write {flag}" + (
+        f", and no other {REPAIR_FLAG}" if result["repair"] else "")
+
+
+def _with_pin(text, result):
+    """`text` with the pipeline-level flags the invocation gave: `--pin <version>` and each switch."""
+    args = result["args"]
+    text = f"{text} --pin {shlex.quote(args['pin'])}" if args.get("pin") else text
+    text = f"{text} --one-session" if result.get("one_session") else text
+    text = f"{text} --split-sessions" if result.get("split") else text
+    return f"{text} {REPAIR_FLAG}={result['repair']}" if result.get("repair") else text
 
 
 def _needs(code, needs, form, rest):
@@ -475,7 +541,7 @@ def _bs_input(result, index, entry):
             and all(e["min"] is None and e["mode"] is None and e["target"] is None for e in after)):
         needs = "a skill name" if target else "a target and a skill name"
         form = FORGE_FORM.replace("<repo-url-or-path>", target) if target else FORGE_FORM
-        return _needs("BS", needs, _with_pin(form, result["args"]),
+        return _needs("BS", needs, _with_pin(form, result),
                       f": give {'it' if target else 'them'} as {form}")
     return _needs("BS", "a target and a skill name", None,
                   f", and a chain gives it one bracket: run BS on its own first, or use {FORGE_FORM}")
@@ -544,10 +610,17 @@ def parse_pipeline(raw, *, forge_data_folder=None, skills_output_folder=None):
         "anti_patterns": [],
         "first_input": None,
         "valid": False,
+        "one_session": False,
+        "split": False,
     }
-    tokens, args, unexpected = _split_flags(_tokenize(raw))
+    tokens, args, unexpected, switches = _split_flags(_tokenize(raw))
     result["args"] = args
     result["unexpected_args"] = unexpected
+    result["one_session"] = "one_session" in switches
+    result["split"] = "split" in switches
+    if "repair" in switches:
+        result["repair"] = switches["repair"]
+        result["repair_refused"] = _repair_refused(result)
     if not tokens:
         return result
 
@@ -609,6 +682,11 @@ def parse_pipeline(raw, *, forge_data_folder=None, skills_output_folder=None):
         and not result["missing_args"]
         and not result["malformed_brackets"]
     )
+    if "repair" in switches:
+        result["repair_refused"] = _repair_refused(result)
+        if result["valid"] and result["repair_refused"]:
+            result["unexpected_args"] = [f"{REPAIR_FLAG}={result['repair']}"]
+            result["valid"] = False
     result["first_input"] = _first_input(result)
     return result
 

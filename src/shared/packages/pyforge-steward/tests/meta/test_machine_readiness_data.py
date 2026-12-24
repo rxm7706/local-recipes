@@ -717,6 +717,7 @@ class _Recorder:
         out = (
             "tool version 99.0.0\n[scribe-pg] listening on 127.0.0.1:5433\nRunning\n1024\n"
             '"cfe_import_floor_satisfied": true\n'
+            "  wired:            studio-module | wired\n"
             "linux-64: lock_sha=0 verdict=confirmed\nosx-arm64: lock_sha=0 verdict=confirmed\n"
         )
         if words[:2] == ["git", "rev-parse"]:

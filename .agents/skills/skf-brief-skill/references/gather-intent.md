@@ -3,36 +3,21 @@ nextStepFile: 'analyze-target.md'
 ratifyFile: 'references/gather-intent-ratify.md'
 portfolioSimilarityCheckFile: 'references/portfolio-similarity-check.md'
 draftCheckpointFile: 'references/draft-checkpoint.md'
-githubProbeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-github-probe.py'
-  - '{project-root}/src/shared/scripts/skf-github-probe.py'
-resolvePackageProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-package.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-package.py'
-validateBriefInputsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-inputs.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-inputs.py'
-briefDraftsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-brief-drafts.py'
-  - '{project-root}/src/shared/scripts/skf-brief-drafts.py'
-checkUrlsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-check-urls.py'
-  - '{project-root}/src/shared/scripts/skf-check-urls.py'
-qmdPortfolioSimilarityProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-qmd-portfolio-similarity.py'
-  - '{project-root}/src/shared/scripts/skf-qmd-portfolio-similarity.py'
+githubProbeHelper: '{project-root}/_bmad/skf/scripts/skf-github-probe.py'
+resolvePackageHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-package.py'
+validateBriefInputsHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-inputs.py'
+briefDraftsHelper: '{project-root}/_bmad/skf/scripts/skf-brief-drafts.py'
+checkUrlsHelper: '{project-root}/_bmad/skf/scripts/skf-check-urls.py'
+qmdPortfolioSimilarityHelper: '{project-root}/_bmad/skf/scripts/skf-qmd-portfolio-similarity.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Gather Intent
 
 ## Rules
 
-- Focus only on gathering intent — do not analyze the repo yet (Step 02)
+- Focus only on gathering intent; do not analyze the repo yet (Step 02)
 - Do not examine source code or list exports in this step
-- Open-ended discovery facilitation — collect target repo, user intent, scope hints, skill name
-- All user-facing output in `{communication_language}`
+- Open-ended discovery facilitation: collect target repo, user intent, scope hints, skill name
 
 ## Sequence
 
@@ -40,16 +25,16 @@ Step 0 (`references/preflight.md`) ran §1 and §1b, and it sends only an intera
 
 ### 2. Welcome and Explain
 
-"**Welcome to Brief Skill — the skill scoping workflow.**
+"**Welcome to Brief Skill, the skill scoping workflow.**
 
-**Wanted something different?** This workflow *creates* a new brief — a YAML scoping document for a skill that doesn't yet exist. If you meant to compile an existing brief into a skill (`/skf-create-skill`), package one for distribution (`/skf-export-skill`), or just ask SKF a question, type `cancel` at any prompt and run that workflow instead.
+**Wanted something different?** This workflow *creates* a new brief: a YAML scoping document for a skill that doesn't yet exist. If you meant to compile an existing brief into a skill (`/skf-create-skill`), package one for distribution (`/skf-export-skill`), or just ask SKF a question, type `cancel` at any prompt and run that workflow instead.
 
 I'll help you define exactly what to skill and produce a `skill-brief.yaml` that drives the create-skill compilation workflow.
 
 {If tier override was applied:}
-**Your forge tier:** {override tier} (overridden from {original tier}) — {tier_gloss}
+**Your forge tier:** {override tier} (overridden from {original tier}), {tier_gloss}
 {Else:}
-**Your forge tier:** {detected tier} — {tier_gloss}
+**Your forge tier:** {detected tier}, {tier_gloss}
 
 (Substitute `{tier_gloss}` with the matching one-liner so the user knows what the tier label means: `Quick` → "text-only extraction; AST and semantic discovery off"; `Forge` → "AST-grep on; semantic and re-ranking off"; `Forge+` → "AST-grep + ccc semantic discovery; re-ranking off"; `Deep` → "full pipeline: AST + ccc + qmd portfolio search + LLM re-ranking". The tier sets the ceiling for what the downstream create-skill workflow can do; you can re-run setup later to change it.)
 
@@ -67,14 +52,14 @@ This section has five sub-flows. Execute exactly one branch, 3.1a *or* 3.2 *or* 
 
 "**What repository or documentation do you want to create a skill for?**
 
-Tell me everything you have — the repo or docs, what you want to skill and why, any scope or version thoughts. Or just paste a URL and we'll go from there.
+Tell me everything you have: the repo or docs, what you want to skill and why, any scope or version thoughts. Or just paste a URL and we'll go from there.
 
 Provide one of:
 - A **GitHub URL** (e.g., `https://github.com/org/repo`)
 - A **package name or registry page** (e.g., `zod`, `requests==2.31.0`, `https://www.npmjs.com/package/zod`), which I resolve to its GitHub repository
 - A **local path** (e.g., `/path/to/project`)
-- **Documentation URLs** for a docs-only skill (e.g., `https://docs.stripe.com/api`) — use this when no source code is available (SaaS, closed-source)
-- A **path to an existing `skill-brief.yaml`** (file path or a directory containing one) — use this to ratify a brief produced by another workflow (e.g. `skf-analyze-source`) without re-deriving fields
+- **Documentation URLs** for a docs-only skill (e.g., `https://docs.stripe.com/api`): use this when no source code is available (SaaS, closed-source)
+- A **path to an existing `skill-brief.yaml`** (file path or a directory containing one): use this to ratify a brief produced by another workflow (e.g. `skf-analyze-source`) without re-deriving fields
 
 Or type `cancel` / `exit` / `[X]` to leave without writing anything.
 
@@ -84,7 +69,7 @@ Wait for user response. **Parse the response for any of the fields the later sec
 
 - Empty input, `cancel`, `exit`, `[X]`, `q`, or `:q` → Remove the run folder (`case "{run_dir}" in "{project-root}/_bmad-output/.skf-run/skf-brief-skill-"*) rm -rf "{run_dir}" ;; esac`), display `"Cancelled: no brief was written."` and HALT (exit code 6, `halt_reason: "user-cancelled"`).
 - Any other free-form question (e.g. "what is this?", "show me an example", "how does SKF work?") → answer briefly, re-display the prompt
-- Otherwise read the target the response names (the URL, path or package name, without the sentence around it) with `{resolvePackageHelper}`, resolved from `{resolvePackageProbeOrder}` (first existing path wins). Write the target exactly as given on the line between the markers, quotes, backticks and `$` included. `--local-first` reads a target that names an existing file or folder (relative to the working folder, `~` expanded) as a `local-path`, whatever its shape: `skill-brief.yaml`, `briefs/skill-brief.yaml`, `libs/mylib` or a path with a space.
+- Otherwise read the target the response names (the URL, path or package name, without the sentence around it) with `{resolvePackageHelper}` (SKF's `skf-resolve-package.py` helper under the module root). Write the target exactly as given on the line between the markers, quotes, backticks and `$` included. `--local-first` reads a target that names an existing file or folder (relative to the working folder, `~` expanded) as a `local-path`, whatever its shape: `skill-brief.yaml`, `briefs/skill-brief.yaml`, `libs/mylib` or a path with a space.
 
 ```bash
 uv run {resolvePackageHelper} parse-target --local-first <<'SKF_TARGET'
@@ -99,7 +84,7 @@ SKF_TARGET
   - `other-host`: documentation pages (a docs site, an API reference) → §3.2; a repository on another git host (GitLab, Bitbucket, Codeberg, a self-hosted forge) → display "**Brief Skill reads GitHub repositories and local folders.** `{url}` is on `{host}`: clone it and give me the local path, or paste its GitHub URL if it has one." and re-display the prompt.
   - `unparsed`: several documentation URLs → §3.2; anything else → answer briefly and re-display the prompt.
 
-  When `{resolvePackageHelper}` has no path, or the call prints no JSON, route the target by reading it yourself, by the same kinds (a path that exists is a `local-path`).
+  When `{resolvePackageHelper}` is missing, or the call prints no JSON, route the target by reading it yourself, by the same kinds (a path that exists is a `local-path`).
 
 #### 3.1a Branch: Ratify an Existing Brief
 
@@ -119,7 +104,7 @@ Pass `--registry` when parse-target set `registry` (a registry page's, PyPI for 
 - **`ambiguous`**: the name may belong to more than one project. Offer every candidate, numbered: `resolved_url` from `registry_used` first, then each `also_found_in` entry that has a `resolved_url`. Let the user pick one by number or paste the GitHub URL they mean, and continue at §3.3 with the pick; its `source_subdir`, when set, joins the scope hints.
 - **`fallthrough`** (no registry gave a GitHub repository), or no JSON: display "**`{package_name}` did not resolve to a GitHub repository** on npm, PyPI or crates.io. Paste its GitHub URL or a local path." and re-display the §3.1 prompt.
 
-#### 3.2 Branch — Documentation URLs (docs-only)
+#### 3.2 Branch: Documentation URLs (docs-only)
 
 - Set `source_type: "docs-only"` in the brief data
 - Collect one or more doc URLs with optional labels
@@ -127,7 +112,7 @@ Pass `--registry` when parse-target set `registry` (a registry page's, PyPI for 
 - Set `source_authority: "community"` (forced for docs-only: T3 external documentation)
 - Note: `source_repo` becomes optional (can be set to the main doc site URL for reference)
 
-Resolve `{checkUrlsHelper}` from `{checkUrlsProbeOrder}` (first existing path wins) and pass the URLs one per line, without their labels:
+Use `{checkUrlsHelper}` (SKF's `skf-check-urls.py` helper under the module root) and pass the URLs one per line, without their labels:
 
 ```bash
 uv run {checkUrlsHelper} --timeout 5 --urls-file - <<'SKF_URLS'
@@ -135,15 +120,15 @@ uv run {checkUrlsHelper} --timeout 5 --urls-file - <<'SKF_URLS'
 SKF_URLS
 ```
 
-It prints `[{url, ok, status, error}]` in input order: each URL is asked with HEAD, redirects followed, and again with GET when the server answers 403, 405 or 501. When `{checkUrlsHelper}` has no path, run `curl -sIL --max-time 5 "{url}"` for each URL instead and take a 2xx or 3xx on its last status line as `ok`.
+It prints `[{url, ok, status, error}]` in input order: each URL is asked with HEAD, redirects followed, and again with GET when the server answers 403, 405 or 501. When `{checkUrlsHelper}` is missing, run `curl -sIL --max-time 5 "{url}"` for each URL instead and take a 2xx or 3xx on its last status line as `ok`.
 
 Skip §3.3 and continue at the draft-resume check below.
 
-#### 3.3 Branch — Source (GitHub URL or local path)
+#### 3.3 Branch: Source (GitHub URL or local path)
 
 - Set `source_type: "source"` (default)
 - **Pre-validate the target before continuing.** An access problem caught at URL entry spares the user 5+ minutes of intent investment. Never HALT here: the canonical HALT stays in step 2 §1.
-  - **GitHub URL:** resolve `{githubProbeHelper}` from `{githubProbeProbeOrder}` (first existing path wins) and run `uv run {githubProbeHelper} repo --repo "{url}" --timeout 20`. It prints one JSON line, and tells a missing or logged-out `gh`, a repository that does not exist and one the account cannot read apart:
+  - **GitHub URL:** use `{githubProbeHelper}` (SKF's `skf-github-probe.py` helper under the module root) and run `uv run {githubProbeHelper} repo --repo "{url}" --timeout 20`. It prints one JSON line, and tells a missing or logged-out `gh`, a repository that does not exist and one the account cannot read apart:
     - `status: "ok"`: accept silently, a private repository that `gh` can read and a public one read without `gh` included.
     - `status: "unavailable"`: warn with its `message`, which names the cause (`cause`) and the fix, and offer `[K] Keep anyway` or a corrected URL, which is probed the same way. On `[K]`, keep the URL: step 2 §1 reports the cause again if it still holds.
     - No JSON (the helper is missing, or exits 1 or 2): continue silently; step 2 §1 checks the repository.
@@ -151,7 +136,7 @@ Skip §3.3 and continue at the draft-resume check below.
 
 ---
 
-**Draft-resume check.** Right after the target is validated, before step 1 asks anything else, offer to resume an in-progress draft that already covers this exact target, so a returning user re-types nothing, and then a finished brief to revise. Keying on the target (not the not-yet-derived skill name) is what lets the offer fire this early. Resolve `{briefDraftsHelper}` from `{briefDraftsProbeOrder}` (first existing path wins). Both calls below read `{target}`, the target §3.2 or §3.3 took: the repo URL (for a package, §3.1b's `resolved_url`, not the name typed), the local path or the primary doc URL, written exactly as it is on the line between the markers, and the helper matches it however it is written: letter case, a trailing slash, `.git`, `owner/repo` or a relative path. When `{briefDraftsHelper}` has no path, or a call prints no JSON, offer nothing, warn nothing and continue at §3b: the check is a convenience, as the checkpoint write is.
+**Draft-resume check.** Right after the target is validated, before step 1 asks anything else, offer to resume an in-progress draft that already covers this exact target, so a returning user re-types nothing, and then a finished brief to revise. Keying on the target (not the not-yet-derived skill name) is what lets the offer fire this early. Use `{briefDraftsHelper}` (SKF's `skf-brief-drafts.py` helper under the module root). Both calls below read `{target}`, the target §3.2 or §3.3 took: the repo URL (for a package, §3.1b's `resolved_url`, not the name typed), the local path or the primary doc URL, written exactly as it is on the line between the markers, and the helper matches it however it is written: letter case, a trailing slash, `.git`, `owner/repo` or a relative path. When `{briefDraftsHelper}` is missing, or a call prints no JSON, offer nothing, warn nothing and continue at §3b: the check is a convenience, as the checkpoint write is.
 
 **A draft.** Find the newest draft whose `target_repo` names the target, or a docs-only draft whose `doc_urls` do, in a folder that holds no finished `skill-brief.yaml`:
 
@@ -185,7 +170,7 @@ For several, list them as `[U1]`, `[U2]` and so on in that order, each with its 
 
 Ask nothing here when §3.1 pre-filled no version: §7 shows the default version, and the user gives one there.
 
-**Check the version before you keep it.** For a version typed here, or one §3.1 pre-filled (from parse-target or from the free-form answer), resolve `{validateBriefInputsHelper}` from `{validateBriefInputsProbeOrder}` (first existing path wins; HALT if no candidate exists) and run its field-only check, with the version written as a JSON string:
+**Check the version before you keep it.** For a version typed here, or one §3.1 pre-filled (from parse-target or from the free-form answer), use `{validateBriefInputsHelper}` (SKF's `skf-validate-brief-inputs.py` helper under the module root; HALT if it is missing) and run its field-only check, with the version written as a JSON string:
 
 ```bash
 uv run {validateBriefInputsHelper} --only target_version <<'SKF_JSON'
@@ -218,10 +203,10 @@ When §3.1 pre-filled the intent, skip the question: §7 shows it. Otherwise ask
 
 Help me understand:
 - **What** specifically do you want to skill from this repo?
-- **Why** — what's the use case? How will an AI agent use this skill?
+- **Why**: what's the use case? How will an AI agent use this skill?
 - **Any initial thoughts** on scope? (Full library? Specific modules? Public API only?)
 
-Take your time — the more context you share, the better the brief."
+Take your time: the more context you share, the better the brief."
 
 Wait for user response. Ask follow-up questions if intent is unclear.
 
@@ -272,9 +257,9 @@ Compose the §7b description first, then show this summary, the description and 
 
 ### 7b. Synthesize Skill Description
 
-The schema's `description` field is 1-3 sentences and surfaces in skill registries, so compose it here, while the intent is fresh. Load `{descriptionVoiceExamplesPath}` and compose a candidate in that spirit from the target repo, the user's intent, the version if set and any scope hints, in `{document_output_language}`, the language of the text the brief persists.
+The schema's `description` field is 1-3 sentences and surfaces in skill registries, so compose it here, while the intent is fresh. Load `{descriptionVoiceExamplesPath}` and compose a candidate in that spirit from the target repo, the user's intent, the version if set and any scope hints.
 
-**Whatever lead you choose, the description must contain a literal `Use when` clause somewhere** — validators test for that exact phrase, so alternatives like "Triggers on…" or "Reach for this when…" do not satisfy it on their own. The clause need not lead: a descriptive opener followed by `Use when …` is both good voice and validator-clean.
+**Whatever lead you choose, the description must contain a literal `Use when` clause somewhere**: validators test for that exact phrase, so alternatives like "Triggers on…" or "Reach for this when…" do not satisfy it on their own. The clause need not lead: a descriptive opener followed by `Use when …` is both good voice and validator-clean.
 
 Present it under the §7 summary. When `first_brief` (§4) is true, show beside it one example from `{descriptionVoiceExamplesPath}` whose lead differs from the candidate's, so a new user sees another voice:
 

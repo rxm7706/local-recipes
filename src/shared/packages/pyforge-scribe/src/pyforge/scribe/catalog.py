@@ -5,8 +5,8 @@ that a session reads ONE current picture of the BMAD Method this repo runs on:
 
   installed modules          each module's record (`bmod.toml` with `[bmod]`) beside the skills in
                              `.agents/skills/`, and the tracked `skills-lock.json` (each locked skill's
-                             source, ref and content hash); Skill Forge's own record of its install
-                             (`_bmad/_config/skf-manifest.yaml`) for the skills it lays outside the lock
+                             source, ref and content hash); a Skill Forge 12 install's own record
+                             (`_bmad/_config/skf-manifest.yaml`), when the tree holds one
   skills by owner            the `SKILL.md` frontmatter of each skill folder git lists under
                              `.agents/skills/`, the one real tree; a skill's module is the one its own
                              record names
@@ -346,12 +346,12 @@ def read_lock(root: Path) -> dict[str, LockEntry]:
 
 
 def read_skf(root: Path) -> tuple[str, str, frozenset[str]]:
-    """Skill Forge's version, install time and the skills its own record of the install lists.
+    """A Skill Forge 12 install's version, time and skills, by its own record; empty when the tree holds no record.
 
     A line reader over the installer's fixed shape: the top-level scalars, and every list item
     of the form `<skf_folder>/<skill>/SKILL.md` (the record names its own folder).
     """
-    text = _read_text(root, SKF_RECORD_RELPATH)
+    text = _read_text(root, SKF_RECORD_RELPATH) if (root / SKF_RECORD_RELPATH).is_file() else ""
     top: dict[str, str] = {}
     items: list[str] = []
     for raw in text.splitlines():
@@ -931,19 +931,19 @@ def render(estate: Estate, *, today: date | None = None) -> str:
 
 
 def _render_installed(estate: Estate, add: Callable[[str], None]) -> None:
-    skf_count = sum(1 for s in estate.skills if s.kind == KIND_SKILL_FORGE)
+    # A Skill Forge 12 install keeps its own record; from 13 on it is a module of the lock (steward Story 173.1).
+    own = f" and\n`{SKF_RECORD_RELPATH.as_posix()}` (Skill Forge 12's install record)" if estate.skf_version else ""
     add("## 1. Installed modules and locked sources")
     add("")
     add(f"Source: `{LOCK_RELPATH.as_posix()}` (each locked skill's source, ref and content hash),")
-    add(f"`{RECORDS_GLOB}` (each module's record: `[bmod]` `code`, `version` and `skills`) and")
-    add(f"`{SKF_RECORD_RELPATH.as_posix()}` (Skill Forge's own record of its install).")
+    add(f"`{RECORDS_GLOB}` (each module's record: `[bmod]` `code`, `version` and `skills`){own}.")
     add("")
-    add(
-        f"- **Skill Forge (skf):** `{estate.skf_version or '—'}`, installed {estate.skf_installed_at or '—'}; "
-        f"its {skf_count} skills are laid from its conda package, which `pixi.lock` pins, and "
-        f"`{LOCK_RELPATH.as_posix()}` holds none of them."
-    )
-    add("")
+    if estate.skf_version:
+        add(
+            f"- **Skill Forge (skf):** `{estate.skf_version}`, installed {estate.skf_installed_at or '—'}; its "
+            f"{sum(s.kind == KIND_SKILL_FORGE for s in estate.skills)} skills are laid outside the lock."
+        )
+        add("")
     add("A record with no `skills` key is a module whose one skill is the folder that holds the record, and a")
     add("record folder that is not one of its module's skills is the module's record, never a skill (as")
     add("bmad-method 7.3.0 reads a record).")
@@ -982,11 +982,11 @@ def _render_skills(estate: Estate, add: Callable[[str], None]) -> None:
     add("")
     add(f"Source: every git-listed, not-ignored `{SKILL_MD_GLOB}` (frontmatter `description`), the one")
     add(f"real tree; each skill's own `{RECORD_NAME}` names its module; `{LOCK_RELPATH.as_posix()}` gives a")
-    add(f"locked skill its ref and content hash; `{SKF_RECORD_RELPATH.as_posix()}` names Skill Forge's.")
+    add("locked skill its ref and content hash.")
     add(f"{len(estate.skills)} skills, each listed once.")
     add("")
-    add(f"A skill `{LOCK_RELPATH.as_posix()}` does not hold has no ref: Skill Forge's are laid from its conda")
-    add("package, which `pixi.lock` pins, and the estate's own are tracked in no lock.")
+    add(f"A skill `{LOCK_RELPATH.as_posix()}` does not hold has no ref: the estate's own are")
+    add("tracked in no lock.")
     add("")
     versions = {module.code: module.version for module in estate.modules}
     by_module: dict[str, list[Skill]] = {}

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "campaign-state",
-  "description": "Schema for _campaign-state.yaml — single source of truth for campaign orchestration state",
+  "description": "Schema for _campaign-state.yaml: single source of truth for campaign orchestration state",
   "type": "object",
   "required": ["campaign", "skills", "dependency_graph"],
   "additionalProperties": false,
@@ -54,6 +54,10 @@
         "architecture_doc_path": {
           "type": ["string", "null"],
           "description": "Path to the architecture document consumed by the verify (Stage 7) and refine (Stage 8) stages. Sourced at setup; null when the campaign runs no verification."
+        },
+        "fail_on_skill_failure": {
+          "type": ["boolean", "null"],
+          "description": "True when the campaign was started or resumed with --fail-on-skill-failure (campaign-state.py init or set-campaign --fail-on-skill-failure): a finished campaign in which any skill failed then ends with status completed-with-failures, halt_reason skills-failed and exit code 14 instead of success. Null or absent (the default, and a state written before it) keeps exit code 0 with the failures counted in skills_failed."
         },
         "unattended": {
           "type": ["boolean", "null"],
@@ -232,6 +236,10 @@
           },
           "commit_sha": {
             "type": ["string", "null"]
+          },
+          "resolved_ref": {
+            "type": ["string", "null"],
+            "description": "A Tier A skill's tag: the ref its X.Y.Z pin resolved to at the pin stage (v2.0.3 for the pin 2.0.3), which campaign-provenance.py reads the commit of; campaign-state.py apply-pins writes it and removes it from a skill with no pin, and set-skill --pin removes it. A Tier B pin holds its tag itself. Absent on a state written before it."
           },
           "halt_reason": {
             "type": ["string", "null"],

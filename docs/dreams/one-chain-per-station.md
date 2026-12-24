@@ -576,3 +576,13 @@ the diff found four gaps. They are fixed in the same PR.
   capability marker, `(retired <date>[: <reason>])`, with its semicolon qualifiers, and § 0's Frame row
   says the ruled seed (Dream plus memlog). Steward Story 120.3 lands both and re-derives
   `spec-one-chain-per-station` and `spec-coverage-gate-independence`.
+
+## 2026-12-24 — The chain standard still draws the tree BMAD v7 replaced
+
+The closure check of guild Epic 4 on 2026-12-24 found two covered lines that do not describe the tree. CHNSTN-CAP-6 says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there; under v7 those Specs exist only as archive copies, and their successors, the station initiatives, read `in-progress`. CHNSTN-CAP-9 asks that `CHAIN-STANDARD.md` hold the fleet's terms; the page still draws the v6 tree, tells its reader to run `bmad-spec`, and names `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`, none of which exists, while saying it wins over any artifact that disagrees. CHNSTN-CAP-8 still says "sharding live", whose mechanism was dropped by ruling (dy). The companion of CHNSTN-CAP-9 promises no `DW-` family named by a topic word after the last fold; the ledgers hold 33.
+
+The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
+
+So CHNSTN-CAP-6 and CHNSTN-CAP-8 are reworded to what v7 holds, the standard is brought to the v7 tree, and the topic-word families are tracked by a deferred-work row.
+
+Owner `initiative-pyforge-guild` (Epic 4; built by doctor Story 89.3, since the guild builds nothing itself; CHNSTN-CAP-6 and CHNSTN-CAP-8 reworded; CHNSTN-CAP-9 stands as written).

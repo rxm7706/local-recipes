@@ -1,16 +1,10 @@
 ---
 nextStepFile: 'compose-pairs.md'
-enumerateStackSkillsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-enumerate-stack-skills.py'
-  - '{project-root}/src/shared/scripts/skf-enumerate-stack-skills.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 bundleFile: '{run_dir}/extraction-bundle.json'
 stackInventoryFile: '{run_dir}/stack-inventory.json'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 4: Read the Constituent Skills
 
@@ -31,9 +25,9 @@ For each confirmed skill, take its exports, tier and hash from the inventory hel
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
-**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, resolving `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound.
+**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, reading `{emitEnvelopeHelper}` from the frontmatter if it is not bound.
 
 **Extraction bundle.** What this step reads goes to `{bundleFile}`, so no later step works from memory: step 5 reads each skill's tier, `signatures` and `description_keywords` there and adds the pairs it keeps, step 6 compiles from it, and step 7 writes the reference files, `metadata.json` and the provenance map from it. It is one JSON object, written with the run's other files in `{run_dir}`: `{"mode": "compose", "scope": ["<confirmed skill>"], "per_library_extractions": [<one §3 entry per confirmed skill>], "failed": [], "integrations": [], "cross_cutting": []}`. `scope` is step 3's `confirmed_dependencies`; step 5 fills `integrations` and `cross_cutting`.
 
@@ -45,7 +39,7 @@ Use `skill_package_path` directly: it points to the package the helper resolved.
 
 **Exports resolution order, script-driven:** Do NOT walk per-skill `metadata.json` → `references/` → SKILL.md by hand. Invoke the helper once at step entry to compute the full inventory for every confirmed skill in one deterministic call:
 
-**Resolve `{enumerateStackSkillsHelper}`** from `{enumerateStackSkillsProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compose-extract:enumerate`) with "**Cannot proceed.** `skf-enumerate-stack-skills.py` is missing, so no constituent's exports can be read. Re-install SKF, then re-run."
+`{enumerateStackSkillsHelper}` is SKF's `skf-enumerate-stack-skills.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compose-extract:enumerate`) with "**Cannot proceed.** `skf-enumerate-stack-skills.py` is missing, so no constituent's exports can be read. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 ```bash
 uv run {enumerateStackSkillsHelper} enumerate {skills_output_folder} --bundle-entries "<names>" > "{stackInventoryFile}"
@@ -89,7 +83,7 @@ This step reads that JSON from `{stackInventoryFile}`: each constituent's export
 
 ### 2. Read Each Constituent
 
-Read each constituent's `SKILL.md` through its own subagent, so this context holds only what the subagent returns: launch one per confirmed skill, at most five in one message, each with `run_in_background: false`, and wait for every one before you launch more. Tell each to stop and return what it has after about 20 tool calls. With no subagent support, read them one at a time here and keep only the fields below. Give each its skill's `skill_package_path` (§1 refreshed it) and the export names its `{stackInventoryFile}` entry lists. It reads that package's `SKILL.md`, and its `references/` for a listed export whose signature `SKILL.md` does not give, and returns only:
+Read each constituent's `SKILL.md` through its own subagent, so this context holds only what the subagent returns: launch one per confirmed skill, at most five in one message, each with `run_in_background: false` where the Agent tool offers it, and wait for every one's completion result or notification (a launch acknowledgement is no response) before you launch more or write the bundle; one with none within an hour returned nothing usable. Tell each to stop and return what it has after about 20 tool calls. With no subagent support, read them one at a time here and keep only the fields below. Give each its skill's `skill_package_path` (§1 refreshed it) and the export names its `{stackInventoryFile}` entry lists. It reads that package's `SKILL.md`, and its `references/` for a listed export whose signature `SKILL.md` does not give, and returns only:
 
 ```json
 {"library": "<skill_dir>", "description_keywords": ["<a domain term its description names, such as orm or validation, never a language>"], "usage_patterns": ["<pattern> (<the file:line it cites>)"], "signatures": {"<listed export>": "<its signature as the package writes it>"}}

@@ -5,7 +5,7 @@ Step 3 §2a (deferred ccc discovery on SKF's workspace clone) and step 7 §6b (t
 - `{ccc_root}`: the folder the index belongs to. ccc takes no path argument, so every ccc command below runs as `cd "{ccc_root}" && ccc ...`.
 - `{ccc_settings_owner}`: `skf` when `{ccc_root}` is SKF's workspace clone of a remote source, whose `settings.yml` SKF edits only through `{mergeCccExclusionsHelper}`; `user` when `{ccc_root}` is the user's own source folder, whose `settings.yml` SKF never edits.
 
-`{mergeCccExclusionsHelper}` is the first existing path in the caller's `mergeCccExclusionsProbeOrder`; run it from `{project-root}`.
+`{mergeCccExclusionsHelper}` is the caller's `mergeCccExclusionsHelper`, SKF's `skf-merge-ccc-exclusions.py` helper under the module root; run it from `{project-root}`.
 
 ## 1. Check the Index
 
@@ -18,7 +18,7 @@ uv run {mergeCccExclusionsHelper} --check-index "{ccc_root}" --language "{brief.
 It reads `ccc status` in `{ccc_root}` and, while a pass is still running, runs `ccc index` again (which waits for that pass, then makes a quick incremental one), up to 3 times, so run the call in the foreground with the shell's longest timeout: a call the shell stops prints no JSON. It runs no `ccc init` and never edits `settings.yml`. The language is indexed when ccc counts at least 10 chunks of it, or above 0 and at least 5% of all chunks in a smaller index (its `threshold`): an index of markdown and config chunks with the source language absent or near zero means the source code was never indexed, and searches over it return nothing useful. Branch on its `verdict`:
 
 - **`verified`:** return **verified**.
-- **`unverified`** (a pass still runs after the reruns, or a ccc command failed; `reason` says which), and also when no path resolves or the call prints no JSON: return **index unverified** to the caller and skip §2.
+- **`unverified`** (a pass still runs after the reruns, or a ccc command failed; `reason` says which), and also when the helper is missing or the call prints no JSON: return **index unverified** to the caller and skip §2.
 - **`degraded`:** repair the settings in §2.
 
 ## 2. Repair

@@ -87,6 +87,9 @@ import re
 import sys
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 REPORT_NAME = "feasibility-report-{slug}-{suffix}.md"
 LATEST_SUFFIX = "latest"
 
@@ -94,12 +97,12 @@ LATEST_SUFFIX = "latest"
 STEPS_KEY = "stepsCompleted"
 FINISHED_STEP = "synthesize"
 
-# The shared feasibility-report reader. Installed (under _bmad/skf/ or an
+# The shared feasibility-report reader. Installed (under _bmad/skf/scripts/ or an
 # IDE's skills folder) and in a dev checkout (src/), shared/ sits beside
 # this skill's folder.
 SHARED_READER = (
     Path(__file__).resolve().parent.parent.parent
-    / "shared"
+    / "bmod-skf"
     / "scripts"
     / "skf-validate-feasibility-report.py"
 )

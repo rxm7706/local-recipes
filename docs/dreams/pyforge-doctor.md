@@ -4359,3 +4359,25 @@ Doctor's `spec-lint` gate (DOCTOR-CAP-106, DOCTOR-CAP-107) runs the linter that 
 A gate that goes quiet when an installer removes a file is not a gate. So Doctor runs the linter from its own package: the v7.2.1 file moves there under its upstream licence, the source reads that copy and never the BMAD install, and the tickets that name the old path name the new one. The linter's rules do not change.
 
 Owner `spec-pyforge-doctor` (Epic 87; DOCTOR-CAP-114).
+
+## 2026-12-24 — A Story whose status sits in a result file is a Story the ledger checks cannot see
+
+Since BMAD v7.3.0 a build by `bmad-agent-dev` ends in `story-<slug>-result.md`, where an earlier build wrote `story-<slug>-plan.md`. Read on 2026-12-24, on `main` at `c8d9f0e1`: Doctor's planning-store reader finds plan statuses in git history with a pathspec that ends in `-plan.md` (`sources/store.py`, the grep that `ledger.plan_statuses_at` runs). Five Stories have a result file and no plan (scribe 47.3, steward 170.4 and 172.1 to 172.3), and the reader returns none of them. So `ledger-regression`, which is a gate in CI, `ledger-direction` and marshal's durability check would say nothing if one of those five stopped reading `done`. The `done-plan` exemption of `home-path-citations` goes by the same file name.
+
+The specification linter reads a Story's status from its plan only. It is the copy Doctor took from BMAD v7.2.1 and holds by its digest (DOCTOR-CAP-114), so it is not changed in place: what reads a status for it is Doctor's own code beside it.
+
+The checks that read the ticket tree through the store's joined entries already see a result file: `story-status`, `ticket-trace`, `chain-completeness`, `deferred-work`, `forward-dependency` and `capability-effect`.
+
+So Doctor reads a Story's status from its result file wherever it reads one from a plan, and a test holds each of the five as seen.
+
+Owner `spec-pyforge-doctor` (Epic 88; DOCTOR-CAP-115, DOCTOR-REQ-44).
+
+## 2026-12-24 — Three of the guild's rules do not hold for work built under BMAD v7
+
+The closure checks of guild Epics 1, 3 and 4 on 2026-12-24 each found a covered line unmet with nothing tracking it, and the operator ruled that they are fixed in this effort: "All four now" (the steward Dream's entry of that date). The guild builds nothing itself; each of its entries records a Story a station built (operator ruling 2026-12-19 (dx)). Doctor built the checks behind all three rules: the roster's readers (Story 21.4), the flag gate (Stories 34.1 to 34.7) and the one-chain checks (Stories 25.1 to 25.3). So the three fixes are Doctor's.
+
+- Eight readers still type the station list by hand, and doctor's own fallback for the guild's Dreams holds one of the roster's four (the Charter Dream's entry of this date).
+- The flag gate's scope test is true only for a type BMAD v7 never writes, so every Story minted under v7 reads out of scope (the feature-flag Dream's entry of this date, which holds the lead's design for the fix).
+- The chain standard still draws the tree BMAD v7 replaced and names a skill and two files that are gone (the one-chain Dream's entry of this date).
+
+Owner `spec-pyforge-doctor` (Epic 89, Stories 89.1 to 89.3; the guild's capability lines GLDCHR-CAP-3, FTFLAG-CAP-1 to 3, 6 and 7, and CHNSTN-CAP-9 are covered by the guild's own entries).

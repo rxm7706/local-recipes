@@ -13230,3 +13230,93 @@ Two more answers of the same day are recorded where they apply: "Set all seven (
 Out of scope: `recipes/bmad-method`, which follows the feedstock's text once the conda-forge-expert change of the other session has merged; the suite members' pins and the adoption register; a session-hook rule against a bare install, since the lock check already fails on what such an install leaves.
 
 Owner `spec-pyforge-steward` (Epic 172; STEWRD-CAP-213, STEWRD-REQ-80, STEWRD-REQ-81; STEWRD-CAP-196 stands as written).
+
+## 2026-12-24 — The estate's bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0 move
+
+Pull request 18 merged on 2026-12-24 (`c8d9f0e1`): the lock at build 1 of `bmad-method` 7.3.0 and the three install ids. The operator then had the rest of the move planned, and wrote (2026-12-24): "TEA, should be installed now as part of the bmad-method v7.3.0 build 1 from conda-forge, Skill Forge use latest from conda-forge, bmad-suite not needed i believe, bmad-method-skills is this refreshed or needed all local recipes, or if conda-forge is later - push the latest on selfexplainml too - confirm ever fact / assumption - give your recommendation - we do want to be all from conda-forge at this point -- let me know of any packaging gaps". And, on TEA: "i thought tea will be intalled as a part of the new bmad-method installer - because it could install all modules available in https://github.com/bmad-code-org/bmad-plugins".
+
+**Read the same day**, from the locked package, the two channels and the tree:
+
+- The installer's own registry, `modules.yaml` in the locked `bmad-method` package, holds seven modules: `core-tools`, `method`, `toolsmith`, `tea`, `bmad-loop`, `creative` and `founder`. The `bmad-plugins` marketplace lists the same seven. TEA's nine skills and its record are in the tree at the tag `v4.10.3`, through the module set. So TEA's skills do come by the installer's path, as the operator thought.
+- The conda package of TEA is a second thing: it holds command-line tools and no skill. The lock holds it at 1.27.2 from the channel SelfExplainML, while the skills are at `v4.10.3`. Three things use the tools: the `tea-test-review` lens in `_bmad/custom/bmad-review.toml`, the pixi task of that name, and the skill `bmad-tea-evaluate`, which asks for TEA from npm itself. The task has failed since 2026-12-11 (DW-steward-164-6-5) and no workflow runs it.
+- The lock takes 17 packages from SelfExplainML. Ten are bmad packages: TEA, `bmad-manticore`, `bmad-suite`, and seven the roster marks deprecated (`bmad-builder`, `bmad-creative-intelligence-suite`, `bmad-dashboard`, `bmad-labs-skills`, `bmad-module-template`, `bmad-utility-skills`, `mybmad-dashboard`). Seven are not: `opengrep`, `playwright-browsers-base`, `playwright-chromium`, `playwright-chromium-headless-shell`, `playwright-ffmpeg`, `ppt-master` and `vizro-e2e-flow`.
+- `bmad-suite` is named by one environment, `bmad-suite-full`; no workflow, test or script runs in it. The roster beside its recipe, `recipes/bmad-suite/suite-members.yaml`, is read by doctor, scribe and steward.
+- `bmad-manticore`'s conda package holds one command, the installer behind `steward provision --module manticore`; the module set has no such row, so that command already fails. Herald's studio installs manticore the native way.
+- conda-forge holds Skill Forge 14.1.6. Each build from 14.1.0 on needs `nodejs >=24.24.0`, whose builds need `zstd` 1.6, and a trial lock with that nodejs fails on the packages that need `zstd` below 1.6. The 14.0.2 build needs `nodejs >=24.22.3`; a trial lock with `>=14.0.2,<15` exits 0 and changes one record, Skill Forge 12.0.0 to 14.0.2.
+- `recipes/bmad-method-skills` reads 7.2.1 on `main`; the package is on no channel and no environment names it. A 7.3.0 text of the recipe sits uncommitted in another worktree.
+- The adoption register's six version cells are behind the lock, and three of its provisioning cells name commands that no longer run. The install playbook, the install matrix, the fresh-clone check and the upgrade duty's native-path checks require the same commands, so the six move together.
+- The workflows' path filters name `.claude/skills` and `.agents/skills` and never `.devin/skills`, so a change to a `.devin/skills` link starts no station lane.
+
+**The operator's rulings of 2026-12-24**, each an option of a question card, by its label:
+
+- **The bmad packages that only SelfExplainML holds leave the lock.** Asked which of four groups should leave, the operator chose all four: "TEA command-line tools", "manticore installer", "Seven deprecated members" and "bmad-suite metapackage". TEA's skills stay as the module set pins them; the `tea-test-review` lens runs the skill itself and the pixi task leaves; the environment `bmad-suite-full` leaves and the roster stays; the seven recipes stay under `recipes/`.
+- **Skill Forge moves a major.** Asked for the ruling on the next Skill Forge major: "Move to 14.x now". This is the ruling the cap of 2026-12-06 ("Keep <13 (Recommended)") waited for. The move is to 14.0.2, the newest build the estate's nodejs can lock, and the cap becomes below 15.
+- **Nothing is uploaded.** Asked first how the three pins that waited on uploads should move, the operator chose "I build, you upload (Recommended)"; the first ruling above overtakes it, since the three packages leave the lock. Asked whether conda-forge's newer builds should be copied to SelfExplainML: "No mirror (Recommended)".
+- **`bmad-method-skills` 7.3.0 lands with this change.** Asked who lands the uncommitted recipe: "I adopt it here (Recommended)". The text is copied from the other worktree, which is left as it is; no environment names the package.
+- **The instruction file says what is so.** Asked whether `AGENTS.md` should change where it says a Story's plan holds its only status and offers `spin`: "Reword both (Recommended)". The file's contract is Scribe's (SCRIBE-CAP-27), and Scribe's Dream entry of this date carries the change.
+- **Every finished epic closes.** Asked which of the 25 epics whose Stories all read done should close: "All 25". Each closes by its retrospective, a closure check and the operator's confirmation.
+- Asked how marshal should read a v7.3.0 build: "Marshal reads 7.3.0's file (Recommended)". Marshal's Dream holds that ruling.
+
+**Left as they are.** The seven packages that are not bmad packages stay on SelfExplainML: each would need a submission to conda-forge, and none is made without the operator's explicit ask. Skill Forge 14.1 waits for the estate's nodejs, which waits for `zstd` 1.6 as Python 3.14.11 does. The live harness runs of Story 168.6 each wait for the operator's ask.
+
+Owner `spec-pyforge-steward` (Epic 173; STEWRD-CAP-214, STEWRD-REQ-82 to STEWRD-REQ-85; STEWRD-CAP-193 no longer names a version of Skill Forge; STEWRD-CAP-30, STEWRD-CAP-167 and STEWRD-CAP-191 stand as written).
+
+## 2026-12-24 — Skill Forge 14 is a row of the module set, by the operator's ruling
+
+The entry above set Skill Forge's move to 14 as a move of its conda pin, with the skills laid again from the locked package. Story 173.1's builder stopped where its brief told it to stop: the conda package of Skill Forge 14.0.2 holds the command line, one docs file and no skill folder, where 12.0.0 holds sixteen `skf-*` folders with `shared` and `knowledge` (read in both packages on 2026-12-24). With 14.0.2 installed, steward's lay step has no source and exits 2, and Skill Forge's own `update` changes nothing: it prints the steps of the new path, which are the Skills CLI at the module's repository and tag, then v7's setup and migration for the module. Upstream's tree at the tag `v14.0.2` holds the skills under `skills/`: a record folder `bmod-skf` and sixteen skills, with `skf-setup` gone and `skf-init-forge` new, and the validators under the record folder where `shared` and `knowledge` were.
+
+So ruling (y) of 2026-12-07, "Outside, from conda package (Recommended)", cannot hold from 13 on. The operator was asked on 2026-12-24 how the estate should hold Skill Forge, with three options: a module-set row at a v14 tag in this effort; staying on 12 for now; or the same module-set row as an effort of its own. The answer: "Module-set row at v14 (Recommended)".
+
+So:
+
+- Skill Forge becomes a row of `docs/governance/bmad-module-set.toml` at a v14 release tag, and `skills-lock.json` holds each of its skills at that ref, as it holds every other module's. Its skills come from the module's own repository at a tag; conda-forge supplies only the command line, if an environment still needs it.
+- Steward's step that lays the skills from the conda package is retired, and the two tests that compare the tree with the package no longer pass by skipping.
+- STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193 and STEWRD-CAP-15 are reworded; each capability's companion block keeps the former text.
+- The open rows DW-steward-164-7 and DW-steward-164-7-2 are read again against the v14 layout by the Story that makes the move.
+
+Story 173.2, which removes the ten bmad packages that only SelfExplainML holds, also removed the environment `bmad-ui`: it held the two dashboards among the seven deprecated members, and both its tasks ran commands that left with them.
+
+The review of Story 173.1 found that the two version 12 files mason had edited, kept under `_bmad/skf/shared/scripts/`, were no longer neutral: Skill Forge 14 runs its own copies, so the edits had no effect, and the kept folder is what made Skill Forge's own migration from version 12 apply, so that BMAD's setup, update and repair each offered it, and a yes would have fetched a package from npm and moved both files. Asked "Drop mason's two edited version 12 Skill Forge files, which now keep a migration on offer?", the operator chose on 2026-12-24: "Drop them". Story 173.1 deletes them with their test. The row DW-steward-164-7 stays open for what Skill Forge 14 checks less of an amendment than the estate's edit did. The edit's schema held five fields (`action`, `date`, `path`, `reason` and `workflow`), and version 14's schema declares none of them. Version 14's `amend` command checks four of them and the date's shape on the entries it is given, and does not limit the values of `action`; an entry that reaches a brief any other way is checked on none of the five. The drop changed no check that Skill Forge 14 makes. (The lead's reading of the reviews, not the operator's words. The lead told the operator first that one rule was lost, then that rules on five fields were, then that only the values of `action` went unchecked; the Story's fourth and fifth reviews showed what each of those left out, and the Story's result file states each fact with the line it rests on.)
+
+The row holds the tag `v14.2.0`, the newest version 14 tag when Story 173.1 laid it and a few hours old then; conda-forge's newest build of the package was 14.1.6. Told of both and of the tag's age, the operator wrote on 2026-12-24: "keep v14.2.0".
+
+Owner `spec-pyforge-steward` (Epic 173, Story 173.1; STEWRD-REQ-83, STEWRD-REQ-66, STEWRD-CAP-193, STEWRD-CAP-15).
+
+## 2026-12-24 — The operator rules on what the reviews and the closure checks found
+
+Four Stories of this effort were built and each was read by a session that had not built it. One passed (doctor 88.1). Three were sent back: scribe 49.1, because seven live lines outside `AGENTS.md` still said a Story's status is its plan's; steward 173.2, because warden's optional scanner and marshal's seed manifest still depended on TEA's command-line tools, which the operator had not been told when the tools were ruled out of the lock; and marshal 142.1, because a verdict read out of free prose was wrong in both directions. Twenty-three epics got a retrospective and a closure check.
+
+**The operator's rulings of 2026-12-24 on these**, each by the label of the option chosen:
+
+- **Nineteen epics close.** Asked whether to close the nineteen epics the checks cleared, accepting each one's listed remaining scope: "Close all 19". Each epic's closing line, on its own memlog or its initiative's, names that scope.
+- **The four that could not close are fixed in this effort.** Asked what should happen to guild Epics 1, 3 and 4 and scribe Epic 46, whose checks found a covered requirement unmet with nothing tracking it: "All four now".
+- **Warden's TEA advisory runs the skill.** Asked what should happen to warden's optional scanner, which ran the removed command: "Run it through the skill". The card said this needs a design, and that no harness session starts without the operator's ask; warden's Dream holds the entry.
+- **Guideline 6 follows item 2.** Asked whether `AGENTS.md` behavioural guideline 6 should be reworded too: "Reword it too (Recommended)".
+- **Story 164.18's findings are fixed before it is marked.** Asked whether to mark Story 164.18 done after its review passed with three minor findings: "Fix the findings first". Story 164.19 carries them.
+
+Owner `spec-pyforge-steward` (Epic 164, Stories 164.19 and 164.20; STEWRD-CAP-167 stands as written).
+
+## 2026-12-24 — The operator rules which kind of fix an upstream to-do names
+
+Story 164.18 gave each item of the upstream to-do list a `fix_kind`, the word for who has to act. Its review found the how-to's rule silent for an item that either a change in the project or a change in the recipe would clear, and Story 164.19's builder stopped there, as its brief told it to: the rule is a judgement. One item is in question, `refresh-langchainhub-packaging`, which read `source`: in the lock only conda-forge's `langflow-base` needs `langchainhub`, and the upstream metadata of `langflow`, `langflow-base` and `lfx` 1.14.1 does not ask for it.
+
+The operator was asked on 2026-12-24 which rule the list should follow, with two options: a cap copied from the project is `source`, and a dependency or cap that a recipe adds on its own is `feedstock`, with `ours` for an item that no release and no recipe change would clear; or the label stays `source` and the how-to gains one sentence. The answer: "Copied cap = source".
+
+So the how-to states that rule, and `refresh-langchainhub-packaging` reads `feedstock`. A third rule the builder had weighed, that any recipe change which alone clears an item makes it `feedstock`, was not put: it would also have turned `node26-dbt-protobuf` on a premise nobody had checked.
+
+Owner `spec-pyforge-steward` (Epic 164, Story 164.19; STEWRD-CAP-167 stands as written).
+
+## 2026-12-24 — A capability's marker moves to shipped through a tool, and a check holds it
+
+The review of doctor Story 89.3 on 2026-12-24 found that the chain standard and `AGENTS.md` item 2 say a capability's line carries `(ready <date>)` and then `(shipped <date>)`, and that the tree does not. Since the move to BMAD v7 the dated marker is the `marker` field of `docs/foundry/capability-id-map.yaml`: 18 of 1,000 capability lines on the nine initiative tickets and 4 of 685 requirement lines carry a marker, each a `retired` one. Nothing moves a marker when a Story is built: STEWRD-CAP-211, STEWRD-CAP-212, STEWRD-CAP-213, DOCTOR-CAP-113, DOCTOR-CAP-114 and SCRIBE-CAP-43 were each built by a Story that reads `done`, and each still reads `(ready …)` in the map. `scripts/bmad_v7_fold.py` writes `shipped` only by copying a marker that a ticket line or an archived Spec carries, and its repair step would copy `(shipped 2026-09-16)` over the `(retired 2026-12-23 …)` marker of MARSHL-CAP-47 (found by the second builder of doctor Story 89.3 on a scratch copy).
+
+Asked "Under BMAD v7, what moves a capability's marker from ready to shipped?", with the choices "Tool plus check" and "Derive, drop markers", the operator chose on 2026-12-24: "Tool plus check".
+
+What follows is the lead's design under that ruling, not the operator's words:
+
+- The fold tool gains an option that writes a capability's `shipped` marker into the id map, and refuses a capability with a covering Story that does not read `done`; no step of the tool writes over a `retired` marker.
+- Steward's cutover check, which already reads each capability's covering Stories for its `rebuild-never-built` finding, gains a finding for a `ready` marker whose covering Stories all read `done`.
+- Every marker the new finding reports on the tree is moved through the tool, so the check passes from the day it lands.
+- `AGENTS.md` item 2, the chain standard's section on statuses and the mode rules' section on marker tokens say where the marker is written and what moves it.
+
+Owner `spec-pyforge-steward` (Epic 179, Story 179.1; STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87).

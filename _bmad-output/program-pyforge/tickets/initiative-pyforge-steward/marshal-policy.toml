@@ -2256,7 +2256,7 @@ verify_commands = [
   "src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py",
   "src/shared/packages/pyforge-steward/tests/meta/test_portability.py",
   "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py",
-  "src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py",
+  "src/shared/packages/pyforge-steward/tests/unit/test_locked_utility_skills.py",
   "src/shared/packages/pyforge-testing-kit/**",
   "tests/durations/**",
   "tests/scripts/**",

@@ -31,8 +31,9 @@ Subcommands:
             List names it, the threshold its test run gets (`threshold`, the
             effective `soft_target`) and, with --brief-file, the inputs
             brief-skill takes for it (`brief_skill`: `target_repo` from the
-            brief, `target_version` the skill's pin, the brief target's
-            language and scope hints), so no step reads them out of prose.
+            brief, `target_version` the skill's pin less a leading v, the
+            brief target's language and scope hints), so no step reads
+            them out of prose.
             Its `directive_notice` puts the directive's `unparsed` items and
             `warnings` in one sorted line, the same for every skill, which
             step-05 logs once.
@@ -47,7 +48,7 @@ Subcommands:
             the step-10 export: `pass` (score at or above soft_target),
             `fallback` (at or above soft_fallback) or `fail` (below it, or
             no score at all). Only pass and fallback skills export. A Tier A
-            score is test-skill's; a Tier B score is the skill-check score
+            score is test-skill's; a Tier B score is the SKF Skill Check score
             quick-skill records, not a test-skill score. Each row's
             `export_name` is the skill folder skf-export-skill resolves: the
             last part of the `skill_path` the build recorded
@@ -114,13 +115,17 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any
 
 import yaml
+
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
 
 HARD_GATES = ("zero-critical-high",)
 SOFT_KEYS = ("soft_target", "soft_fallback")
@@ -385,7 +390,10 @@ def _hint(target: dict[str, Any], fields: tuple[str, ...]) -> str | None:
 
 def brief_skill_inputs(state: dict[str, Any], brief: dict[str, Any], skill: str) -> dict[str, Any]:
     """The inputs brief-skill takes for one skill: its repository and hints from the
-    brief, its pin from state (the step-01 parser accepts only an X.Y.Z Tier A pin)."""
+    brief, its pin from state as target_version (Setup accepts only an X.Y.Z Tier A
+    pin, which apply-pins keeps; its tag is resolved_ref). One leading v or V before
+    a digit is dropped (`v1.2.0`, or the tag an earlier apply-pins wrote): the
+    version folders and the snippet header take the release, never the tag."""
     target = next(
         (t for t in brief.get("targets") or [] if isinstance(t, dict) and t.get("name") == skill), None
     )
@@ -398,7 +406,7 @@ def brief_skill_inputs(state: dict[str, Any], brief: dict[str, Any], skill: str)
     return {
         "target_repo": repo_url.strip(),
         "skill_name": skill,
-        "target_version": str(pin) if pin not in (None, "") else None,
+        "target_version": re.sub(r"^[vV](?=\d)", "", str(pin)) if pin not in (None, "") else None,
         **{hint: _hint(target, fields) for hint, fields in HINT_FIELDS.items()},
     }
 
@@ -494,13 +502,23 @@ def record(skill: str, text: str) -> dict[str, Any]:
     return out
 
 
+# The shared campaign status script owns export_name (forge-status runs that
+# script too); it is loaded once, on the first call.
+CAMPAIGN_STATUS_SCRIPT = Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts" / "skf-campaign-status.py"
+_campaign_status = None
+
+
 def export_name(skill: dict[str, Any]) -> Any:
-    """The skill folder skf-export-skill resolves for a completed skill: the
-    last part of the package path its build recorded, else its campaign name."""
-    path = skill.get("skill_path")
-    if isinstance(path, str) and path.strip():
-        return PurePosixPath(path.strip().replace("\\", "/")).name or skill.get("name")
-    return skill.get("name")
+    """skf-campaign-status.py's export_name: the skill folder skf-export-skill
+    resolves for a completed skill, the last part of the package path its build
+    recorded, else its campaign name."""
+    global _campaign_status
+    if _campaign_status is None:
+        spec = importlib.util.spec_from_file_location("skf_campaign_status", CAMPAIGN_STATUS_SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _campaign_status = module
+    return _campaign_status.export_name(skill)
 
 
 def classify(state: dict[str, Any], directive: dict[str, Any]) -> dict[str, Any]:

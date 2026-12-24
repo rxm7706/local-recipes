@@ -3,12 +3,8 @@ nextStepFile: 'gather-intent.md'
 autoBriefFile: 'references/step-auto-brief.md'
 headlessArgsFile: 'references/headless-args.md'
 forgeTierFile: '{sidecar_path}/forge-tier.yaml'
-forgeTierRwProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-forge-tier-rw.py'
-  - '{project-root}/src/shared/scripts/skf-forge-tier-rw.py'
+forgeTierRwHelper: '{project-root}/_bmad/skf/scripts/skf-forge-tier-rw.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 0: Preflight
 
@@ -50,7 +46,7 @@ SKF_REASON
 
 On success, continue silently to the forge-tier load below.
 
-Read the forge tier with `{forgeTierRwHelper}`, resolved from `{forgeTierRwProbeOrder}` (first existing path wins; HALT if no candidate exists). It reads `{forgeTierFile}` and applies the `tier_override` of `{sidecar_path}/preferences.yaml` only when it names Quick, Forge, Forge+ or Deep, capital letters included. Run it from `{project-root}`:
+Read the forge tier with `{forgeTierRwHelper}` (SKF's `skf-forge-tier-rw.py` helper under the module root; HALT if it is missing). It reads `{forgeTierFile}` and applies the `tier_override` of `{sidecar_path}/preferences.yaml` only when it names Quick, Forge, Forge+ or Deep, capital letters included. Run it from `{project-root}`:
 
 ```bash
 uv run {forgeTierRwHelper} effective --target "{forgeTierFile}" --preferences "{sidecar_path}/preferences.yaml"

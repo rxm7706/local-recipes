@@ -7,17 +7,19 @@
 Set-reconciliation helper for the SKF test-skill workflow (coverage-check.md
 §2c). Distinct from compute-score.py (which owns weight tables, redistribution,
 and the INCONCLUSIVE floor): this script performs the coverage *numerator*
-arithmetic that §2c calls the "Deterministic Intersection" — turning two
+arithmetic that §2c calls the "Deterministic Intersection", turning two
 already-extracted name lists (the §1 documented inventory and the §2 source
 barrel) into a reproducible {documented, missing, stale, exportCoverage}
 result, so the numerator no longer swings between runs on split-body skills.
 
 It covers the four branches §2c enumerates:
 
-  * "barrel"  (enumerated path) — intersect documented_set against the source
+  * "barrel"  (enumerated path): intersect documented_set against the source
     barrel_set: Documented = |documented_set ∩ barrel_set|,
     Missing = barrel_set − documented_set, Export Coverage = |Documented| /
-    |barrel_set| * 100, Stale = documented_set − (barrel_set ∪ `allSet`).
+    |barrel_set| * 100, Stale = documented_set − (barrel_set ∪ `allSet`),
+    a name the inventory documents only as a `command` or a `tool` left out
+    (an interface, not an export: interface_names).
     `allSet` is the whole public surface: the `all` set and every name on
     the surface's export records, since a nested Python entry's names leave
     `all` but keep their records. So a documented name the counted set
@@ -36,12 +38,14 @@ It covers the four branches §2c enumerates:
     denominator. Otherwise (`all`, a set read by eye or from an incomplete
     extraction, no surface, or an empty S, which warns): look each
     documented name up in SKILL.md ∪ references/*.md, Documented = count
-    present, or `verifiedNumerator`; `missing` lists no name.
+    present, or `verifiedNumerator`; `missing` lists no name. On a surface
+    read from CommonJS modules both count only the names the surface holds.
     Stale: on a surface read from the source (`sourceRead`, its
     `guards.deflation.applicable`, or a counted set), documented_set − (S ∪
     `allSet`, the whole public surface, as on the barrel branch), so a
     documented name outside S that the source exports is neither counted
-    nor stale; else not enumerable (empty).
+    nor stale, nor is a documented command or tool; else not enumerable
+    (empty).
 
   * "stack"   (skill_type == "stack", empty source barrel): look each
     composition-surface name (provenance-map cited contracts, ::-excluded, or
@@ -59,8 +63,8 @@ It covers the four branches §2c enumerates:
     only as a local import alias or a name it says the source does not export,
     or only in a form marked removed or from an earlier version is missing. A
     name `moduleNames` holds (the provenance map types it `module` or
-    `package`, which the inventory has no kind for) counts when the text
-    writes it. On a `composition` basis the names are
+    `package`, which the inventory may list only as a `constant`, or not at
+    all) counts when the text writes it. On a `composition` basis the names are
     libraries and `a + b` integration pairs, which name no export, so no
     inventory entry lists them: they are looked up in the text alone.
 
@@ -68,7 +72,8 @@ It covers the four branches §2c enumerates:
     access): no source to compare against, so Export Coverage measures
     documentation completeness: complete items / documented items * 100,
     one item per name and kind of the §1 inventory, complete when it has a
-    description and, for a function or method, params and a return type
+    description and, for a function or method, params and a return type,
+    for a command, params or a usage synopsis and no return type
     (validate-inventory.py's rule).
 
 The two lookup branches (and a scalar set larger than its stored count)
@@ -106,6 +111,8 @@ each sets the input field it names and wins over the same field in the JSON:
                         allSet, the whole surface both branches find a
                         stale name against (its `all` set and every name on
                         its `exports` records, a nested entry's included);
+                        otherNames, members, classMembers and commonjs, its
+                        `extraction`'s;
                         and what the scalar branch reads: surfaceSet (that
                         name), sourceRead (its
                         `guards.deflation.applicable`) and setCounted (its
@@ -133,6 +140,11 @@ Input schema (one object):
     "perFileResults": [ {"exports_found": ["a", ...]} ],   # barrel: union'd if no barrelSet
     "surfaceSet": "tier_a_include",                        # scalar: barrelSet's name (null or "" is "all")
     "allSet": ["a", "b", "c", ...],                        # barrel, scalar: the whole public surface (stale)
+    "otherNames": {"a": ["a2", ...]},                      # the other names of a CommonJS module's one value
+    "members": ["a2.b", ...],                              # that module's names, as members of the value
+    "classMembers": ["a2.c", ...],                         # the members its class shows: no gap for one documented
+    "commonjs": {"sourceRoot", "commonjs", "unresolved", "packages", "stars"},  # a CommonJS reading: sourceSearch
+    "runFolders": ["/path/to/run", ...],                   # folders of the source tree sourceSearch leaves out
     "sourceRead": <bool>,                                  # scalar: the surface was read from the source
     "setCounted": <bool>,                                  # scalar: count barrelSet (a trusted scope set)
     "denominatorValue": <int>,                             # scalar/stack: resolved denominator
@@ -141,6 +153,7 @@ Input schema (one object):
     "moduleNames": ["connectors.localfs", ...],            # stack: names the map types module or package
     "skillPackagePath": "/path/to/skill",                  # scalar/stack: SKILL.md ∪ references
     "verifiedNumerator": <int>,                            # scalar: overrides the lookup count
+    "verifiedNames": ["a", ...],                           # scalar: the names it counts (read on a CommonJS surface)
     "undecided": [ {"export", "at", "rule", "reading", "other_gap"} ]  # any branch: the inventory's open readings
   }
 
@@ -151,6 +164,13 @@ Output (stdout, one object):
     "denominator": <int>,
     "documented": <int>,
     "documentedNames": [names],  # enumerated, scalar counting its set: the documented names the numerator counts
+    "countedAs": {name: name},   # when not empty: a documented name -> the CommonJS name it counts as
+    "sourceSearch": {"files": <int>, "unread": [paths], "absent": [{"name", "why", "at"}],
+                     "unchecked": [{"name", "at"}]},  # when a CommonJS surface lacks a documented name: how many
+                                 # JavaScript and TypeScript files of the source tree were searched for it, those
+                                 # that could not be, each name none of them holds (`why`: the sign that the package
+                                 # may export it all the same, else null; `at`: a member's place), and each member
+                                 # of the module's one value that one of them holds
     "missing": [names],          # enumerated, scalar counting its set: source names not documented; others: []
     "missingCount": <int>,       # always present; never negative
     "stale": [names],            # enumerated, scalar on a source-read surface: documented names not in source
@@ -187,9 +207,7 @@ header lines, from the run files:
                        fold summary (`canonical.summary`) when it has one,
                        the Denominator Candidates block, and a blank line.
                        Its annotation: `docs-only completeness` on the
-                       docsOnly branch; `pattern-surface (N)` when
-                       --coverage-inputs `scopeType` is `reference-app`
-                       (its `patternSurfacesDocumented`); on the stack
+                       docsOnly branch; on the stack
                        branch `stack composition (N cited contracts)` or
                        `(N libraries + integration pairs)` by
                        --coverage-inputs `stack.basis` (a stack without
@@ -197,10 +215,16 @@ header lines, from the run files:
                        `denominator.clause`'s (DENOMINATOR_ANNOTATIONS),
                        its counts from `candidates` (`absent` for a null
                        one), with ` ({absentSet} set absent: all set
-                       used)` when the surface lacked its set and
+                       used)` when the surface lacked its set,
                        `; effective_denominator used unverified: ...` on
                        the scalar branch of a surface not read from the
-                       source (`guards.deflation.applicable` not true).
+                       source (`guards.deflation.applicable` not true), and
+                       `; reference app: this set is counted, not its N
+                       documented pattern surfaces` when --coverage-inputs
+                       `scopeType` is `reference-app` (N its
+                       `patternSurfacesDocumented`, left out when it is
+                       null): no clause counts those surfaces yet, so the
+                       line names the set the coverage counts.
                        A stratified-scope or multi-entry clause adds the
                        Denominator Candidates block, its chosen count
                        marked. No line without a --surface `denominator`
@@ -238,7 +262,13 @@ header lines, from the run files:
                        Critical mismatches (with the Low and Info ones,
                        counted as matching, beside it when there are any)
                        and warnings, the numerator surplus when the ratio
-                       was capped, and the names the --surface leaves out
+                       was capped, for names read from CommonJS modules
+                       (`extraction.commonjs`) that this reading may lack
+                       one, with the runner's warnings, in place of the
+                       stale count, the names no file of the source holds
+                       (`sourceSearch`) and each documented name that
+                       counts under the source's (`countedAs`), and the
+                       names the --surface leaves out
                        or puts back: `excluded.outsideScope` (scoped out
                        by the brief), `excluded.nestedEntries` (a nested
                        Python entry point's names) and
@@ -264,13 +294,30 @@ import argparse
 import importlib.util
 import json
 import math
+import os
+import re
 import sys
 from pathlib import Path
 
-VALID_SOURCES = ("barrel", "scalar", "stack", "docsOnly")
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
+VALID_SOURCES = ("barrel", "scalar", "stack", "docsOnly", "command")
+# A word of a documented command's name that names a command: not a flag, a placeholder or a value
+# (`qmd collection add <path> --name N` gives `qmd`, `collection`, `add`).
+COMMAND_WORD_RE = re.compile(r"[A-Za-z0-9][\w.:-]*")
 # load-coverage-inputs.py metadata's `stack.basis`: the provenance map's cited export names, or the libraries
 # and integration pairs the stack composes.
 STACK_BASES = ("provenance", "composition")
+# validate-inventory.py's INTERFACE_KINDS: the inventory kinds that document a command or a tool, not an export.
+INTERFACE_KINDS = ("command", "tool")
+# What search_source reads for a documented name a CommonJS reading lacks: these files up to this size, never in
+# these folders.
+SCRIPT_SUFFIXES = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}
+MAX_SEARCHED_BYTES = 32 * 1024 * 1024
+UNSEARCHED_DIRS = {"node_modules", ".git"}
+# The package.json keys that name the files a package's user loads.
+ENTRY_KEYS = ("main", "types", "typings", "exports")
 # The grades score-signatures.py gives a caller-invisible signature difference, most severe first.
 NON_BLOCKING_MISMATCH = ("Low", "Info")
 
@@ -321,6 +368,191 @@ def build_documented_set(exports):
     return names
 
 
+def interface_names(exports):
+    """The names every §1 inventory entry of which documents an interface, not an export: a `command` (a
+    command-line command) or a `tool` (a tool a server exposes to an agent), validate-inventory.py's
+    INTERFACE_KINDS. The source declares no export for one, so the export reconciliation never finds one stale: a
+    command the skill documents is no stale documentation of an export. A name another entry gives an
+    export kind (a `function` `scan` beside the command `scan`) is not one.
+
+    >>> sorted(interface_names([{"name": "qmd search", "kind": "command"}, {"name": "query", "kind": "tool"},
+    ...                         {"name": "scan", "kind": "command"}, {"name": "scan", "kind": "function"}]))
+    ['qmd search', 'query']
+    """
+    interface, other = set(), set()
+    for entry in exports or []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str) or not entry["name"]:
+            continue
+        (interface if entry.get("kind") in INTERFACE_KINDS else other).add(entry["name"])
+    return interface - other
+
+
+def build_stale_candidates(exports):
+    """The documented names the export reconciliation can find stale: build_documented_set less interface_names."""
+    return build_documented_set(exports) - interface_names(exports)
+
+
+def _counted_names(inp, whole, counted):
+    """(validate-inventory.py's counted_names over the surface `whole`, the stale candidates among them as the surface
+    names them, and {name: the source's name} of each one the set `counted` counts under another, as `countedAs`)."""
+    names = _inventory().counted_names(inp.get("exports"), inp.get("otherNames"), inp.get("members") or (), whole)
+    candidates = {names[name] for name in build_stale_candidates(inp.get("exports"))}
+    other = {name: source for name, source in sorted(names.items()) if source != name and source in counted}
+    return names, candidates, {"countedAs": other} if other else {}
+
+
+def _plain(name):
+    """A name without case or separators, so that `js-tokens`, `jsTokens` and `JSTokens` are one.
+
+    >>> _plain("@scope/js-tokens"), _plain("JSTokens")
+    ('scopejstokens', 'jstokens')
+    """
+    return re.sub(r"[\W_]", "", name).lower()
+
+
+def _package_json(path):
+    """A package.json's object, {} for one that cannot be read or holds none."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _last_word(name):
+    """The last identifier of a name: the name itself, but for one its module or its owner qualifies.
+
+    >>> [_last_word(name) for name in ("$merge", "format.json", "semver/functions/inc", "*")]
+    ['$merge', 'json', 'inc', '*']
+    """
+    return (re.findall(r"[\w$]+", name) or [name])[-1]
+
+
+def search_source(root, names, skip=()):
+    """(how many JavaScript and TypeScript files of the source tree `root` were searched, the ones that could not be,
+    {each of `names` none of them holds as a whole word: the first other file that holds it, else None}).
+
+    Every such file is searched, in or out of the brief's scope, but for UNSEARCHED_DIRS. A name a module or an owner
+    qualifies is searched by its last word, and the package's own name, however it is written, counts as held: whoever
+    requires a module names its value. The other files (a README, a source of another language) are read only for a
+    name left over, less those of a hidden folder, of a folder that holds a skill and of `skip`, the folders the run
+    writes to."""
+    base, scripts, others, unread = Path(root).resolve(), [], [], []
+    skip = {Path(folder).resolve() for folder in skip}
+
+    def inside(path):
+        target = path.resolve()
+        return target.exists() and target.is_relative_to(base) and UNSEARCHED_DIRS.isdisjoint(
+            target.relative_to(base).parts)
+
+    def read(path):
+        try:
+            data = path.read_bytes() if path.stat().st_size <= MAX_SEARCHED_BYTES else None
+        except OSError:
+            return None
+        return None if data is None or b"\0" in data else data  # UTF-16, or no text at all
+
+    def take(data):
+        """Take each name `data` holds out of `left`, the cheap test first."""
+        held = [name for name, word in left.items() if word.encode("utf-8", "replace") in data
+                and _inventory().name_pattern(word).search(data.decode("utf-8", "replace"))]
+        for name in held:
+            del left[name]
+        return held
+
+    for folder, dirs, files in os.walk(base, onerror=lambda error: unread.append(Path(error.filename))):
+        dirs[:] = sorted(set(dirs) - UNSEARCHED_DIRS)
+        # what a link inside the searched tree leads to is read there
+        unread += [path for name in dirs if (path := Path(folder, name)).is_symlink() and not inside(path)]
+        below = [p for p in (Path(folder), *Path(folder).parents) if p != base and p.is_relative_to(base)]
+        aside = any(p in skip or p.name.startswith(".") or (p / "SKILL.md").exists() for p in below)
+        for path in (Path(folder, name) for name in sorted(files)):
+            if path.suffix.lower() in SCRIPT_SUFFIXES:
+                if not path.is_symlink():
+                    scripts.append(path)
+                elif not inside(path):
+                    unread.append(path)
+            elif not aside and not path.is_symlink():
+                others.append(path)
+    left, searched = {name: _last_word(name) for name in names}, 0
+    for path in scripts:
+        data = read(path)
+        if data is None:
+            unread.append(path)
+            continue
+        searched += 1
+        take(data)
+    absent, packages = dict.fromkeys(left), set()
+    for path in others if left else []:
+        data = read(path) or b""
+        if path.name == "package.json":
+            own = str(_package_json(path).get("name") or "")
+            packages |= {_plain(own), _plain(own.rpartition("/")[2])}
+        absent.update({name: path.relative_to(base).as_posix() for name in take(data)})
+    return searched, [path.relative_to(base).as_posix() for path in unread], {
+        name: where for name, where in absent.items() if _plain(name) not in packages}
+
+
+def _missing_entry(root, packages):
+    """The first file a package.json of `packages` (folders of `root`) names as an entry point that the tree lacks,
+    such as one a build writes, as (package.json, the file); None when it holds them all."""
+    def files(value):
+        if isinstance(value, (dict, list)):
+            for item in value.values() if isinstance(value, dict) else value:
+                yield from files(item)
+        elif isinstance(value, str) and "*" not in value:
+            yield value
+
+    for package in packages:
+        manifest = Path(root, package, "package.json")
+        data = _package_json(manifest)
+        for file in files([data.get(key) for key in ENTRY_KEYS]):
+            if not any(Path(f"{manifest.parent / file}{end}").exists() for end in ("", *SCRIPT_SUFFIXES, ".json",
+                                                                                   ".node")):
+                return manifest.relative_to(root).as_posix(), file
+    return None
+
+
+def _source_search(inp, stale, documented):
+    """{"sourceSearch": {"files", "unread", "absent": [{"name", "why", "at"}], "unchecked": [{"name", "at"}]}}: the
+    documented names a CommonJS reading lacks that stand in no JavaScript or TypeScript file of the source tree
+    (search_source), with the number of files searched and the ones that could not be; {} on any other surface, when
+    the reading lacks no name or with no source tree to search.
+
+    `why` names the first sign that the package may export the name all the same, None with none. That proves nothing:
+    the runner judges only the modules an entry point leads to. A documented member of the one function or class a
+    module exports (`micromatch.bogus`) is no stale name, so it has an `at`, its place in the inventory, and one that
+    stands in a file is `unchecked`. One its class shows (`classMembers`) is in neither list, nor is one that is a
+    stale name too."""
+    read = inp.get("commonjs") if isinstance(inp.get("commonjs"), dict) else {}
+    root, values = read.get("sourceRoot"), inp.get("otherNames") or {}
+    called = {name for source, others in values.items() for name in (source, *others)}
+    entries = [e for e in inp.get("exports") or [] if isinstance(e, dict) and isinstance(e.get("name"), str)]
+    known = {*(inp.get("members") or ()), *(inp.get("classMembers") or ()), *stale}
+    members = {full: e.get("at") for e in entries if e.get("kind") == "method" and isinstance(e.get("owner"), str)
+               and e["owner"] in called and (full := f"{e['owner']}.{e['name']}") not in known}
+    if not (stale or members) or not isinstance(root, str) or not Path(root).is_dir():
+        return {}
+    files, unread, absent = search_source(root, [*stale, *members], inp.get("runFolders") or ())
+    stars = [s["file"] for s in read.get("stars") or [] if isinstance(s, dict) and s.get("file")]
+    entry, unnamed = _missing_entry(root, read.get("packages") or ()), sorted(set(values) - documented)
+    open_to = ("the runner did not read all that sets the package's exports, as the report's CommonJS Names line says"
+               if read.get("commonjs") else
+               f"the runner could not follow `{read['unresolved'][0]}`" if read.get("unresolved") else
+               f"`{stars[0]}` passes on another package's names" if stars else
+               "a file that could not be searched may hold it" if unread else
+               f"`{entry[0]}` names `{entry[1]}`, which the source tree lacks" if entry else
+               f"the code that requires a module names its one value, and the skill documents `{unnamed[0]}` under no "
+               "name SKF knows" if unnamed else None)
+    types = {e["name"] for e in entries if e.get("kind") in ("type", "interface")}
+    unchecked = [{"name": name, "at": at} for name, at in sorted(members.items()) if name not in absent]
+    return {"sourceSearch": {"files": files, "unread": unread, "unchecked": unchecked, "absent": [
+        {"name": name, "why": f"`{where}` holds it" if where else
+         "what it is a member of may get it from another package" if name != _last_word(name) else
+         "another package may declare the type" if name in types else open_to,
+         **({"at": members[name]} if name in members else {})} for name, where in sorted(absent.items())]}}
+
+
 def build_barrel_set(inp):
     """barrel_set = explicit `barrelSet` if given, else union of exports_found[]."""
     if inp.get("barrelSet") is not None:
@@ -362,6 +594,12 @@ def _validate(inp):
         )
     if inp.get("undecided") is not None and not isinstance(inp["undecided"], list):
         return "`undecided` must be a list (the inventory's open readings) when present"
+    if source == "command":
+        if not isinstance(inp.get("commands"), list):
+            return "command branch requires `commands` (read-command-surface.py read's list, or --commands)"
+        if not isinstance(inp.get("exports"), list):
+            return "command branch requires the §1 inventory `exports` (or --inventory)"
+        return None
     if source == "barrel":
         if inp.get("barrelSet") is None and inp.get("perFileResults") is None:
             return "barrel branch requires either `barrelSet` or `perFileResults`"
@@ -439,17 +677,19 @@ def _scalar_surface(inp, denominator):
     the whole surface (`_whole`: S and `allSet`) lacks, and, when it counts its named set S (`setCounted`, a
     non-empty scope set), the documented names S holds, the names of S the skill does not document and the
     set's size, with the warnings. The denominator stays the stored count."""
-    documented_set = build_documented_set(inp.get("exports"))
     named = {n for n in inp["barrelSet"] if isinstance(n, str) and n}
     set_name = _surface_set_name(inp)
     whole = _whole(inp, named)
+    names, candidates, counted_as = _counted_names(inp, whole, named)
+    documented_set = set(names.values())
     warnings = []
     counted = inp.get("setCounted") is True and set_name != "all"
     if counted and not named:
         # An empty set would read 0% by construction: the lookup counts instead.
         warnings.append(f"the `{set_name}` set names no export: the numerator is looked up in the skill instead")
         counted = False
-    out = {"counted": counted, "stale": sorted(documented_set - whole), "warnings": warnings}
+    out = {"counted": counted, "stale": sorted(candidates - whole), "warnings": warnings, "names": names,
+           "countedAs": {**counted_as, **_source_search(inp, sorted(candidates - whole), documented_set)}}
     if counted:
         if len(named) != denominator:
             warnings.append(
@@ -484,6 +724,160 @@ def _docs_only(inp):
     }
 
 
+def command_words(name):
+    """The words of a command name that name a command (COMMAND_WORD_RE), in order.
+
+    >>> command_words("qmd collection add <path> [--name N]")
+    ['qmd', 'collection', 'add']
+    >>> command_words("check [target]")
+    ['check']
+    """
+    return [w for w in name.split() if COMMAND_WORD_RE.fullmatch(w)]
+
+
+def _names_command(words, path, parent_unknown=False):
+    """Whether a documented command's `words` name the declared command `path` (its words): the path opens
+    them, or follows their first word, the program's name (`qmd collection add` names `collection add`, and
+    `collection`, its parent, which it documents a subcommand of; it names no `add` of the root). A command whose
+    parents the reader could not see (`parentKnown` false: a group another module defines) is also named by words
+    that end with its path (`tool db migrate` names such a `migrate`)."""
+    k = len(path)
+    return bool(path) and (words[:k] == path or words[1:1 + k] == path
+                           or (parent_unknown and len(words) >= k and words[len(words) - k:] == path))
+
+
+def _ends_with(longer, shorter):
+    return len(longer) >= len(shorter) and longer[len(longer) - len(shorter):] == shorter
+
+
+def _declared_paths(command):
+    """Each word list a declared command answers to: its name, and its name with an alias for its last word."""
+    words = command["name"].split()
+    paths = [words]
+    for alias in command.get("aliases") or []:
+        if isinstance(alias, str) and alias.strip():
+            paths.append(words[:-1] + alias.split())
+    return paths
+
+
+def _command_label(command, homonyms):
+    """A declared command's name, with its place when another file declares the same name."""
+    name = command["name"]
+    return f"{name} ({command['file']}:{command['line']})" if name in homonyms else name
+
+
+def _command_citations(entry, doc_lines, places):
+    """The `[AST:]` and `[SRC:]` citations a documented command's place writes (validate-inventory.py's
+    form_citations), those with a line only: a citation of a whole file would name every command it declares."""
+    at = _inventory().parse_at(entry.get("at"))
+    if at is None:
+        return set()
+    path, line = at
+    lines = doc_lines(path)
+    others = {other for where, other in places.get(entry["name"], ()) if where == path and other != line}
+    return {c for c in _inventory().form_citations(lines, line, entry["name"], others) if c[1] is not None}
+
+
+def _command_surface(inp, doc_text=None):
+    """The command branch: the commands the source declares (read-command-surface.py read) as the denominator,
+    each documented when a documented `command` entry's own citations name its declaration (the queue's rule:
+    `[AST:src/cli.py:L40]` at the place of `tool deploy`) or the entry's name names it (`qmd collection add`
+    names `collection add`, an alias included; see _names_command for a command whose parents are unknown).
+    Stale is not judged: a documented command the reader did not find may sit in a framework it does not read.
+    The commands `read` left out (hidden ones, the program itself) are listed as `notCounted`, never counted."""
+    declared = [c for c in inp["commands"] if isinstance(c, dict) and isinstance(c.get("name"), str)
+                and c["name"].strip() and isinstance(c.get("file"), str)]
+    if not declared:
+        return make_error(
+            "command branch: the source declares no command (read-command-surface.py found none), so the "
+            "command surface is empty; coverage-check.md §2b should not pick it")
+    entries = [e for e in inp["exports"] if isinstance(e, dict) and e.get("kind") == "command"
+               and isinstance(e.get("name"), str) and e["name"].strip()]
+    root = inp.get("skillPackagePath")
+    texts = {}
+
+    def doc_lines(path):
+        if path not in texts:
+            try:
+                # on newlines only, as validate-inventory.py counts the lines of an `at`
+                texts[path] = (Path(root) / path).read_bytes().decode("utf-8").split("\n") if root else []
+            except (OSError, UnicodeDecodeError):
+                texts[path] = []
+        return texts[path]
+
+    places = {}
+    for entry in entries:
+        at = _inventory().parse_at(entry.get("at"))
+        if at is not None:
+            places.setdefault(entry["name"], []).append(at)
+    counts = {}
+    for c in declared:
+        counts[c["name"]] = counts.get(c["name"], 0) + 1
+    homonyms = {name for name, n in counts.items() if n > 1}
+    # A command whose parents the reader could not see is named by its own words, which another declared command
+    # may end with (a cobra `create` in each package no `AddCommand` the reader resolved adds): a documented name
+    # cannot tell those apart, so only a citation binds them. Commands whose full paths are known are told apart
+    # by their paths; two that declare one path (two entry points) are both named by it.
+    paths = [_declared_paths(c) for c in declared]
+    unsure = set()
+    for i, c in enumerate(declared):
+        if c.get("parentKnown") is not False:
+            continue
+        if any(j != i and any(_ends_with(other, own) for other in paths[j] for own in paths[i])
+               for j in range(len(declared))):
+            unsure.add(i)
+    # each entry's words and own citations, read once
+    read = [(entry, command_words(entry["name"]), _command_citations(entry, doc_lines, places) if root else set())
+            for entry in entries]
+    bindings, bound_entries = [], set()
+    for i, c in enumerate(declared):
+        parent_unknown = c.get("parentKnown") is False
+        lines = [v for v in (c.get("line"), c.get("functionLine")) if isinstance(v, int) and not isinstance(v, bool)]
+        start = min(lines) if lines else None
+        end = c["end"] if isinstance(c.get("end"), int) and start is not None and c["end"] >= start else start
+        by, named_by = set(), []
+        for entry, words, citations in read:
+            hit = False
+            if i not in unsure and any(_names_command(words, p, parent_unknown) for p in paths[i]):
+                by.add("name")
+                hit = True
+            if start is not None and citations and _inventory().cites_declaration(citations, c["file"], start, end):
+                by.add("citation")
+                hit = True
+            if hit:
+                named_by.append(entry["name"])
+                bound_entries.add(entry["name"])
+        if by:
+            bindings.append({"command": _command_label(c, homonyms), "file": c["file"], "line": c.get("line"),
+                             "by": sorted(by), "entries": sorted(set(named_by))})
+    bound = {b["command"] for b in bindings}
+    labels = [_command_label(c, homonyms) for c in declared]
+    missing = [{"name": label, "file": c["file"], "line": c.get("line")}
+               for label, c in zip(labels, declared) if label not in bound]
+    denominator, documented = len(declared), len(bound)
+    return {
+        "branch": "command",
+        "denominatorSource": "command",
+        "denominator": denominator,
+        "documented": documented,
+        "documentedNames": sorted(bound),
+        "missing": sorted(m["name"] for m in missing),
+        "missingCount": len(missing),
+        "missingCommands": sorted(missing, key=lambda m: m["name"]),
+        "stale": [],
+        "staleCount": 0,
+        "staleApplicable": False,
+        "exportCoverage": round2(documented / denominator * 100),
+        "bindings": sorted(bindings, key=lambda b: b["command"]),
+        "unbound": sorted({e["name"] for e in entries} - bound_entries),
+        "frameworks": inp.get("commandFrameworks") or {},
+        "commandFiles": sorted({c["file"] for c in declared}),
+        "notCounted": [{k: n.get(k) for k in ("name", "file", "line", "why")}
+                       for n in inp.get("commandNotCounted") or []
+                       if isinstance(n, dict) and isinstance(n.get("name"), str)],
+    }
+
+
 def reconcile(inp, doc_text=None):
     """Pure reconciliation. `doc_text` may be injected (tests); else loaded from disk. The inventory's open
     readings, a non-empty `undecided` (#1021), ride along unchanged in every branch's result, for render."""
@@ -504,18 +898,24 @@ def _reconcile(inp, doc_text=None):
     if source == "docsOnly":
         return _docs_only(inp)
 
+    if source == "command":
+        return _command_surface(inp, doc_text)
+
     if source == "barrel":
-        documented_set = build_documented_set(inp.get("exports"))
         barrel_set = build_barrel_set(inp)
         if not barrel_set:
             return make_error(
-                "barrel branch: barrel_set is empty (denominator 0) — "
+                "barrel branch: barrel_set is empty (denominator 0). "
                 "Export Coverage is undefined; upstream §2b zero-exports guard should HALT"
             )
+        whole = _whole(inp, barrel_set)
+        names, candidates, counted_as = _counted_names(inp, whole, barrel_set)
+        documented_set = set(names.values())
         documented_names = documented_set & barrel_set
         missing = sorted(barrel_set - documented_set)
-        # A documented name the counted set leaves out but the whole surface holds is neither counted nor stale.
-        stale = sorted(documented_set - _whole(inp, barrel_set))
+        # A documented name the counted set leaves out but the whole surface holds is neither counted nor stale,
+        # and neither is a documented command or tool, which declares no export (build_stale_candidates).
+        stale = sorted(candidates - whole)
         denominator = len(barrel_set)
         documented = len(documented_names)
         return {
@@ -530,18 +930,23 @@ def _reconcile(inp, doc_text=None):
             "staleCount": len(stale),
             "staleApplicable": True,
             "exportCoverage": round2(documented / denominator * 100),
+            **counted_as,
+            **_source_search(inp, stale, documented_set),
         }
 
     # scalar / stack: looked-up numerator against SKILL.md ∪ references
     denominator = inp["denominatorValue"]
     if denominator == 0:
         return make_error(
-            f"{source} branch: denominatorValue is 0 — Export Coverage is undefined; "
+            f"{source} branch: denominatorValue is 0. Export Coverage is undefined; "
             "upstream §2b guard should HALT before reconciliation"
         )
 
     numerator_source = "lookup"
     surface = _scalar_surface(inp, denominator) if source == "scalar" and _reads_surface(inp) else None
+    counts_as = surface["names"] if surface is not None else {}
+    # a name a CommonJS reading lacks is no export the stored count can hold, so it stands for none of them
+    held = _whole(inp, set(inp["barrelSet"])) if surface is not None and "commonjs" in inp else None
     if surface is not None and surface["counted"]:
         # The named set the surface counts: the numerator counts only its documented names, so a documented
         # extra never offsets an undocumented export. Neither the doc-text lookup nor §2b's verified count is
@@ -553,11 +958,13 @@ def _reconcile(inp, doc_text=None):
         # verified count is authoritative and replaces the lookup.
         documented = inp["verifiedNumerator"]
         numerator_source = "verified"
+        if held is not None and inp.get("verifiedNames") is not None:
+            documented = len({counts_as.get(name, name) for name in inp["verifiedNames"]} & held)
     else:
         if doc_text is None:
             doc_text = load_doc_text(inp["skillPackagePath"])
         if source == "scalar":
-            candidates = sorted(build_documented_set(inp.get("exports")))
+            candidates = sorted(build_documented_set(inp.get("exports")) | set(counts_as))
         else:  # stack
             candidates = [n for n in inp["compositionNames"] if isinstance(n, str) and n]
             if inp.get("compositionBasis") == "provenance" and isinstance(inp.get("exports"), list):
@@ -565,7 +972,8 @@ def _reconcile(inp, doc_text=None):
                 # numerator check counts. Library and pair names (`composition`) name no export, so the
                 # inventory never lists them and the text alone decides.
                 candidates = _inventory().listed_names(candidates, inp["exports"], inp.get("moduleNames"))
-        documented = len(names_present(candidates, doc_text))
+        present = {counts_as.get(name, name) for name in names_present(candidates, doc_text)}
+        documented = len(present if held is None else present & held)
 
     # The numerator and the resolved denominator can measure different sets,
     # so `documented` can legitimately exceed `denominator`: a looked-up
@@ -605,13 +1013,13 @@ def _reconcile(inp, doc_text=None):
         if surface["counted"]:
             result.update({key: surface[key] for key in ("documentedNames", "missing", "surfaceSet",
                                                          "surfaceSetSize")})
-        result["warnings"] = surface["warnings"]
+        result.update(warnings=surface["warnings"], **surface["countedAs"])
     return result
 
 
 # --- The Coverage Analysis section (render) -----------------------------------
 
-BRANCHES = ("enumerated", "scalar", "stack", "docsOnly")
+BRANCHES = ("enumerated", "scalar", "stack", "docsOnly", "command")
 # Why a branch names no export: the line it writes in place of the table, and its stale count.
 NO_NAMES = {
     "scalar": "the scalar denominator (`stats.effective_denominator`) counts the exports without naming them",
@@ -858,8 +1266,6 @@ def denominator_record(coverage, surface=None, inputs=None):
     picked = surface.get("denominator") if isinstance(surface, dict) else None
     if branch == "docsOnly":
         annotation = "docs-only completeness"
-    elif inputs is not None and inputs.get("scopeType") == "reference-app":
-        annotation = f"pattern-surface ({_n(inputs.get('patternSurfacesDocumented'))})"
     elif branch == "stack":
         if inputs is None:
             raise RenderError("a stack's denominator is named by `stack.basis`: pass --coverage-inputs")
@@ -871,14 +1277,18 @@ def denominator_record(coverage, surface=None, inputs=None):
         annotation = f"stack composition ({_n(coverage.get('denominator'))} {unit})"
     elif isinstance(picked, dict):
         annotation = _clause_annotation(surface, picked)
+        if inputs is not None and inputs.get("scopeType") == "reference-app":
+            # No clause counts a reference app's pattern surfaces yet: the line says which set it counted instead.
+            count = inputs.get("patternSurfacesDocumented")
+            documented = f"{count} " if isinstance(count, int) and not isinstance(count, bool) else ""
+            annotation += f"; reference app: this set is counted, not its {documented}documented pattern surfaces"
     else:
         return []
     lines = [f"**Denominator:** {annotation}"]
     canonical = surface.get("canonical") if isinstance(surface, dict) else None
     if isinstance(canonical, dict) and isinstance(canonical.get("summary"), str) and canonical["summary"].strip():
         lines.append(canonical["summary"])
-    # The clause's audit trail, whichever annotation the line took (a reference app in a curated monorepo picks
-    # stratified-scope).
+    # The clause's audit trail.
     if isinstance(picked, dict) and picked.get("clause") in AUDITED_CLAUSES:
         lines += _candidates_block(surface, picked)
     return lines + [""]
@@ -946,6 +1356,8 @@ def render(coverage, surface=None, signatures=None, inputs=None):
         raise RenderError("--signatures is not score-signatures.py score's result (no `valid: true`)")
     branch = coverage["branch"]
     docs_only = branch == "docsOnly"
+    if branch == "command":
+        return render_command(coverage, signatures)
 
     if surface is None:
         files = "N/A: no source surface"
@@ -981,7 +1393,37 @@ def render(coverage, surface=None, signatures=None, inputs=None):
                      + (f", plus {lenient} graded Low or Info and counted as matching" if lenient else ""))
     else:
         lines.append("- **Signature Mismatches:** N/A")
-    if coverage.get("staleApplicable"):
+    extraction = surface.get("extraction") if surface is not None else None
+    commonjs = extraction.get("commonjs") if isinstance(extraction, dict) else None
+    if isinstance(commonjs, list):
+        # the runner ran none of the code, so a documented name the reading lacks may well be an export
+        # one the brief scopes out was read, and has its own gap
+        outside = _gap_ledger()._outside_scope(surface) or {}
+        searched = coverage.get("sourceSearch") or {}
+        gone = [item["name"] for item in searched.get("absent") or []]
+        unchecked = sum(1 for n in coverage.get("stale") or []
+                        if n not in gone and (n not in outside or not _gap_ledger()._scoped_out_by(outside[n])))
+        unchecked += len(searched.get("unchecked") or [])
+        lines.append("- **Stale Documentation:** N/A: the CommonJS names may be incomplete"
+                     + (f", so {unchecked} documented {'name' if unchecked == 1 else 'names'} they lack "
+                        f"{'was' if unchecked == 1 else 'were'} not checked by script" if unchecked else ""))
+        if gone:
+            lines.append(f"- **Not Found in the Source:** {', '.join(f'`{n}`' for n in gone)}: none of the "
+                         f"{searched['files']} JavaScript and TypeScript files searched holds the word"
+                         f"{'' if len(gone) == 1 else 's'}{_gap_ledger()._unsearched(searched)}; the gap of each says "
+                         "what to check")
+        lines.append("- **CommonJS Names:** read from the source without running it, so a name set at run time or by "
+                     "another module may be missing from the exports counted here"
+                     + (". The runner did not read:" if commonjs else ""))
+        lines += [f"  - {w}" for w in commonjs if isinstance(w, str)]
+        compared = _string_list(signatures, "comparedNames", "--signatures") if signatures is not None else []
+        as_member = {n.rpartition(".")[2] for n in compared if "." in n}  # a method's check names its owner
+        lines += [f"- **Counted Under Another Name:** `{other}` as "
+                  + ("the module's `default`" if name == "default" else
+                     f"`{name}`, the source's name for the one value that module exports")
+                  + ("" if other in as_member else "; its signature was not compared")
+                  for other, name in (coverage.get("countedAs") or {}).items()]
+    elif coverage.get("staleApplicable"):
         lines.append(f"- **Stale Documentation:** {coverage.get('staleCount')}, documented extras included")
     else:
         lines.append(f"- **Stale Documentation:** N/A: {NO_NAMES.get(branch, 'the denominator names no stale export')}")
@@ -1014,6 +1456,69 @@ def render(coverage, surface=None, signatures=None, inputs=None):
     return "\n".join(lines) + "\n"
 
 
+def _frameworks(coverage):
+    found = coverage.get("frameworks") if isinstance(coverage.get("frameworks"), dict) else {}
+    return ", ".join(f"{name} {count}" for name, count in sorted(found.items()))
+
+
+def render_command(coverage, signatures=None):
+    """The Coverage Analysis section of a run the command surface decides (the command branch): the Denominator
+    line, a table of the commands the source declares, the summary and the category scores. A missing command is
+    a WARN row, as a missing export is."""
+    files = _string_list(coverage, "commandFiles", "--coverage")
+    denominator, documented = coverage.get("denominator"), coverage.get("documented")
+    framework = _frameworks(coverage)
+    lines = [f"**Denominator:** command surface ({denominator} commands the source declares, read statically from "
+             f"{len(files)} {'file' if len(files) == 1 else 'files'}" + (f": {framework}" if framework else "") + ")",
+             "", f"**Files Analyzed:** {len(files)}", "", "### Command Coverage", "",
+             "| Command | Documented | Bound By | Source Location | Status |",
+             "|---------|------------|----------|-----------------|--------|"]
+    bindings = {b["command"]: b for b in coverage.get("bindings") or [] if isinstance(b, dict)
+                and isinstance(b.get("command"), str)}
+    rows = [(b["command"], "yes", ", ".join(b.get("by") or []) or "-", b.get("file"), b.get("line"), "PASS")
+            for b in bindings.values()]
+    rows += [(m["name"], "no", "-", m.get("file"), m.get("line"), "WARN")
+             for m in coverage.get("missingCommands") or [] if isinstance(m, dict) and isinstance(m.get("name"), str)]
+    for name, doc, by, file, line, status in sorted(rows):
+        where = f"{file}:{line}" if file and isinstance(line, int) else (file or "-")
+        lines.append(f"| `{name}` | {doc} | {by} | {where} | {status} |")
+    unbound = _string_list(coverage, "unbound", "--coverage")
+    lines += ["", "### Coverage Summary", "",
+              f"- **Commands Found:** {denominator}",
+              f"- **Documented:** {documented} ({_pct(coverage.get('exportCoverage'))})",
+              f"- **Missing Documentation:** {coverage.get('missingCount')}"]
+    mismatches = signatures.get("mismatches") if signatures is not None else None
+    if isinstance(mismatches, list):
+        named = [m for m in mismatches if isinstance(m, dict)]
+        lenient = sum(1 for m in named if m.get("severity") in NON_BLOCKING_MISMATCH)
+        lines.append(f"- **Signature Mismatches:** {len(named) - lenient}"
+                     + (f", plus {lenient} graded Low or Info and counted as matching" if lenient else ""))
+    else:
+        lines.append("- **Signature Mismatches:** N/A")
+    lines.append("- **Stale Documentation:** N/A: a documented command the static reader did not find may be "
+                 "declared in a form it does not read")
+    if unbound:
+        lines.append("- **Documented Commands That Name No Declared Command:** "
+                     + ", ".join(f"`{name}`" for name in unbound))
+    left_out = [n for n in coverage.get("notCounted") or [] if isinstance(n, dict) and isinstance(n.get("name"), str)]
+    if left_out:
+        why = {"hidden": "hidden", "program": "the program itself"}
+        lines.append("- **Declared, Not Counted:** " + ", ".join(
+            f"`{n['name']}` ({why.get(n.get('why'), n.get('why'))})" for n in left_out))
+    calls = [_borderline(item, who) for data, who in ((coverage, "inventory reader"), (signatures, "signature judge"))
+             if data is not None and isinstance(data.get("undecided"), list)
+             for item in data["undecided"] if isinstance(item, dict)]
+    if calls:
+        lines.append("- **Borderline Calls:**")
+        lines += [f"  - {call}" for call in calls]
+    scores = signatures or {}
+    lines += ["", "### Category Scores", "", "| Category | Score |", "|----------|-------|",
+              f"| Export Coverage (command surface) | {_pct(coverage.get('exportCoverage'))} |",
+              f"| Signature Accuracy | {_pct(scores.get('signatureAccuracy'))} |",
+              f"| Type Coverage | {_pct(scores.get('typeCoverage'))} |"]
+    return "\n".join(lines) + "\n"
+
+
 def _render_main(argv):
     parser = argparse.ArgumentParser(
         prog="reconcile-coverage render",
@@ -1023,8 +1528,8 @@ def _render_main(argv):
     parser.add_argument("--surface", metavar="PATH", help="load-coverage-inputs.py surface output (surface.json)")
     parser.add_argument("--signatures", metavar="PATH", help="score-signatures.py score output (signatures.json)")
     parser.add_argument("--coverage-inputs", metavar="PATH",
-                        help="load-coverage-inputs.py metadata output (coverage-inputs.json): a stack's basis and a "
-                             "reference app's pattern-surface count")
+                        help="load-coverage-inputs.py metadata output (coverage-inputs.json): a stack's basis, "
+                             "and a reference app's scope type and pattern-surface count for its Denominator line")
     args = parser.parse_args(argv)
     try:
         text = render(_read_json_file(args.coverage, "--coverage"),
@@ -1088,6 +1593,12 @@ def apply_file_inputs(inp, args):
             records = data.get("exports") if isinstance(data.get("exports"), list) else []
             on_records = [r.get("name") for r in records if isinstance(r, dict)]
             inp["allSet"] = sorted({n for n in sets["all"] + on_records if isinstance(n, str) and n})
+        extraction = data.get("extraction")
+        if isinstance(extraction, dict) and isinstance(extraction.get("otherNames"), dict):
+            inp.update({key: extraction.get(key) for key in ("otherNames", "members", "classMembers")})
+            inp["commonjs"] = {**extraction, "stars": data.get("unresolvedStars")}
+            brief = (data.get("inputs") or {}).get("brief")
+            inp["runFolders"] = [os.path.dirname(path) or "." for path in (args.inventory, brief) if path]
         guards = data.get("guards")
         deflation = guards.get("deflation") if isinstance(guards, dict) else None
         inp["sourceRead"] = isinstance(deflation, dict) and deflation.get("applicable") is True
@@ -1112,12 +1623,20 @@ def apply_file_inputs(inp, args):
             inp["moduleNames"] = data.get("moduleNames")
             if args.denominator_value is None:
                 inp["denominatorValue"] = stack.get("denominator")
+    if args.commands is not None:
+        data = _read_json_file(args.commands, "--commands")
+        if not isinstance(data, dict) or not isinstance(data.get("commands"), list):
+            raise InputFileError(f"--commands {args.commands} is not read-command-surface.py read's result "
+                                 "(no `commands` list)")
+        inp["commands"] = data["commands"]
+        inp["commandFrameworks"] = data.get("frameworks") if isinstance(data.get("frameworks"), dict) else {}
+        inp["commandNotCounted"] = data.get("notCounted") if isinstance(data.get("notCounted"), list) else []
     if args.verified is not None:
         data = _read_json_file(args.verified, "--verified")
         if not isinstance(data, dict):
             raise InputFileError(f"--verified {args.verified} is not a verify-declared-numerator.py result")
         if data.get("inflated") is True:
-            inp["verifiedNumerator"] = data.get("verified")
+            inp["verifiedNumerator"], inp["verifiedNames"] = data.get("verified"), data.get("present")
     return inp
 
 
@@ -1172,6 +1691,8 @@ def _build_parser():
                        help="the name set of --surface the barrel or scalar branch counts (default: all)")
     files.add_argument("--coverage-inputs", metavar="PATH",
                        help="load-coverage-inputs.py metadata output (scalar and stack branches)")
+    files.add_argument("--commands", metavar="PATH",
+                       help="read-command-surface.py read output: the command branch's declared commands")
     files.add_argument("--verified", metavar="PATH",
                        help="verify-declared-numerator.py output (scalar branch)")
     parser.add_argument("--output", metavar="PATH", help="write the result to this file and print only its summary")
@@ -1179,7 +1700,7 @@ def _build_parser():
 
 
 FILE_FLAGS = ("denominator_source", "denominator_value", "skill_dir", "inventory", "surface",
-              "coverage_inputs", "verified")
+              "coverage_inputs", "verified", "commands")
 
 
 def _resolve_input(args):

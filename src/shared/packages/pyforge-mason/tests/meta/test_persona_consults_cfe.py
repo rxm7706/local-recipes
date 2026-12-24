@@ -441,7 +441,7 @@ def test_agents_skf_managed_section_well_formed():
         subprocess.check_output(
             [
                 sys.executable,
-                str(root / ".agents" / "skills" / "shared" / "scripts" / "skf-rebuild-managed-sections.py"),
+                str(root / ".agents" / "skills" / "bmod-skf" / "scripts" / "skf-rebuild-managed-sections.py"),
                 str(root / "AGENTS.md"),
                 "check",
             ],

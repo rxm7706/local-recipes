@@ -146,6 +146,50 @@ def test_unknown_state(tmp_path: Path) -> None:
     assert any("unknown state" in f for f in findings)
 
 
+@pytest.mark.parametrize("value", [["word"], {"word": "word"}], ids=["list", "mapping"])
+@pytest.mark.parametrize(
+    ("field", "message"),
+    [("state", "unknown state"), ("decided_by", "unknown decided_by"), ("target.kind", "unknown target.kind")],
+)
+def test_a_list_or_mapping_where_a_word_belongs_is_a_finding(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], field: str, message: str, value: object
+) -> None:
+    """Steward Story 164.19: the check names the field and its value and exits 1, its code for findings."""
+    import yaml
+
+    item = _base_item(id="odd")
+    if field == "target.kind":
+        item["target"]["kind"] = value
+    else:
+        item[field] = value
+    registry = tmp_path / "upstream-todos.yaml"
+    registry.write_text(yaml.safe_dump({"schema_version": 1, "items": [item]}), encoding="utf-8")
+
+    assert mod.main(["--registry", str(registry)]) == 1
+    assert f"odd: {message} {value!r}" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("items", [None, "sample-item", {"sample-item": {}}], ids=["null", "string", "mapping"])
+def test_items_that_are_not_a_list(tmp_path: Path, items: object) -> None:
+    findings = mod.check_registry({"schema_version": 1, "items": items}, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: items must be a list"]
+
+
+def test_an_item_that_is_not_a_mapping(tmp_path: Path) -> None:
+    reg = {"schema_version": 1, "items": ["sample-item", _base_item()]}
+    findings = mod.check_registry(reg, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: each item must be a mapping"]
+
+
+@pytest.mark.parametrize("item_id", [None, "", ["sample-item"]], ids=["absent", "empty", "list"])
+def test_an_item_with_no_id(tmp_path: Path, item_id: object) -> None:
+    item = _base_item(id=item_id)
+    if item_id is None:
+        del item["id"]
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == ["upstream-todos.yaml: item missing id"]
+
+
 def test_missing_fix_kind(tmp_path: Path) -> None:
     """Steward Story 164.18: an item that does not say who fixes it is a finding."""
     item = _base_item(id="no-kind")
@@ -165,9 +209,51 @@ def test_unknown_fix_kind(tmp_path: Path, value: object) -> None:
 
 @pytest.mark.parametrize("value", ["source", "feedstock", "ours"])
 def test_known_fix_kinds_pass(tmp_path: Path, value: str) -> None:
-    reg = {"schema_version": 1, "items": [_base_item(id="ok-kind", fix_kind=value)]}
+    item = _base_item(id="ok-kind", fix_kind=value)
+    item["target"]["repo"] = "conda-forge/sample-feedstock"
+    reg = {"schema_version": 1, "items": [item]}
     findings = mod.check_registry(reg, gaps_text=GAPS_DOC.read_text(encoding="utf-8"), repo_root=tmp_path)
     assert not any("ok-kind" in f for f in findings)
+
+
+@pytest.mark.parametrize(
+    "repo",
+    ["org/repo", "org/sample-feedstock", "org/staged-recipes", "conda-forge/conda-smithy", None],
+    ids=["project", "another-owner-feedstock", "another-owner-staged-recipes", "conda-forge-tool", "none"],
+)
+def test_a_feedstock_item_whose_target_is_no_conda_forge_recipe_home(tmp_path: Path, repo: object) -> None:
+    """Steward Story 164.19: a ``feedstock`` item's target is a conda-forge feedstock or staged-recipes."""
+    item = _base_item(id="astray", fix_kind="feedstock")
+    item["target"]["repo"] = repo
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == [
+        f"astray: fix_kind feedstock needs a conda-forge feedstock or staged-recipes as target.repo, not {repo!r}"
+    ]
+
+
+@pytest.mark.parametrize("fix_kind", ["source", "feedstock"])
+def test_a_pr_close_target_that_is_not_ours(tmp_path: Path, fix_kind: str) -> None:
+    """Steward Story 164.19: closing a pull request of ours is our own act."""
+    item = _base_item(id="closer", fix_kind=fix_kind)
+    item["target"].update(kind="pr-close", repo="conda-forge/sample-feedstock")
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == [f"closer: target.kind pr-close needs fix_kind ours, not {fix_kind!r}"]
+
+
+@pytest.mark.parametrize(
+    ("fix_kind", "repo", "kind"),
+    [
+        ("source", "conda-forge/sample-feedstock", "issue"),
+        ("feedstock", "conda-forge/sample-feedstock", "comment"),
+        ("feedstock", "conda-forge/staged-recipes", "issue"),
+        ("ours", "conda-forge/staged-recipes", "pr-close"),
+    ],
+    ids=["source-filed-on-a-feedstock", "feedstock", "feedstock-for-a-new-package", "ours"],
+)
+def test_a_target_that_agrees_with_its_fix_kind(tmp_path: Path, fix_kind: str, repo: str, kind: str) -> None:
+    item = _base_item(id="agrees", fix_kind=fix_kind)
+    item["target"].update(repo=repo, kind=kind)
+    assert mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path) == []
 
 
 def test_observed_on_drafted(tmp_path: Path) -> None:

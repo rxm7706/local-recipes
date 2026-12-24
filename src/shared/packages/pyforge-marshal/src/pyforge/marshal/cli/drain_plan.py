@@ -413,7 +413,7 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
                     if not gate.permitted:
                         land_only = False
                         refuse(
-                            "MRS-DISP-063",
+                            gate.refusal_code,
                             land_only_spec_refusal_message(story_key=feed, verdict=gate),
                         )
                 if not land_only and status == "blocked":

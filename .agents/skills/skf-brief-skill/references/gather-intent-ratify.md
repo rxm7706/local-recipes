@@ -1,11 +1,7 @@
 ---
 ratifyTargetFile: 'confirm-brief.md'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Ratify an Existing Brief
 
@@ -13,7 +9,7 @@ A pre-authored `skill-brief.yaml` (typically from `skf-analyze-source`) is revie
 
 ## 1. Validate the Brief
 
-The brief path is the given path when it ends in `skill-brief.yaml`, else `<path>/skill-brief.yaml`. Resolve `{validateBriefSchemaHelper}` from `{validateBriefSchemaProbeOrder}` (first existing path wins; HALT if no candidate exists), then run:
+The brief path, `<resolved-brief-path>`, is the given path when it ends in `skill-brief.yaml`, else `<path>/skill-brief.yaml`. `{validateBriefSchemaHelper}` is SKF's `skf-validate-brief-schema.py` helper under the module root; HALT if it is missing. Run:
 
 ```bash
 uv run {validateBriefSchemaHelper} <resolved-brief-path> > "{run_dir}/ratify-validation.json"

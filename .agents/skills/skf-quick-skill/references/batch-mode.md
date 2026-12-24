@@ -1,12 +1,8 @@
 ---
 nextStepFile: 'resolve-target.md'
 healthCheckStepFile: 'health-check.md'
-quickBatchProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-quick-batch.py'
-  - '{project-root}/src/shared/scripts/skf-quick-batch.py'
+quickBatchHelper: '{project-root}/_bmad/skf/scripts/skf-quick-batch.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Batch Mode
 
@@ -46,7 +42,7 @@ The target stays whole, its version included (`cognee@0.5.0`, `requests==2.31.0`
 
 ## Execution
 
-`{batch_dir}` is the run folder SKILL.md On Activation step 1 created (`{run_dir}` until the first target), and `{batch_file}` the file given to `--batch`. After a compaction, `{batch_dir}` is the parent folder of the target's `{run_dir}`: the `{project-root}/_bmad-output/.skf-run/skf-quick-skill-*` folder that holds `batch.jsonl`. Bind `{quickBatchHelper}` ← `helpers.quickBatch` in `{batch_dir}/helpers.json`, which SKILL.md On Activation step 1 wrote; take the first existing path in `{quickBatchProbeOrder}` only when that file holds no `quickBatch`.
+`{batch_dir}` is the run folder SKILL.md On Activation step 1 created (`{run_dir}` until the first target), and `{batch_file}` the file given to `--batch`. After a compaction, `{batch_dir}` is the parent folder of the target's `{run_dir}`: the `{project-root}/_bmad-output/.skf-run/skf-quick-skill-*` folder that holds `batch.jsonl`. Bind `{quickBatchHelper}` ← `helpers.quickBatch` in `{batch_dir}/helpers.json`, which SKILL.md On Activation step 1 wrote; take the path the frontmatter's `quickBatchHelper` names only when that file holds no `quickBatch`.
 
 ### 1. Start the Batch
 
@@ -56,7 +52,7 @@ uv run {quickBatchHelper} start "{batch_file}" --run-dir "{batch_dir}" [--fail-f
 
 Pass `--fail-fast` when it was given. The helper parses the file and writes the batch file `{batch_dir}/batch.jsonl`, status running and every target pending; run again on the same file, after a compaction for example, it changes nothing. If it exits non-zero, the `halt_reason` of its stderr JSON names the halt; no target runs and no batch summary is written (`references/halt-contract.md`):
 
-- **`input-invalid`** (a batch file it cannot read, a line with a word that is no modifier, or a run folder that holds another batch), or no path in `{quickBatchProbeOrder}` exists (an incomplete install): HARD HALT with **exit code 2 (input-invalid)**: display "**The batch cannot start:** {its `message`, or: skf-quick-batch.py is missing, re-install SKF}", stage `{"phase": "batch-mode", "halt_reason": "input-invalid", "reason": "The batch cannot start: <that message>", "skill_package": null, "details": {"batch_file": "{batch_file}"}}` as `{batch_dir}/halt.json` and run `uv run {emitEnvelopeHelper} emit-halt --workflow skf-quick-skill --run-dir "{batch_dir}" --target stderr < "{batch_dir}/halt.json"`.
+- **`input-invalid`** (a batch file it cannot read, a line with a word that is no modifier, or a run folder that holds another batch), or `{quickBatchHelper}` is missing (an incomplete install): HARD HALT with **exit code 2 (input-invalid)**: display "**The batch cannot start:** {its `message`, or: skf-quick-batch.py is missing, ask the bmad skill to run `bmad setup skf` from the project root}", stage `{"phase": "batch-mode", "halt_reason": "input-invalid", "reason": "The batch cannot start: <that message>", "skill_package": null, "details": {"batch_file": "{batch_file}"}}` as `{batch_dir}/halt.json` and run `uv run {emitEnvelopeHelper} emit-halt --workflow skf-quick-skill --run-dir "{batch_dir}" --target stderr < "{batch_dir}/halt.json"`.
 - **`write-failure`** (the batch run folder cannot be written, so it cannot hold `halt.json` either): HARD HALT with **exit code 4 (write-failure)**: display "**The batch cannot start:** {its `message`}" and emit with nothing to stage in:
 
   ```bash

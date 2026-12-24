@@ -206,6 +206,8 @@ a `.cursor/rules/*.mdc` file per BMAD skill (or one generated router), mechanica
 
 `bmad-build-auto`'s workflow HALTs `blocked`/`no subagents` exactly as designed rather than silently skipping the review it depends on. MARSHL-CAP-3b (restrict Cursor-interactive routing / keep the HALT) applies when the running surface has no model-invoked Task tool. MARSHL-CAP-3a (route the review step through headless `cursor-agent -p`) stays a later empty follow-on — no story in Epic 45. Success: no skill silently degrades its review discipline inside Cursor chat.
 
+Until 2026-12-24 the line read: "`bmad-build-auto`'s workflow shall HALT `blocked` or `no subagents` as designed, never silently skipping the review it depends on" The skill it named left the estate in steward Story 170.5, and the `.mdc` routing the paragraph above speaks of retired with MARSHL-CAP-47. The behaviour stands in the skill that builds now, under another reason than `no subagents`, which no file of `bmad-agent-dev` holds. In auto mode its review gate stops a build before merge, success, commit or hooks when a required review is incomplete, and has it end `blocked` with its reason (`.agents/skills/bmad-agent-dev/references/review-gate.md:24`); it never takes a self-review in a reviewer's place (`:19`). With a person in the chat, as in a Cursor chat, it pauses for a retry or an explicit change of review level (`:22`). The levels `none` and `low` name no independent reviewer, so the gate has none to miss there. Marshal launches the skill in auto mode (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py:102`). The gate is the skill's own text, from BMAD-METHOD, and no marshal test names it. The rewording is the lead's reading of the tree.
+
 ## MARSHL-CAP-49
 
 `.claude/memory/` content reachable from Cursor chat via whatever reference mechanism Cursor actually resolves at load time — verified, not assumed. Success: `Read` of `.claude/memory/MEMORY.md` works. There is no Claude Code `@path` inline-import analog. `.cursor/rules/specs.mdc` is `alwaysApply: true` and points at `AGENTS.md`; it does not inline `MEMORY.md`. Carry team memory by `alwaysApply` pointer plus explicit `@file` / Read (a tool call, skippable).
@@ -241,6 +243,8 @@ this repo's fidelity-enforcement doctrine (never claim green you didn't measure)
 ## MARSHL-CAP-57
 
 bmad-loop + bmad-build-auto drive each story dev → multi-lens review → verify → merge under `per-story-spec-approval` gates, with escalation pausing the run. Success: stories merge with the `Merge bmad-loop/<run>/<story>` subject only after an approved spec and a green deterministic verify; escalations pause rather than proceed (proven across atlas 32/32, warden 26+ stories incl. today's 6.3/6.5) *(amended 2026-11-11, Story 114.2)*.
+
+Until 2026-12-24 the line read: "bmad-loop and `bmad-build-auto` shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run" It was reworded on that date to drop `bmad-build-auto`, a skill that left the estate in steward Story 170.5. The capability is parked with the loop, not retired: marshal launches no bmad-loop run while MARSHL-CAP-309 holds (`LOOP_HOMES_PARKED` in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, and `marshal factory spin` refuses with `MRS-SPIN-019`), and by the operator's rulings of 2026-12-07 (ay) and (bf) the loop homes stay parked until a bmad-loop release exists and one Story proves `factory spin` in one home. The upstream to-do `bmad-loop-module-record-requires-bmad-build-auto` in `docs/foundry/upstream-todos.yaml` tracks that release. `per-story-spec-approval` is still the default gate mode (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`), and no dispatch module reads it. Until the loop returns, one Story's build, its review, its verification and its landing go through `marshal factory dispatch`, which MARSHL-CAP-159 to MARSHL-CAP-162 and MARSHL-CAP-313 hold. That the capability stays is the lead's reading, not an operator ruling.
 
 ## MARSHL-CAP-58
 
@@ -633,6 +637,8 @@ An operator (or any caller of marshal's CLI) can run `marshal watch` against one
 ## MARSHL-CAP-155
 
 `marshal watch` never conflates a live `bmad-loop` run's per-story ground truth with an unrelated, stale `bmad-build-auto` dispatch record that `marshal status` may also be holding for the same project slug. Success: A test fixture where `marshal status --project <slug>`'s `dispatch_*` fields describe a DIFFERENT, older run than the live `bmad-loop status <run_id>` result proves `marshal watch`'s report uses only the `bmad-loop` result for that pattern's per-story detail, and states plainly (as the hand-driven reports did) that a stale unrelated dispatch record was present and ignored.
+
+Until 2026-12-24 the line read: "`marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-build-auto` dispatch record" A dispatch launches `bmad-agent-dev` since marshal Story 141.1, so that is the name a dispatch run's pattern carries (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:47`). The behaviour is the one the paragraph above states: a loop run's per-story detail comes from `bmad-loop status`, and a dispatch record of another run is named as present and ignored (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:1003` and `:550`; `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py:232`). Marshal launches no bmad-loop run while the loop homes are parked (MARSHL-CAP-309), so the rule speaks to a loop run that `bmad-loop list` still shows. The rewording is the lead's reading of the tree.
 
 ## MARSHL-CAP-156
 
@@ -1265,6 +1271,10 @@ v7's plan statuses are `draft`, `ready-for-dev`, `in-progress`, `in-review`, `bu
 ## MARSHL-CAP-313
 
 BMAD v7.3.0 builds through `bmad-agent-dev`; the two Build skills are deprecated and will become shims. Success: the launch text names `bmad-agent-dev` in auto mode for a ticket and for a story spec; the plan template, the retrieval override and `marshal watch` name the new skill; a Story whose status sits in a result file reads as one whose status sits in a plan; no live caller names `bmad-build-auto` outside history.
+
+## MARSHL-CAP-314
+
+The operator was asked on 2026-12-24 how marshal should read a v7.3.0 build, and chose "Marshal reads 7.3.0's file (Recommended)" over a build settings file that makes a build write the old keys, and over waiting for bmad-loop (the station Dream entry of 2026-12-24, "Marshal reads the file a v7.3.0 build writes, by the operator's ruling"). `bmad-agent-dev`'s result file carries `title`, `ticket`, `source`, `status`, `interactive`, `review`, `review_model` and `baseline_revision`, and the headings `## Review` and `## Verification & AC Proof`; it carries no `followup_review_recommended`, no `risk`, no `deferred:` list, no `## Auto Run Result` and no `## Review Triage Log`. Success: a build that stops `blocked` without a commit reads as blocked; a review that fails under `## Review` is seen by the land gate; with no `risk` a Story is reviewed in full; a deferral a build records reaches the initiative's deferred-work ledger. A plan an earlier build wrote reads as it did.
 
 ## CORE-CAP-1
 

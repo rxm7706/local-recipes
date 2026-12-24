@@ -5,8 +5,8 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 ## Dream-first workflow (MANDATORY — every agent, every framework)
 
 1. **No work without a Dream + Spec**: a dated entry on `docs/dreams/pyforge-<station>.md`, carried as a requirement line by the station's initiative ticket under `_bmad-output/program-pyforge/`.
-2. **Keep status current**: a requirement line carries `(ready <date>)`, then `(shipped <date>)`; a Story's plan, `story-<slug>-plan.md`, holds its only status, as § Behavioural guidelines item 6 says.
-3. **The measured front door**: run a story with `marshal factory dispatch` or `spin`; bare `bmad-agent-dev` is unmeasured.
+2. **Keep status current**: a requirement line carries `(ready <date>)`, then `(shipped <date>)`; a Story's only status sits in its plan, `story-<slug>-plan.md`, where it has one, else in its result file, `story-<slug>-result.md`, and moves as § Behavioural guidelines item 6 says.
+3. **The measured front door**: run a story with `marshal factory dispatch`; `spin` is parked (`MRS-SPIN-019`); bare `bmad-agent-dev` is unmeasured.
 4. **Gap-closure is not exempt**: it starts with a Dream seed, then the initiative ticket and its memlog, never with plans.
 5. **Spec → Story before code**: a numbered Story, an entry of the station's ticket tree written through `bmad-agent-po`, comes first.
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>` and write the station's initiative by its path.
@@ -63,8 +63,8 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 3. **Surgical changes, healed tissue**: touch only what the task needs; fix a broken window in what you touch now.
 4. **Goal-driven execution**: loop until the goals verify locally. A new test fails with its fix reverted, shown red first; a row closes only on file:line evidence read in this session, and your own earlier claim is not evidence.
 5. **Dream to code, always**: Dream seed, Spec, Story, then code; a standalone `recipes/` change is the one carve-out.
-6. **State over action**: a harness run reports by moving its plan's `status`, `draft → ready-for-dev → in-progress → in-review → built → done`; a build ends at `built` and marshal marks `done`.
-7. **Harness-owned ledgers are read-only**: inside a run, change the plan, never what the harness writes.
+6. **State over action**: a harness run reports by moving the Story's `status` (in its plan where it has one, else in its result file), `draft → ready-for-dev → in-progress → in-review → built → done`; a build ends at `built` and marshal marks `done`.
+7. **Harness-owned ledgers are read-only**: inside a run, change the Story's plan where it has one, else its result file, never what the harness writes.
 8. **Implementation and review stay separate**: they never run as one persona in one session; a failed review sends the story back.
 
 ## Team memory — read at session start, every harness

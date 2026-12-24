@@ -8,12 +8,7 @@ from pathlib import Path
 import pytest
 from pyforge.core import planning_store
 
-from pyforge.steward.provision import (
-    _SKIPPED_MODULES,
-    _SUPPORTED_MODULES,
-    ProvisionDuty,
-    provision_module,
-)
+from pyforge.steward.provision import ProvisionDuty
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -88,25 +83,21 @@ def test_lifecycle_nongoals_name_authoring_tool_and_consume_sidecar() -> None:
     assert "mybmad-dashboard into the platform" not in corpus
 
 
-def test_provision_refuses_module_template_as_module(tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr("pyforge.steward.provision.repo_root", lambda: tmp_path)
+def test_provision_refuses_module_template_as_module() -> None:
+    """The module set holds no row for the template, so the live tree refuses each of its names."""
     for name in ("module-template", "bmad-module-template", "template"):
         result = ProvisionDuty().run(_full_namespace(module=name))
         assert result.ok is False, name
-        assert "authoring tool only" in result.summary
-        assert ".agents/skills/" in result.summary  # the real tree (Story 165.5)
-        with pytest.raises(FileNotFoundError, match="authoring tool only"):
-            provision_module(name, cwd=tmp_path)
-        assert name not in _SUPPORTED_MODULES
-        assert name in _SKIPPED_MODULES
+        assert f"has no row named {name!r}" in result.summary
 
 
-def test_register_wired_column_still_template_na_and_mybmad_runnable() -> None:
+def test_register_wired_column_still_template_na_and_mybmad_was_runnable() -> None:
+    """mybmad's cell is history since Story 173.2: its conda package and the pixi task that ran it left the estate."""
     text = (_repo_root() / REGISTER_RELATIVE).read_text(encoding="utf-8")
     row_11 = next(line for line in text.splitlines() if line.startswith("| 11 |"))
     row_13 = next(line for line in text.splitlines() if line.startswith("| 13 |"))
     cells_11 = [c.strip() for c in row_11.strip("|").split("|")]
     cells_13 = [c.strip() for c in row_13.strip("|").split("|")]
     assert cells_11[3] == "n/a"
-    assert cells_13[3] == "runnable"
+    assert cells_13[3] == "was runnable"
     assert "not `/console/`" in row_13

@@ -112,6 +112,7 @@ on:
       - 'tests/scripts/test_deck_currency.py'
       - 'tests/scripts/test_deck_facts.py'
       - 'tests/scripts/test_pre_shell_hook.py'
+      - '**/*.py'
   push:
     branches: [main]
     paths:
@@ -183,6 +184,7 @@ on:
       - 'tests/scripts/test_deck_currency.py'
       - 'tests/scripts/test_deck_facts.py'
       - 'tests/scripts/test_pre_shell_hook.py'
+      - '**/*.py'
   workflow_dispatch:
 
 permissions:
@@ -374,6 +376,7 @@ jobs:
             scripts
             skills-lock.json
             src
+            '*.py'
           )
           herald_paths=(
             src/shared/packages/pyforge-herald
@@ -514,8 +517,8 @@ jobs:
             '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/initiative-pyforge-*.md'
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
+            _bmad/custom/config.toml
             _bmad/scripts/resolve_customization.py
-            _bmad/skf/config.yaml
             archive/docs/intake/sentinel
             docs/dreams/README.md
             docs/foundry/capability-id-map.yaml

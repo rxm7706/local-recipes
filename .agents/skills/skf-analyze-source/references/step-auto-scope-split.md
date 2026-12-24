@@ -1,16 +1,8 @@
 ---
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
-detectLanguageProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-language.py'
-  - '{project-root}/src/shared/scripts/skf-detect-language.py'
-shapeDetectProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-shape-detect.py'
-  - '{project-root}/src/shared/scripts/skf-shape-detect.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
+detectLanguageHelper: '{project-root}/_bmad/skf/scripts/skf-detect-language.py'
+shapeDetectHelper: '{project-root}/_bmad/skf/scripts/skf-shape-detect.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1a §4a: Split a Monorepo into N Skills
 
@@ -26,7 +18,7 @@ uv run {emitEnvelopeHelper} emit-halt --workflow skf-analyze-source --run-dir "{
 
 and display the line it prints verbatim. Write the payload as valid JSON: in the halt message and `path`, replace each backslash with / and each double quote with a backtick. If the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
 
-**Resolve `{skillInventoryHelper}`** from `{skillInventoryProbeOrder}`, **`{detectLanguageHelper}`** from `{detectLanguageProbeOrder}` and **`{shapeDetectHelper}`** from `{shapeDetectProbeOrder}`; first existing path wins for each. If one has no candidate, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope-split:0`): "`{the missing script}` is missing. Re-install SKF."
+`{skillInventoryHelper}`, `{detectLanguageHelper}` and `{shapeDetectHelper}` are SKF's `skf-skill-inventory.py`, `skf-detect-language.py` and `skf-shape-detect.py` helpers under the module root. If one is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `step-auto-scope-split:0`): "`{the missing script}` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 ### 4a. Decompose by Workspace Package
 
@@ -74,7 +66,7 @@ This is the one statement of what each boundary's brief holds; §8 writes these 
 - **Name:** the one §4a gave it, suffix included.
 - **Scope:** `scope.type` ← its §4a `{scope_type}`, `scope.include` and `scope.exclude` from §5a, and `scope.notes` ← `Decomposed from {project_name} ({N} skills): boundary {i}/{N}, {boundary role}.`, where `{boundary role}` says in a few words what the boundary is for (for example `core library` or `CLI`).
 - **Language:** the one §5a detected.
-- **Description:** one to three sentences naming the parent project and the boundary's role (for example "Core library package of the my-monorepo project, providing..."), worded toward `intent_hint` when it is not empty.
+- **Description:** one to three sentences naming the parent project and the boundary's role and holding a literal `Use when` clause (for example "Core library package of the my-monorepo project, providing... Use when building ..."), worded toward `intent_hint` when it is not empty. §8 checks it as it checks a single scope's.
 
 ### 7. The Decomposition Report
 

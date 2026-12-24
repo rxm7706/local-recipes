@@ -1,20 +1,14 @@
 ---
 nextStepFile: 'detect-integrations.md'
-comentionProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-comention-pairs.py'
-  - '{project-root}/src/shared/scripts/skf-comention-pairs.py'
-validateFeasibilityReportProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-feasibility-report.py'
-  - '{project-root}/src/shared/scripts/skf-validate-feasibility-report.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+comentionHelper: '{project-root}/_bmad/skf/scripts/skf-comention-pairs.py'
+enumerateStackSkillsHelper: '{project-root}/_bmad/skf/scripts/skf-enumerate-stack-skills.py'
+validateFeasibilityReportHelper: '{project-root}/_bmad/skf/scripts/skf-validate-feasibility-report.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 bundleFile: '{run_dir}/extraction-bundle.json'
+stackInventoryFile: '{run_dir}/stack-inventory.json'
 # A fixed path: the compose rules are not a customization surface.
-composeModeRulesPath: 'references/compose-mode-rules.md'
+composeModeRulesPath: 'shared/references/compose-mode-rules.md'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5: Find the Compose Pairs
 
@@ -35,22 +29,23 @@ Find the confirmed skills that work together, from the architecture document or,
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
-**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, resolving `{emitEnvelopeHelper}` from `{emitEnvelopeProbeOrder}` if it is not bound.
+**Warnings.** Each `workflow_warnings[]` entry this step appends is recorded at once: write its `[{step}/{severity}] {code}: {message}` line to `{run_dir}/warning.txt` with a file write, never an `echo` (a message can quote backticks or `$( )`, which a shell runs), then run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`, reading `{emitEnvelopeHelper}` from the frontmatter if it is not bound.
 
 ### 1. Find the Candidates
 
-A helper reports candidate pairs with their evidence; a candidate becomes an integration only when that evidence shows how the two libraries work together. **Resolve `{comentionHelper}`** from `{comentionProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compose-pairs:comention`) with "**Cannot proceed.** `skf-comention-pairs.py` is missing, so no compose-mode pair can be found. Re-install SKF, then re-run."
+A helper reports candidate pairs with their evidence; a candidate becomes an integration only when that evidence shows how the two libraries work together. `{comentionHelper}` is SKF's `skf-comention-pairs.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compose-pairs:comention`) with "**Cannot proceed.** `skf-comention-pairs.py` is missing, so no compose-mode pair can be found. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run."
 
 1. Load `{composeModeRulesPath}` for the integration evidence format and labels
 2. **If `{architecture_doc_path}` is null or not available:** skip to the **No architecture document** path below
-3. **Find the candidates with the shared script:**
+3. **Find the candidates with the shared script.** Match each confirmed skill by its terms, never by its bare name: a document names a technology by its product (`cocoindex-code`, `ast-grep`), seldom by the skill's folder (`cocoindex-code-cli`, `ast-grep-cli`). `{enumerateStackSkillsHelper}` is SKF's `skf-enumerate-stack-skills.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compose-pairs:terms`) with "**Cannot proceed.** `skf-enumerate-stack-skills.py` is missing, so no confirmed skill can be matched by its terms. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run." If its `terms` call exits non-zero, HALT (exit 3, `halt_reason: "resolution-failure"`, phase `compose-pairs:terms`) with "**Cannot proceed.** The skill terms could not be written: {its first stderr line}." Write the terms of the confirmed skills from the inventory step 4 saved, then find the candidates:
 
    ```bash
-   uv run {comentionHelper} comention --doc {architecture_doc_path} --skills -
+   uv run {enumerateStackSkillsHelper} terms --inventory "{stackInventoryFile}" --only "<confirmed names>" -o "{run_dir}/skill-terms.json"
+   uv run {comentionHelper} comention --doc "{architecture_doc_path}" --skills "{run_dir}/skill-terms.json"
    ```
-   piping the `confirmed_dependencies` names as a JSON array on stdin (e.g. `["react", "express"]`; if stdin piping is unavailable, write it to `{run_dir}/skills.json` and pass that path to `--skills`). Its `pairs[]` holds each pair a body paragraph names in one unit or through a lead-in, with `paragraph_count`, `comention_count`, `lead_in_count` and one `evidence[]` entry per paragraph naming both; `unit_excerpt` quotes a `co-mention` or `lead-in` entry, from `unit_line` (a `list-only` entry quotes nothing), and `excluded_section` is true under an introductory heading (Overview, Introduction and the like). `list_only_pair_count` counts the pairs only listed together, which it leaves out. When `pairs[]` is empty, append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "info"`, `code: "comention-no-candidates"`, `message`: "no passage names two confirmed libraries together ({list_only_pair_count} pairs only listed, {excluded_section_count} introductory sections)").
+   `<confirmed names>` are the `skill_dir`s of `confirmed_dependencies`, comma-separated. `{run_dir}/skill-terms.json` holds one `{"name", "aliases"}` per confirmed skill, its aliases the repository and folder the skill was built from and its name without a `-cli` suffix, with generic names such as `cli` or `core`, another skill's name and a `-cli` stem another skill holds as an alias left out (the `terms` contract in the helper's module docstring). Its `pairs[]` holds each pair a body paragraph names in one unit or through a lead-in, with `paragraph_count`, `comention_count`, `lead_in_count` and one `evidence[]` entry per paragraph naming both; `unit_excerpt` quotes a `co-mention` or `lead-in` entry, from `unit_line` (a `list-only` entry quotes nothing), and `excluded_section` is true under an introductory heading (Overview, Introduction and the like). `list_only_pair_count` counts the pairs only listed together, which it leaves out. When `pairs[]` is empty, append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "info"`, `code: "comention-no-candidates"`, `message`: "no passage names two confirmed libraries together ({list_only_pair_count} pairs only listed, {excluded_section_count} introductory sections)").
 
 4. **Pairs only listed together.** When `list_only_pair_count` is above 0, append one `workflow_warnings[]` entry (`step: "step-05"`, `severity: "info"`, `code: "comention-list-only"`, `message`: "{list_only_pair_count} pairs only listed together"), which the evidence report lists.
 5. **Confirm each candidate** from the `unit_excerpt` of its `co-mention` and `lead-in` entries. Keep the pair only when an excerpt says how the two libraries work together: data flows from one to the other, one wraps or adapts the other, one configures or initializes the other, or one handles the other's events. The script reads fenced code as text, so a diagram line counts too: a Mermaid edge between the two (`react --> express`) shows data flow. Two names side by side ("built with React and Express") do not confirm a pair, and an `excluded_section` entry whose excerpt only names both confirms nothing; one excerpt that says how the two work together is enough, wherever it sits. Drop each pair no excerpt confirms and append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "warn"`, `code: "comention-unconfirmed"`, `message`: the pair and the excerpts read).
@@ -77,7 +72,7 @@ Skip to [Write the Kept Pairs](#3-write-the-kept-pairs) with these pairs: the [V
 
 ### 2. Read the VS Verdicts
 
-**VS verdicts (architecture-document pairs).** Resolve `{validateFeasibilityReportHelper}` from `{validateFeasibilityReportProbeOrder}` (first existing path wins) and locate the [VS] report through it (see `shared/references/feasibility-report-schema.md`):
+**VS verdicts (architecture-document pairs).** Use `{validateFeasibilityReportHelper}` (SKF's `skf-validate-feasibility-report.py` helper under the module root) and locate the [VS] report through it (see `shared/references/feasibility-report-schema.md`):
 
 ```bash
 uv run {validateFeasibilityReportHelper} --locate "{forge_data_folder}" --project-name "{project_name}"
@@ -86,7 +81,7 @@ uv run {validateFeasibilityReportHelper} --locate "{forge_data_folder}" --projec
 Act on the first of these that applies:
 
 - **`status: "ok"`:** add each confirmed pair's `pairVerdicts` row (`lib_a` and `lib_b` in either order) and the `overallVerdict` to its evidence, as `{composeModeRulesPath}` shows.
-- **`status: "not-found"`, or no JSON** (no candidate resolves, or `uv` cannot run it): compose without VS verdicts. With no JSON, append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "warn"`, `code: "vs-report-unread"`, `message`: the reason).
+- **`status: "not-found"`, or no JSON** (the helper is missing, or `uv` cannot run it): compose without VS verdicts. With no JSON, append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "warn"`, `code: "vs-report-unread"`, `message`: the reason).
 - **`schemaVersionOk` is false:** never interpret the report. HALT (exit 2, `halt_reason: "schema-version-mismatch"`, phase `compose-pairs:vs-report`, `path` the report's `path`) with "feasibility-report schemaVersion mismatch: expected '1.0', got '{schemaVersion}'; refusing to proceed".
 - **`unknownTokens` is not empty:** a verdict token outside the schema's set is a hard error, as the schema requires: HALT (exit 2, `halt_reason: "unknown-verdict-token"`, phase `compose-pairs:vs-report`, `path` the report's `path`), naming each token with its line and pair, and never drop or map one.
 - **Any other exit `1`, or exit `2` with a JSON:** the report breaks the contract otherwise (a section missing or out of order, no verdict table or a second one) or could not be read. Read no verdict from it: compose without VS verdicts and append a `workflow_warnings[]` entry (`step: "step-05"`, `severity: "warn"`, `code: "vs-report-unusable"`, `message`: its `path` and each problem its JSON names, or its `error`).

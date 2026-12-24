@@ -14,8 +14,8 @@ Sources, read again on every call:
 
   briefs      {forge_data_folder}/<name>/skill-brief.yaml
   skills      skf-skill-inventory.py, the first existing of
-              {project-root}/_bmad/skf/shared/scripts/ (installed) and
-              {project-root}/src/shared/scripts/ (dev), or the path
+              {project-root}/_bmad/skf/scripts/ (installed) and
+              {project-root}/skills/bmod-skf/scripts/ (a checkout), or the path
               --inventory names, run through its CLI: the skills SKF
               generated (`skf_skill`), each with its `active_version`, and
               the export manifest
@@ -27,14 +27,14 @@ Sources, read again on every call:
               `summary.upstream_moved` and `summary.upstream_ref`
   campaign    an unfinished campaign: _campaign-state.yaml in the campaign
               workspace (--campaign-workspace, default
-              {forge_data_folder}/_campaign), tallied by skf-campaign's
-              campaign-status.py, the first existing of
-              {project-root}/_bmad/skf/skf-campaign/scripts/ (installed) and
-              {project-root}/src/skf-campaign/scripts/ (dev), run through its
+              {forge_data_folder}/_campaign), tallied by the shared
+              skf-campaign-status.py, the first existing of
+              {project-root}/_bmad/skf/scripts/ (installed) and
+              {project-root}/skills/bmod-skf/scripts/ (a checkout), run through its
               CLI; the state itself is read for its members' names only
   pipeline    the resume or repair offer a stopped chain left: the `resume`
               of pipeline-journal.py (beside this script), as On Activation
-              reads it
+              reads it; with several chains waiting, the newest one's
 
 Stage, the furthest each skill reached:
 
@@ -69,7 +69,8 @@ Each of these, lowest first, replaces the code before it:
   2. drift on record                    US <name> [--target-ref <upstream_ref>]
   3. a member of an unfinished campaign  CA
   4. the skill a stopped chain's offer names (its `skill_name`): the offer's
-     `route`
+     `route`, which names the chain's run id when several chains wait, since
+     `resume` then needs it (`resume at TS: TS EX (resume <run_id>)`)
 
 A campaign is finished when its `current_stage` is CAMPAIGN_FINAL_STAGE
 (campaign-state.py's FINAL_STAGE) and no skill is pending or active; only an
@@ -80,16 +81,17 @@ campaign workspace that skf-campaign's `campaign_workspace_path` moved is
 read only when the caller passes --campaign-workspace.
 
 `recommended` lists the skills' codes in name order, each value once, then
-the route of an offer whose skill is not listed (a chain that stopped before
-a workflow handed a skill name on names none), then `CA` while a campaign is
-unfinished and no listed skill shows it (no listed skill is a member, or an
-offer's route stands for each that is). `pipeline` is the offer either way.
+the route of each offer whose skill is not listed (a chain that stopped
+before a workflow handed a skill name on names none) or already shows a
+newer chain's, then `CA` while a campaign is unfinished and no listed skill
+shows it (no listed skill is a member, or an offer's route stands for each
+that is). `pipeline` is the newest chain's offer either way.
 
 When the inventory cannot run, each brief is listed by name with no stage
 and no next code, and a warning says why: the briefs alone cannot tell a
 compiled skill from a briefed one. A skills folder that does not exist yet
 holds no skill, with no warning. No campaign state gives no campaign and no
-warning; a state campaign-status.py cannot tally, or no campaign-status.py,
+warning; a state skf-campaign-status.py cannot tally, or no skf-campaign-status.py,
 is a `campaign_unavailable` warning, which gives the `error` it printed on
 stderr, else its last stderr line (a crash's traceback ends with the cause).
 
@@ -158,18 +160,18 @@ TEST_RESULT = "skf-test-skill-result-latest.json"
 AUDIT_RESULT = "audit-skill-result-latest.json"
 INVENTORY_TIMEOUT = 120
 # Where the shared inventory script sits under the project root, in probe order.
-INVENTORY_PROBES = ("_bmad/skf/shared/scripts/skf-skill-inventory.py", "src/shared/scripts/skf-skill-inventory.py")
-# Installed (under _bmad/skf/ or an IDE's skills folder) and in a dev
-# checkout (src/), shared/ sits beside this skill's folder: skill_entry's
-# inventory when its caller names none (the gate and the parser get no
-# project root).
-SHARED_INVENTORY = Path(__file__).resolve().parent.parent.parent / "shared" / "scripts" / "skf-skill-inventory.py"
+INVENTORY_PROBES = ("_bmad/skf/scripts/skf-skill-inventory.py", "skills/bmod-skf/scripts/skf-skill-inventory.py")
+# In a checkout's skills/ and in an agent's skills folder, the record
+# bmod-skf/ sits beside this skill's folder, its scripts/ holding the shared
+# helpers: skill_entry's inventory when its caller names none (the gate and
+# the parser get no project root).
+SHARED_INVENTORY = Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts" / "skf-skill-inventory.py"
 CAMPAIGN_WORKSPACE = "_campaign"  # under the forge data folder: skf-campaign's default workspace
 CAMPAIGN_STATE = "_campaign-state.yaml"
 CAMPAIGN_TIMEOUT = 60
-# Where skf-campaign's status script sits under the project root, in probe order.
-CAMPAIGN_STATUS_PROBES = ("_bmad/skf/skf-campaign/scripts/campaign-status.py",
-                          "src/skf-campaign/scripts/campaign-status.py")
+# Where the shared campaign status script sits under the project root, in probe order.
+CAMPAIGN_STATUS_PROBES = ("_bmad/skf/scripts/skf-campaign-status.py",
+                          "skills/bmod-skf/scripts/skf-campaign-status.py")
 CAMPAIGN_FINAL_STAGE = 10  # campaign-state.py's FINAL_STAGE: the report stage
 
 # `summary.result` spellings, as the next-code table names them.
@@ -352,21 +354,23 @@ def _load_journal():
     return module
 
 
-def pipeline_offer(run_root: Path, result_dir: Path, forge_data_folder: Path, skills_output_folder: Path,
-                   warnings: list) -> dict | None:
-    """The offer On Activation's `pipeline-journal.py resume` call makes, or None."""
+def pipeline_offers(run_root: Path, result_dir: Path, forge_data_folder: Path, skills_output_folder: Path,
+                    warnings: list) -> list[dict]:
+    """What On Activation's `pipeline-journal.py resume` call offers, newest chain first: one chain, or each one that
+    waits beside it, its route then naming the run id `resume` needs."""
     try:
         journal = _load_journal()
     except (ImportError, OSError, SyntaxError) as e:
         warnings.append(f"pipeline_offer_unavailable: pipeline-journal.py cannot be loaded: {e}")
-        return None
+        return []
     found = journal.cmd_resume(argparse.Namespace(
         run_root=str(run_root), result_dir=str(result_dir), forge_data_folder=str(forge_data_folder),
         skills_output_folder=str(skills_output_folder)))
     warnings.extend(found.get("warnings", []))
-    if found.get("status") != "offer":
-        return None
-    return {key: found.get(key) for key in ("offer", "route", "skill_name", "journal")}
+    chains = [found, *found["parked"]] if found.get("status") == "offer" else found.get("chains", [])
+    return [{"offer": chain["offer"],
+             "route": chain["route"] if len(chains) == 1 else f"{chain['route']} (resume {chain['run_id']})",
+             "skill_name": chain["skill_name"], "journal": chain["journal"]} for chain in chains]
 
 
 # --------------------------------------------------------------------------
@@ -375,16 +379,16 @@ def pipeline_offer(run_root: Path, result_dir: Path, forge_data_folder: Path, sk
 
 
 def find_campaign_status(project_root: Path | None) -> Path | None:
-    """The first campaign-status.py of CAMPAIGN_STATUS_PROBES under the project root, or None."""
+    """The first skf-campaign-status.py of CAMPAIGN_STATUS_PROBES under the project root, or None."""
     if project_root is None:
         return None
     return next((project_root / p for p in CAMPAIGN_STATUS_PROBES if (project_root / p).is_file()), None)
 
 
 def run_campaign_status(script: Path | None, state: Path) -> dict:
-    """campaign-status.py's tally of the state, through its CLI; ValueError when it cannot give one."""
+    """skf-campaign-status.py's tally of the state, through its CLI; ValueError when it cannot give one."""
     if script is None:
-        raise ValueError("campaign-status.py not found")
+        raise ValueError("skf-campaign-status.py not found")
     try:
         done = subprocess.run([sys.executable, str(script), "--state-file", str(state)],
                               capture_output=True, text=True, encoding="utf-8", timeout=CAMPAIGN_TIMEOUT)
@@ -524,21 +528,25 @@ def forge_status(skills_output_folder: Path, forge_data_folder: Path, inventory:
     campaign, members = read_campaign(project_root, workspace, warnings)
     for name in members & entries.keys():
         entries[name]["next"] = "CA"
-    offer = pipeline_offer(run_root, result_dir, forge_data_folder, skills_output_folder, warnings)
-    named = offer is not None and offer.get("skill_name") in entries
-    if named:
-        entries[offer["skill_name"]]["next"] = offer["route"]
+    offers = pipeline_offers(run_root, result_dir, forge_data_folder, skills_output_folder, warnings)
+    named: set = set()
+    unplaced: list = []
+    for offer in offers:
+        name = offer["skill_name"]
+        if name in entries and name not in named:
+            entries[name]["next"] = offer["route"]
+            named.add(name)
+        else:
+            unplaced.append(offer["route"])
     skills = [entries[name] for name in sorted(entries)]
     recommended: list = []
-    for value in [s["next"] for s in skills]:
+    for value in [*(s["next"] for s in skills), *unplaced]:
         if value and value not in recommended:
             recommended.append(value)
-    if offer is not None and not named and offer.get("route") and offer["route"] not in recommended:
-        recommended.append(offer["route"])
     if campaign is not None and "CA" not in recommended:
         recommended.append("CA")  # no listed skill is a member, or an offer's route stands for each that is
-    return {"status": "ok", "skills": skills, "pipeline": offer, "campaign": campaign, "recommended": recommended,
-            "warnings": warnings}
+    return {"status": "ok", "skills": skills, "pipeline": offers[0] if offers else None, "campaign": campaign,
+            "recommended": recommended, "warnings": warnings}
 
 
 # Required unless --campaign-only, which reads the campaign alone.
@@ -557,8 +565,8 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--skills-output-folder", help="The skills output folder (required without --campaign-only).")
     parser.add_argument("--forge-data-folder", required=True, help="The forge data folder (briefs, test results).")
     parser.add_argument("--project-root", required=True,
-                        help="The project root, under which the shared skf-skill-inventory.py and skf-campaign's "
-                             "campaign-status.py are found.")
+                        help="The project root, under which the shared skf-skill-inventory.py and "
+                             "skf-campaign-status.py are found.")
     parser.add_argument("--inventory",
                         help="The path of skf-skill-inventory.py, in place of the one found under the project root.")
     parser.add_argument("--run-root",

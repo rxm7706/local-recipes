@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-24"
-source_sha: "c8d9f0e1d24e32c4e55f0ebc3f1ef15ddce0a4b5"
+source_sha: "28494f382aa4b22adde06696b435debfefc784c3"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1225,8 +1225,9 @@ capabilities:
     station: pyforge-doctor
     heading: the specification linter's findings are relayed per station, and each is a failure
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: B-only
-    note: built 2026-12-12 by Story 83.11 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+    mode: rebuild
+    state: planned
+    note: built by doctor Story 83.11 (done); modes.md rule 10
   - id: DOCTOR-CAP-107
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1290,6 +1291,14 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by doctor Story 87.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
+  - id: DOCTOR-CAP-115
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall read a Story's status from its result file wherever it reads one from a plan
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: rebuild
+    state: planned
+    note: built by doctor Stories 88.1 and 88.2 (done 2026-12-24); modes.md rule 10
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -1963,14 +1972,6 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-29"
-  - id: HERALD-CAP-68
-    spec: pyforge-herald
-    station: pyforge-herald
-    heading: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
   - id: CORE-CAP-1
     spec: pyforge-core
     station: pyforge-marshal
@@ -4289,6 +4290,14 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by marshal Story 141.1 (done 2026-12-23); modes.md rule 10, on the operator's word of 2026-12-23 ("Set all seven")
+  - id: MARSHL-CAP-314
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: rebuild
+    state: planned
+    note: built by marshal Story 142.1 (done 2026-12-24); Stories 142.2 to 142.4 carry the rest; modes.md rule 10
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -5068,318 +5077,6 @@ capabilities:
     mode: A-only
     expiry: "flip"
     note: A's AGENTS.md; B's instruction surface is B's under the writer lock (python-foundry PR 19); scribe Story 21.1
-  - id: DJKDRO-CAP-1
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-2
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-3
-    spec: django-kedro
-    station: pyforge-steward
-    heading: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-4
-    spec: django-kedro
-    station: pyforge-steward
-    heading: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-5
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-6
-    spec: django-kedro
-    station: pyforge-steward
-    heading: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-7
-    spec: django-kedro
-    station: pyforge-steward
-    heading: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-8
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked as reported. (E16, INV-24)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-9
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-10
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-11
-    spec: django-kedro
-    station: pyforge-steward
-    heading: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-12
-    spec: django-kedro
-    station: pyforge-steward
-    heading: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-13
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-14
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-15
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-16
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-17
-    spec: django-kedro
-    station: pyforge-steward
-    heading: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-18
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-19
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-20
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-21
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-22
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-23
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-24
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-25
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-26
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-27
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-28
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-29
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-30
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-31
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-32
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-33
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-34
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-35
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-36
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-37
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-38
-    spec: django-kedro
-    station: pyforge-steward
-    heading: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
-  - id: DJKDRO-CAP-39
-    spec: django-kedro
-    station: pyforge-steward
-    heading: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
-    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-12-24"
   - id: PLTFRM-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -5761,8 +5458,8 @@ capabilities:
     station: pyforge-steward
     heading: Channel publish + pixi feature (optional follow-on)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
+    mode: retire
+    note: retired 2026-12-24 by the operator's ruling that the bmad-suite metapackage leaves the lock; steward Story 173.2 removed the feature and the environment bmad-suite-full (modes.md rule 1)
   - id: STEWRD-CAP-44
     spec: pyforge-steward
     station: pyforge-steward
@@ -6979,6 +6676,21 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by steward Story 172.2 (done 2026-12-24); modes.md rule 10
+  - id: STEWRD-CAP-214
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: rebuild
+    state: planned
+    note: built by steward Story 173.2 (done 2026-12-24); modes.md rule 10
+  - id: STEWRD-CAP-215
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: no Story that carries it reads done yet; steward Story 179.1 (minted 2026-12-24) carries it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

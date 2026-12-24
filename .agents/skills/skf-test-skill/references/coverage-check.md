@@ -3,33 +3,26 @@ nextStepFile: 'coherence-check.md'
 outputFile: '{report_file}'
 scoringRulesFile: 'references/scoring-rules.md'
 signatureRulesFile: 'references/signature-comparison-rules.md'
+signatureJudgeFile: 'references/signature-judge.md'
 inventoryContractFile: 'references/inventory-contract.md'
-sourceAccessProtocol: 'references/source-access-protocol.md'
+sourceAccessProtocol: 'shared/references/source-access-protocol.md'
 coverageTiersFile: 'references/coverage-check-tiers.md'
 coverageBranchesFile: 'references/coverage-check-branches.md'
 validateInventoryScript: 'scripts/validate-inventory.py'
 coverageInputsScript: 'scripts/load-coverage-inputs.py'
 scoreSignaturesScript: 'scripts/score-signatures.py'
 reconcileScript: 'scripts/reconcile-coverage.py'
+commandSurfaceScript: 'scripts/read-command-surface.py'
 coherenceScript: 'scripts/check-metadata-coherence.py'
 numeratorVerifyScript: 'scripts/verify-declared-numerator.py'
 stageHelperPayloadScript: 'scripts/stage-helper-payload.py'
 ledgerFile: '{forge_version}/test-findings-{run_id}.json'
 gapLedgerScript: 'scripts/gap-ledger.py'
-# Each `<name>ProbeOrder` resolves `{<name>Helper}` to its first existing path:
-# the installed SKF module first, the src/ dev checkout second.
-verifyProvenanceCompletenessProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-verify-provenance-completeness.py'
-  - '{project-root}/src/shared/scripts/skf-verify-provenance-completeness.py'
-extractPublicApiProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-extract-public-api.py'
-  - '{project-root}/src/shared/scripts/skf-extract-public-api.py'
-detectWorkspacesProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-workspaces.py'
-  - '{project-root}/src/shared/scripts/skf-detect-workspaces.py'
+# Each `<name>Helper` is SKF's helper of that name under the module root.
+verifyProvenanceCompletenessHelper: '{project-root}/_bmad/skf/scripts/skf-verify-provenance-completeness.py'
+extractPublicApiHelper: '{project-root}/_bmad/skf/scripts/skf-extract-public-api.py'
+detectWorkspacesHelper: '{project-root}/_bmad/skf/scripts/skf-detect-workspaces.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Test report prose in {document_output_language}. -->
 
 # Step 3: Coverage Check
 
@@ -37,13 +30,15 @@ detectWorkspacesProbeOrder:
 
 Compare what SKILL.md documents (exports, functions, classes, types, interfaces) with the source API surface: missing documentation, undocumented exports, signature mismatches, at the forge tier's depth.
 
-**Halt envelope.** Every HALT in this step names its `halt_reason` and phase and carries exit code 1. It releases the run lock first, whatever the release prints: from `{project-root}`, run `uv run {runLockHelper} release --lock "{forge_version}/.test-skill.lock" --owner "{run_owner}"` (SKILL.md Workflow Rules). In headless mode it then writes `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "skill_name": "{skill_name}", "report_path": "{report_file}"}`, adding `"path"` when the halt names one, to `{run_dir}/halt.json` and runs:
+**Halt envelope.** Every HALT in this step names its `halt_reason` and phase and carries exit code 1. Before anything below, it stops an inventory reader still at work (SKILL.md Workflow Rules). It releases the run lock first, whatever the release prints: from `{project-root}`, run `uv run {runLockHelper} release --lock "{forge_version}/.test-skill.lock" --owner "{run_owner}"` (SKILL.md Workflow Rules). In headless mode it then writes `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "skill_name": "{skill_name}", "report_path": "{report_file}"}`, adding `"path"` when the halt names one, to `{run_dir}/halt.json` and runs:
 
 ```bash
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-test-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
 Display the line it prints, as the run's last line, then stop. If the emitter exits non-zero or prints no line, display the halt message alone. An interactive HALT displays its message and emits nothing.
+
+An `indeterminate-surface` HALT (§2b) also records itself, so Export Skill reads that the last test halted, not that none ran: before it displays anything, in either mode, write `{"halt_reason": "indeterminate-surface", "phase": "coverage-check:denominator", "reason": "<the halt message>", "run_id": "{run_id}"}` to `{forge_version}/skf-test-skill-halt-latest.json` with the Write tool, replacing any earlier one. It writes no result file: `skf-test-skill-result-latest.json` keeps the last run that reached a verdict, which Ferris's status and the pipeline read.
 
 **Run files.** Every script below writes its result into the run folder `{run_dir}` that init.md §6b created, where the next one reads it by path. A subagent's response is saved there exactly as it came back, fence and all (the subagent writes it to the path it is given, or the parent saves it, with the Write tool), and passed by path, so a quote or an apostrophe in it never meets a shell. Every count, name list and score a script computes is read from the file it wrote, never re-derived by hand or copied between commands. Each command runs from `{project-root}`; a `{...Script}` path resolves relative to the skill root.
 
@@ -69,7 +64,7 @@ uv run {coverageInputsScript} access [--metadata "{resolved_skill_package}/metad
 
 Exit 1 printed its error on stderr: HALT with it (`halt_reason: "helper-failed"`, phase `coverage-check:access`). Then load `{sourceAccessProtocol}` and follow its **Source API Surface Definition** (the denominator clause §2b picks) and **Source Access Resolution** (the 5-state waterfall that sets `analysis_confidence`; State 5 makes the run docs-only).
 
-**Workspace layout.** The Source API Surface Definition's monorepo tests read `{source_is_monorepo}`. At State 1 (local source), resolve `{detectWorkspacesHelper}` ← first existing path in `{detectWorkspacesProbeOrder}` and run (`{stageHelperPayloadScript}` pipes it the tree and root manifests from disk; leave `--brief` out with no brief):
+**Workspace layout.** The Source API Surface Definition's monorepo tests read `{source_is_monorepo}`. At State 1 (local source), use `{detectWorkspacesHelper}` (SKF's `skf-detect-workspaces.py` helper under the module root) and run (`{stageHelperPayloadScript}` pipes it the tree and root manifests from disk; leave `--brief` out with no brief):
 
 ```bash
 uv run {stageHelperPayloadScript} detect-workspaces --source-root "{source_path}" --brief "{forge_data_folder}/{skill_name}/skill-brief.yaml" | uv run {detectWorkspacesHelper}
@@ -81,17 +76,16 @@ A workspace whose members `scope.exclude` drops is no workspace. Bind `{source_i
 
 ### 1. Extract Documented Exports from SKILL.md
 
-First write the inventory's floor, the names the skill documents in a fixed form, which the inventory must keep:
+The inventory reader, which init.md §7 started, reads the skill under test by `{inventoryContractFile}`. A run that started none (an older Skill Forge began it, so `{run_dir}/inventory-floor.json` is missing) or lost it (its session was closed before its completion arrived, so this session has none), or whose completion only a closed session saw, follows init.md §7 now, once. Before you wait for the reader, whether or not it has finished, do what needs no inventory, each call as its section gives it:
 
-```bash
-uv run {coverageInputsScript} floor --skill-dir "{resolved_skill_package}" --output "{run_dir}/inventory-floor.json"
-```
+- §2's surface, up to `{run_dir}/surface.json`, with the files it has you read by eye. The **Fallback Per-File Scan** reads the inventory, so it stays for §2. For State 2's `--keep`, search SKILL.md for the variant.
+- §2b's `metadata` call, then §4b's count check and §4c's line check.
 
-Exit 1 printed its error on stderr: HALT with it (`halt_reason: "helper-failed"`, phase `coverage-check:inventory`).
+After each of them come back here, whatever its section says to do next. They are then done: their sections run them no second time. A docs-only run has none of them.
 
-Delegate the reading of the skill under test to a subagent, given `{run_dir}` and the path to SKILL.md and to its `references/` directory when one exists: it reads SKILL.md, and every `references/*.md` file too when SKILL.md's `## Full` headings are absent or stubs. It is given `{run_dir}/inventory-floor.json` too, and lists each name there with an origin in a file it reads, choosing its kind from the name's `kindLabel`, the skill's own label, when it has one. An origin's `signature` is that place's entry, at that place, its non-blank fields kept as given; a blank one is the reader's. For each export two or more of the files it reads document, it compares the SKILL.md body with each reference file, and two reference files with each other only when the body does not settle them (it does not document the export, or agrees with both), by the rules of `{signatureRulesFile}`, whose absolute path (under `{skill-root}`) it is given: parameters, the return type, and descriptions that contradict (brief against detailed is fine). That file alone says what a form may leave out. It writes only this JSON, with no prose and no commentary, to `{run_dir}/inventory-response.txt` with the Write tool, never a shell, and returns that path, or returns the JSON itself when it cannot write files. The JSON's shape and the contract the validator checks are in `{inventoryContractFile}`, whose absolute path (under `{skill-root}`) the subagent is given.
+Then wait for the reader's completion result or notification (one that came in an earlier stage counts), at most an hour from its launch. When that hour was over before this wait began, look for the completion once, the way the host gives it (where it comes only in a later turn, end the turn once; never under `claude -p` or the SDK). With none, HALT (`halt_reason: "helper-failed"`, phase `coverage-check:inventory`): "coverage-check: the inventory subagent did not finish." A launch acknowledgement is no response and is never saved. Nor is a file that is there a completion: the reader may still be writing it. When the subagent returned the JSON rather than the path, or the file is absent or empty once it finished, save its response, as it came back, to `{run_dir}/inventory-response.txt` with the Write tool. The documented inventory is the one §1a validates: do not load SKILL.md or the reference files into the parent context.
 
-When the subagent returned the JSON rather than the path, or the file is absent or empty afterwards, save its response, as it came back, to `{run_dir}/inventory-response.txt` with the Write tool. The documented inventory is the one §1a validates: do not load SKILL.md or the reference files into the parent context. Without subagents, the parent loads `{inventoryContractFile}` and builds the same JSON from the same files and `inventory-floor.json` and saves it to that file; §1a's checks still run on it.
+Without subagents, the parent loads `{inventoryContractFile}` and builds the same JSON from the same files and `inventory-floor.json` and saves it to `{run_dir}/inventory-response.txt`, before it does the work above, so nothing it sees of the source shapes a reading; §1a's checks still run on it.
 
 #### 1a. Parent-Side Schema Validation + Spot-Check
 
@@ -101,24 +95,24 @@ Before anything consumes the inventory, `{validateInventoryScript}` checks it ag
 uv run {validateInventoryScript} --input "{run_dir}/inventory-response.txt" --skill-package "{resolved_skill_package}" --output "{run_dir}/inventory.json" --floor "{run_dir}/inventory-floor.json"
 ```
 
-- `valid` true (exit 0): every later command reads `{run_dir}/inventory.json`. Each of its `warnings` that says "the form is compared as one whose citations name no declaration" names a form whose place (`at`) is missing or bad, dropped so §2 binds it to no declaration: list their count and names in §5's notes, the forms left unbound for want of a place.
+- `valid` true (exit 0): every later command reads `{run_dir}/inventory.json`. Each of its `warnings` that says "the form is compared as one whose citations name no declaration" names a form whose place (`at`) is missing or bad, dropped so §2 binds it to no declaration: list their count and names in §5's notes, the forms left unbound for want of a place. List there too each warning that says "a `command` has no return type": its `return_type` is not read.
 - `valid` false (exit 2), or exit 1: load `{coverageBranchesFile}` and follow its **Inventory Failures** section. Invalid a second time: HALT (`halt_reason: "inventory-invalid"`, phase `coverage-check:inventory`): "coverage-check: the subagent inventory failed {schema validation | the ground-truth spot-check | the floor check} twice: {the violations joined}."
 
 ### 1b. Cross-Check Split-Body Consistency
 
-Only when the validated inventory's `references` is non-empty. Each `cross_check_mismatches` entry is a High `split-body-mismatch` gap. §5b records it titled `Split-body mismatch: {export} ({reference_file})`, with its `export` and its Source at the side the source contradicts (`{reference_file}` when no source settles it): update-skill makes the edits its remediation names, reading no source. An entry for two references the body does not settle is titled `Split-body mismatch: {export} ({other_file}, {reference_file})`.
+Only when the validated inventory's `references` is non-empty. Each `cross_check_mismatches` entry is a High `split-body-mismatch` gap. §5b records it titled `Split-body mismatch: {export} ({reference_file})`, with its `export` and its Source at the side the source contradicts (else `{reference_file}`, docs-only runs aside): update-skill makes the edits its remediation names, reading no source. An entry for two references the body does not settle is titled `Split-body mismatch: {export} ({other_file}, {reference_file})`.
 
 ### 2. Analyze Source Code (Tier-Dependent)
 
 Identify the public API surface from the package entry points (0b), as deep as the tier allows; whichever branch runs, `{coverageInputsScript} surface` writes it to `{run_dir}/surface.json`. Names read by eye reach it as per-file results, `{"file": "<path>", "exports_found": [<each name>], "signature_mismatches": []}` for each file, saved to `{run_dir}/per-file-<n>.json` with the Write tool and given to `surface` with one `--per-file` each. An `export * from` or `export type * from` another package adds no name: list `<line>: <statement>` in `unresolved_stars` and Coverage Analysis.
 
-**Exits.** Every `{coverageInputsScript}` and `{scoreSignaturesScript}` command in §2 and §2b exits 0, or exits 1 with its error on stderr: HALT with it (`halt_reason: "helper-failed"`, phase `coverage-check:surface`). `surface` with a `--per-file`, and `score`, also exit 2 when a subagent response breaks the schema or leaves out a file its batch was given: re-dispatch each judge a violation names (for a left-out file, its batch's) once with its `violations[]` appended (or correct a result the main thread wrote, or the response files passed: one per batch, in batch order), save each new response over the old one and run the command again; a second failure HALTs the same way.
+**Exits.** Every `{coverageInputsScript}`, `{scoreSignaturesScript}` and `{commandSurfaceScript}` command in §2 and §2b exits 0, or exits 1 with its error on stderr: HALT with it (`halt_reason: "helper-failed"`, phase `coverage-check:surface`). `surface` with a `--per-file`, and `score`, also exit 2 when a subagent response breaks the schema or leaves out a file its batch was given: re-dispatch each judge a violation names (for a left-out file, its batch's) once, a signature judge with its same prompt, each with its `violations[]` appended (or correct a result the main thread wrote, or the response files passed: one per batch, in batch order), save each new response over the old one, a signature judge's by the save rule of **Compare the signatures** below, and run the command again; a second failure HALTs the same way. Before you re-dispatch a signature judge, remove its `{run_dir}/signatures-<n>.txt`, so that a file of that name is the new judge's; when you cannot, do as **Compare the signatures** says for an old one `plan` could not remove. When its response named none of its batch's files (`[]`, say), give it the batch's entries in its prompt, as **Compare the signatures** says for a batch file it cannot read.
 
 **Quick Tier (no AST tools):** load `{coverageTiersFile}` and follow its **Quick Tier** section. Signatures cannot be verified at this tier (§5's render marks them unverified).
 
 **Forge Tier (ast-grep available):**
 
-At State 1, run the recipe runner once over the source. Resolve `{extractPublicApiHelper}` ← first existing path in `{extractPublicApiProbeOrder}` and run it (leave `--brief` out when the skill has no brief; `--head-cap 0` keeps every match, so no export is cut and read as missing):
+At State 1, run the recipe runner once over the source. Use `{extractPublicApiHelper}` (SKF's `skf-extract-public-api.py` helper under the module root) and run it (leave `--brief` out when the skill has no brief; `--head-cap 0` keeps every match, so no export is cut and read as missing):
 
 ```bash
 uv run {extractPublicApiHelper} --mode full --source-root "{source_path}" --brief "{forge_data_folder}/{skill_name}/skill-brief.yaml" --tier {detected_tier} --head-cap 0 --output "{run_dir}/extract-full.json"
@@ -139,31 +133,25 @@ The surface holds what `{sourceAccessProtocol}` **What the Surface Holds** says.
 - In the Coverage Analysis section, list each `readByEye` file as read by eye, each `extraction.unread` file as unread.
 - `extractionGaps[]` names exports no recipe found: on the surface, judged below when documented and located; read none by eye.
 
+A stack or a reference app (`metadata.json` `skill_type` `stack` or `scope_type` `reference-app`) has no signature check, since score.md scores it with no `signatures.json`: for one, skip **Compare the signatures** below, at the Deep tier too, planning nothing and dispatching no judge, and go on to §2b.
+
 **Compare the signatures.** A script plans (pass `--doc-errors` at the Deep tier, below); subagents judge:
 
 ```bash
 uv run {scoreSignaturesScript} plan --inventory "{run_dir}/inventory.json" --surface "{run_dir}/surface.json" --skill-dir "{resolved_skill_package}" [--doc-errors] --output "{run_dir}/signature-plan.json"
 ```
 
-For each `batches[]` entry, delegate one subagent with the `files[]` entries it names, their checks and the absolute path of `{signatureRulesFile}` (under `{skill-root}`). For each check it reads the full declaration at `{file}:{line}` (all of it, not only `signatureLine`'s one physical line; with `line` null, find it in `{file}` and give its mismatch that line), compares it with the check's `documented` signature by the rules of that file, and returns only a JSON array, one object per `files[]` entry it was given, with no prose and no markdown fences:
+For each `batches[]` entry, delegate one subagent, its judge, with this prompt alone, `<n>` counting the batches from 1 and the braces filled with absolute paths:
 
-```json
-[{"file": "src/utils.ts", "signature_mismatches": [{"name": "formatDate", "line": 42, "source_sig": "(date: Date, format?: string) => string", "documented_sig": "(date: Date) => string", "issue": "missing optional parameter 'format'", "difference": "omitted-optional"}], "undecided": []}]
+```
+Read {skill-root}/{signatureJudgeFile} and follow it. Batch: {run_dir}/judge-<n>.json. Source: {source_path}. Rules: {skill-root}/{signatureRulesFile}. Write {run_dir}/signatures-<n>.txt, then return that path.
 ```
 
-Tag a mismatch's `difference` as `{signatureRulesFile}` says: `score` (§2b) checks the facts. One tagged `annotation-contradicted` also gives `evidence_line`, the body line that returns the documented type.
+`plan` wrote each batch's `files[]` entries, unchanged, to its `judge-<n>.json` beside the plan, and removed each `signatures-<n>.txt` that answered an earlier plan, so a plan that is run again leaves no answer, and every judge is dispatched again after it; display each `warnings` entry of its summary. For a batch whose file it did not write (its `judgeFiles` entry is null), or whose judge answers that it cannot read that file (an answer you do not save), dispatch the judge (again, once) with the batch's `files[]` entries from the plan after `Batch:` in place of the path, write `signature-judge: batch <n> given in its prompt` to `{run_dir}/warning.txt` with a file write and record it with `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/warning.txt")"`; a `record` that exits non-zero is shown and the run goes on. For a batch whose old `signatures-<n>.txt` is still there (a `warnings` entry says `plan` could not remove it), end the prompt with `Return the JSON array and write no file.` in place of its last sentence, and save whatever that judge returns over the old file.
 
-A check with `candidates` reads each as above and reports a mismatch only when the documented signature matches none: one, at the closest candidate, its `file` and `line` on the mismatch object (the result's `file` stays its `files[]` entry) and its `difference` tagged against it.
+Wait for each judge's completion result or notification, never a launch acknowledgement; none within an hour HALTs (`halt_reason: "helper-failed"`, phase `coverage-check:surface`): "coverage-check: the signature judge of batch <n> did not finish." A judge writes its response to `{run_dir}/signatures-<n>.txt` and returns that path. Once it finished, save its response to `{run_dir}/signatures-<n>.txt` with the Write tool, as it came, when that file is absent or empty, or when the response is the JSON itself (a judge that could not write the file returns the JSON); any other response leaves the file the judge wrote, never an old one that is still there. A saved response that is not the JSON fails `score` with exit 2, and **Exits** re-dispatches that judge. Without subagents, load `{signatureJudgeFile}` and `{signatureRulesFile}`, compare each batch's entries (its `judge-<n>.json`, or the plan's) in the main thread by them and save the same JSON, one array per batch in its own `signatures-<n>.txt`.
 
-A check with `alternatives` (the other forms the skill documents for the name) is compared with each of them too, as `{signatureRulesFile}` says, each mismatch naming its form as `form`.
-
-A check's `bound` lists each form (its `form` index) whose own citations name one declaration of the name: one of its surface records, or of its `surface.json` `otherDeclarations` (a same-named declaration no entry point exports). Its own citations are the `[AST:]` and `[SRC:]` citations `{validateInventoryScript}` reads at the inventory's `at`: on that line, after it unless it is a table row, and around its fenced block, as its `form_citations` says. A citation names a declaration when it cites the declaration's file at a line or in an `L` range that holds its line or a later one before the next declaration the surface records in its file; one with no line names every declaration in its file. The `files[]` entry `""` names no file: its judge compares only bound forms, `imports` and `members`, and gives its result the first check's first `bound` `file` as `file`. Compare a bound form with its bound declaration alone, read in full at its `file` and `line` as above, whatever the check's `candidates`, and report its mismatch there, `file` and `line` on the mismatch object.
-
-A check with `member` is a `method`'s, named `{owner}.{member}`: its `file`, `line`, `candidates` and `bound` entries are its owner's declarations. Compare its forms with its owner's `member`, as `{signatureRulesFile}` says, and report each mismatch under the check's `name`, at the member's `file` and `line`, a bound form's and a candidate's too.
-
-Save each batch's response to `{run_dir}/signatures-<n>.txt` with the Write tool, `<n>` counting the batches from 1. Without subagents, load `{signatureRulesFile}`, compare in the main thread by its rules and save the same JSON, one array per batch in its own `signatures-<n>.txt`.
-
-**Deep Tier (ast-grep + gh + QMD):** the Forge tier checks: init.md §5b's drift guard checks the local tree against the pinned commit, at any tier, when both exist; the recipe runner traces each re-export to the file that defines it when it runs (the fallback per-file scan does not); and the Forge tier's signature check compares each documented signature with its declaration. Run its plan with `--doc-errors`: each check also carries the skill's import lines of its name (`imports`) and its documented members (`members`), and a located documented name with no form but with either gets a check with no `documented`. Its judge compares them with the source by `{signatureRulesFile}` and adds each that differs to the JSON above as `doc_errors`, which `score` records as an Info `Not checked by script: {name}` observation at the documenting line.
+**Deep Tier (ast-grep + gh + QMD):** the Forge tier checks: init.md §5b's drift guard checks the local tree against the pinned commit, at any tier, when both exist; the recipe runner traces each re-export to the file that defines it when it runs (the fallback per-file scan does not); and the Forge tier's signature check compares each documented signature with its declaration. Run its plan with `--doc-errors`: each check also carries the skill's import lines of its name (`imports`) and its documented members (`members`), and a located documented name with no form but with either gets a check with no `documented`. Its judge compares them with the source by `{signatureRulesFile}` and adds each that differs to the JSON it writes as `doc_errors`, which `score` records as an Info `Not checked by script: {name}` observation at the documenting line.
 
 **States 2 to 4 (no local source):** the surface is what the skill recorded, so there is no signature to score: load `{coverageBranchesFile}` and follow its **States 2 to 4** section.
 
@@ -180,7 +168,7 @@ uv run {coverageInputsScript} metadata --metadata "{resolved_skill_package}/meta
 - **A stack skill** (`branch` `stack`): `coverage-inputs.json` `stack.denominator`. Its own barrel is empty by design, and its `[from skill: …]` citations never make it docs-only. **If `stack.denominator` is 0**: HALT (`halt_reason: "indeterminate-surface"`, phase `coverage-check:denominator`) with `Error: stack composition surface empty: {skill_name} cites no contracts, libraries, or integration pairs, so Export Coverage is undefined. Verify the stack was compiled from at least one constituent skill.` Do not write the Coverage Analysis section; this is an indeterminate state, not a FAIL.
 - **A docs-only skill**: the `docsOnly` branch, over the inventory.
 
-**Numerator ground truth.** A declared count equal to the denominator (`stats.exports_documented == stats.effective_denominator`, the inflation signature) may be padded to a tautological 100%. A declared name is `verified` only when the validated inventory gives it an entry and the skill's text writes it: one the skill writes only where the inventory contract gives it none (such as a mention in running text, a bullet list or a description cell, a type position in another name's signature, a sentence saying the skill does not cover it, a local import alias, a name it says the source does not export, a form marked removed or from an earlier version) is `absent`. A name a module path qualifies has the entry of its last segment (`cognee.add` that of `add`), and one the provenance map types `module` or `package`, which the inventory has no kind for, is `verified` when the text writes it. Run it on every source-based skill (without the signature it reports `skipped`):
+**Numerator ground truth.** A declared count equal to the denominator (`stats.exports_documented == stats.effective_denominator`, the inflation signature) may be padded. A declared name is `verified` only when the validated inventory gives it an entry and the skill's text writes it: one the skill writes only where the inventory contract gives it none (such as a mention in running text, a bullet list or a description cell, a type position in another name's signature, a sentence saying the skill does not cover it, a local import alias, a name it says the source does not export, a form marked removed or from an earlier version) is `absent`. A name a module path qualifies has the entry of its last segment (`cognee.add` that of `add`), and one the provenance map types `module` or `package`, which the inventory lists only as a `constant`, or not at all, is `verified` when the text writes it. Run it on every source-based skill (without the signature it reports `skipped`):
 
 ```bash
 uv run {numeratorVerifyScript} --inputs "{run_dir}/coverage-inputs.json" --skill-dir "{resolved_skill_package}" --inventory "{run_dir}/inventory.json" --output "{run_dir}/numerator.json"
@@ -188,7 +176,9 @@ uv run {numeratorVerifyScript} --inputs "{run_dir}/coverage-inputs.json" --skill
 
 Unless §2c's scalar branch counts its set, it takes the `verified` count as the numerator when `inflated` is true; §4b records the gap. Exit 1 or 2: HALT with its message (`halt_reason: "helper-failed"`, phase `coverage-check:numerator`).
 
-**If the chosen denominator is 0 AND `docs_only_mode == false` AND `metadata.json.skill_type != "stack"`:** HALT (`halt_reason: "indeterminate-surface"`, phase `coverage-check:denominator`) with:
+**At State 1**, unless the skill is docs-only or a stack, load `{coverageBranchesFile}` and follow its **Command Surface** section.
+
+**If the chosen denominator is 0 AND `docs_only_mode == false` AND `metadata.json.skill_type != "stack"` AND the surface choice is not `command`:** HALT (`halt_reason: "indeterminate-surface"`, phase `coverage-check:denominator`) with:
 
 ```
 Error: indeterminate API surface: 0 exports discovered in source for {skill_name}.
@@ -197,17 +187,18 @@ Export Coverage is undefined, and scoring would yield a vacuous PASS. Fix one of
   - Set `scope.include` in the brief to point at the package's entry point(s)
   - Add `[EXT:]` citations if this is actually a docs-only skill
   - Verify the skill's source_root / source_ref resolve to the intended tree
+{each `surface-choice.json` `notes` entry}
 ```
 
-Do not write the Coverage Analysis section or attach a score: this is an indeterminate state, not a FAIL. **If `docs_only_mode == true` and the validated inventory documents no item:** HALT the same way with "docs-only skill declares zero items: no API surface to test".
+Write no Coverage Analysis section and no score: this is an indeterminate state, not a FAIL. **If `docs_only_mode == true` and the validated inventory documents no item:** HALT the same way with "docs-only skill declares zero items: no API surface to test. Document at least one item in SKILL.md, or build the skill from source."
 
-**Score the signatures** (Forge, Forge+ and Deep tier at State 1, once §2 compared them). Give `{scoreSignaturesScript}` `denominator.surfaceSet` as `--surface-set`. Give it one `--results` per batch, in batch order (the fallback scan's `per-file-<n>.txt`, else the `signatures-<n>.txt`), and `--source-root` whenever the source is local (State 1, Forge tier or above), under a drift override too, since the judges read that tree:
+**Score the signatures** (Forge, Forge+ and Deep tier at State 1, once §2 compared them; never for a stack or a reference app, whose signatures §2 does not compare, so no `signatures.json` or `signature-gaps.json` is written for one). Give `{scoreSignaturesScript}` `denominator.surfaceSet` as `--surface-set`. Give it one `--results` per batch, in batch order (the fallback scan's `per-file-<n>.txt`, else the `signatures-<n>.txt`), and `--source-root` whenever the source is local (State 1, Forge tier or above), under a drift override too, since the judges read that tree:
 
 ```bash
 uv run {scoreSignaturesScript} score --inventory "{run_dir}/inventory.json" --surface "{run_dir}/surface.json" --surface-set <set> --plan "{run_dir}/signature-plan.json" [--source-root "{source_path}"] --results "{run_dir}/signatures-<n>.txt" --output "{run_dir}/signatures.json" --gaps-output "{run_dir}/signature-gaps.json"
 ```
 
-It grades each mismatch of a compared name by facts it checks, never a `difference` alone, into `signature-gaps.json`, which §5b appends to the ledger. A bound form's mismatch is recorded at its bound declaration, a judge that names another file listed in `warnings`; a bound declaration joins no name, set or count. §5's render lists its `warnings`.
+It grades each mismatch of a compared name by facts it checks, never a `difference` alone, into `signature-gaps.json`, which §5b appends to the ledger. A bound form's mismatch is recorded at its bound declaration or its `candidates` one the judge names (the least severe), another file in `warnings`; a bound declaration joins no name, set or count. A name the plan holds no check for, one the provenance-fold rerun added to `surface.json` after §2 planned, is left out of Signature Accuracy, since no judge read it. One the rerun dropped stays in, its mismatch a gap. §5's render lists its `warnings`.
 
 ### 2c. Reconcile Documented vs Source Surface (Deterministic Intersection)
 
@@ -223,12 +214,14 @@ It grades each mismatch of a compared name by facts it checks, never a `differen
 
 3. **Docs-only**: the command in the Docs-Only Run section of coverage-check-branches.md.
 
+4. **Command**, or a shadow: load `{coverageBranchesFile}` and follow its **Command Branch** section.
+
 Exit 2 printed an `INVALID_INPUT` envelope: correct the input it names and run it again. Exit 1: HALT with its stderr (`halt_reason: "helper-failed"`, phase `coverage-check:reconcile`).
 
 **Classify what the script found.** §5b records each of these gaps from the run files:
 
 - **Missing names** (`missing`, barrel or scalar).
-- **Stale names** (`stale` when `staleApplicable` is true): each is a documented name the enumerated source surface lacks. Where ast-grep read the source at the pinned commit (Forge, Forge+ or Deep tier, `analysis_confidence` `full`, `workspaceDrift` not `overridden` in the `{outputFile}` frontmatter) and init.md §2 bound `{forge_provenance_map}`, resolve `{verifyProvenanceCompletenessHelper}` ← first existing path in `{verifyProvenanceCompletenessProbeOrder}` and run once (leave `--brief` out with no brief):
+- **Stale names** (`stale` when `staleApplicable` is true): each is a documented name the enumerated source surface lacks. Where ast-grep read the source at the pinned commit (Forge, Forge+ or Deep tier, `analysis_confidence` `full`, `workspaceDrift` not `overridden` in the `{outputFile}` frontmatter) and init.md §2 bound `{forge_provenance_map}`, use `{verifyProvenanceCompletenessHelper}` (SKF's `skf-verify-provenance-completeness.py` helper under the module root) and run once (leave `--brief` out with no brief):
 
   ```bash
   uv run {verifyProvenanceCompletenessHelper} classify-stale --names "{run_dir}/coverage.json" --provenance "{forge_provenance_map}" --source-root "{source_path}" --inventory "{run_dir}/inventory.json" [--brief "{forge_data_folder}/{skill_name}/skill-brief.yaml"] -o "{run_dir}/stale.json"
@@ -252,7 +245,7 @@ Load `{coverageBranchesFile}` and follow its **Metadata Count Cross-Check** sect
 
 Check that the provenance map records each export at its definition line (not a decorator or blank line above it). Run this section only when `analysis_confidence` is `full`, `{forge_version}/provenance-map.json` exists, and the `{outputFile}` frontmatter's `workspaceDrift` is not `overridden` (init.md §5b: the drifted tree is not the pinned commit). Otherwise skip to section 5.
 
-Resolve `{verifyProvenanceCompletenessHelper}` ← first existing path in `{verifyProvenanceCompletenessProbeOrder}`. If neither path exists, skip to section 5: the check is advisory. Otherwise run:
+Use `{verifyProvenanceCompletenessHelper}` (SKF's `skf-verify-provenance-completeness.py` helper under the module root). If it is missing, skip to section 5: the check is advisory. Otherwise run:
 
 ```bash
 uv run {verifyProvenanceCompletenessHelper} verify \
@@ -262,7 +255,7 @@ uv run {verifyProvenanceCompletenessHelper} verify \
     -o "{run_dir}/provenance-verify.json"
 ```
 
-Rely on the file, not the exit code (exit 1 means findings); on exit 2 the helper writes no file: skip to section 5. §5b records each `stale[]` item from that file.
+Rely on the file, not the exit code (exit 1 means findings); on exit 2 the helper writes no file: skip to section 5. §5b records each `stale[]` item from that file. The helper checks no line of an entry in a file that is not Python, TypeScript or JavaScript, which its line rules do not read, or that it cannot read, nor of an entry whose `export_type` is `module` or `package`, which has no definition line, and counts each in `summary.line_check_skipped`, so a stale count of 0 says nothing about those lines: when that count is above 0, add the note `Provenance line check: source lines not checked for {N} of {M} entries: no definition-line rule for their file or export type` to the Coverage Analysis section, `{N}` that count and `{M}` its `summary.entries_checked`.
 
 This section reports none of the helper's `missing`, `orphaned` or `citations` findings, and no gap it records blocks the gate.
 
@@ -281,11 +274,11 @@ Exit 0: write its output unchanged where the section below places it. Exit 2 is 
 
 **Tier:** {detected_tier}
 **Source Access:** {analysis_confidence}
-**Source Path:** {source_path}
+**Source Path:** {source_path, relative to `{project-root}`, with `/`, when inside it}
 **Workspace Layout:** {source_workspace_kind | single package | unknown (no local source, or the §0b helper failed)}
 {the render output}
 
-{the notes §1a to §4b add to this section}
+{the notes §1a to §4c add to this section}
 ```
 
 ### 5b. Record the Coverage Gaps

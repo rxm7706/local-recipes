@@ -81,12 +81,21 @@ This is the greenfield path only: this repo's own factory default
 table above for pipeline-truth / doctor drift granularity and does **not**
 compose `bmad-suite-full`.
 
-**Class → gate spot-check candidates (one per class):** npm CLI → `npx
-bmad-method --version`; bare npm CLI (`cli`, eval-quality) → `eval-quality --help`;
-own-npx → `npx bmad-module-skill-forge --help`;
+**Class → gate spot-check candidates (one per class; since steward Story 173.1
+none starts a package runner such as `npx`, which downloads a package it does not
+find and runs it. A command named without a path is looked up on PATH, and the
+lock holds no package for `bmad-tea-install`, so that check fails to start unless
+the machine has a copy of its own):**
+npm CLI → `bmad-method --version`, the locked package's own command; bare npm
+CLI (`cli`, eval-quality) → `eval-quality --help`;
+own-npx → Skill Forge's own preflight as setup laid it,
+`python _bmad/skf/scripts/skf-preflight.py --project-root . --config-only`
+(no environment holds its npm command, and whether that answers is not checked);
 installer-selection → TEA via `bmad-tea-install` (conda parity of the same
-flow); custom-source → manticore dry-run; plugin-marketplace → labs
-`npx skills add --help`; uv-from-git → `uv tool install --help` (the native `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1"` resolves over the network and `uv tool install` has no `--dry-run`, so the executable probe is the command family; 2026-09-06);
+flow); custom-source → manticore dry-run; plugin-marketplace → labs, by the
+Skills CLI the locked `bmad-method` carries,
+`node .pixi/envs/pyforge-guild/lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs add --help`;
+uv-from-git → `uv tool install --help` (the native `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1"` resolves over the network and `uv tool install` has no `--dry-run`, so the executable probe is the command family; 2026-09-06);
 build-from-source → dashboards excluded from the gate (build cost), listed
 check-by-doc.
 

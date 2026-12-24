@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 531c1f5a6e7bcd83
-story_count: 116
+source_fingerprint: 5037c6bcbb7d258f
+story_count: 117
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 116
-- **Epics parsed:** 48
+- **Stories parsed:** 117
+- **Epics parsed:** 49
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `531c1f5a6e7bcd83`
+- **Source fingerprint:** `5037c6bcbb7d258f`
 
 ## Risk Assessment
 
@@ -78,6 +78,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 46: Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)
 - Epic 47: Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
+- Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
 
 ### Low-risk epics
 
@@ -256,6 +257,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 47.3 | live BMAD surfaces read only 7.3.0 | none observed |
 | 48.1 | every harness finds current conda-forge facts | none observed |
 | 48.2 | the snapshot's versions are held against the estate's pins | none observed |
+| 49.1 | `AGENTS.md` names the result file beside the plan, and says `spin` is parked | none observed |
 
 ## Quality Gates
 

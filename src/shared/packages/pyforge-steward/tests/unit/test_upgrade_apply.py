@@ -1,13 +1,11 @@
-"""Steward Story 165.1 (CAP-10 as amended): the apply of a BMAD move, by STEWRD-CAP-196 with STEWRD-CAP-14
-and CAP-15 as amended.
+"""Steward Story 165.1 (CAP-10 as amended): the apply of a BMAD move, by STEWRD-CAP-196 with STEWRD-CAP-14.
 
 The apply runs on a committed tree, never on ``main``, on a new review branch, in three forms: the add form installs
 the moved rows at the target ref through the Skills CLI the locked ``bmad-method`` package carries, the restore form
 restores from the lock by the frozen form, and the update form moves skills by the update form. Each then runs setup
-with the tracked answers, the override check, lays Skill Forge's folders from its conda package and holds the tree to
-the lock check, each of which stops it; an apply whose installs change nothing is a refusal, never a green. Skill
-Forge's lay step replaces a folder whole by a swap that never loses the old copy, and its verification is a finding,
-never a gate.
+with the tracked answers and the override check, and holds the tree to the lock check, each of which stops it; an
+apply whose installs change nothing is a refusal, never a green. Skill Forge is a row of the module set like any other
+(CAP-15; Story 173.1), so the apply has no step of its own for it.
 
 Every program the apply runs is ``upgrade_testkit.FakeTools``: no test runs the Skills CLI, setup, the override check
 or the network. The tree each test ends on is held to this repository's own layout check
@@ -31,7 +29,6 @@ from upgrade_testkit import (
     CURRENT_REF,
     CURRENT_SHA,
     SEVEN,
-    SKF_SOURCE,
     TARGET_REF,
     TARGET_SHA,
     TEA_SHA,
@@ -40,7 +37,6 @@ from upgrade_testkit import (
     git,
     isolate_git,
     read_lock,
-    skill_forge_estate,
     target_tree,
     v7_repo,
     write,
@@ -127,7 +123,6 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
         "skills-cli remove",
         "setup",
         "override-check",
-        "skill-forge",
         "lock-check",
     ]
 
@@ -216,33 +211,6 @@ def test_a_retired_skill_the_skills_cli_removed_whole_is_named_and_nothing_else_
     assert [note.split()[2] for note in named] == ["bmad-beta", "bmad-old"]
     assert all("the Skills CLI's remove left" not in note for note in named)
     assert set(read_lock(repo)) == {"bmad-help", "bmad-alpha", "bmad-gamma", "bmod-method", "bmad-tea"}
-
-
-def test_the_add_apply_lays_skill_forge_from_its_conda_package(tmp_path: Path) -> None:
-    repo = v7_repo(tmp_path / "repo")
-    write(
-        repo,
-        {
-            "docs/governance/estate-skills.toml": 'schema = 1\n\n[groups]\nestate = ["skf-alpha", "shared"]\n',
-            f"{SKF_SOURCE}/skf-alpha/SKILL.md": "# skf-alpha, the locked release\n",
-            f"{SKF_SOURCE}/shared/helpers.md": "the locked helper\n",
-        },
-    )
-    git(repo, "add", "-A")
-    git(repo, "commit", "-q", "-m", "Skill Forge in the estate list")
-    target = target_tree(tmp_path / "target")
-    fake = FakeTools(repo, target=target, setup_moves={"bmad-beta": "bmad-gamma"})
-
-    report = upgrade.apply_bmad_core_upgrade(
-        repo=repo, target_ref=TARGET_REF, target_tree=target, runner=fake, skills_cli=Path("/fake/cli.mjs")
-    )
-
-    assert report.ok, upgrade.format_apply(report, as_json=False)
-    assert report.skf_laid == ("skf-alpha", "shared")
-    assert (repo / skill_tree.CANONICAL / "skf-alpha/SKILL.md").read_text() == "# skf-alpha, the locked release\n"
-    assert (repo / ".claude/skills/skf-alpha").is_symlink()
-    git(repo, "add", "-A")
-    assert _layout_check(repo) == (0, [])
 
 
 @pytest.mark.parametrize("ref", ["main", "next", "7.3", None])
@@ -427,6 +395,83 @@ def test_setup_or_the_override_check_stops_the_apply(tmp_path: Path, tools: dict
     names = [step.name for step in report.steps]
     assert names[-1] == stopped and "lock-check" not in names
     assert f"NOT {stopped}" in upgrade.format_apply(report, as_json=False)
+
+
+LAID = {"_bmad/method/scripts/run.py": "print('laid')\n", "_bmad/method/scripts/data/a.json": "{}\n"}
+
+
+def test_an_apply_records_the_scripts_setup_laid_and_the_layout_check_holds_them(tmp_path: Path) -> None:
+    """Story 173.1: agent sessions run what setup lays under ``_bmad/<code>/scripts/``, so the apply writes its digest
+    into the module's row, and a file changed, added or removed there without the duty is a finding."""
+    repo, _fake, report = _add_apply(tmp_path, setup_writes=LAID)
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    digests = {name: row.get("scripts_digest") for name, row in _rows(repo).items()}
+    expected = skill_tree._load_layout_check(repo / "scripts/skill_lock_check.py").scripts_digest(
+        repo / "_bmad/method/scripts"
+    )
+    assert digests == {"core-tools": None, "method": expected, "tea": None}
+    assert "row method: scripts_digest is that of _bmad/method/scripts as setup laid it" in report.notes
+    assert _layout_check(repo) == (0, [])
+
+    script = repo / "_bmad/method/scripts/run.py"
+    body = script.read_bytes()
+
+    def finding() -> bool:
+        code, lines = _layout_check(repo)
+        assert all(line.startswith("skill-lock-check: [scripts] method: ") for line in lines), lines
+        return (code, len(lines)) == (1, 1)
+
+    script.write_bytes(body + b"#")
+    assert finding(), "a changed byte passes"
+    script.unlink()
+    assert finding(), "a removed file passes"
+    script.write_bytes(body)
+    write(repo, {"_bmad/method/scripts/extra.py": "planted\n"})
+    assert finding(), "an added file passes"
+    (repo / "_bmad/method/scripts/extra.py").unlink()
+    assert _layout_check(repo) == (0, [])
+
+
+def test_a_later_apply_records_what_setup_lays_then(tmp_path: Path) -> None:
+    repo, _fake, _report = _add_apply(tmp_path, setup_writes=LAID)
+    first = _rows(repo)["method"]["scripts_digest"]
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "the move")
+    fake = FakeTools(repo, setup_writes={"_bmad/method/scripts/run.py": "print('laid again')\n"})
+
+    report = upgrade.apply_bmad_core_upgrade(repo=repo, form="restore", runner=fake, skills_cli=Path("/fake/cli.mjs"))
+
+    assert report.ok, upgrade.format_apply(report, as_json=False)
+    assert _rows(repo)["method"]["scripts_digest"] != first
+    text = (repo / "docs/governance/bmad-module-set.toml").read_text(encoding="utf-8")
+    assert text.count("scripts_digest") == 1
+    assert _layout_check(repo) == (0, [])
+
+
+def test_a_module_whose_scripts_are_gone_loses_its_digest_and_an_unchanged_one_is_not_rewritten(tmp_path: Path) -> None:
+    repo = v7_repo(tmp_path / "repo")
+    path = repo / "docs/governance/bmad-module-set.toml"
+    before = path.read_text(encoding="utf-8")
+    write(repo, LAID)
+
+    assert len(upgrade.record_scripts_digests(repo)) == 1
+    assert upgrade.record_scripts_digests(repo) == ()
+    assert [line for line in path.read_text(encoding="utf-8").splitlines() if line not in before.splitlines()] == [
+        f'scripts_digest = "{_rows(repo)["method"]["scripts_digest"]}"'
+    ]
+    shutil.rmtree(repo / "_bmad/method/scripts")
+    assert upgrade.record_scripts_digests(repo) == (
+        "row method: scripts_digest is taken away, since setup lays no _bmad/method/scripts",
+    )
+    assert path.read_text(encoding="utf-8") == before
+
+
+def test_a_setup_that_fails_records_no_digest(tmp_path: Path) -> None:
+    repo, _fake, report = _add_apply(tmp_path, setup_writes=LAID, setup_exit=1)
+
+    assert report.stopped_at == "setup"
+    assert "scripts_digest" not in _rows(repo)["method"]
 
 
 def test_the_command_runs_the_apply_forms_only_with_apply(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -644,285 +689,3 @@ def test_the_command_exits_1_on_a_dirty_tree(
     assert code == 1
     assert "clean working tree" in capsys.readouterr().err
     assert _branches(repo) == ["work"] and fake.calls == []
-
-
-# --- Skill Forge's lay step and its verification (CAP-15) -----------------------------------------------------------
-
-
-def _skf_module(*beside: str) -> upgrade.CustomModuleDef:
-    return upgrade.load_custom_modules(
-        {"custom_modules": [{**upgrade.SKILL_FORGE_MODULE, "beside_skills": list(beside)}]}
-    )[0]
-
-
-def _tree_digest(root: Path) -> dict[str, str]:
-    return {
-        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted(root.rglob("*"))
-        if p.is_file()
-    }
-
-
-def _skf_repo(tmp_path: Path) -> tuple[Path, Path]:
-    """A ``v7_repo`` with Skill Forge laid, and its ``.agents/skills/shared`` folder."""
-    repo = skill_forge_estate(v7_repo(tmp_path / "repo"))
-    return repo, repo / skill_tree.CANONICAL / "shared"
-
-
-def _beside(shared: Path) -> list[str]:
-    """What a swap of *shared* leaves beside it: its staging copy and the copy it replaced."""
-    return sorted(p.name for p in shared.parent.iterdir() if p.name.startswith(".shared."))
-
-
-def test_a_folder_that_cannot_be_laid_is_a_finding_and_not_a_gate(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo = skill_forge_estate(v7_repo(tmp_path / "repo"))
-    write(repo, {f"{skill_tree.CANONICAL}/skf-alpha/EXTRA.md": "not packaged\n"})
-    git(repo, "add", "-A")
-    git(repo, "commit", "-q", "-m", "skf-alpha differs from its package")
-    target = target_tree(tmp_path / "target")
-    fake = FakeTools(repo, target=target, setup_moves={"bmad-beta": "bmad-gamma"})
-
-    def _refuse(packaged: Path, installed: Path) -> None:
-        raise OSError("no space left on device")
-
-    monkeypatch.setattr(upgrade, "_replace_skill_dir", _refuse)
-
-    report = upgrade.apply_bmad_core_upgrade(
-        repo=repo, target_ref=TARGET_REF, target_tree=target, runner=fake, skills_cli=Path("/fake/cli.mjs")
-    )
-
-    assert report.ok, upgrade.format_apply(report, as_json=False)
-    assert report.skf_laid == ()
-    assert (repo / skill_tree.CANONICAL / "skf-alpha/EXTRA.md").is_file()
-    assert any(
-        "could not lay .agents/skills/skf-alpha" in note and "no space left on device" in note for note in report.notes
-    )
-    assert not any("laid from the packaged source" in note for note in report.notes)
-    assert "mismatched: skf-alpha; missing: (none) (finding only" in upgrade.format_apply(report, as_json=False)
-
-
-def test_a_pycache_folder_is_no_difference_and_nothing_is_laid_for_it(tmp_path: Path) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    module = _skf_module("shared")
-    cache = shared / "__pycache__"
-    cache.mkdir()
-    (cache / "helpers.cpython-314.pyc").write_bytes(b"\x00compiled")
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, module)
-    verification, verify_notes = upgrade._verify_custom_module_skill_dirs(repo, module)
-
-    assert (laid, notes) == ((), ())
-    assert verification is not None and verification.ok is True
-    assert verify_notes == ()
-    assert cache.is_dir()
-
-
-def test_a_folder_that_lost_an_executable_bit_is_mismatched_and_is_laid_again(tmp_path: Path) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    module = _skf_module("shared")
-    packaged = repo / SKF_SOURCE / "shared" / "helpers.md"
-    packaged.chmod(0o755)  # the package ships the file executable; the laid copy is not (DW-steward-164-7-9)
-
-    verification, _notes = upgrade._verify_custom_module_skill_dirs(repo, module)
-
-    assert verification is not None
-    assert (verification.mismatched, verification.ok) == (("shared",), False)
-    laid, _lay_notes = upgrade._lay_custom_module_skill_dirs(repo, module)
-    assert laid == ("shared",)
-    assert (shared / "helpers.md").stat().st_mode & 0o111
-    verified, _after_notes = upgrade._verify_custom_module_skill_dirs(repo, module)
-    assert verified is not None and verified.ok is True
-
-
-def test_verification_reports_a_folder_beside_the_skills_that_differs_or_is_missing(tmp_path: Path) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    shutil.rmtree(repo / skill_tree.CANONICAL / "knowledge")
-
-    verification, notes = upgrade._verify_custom_module_skill_dirs(
-        repo, _skf_module("shared", "knowledge", "not-in-the-package")
-    )
-
-    assert verification is not None
-    assert (verification.expected, verification.equal) == (4, 2)
-    assert (verification.mismatched, verification.missing) == (("shared",), ("knowledge",))
-    assert verification.ok is False
-    assert any("finding only" in note for note in notes)
-    assert any("not-in-the-package" in note for note in notes)
-
-
-def test_a_missing_folder_alone_fails_the_verification(tmp_path: Path) -> None:
-    repo, _shared = _skf_repo(tmp_path)
-    shutil.rmtree(repo / skill_tree.CANONICAL / "knowledge")
-
-    verification, notes = upgrade._verify_custom_module_skill_dirs(repo, _skf_module("shared", "knowledge"))
-
-    assert verification is not None
-    assert (verification.mismatched, verification.missing) == ((), ("knowledge",))
-    assert verification.ok is False
-    assert any("missing: knowledge (finding only" in note for note in notes)
-
-
-def test_an_unreadable_file_is_reported_and_nothing_is_laid_for_its_folder(tmp_path: Path) -> None:
-    if os.geteuid() == 0:
-        pytest.skip("root reads every file")
-    repo, shared = _skf_repo(tmp_path)
-    module = _skf_module("shared")
-    stale = shared / "helpers.md"
-    stale.write_text("stale\n", encoding="utf-8")
-    stale.chmod(0)
-    try:
-        laid, notes = upgrade._lay_custom_module_skill_dirs(repo, module)
-        verification, verify_notes = upgrade._verify_custom_module_skill_dirs(repo, module)
-    finally:
-        stale.chmod(0o644)
-
-    assert laid == ()
-    assert any("could not lay .agents/skills/shared" in note for note in notes)
-    assert stale.read_text(encoding="utf-8") == "stale\n"
-    assert verification is not None
-    assert verification.mismatched == ("shared",) and verification.ok is False
-    assert any("could not read shared" in note and "counted as mismatched" in note for note in verify_notes)
-
-
-def test_a_swap_that_fails_midway_leaves_the_folder_as_it_was_and_nothing_is_laid(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    (shared / "old-helper.py").write_text("print('gone upstream')\n", encoding="utf-8")
-    before = _tree_digest(shared)
-    real_rename = Path.rename
-
-    def _rename(self: Path, target):
-        if self.name == ".shared.laying":
-            raise OSError("cross-device link")
-        return real_rename(self, target)
-
-    monkeypatch.setattr(Path, "rename", _rename)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, _skf_module("shared"))
-
-    assert laid == ()
-    assert any("could not lay" in note and "cross-device link" in note for note in notes)
-    assert _tree_digest(shared) == before
-    assert _beside(shared) == []
-
-
-def test_a_swap_whose_way_back_also_fails_says_where_the_old_copy_is_and_the_next_run_restores_it(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    module = _skf_module("shared")
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    before = _tree_digest(shared)
-    retired = shared.with_name(".shared.replaced")
-    real_rename = Path.rename
-
-    def _rename(self: Path, target):
-        if self.name in (".shared.laying", ".shared.replaced"):
-            raise OSError("device gone")
-        return real_rename(self, target)
-
-    with monkeypatch.context() as patched:
-        patched.setattr(Path, "rename", _rename)
-        laid, notes = upgrade._lay_custom_module_skill_dirs(repo, module)
-
-    assert laid == ()
-    assert not shared.exists()
-    assert _tree_digest(retired) == before
-    assert any("could not lay" in note and ".shared.replaced" in note for note in notes)
-
-    # The next run finds the only copy beside the folder and puts it back before it does anything else.
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, module)
-
-    assert laid == ("shared",)
-    assert _tree_digest(shared) == _tree_digest(repo / SKF_SOURCE / "shared")
-    assert _beside(shared) == []
-
-
-def test_a_partial_copy_that_cannot_be_removed_after_a_failed_swap_is_named(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    real_rename, real_remove = Path.rename, upgrade._remove_path
-
-    def _rename(self: Path, target):
-        if self.name == ".shared.laying":
-            raise OSError("cross-device link")
-        return real_rename(self, target)
-
-    def _remove(path: Path) -> None:
-        if path.name == ".shared.laying" and path.exists():
-            raise OSError("directory not empty")
-        real_remove(path)
-
-    monkeypatch.setattr(Path, "rename", _rename)
-    monkeypatch.setattr(upgrade, "_remove_path", _remove)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, _skf_module("shared"))
-
-    assert laid == ()
-    assert any("could not lay" in note and ".shared.laying" in note and "partial copy" in note for note in notes)
-    assert (shared / "helpers.md").read_text(encoding="utf-8") == "stale\n"
-
-
-def test_an_interrupted_swap_is_undone_even_when_the_copy_then_fails(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    before = _tree_digest(shared)
-    shared.rename(shared.with_name(".shared.replaced"))  # what a run killed between its two renames leaves
-
-    def _no_copy(*args, **kwargs):
-        raise OSError("no space left on device")
-
-    monkeypatch.setattr(upgrade.shutil, "copytree", _no_copy)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, _skf_module("shared"))
-
-    assert laid == ()
-    assert any("could not lay" in note for note in notes)
-    assert _tree_digest(shared) == before
-    assert _beside(shared) == []
-
-
-def test_a_staging_copy_an_interrupted_run_left_is_cleared_before_the_lay(tmp_path: Path) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    write(repo, {f"{skill_tree.CANONICAL}/.shared.laying/half-copied.md": "a run died while copying\n"})
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, _skf_module("shared"))
-
-    assert laid == ("shared",), notes
-    assert _tree_digest(shared) == _tree_digest(repo / SKF_SOURCE / "shared")
-    assert _beside(shared) == []
-
-
-def test_an_old_copy_that_cannot_be_removed_after_the_swap_is_named(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    repo, shared = _skf_repo(tmp_path)
-    (shared / "helpers.md").write_text("stale\n", encoding="utf-8")
-    real_remove = upgrade._remove_path
-
-    def _remove(path: Path) -> None:
-        if path.name == ".shared.replaced" and path.exists():
-            raise OSError("device busy")
-        real_remove(path)
-
-    monkeypatch.setattr(upgrade, "_remove_path", _remove)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(repo, _skf_module("shared"))
-
-    assert laid == ("shared",)
-    assert (
-        "skf: .agents/skills/shared was laid, but the copy it replaced could not be removed and stays at "
-        ".shared.replaced: device busy"
-    ) in notes
-    assert _tree_digest(shared) == _tree_digest(repo / SKF_SOURCE / "shared")
-    assert (shared.with_name(".shared.replaced") / "helpers.md").read_text(encoding="utf-8") == "stale\n"

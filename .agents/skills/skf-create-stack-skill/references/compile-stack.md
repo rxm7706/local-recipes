@@ -1,19 +1,13 @@
 ---
 nextStepFile: 'generate-output.md'
-renderStackMetadataProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-render-stack-metadata.py'
-  - '{project-root}/src/shared/scripts/skf-render-stack-metadata.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+renderStackMetadataHelper: '{project-root}/_bmad/skf/scripts/skf-render-stack-metadata.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 bundleFile: '{run_dir}/extraction-bundle.json'
 exportRecordsFile: '{run_dir}/export-records.json'
 draftFolder: '{run_dir}/draft'
 # A fixed path: the compose rules are not a customization surface.
-composeModeRulesPath: 'references/compose-mode-rules.md'
+composeModeRulesPath: 'shared/references/compose-mode-rules.md'
 ---
-
-<!-- Config: communicate in {communication_language}. Artifact text in {document_output_language}. -->
 
 # Step 6: Compile Stack Skill
 
@@ -23,7 +17,7 @@ Assemble the main SKILL.md by combining per-library extractions with the integra
 
 ## Rules
 
-- Compile SKILL.md following the stack-skill-template structure — integration patterns go first
+- Compile SKILL.md following the stack-skill-template structure: integration patterns go first
 - Write only the draft in `{draftFolder}`: every file of the package is step 7's, staged from the approved draft
 - Present the stats and the draft's path for review; display the full draft only when the user asks, never in a headless run
 
@@ -35,7 +29,7 @@ Assemble the main SKILL.md by combining per-library extractions with the integra
 uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-stack-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"
 ```
 
-Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, resolve it from `{emitEnvelopeProbeOrder}`; if no path exists, or the emitter exits non-zero or prints no line, display the halt message alone.
+Display the line it prints, then stop with the halt's exit code (`references/invocation-contract.md` lists every halt). If `{emitEnvelopeHelper}` is not bound, read it from the frontmatter; if it is missing, or the emitter exits non-zero or prints no line, display the halt message alone.
 
 **A resumed run.** When step 1 resumed this run (`{resumed_at_review}` true), run §1's counts call, then go to §7's display and §8's menu: the draft in `{draftFolder}` stays as the interrupted run left it, the user's own edits included, and §4 moved the catalog out when `{draftFolder}/stack-catalog.md` exists.
 
@@ -43,7 +37,7 @@ Display the line it prints, then stop with the halt's exit code (`references/inv
 
 Load `{stackSkillTemplatePath}` and prepare SKILL.md section structure. Every section below compiles from `{bundleFile}`: step 4's per-library extractions and step 5's integration graph (`integrations[]` and `cross_cutting`), never from memory. A library's key exports are its records in `{exportRecordsFile}` in code mode (each with its `source_library`), and its bundle entry's `exports` in compose mode.
 
-**The stack's counts.** Take them from the helper step 7 §6 also runs, never by hand. Resolve `{renderStackMetadataHelper}` from `{renderStackMetadataProbeOrder}`; first existing path wins. If no candidate exists, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compile-stack:stats`) with "**Cannot proceed.** `skf-render-stack-metadata.py` is missing, so the stack cannot be counted. Re-install SKF, then re-run." Otherwise run:
+**The stack's counts.** Take them from the helper step 7 §6 also runs, never by hand. `{renderStackMetadataHelper}` is SKF's `skf-render-stack-metadata.py` helper under the module root. If it is missing, HALT (exit 3, `halt_reason: "helper-missing"`, phase `compile-stack:stats`) with "**Cannot proceed.** `skf-render-stack-metadata.py` is missing, so the stack cannot be counted. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run." Otherwise run:
 
 ```bash
 uv run {renderStackMetadataHelper} metadata --bundle "{bundleFile}"
@@ -57,13 +51,13 @@ Use the template's frontmatter with the counts §1 bound; its Sizing Guidance ca
 
 ### 3. Compile Integration Layer
 
-**Zero-integration guard:** If the integration graph from step 05 has zero edges (no detected integration pairs), skip the integration layer compilation and note: "No integration patterns detected — stack skill will contain library summaries without an integration layer." Proceed directly to section 4 (Per-Library Sections).
+**Zero-integration guard:** If the integration graph from step 05 has zero edges (no detected integration pairs), skip the integration layer compilation and note: "No integration patterns detected; stack skill will contain library summaries without an integration layer." Proceed directly to section 4 (Per-Library Sections).
 
 Otherwise fill the template's Integration Patterns section from `{bundleFile}`: Cross-Cutting Patterns from `cross_cutting` when it lists any, then one Library Pair Integrations entry per `integrations[]` entry, its pattern described with file:line citations and its key files from `key_files`. In compose mode each pair takes the evidence format of `{composeModeRulesPath}` instead, from its entry's `type`, `evidence`, `reference`, `tier` and `qualifier`, with the VS lines and annotation of that file's Feasibility Report Integration when the entry's `vs` is set; a compose pair has no key files. After the pairs, a Hub Library Connections list gives each hub library of §1's `{hubs}` its role in the stack and how it connects to the partners it lists.
 
 ### 4. Compile Per-Library Sections
 
-**Catalog placement (decide once, applies to this section and §6).** By the template's Sizing Guidance, a large stack authors the `Per-Library Summaries` and `Library Reference Index` into `references/stack-catalog.md`, whose per-library links read `[ref]({name}.md)`, and leaves the inline pointer in SKILL.md; a small stack keeps both inline, its links reading `[ref](references/{name}.md)`. A link resolves from the file that holds it.
+**Catalog placement (decide once, applies to this section and §6).** By the template's Sizing Guidance, a large stack authors the `Per-Library Summaries` and `Library Reference Index` into the package's references/stack-catalog.md, whose per-library links read `[ref]({name}.md)`, and leaves the inline pointer in SKILL.md; a small stack keeps both inline, its links reading `[ref](references/{name}.md)`. A link resolves from the file that holds it.
 
 Order the libraries as §1's `{library_order}` lists them.
 
@@ -82,7 +76,7 @@ uv run {renderStackMetadataHelper} references --mode code --bundle "{bundleFile}
 uv run {renderStackMetadataHelper} references --mode compose --bundle "{bundleFile}"
 ```
 
-Write its `index.header` lines, then each `index.rows[]` entry's `inline` line, `[ref](references/{name}.md)`, when the index stays in SKILL.md, or its `catalog` line, `[ref]({name}.md)`, when §4's placement moves it to `references/stack-catalog.md`. On exit `2`, fix the bundle or record field its stderr names and run it again.
+Write its `index.header` lines, then each `index.rows[]` entry's `inline` line, `[ref](references/{name}.md)`, when the index stays in SKILL.md, or its `catalog` line, `[ref]({name}.md)`, when §4's placement moves it to the package's references/stack-catalog.md. On exit `2`, fix the bundle or record field its stderr names and run it again.
 
 ### 7. Write the Draft and Its Stats
 

@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Campaign Deps — dependency computation and enforcement for campaign skills.
+"""Campaign Deps: dependency computation and enforcement for campaign skills.
 
 Three modes:
   --compute: topological sort of all skills from depends_on edges
@@ -81,6 +81,9 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import yaml
+
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
 
 MANIFEST_SCRIPT = Path(__file__).resolve().with_name("campaign-parse-manifest.py")
 

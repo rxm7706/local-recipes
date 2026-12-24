@@ -303,6 +303,10 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-264 (FR-264): One leaf module shall run the ticket tree's own script to read the tree ← spec-pyforge-core:CORE-CAP-17
 - MARSHL-REQ-265 (FR-265): The testing kit shall write a small v7 store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
 - MARSHL-REQ-266 (FR-266): The build harness shall launch `bmad-agent-dev` in auto mode and read the Story's status from its plan or result file ← MARSHL-CAP-313
+- MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its `## Review` heading ← MARSHL-CAP-314
+- MARSHL-REQ-268 (FR-268): WHEN a result file carries no `risk`, Marshal shall review the Story in full and ask for no follow-up review by key ← MARSHL-CAP-314
+- MARSHL-REQ-269 (FR-269): WHEN a build records a deferral, Marshal shall carry it to the initiative's deferred-work ledger from the file v7.3.0 writes ← MARSHL-CAP-314
+- MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314
 - MARSHL-CAP-1: Marshal shall let an operator create an isolated, policy-composed, preflight-verified loop home and prove that several homes are isolated
 - MARSHL-CAP-2: Marshal shall let an operator launch or resume a gated run that something outside the session watches and the session cannot disable
 - MARSHL-CAP-3: Marshal shall let an operator or CI evaluate the gate standalone, with no run in flight, and get a verdict that never false-greens
@@ -350,7 +354,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-45: TEA's `bmad-testarch-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check
 - MARSHL-CAP-46: Marshal shall settle empirically whether Cursor's interactive IDE chat can invoke a context-free subagent and get a synchronous result in the same turn
 - MARSHL-CAP-47: Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md` (retired 2026-12-23)
-- MARSHL-CAP-48: `bmad-build-auto`'s workflow shall HALT `blocked` or `no subagents` as designed, never silently skipping the review it depends on
+- MARSHL-CAP-48: WHEN a required review is incomplete, `bmad-agent-dev` in auto mode shall stop `blocked`, never silently skipping the review it depends on
 - MARSHL-CAP-49: Marshal shall make `.claude/memory/` content reachable from Cursor chat through a mechanism that Cursor resolves at load time, verified and not assumed
 - MARSHL-CAP-50: A Marshal-side detector at the adapter seam shall read only the feeds `bmad_loop` itself writes, and never import or edit the package
 - MARSHL-CAP-51: The detector shall exit non-zero on a baseline-drift defer and surface the finding where the operator already looks
@@ -359,7 +363,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-54: Marshal shall make the engine structurally unable to dispatch a story early
 - MARSHL-CAP-55: CI shall catch a later story with an unmarked forward dependency, before a run burns compute on it
 - MARSHL-CAP-56: The detector itself shall obey this repo's fidelity-enforcement doctrine and never claim green it did not measure
-- MARSHL-CAP-57: bmad-loop and `bmad-build-auto` shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run
+- MARSHL-CAP-57: bmad-loop shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run
 - MARSHL-CAP-58: Marshal shall run loops for different projects simultaneously in per-loop worktrees with single-sourced Tier-3 state
 - MARSHL-CAP-59: `.bmad-loop/policy.toml` shall select the model per role through `[adapter.*]`, with the default sonnet and deliberate flips to opus for HARD stories
 - MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
@@ -457,7 +461,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-152: Wave selection shall take its ready-set and ledger-order tie-break from the shared dependency-graph helper of Story 28.12, not duplicate them
 - MARSHL-CAP-153: Factory fan-out shall have its own `dispatch.max_parallel` policy key, resolved independently of bmad-loop's `scm.max_parallel`
 - MARSHL-CAP-154: `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth
-- MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-build-auto` dispatch record
+- MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-agent-dev` dispatch record
 - MARSHL-CAP-156: `marshal watch`'s report shall be reachable over `POST /stations/marshal/mcp` as a named tool
 - MARSHL-CAP-157: The `bmad-agent-marshal` persona shall offer 'watch a run' as a named menu action that dispatches `pyforge marshal watch` grammar
 - MARSHL-CAP-158: The report of MARSHL-CAP-1 shall be viewable in the `django-marshal` browser portal, alongside its existing `chrome_home` view
@@ -616,6 +620,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-311: Marshal shall make a session in a linked dispatch worktree resolve that worktree as its project root, never the main checkout
 - MARSHL-CAP-312: Marshal shall map every v7 plan status and board state to one action in one table
 - MARSHL-CAP-313: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
+- MARSHL-CAP-314: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
 - CORE-CAP-1: The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it
 - CORE-CAP-2: The leaf shall write the tmp-in-dir and `os.replace` primitive once
 - CORE-CAP-3: The leaf shall declare exit-code domains once, so a station whose domain is a subset of another's says so in types

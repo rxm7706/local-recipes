@@ -1244,6 +1244,13 @@ description = "Minted 2026-12-23 from the station Dream's entry of that date, \"
 covers = ["STEWRD-CAP-213", "STEWRD-REQ-80", "STEWRD-REQ-81", "STEWRD-CAP-167"]
 
 [[epic]]
+id = 173
+slug = "epic-the-estate-s-bmad-packages-come-from-conda-forge"
+title = "The estate's bmad packages come from conda-forge (STEWRD-CAP-214)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The estate's bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0 move\"."
+covers = ["STEWRD-CAP-214", "STEWRD-REQ-82", "STEWRD-REQ-83", "STEWRD-REQ-84", "STEWRD-REQ-85", "STEWRD-CAP-193", "STEWRD-CAP-30", "STEWRD-CAP-191", "STEWRD-REQ-66", "STEWRD-CAP-15"]
+
+[[epic]]
 id = 174
 slug = "epic-django-kedro-the-trials-before-the-run-stage"
 title = "The trials before the Run stage (django-kedro; DJKDRO-CAP-1)"
@@ -1286,3 +1293,10 @@ description = "The ledger opens with files: a run finds the right version of a k
 covers = ["DJKDRO-CAP-9", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-10", "OKR-13", "OKR-14"]
 after = [{ epic = 176, needs = "a run in the product's own container, its door and its run record" }]
+
+[[epic]]
+id = 179
+slug = "epic-a-capability-s-marker-moves-to-shipped-through-a-tool"
+title = "A capability's marker moves to shipped through a tool (STEWRD-CAP-215)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"A capability's marker moves to shipped through a tool, and a check holds it\"."
+covers = ["STEWRD-CAP-215", "STEWRD-REQ-86", "STEWRD-REQ-87"]

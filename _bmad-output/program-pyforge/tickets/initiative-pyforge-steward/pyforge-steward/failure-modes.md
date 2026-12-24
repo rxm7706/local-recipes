@@ -43,7 +43,8 @@ BMAD-METHOD ref), 7 (loop-home relays) and 12, restated: an apply whose installs
   name through the CLI and lets `_bmad/custom/**` change only by a rename the pre-flight named.
 - 9, 11, 16: v7 ships no shims, no manifest and no installer that regenerates a skill file; the lock check names a
   skill folder whose bytes differ from the lock's `computedHash` (STEWRD-CAP-191).
-- 13, 14: Skill Forge sits outside the lock and is laid from its conda package; `_bmad/skf/**` keeps its bytes.
+- 13, 14: Skill Forge is a row of the module set, installed at its ref as every other row is (Story 173.1); its
+  settings are `[modules.skf]` in `_bmad/custom/config.toml`, which setup does not write.
 - 4, 6, 8, 15: outside the duty, as before.
 
 ## The 2026-08-21 verification worked example (STEWRD-CAP-5's target)

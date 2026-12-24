@@ -1,11 +1,13 @@
 """Rule-engine and remote-sweep tests for scripts/worktree_sweep.py."""
 from __future__ import annotations
 
+import itertools
 import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from pyforge.core.preserve_refs import PreserveTrailers, render_preserve_ref, tag_preserve
@@ -220,6 +222,43 @@ def test_locked_worktree_mutation():
     assert ws.verdict_for(wt, lookup=lookup)[0] == "KEEP"
     lookup_stale = _lookup({4242: None})
     assert ws.verdict_for(wt, lookup=lookup_stale)[0] == "STALE-LOCK"
+
+
+def test_a_branch_that_names_no_station_is_answered_by_the_first_station_by_name(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    """Doctor Story 89.1: the roster lists the stations in another order than the tuple this script typed before it,
+    and the first station that holds a Story key answers for a branch that names none."""
+    statuses: dict[str, str] = {}
+    monkeypatch.setattr(
+        ws.planning_store,
+        "initiative_dir",
+        lambda _root, station: tmp_path if station in statuses else tmp_path / "absent",
+    )
+    monkeypatch.setattr(
+        ws.ticket_tree,
+        "read_statuses",
+        lambda _root, station: [SimpleNamespace(ref="24.2", status=statuses[station])],
+    )
+    monkeypatch.setattr(ws, "tip_is_ancestor_of_origin_main", lambda _sha: False)
+
+    for first, second in itertools.combinations(sorted(ws.STATIONS), 2):
+        for held_first, held_second, expected in (
+            ("blocked", "done", ("INSPECT", "pull request closed but story is blocked")),
+            ("done", "blocked", ("DELETE", "pull request closed and ledger story is done")),
+        ):
+            statuses.clear()
+            statuses.update({second: held_second, first: held_first})
+            got = ws.verdict_for_remote_branch(
+                "feature/24-2-some-story",
+                "0" * 40,
+                pr_reader=lambda _branch: {"state": "closed"},
+                checked_out=set(),
+                dispatch_live=set(),
+                ledgers=ws.load_ledgers(),
+                protected_prefixes=frozenset(),
+            )
+            assert got == expected, (first, second, held_first, held_second)
 
 
 # --- git + bare-remote fixtures (Story 87.1) ---------------------------------

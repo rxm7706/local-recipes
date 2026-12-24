@@ -17,135 +17,6 @@ platforms:
   - __win=10.0
   - __archspec=0=x86_64
 environments:
-  bmad-suite-full:
-    channels:
-    - url: https://conda.anaconda.org/conda-forge/
-    - url: https://conda.anaconda.org/SelfExplainML/
-    packages:
-      linux-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/mybmad-dashboard-0.1.0.dev0-py311h7371cdb_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-labs-skills-1.0.0.dev0-ha7a566d_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-suite-2026.9.26-h86027da_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-hac629b4_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/git-2.56.1-pl5440hd619e0c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.3-py310h44b86e0_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.2-hbc21106_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_102.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.23.0-ha042cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h280c20c_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libevent-2.1.13-h5348a74_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libmpdec-4.0.0-hb03c661_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libntlm-1.8-hb9d3cd8_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpq-17.11-h9d76c99_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpsl-0.23.1-hd9e3e90_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpython-3.14.10-hd51c5da_100_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h13e7031_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h6154650_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libuv-1.52.1-h280c20c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxml2-16-2.15.4-hf3af7cc_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.15.4-h7df9aa5_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxslt-1.1.45-h8e12856_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-h25fd6f3_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/lz4-c-1.10.0-hee9eb32_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/openldap-2.6.13-hbde042b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/postgresql-17.11-h46ac414_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.14.10-hcd007b5_100_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.5-py314h93e9acf_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/regex-2026.11.25-py314hfe1a184_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/tmux-3.8a_-hcd00331_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/tzcode-2026d-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/uv-0.13.10-h779873d_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/yaml-0.2.7-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-eval-quality-10.3.0-h1f5b060_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-loop-0.13.2-pyhfa0c392_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/bmad-method-7.3.0-hb68f8a3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
-  bmad-ui:
-    channels:
-    - url: https://conda.anaconda.org/conda-forge/
-    - url: https://conda.anaconda.org/SelfExplainML/
-    packages:
-      linux-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/mybmad-dashboard-0.1.0.dev0-py311h7371cdb_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-hac629b4_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/icu-78.3-py310h44b86e0_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.2-hbc21106_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_102.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h280c20c_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libmpdec-4.0.0-hb03c661_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libntlm-1.8-hb9d3cd8_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpq-17.11-h9d76c99_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpython-3.14.10-hd51c5da_100_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h13e7031_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libuv-1.52.1-h280c20c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxml2-16-2.15.4-hf3af7cc_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.15.4-h7df9aa5_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxslt-1.1.45-h8e12856_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-h25fd6f3_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/lz4-c-1.10.0-hee9eb32_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/openldap-2.6.13-hbde042b_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/postgresql-17.11-h46ac414_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.14.10-hcd007b5_100_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/tzcode-2026d-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
   build:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2829,14 +2700,11 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-serialize-0.13.1-py311hf77984d_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py314hcd2bdb6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
@@ -3147,8 +3015,6 @@ environments:
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       osx-arm64-min:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -3463,8 +3329,6 @@ environments:
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       win-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -5600,14 +5464,6 @@ environments:
     - url: https://conda.anaconda.org/SelfExplainML/
     packages:
       linux-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-labs-skills-1.0.0.dev0-ha7a566d_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
@@ -5644,7 +5500,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bash-5.2.37-h4be8908_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.0.0-py314h7e8cd81_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/blosc-1.21.7-h3f4a69f_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-1.2.1-h505cf86_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-bin-1.2.1-h9908984_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py314hcd2bdb6_1.conda
@@ -6748,14 +6603,6 @@ environments:
       - conda_source: pyforge-core[43e5cd35] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[cfd8e026] @ src/shared/packages/pyforge-doctor
       osx-arm64-min:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-labs-skills-1.0.0.dev0-ha7a566d_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -7820,14 +7667,6 @@ environments:
       - conda_source: pyforge-core[59e5f95b] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[59d827f9] @ src/shared/packages/pyforge-doctor
       win-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-labs-skills-1.0.0.dev0-ha7a566d_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -15474,8 +15313,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-ffmpeg-1013-hf4d9c80_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_1.conda
@@ -15504,7 +15341,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/azure-storage-common-cpp-12.15.0-hf63b867_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/azure-storage-files-datalake-cpp-12.17.0-h1958eb7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.0.0-py314h7e8cd81_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-1.2.1-h505cf86_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-bin-1.2.1-h9908984_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py314hcd2bdb6_1.conda
@@ -16212,8 +16048,6 @@ environments:
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[23044602] @ src/shared/packages/pyforge-warden
       osx-arm64-min:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
@@ -16901,8 +16735,6 @@ environments:
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       - conda_source: pyforge-warden[610100de] @ src/shared/packages/pyforge-warden
       win-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
@@ -17675,8 +17507,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-ffmpeg-1013-hf4d9c80_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_1.conda
@@ -17705,7 +17535,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/azure-storage-common-cpp-12.15.0-hf63b867_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/azure-storage-files-datalake-cpp-12.17.0-h1958eb7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.0.0-py314h7e8cd81_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-1.2.1-h505cf86_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-bin-1.2.1-h9908984_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py314hcd2bdb6_1.conda
@@ -18427,14 +18256,11 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-serialize-0.13.1-py311hf77984d_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-python-1.2.1-py314hcd2bdb6_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
@@ -18757,8 +18583,6 @@ environments:
       - conda_source: pyforge-steward[2cae03ad] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[10397db4] @ src/shared/packages/pyforge-testing-kit
       osx-arm64-min:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -19082,8 +18906,6 @@ environments:
       - conda_source: pyforge-steward[df597f76] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-testing-kit[41f986fd] @ src/shared/packages/pyforge-testing-kit
       win-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -25312,17 +25134,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py314hccb96ef_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
 packages:
-- conda: https://conda.anaconda.org/SelfExplainML/linux-64/mybmad-dashboard-0.1.0.dev0-py311h7371cdb_1.conda
-  noarch: python
-  sha256: e8e2353f66ce7fd126a09923ef3b32752d8204b2afecc7a925b2bd31beef6e28
-  md5: 39fde1d99f72b4dc708dac22b9d75bfd
-  depends:
-  - python
-  - nodejs >=22
-  - postgresql >=14
-  license: MIT
-  size: 48112695
-  timestamp: 1789340529872
 - conda: https://conda.anaconda.org/SelfExplainML/linux-64/opengrep-1.30.2-he562398_0.conda
   sha256: 814fad4bcf8c64a2a71460b1580f69d560a637c222c1902722df3e45c7bc99cc
   md5: 8948c2f84eb6962c7115851a9da750c2
@@ -25361,92 +25172,6 @@ packages:
   license: LGPL-2.1-only
   size: 2146869
   timestamp: 1795269391212
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
-  sha256: dbbd6fd842ee928283187a7f95ff04eea34a53215703ba5a12f9da1107cbd689
-  md5: b5cd1c5e1998b6a6fb4f2dddb8839be0
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 211082
-  timestamp: 1788344212629
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
-  sha256: 2603148f58f23d01a6d482dd8cc046bf6009ce5f085f5e88286b1700568126fc
-  md5: 9ed66ccda852773a33328495f508bec2
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 44668
-  timestamp: 1788344217648
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
-  sha256: 00efcae3823809eec74405eae046b95a485777a7c37439245f036682fefeda6a
-  md5: ffef90e71e31a970f5a9736ffc126831
-  depends:
-  - python >=3.10
-  - python
-  license: MIT
-  size: 4002813
-  timestamp: 1784397641319
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-labs-skills-1.0.0.dev0-ha7a566d_1.conda
-  sha256: 89a8d4986a264ecee08cd5f1f380430c5f0897647109a6ddc3c9d57f03912cc8
-  md5: 76139bbc3a9340da0d17f295da404641
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 5032960
-  timestamp: 1788615022760
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-manticore-3.1.0.dev0-ha7a566d_0.conda
-  sha256: eb5c4c3f5a61e7dcf2b170e68435d76ddfae8e0f4b91b314d3f27383da06a429
-  md5: d425f94bac16482fbb3b5b75226fb20e
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 301107
-  timestamp: 1787363420320
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
-  sha256: d274cd666eaf4ab44f822b54c58785c04f4b5d4a608420512af2ea9b7024cc67
-  md5: e692330c08174991164814a13e7bbf5b
-  depends:
-  - python >=3.10
-  - nodejs >=22.20.0
-  license: MIT
-  size: 2805209
-  timestamp: 1790381735919
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
-  sha256: ca3a2a086fed7831fbe6346f584adf4be7a48726d8ed6273def48c5266a28fdf
-  md5: 76e7b09253ec3ddd9e1033bb45c3d6fc
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 9980
-  timestamp: 1783874319486
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-suite-2026.9.26-h86027da_0.conda
-  sha256: 78061c0074276877e61f987a035527b9062bbb80f3d1f8731097a2d55b570ea7
-  md5: 190335064677004f084b0cdea7417d29
-  depends:
-  - bmad-method >=6.12.0
-  - bmad-loop >=0.12.0
-  - bmad-method-test-architecture-enterprise >=1.27.2
-  - bmad-builder >=2.2.2
-  - bmad-creative-intelligence-suite >=0.3.2
-  - bmad-module-skill-forge >=2.2.0
-  - bmad-eval-quality >=4.3.0
-  - bmad-utility-skills >=2.0.0
-  - bmad-labs-skills >=1.0.0.dev0
-  - bmad-module-template >=0.1.0
-  - bmad-manticore >=3.1.0.dev0
-  - bmad-dashboard >=1.2.2.dev0
-  - mybmad-dashboard >=0.1.0.dev0
-  license: MIT
-  size: 7210
-  timestamp: 1790401362276
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
-  sha256: 3ef98c78ed83c86a384df86ca0ea154129b2bc1f1ff9f3c6d6417f1f0e29317a
-  md5: 5bc6053b3a62419b25b91660227daca5
-  depends:
-  - python >=3.10
-  license: MIT
-  size: 53878
-  timestamp: 1783874311940
 - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
   sha256: 69a6865654fc6816e342823cb23cfe6447b00a97572a175ea148d2b8b7e91650
   md5: 361d81afdf5462e4c5ecab75b4900e14
@@ -26701,20 +26426,6 @@ packages:
     - blosc >=1.21.7,<2.0a0
   size: 53773
   timestamp: 1793463486387
-- conda: https://conda.anaconda.org/conda-forge/linux-64/bmad-module-skill-forge-12.0.0-h5585027_0.conda
-  sha256: 3f2b22feb8608e7b15978c12cb33acaedf2dcf561254c71f3b0685fec6bcbed6
-  md5: 79df5e28195e29367f3e61ab354ba3e4
-  depends:
-  - nodejs
-  - python
-  - uv
-  - nodejs >=24.22.3,<25.0a0
-  license: MIT
-  license_family: MIT
-  purls: []
-  run_exports: {}
-  size: 4545284
-  timestamp: 1795198852493
 - conda: https://conda.anaconda.org/conda-forge/linux-64/brotli-1.2.0-h505cf86_4.conda
   sha256: 61b78574f002390b6a7fc79834fc344beaab09550068a51100eea5a485dac741
   md5: 746aa619a1bcaf4da541101179d7c60e
@@ -28685,7 +28396,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jiter?source=compressed-mapping
+  - pkg:pypi/jiter?source=hash-mapping
   run_exports: {}
   size: 298687
   timestamp: 1789448773440
@@ -52665,7 +52376,7 @@ packages:
   - python
   license: MIT
   purls:
-  - pkg:pypi/platformdirs?source=compressed-mapping
+  - pkg:pypi/platformdirs?source=hash-mapping
   run_exports: {}
   size: 34041
   timestamp: 1790451469136
@@ -63892,7 +63603,7 @@ packages:
   - python_abi 3.14.* *_cp314
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=hash-mapping
+  - pkg:pypi/lxml?source=compressed-mapping
   run_exports: {}
   size: 1294022
   timestamp: 1789036629086
@@ -64032,7 +63743,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/markupsafe?source=compressed-mapping
+  - pkg:pypi/markupsafe?source=hash-mapping
   run_exports: {}
   size: 27300
   timestamp: 1791014736494
@@ -73313,7 +73024,7 @@ packages:
   - vc14_runtime >=14.44.35208
   license: BSD-3-Clause and MIT-CMU
   purls:
-  - pkg:pypi/lxml?source=compressed-mapping
+  - pkg:pypi/lxml?source=hash-mapping
   run_exports: {}
   size: 1275647
   timestamp: 1789036807920
@@ -75079,7 +74790,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/pynacl?source=compressed-mapping
+  - pkg:pypi/pynacl?source=hash-mapping
   run_exports: {}
   size: 2330939
   timestamp: 1788957168977

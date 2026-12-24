@@ -47,15 +47,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 #: judgments: owner doctor Epic 83).
 RUNBOOK = "_bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md"
 
-STATIONS = (
-    "pyforge-atlas",
-    "pyforge-doctor",
-    "pyforge-herald",
-    "pyforge-marshal",
-    "pyforge-mason",
-    "pyforge-scribe",
-    "pyforge-steward",
-    "pyforge-warden",
+_ROSTER = REPO_ROOT / "docs" / "governance" / "guild-roster.json"
+#: The roster's stations, as package names (doctor Story 89.1).
+STATIONS = tuple(
+    f"pyforge-{name}"
+    for name in sorted(json.loads(_ROSTER.read_text(encoding="utf-8"))["stations"])
 )
 
 CURRENCY_CHECKS = frozenset(

@@ -79,6 +79,7 @@ covers-dreams:
 - WARDEN-REQ-48 (FR-48): Warden shall extract a lockfile's packages scoped to one environment ← WARDEN-CAP-18
 - WARDEN-REQ-49 (FR-49): The platform's promotion gate shall have seen what it ships ← WARDEN-CAP-19, WARDEN-CAP-20, WARDEN-CAP-21, WARDEN-CAP-22
 - WARDEN-REQ-50 (FR-50): WHEN the TEA advisory is enabled, Warden shall report it in the advisory section ← WARDEN-CAP-23
+- WARDEN-REQ-51 (FR-51): WHEN the TEA advisory is enabled, Warden shall run the skill `bmad-tea-test-review` through the runner the operator names, never the removed command ← WARDEN-CAP-23
 - WARDEN-CAP-1: The tool shall let a pipeline or a developer run the whole multi-axis check as one non-interactive command that gates on one exit code.
 - WARDEN-CAP-2: The tool shall resolve a project's declared dependency set from its source manifests, pre-build and with no installed environment, from PyPI or conda-forge.
 - WARDEN-CAP-3: The tool shall let a consumer tell what was actually assessed from what was merely present.

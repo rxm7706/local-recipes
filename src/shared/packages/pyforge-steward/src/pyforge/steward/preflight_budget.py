@@ -17,23 +17,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from pyforge.core.roster import STATIONS
+
 from pyforge.steward.preflight import BUDGETS_RELATIVE, JOURNAL_RELATIVE, lane_label, lane_medians
 
 CAP_CITATION = "CAP-175 (FR-49)"
 LEGACY_CAP_CITATION = "CAP-159 (FR-32)"
 OVER_BUDGET_RATIO = 1.5
 
-STATION_TOKENS: tuple[str, ...] = (
-    "atlas",
-    "doctor",
-    "herald",
-    "marshal",
-    "mason",
-    "scribe",
-    "steward",
-    "warden",
-)
-STATION_TEST_TASKS: frozenset[str] = frozenset(f"pyforge-{s}-test" for s in STATION_TOKENS)
+STATION_TEST_TASKS: frozenset[str] = frozenset(f"pyforge-{s}-test" for s in STATIONS)
 
 EXIT_OK = 0
 EXIT_OVER_BUDGET = 1

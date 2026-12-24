@@ -3,12 +3,8 @@ nextStepFile: 'scan-project.md'
 continueFile: 'continue.md'
 outputFile: '{forge_data_folder}/analyze-source-report-{project_name}.md'
 templateFile: '{analysisReportTemplatePath}'
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1: Initialize Analysis
 
@@ -66,7 +62,7 @@ and use the path it prints as `<name>`. If the rename fails, HARD HALT (exit cod
 
 **Apply tier override:** Read `{sidecar_path}/preferences.yaml`. If `tier_override` is set and is a valid tier value (Quick, Forge, Forge+, or Deep), use it instead of the detected tier.
 
-"**Forge tier detected:** {tier} — analysis depth will be calibrated accordingly."
+"**Forge tier detected:** {tier}. Analysis depth will be calibrated accordingly."
 
 ### 2b. Auto Mode Check
 
@@ -84,7 +80,7 @@ and use the path it prints as `<name>`. If the rename fails, HARD HALT (exit cod
    lastContinued: ''
    run_dir: '{run_dir}'
    date: '{current_date}'
-   user_name: '{user_name}'
+   author_name: '{author_name}'
    project_name: '{project_name}'
    project_paths: ['{provided_project_path}']
    forge_tier: '{detected_tier}'
@@ -127,7 +123,7 @@ Wait for the answer, then fill what is still missing from it: `project_paths[]`,
 
 ### 5. Check for Existing Skills
 
-A unit is already skilled when a compiled skill carries its name. A brief alone does not make it one: an earlier analysis, archived in section 1, may have written it. **Resolve `{skillInventoryHelper}`** from `{skillInventoryProbeOrder}`; first existing path wins. If neither exists, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `init:5`): "`skf-skill-inventory.py` is missing. Re-install SKF." List the compiled skills:
+A unit is already skilled when a compiled skill carries its name. A brief alone does not make it one: an earlier analysis, archived in section 1, may have written it. `{skillInventoryHelper}` is SKF's `skf-skill-inventory.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `init:5`): "`skf-skill-inventory.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root." List the compiled skills:
 
 ```bash
 uv run {skillInventoryHelper} "{skills_output_folder}"
@@ -158,7 +154,7 @@ lastStep: 'init'
 lastContinued: ''
 run_dir: '{run_dir}'
 date: '{current_date}'
-user_name: '{user_name}'
+author_name: '{author_name}'
 project_name: '{project_name}'
 project_paths: ['{provided_project_path}']
 target_ref: '{target_ref, or empty}'
@@ -187,5 +183,5 @@ nextWorkflow: ''
 
 ### 7. Proceed to Next Step
 
-Initialization is complete and the report is created — immediately load, read the entire file, then execute {nextStepFile}. This step has no user choices.
+Initialization is complete and the report is created. Immediately load, read the entire file, then execute {nextStepFile}. This step has no user choices.
 

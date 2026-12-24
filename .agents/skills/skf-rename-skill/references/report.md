@@ -1,22 +1,14 @@
 ---
 nextStepFile: 'health-check.md'
 # `{emitEnvelopeHelper}` and `{runLockHelper}` stay bound from step 1 §1;
-# resolve them again when a binding was lost: first existing path wins. §1
+# read them again from the frontmatter when a binding was lost. §1
 # writes the result files and the envelope through the first, and §4
 # releases the run lock through the second.
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
-runLockProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-run-lock.py'
-  - '{project-root}/src/shared/scripts/skf-run-lock.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
+runLockHelper: '{project-root}/_bmad/skf/scripts/skf-run-lock.py'
 # The customization helper §3's post-completion hook runs.
-resolveCustomizationProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-resolve-customization.py'
-  - '{project-root}/src/shared/scripts/skf-resolve-customization.py'
+resolveCustomizationHelper: '{project-root}/_bmad/skf/scripts/skf-resolve-customization.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Render the report block in {document_output_language}. -->
 
 # Step 3: Report Rename Results
 
@@ -30,13 +22,15 @@ End the rename with one terminal sequence: write the result files and the envelo
 - Do not hide verification warnings, context file rebuild failures, or deletion errors
 - Present next-steps guidance so the user knows which downstream workflows to run
 - Run the sections in order: the rename is already committed, so nothing here halts or undoes it
-- §3's post-completion hook runs `{resolveCustomizationHelper}`, resolved from `{resolveCustomizationProbeOrder}` when it is not bound.
+- §3's post-completion hook runs `{resolveCustomizationHelper}`, read from the frontmatter when it is not bound.
 
 ## MANDATORY SEQUENCE
 
 ### 1. Write the Result Files and the Envelope
 
 Read `{run_dir}/rename-rewrite.json`, the record step 2 §2's helper wrote (step 2 rolls back a run whose record it could not write), and bind from it `renamed_versions`, `rewrite_counts` ← `counts`, `package_warnings` and `missing_files`.
+
+**On-complete disclosure.** When `{onCompleteCommand}` is not bound, bind it first as this step's hook does. When it is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
 
 Stage the rename's result in the run folder, every value from what step 2 recorded: write each string as JSON (escape `"`, `\` and control characters), and `forge_left_in_place` with `/`. Then let the shared emitter write the result files. From `{project-root}`:
 
@@ -47,7 +41,7 @@ SKF_RESULT
 uv run {emitEnvelopeHelper} emit --workflow skf-rename-skill --run-dir "{run_dir}" --result-dir "{skills_output_folder}/{new_name}" < "{run_dir}/result-context.json"
 ```
 
-The emitter takes `versions_renamed` and one output per rewritten file from that record, checks the envelope against `shared/scripts/schemas/skf-rename-skill-result-envelope.v1.json`, adds the decisions and warnings the run recorded, and writes the result files in `{skills_output_folder}/{new_name}/` as `shared/references/output-contract-schema.md` describes. It prints the `SKF_RENAME_SKILL_RESULT_JSON:` line on stdout: bind `{result_line}` ← that line, and from its JSON `{result_path}` ← `result_path` (the per-run record, or null when it could not be written), `{headless_decisions}` ← `headless_decisions` and `{run_warnings}` ← `warnings` (empty when absent).
+The emitter takes `versions_renamed` and one output per rewritten file from that record, checks the envelope against the module root's `schemas/skf-rename-skill-result-envelope.v1.json`, adds the decisions and warnings the run recorded, and writes the result files in `{skills_output_folder}/{new_name}/` as `shared/references/output-contract-schema.md` describes. It prints the `SKF_RENAME_SKILL_RESULT_JSON:` line on stdout: bind `{result_line}` ← that line, and from its JSON `{result_path}` ← `result_path` (the per-run record, or null when it could not be written), `{headless_decisions}` ← `headless_decisions` and `{run_warnings}` ← `warnings` (empty when absent).
 
 When the emitter exits non-zero and its `message` names the payload, fix `{run_dir}/result-context.json` once and run it again. When its `message` names the record, `rename-rewrite.json`, which a retry cannot fix, or it still exits non-zero, or prints no line, the rename stays committed: show its stderr message as a warning, bind `{result_line}` and `{result_path}` to null and `{headless_decisions}` and `{run_warnings}` to empty lists, and go on. No result file was written, and §4 keeps the run folder.
 
@@ -80,7 +74,7 @@ When `{headless_mode}` is true, bind `{result_envelope_line}` ← `{result_line}
 When `{onCompleteCommand}` is not bound, bind it to the `workflow.on_complete` value this prints, or to the one in `{skill-root}/customize.toml` when the resolver cannot run:
 
 ```bash
-uv run {resolveCustomizationHelper} --skill {skill-root} --project-root {project-root} --key workflow.on_complete
+uv run {resolveCustomizationHelper} --skill "{skill-root}" --project-root "{project-root}" --key workflow.on_complete
 ```
 
 If `{onCompleteCommand}` is non-empty and `{result_path}` is not null, run it as a shell command from `{project-root}` with the per-run result file §1 wrote:
@@ -90,6 +84,8 @@ If `{onCompleteCommand}` is non-empty and `{result_path}` is not null, run it as
 ```
 
 Log success/failure but never fail the workflow on a hook error: the rename is already committed. The hook runs after the emitter wrote the per-run record (`result_path` not null) so an audit-log emit, registry re-index, or notifier sees the completed rename. When `{onCompleteCommand}` is empty (bundled default), skip the invocation entirely; when `{result_path}` is null, skip it with one line saying no result file was written for it to read.
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 ### 4. Release the Run Lock and the Run Folder
 

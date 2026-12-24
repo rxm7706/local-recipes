@@ -2,9 +2,11 @@
 CAP-191; operator ruling 2026-12-07 (bd), 'One real tree for everything').
 
 Since Story 164.9 every skill is a real folder under ``.agents/skills/``, and ``.claude/skills/`` and ``.devin/skills/``
-hold only relative links to it, each reading ``../../.agents/skills/<name>``. The upgrade duty's lay step and module
-provisioning write ``.agents/skills/<name>`` and nothing else, so before they write a name they call ``refuse_write``
-and after it ``link_harnesses``:
+hold only relative links to it, each reading ``../../.agents/skills/<name>``. Two steps of steward add a name to that
+tree and call ``refuse_write`` before and ``link_harnesses`` after: module and plugin provisioning, which has the
+Skills CLI write ``.agents/skills/<name>``, and Skill Forge's ``link`` step, for a skill it compiled there. The upgrade
+duty's apply calls neither: the Skills CLI writes what it installs, and the apply ends on the layout check (the step
+that laid folders from a conda package left with Story 173.1). The two functions:
 
 - ``refuse_write`` raises ``SkillWriteRefused``, with nothing written, when the write would go through a link (the real
   folder, ``.agents/skills/`` or ``.agents/`` is a link), when a harness folder holds a real entry of that name (a real

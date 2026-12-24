@@ -55,7 +55,7 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
    (review branch `steward/bmad-core-upgrade-<target>`, or `--branch NAME`). The apply writes the
    moved rows' ref into the module set, installs them through the Skills CLI the locked
    `bmad-method` package carries (stdin closed), writes each row's commit from the lock, runs
-   `scripts/bmad_setup.py` and the override check, lays Skill Forge from its conda package, and
+   `scripts/bmad_setup.py` and the override check, and
    runs the lock check; it refuses an apply whose installs change nothing beside the module set,
    and leaves the change uncommitted for review. `--apply --restore` restores from the lock and
    `--apply --update` moves by the Skills CLI's update form; neither takes `--target`.
@@ -160,8 +160,7 @@ upgrade bmad-core \
   --branch rehearsal/next
 ```
 
-Strip `node` from `PATH` (exercises the Skills CLI's Guild-bin fallback) and keep Skill Forge in the estate
-list (exercises its lay step). Read the pre-flight and the apply's steps; append findings to the steward
+Strip `node` from `PATH` (exercises the Skills CLI's Guild-bin fallback). Read the pre-flight and the apply's steps; append findings to the steward
 memlog; delete the worktree.
 
 **Verified pass (fixture rehearsal, 2026-09-10):** owner **steward** |
