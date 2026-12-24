@@ -12,16 +12,16 @@ The paths are short. `gate` is `src/shared/packages/pyforge-marshal/src/pyforge/
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| MARSHL-CAP-314, form 1, an inner fence indented eight | gate `:579` | N `:72`, 8 cases | base: 8 failed, `permitted=True`; this source: passed |
-| MARSHL-CAP-314, form 2, a fence line indented four | gate `:579` | N `:79`, 10 cases | base: 10 failed, `assert not True`; this source: passed |
-| MARSHL-CAP-314, form 3, a level-1 and an underlined heading after a failing verdict | gate `:579` | N `:87`, 6 cases | base: 6 failed, `assert not True`; this source: passed |
-| MARSHL-CAP-314, form 4, a review heading in an HTML comment | gate `:579` | N `:101`, 2 cases | base: 2 failed, `permitted=True`; this source: passed |
-| MARSHL-CAP-314, form 5, the markers `+ ` and `1. ` | gate `:554` | N `:110`, 7 cases | base: 5 failed, `assert False`, the cases `-` and `*` passed; this source: passed |
+| MARSHL-CAP-314, form 1, an inner fence indented eight | gate `:580` | N `:72`, 8 cases | base: 8 failed, `permitted=True`; this source: passed |
+| MARSHL-CAP-314, form 2, a fence line indented four | gate `:580` | N `:79`, 10 cases | base: 10 failed, `assert not True`; this source: passed |
+| MARSHL-CAP-314, form 3, a level-1 and an underlined heading after a failing verdict | gate `:580` | N `:87`, 6 cases | base: 6 failed, `assert not True`; this source: passed |
+| MARSHL-CAP-314, form 4, a review heading in an HTML comment | gate `:580` | N `:101`, 2 cases | base: 2 failed, `permitted=True`; this source: passed |
+| MARSHL-CAP-314, form 5, the markers `+ ` and `1. ` | gate `:555` | N `:110`, 7 cases | base: 5 failed, `assert False`, the cases `-` and `*` passed; this source: passed |
 | MARSHL-CAP-314, form 6, the heading `## The review_model key` | gate `:463` | N `:121`, 5 cases | base: 4 failed, `assert False`, the case `## The preview` passed; this source: passed |
-| MARSHL-REQ-267, a plan's `blocked_reason`: an indented key, a sentence without quotes, `null` | gate `:395`, `cli/dispatch.py:2757`, `:3763`, `:3772`, `cli/drain_plan.py:424`, `cli/status.py:1728`, `dispatch_supervisor/__main__.py:835`, `:943` | N `:567`, 8 cases; N `:608`, `:615`, `:641`, `:652`; L `:53`, `:73` | base: 8 failed, `'the fallback' == 'nested'`, `'waits on a ruling' == 'the fallback'`, `'the fallback' == 'null'` among them; the `plan` case of each caller failed; this source: passed |
-| the two shapes of the round that was not landed | gate `:579` | N `:157`, 4 cases, on the source of `776d491d` by `red-unlanded.sh` | `776d491d`: exit 1, 4 failed, `permitted=True`; base: 4 failed, refused with `failed_heading`; this source: passed |
-| a file at the parser's nesting limit is refused | gate `:598` | N `:463`, 16 cases: lists 9, 10, 11 and 40 deep, quotes 18, 19, 20 and 40 deep, with `review: medium` and with `none` | the mutants without the refusal and with the limit one higher: 12 failed each; this source: passed |
-| every tracked result file and plan gives the gate's verdict it gave before | gate `:687` | `store_count.py`, output below; `store_fix.py` in "The fix round" | exit 0, no difference in a result file or a plan; `store_fix.py`: exit 0, no difference as the files stand |
+| MARSHL-REQ-267, a plan's `blocked_reason`: an indented key, a sentence without quotes, `null` | gate `:395`, `cli/dispatch.py:2757`, `:3763`, `:3772`, `cli/drain_plan.py:424`, `cli/status.py:1728`, `dispatch_supervisor/__main__.py:835`, `:943` | N `:583`, 8 cases; N `:624`, `:631`, `:657`, `:668`; L `:53`, `:73` | base: 8 failed, `'the fallback' == 'nested'`, `'waits on a ruling' == 'the fallback'`, `'the fallback' == 'null'` among them; the `plan` case of each caller failed; this source: passed |
+| the two shapes of the round that was not landed | gate `:580` | N `:157`, 4 cases, on the source of `776d491d` by `red-unlanded.sh` | `776d491d`: exit 1, 4 failed, `permitted=True`; base: 4 failed, refused with `failed_heading`; this source: passed |
+| a file at the parser's nesting limit is refused | gate `:599` | N `:479`, 16 cases: lists 9, 10, 11 and 40 deep, quotes 18, 19, 20 and 40 deep, with `review: medium` and with `none` | the mutants without the refusal and with the limit one higher: 12 failed each; this source: passed |
+| every tracked result file and plan gives the gate's verdict it gave before | gate `:688` | `store_count.py`, output below; `store_fix.py` in "The fix round" | exit 0, no difference in a result file or a plan; `store_fix.py`: exit 0, no difference as the files stand |
 | `markdown-it-py` in the two manifests and in the lock | `src/shared/packages/pyforge-marshal/pixi.toml:45`, `src/shared/packages/pyforge-marshal/pyproject.toml:51`, `pixi.lock:77872`, `:77920`, `:77967`, `tests/packaging/test_dependency_completeness.py:90` | `.pixi/envs/pyforge-guild/bin/pixi lock`, pixi 0.85.0; `pixi install --frozen -e pyforge-marshal` | exit 0 and exit 0; of the 3233 package records 3 differ, marshal's own, each with the added line `markdown-it-py >=4.2,<5` |
 | the row DW-marshal-142-1-3 | `deferred-work-ledger.md:12098` | `python scripts/deferred_work_check.py` | exit 0 |
 | marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | NOT VERIFIED: not run, owed on the lead's go |
@@ -78,7 +78,7 @@ Red runs, each by `red.sh` in the scratch folder, which runs `python -m pytest -
 | `red-4-r.txt` | R | 1 | 28 failed, 241 passed |
 | `red-unlanded.txt`, on the source of `776d491d` | N `-k never_closes_lands_no_file` | 1 | 5 failed, 156 deselected |
 
-In N, 5 of the 244 (`:587`) fail for want of `is_result_file`, and the case `[quoted]` of `:567` for want of the argument `path`.
+In N, 5 of the 244 (`:603`) fail for want of `is_result_file`, and the case `[quoted]` of `:583` for want of the argument `path`.
 
 Green runs, each `~/.cache/pyforge-w46/when-quiet-ends.sh .pixi/envs/pyforge-marshal/bin/python -m pytest <files> -q -p no:cacheprovider`, on the source of `cd505b0c`, before the fix round:
 
@@ -99,7 +99,7 @@ Gates before the fix round:
 
 | Command | Exit |
 | --- | --- |
-| `mutate.py`, which puts one part of the change back in a copy of the source and runs N, L and R, first run: 30 mutants | 2 of 30 not caught; `:143` and `:295` of N have the cases for them now |
+| `mutate.py`, which puts one part of the change back in a copy of the source and runs N, L and R, first run: 30 mutants | 2 of 30 not caught; `:143` and `:302` of N have the cases for them now |
 | `mutate.py`, second run | 32 of 32 caught, each with exit 1 of the tests |
 | `ruff check` and `ruff format --check` in `src/shared/packages/pyforge-marshal` | 0, 0 |
 | `mypy src` in `src/shared/packages/pyforge-marshal` | 0, `no issues found in 212 source files` |
@@ -115,13 +115,13 @@ The findings are those of `/home/rxm7706/.cache/pyforge-w46/review-142-5/report.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| MARSHL-CAP-314, a verdict below the last review section | gate `:639`, `:728`, `:774` | N `:179`, 108 cases; `:87`, 6 cases; `:205`; R `:707`, 9 cases | before: 108, 6, 1 and 9 failed, `assert not True` in the 108; now: passed |
-| MARSHL-CAP-314, one between two review sections, and one in a file with no review section or no `review` key | gate `:579`, `:728` | N `:187`; `:195`, 3 cases | before and now: passed; the mutants "a stray verdict with no review section" and "a stray verdict with no review key": exit 1, each with a failure of `:195` |
-| C1, HTML in a review heading | gate `:549` | N `:143`, `## Re-review<br>round 2` and `## Re-review<sup>2</sup>` | before: 2 failed; now: passed |
-| C2, the messages | gate `:476`, `:646`, `:752` | N `:392`, 11 cases; `:414`, 4 cases; `:315`, 3 cases; `:237`, 1 case; R `:609`, case `[J]` | before: 11, 4, 3, 1 and 1 failed; now: passed |
-| C2 and C3, the message of a text nested too deep | gate `:480`, `:646` | N `:463`, 12 of 16 cases | before: 12 failed; now: passed |
-| C3, `RecursionError` in the gate and in the drain | gate `:596` | N `:479`, 4 cases; `:486`, a drain of two stations | before: 5 failed, `RecursionError: maximum recursion depth exceeded`; now: passed, `MRS-DISP-074` for the first station and the second dispatched |
-| C4, `RecursionError` of YAML | gate `:159` | N `:542`, case `[nested-too-deep]` | the mutant "yaml recursion as before": 1 failed; now: passed |
+| MARSHL-CAP-314, a verdict below the last review section | gate `:640`, `:729`, `:775` | N `:179`, 108 cases; `:87`, 6 cases; `:212`; R `:706`, 9 cases | before: 108, 6, 1 and 9 failed, `assert not True` in the 108; now: passed |
+| MARSHL-CAP-314, one between two review sections, and one in a file with no review section or no `review` key | gate `:580`, `:729` | N `:194`; `:202`, 3 cases | before and now: passed; the mutants "a stray verdict with no review section" and "a stray verdict with no review key": exit 1, each with a failure of `:195` |
+| C1, HTML in a review heading | gate `:550` | N `:143`, `## Re-review<br>round 2` and `## Re-review<sup>2</sup>` | before: 2 failed; now: passed |
+| C2, the messages | gate `:477`, `:647`, `:753` | N `:408`, 11 cases; `:430`, 4 cases; `:331`, 3 cases; `:244`, 1 case; R `:608`, case `[J]` | before: 11, 4, 3, 1 and 1 failed; now: passed |
+| C2 and C3, the message of a text nested too deep | gate `:481`, `:647` | N `:479`, 12 of 16 cases | before: 12 failed; now: passed |
+| C3, `RecursionError` in the gate and in the drain | gate `:597` | N `:495`, 4 cases; `:502`, a drain of two stations | before: 5 failed, `RecursionError: maximum recursion depth exceeded`; now: passed, `MRS-DISP-074` for the first station and the second dispatched |
+| C4, `RecursionError` of YAML | gate `:159` | N `:558`, case `[nested-too-deep]` | the mutant "yaml recursion as before": 1 failed; now: passed |
 
 `store_fix.py`, exit 0: each tracked markdown file with a `status`, judged by the gate of `dfe32077` and by this one, as it stands and with `review: medium` or `review: none` put in where it has no `review` key, at its own status and as `built`.
 
@@ -159,22 +159,23 @@ The file is `story-a-landing-reuses-its-verified-verdict-when-only-plan.md`. Bel
 
 ## Follow-ups
 
-- A code fence that never closes, below the review section, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563 leaves out every line of a fence, and markdown runs an unclosed fence to the end of the file. So a file with a passing review, then `## Follow-ups` with an unclosed fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way. Inside the last review section such a file is refused. Severity: low
+- A code fence with no closing line, below the review section and in no list item or quote, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:565 leaves out every line of a fence, and markdown runs such a fence to the end of the file. So a file with a passing review, then `## Follow-ups` with that fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way; where the closing line is indented four blanks, the base reads the fence as closed and refuses, and the gate now lands the file. Inside the last review section such a file is refused. Severity: low
 
 ## Review
 
-Two rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
+Three rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
 
-- Round 1, on `dfe32077`, ended with FAIL (code): a failed round below a new heading could land, four further faults and six wordings. The second part of this file answers them.
-- Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in the commit after `dc0b3c0e`, which the reviewer has not read yet.
+- Round 1, on `dfe32077`, ended with FAIL (wording): no blocker or major fault in the code or the tests. A failed round below a new heading could land by the lead's design; four minor code faults and six wordings. The second part of this file answers them.
+- Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in `10f91c5d`, and merged that commit before the reviewer had read it.
+- Round 3 read `10f91c5d` and ended with FAIL (wording): the change of the gate is sound and no refused file lands now; one step of a message did not end the refusal, and six statements of this file, the ledger, the build fact and a test were false. The lead corrected each of them as the report gives it. The reviewer has not read these corrections.
 
 | Finding of round 2 | What the lead did |
 | --- | --- |
-| 1, a heading of level 3 to 6 that reads as a verdict | refused as one of level 1 or 2 is: `core/dispatch_harness_done.py:566`. Over the 3,771 files of the store with a status, as they stand and with a `review` key of `medium` or `none` put in, no answer changes |
-| 2, the step of the stray line's message | it says to take the line away, or to write its verdict at the end of the last review section |
+| 1, a heading of level 3 to 6 that reads as a verdict | refused as one of level 1 or 2 is: `core/dispatch_harness_done.py:567`. Over the 3,771 files of the store with a status, as they stand and with a `review` key of `medium` or `none` put in, no answer changes |
+| 2, the step of the stray line's message | it says to take the line below the last review section away, the one step that ends the refusal |
 | 3, an unclosed fence below the section | the item under `## Follow-ups` |
 | 4, the comment on `MRS-DISP-074` | it names the text nested too deep |
 
 The build fact in `_bmad/custom/bmad-agent-dev.toml` says the rule on lines below the last review section since the same commit.
 
-- Verdict: PASS
+- Verdict: FAIL

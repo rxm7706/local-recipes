@@ -776,7 +776,7 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
             detail += (
                 f", and the line {verdict.stray_verdict!r} stands below the last review section, in no review section"
             )
-            steps.append("take that line away, or write its verdict at the end of the last review section")
+            steps.append("take the line below the last review section away")
         if steps:
             land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (

@@ -322,7 +322,7 @@ def test_an_exact_line_markdown_reads_as_something_else_refuses(block: str) -> N
     ],
 )
 def test_a_heading_that_looks_like_a_verdict_refuses(heading: str) -> None:
-    """Read as a heading, a failing one would end the section at the passing line above it."""
+    """Read as a heading, a failing one of level 1 or 2 would end the section at the passing line above it."""
     for parts in ([_PASS, heading], [heading, _PASS], [_PASS, heading, "## Notes"]):
         _assert_malformed(_rounds(_section(*parts)), heading)
 
