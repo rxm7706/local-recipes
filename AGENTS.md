@@ -63,8 +63,8 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 3. **Surgical changes, healed tissue**: touch only what the task needs; fix a broken window in what you touch now.
 4. **Goal-driven execution**: loop until the goals verify locally. A new test fails with its fix reverted, shown red first; a row closes only on file:line evidence read in this session, and your own earlier claim is not evidence.
 5. **Dream to code, always**: Dream seed, Spec, Story, then code; a standalone `recipes/` change is the one carve-out.
-6. **State over action**: a harness run reports by moving its plan's `status`, `draft → ready-for-dev → in-progress → in-review → built → done`; a build ends at `built` and marshal marks `done`.
-7. **Harness-owned ledgers are read-only**: inside a run, change the plan, never what the harness writes.
+6. **State over action**: a harness run reports by moving the Story's `status` (in its plan where it has one, else in its result file), `draft → ready-for-dev → in-progress → in-review → built → done`; a build ends at `built` and marshal marks `done`.
+7. **Harness-owned ledgers are read-only**: inside a run, change the Story's plan where it has one, else its result file, never what the harness writes.
 8. **Implementation and review stay separate**: they never run as one persona in one session; a failed review sends the story back.
 
 ## Team memory — read at session start, every harness

@@ -3160,3 +3160,74 @@ _PLANS_STATUS = "says a status is its plan's and does not name the result file"
 )
 def test_status_and_spin_guard_names_each_break(text: str, expected: list[str]) -> None:
     assert status_and_spin_breaks("f", _numbered(text)) == expected
+
+
+# Guidelines 6 and 7 say which file a harness run writes. Operator ruling 2026-12-24, 'Reword it too (Recommended)':
+# guideline 6 says the status moves in the Story's plan or result file, in the words item 2 of the Dream-first workflow
+# uses, and guideline 7 follows where it says "change the plan". So each of the two, on `AGENTS.md` and in its longer
+# form, names the result file.
+STATUS_GUIDELINES = ("6", "7")
+
+
+def guideline_status_breaks(rel: str, text: str) -> list[str]:
+    """Each of guidelines 6 and 7 that is missing, or that does not name the result file."""
+    section = _section_named(text, "Behavioural guidelines")
+    items = {block.split(".", 1)[0]: block for _, block in _blocks(_numbered(section or ""))}
+    problems: list[str] = []
+    for number in STATUS_GUIDELINES:
+        if number not in items:
+            problems.append(f"{rel}: § Behavioural guidelines has no item {number}")
+        elif not _NAMES_RESULT_FILE.search(items[number]):
+            problems.append(f"{rel}: guideline {number} does not name the result file")
+    return problems
+
+
+def test_guidelines_six_and_seven_name_the_result_file() -> None:
+    surfaces = {"AGENTS.md": _agents_md(), ON_TRIGGER_PAGE: _repo_root() / ON_TRIGGER_PAGE}
+    problems = [
+        problem
+        for rel, path in surfaces.items()
+        for problem in guideline_status_breaks(rel, path.read_text(encoding="utf-8"))
+    ]
+    assert problems == [], "\n".join(problems)
+
+
+_SIX_PLAN_ONLY = "6. **State over action**: a harness run reports by moving its plan's `status`."
+_SIX_BOTH = (
+    "6. **State over action**: a harness run reports by moving the Story's `status`, in its plan where it has one, "
+    "else in its result file."
+)
+_SEVEN_PLAN_ONLY = "7. **Harness-owned ledgers are read-only**: inside a run, change the plan, never what it writes."
+_SEVEN_BOTH = (
+    "7. **Harness-owned ledgers are read-only**: inside a run, change the Story's plan where it has one, else its "
+    "result file, never what it writes."
+)
+_SIX_PLAN_ONLY_WRAPPED = (
+    "6. **State over action** — when a harness drives, report progress by moving the plan's\n"
+    "   frontmatter `status`; not by narrating in chat."
+)
+_SEVEN_PLAN_ONLY_WRAPPED = (
+    "7. **Harness-owned ledgers are read-only** — never write what it writes (a plan's `done`); change the plan\n"
+    "   and let the harness reconcile."
+)
+
+
+def _guideline_no_result(number: str) -> str:
+    return f"f: guideline {number} does not name the result file"
+
+
+@pytest.mark.parametrize(
+    ("items", "expected"),
+    [
+        ((_SIX_BOTH, _SEVEN_BOTH), []),
+        ((_SIX_PLAN_ONLY, _SEVEN_BOTH), [_guideline_no_result("6")]),
+        ((_SIX_BOTH, _SEVEN_PLAN_ONLY), [_guideline_no_result("7")]),
+        ((_SIX_PLAN_ONLY_WRAPPED, _SEVEN_BOTH), [_guideline_no_result("6")]),
+        ((_SIX_BOTH, _SEVEN_PLAN_ONLY_WRAPPED), [_guideline_no_result("7")]),
+        ((_SIX_BOTH,), ["f: § Behavioural guidelines has no item 7"]),
+    ],
+    ids=["both-named", "six-plan-only", "seven-plan-only", "six-wrapped", "seven-wrapped", "item-dropped"],
+)
+def test_result_file_guideline_guard_names_each_break(items: tuple[str, ...], expected: list[str]) -> None:
+    text = "## Behavioural guidelines (every harness)\n\n" + "\n".join(items) + "\n\n## Next\n\nThe result file.\n"
+    assert guideline_status_breaks("f", text) == expected

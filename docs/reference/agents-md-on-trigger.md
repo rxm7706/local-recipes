@@ -234,15 +234,16 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    of the ticket tree, precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
    not exempt; a standalone `recipes/` change is the one carve-out (§ *Dream-first workflow* item 5).
 6. **State over action** — when a harness drives (`marshal factory dispatch`, `bmad-loop`,
-   `bmad-agent-dev`, or `marshal factory spin`, which is parked), report progress by moving the plan's
-   frontmatter `status` through `draft → ready-for-dev → in-progress → in-review → built`, where a
-   build stops, and marshal marks `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its
-   blocking condition; not by narrating in chat. That is the ladder of marshal's one status table,
+   `bmad-agent-dev`, or `marshal factory spin`, which is parked), report progress by moving the Story's
+   frontmatter `status`, in its plan where it has one, else in its result file, through
+   `draft → ready-for-dev → in-progress → in-review → built`, where a build stops, and marshal marks
+   `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by narrating
+   in chat. That is the ladder of marshal's one status table,
    `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py`.
 7. **Harness-owned ledgers are read-only** — inside a harness run, never write what it writes (the
-   run's own state under Tier 3, and a plan's `done`); change the plan and let the harness
-   reconcile. Outside a run, a ticket's mark goes through the ticket tree's own script (§ Policy
-   detail).
+   run's own state under Tier 3, and a plan's `done`); change the Story's plan where it has one, else
+   its result file, and let the harness reconcile. Outside a run, a ticket's mark goes through the
+   ticket tree's own script (§ Policy detail).
 8. **Implementation and review stay separate** — implementation and adversarial review never run as
    one persona in one session: the reviewer reads the diff against the Spec, not the implementer's
    summary, and a failed review sends the story back with its failures recorded in the plan.
