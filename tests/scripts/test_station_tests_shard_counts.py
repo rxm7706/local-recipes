@@ -45,9 +45,10 @@ def _shard_section() -> str:
 
 
 def _start_outputs() -> list[str]:
-    """Every ``changes`` output that starts a job (the group lists excluded)."""
+    """Every ``changes`` output that starts a station test job (the group lists excluded, and ``guild_image``, which
+    gates the image job: doctor Story 89.1)."""
     outputs = _workflow()["jobs"]["changes"]["outputs"]
-    return sorted(name for name in outputs if not name.endswith("_groups"))
+    return sorted(name for name in outputs if not name.endswith("_groups") and name != "guild_image")
 
 
 def _sharded_jobs() -> dict[str, str]:
@@ -138,6 +139,14 @@ def test_the_budget_is_inclusive(tmp_path: Path) -> None:
     crowded = run_section(over, tmp_path)
     assert crowded["marshal"] == [1, 2, 3]
     assert _jobs_started(over, crowded) <= BUDGET
+
+
+def test_the_image_output_is_not_counted_as_a_station_job(tmp_path: Path) -> None:
+    """Doctor Story 89.1: ``guild_image`` is written before the shard table and must not tip a run into crowded."""
+    sharded = set(_sharded_jobs())
+    single = [name for name in _start_outputs() if name not in sharded]
+    fits = {name: name in sharded or name in single[:2] for name in _start_outputs()}
+    assert run_section({**fits, "guild_image": True}, tmp_path) == run_section(fits, tmp_path)
 
 
 def test_the_kedro_catalog_check_runs_once_on_a_live_shard_both_modes_start(tmp_path: Path) -> None:

@@ -746,6 +746,14 @@ jobs:
             TESTING_KIT_LIVE_CHANGED=true
           fi
           echo "testing_kit_live=$TESTING_KIT_LIVE_CHANGED" >> "$GITHUB_OUTPUT"
+          # Doctor Story 89.1: '**/*.py' starts this workflow for the roster-copy scan in doctor's live-tree half.
+          # The root image holds the checkout less what .dockerignore drops (Containerfile: `COPY . /pyforge`), so a
+          # push that changes nothing but Python files under tests/ folders (`**/tests/`) builds no image.
+          GUILD_IMAGE_CHANGED=false
+          if ! git diff --quiet "$BASE"...HEAD -- . ':(exclude,glob)**/tests/**/*.py' 2>/dev/null; then
+            GUILD_IMAGE_CHANGED=true
+          fi
+          echo "guild_image=$GUILD_IMAGE_CHANGED" >> "$GITHUB_OUTPUT"
           # Story 117.41 (STEWRD-CAP-175): every sharded suite's shard count, normal and crowded, in this
           # one table. The account runs at most 40 jobs at once, and a pull request that runs every station starts about
           # 11 in the other workflows (Platform CI 4, Detectors 3 and four single jobs; PR #2446, 2026-11-28), so a run
@@ -763,7 +771,8 @@ jobs:
           )
           planned=0
           while IFS='=' read -r name value; do
-            if [ "$value" = true ]; then
+            # guild_image gates the image job (doctor Story 89.1); it starts no station test job.
+            if [ "$value" = true ] && [ "$name" != guild_image ]; then
               planned=$(( planned + ${shards_normal[$name]:-1} ))
             fi
           done < "$GITHUB_OUTPUT"
@@ -781,15 +790,6 @@ jobs:
             fi
             echo "${suite}_groups=[$(seq -s, 1 "$count")]" >> "$GITHUB_OUTPUT"
           done
-          # Doctor Story 89.1: '**/*.py' starts this workflow for the roster-copy scan in doctor's live-tree half.
-          # The root image holds the checkout less what .dockerignore drops (Containerfile: `COPY . /pyforge`), so a
-          # push that changes nothing but Python files under tests/ folders (`**/tests/`) builds no image. Written
-          # after the shard section: this output starts no station job.
-          GUILD_IMAGE_CHANGED=false
-          if ! git diff --quiet "$BASE"...HEAD -- . ':(exclude,glob)**/tests/**/*.py' 2>/dev/null; then
-            GUILD_IMAGE_CHANGED=true
-          fi
-          echo "guild_image=$GUILD_IMAGE_CHANGED" >> "$GITHUB_OUTPUT"
 
   # Story 52.2 (CORE-CAP-8): until this job, NO workflow invoked
   # the `pyforge-core-test` pixi task -- `pyforge-core/**` appeared above only
