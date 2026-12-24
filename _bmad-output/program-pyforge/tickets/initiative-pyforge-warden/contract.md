@@ -279,7 +279,7 @@ The test derives this table from `hooks.PR_GATE_HOOK_SPECS` and reads each row's
 
 | Hook spec | Owner | What plugins do there | CAP |
 |---|---|---|---|
-| `pyforge.warden.pr_gate.scan` | `warden` | Every scanner plugin, default and optional, attaches here (`around`). | WARDEN-CAP-27 |
+| `pyforge.warden.pr_gate.scan` | `warden` | Every scanner plugin, default and optional, attaches here (`around`). The scan calls it again at `after`, once the verdict is published; `tea-test-review` starts its runner there. | WARDEN-CAP-27 |
 | `pyforge.warden.pr_gate.aggregate` | `warden` | Scanner plugins may attach to fold their output before the verdict. | WARDEN-CAP-27 |
 | `pyforge.warden.pr_gate.verdict` | `warden` | Owner-matched: only warden's `WardenVerdictOwner` publishes; a second publisher is refused. | WARDEN-CAP-27 |
 
@@ -320,7 +320,7 @@ row's entry points (`none` when there is none) and plugin class.
 | `ghas` | `warden-ghas` | `GhasScanPlugin` | Stub: no vendor SDK; the SAST slot `opengrep` sits beside it. | WARDEN-CAP-27 |
 | `profile-local` | `warden-profile-local` | `ProfileLocalScanPlugin` | Stub. | WARDEN-CAP-27 |
 | `opengrep` | none | `OpengrepScanPlugin` | Runs the `opengrep` engine (section 10.1) with the bundled `sast-rules/`; selectable only while the flag `pyforge.warden.sast_opengrep` is on (section 4). | WARDEN-CAP-25 |
-| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's skill `bmad-tea-test-review` through the runner `WARDEN_TEA_REVIEW_RUNNER` names (section 10.1), and starts nothing when it names none; refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
+| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's skill `bmad-tea-test-review` through the runner `WARDEN_TEA_REVIEW_RUNNER` names (section 10.1), after the verdict is composed, and starts nothing when it names none; refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
 
 ## 9. The report's open slots
 
@@ -358,7 +358,7 @@ tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (
 | `osv-scanner` | `>=2.4.0,<2.5` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range; reads the offline database (section 5). | WARDEN-CAP-4, WARDEN-CAP-11 |
 | `pixi` | `>=0.85.0,<0.86` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
 | `opengrep` | `>=1.30.2,<1.31` | The estate `SelfExplainML` channel, linux-64 only, a run-dependency of the package's `pixi.toml` at the same range. | WARDEN-CAP-25 |
-| `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --base refs/remotes/origin/main --json <file>`, in the scanned project's root, under a 1800 s budget. Warden ships no runner and does not look for one. It trusts the JSON object in `<file>` on exit 0 or 1, and on no other code; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
+| `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`, in an empty folder and without the two settings that enabled it, under a 1800 s budget. Warden ships no runner and does not look for one. It reads the JSON object in `<file>` on exit 0 or 1, and on no other code, and bounds and cleans what it reads; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
 
 ### 10.2 Bundled data
 

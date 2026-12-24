@@ -389,7 +389,9 @@ def _advisory_slots() -> Slots:
     records: list[Mapping[str, object]] = [notes[0].to_dict()]
     for runner in (_scored_tea_run, _skipped_tea_run):
         context: dict[str, Any] = {"enabled_optional": (tea_advisory.TEA_SCANNER_ID,), "target": Path("t")}
-        tea_advisory.TeaAdvisoryScanPlugin(runner=runner).call("around", context)
+        plugin = tea_advisory.TeaAdvisoryScanPlugin(runner=runner)
+        for point in ("around", "after"):
+            plugin.call(point, context)
         records.extend(context["advisory_notes"])
     return {_advisory_label(note): (frozenset(note), frozenset()) for note in records}
 
@@ -811,7 +813,10 @@ def test_tea_row_names_its_runner_setting_and_arguments(contract_text: str) -> N
     """The row states what warden adds to the operator's command, and the setting that names the command."""
     row = " | ".join(_keyed_rows(contract_text, H_ENGINES)[tea_advisory.TEA_SCANNER_ID])
     assert engines.WARDEN_TEA_REVIEW_RUNNER_ENV in _tokens(row)
-    arguments = f"--skill {engines.TEA_TEST_REVIEW_SKILL} --base {engines._TEA_DEFAULT_BASE_REF} --json <file>"
+    arguments = (
+        f"--skill {engines.TEA_TEST_REVIEW_SKILL} --project-root <dir> "
+        f"--base {engines._TEA_DEFAULT_BASE_REF} --json <file>"
+    )
     assert arguments in _tokens(row)
     assert f"{engines.TEA_TEST_REVIEW_TIMEOUT_SECONDS:.0f} s" in row
 

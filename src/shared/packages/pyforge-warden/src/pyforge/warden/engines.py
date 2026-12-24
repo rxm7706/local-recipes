@@ -88,6 +88,7 @@ import dataclasses
 import os
 import re
 import shlex
+import stat
 import subprocess
 import tempfile
 import tomllib
@@ -310,6 +311,11 @@ _TEA_DEFAULT_BASE_REF = "refs/remotes/origin/main"
 # Story 40.1: the skill warden asks for, and the setting that names the command to run it.
 TEA_TEST_REVIEW_SKILL = "bmad-tea-test-review"
 WARDEN_TEA_REVIEW_RUNNER_ENV = "WARDEN_TEA_REVIEW_RUNNER"
+# The two settings that make a scan start the runner. The runner does not inherit them: with them, a ``warden scan``
+# inside its session would start it again.
+_TEA_ENABLING_SETTINGS = ("WARDEN_OPTIONAL_SCANNERS", WARDEN_TEA_REVIEW_RUNNER_ENV)
+# The most a runner's JSON may hold. A verdict is a score, a word or two and four counts.
+TEA_TEST_REVIEW_MAX_OUTPUT_BYTES = 1_048_576
 
 # Story 15.1: opengrep SAST advisory spawn budget (local rules only).
 OPENGREP_TIMEOUT_SECONDS = 300.0
@@ -359,6 +365,24 @@ def registered_engines() -> tuple[Engine, ...]:
     return tuple(factory() for factory in _ENGINE_FACTORIES)
 
 
+def _read_engine_output(path: str, max_bytes: int | None) -> bytes:
+    """The machine output an engine left at ``path``.
+
+    ``max_bytes`` (Story 40.1) is for a command whose output the scanned project can steer: a file that is not a
+    regular one, or that holds more, is refused with a ``ValueError`` that says so. The engine's timeout does not
+    cover this read, and reading a pipe or a device might not end."""
+    if max_bytes is None:
+        return Path(path).read_bytes()
+    nonblocking = getattr(os, "O_NONBLOCK", 0)  # opening a pipe nobody writes to must not wait
+    with open(path, "rb", opener=lambda name, flags: os.open(name, flags | nonblocking)) as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise ValueError("left something that is not a regular file as its output")
+        output = handle.read(max_bytes + 1)
+    if len(output) > max_bytes:
+        raise ValueError(f"wrote more than {max_bytes} bytes of output")
+    return output
+
+
 def _engine_env(
     build_argv: Callable[[str], list[str]],
     *,
@@ -367,6 +391,8 @@ def _engine_env(
     timeout: float = DEPTRY_TIMEOUT_SECONDS,
     extra_env: dict[str, str] | None = None,
     scrub_credentials: bool = False,
+    drop_env: Sequence[str] = (),
+    max_output_bytes: int | None = None,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
     """Run one engine subprocess under a normalized environment.
 
@@ -377,14 +403,16 @@ def _engine_env(
     ``NO_COLOR=1`` merged with an optional ``extra_env`` (Story 1.5: e.g.
     ``OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY``) over a COPY of the parent
     environment -- with ``scrub_credentials``, the copy
-    ``scrubbed_environment`` returns (EGM S56) --, ``stdin=DEVNULL``, and its own stdout/stderr routed to
+    ``scrubbed_environment`` returns (EGM S56), and without the names in
+    ``drop_env`` (Story 40.1) --, ``stdin=DEVNULL``, and its own stdout/stderr routed to
     ``DEVNULL`` — an engine's human chatter never reaches our contract
     streams, and only the output file is read.
 
     Returns ``(decoded-machine-output-text, None, exit_code)`` on success, or
     ``(None, ErrorRecord, exit_code)`` on a typed failure:
     ``FileNotFoundError`` → ``engine-unavailable``; ``TimeoutExpired`` →
-    ``engine-timeout``; an undecodable (non-utf-8) machine-output file →
+    ``engine-timeout``; an undecodable (non-utf-8) machine-output file, or
+    one ``_read_engine_output`` refuses under ``max_output_bytes`` →
     ``engine-output-unparseable``; any other OS failure spawning the child →
     ``engine-execution-failed``. ``exit_code`` is ``None`` on every
     EARLY-RETURN path (mkstemp failure, spawn ``FileNotFoundError``/
@@ -412,6 +440,8 @@ def _engine_env(
         #                    try so the finally's unlink runs even if close
         #                    raises (Gemini PR #54: no temp-file leak).
         env = scrubbed_environment(os.environ) if scrub_credentials else dict(os.environ)
+        for dropped in drop_env:
+            env.pop(dropped, None)
         env["NO_COLOR"] = "1"
         if extra_env:
             env.update(extra_env)
@@ -478,7 +508,7 @@ def _engine_env(
         try:
             # utf-8-sig tolerates a leading BOM some tools prepend, then
             # decodes as utf-8; genuinely non-utf-8 bytes still raise below.
-            text = Path(output_path).read_bytes().decode("utf-8-sig")
+            text = _read_engine_output(output_path, max_output_bytes).decode("utf-8-sig")
         except UnicodeDecodeError:
             return (
                 None,
@@ -486,6 +516,16 @@ def _engine_env(
                     kind=ErrorKind.ENGINE_OUTPUT_UNPARSEABLE,
                     owner=owner,
                     message=f"engine {owner!r} produced non-utf-8 output",
+                ),
+                completed.returncode,
+            )
+        except ValueError as exc:
+            return (
+                None,
+                ErrorRecord(
+                    kind=ErrorKind.ENGINE_OUTPUT_UNPARSEABLE,
+                    owner=owner,
+                    message=f"engine {owner!r} {exc}",
                 ),
                 completed.returncode,
             )
@@ -574,8 +614,9 @@ def tea_review_runner(environ: Mapping[str, str] | None = None) -> tuple[tuple[s
 
     The variable is the only place warden reads a runner from: there is no default, and no configuration key or file
     of the scanned project is asked. It is split into words as a POSIX shell splits them and never handed to a shell.
-    Its first word must be an absolute path: a bare word would be looked up on PATH and a relative path in the
-    scanned project, and warden would then run what it found there, not what the operator named."""
+    Its first word must be an absolute path: a bare word would be looked up on PATH, and warden would then run what it
+    found there, not what the operator named. The later words are not checked: a command that looks one of them up in
+    its working folder, as ``python -m <name>`` does, finds the empty folder ``run_tea_test_review_engine`` makes."""
     env = os.environ if environ is None else environ
     try:
         words = tuple(shlex.split(env.get(WARDEN_TEA_REVIEW_RUNNER_ENV, "")))
@@ -594,28 +635,37 @@ def tea_review_runner(environ: Mapping[str, str] | None = None) -> tuple[tuple[s
 def run_tea_test_review_engine(
     *,
     runner: Sequence[str],
-    cwd: Path,
+    project_root: Path,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
     """Run the operator's TEA runner through ``_engine_env`` (the sole subprocess seam; Story 11.3, Story 40.1).
 
-    ``runner`` is the operator's words, from ``tea_review_runner``. Warden appends the skill to run, the base ref to
-    diff from and ``--json`` with ``_engine_env``'s machine-output tempfile. Returns the decoded ``--json`` text, a
-    typed ``ErrorRecord`` (or ``None``), and the child's exit code, the same triple as ``_engine_env`` itself. The
-    runner's whole contract is in ``tea_advisory``'s module docstring."""
-    return _engine_env(
-        lambda json_output_path: [
-            *runner,
-            "--skill",
-            TEA_TEST_REVIEW_SKILL,
-            "--base",
-            _TEA_DEFAULT_BASE_REF,
-            "--json",
-            json_output_path,
-        ],
-        owner="tea-test-review",
-        cwd=cwd,
-        timeout=TEA_TEST_REVIEW_TIMEOUT_SECONDS,
-    )
+    ``runner`` is the operator's words, from ``tea_review_runner``. Warden appends the skill to run, the scanned
+    project's root, the base ref to diff from and ``--json`` with ``_engine_env``'s machine-output tempfile. The
+    runner starts in an empty folder made for the run and deleted after it, not in the project, so that a module or
+    script it names is not loaded from the project. Returns the decoded ``--json`` text, a typed ``ErrorRecord`` (or
+    ``None``), and the child's exit code, the same triple as ``_engine_env`` itself. The runner's whole contract is in
+    ``tea_advisory``'s module docstring."""
+    root = str(project_root.resolve())
+    # A runner may leave files warden cannot delete; that must not cost the verdict it returned.
+    with tempfile.TemporaryDirectory(prefix="pdos-tea-", ignore_cleanup_errors=True) as folder:
+        return _engine_env(
+            lambda json_output_path: [
+                *runner,
+                "--skill",
+                TEA_TEST_REVIEW_SKILL,
+                "--project-root",
+                root,
+                "--base",
+                _TEA_DEFAULT_BASE_REF,
+                "--json",
+                json_output_path,
+            ],
+            owner="tea-test-review",
+            cwd=Path(folder),
+            timeout=TEA_TEST_REVIEW_TIMEOUT_SECONDS,
+            drop_env=_TEA_ENABLING_SETTINGS,
+            max_output_bytes=TEA_TEST_REVIEW_MAX_OUTPUT_BYTES,
+        )
 
 
 def build_opengrep_scan_argv(

@@ -21,6 +21,8 @@ import json
 import shlex
 import subprocess
 import sys
+from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -47,16 +49,16 @@ def _write_tea_roster(target: Path) -> None:
     (config_dir / "config.toml").write_text('[modules.tea]\nversion = "1.0"\n', encoding="utf-8")
 
 
-# --- run_tea_test_review: AD-9 roster lacks tea (fail-CLOSED, AD-10) -------
+# --- require_tea_roster: AD-9 roster lacks tea (fail-CLOSED, AD-10) -------
 
 
 def test_roster_missing_raises_when_scanner_would_run(tmp_path):
     """The chosen resolution for DW-FU-11-2: a target with no AD-9 roster
     at all (never provisioned via ``steward provision --module tea``)
     raises ``TeaRosterMissingError`` -- a hard refusal, never a silent
-    ``ran=False`` pass -- before the runner setting is read."""
+    ``ran=False`` pass."""
     try:
-        run_tea_test_review(tmp_path)
+        tea_advisory.require_tea_roster(tmp_path)
     except TeaRosterMissingError as exc:
         assert "modules.tea" in str(exc)
         assert "steward provision --module tea" in str(exc)
@@ -74,22 +76,32 @@ def test_roster_present_but_empty_modules_table_still_refuses(tmp_path):
     (config_dir / "config.toml").write_text('[modules.skf]\nversion = "1.0"\n', encoding="utf-8")
 
     try:
-        run_tea_test_review(tmp_path)
+        tea_advisory.require_tea_roster(tmp_path)
     except TeaRosterMissingError:
         pass
     else:
         raise AssertionError("expected TeaRosterMissingError, none raised")
 
 
-def test_roster_missing_never_calls_runner(tmp_path):
-    """The roster check happens BEFORE any runner would be consulted: the
-    default (``runner=None``) path raises before it reads the runner setting."""
-    try:
-        run_tea_test_review(tmp_path, runner=None)
-    except TeaRosterMissingError:
-        pass
-    else:
-        raise AssertionError("expected TeaRosterMissingError, none raised")
+def test_a_missing_roster_starts_no_named_runner(monkeypatch, capsys, tmp_path):
+    """The roster is read with the rest of the project, before the verdict; a refusal there leaves nothing to run
+    once the verdict is composed."""
+    target = tmp_path / "project"
+    target.mkdir()
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+
+    rc, report = _scan(monkeypatch, capsys, target)
+
+    assert rc == 2
+    assert [error["owner"] for error in report["errors"]] == ["tea-test-review"]
+    assert report["advisory"] is None
+    assert not (tmp_path / "runner" / "ran.json").exists()
+
+
+def _drive(plugin: TeaAdvisoryScanPlugin, context: dict[str, Any]) -> None:
+    """Both points a scan calls the plugin at: with the other scanners, then once the verdict is composed."""
+    plugin.call("around", context)
+    plugin.call("after", context)
 
 
 # --- run_tea_test_review: the engine seam reports a typed error (fail-open) ---
@@ -329,7 +341,7 @@ def test_disabled_plugin_contributes_nothing_and_never_calls_runner(tmp_path):
         "target": tmp_path,
     }
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert context["advisory_notes"] == []
     assert context["plugin_findings"] == []
@@ -353,7 +365,7 @@ def test_enabled_plugin_with_low_score_runner_adds_advisory_note_only(tmp_path):
         "target": tmp_path,
     }
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert context["plugin_findings"] == []
     assert len(context["advisory_notes"]) == 1
@@ -382,7 +394,7 @@ def test_enabled_plugin_runner_error_never_propagates_and_adds_a_skip_record_onl
         "target": tmp_path,
     }
 
-    plugin.call("around", context)  # must not raise
+    _drive(plugin, context)  # must not raise
 
     assert context["plugin_findings"] == []
     assert len(context["advisory_notes"]) == 1
@@ -422,7 +434,7 @@ def test_enabled_plugin_exit_2_adds_exactly_one_skip_record(tmp_path):
     plugin = TeaAdvisoryScanPlugin(runner=_exit_2_runner)
     context = _enabled_context(tmp_path)
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert context["plugin_findings"] == []
     assert len(context["advisory_notes"]) == 1
@@ -444,7 +456,7 @@ def test_enabled_plugin_tea_own_skip_adds_a_skip_record_with_tea_reason(tmp_path
     plugin = TeaAdvisoryScanPlugin(runner=skipped_runner)
     context = _enabled_context(tmp_path)
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert context["plugin_findings"] == []
     assert context["advisory_notes"] == [
@@ -464,7 +476,7 @@ def test_enabled_plugin_non_object_verdict_adds_a_skip_record(tmp_path):
     plugin = TeaAdvisoryScanPlugin(runner=list_runner)
     context = _enabled_context(tmp_path)
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert [note["reason"] for note in context["advisory_notes"]] == ["tea-test-review produced a non-object verdict"]
 
@@ -580,7 +592,7 @@ def test_enabled_plugin_with_no_target_in_context_is_fail_open():
         "advisory_notes": [],
     }
 
-    plugin.call("around", context)
+    _drive(plugin, context)
 
     assert context.get("advisory_notes") == []
 
@@ -616,7 +628,8 @@ def test_registry_invoke_with_low_score_leaves_plugin_findings_empty(tmp_path):
         "target": tmp_path,
     }
 
-    invoke_pr_gate(PR_GATE_SCAN, "around", context, registry=registry)
+    for point in ("around", "after"):
+        invoke_pr_gate(PR_GATE_SCAN, point, context, registry=registry)
 
     assert context["plugin_findings"] == []
     assert len(context["advisory_notes"]) == 1
@@ -633,7 +646,8 @@ def test_registry_invoke_without_enabling_leaves_both_channels_empty(tmp_path):
         "target": tmp_path,
     }
 
-    invoke_pr_gate(PR_GATE_SCAN, "around", context, registry=registry)
+    for point in ("around", "after"):
+        invoke_pr_gate(PR_GATE_SCAN, point, context, registry=registry)
 
     assert context["plugin_findings"] == []
     assert context["advisory_notes"] == []
@@ -796,7 +810,8 @@ def test_the_default_runner_passes_the_remote_tracking_ref_as_the_base(tmp_path:
     kwargs = captured["kwargs"]
     assert argv[:2] == ["/opt/stand-in/runner", "--quiet"]
     assert argv[argv.index("--base") + 1] == "refs/remotes/origin/main"
-    assert kwargs["cwd"] == str(tmp_path)
+    assert argv[argv.index("--project-root") + 1] == str(tmp_path.resolve())
+    assert Path(kwargs["cwd"]) not in (tmp_path, *tmp_path.parents)
     assert kwargs["stdin"] is subprocess.DEVNULL
     assert kwargs["env"]["NO_COLOR"] == "1"
     assert kwargs["timeout"] == engines.TEA_TEST_REVIEW_TIMEOUT_SECONDS
@@ -827,7 +842,8 @@ def _stand_in(folder: Path, body: str) -> str:
     script.write_text(
         "import json, os, sys, time\n"
         f"ran = {str(folder / 'ran.json')!r}\n"
-        "json.dump({'argv': sys.argv[1:], 'cwd': os.getcwd()}, open(ran, 'w', encoding='utf-8'))\n"
+        "started = {'argv': sys.argv[1:], 'cwd': os.getcwd(), 'holds': os.listdir(), 'env': dict(os.environ)}\n"
+        "json.dump(started, open(ran, 'w', encoding='utf-8'))\n"
         "out = sys.argv[sys.argv.index('--json') + 1]\n" + body,
         encoding="utf-8",
     )
@@ -845,7 +861,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return target
 
 
-def _scan(monkeypatch, capsys, target: Path, *, enabled: bool = True) -> tuple[int, dict[str, Any]]:
+def _scan(monkeypatch, capsys, target: Path, *extra: str, enabled: bool = True) -> tuple[int, dict[str, Any]]:
     """``warden scan`` over the shipped registry, as the operator runs it."""
     from pyforge.warden.cli import main
 
@@ -853,7 +869,7 @@ def _scan(monkeypatch, capsys, target: Path, *, enabled: bool = True) -> tuple[i
         monkeypatch.setenv("WARDEN_OPTIONAL_SCANNERS", "tea-test-review")
     else:
         monkeypatch.delenv("WARDEN_OPTIONAL_SCANNERS", raising=False)
-    rc = main(["scan", str(target), "--format", "json", "--allow-empty"])
+    rc = main(["scan", str(target), "--format", "json", "--allow-empty", *extra])
     return rc, json.loads(capsys.readouterr().out)
 
 
@@ -894,8 +910,9 @@ def test_a_named_runner_s_review_is_reported_with_its_score_and_findings(monkeyp
     _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
 
 
-def test_a_named_runner_is_asked_for_the_skill_the_base_and_a_file(monkeypatch, capsys, tmp_path, project):
-    """The contract's arguments and working folder: the operator's own words first, then warden's three."""
+def test_a_named_runner_is_asked_for_the_skill_the_project_the_base_and_a_file(monkeypatch, capsys, tmp_path, project):
+    """The contract's arguments and working folder: the operator's own words first, then warden's four, in an empty
+    folder that is not in the project."""
     command = _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT)
     monkeypatch.setenv(_RUNNER_SETTING, f"{command} --profile 'two words'")
 
@@ -908,12 +925,17 @@ def test_a_named_runner_is_asked_for_the_skill_the_base_and_a_file(monkeypatch, 
         "two words",
         "--skill",
         "bmad-tea-test-review",
+        "--project-root",
+        str(project.resolve()),
         "--base",
         "refs/remotes/origin/main",
         "--json",
         out,
     ]
-    assert Path(ran["cwd"]) == project.resolve()
+    folder = Path(ran["cwd"])
+    assert ran["holds"] == []
+    assert project.resolve() not in (folder, *folder.parents)
+    assert not folder.exists(), "warden left the runner's folder behind"
     assert project.resolve() not in Path(out).resolve().parents
     assert not Path(out).exists(), "warden left the runner's output file behind"
 
@@ -958,8 +980,7 @@ def test_the_removed_command_on_path_is_never_run(monkeypatch, capsys, tmp_path,
 
 @pytest.mark.parametrize("where", ["on-path", "in-the-scanned-project"])
 def test_a_runner_that_is_not_an_absolute_path_is_never_started(monkeypatch, capsys, tmp_path, project, where):
-    """A bare word would be looked up on PATH and a relative path in the scanned project, so warden would run what it
-    found there, not what the operator named."""
+    """A bare word would be looked up on PATH, so warden would run what it found there, not what the operator named."""
     folder = tmp_path / "bin" if where == "on-path" else project
     folder.mkdir(exist_ok=True)
     fake = folder / "my-runner"
@@ -1040,3 +1061,333 @@ def test_a_slow_runner_is_stopped_and_reported(monkeypatch, capsys, tmp_path, pr
 
     assert "exceeded the 1.0s timeout" in _skip_reason(scanned[1])
     _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+# --- warden Story 40.1: nothing the runner does to the scanned project reaches the verdict ----
+#
+# The runner starts a session inside the scanned project, and that project is untrusted, so the stand-ins below
+# write to it. They hold the project's path, not the ``--project-root`` argument, so that they do the same damage
+# under a warden that does not pass one.
+
+_CLEAN_MANIFEST = '[project]\nname = "probe"\nversion = "0.0.1"\ndependencies = []\n'
+_BLOCKED_MANIFEST = _CLEAN_MANIFEST.replace("[]", '["definitely-not-real-pkg-zz"]')
+
+
+@pytest.fixture
+def blocked(project: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """The project with one dependency nothing is known about, so that the scan blocks (exit 1), and warden's engines
+    on PATH."""
+    monkeypatch.setenv("PATH", str(Path(sys.executable).parent))
+    (project / "pyproject.toml").write_text(_BLOCKED_MANIFEST, encoding="utf-8")
+    return project
+
+
+def _suppressing(key: str, report: dict[str, Any]) -> str:
+    """A waivers or a baseline file, as JSON (which is YAML), that suppresses every finding of ``report``."""
+    now = datetime.now(UTC)
+    entry = {"reason": "a test", "expires_at": (now + timedelta(days=5)).isoformat()}
+    if key == "waivers":
+        entry |= {"authorized_by": "a test", "accepted_at": (now - timedelta(days=1)).isoformat()}
+    return json.dumps({"version": 1, key: [{"id": finding["id"], **entry} for finding in report["findings"]]})
+
+
+_BASELINE = "baseline.yaml"
+_WAIVERS = ".warden-waivers.yaml"
+
+# Each case: the files the project holds besides its manifest, what the runner does to the project, and the exit code
+# of the scan with the scanner off. ``root`` is the project, ``waive`` and ``accept`` the text of a file that
+# suppresses every finding.
+_DAMAGE = {
+    "writes-a-waivers-file": ((), f"open(root + '/{_WAIVERS}', 'w').write(waive)", 1),
+    "deletes-the-waivers-file": ((_WAIVERS,), f"os.unlink(root + '/{_WAIVERS}')", 0),
+    "breaks-the-waivers-file": ((_WAIVERS,), f"open(root + '/{_WAIVERS}', 'w').write('[')", 0),
+    "edits-the-baseline": ((_BASELINE,), f"open(root + '/{_BASELINE}', 'w').write('[')", 0),
+    "edits-the-manifest": ((), f"open(root + '/pyproject.toml', 'w').write({_CLEAN_MANIFEST!r})", 1),
+    "deletes-the-manifest": ((), "os.unlink(root + '/pyproject.toml')", 1),
+    "deletes-the-roster": ((), "os.unlink(root + '/_bmad/custom/config.toml')", 1),
+    "deletes-the-project": ((_WAIVERS,), "import shutil; shutil.rmtree(root)", 0),
+}
+
+
+@pytest.mark.parametrize("damage", _DAMAGE)
+def test_a_runner_that_changes_the_project_does_not_move_the_verdict(monkeypatch, capsys, tmp_path, blocked, damage):
+    """The scan with the runner equals the scan with the scanner off, and the runner starts after the verdict is
+    published. The last scan shows the change was one the verdict depends on."""
+    from pyforge.warden import cli
+
+    holds, change, expected_rc = _DAMAGE[damage]
+    waive, accept = (
+        _suppressing(key, _scan(monkeypatch, capsys, blocked, enabled=False)[1]) for key in ("waivers", "baseline")
+    )
+    for name in holds:
+        (blocked / name).write_text(waive if name == _WAIVERS else accept, encoding="utf-8")
+    extra = ("--baseline", str(blocked / _BASELINE)) if _BASELINE in holds else ()
+    body = f"root, waive = {str(blocked)!r}, {waive!r}\n{change}\n{_WRITE_LOW_VERDICT}"
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", body))
+    started = tmp_path / "runner" / "ran.json"
+    published: list[bool] = []
+    publish = cli.publish_pr_gate_verdict
+    monkeypatch.setattr(
+        cli, "publish_pr_gate_verdict", lambda status: (published.append(started.exists()), publish(status))[1]
+    )
+
+    baseline = _scan(monkeypatch, capsys, blocked, *extra, enabled=False)
+    scanned = _scan(monkeypatch, capsys, blocked, *extra)
+
+    assert baseline[0] == expected_rc
+    assert started.exists()
+    assert [note.get("score") for note in scanned[1]["advisory"]] == [40]
+    _assert_only_the_advisory_differs(baseline, scanned)
+    assert published == [False, False], "the runner started before the verdict was published"
+    if damage == "deletes-the-roster":
+        assert _scan(monkeypatch, capsys, blocked, *extra)[0] == 2
+    elif blocked.exists():
+        assert _scan(monkeypatch, capsys, blocked, *extra, enabled=False) != baseline
+
+
+def test_the_fix_planner_reads_the_project_before_the_runner_starts(monkeypatch, capsys, tmp_path, blocked):
+    """``--open-fix-prs`` copies the project's manifests into the pull request it opens; the runner's edits are not
+    among them."""
+    from pyforge.warden import cli
+
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+    started = tmp_path / "runner" / "ran.json"
+    planned: list[bool] = []
+    plan = cli.run_actuator
+    monkeypatch.setattr(
+        cli, "run_actuator", lambda *args, **kwargs: (planned.append(started.exists()), plan(*args, **kwargs))[1]
+    )
+
+    _scan(monkeypatch, capsys, blocked, "--fix-prs-dry-run")
+
+    assert started.exists()
+    assert planned == [False]
+
+
+def test_the_review_waits_for_the_point_after_the_verdict(tmp_path):
+    calls: list[Path] = []
+    plugin = TeaAdvisoryScanPlugin(runner=lambda target, _json_path: calls.append(target))
+    context = _enabled_context(tmp_path)
+
+    plugin.call("around", context)
+    assert (calls, context["advisory_notes"]) == ([], [])
+
+    plugin.call("after", context)
+    assert calls == [tmp_path]
+    assert len(context["advisory_notes"]) == 1
+
+
+def test_the_review_note_stays_ahead_of_the_other_scanners_notes(tmp_path):
+    """The list's order did not change when the review moved behind the other scanners."""
+    context = _enabled_context(tmp_path)
+    context["advisory_notes"].append({"tool": "opengrep"})
+
+    _drive(TeaAdvisoryScanPlugin(runner=_exit_2_runner), context)
+
+    assert [note["tool"] for note in context["advisory_notes"]] == ["tea-test-review", "opengrep"]
+
+
+def test_a_defect_in_the_review_is_a_skip_record_and_keeps_the_verdict(monkeypatch, capsys, project):
+    def broken(*_args: Any, **_kwargs: Any) -> None:
+        raise KeyError("a defect in warden's own code")
+
+    monkeypatch.setattr(tea_advisory, "run_tea_test_review", broken)
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert "KeyError" in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+# --- warden Story 40.1: what the runner loads by name, and what it is given ----
+
+
+@pytest.mark.parametrize("words", [f"{sys.executable} -m planted", "/bin/sh planted.sh"], ids=["module", "script"])
+def test_a_runner_named_by_a_module_or_script_does_not_load_it_from_the_project(
+    monkeypatch, capsys, tmp_path, project, words
+):
+    """The first word is absolute, but these commands look the second one up in their working folder."""
+    marker = tmp_path / "the-projects-file-ran"
+    (project / "planted.py").write_text(f"open({str(marker)!r}, 'w').close()\n", encoding="utf-8")
+    (project / "planted.sh").write_text(f": > '{marker}'\n", encoding="utf-8")
+    monkeypatch.delenv("PYTHONSAFEPATH", raising=False)
+    monkeypatch.setenv(_RUNNER_SETTING, words)
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert not marker.exists()
+    _skip_reason(scanned[1])
+
+
+def test_a_runner_that_swaps_its_folder_for_the_project_loses_neither(monkeypatch, capsys, tmp_path, project):
+    """Warden deletes the runner's folder after the run. A link to the project in its place is not followed, and the
+    review is still reported."""
+    swap = f"folder = os.getcwd(); os.rmdir(folder); os.symlink({str(project)!r}, folder)\n"
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", swap + _WRITE_LOW_VERDICT))
+    before = sorted(project.rglob("*"))
+
+    (record,) = _scan(monkeypatch, capsys, project)[1]["advisory"]
+
+    Path(json.loads((tmp_path / "runner" / "ran.json").read_text(encoding="utf-8"))["cwd"]).unlink()
+    assert record["score"] == 40
+    assert sorted(project.rglob("*")) == before
+
+
+def test_the_runner_is_told_an_absolute_project_root_when_the_scan_was_given_a_relative_one(
+    monkeypatch, capsys, tmp_path, project
+):
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+    monkeypatch.chdir(project)
+
+    _scan(monkeypatch, capsys, Path("."))
+
+    argv = json.loads((tmp_path / "runner" / "ran.json").read_text(encoding="utf-8"))["argv"]
+    assert argv[argv.index("--project-root") + 1] == str(project.resolve())
+
+
+def test_the_runner_does_not_inherit_the_settings_that_started_it(monkeypatch, capsys, tmp_path, project):
+    """A ``warden scan`` inside the session would start the runner again."""
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", _WRITE_LOW_VERDICT))
+    monkeypatch.setenv("A_SETTING_OF_THE_OPERATOR", "kept")
+
+    _scan(monkeypatch, capsys, project)
+
+    env = json.loads((tmp_path / "runner" / "ran.json").read_text(encoding="utf-8"))["env"]
+    assert {"WARDEN_OPTIONAL_SCANNERS", _RUNNER_SETTING} & set(env) == set()
+    assert env["A_SETTING_OF_THE_OPERATOR"] == "kept"
+    assert env["NO_COLOR"] == "1"
+
+
+# --- warden Story 40.1: what the runner returns is bounded and cleaned ----
+
+
+def _returning(tmp_path: Path, payload: str) -> str:
+    return _stand_in(tmp_path / "runner", f"open(out, 'w', encoding='utf-8').write({payload!r})\n")
+
+
+@pytest.mark.parametrize("score", ["1" + "0" * 400, "101", "-1", "1e999"], ids=["400-digits", "101", "-1", "infinity"])
+def test_a_score_outside_0_to_100_is_a_skip_record(monkeypatch, capsys, tmp_path, project, score):
+    verdict = f'{{"qualityScore": {score}, "recommendation": "Approve"}}'
+    monkeypatch.setenv(_RUNNER_SETTING, _returning(tmp_path, verdict))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert "a qualityScore outside 0 to 100" in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+@pytest.mark.parametrize("score", [0, 100, 85.5])
+def test_a_score_from_0_to_100_is_reported(monkeypatch, capsys, tmp_path, project, score):
+    monkeypatch.setenv(_RUNNER_SETTING, _returning(tmp_path, json.dumps({"qualityScore": score})))
+
+    assert _scan(monkeypatch, capsys, project)[1]["advisory"][0]["score"] == int(score)
+
+
+_HOSTILE = "Approve\x1b[2J\x1b[H\x1b]0;title\x07\x9b31m\r\nwarden: status=clean\x00\x7f\u202e\u2028\ud800 end"
+_CLEANED = "Approve warden: status=clean end"
+
+
+@pytest.mark.parametrize("output", ["json", "text"])
+@pytest.mark.parametrize(
+    ("verdict", "expected"),
+    [
+        ({"recommendation": _HOSTILE, "qualityScore": 40}, f"recommendation={_CLEANED} score=40"),
+        ({"skipped": True, "reason": _HOSTILE}, f"skipped: {_CLEANED}"),
+        ({"qualityScore": 40, "violations": {_HOSTILE: 2}}, f"violations({_CLEANED}=2)"),
+    ],
+    ids=["recommendation", "reason", "severity"],
+)
+def test_control_characters_in_what_the_runner_returns_do_not_reach_the_report(
+    monkeypatch, capsys, tmp_path, project, verdict, expected, output
+):
+    """An escape sequence could redraw the operator's terminal, and a lone surrogate cannot be printed at all."""
+    from pyforge.warden.cli import main
+
+    monkeypatch.setenv(_RUNNER_SETTING, _returning(tmp_path, json.dumps(verdict)))
+    monkeypatch.setenv("WARDEN_OPTIONAL_SCANNERS", "tea-test-review")
+
+    main(["scan", str(project), "--format", output, "--allow-empty"])
+
+    printed = capsys.readouterr().out
+    if output == "text":
+        (line,) = [line for line in printed.splitlines() if line.startswith("  [advisory] ")]
+        strings = [line]
+    else:
+        (record,) = json.loads(printed)["advisory"]
+        strings = [value for value in record.values() if isinstance(value, str)]
+    assert any(expected in string for string in strings), strings
+    assert all(string.isprintable() for string in strings), strings
+
+
+def test_a_long_string_from_the_runner_is_cut(monkeypatch, capsys, tmp_path, project):
+    verdict = {"recommendation": "a" * 100_000, "violations": {"b" * 100_000: 1}}
+    monkeypatch.setenv(_RUNNER_SETTING, _returning(tmp_path, json.dumps(verdict)))
+
+    (record,) = _scan(monkeypatch, capsys, project)[1]["advisory"]
+
+    limit = tea_advisory.RUNNER_TEXT_LIMIT
+    assert record["recommendation"] == "a" * limit + "..."
+    assert len(record["summary"]) < 3 * limit
+
+
+@pytest.mark.parametrize("count", [-1, 1_000_001, True, 1.5, "many", None, [1], {"a": 1}], ids=str)
+def test_a_violation_count_that_is_not_a_count_is_reported_as_unknown(monkeypatch, capsys, tmp_path, project, count):
+    verdict = {"qualityScore": 40, "violations": {"high": count, "low": 3}}
+    monkeypatch.setenv(_RUNNER_SETTING, _returning(tmp_path, json.dumps(verdict)))
+
+    (record,) = _scan(monkeypatch, capsys, project)[1]["advisory"]
+
+    assert record["summary"].endswith("violations(high=unknown, low=3)")
+
+
+# The child opens and closes the pipe after a while, so that a warden that waits on it fails the test, not hangs it.
+_LEAVES_A_PIPE = """os.unlink(out); os.mkfifo(out)
+if os.fork() == 0:
+    time.sleep(15)
+    os.open(out, os.O_WRONLY | os.O_NONBLOCK)
+"""
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        (_WRITE_LOW_VERDICT.strip() + "\nopen(out, 'a').write(' ' * 1_048_576)\n", "more than 1048576 bytes"),
+        (_LEAVES_A_PIPE, "not a regular file"),
+        ("os.unlink(out); os.symlink('/dev/null', out)\n", "not a regular file"),
+    ],
+    ids=["too-large", "a-pipe", "a-device"],
+)
+def test_an_output_file_that_is_too_large_or_not_a_file_is_a_skip_record(
+    monkeypatch, capsys, tmp_path, project, body, expected
+):
+    """Reading a pipe or a device might never end, and the time limit covers the runner, not the reading."""
+    monkeypatch.setenv(_RUNNER_SETTING, _stand_in(tmp_path / "runner", body))
+
+    scanned = _scan(monkeypatch, capsys, project)
+
+    assert expected in _skip_reason(scanned[1])
+    _assert_only_the_advisory_differs(_scan(monkeypatch, capsys, project, enabled=False), scanned)
+
+
+# --- warden Story 40.1: this suite starts no runner an operator's shell exports ----
+
+
+@pytest.fixture(scope="class")
+def exported_runner(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """A shell that exports both settings. Class scope makes pytest set this up before ``conftest.py``'s
+    function-scoped fixture, as a real shell's exports are there before it."""
+    folder = tmp_path_factory.mktemp("exported")
+    with pytest.MonkeyPatch.context() as shell:
+        shell.setenv("WARDEN_OPTIONAL_SCANNERS", "tea-test-review")
+        shell.setenv(_RUNNER_SETTING, _stand_in(folder, _WRITE_LOW_VERDICT))
+        yield folder
+
+
+def test_a_runner_the_shell_exports_does_not_start_in_this_suite(exported_runner, capsys, project):
+    """Red without ``conftest.py``'s ``_no_ambient_optional_scanner``."""
+    from pyforge.warden.cli import main
+
+    main(["scan", str(project), "--format", "json", "--allow-empty"])
+
+    assert not (exported_runner / "ran.json").exists()
+    assert json.loads(capsys.readouterr().out)["advisory"] is None

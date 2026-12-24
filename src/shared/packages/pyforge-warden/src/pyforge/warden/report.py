@@ -336,11 +336,11 @@ def assemble_report(
 
     ``advisory`` (Story 11.2, additive/defaulted ``None`` -- a direct
     structural copy of ``actuation``'s own reserved-slot precedent, per this
-    module's Design Notes): ``cli.py`` passes a JSON-serializable
-    ``list[dict]`` of non-``Finding`` advisory notes (one per optional
-    advisory scanner that actually ran, e.g. ``tea-test-review`` --
-    ``tea_advisory.py``) collected in ``plugin_context["advisory_notes"]``,
-    or ``None`` when no such scanner contributed one. Stored pass-through
+    module's Design Notes): a JSON-serializable ``list[dict]`` of
+    non-``Finding`` advisory notes, or ``None``. ``cli.py`` leaves it out
+    here and fills the finished report's slot from
+    ``plugin_context["advisory_notes"]``, because the TEA review starts after
+    this call (Story 40.1, ``tea_advisory.py``). Stored pass-through
     into ``ComplianceReport.advisory``; this module never reads it back --
     suite:AD-4's "advisory lenses never gate" holds simply because nothing in the
     rung/``compose()``/exit-code path above consults this parameter."""

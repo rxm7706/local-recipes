@@ -1381,7 +1381,7 @@ def _run_scan(args: argparse.Namespace) -> int:
         "plugin_findings": [],
         "enabled_optional": enabled_optional,
         # Story 11.2: TeaAdvisoryScanPlugin needs the scan target (the
-        # working folder of the operator's runner) and its own note channel,
+        # project the operator's runner reviews) and its own note channel,
         # separate from plugin_findings -- an advisory note is never a
         # Finding, so it must never be picked up by
         # findings_from_plugin_context below.
@@ -1463,15 +1463,6 @@ def _run_scan(args: argparse.Namespace) -> int:
             message=str(exc),
             axis=AXIS_INGESTION,
         )
-    # Story 11.2: TeaAdvisoryScanPlugin (the only PR_GATE_SCAN plugin that
-    # writes here) already ran above -- read its notes now, before
-    # plugin_context sees any further use. Coerced to None when empty so
-    # ComplianceReport.advisory/render_text's guard stay "None means no
-    # optional advisory scanner ran", exactly like actuation_payload below.
-    advisory_notes = plugin_context.get("advisory_notes")
-    advisory_payload: list[dict[str, object]] | None = (
-        list(advisory_notes) if isinstance(advisory_notes, list) and advisory_notes else None
-    )
     for result in engine_results:
         errors.extend(result.errors)
     findings, policy_rungs = DefaultPolicy(config).evaluate(inventory, engine_results)
@@ -1779,11 +1770,25 @@ def _run_scan(args: argparse.Namespace) -> int:
         currency_gating=config.currency_gating,
         warn_as_error=config.warn_as_error,
         actuation=actuation_payload,
-        advisory=advisory_payload,
     )
     # Story 9.2: only Warden publishes the PR-gate verdict. Plugins may
     # grow ``plugin_findings``; they must not set the exit code.
     publish_pr_gate_verdict(report.status)
+    # Story 40.1: the TEA advisory starts here, and not with the other
+    # scanners, because the command it runs can write to the scanned project
+    # and is steered by what it reads there. The scan has read its last input
+    # and ``report`` is frozen: the copy below differs in ``advisory`` and in
+    # no other field. The slot is None when no advisory scanner left a note
+    # (Story 11.2), exactly like actuation_payload above.
+    # ``replace`` is imported here, not at the top, so no line above moves.
+    from dataclasses import replace
+
+    invoke_pr_gate(PR_GATE_SCAN, "after", plugin_context, registry=plugin_registry)
+    advisory_notes = plugin_context.get("advisory_notes")
+    advisory_payload: list[dict[str, object]] | None = (
+        list(advisory_notes) if isinstance(advisory_notes, list) and advisory_notes else None
+    )
+    report = replace(report, advisory=advisory_payload)
     if args.sbom_output is not None:
         # Story 4.1: an independent sibling artifact -- rendering and
         # writing are separate try blocks (own module docstring) so
