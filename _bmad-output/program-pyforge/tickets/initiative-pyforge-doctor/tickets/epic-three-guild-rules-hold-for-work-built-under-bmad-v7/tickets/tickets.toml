@@ -1,0 +1,37 @@
+# The entries of Epic 89, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "no reader keeps a hand-typed copy of a value the Charter fixes"
+description = "Eight places type the station list by hand, and for seven no test compares the copy with the roster; doctor's fallback for the guild's Dreams holds one of the roster's four. Each reader takes the value from `docs/governance/guild-roster.json` or from core's recorded copy. A reader that cannot import core (a script that runs on the standard library alone, the docs site's script) keeps a copy that a test holds to the roster. A test scans the tracked Python for any other literal equal to a roster list and reports it. This is the fix of GLDCHR-CAP-3 that the closure check of guild Epic 1 asked for."
+verify = "a test that scans tracked Python for a literal equal to a roster list fails on the tree as it stood, naming each of the eight copies, and passes after; each copy that stays is held to the roster by a test that fails when the copy is changed; doctor's fallback holds the roster's four guild Dreams or is gone; the suites of each package touched exit 0"
+covers = []
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "a Story built under BMAD v7 is in the flag gate's scope"
+description = "The gate's scope test is true only for `type: feature`, which BMAD v7 never writes, so every v7 Story reads out of scope. Under v7 a Story of `type: story` minted from 2026-12-24 is in scope, and a spike or a bug is not (FTFLAG-CAP-1 as reworded on 2026-12-24); the gate and marshal's dispatch refusal follow, as do the two mandates that prompt an author and a builder. Each Story minted from that date carries a `flag:` block or a `flag-exempt:` value from the roster's closed list. The inventory's eight reports are regenerated, and the runtime capabilities with no flag are tracked by a deferred-work row."
+verify = "a test with a v7 Story of `type: story` and no flag key fails while the gate passes it and passes after, and marshal's dispatch refusal refuses the same Story; a spike, a bug, and a Story minted before 2026-12-24 stay out of scope; `flag-gate-check` exits 0 on the live tree with every Story minted from 2026-12-24 carrying a key; the checked-in inventory reports equal a fresh run; the suites of each package touched exit 0"
+covers = []
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the chain standard draws the v7 tree"
+description = "`CHAIN-STANDARD.md` draws the v6 tree, tells its reader to run `bmad-spec`, and names `scripts/bmad-switch` and `_bmad/custom/bmad-prd.toml`, none of which exists, while saying it wins over any artifact that disagrees. The page is brought to the tree BMAD v7 holds: the program tree, the initiative ticket, its memlog, epics, Stories, plans and result files, and the skills and scripts that exist. The 33 deferred-work families named by a topic word are tracked by a deferred-work row. This is the fix of CHNSTN-CAP-9 that the closure check of guild Epic 4 asked for."
+verify = "a test fails on a path, skill or script the standard names that does not exist on the tree, and passes after; the page's drawing of the planning tree matches `_bmad-output/program-pyforge/`; the page names no `bmad-spec`, `scripts/bmad-switch` or `_bmad/custom/bmad-prd.toml`; the deferred-work row for the topic-word families exists; `detectors-ci` shows no new finding for the page"
+covers = []
+after = []
+hitl = false
+risk = "low"
+refine = true

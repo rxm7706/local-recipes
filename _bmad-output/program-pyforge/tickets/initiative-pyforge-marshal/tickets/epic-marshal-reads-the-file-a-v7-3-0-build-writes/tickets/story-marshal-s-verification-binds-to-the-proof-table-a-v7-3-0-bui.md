@@ -18,7 +18,7 @@ Marshal's verification binds a build's success signal to a `## Verification` sec
 
 ## Requirements
 
-Verify: a test with a real v7.3.0 result file that ends `built` fails while the binding returns `MRS-GATE-010` and passes after; a table with no command in a row, and a file with neither section, are each refused with a message that says what is missing; the tests that hold an earlier plan's `## Verification` reading pass unchanged; the row DW-marshal-142-1-1 is resolved with a line that cites path:line; marshal's two suites exit 0
+Verify: a test with a real v7.3.0 result file that ends `built` fails while the binding returns `MRS-GATE-010` and passes after; a table with no command in a row, and a file with neither section, are each refused with a message that says what is missing; the tests that hold an earlier plan's `## Verification` reading pass unchanged; the row DW-marshal-142-1 is resolved with a line that cites path:line; marshal's two suites exit 0
 
 ## References
 

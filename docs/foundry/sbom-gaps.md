@@ -6,8 +6,6 @@ derivation and this file diverge.
 
 | id | kind | disposition | reason | owner |
 | --- | --- | --- | --- | --- |
-| `feature:bmad-suite-full` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
-| `feature:bmad-ui` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
 | `feature:conda-smithy` | feature | upstream | py-rattler / conda co-solve blocks composing conda-smithy into the laptop SBOM | mason |
 | `feature:crm` | feature | upstream | conda-recipe-manager 0.8+ caps click while mcp needs click >=8.4.2; feedrattler needs conda-smithy/py-rattler caps | mason |
 | `feature:dbgpt-sidecar` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
@@ -35,12 +33,6 @@ derivation and this file diverge.
 | `pin:azure-identity` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:bandit` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:beautifulsoup4` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-builder` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-creative-intelligence-suite` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-dashboard` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-labs-skills` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-module-template` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:bmad-utility-skills` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:bokeh` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:bokeh-django` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:claude-agent-acp` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |

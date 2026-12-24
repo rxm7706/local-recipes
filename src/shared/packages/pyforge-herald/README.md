@@ -9,8 +9,8 @@ keep the records an operator updates as work ships.
 
 **Status:** live — the deck pipeline, the error hierarchy, the README
 registry, the Moments 2-4 records and the Four Moments dashboard. The work is
-specified, and each story's status kept in its plan, in the herald initiative of
-the program's ticket tree,
+specified, and each story's status kept in its plan or result file, in the herald
+initiative of the program's ticket tree,
 [`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`](../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/).
 
 ## Develop

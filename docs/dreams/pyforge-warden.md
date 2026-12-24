@@ -918,7 +918,7 @@ Warden is done when:
 
 ## 2026-12-24 — Warden's TEA advisory runs the skill, by the operator's ruling
 
-Warden's optional scanner `tea-test-review` (WARDEN-CAP-23) runs a command of that name from TEA's command-line package. On 2026-12-24 the operator ruled that package out of the estate's lock, with every other bmad package that only the channel SelfExplainML holds (the steward Dream's entry of that date); the command had failed since 2026-12-11, when TEA's skills moved to `v4.10.3` and the conda package stayed at 1.27.2. The scanner is off by default and reports that it did not run when the command is absent, so nothing fails; but with no command the advisory cannot run at all.
+Warden's optional scanner `tea-test-review` (WARDEN-CAP-23) runs a command of that name from TEA's command-line package. On 2026-12-24 the operator ruled that package out of the estate's lock, with every other bmad package that only the channel SelfExplainML holds (the steward Dream's entry of that date); the command had failed since 2026-12-11, when TEA's skills moved to `v4.10.3` and the conda package stayed at 1.27.2. The scanner is off by default. Enabled with the command absent, it runs nothing and adds no note to the scan's report (only `warden scan --self-check` names the missing command), and a project with no `[modules.tea]` table exits 2, as it did before. So nothing fails, but with no command the advisory cannot run at all.
 
 Asked on 2026-12-24 what should happen to the advisory, with three options (retire it; run it through the skill; leave the gap recorded), the operator chose: "Run it through the skill".
 

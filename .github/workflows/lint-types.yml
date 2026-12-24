@@ -17,12 +17,12 @@
 #
 # Story 136.6 (STEWRD-CAP-175; operator ruling 2026-11-25, "No new lane"): this job
 # already installs pyforge-guild and pyforge-foundry-full, so it also runs the tests that
-# skipped in the only environment their suite runs in: steward's share-tree test
-# (`steward-share-tree-test`; since Story 164.6 the utility skills' test reads the committed lock and
-# runs in steward's own suite) and scribe's plane and portal tests (`scribe-plane-and-portal-test`).
+# skipped in the only environment their suite runs in: steward's (`steward-share-tree-test`) and scribe's
+# plane and portal tests (`scribe-plane-and-portal-test`).
 # Each task names its tests by node id through scripts/run_named_tests.py, which fails on a skip.
-# Story 153.1: `steward-share-tree-test` also runs steward's three tests that run the Guild's ruff over a planted
-# src/platform-shaped tree; the steward environment carries no ruff.
+# Story 153.1: `steward-share-tree-test` runs steward's three tests that run the Guild's ruff over a planted
+# src/platform-shaped tree; the steward environment carries no ruff. The test the task is named for read the
+# bmad share packages of the Guild environment and left with them (Story 173.2).
 #
 # The setup-pixi pin below is a registered site of scripts/pixi_version_registry.py
 # (`lint-types.yml setup-pixi`); bump it with `pixi run -e pyforge-guild bump-pixi-version`.
@@ -137,7 +137,7 @@ jobs:
         run: pixi run --frozen -e pyforge-guild lint-types
       - name: mypy (pyforge-foundry-full — real atlas runtime libraries)
         run: pixi run --frozen -e pyforge-foundry-full mypy
-      - name: steward share-tree tests (pyforge-guild — the bmad share packages and ruff; a skip fails)
+      - name: steward tests of the Guild's ruff (pyforge-guild; a skip fails)
         run: pixi run --frozen -e pyforge-guild steward-share-tree-test
       - name: scribe plane and portal tests (pyforge-foundry-full — duckdb, atlas, django; a skip fails)
         run: pixi run --frozen -e pyforge-foundry-full scribe-plane-and-portal-test

@@ -46,7 +46,7 @@ A full-scope run includes three lanes that need something a fresh checkout does 
 | `pyforge-atlas-test` (its two dashboard tests) | Playwright's Chromium for the atlas environment | Nothing: the environment carries it (`playwright-chromium-headless-shell`, from the `SelfExplainML` channel; steward Story 131.1, and Story 117.32 kept the headless shell alone, which every headless launch runs) |
 | `pyforge-steward-live-test` (`test_adoption_register.py::test_wired_column_agrees_with_live_pipeline_truth_for_every_row`) | Herald's manticore studio at `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`) | Install it once per machine: [Herald's manticore studio](manticore-studio.md) |
 
-The third row holds wherever the environment variable `CI` is unset. The adoption register records `bmad-manticore` as `wired`, the test compares that with what `steward suite pipeline-truth` finds on this machine, and a machine with no studio answers `unwired`. A CI runner sets `CI` and is exempt; a laptop is not.
+The third row holds wherever the environment variable `CI` is unset. The adoption register records the studio's member, Manticore, as `wired`, the test compares that with what `steward suite pipeline-truth` finds on this machine, and a machine with no studio answers `unwired`. A CI runner sets `CI` and is exempt; a laptop is not.
 
 The suites probe the host for anything else they need. A test that cannot run here (for example one that needs a file name the filesystem refuses) reports a skip whose reason names the missing capability. It never fails for that, and it never skips by platform name.
 

@@ -62,8 +62,10 @@ def test_each_result_only_story_of_this_repository_is_returned_with_its_status()
 
 
 def test_each_result_file_head_holds_is_returned_at_head() -> None:
-    """``ledger-regression`` reads revisions, never the working tree. The status is not compared: a working tree may
-    hold one that is not committed yet."""
+    """``ledger-regression`` takes each status it compares from a revision; from the working tree it takes only the
+    epic ids its keys are built with (``ledger.epic_ids``). This test reads the working tree too, for the Stories to
+    look for, and expects those whose result file ``HEAD`` holds. The status is not compared: a working tree may hold
+    one that is not committed yet."""
     root = _require_repo_root()
     listing = subprocess.run(
         ["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", "--", store.store_rel()],

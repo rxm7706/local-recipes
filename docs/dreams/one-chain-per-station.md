@@ -585,4 +585,4 @@ The operator ruled on 2026-12-24 that the epics that could not close are fixed i
 
 So CHNSTN-CAP-6 and CHNSTN-CAP-8 are reworded to what v7 holds, the standard is brought to the v7 tree, and the topic-word families are tracked by a deferred-work row.
 
-Owner `initiative-pyforge-guild` (Epic 4, Story 4.15; CHNSTN-CAP-6 and CHNSTN-CAP-8 reworded; CHNSTN-CAP-9 stands as written).
+Owner `initiative-pyforge-guild` (Epic 4; built by doctor Story 89.3, since the guild builds nothing itself; CHNSTN-CAP-6 and CHNSTN-CAP-8 reworded; CHNSTN-CAP-9 stands as written).

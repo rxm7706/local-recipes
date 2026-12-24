@@ -243,4 +243,4 @@ The operator ruled on 2026-12-24 that the epics that could not close are fixed i
 
 The lead's design for the fix (the lead's, not the operator's words): under v7 the rule's scope is a Story of `type: story`; a spike and a bug stay outside it. FTFLAG-CAP-1 is reworded to say so, from 2026-12-24 on, and the two mandates that prompt an author and a builder follow. FTFLAG-CAP-6 names the override files that hold the mandates today. The inventory's reports are regenerated, and the capabilities with no flag are tracked by a deferred-work row.
 
-Owner `initiative-pyforge-guild` (Epic 3, Story 3.14; FTFLAG-CAP-1 and FTFLAG-CAP-6 reworded).
+Owner `initiative-pyforge-guild` (Epic 3; built by doctor Story 89.2, since the guild builds nothing itself; FTFLAG-CAP-1 and FTFLAG-CAP-6 reworded).
