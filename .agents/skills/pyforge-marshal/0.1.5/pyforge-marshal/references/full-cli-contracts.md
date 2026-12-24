@@ -69,9 +69,10 @@ no row and a row that names no command are `MRS-GATE-010`, and a row marked `NOT
 verification, and again after a landing, the bullets under a result file's `## Follow-ups` go to the station's
 `deferred-work-ledger.md` [SRC:src/pyforge/marshal/dispatch_verify.py:L518-L531]. A dispatch of a ticket whose session
 has finished lands it without a second session, once the land gate passes: with a `review` key that names a level, the
-file must end its last review section with the line `Verdict: PASS`, which the gate finds with a Markdown parser, so a
-verdict inside a code block does not count; a failed review is `MRS-DISP-063`, and a verdict the gate cannot read
-`MRS-DISP-074` [SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L664-L722].
+last review section must end with the verdict line, `Verdict: PASS`, and no verdict line may stand below that section;
+the gate reads the sections with a Markdown parser, so a verdict inside a code block does not count. A failed review is
+`MRS-DISP-063`, and a verdict the gate cannot read `MRS-DISP-074`
+[SRC:src/pyforge/marshal/core/dispatch_harness_done.py:L664-L722].
 
 `--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s
 campaign machinery (every key must already be eligible on the station's backlog, or the whole
