@@ -1,0 +1,77 @@
+---
+type: epic
+title: "Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)"
+parent: initiative-pyforge-steward
+covers: [DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12]
+okrs: [OKR-1]
+invariants: [INV-7, INV-8, INV-11, INV-16, INV-18, INV-19, INV-20, INV-21, INV-22, INV-23, INV-30, INV-31]
+sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
+after: [epic-django-kedro-the-trials-before-the-run-stage]
+refined: false
+risk: high
+---
+
+# Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
+
+## Description
+
+An engineer runs one command on one Linux machine and signs in as the first administrator, who invites people to local accounts and registers a project by its repository address and directory. It is the PRD's `E22`, small on purpose: it gives every later epic a place to stand, and with it the registry of operations, the permission check, the audit record and the first pages.
+
+## Outcome
+
+A team has the service running on its own machine, closed to everyone it did not invite, in one command.
+
+## OKRs
+
+The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+
+| Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
+|---|---|---|---|---|---|---|---|
+| **OKR-1** Time to first run | Minutes from the install command to a finished sample run on a clean reference machine, downloads included | No shared install exists | 60 | 30 | 10 | Timed script on a clean machine, each release | E01, E06, E11, E22 |
+
+## Invariants
+
+The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
+
+- INV-7 — Refuse by default: This epic shall keep the rule as the PRD states it.
+- INV-8 — One set of rules: This epic shall keep the rule as the PRD states it.
+- INV-11 — No shared defaults: This epic shall keep the rule as the PRD states it.
+- INV-16 — Append-only audit: This epic shall keep the rule as the PRD states it.
+- INV-18 — Everything is open: This epic shall keep the rule as the PRD states it.
+- INV-19 — Usable by keyboard and screen reader: This epic shall keep the rule as the PRD states it.
+- INV-20 — Behind a flag: This epic shall keep the rule as the PRD states it.
+- INV-21 — A clean name: This epic shall keep the rule as the PRD states it.
+- INV-22 — The API can do what the console can: This epic shall keep the rule as the PRD states it.
+- INV-23 — Nothing of the concept: This epic shall keep the rule as the PRD states it.
+- INV-30 — Every refusal explains itself: This epic shall keep the rule as the PRD states it.
+- INV-31 — One look: This epic shall keep the rule as the PRD states it.
+
+## Done when
+
+- A machine that holds only the prerequisites reaches a signed-in, empty list of projects, and shows the same page after a restart; the time taken is on record against the bands of OKR-1.
+- Every operation is refused, through every way in, to an anonymous caller and to anyone without a grant (INV-7, INV-8).
+- No role changes or deletes an audit event, through the product or in the database (INV-16).
+- The scan, the keyboard walk and the signed screen-reader walk pass for every page this epic ships (INV-19; gate `QG-006`).
+- Each of the PRD's 13 numbered lines under `E22` has a passing check (gate `QG-003`).
+
+## Boundaries
+
+- Non-goal: sign-in through an identity provider, project roles and the granted right to register (`E05`); upgrade, backup and restore (`E21`); the signed offline archive (`E06`); private repositories and secrets (`E20`).
+- Non-goal: reading a project's pipelines. This epic registers a project; Epic 176 reads and runs it.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12
+- dream — docs/dreams/django-kedro.md, section Operator rulings
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E22: Bring the service up and sign in
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the row E22, with the decisions that every epic keeps
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Information Architecture, and Flow 2
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/wireframes/the-rest-of-the-map.html, the sketches of sign-in, the first run and registering a project
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Run: E22
+
+## Notes
+
+- Waits on the product's name (ruling 5) because: no Story is minted before it.
+- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

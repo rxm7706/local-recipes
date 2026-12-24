@@ -3085,3 +3085,35 @@ that the version pointers agree, the body limits tied to skill-check's own, and 
 
 No harness session and no `blocked` key was touched.
 Owner `spec-pyforge-herald` (Epic 74; HERALD-CAP-62).
+
+## 2026-12-24 — The django-kedro product gets a public face: a deck, a poster and docs pages
+
+The operator, reviewing the planning set of the `django-kedro` product (Dream `docs/dreams/django-kedro.md`; Spec unit
+`django-kedro` in steward's initiative), asked: "have we included all the herald related work for this effort -
+including the infographic, decks / documentation (github pages) work - in the planning for this - if not lets include
+it". It had not been. The set planned the product and nothing that shows it: the only mention of herald was one
+kinship line in that Dream.
+
+What this asks of herald:
+
+1. **A deck** for the product under `presentations/django-kedro/`, in the six-act arc, with its slide prototype, its
+   React deck and its three Marp sources. It stands outside the station family, as `presentations/agentic-sdlc/` does.
+2. **A poster** (the infographic), and the infographic deck derived from it.
+3. **An executive summary** and the Standard export set.
+4. **A facts ledger** derived from tracked files only: the Dream's status, the unit's capability lines and their
+   markers, and its epics. Nothing on a slide is typed by hand where a tracked file can give it.
+5. **Pages on the docs site** (GitHub Pages): an explanation of what the product is and why, and a how-to for reading
+   its planning set, each registered in `docs/map.yaml`; and an entry on the dossier.
+
+What it does not ask: the product's own documentation site in the product's own repository. That is the product's
+work, and its PRD carries it as an epic.
+
+Limits stated now. A deck states the present, and today the present is a plan with nothing built, so the first form
+is a plan deck; it is refreshed when the product's Run stage lands. The deck and the poster carry the product's name,
+which is not chosen (ruling 5 of that Dream), so the Stories that write a name wait on it. Publishing a deck as an
+artifact is the operator's act.
+
+Except for the quoted sentence, this entry is the lead session's reading of the operator's ask, not the operator's
+words.
+
+Owner `spec-pyforge-herald` (HERALD-CAP-68; Epic 76).

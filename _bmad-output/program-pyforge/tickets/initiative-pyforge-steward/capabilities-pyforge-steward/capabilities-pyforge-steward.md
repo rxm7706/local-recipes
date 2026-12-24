@@ -1250,3 +1250,159 @@ The operator can classify every live capability as `rebuild`, `retire`, `A-only`
 ## CAPBLT-CAP-3
 
 A `verified-in-foundry` claim is meaningless without a named case. Success: A ledger row that claims `verified-in-foundry` without a case-list id is HARD; 54.1’s list is the join key; Frame preflight is not a substitute.
+
+## DJKDRO-CAP-1
+
+The operator learns what isolating a run costs, and whether it holds, before any epic of the Run stage is sliced into stories. Success: on the hosts that the architecture spine names under *What must be proved first*, the thin path has gone through the containment trial and the reference run; every row of both stands recorded as pass or fail with its measurement, read against the pass and fail lines of `test-design-qa.md` under *The trials*; a failed row names the decision that falls with it and what takes its place; and a reference run that needs over 60 seconds from claim to first node sends operator ruling 10 back to the operator. The row on Kedro-Viz waits for `E02` and the store trial for `E04`, as the spine says.
+
+## DJKDRO-CAP-2
+
+One command on one Linux machine brings up a service that its first administrator can sign in to. Success: on a machine that holds only the prerequisites, the command ends at a signed-in, empty list of projects, and the same page shows after a restart; with each prerequisite removed in turn, the installer names it and leaves the machine as it was; two installs share no secret value, and the service refuses to start with a published default (INV-11); after the supported install no process of the product runs as root, and an install without root says "trial" on every page and in every run record (ruling 22). Test design: P0-011, P1-006, P1-013. Detail: PRD `E22`, lines 1 to 6, 8, 10, 11 and 13.
+
+## DJKDRO-CAP-3
+
+Nobody, and no agent, reads or does anything on a project without a grant, whichever way the request comes in. Success: one test walks the registry of operations (`django-kedro:AD-4`) and calls each one through every way in, as an anonymous caller, as a signed-in person with no grant and as an administrator with no grant, and every call is refused, logs and live streams included; an administrator without a grant sees that a project exists and its name, and nothing more; nobody but an administrator registers a project until `E05` widens that (ruling 23); and every operation of the console has a route in the HTTP API (INV-22). Test design: P0-017, P1-018. Detail: PRD `E22`, lines 7 and 12.
+
+## DJKDRO-CAP-4
+
+Who did what, and when, can be read back and cannot be rewritten through the product. Success: each sign-in, refused sign-in, invitation, registration, grant change, run request, cancel and change of a flag adds one event that says who and when; every role, the administrator included, fails to change or delete an event through every way in, and the database refuses it too; and two processes that add events at once leave one unbroken chain (`django-kedro:AD-45`). Whoever runs the database as its superuser stands outside the rule, and the install guide says so. Test design: P0-009. Detail: PRD `E22`, line 9.
+
+## DJKDRO-CAP-5
+
+A person picks a pipeline and a commit of a registered project and gets a run with a stored log, a run record and an end state that is true. Success: on a clean machine a sample project succeeds from the page and from the API; a cancel stops every process of the run within 30 seconds (*proposed*); with the run, the engine and the host killed in turn, the run reaches an end state within the Passable band of OKR-5, counted from when the service is up; an exit code of zero without the pipeline's own end reads `failed`; and a request that tries to set the requester, the state, the times or the results is rejected. Test design: P0-020, P1-003, P1-015. Detail: PRD `E01`, lines 1 to 3, 7, 10 to 13, 17, 19 and 20.
+
+## DJKDRO-CAP-6
+
+Project code is untrusted (ruling 10), so a run can harm neither the service nor its neighbours. Success: the hostile sample project reads no secret, file or database of the service, and reaches no other run and no host that an administrator has not listed; five sample projects that each pass one limit (time, processor, memory, disk, process count) are stopped with the limit named, while the service keeps taking the other runs' saves; and neither Kedro nor project code is loaded in any process of the service. Test design: P0-005, P0-012 to P0-016, P0-023, P0-024, P1-010. Detail: PRD `E01`, lines 4, 6, 9, 14 to 16 and 18; `django-kedro:AD-8` to `django-kedro:AD-10`.
+
+## DJKDRO-CAP-7
+
+Everything a run depends on is known before it starts. Success: one request with the commit id missing, one with no package lock and one whose pinned input has no version are each refused with the reason, and no run starts; the container receives exactly the values of its fixed request; and one digest names that request for a replay, an approval and a bundle (`django-kedro:AD-15`). What proves the clause on parameters, and when a carried dataset's version is fixed, are open questions in the ticket's Notes. Test design: P0-025. Detail: PRD `E01`, line 5.
+
+## DJKDRO-CAP-8
+
+A run from a terminal, an agent's tool, a scheduled job or an orchestrator stands in the same record (ruling 11). Success: the reference project's runs from a terminal, an agent's tool and its weekly job all stand in one list; a hook that sends a false result shows that result as reported on every page and in the API; a service that is switched off stops or fails none of those runs and holds none up by more than 5 seconds (*proposed*); a reporting token can neither read nor start a run; and the hook sends no log text and no error message. Test design: P0-004, P1-002. Detail: PRD `E16`, lines 1 to 9.
+
+## DJKDRO-CAP-9
+
+The ledger opens with the files that a run reads and writes (ruling 19), so that a figure leads back to the run that made it. Success: `seed_gaps` reads four uploaded files and leaves four new versions, with no changed line in the reference project's nodes or catalog; a person who has a dataset's name and a day reaches the run or the upload that made its version; a run that writes five datasets, one of them empty, adds five ledger rows; a dataset outside the store is marked unpinned; another project can neither overwrite nor prune a dataset, nor read it without a grant (INV-14); and a pruned version keeps its ledger row (INV-15). Test design: P0-001, P0-010, P0-021, P0-026, P1-001, P1-016, P1-017. Detail: PRD `E19`, lines 1 to 11.
+
+## DJKDRO-CAP-10
+
+A refusal is never a dead end. Success: a test generated from the list of refusal codes meets each code through the console and through the API, and fails on a code that has no reason or no next act; whether the next act helps is read from the watched sessions of OKR-3. It holds from the first epic that ships an operation. Test design: P1-021.
+
+## DJKDRO-CAP-11
+
+Nobody is shut out of the console, and its pages look like one product (ruling 2). Success: in each release an automated scan of every page finds no open failure of the Web Content Accessibility Guidelines 2.2 at level AA; a keyboard-only walk and a screen-reader walk each finish the console steps of the PRD's journeys, each signed by the person who walked it; and the build rejects a colour, size or font from outside the tokens of `DESIGN.md`, for the style properties that the open question on INV-31 settles. A page that Kedro-Viz or a dashboard draws is outside this line, and the console says so before it opens one. Test design: P0-003, P3-002.
+
+## DJKDRO-CAP-12
+
+All of it is open, and nothing waits behind a paid tier (rulings 3 and 13). Success: in each release a search of the source and the documentation finds no licence key, account or paid tier, the licence file is Apache-2.0, and a named reviewer signs that no feature is held back, because no search can show that. Test design: P2-007.
+
+## DJKDRO-CAP-13
+
+Everyone allowed to see a run watches its nodes change state beside its log, during the run and after it. Success: at the reference load a person who loses the connection and returns has missed no line; a node whose save fails is never shown as done; one sample shows each node's true state under Kedro's sequential, thread and parallel runners; and a page that has lost its connection shows each state with the time at which it was last known. Test design: P0-004, P0-019, P1-005, P1-007, P1-008. Detail: PRD `E02`, lines 1 to 11.
+
+## DJKDRO-CAP-14
+
+A person who writes no YAML starts a run with changed parameters, and finds past runs. Success: a pipeline that gains a typed parameter shows a new field with no change to the product; a value that breaks the pipeline's own rule is refused by name before a run is made; and a value that would change what the catalog reads, writes or loads is refused, within the exceptions that the open question on `E03` line 6 settles. Test design: P0-018, P1-004. Detail: PRD `E03`, lines 1 to 9.
+
+## DJKDRO-CAP-15
+
+A pipeline uses the credentials that its owner saved, and nobody reads one back. Success: a private repository registers with a key made for it alone; a pipeline that needs a token runs while the token stands in no image, log or page; a run of another project that asks for the secret by name does not get it; and the web process's own access cannot open it. A secret that a project prints in another form is not caught, and the install guide says so. Test design: P0-008. Detail: PRD `E20`, lines 1 to 7.
+
+## DJKDRO-CAP-16
+
+A pipeline starts by itself, and the product's scheduling stops there (ruling 18). Success: one pipeline of the reference project has started from its timer for four weeks, and the page names every time that did not start, with its reason; a second timer on a pipeline is refused; and a start whose setter has lost the grant is refused and listed. Test design: P1-011. Detail: PRD `E18`, lines 1 to 7.
+
+## DJKDRO-CAP-17
+
+An administrator upgrades, backs up and restores the service without losing the record. Success: an upgrade broken halfway leaves the earlier version running with its data; a restore on a clean machine opens an old run, and a run that was live in the backup reads `lost`; and a 30-minute run goes on through an upgrade and ends with a complete log. Test design: P0-007, P1-009. Detail: PRD `E21`, lines 1 to 7.
+
+## DJKDRO-CAP-18
+
+A dataset's rows stay, one version for each run, under the ledger that `E19` opened (ruling 6). Success: a mixed-type table of 100,000 rows comes back with the same values, row order, column names, types and missing marks; an empty table is a version with zero rows; a column that the store cannot return unchanged is refused by name; and a laptop run that would save stops before its first node (ruling 12). Test design: P0-006, P0-022. Detail: PRD `E04`, lines 1 to 19.
+
+## DJKDRO-CAP-19
+
+The team's identity provider and each project's owner decide who may see, run and manage. Success: a person moved out of a group at the provider loses the matching access within 5 minutes (*proposed*); each act is tried in each project role; a token that asks for more than its holder has is refused; and a runner's request for a commit on no listed branch is refused (ruling 23). Test design: P0-016, P1-012. Detail: PRD `E05`, lines 1 and 4 to 12.
+
+## DJKDRO-CAP-20
+
+A person starts a finished run again and sees whether the result matches. Success: a replay of a deterministic pipeline reports every output as equal although newer versions of its inputs exist; a second run with one changed parameter names that parameter and the outputs that differ; and the page says beside every replay that it repeats the ingredients and not necessarily the result. Test design: P0-002, P0-022. Detail: PRD `E07`, lines 1 to 9.
+
+## DJKDRO-CAP-21
+
+A team turns a part on or off, and nothing that protects a project goes with it (rulings 15 and 24). Success: with each flag off in turn, the part's acts are refused through every way in, no act that was refused before is now allowed, the rest of the product passes its tests, and the console shows no sign of the part to anyone but an administrator; a chosen part that does not answer stops the act that needs it (INV-26); and a part that weakens a guarantee is named on every run it touched (INV-25). Test design: P0-027, P1-019. Detail: PRD `E17`, lines 1 to 5.
+
+## DJKDRO-CAP-22
+
+A reviewer takes one file away and checks it without the product. Success: the check on another machine passes for an untouched bundle and fails for one that somebody edited and gave fresh digests; the bundle's first page names the runs and dataset versions it was made from, what was only reported and what the bundle does not prove; and a reviewer who had no part in the run answers the five questions of OKR-6 from it. Test design: P0-009, P1-020. Detail: PRD `E08`, lines 1 to 10.
+
+## DJKDRO-CAP-23
+
+A release is one signed archive that a stranger can check, install and run. Success: a clean machine with its network blocked reaches a finished sample run from the archive within the Passable band of OKR-1; one changed byte stops the installer; and a person who did not build the release installs it from the guide alone. Test design: gate `QG-012`. Detail: PRD `E06`, lines 3 and 6 to 10.
+
+## DJKDRO-CAP-24
+
+A project's owner decides which runs wait, and an approver sees what will run before saying yes. Success: a run in such a project cannot start without an approval, and its bundle names the approver; an approval that comes with an API token, through the agent door or from a sign-in older than 10 minutes is refused; and any change to a request makes it a new one with no approval. Detail: PRD `E09`, lines 1 to 3.
+
+## DJKDRO-CAP-25
+
+An agent comes in by the same door as a person, and what it does lands in the same record. Success: two different agent clients finish the agent's journey of the PRD; the record names both the agent and its person; and a project answers no agent until its owner has opened it to them. Detail: PRD `E10`, lines 1 to 8, and the ten tasks of OKR-9.
+
+## DJKDRO-CAP-26
+
+A person takes a run away in the form its reader uses (ruling 16). Success: each format opens in its usual program without a warning, and a person who holds only the file reaches the run that made a figure in it. Detail: PRD `E27`, lines 1 to 5.
+
+## DJKDRO-CAP-27
+
+Every project has a page that nobody wrote by hand (ruling 16). Success: after a run that adds a column, the page shows the column and the run that added it, with no act by a person. Detail: PRD `E28`, lines 1 to 3.
+
+## DJKDRO-CAP-28
+
+A person walks from a figure back to its sources, across projects, and a catalogue can read the same path (ruling 16). Success: from one version of the reference project a person reaches its source; and in one named catalogue the same run stands with the same inputs and outputs under names that match, beside a published list of the fields that this catalogue dropped. Detail: PRD `E29`, lines 1 to 4.
+
+## DJKDRO-CAP-29
+
+A person opens a project's dashboard already signed in, and follows a link back to the versions it shows (ruling 15). Success: the reference project's dashboard opens for a person with a grant and for nobody else, each of its pages leads to the versions behind it, and the product passes its tests with Vizro absent. Detail: PRD `E25`, lines 1 to 4.
+
+## DJKDRO-CAP-30
+
+Kedro's and Vizro's own agent tools stand beside the agent door, and one agent works through all of it (ruling 15). Success: one agent completes that path on the reference project from a written request, and the only acts by a person are the merge and the approval. Detail: PRD `E26`, lines 1 and 2.
+
+## DJKDRO-CAP-31
+
+A pipeline runs end to end, leaves a dashboard, a deck or a workbook, and keeps no data (ruling 17). Success: after each way in which a session can end, the host lists no container, volume, table or file of it, and the receipt says that no rows were kept; and the output of a timed run waits in the tray for 72 hours at most (ruling 21). Detail: PRD `E31`, lines 1 to 8.
+
+## DJKDRO-CAP-32
+
+A team that has an orchestrator lets it execute a run that the product fixed and permitted (ruling 15). Success: a run asked for on a page executes in Dagster, its record names each guarantee that Dagster does not give, and a timer that was handed over starts its pipeline once each time and never twice; and the same checks pass against Airflow on the install of a team that runs it. Detail: PRD `E23`, lines 1 to 4, and `E24`, line 1.
+
+## DJKDRO-CAP-33
+
+A project owner moves a large dataset to Parquet files with a catalog in PostgreSQL, and nothing else changes (ruling 20). Success: the checks of `E04` for loading, tags, latest, grants and digests pass on both backends, and a version moved from one to the other keeps its digest. Detail: PRD `E15`, lines 1 to 4.
+
+## DJKDRO-CAP-34
+
+A reporting tool reads a dataset as an ordinary table, without knowing how the store keeps it. Success: a dashboard keeps answering while its dataset is written again; a view that cannot be built leaves the data and the old view in place; and the reader's role sees published views and nothing else. Detail: PRD `E13`, lines 1 to 6.
+
+## DJKDRO-CAP-35
+
+A dataset, its columns and a team's terms carry a meaning that a person stands behind (ruling 16). Success: an agent has proposed a description for each column of one dataset of the reference project, a person has accepted, changed or refused each, no proposal stood on a page or in an export as fact before that, and `datacontract-cli` reads the exported file without an error. Detail: PRD `E30`, lines 1 to 4.
+
+## DJKDRO-CAP-36
+
+A platform engineer installs the service on Kubernetes, and runs spread over the cluster's machines. Success: a machine is taken away during a run, the run reaches a true end state, and the other runs go on. Detail: PRD `E11`, lines 1 and 2.
+
+## DJKDRO-CAP-37
+
+A developer outside the product writes a part that the product did not have (ruling 24 puts this after the first release). Success: a storage part that lives outside the product's code passes the suite that the product's own parts pass, stands on the parts page with what it weakens, and leaves no sign when it is off; and an installed package that nobody listed stays unloaded. Detail: PRD `E32`, lines 1 to 3.
+
+## DJKDRO-CAP-38
+
+A team starts a Kedro project from a template and keeps it current. Success: the merged pull request runs its first pipeline with no edit by hand; and a template fix reaches ten projects as ten pull requests that keep each project's own edits. Detail: PRD `E12`, lines 1 to 4, and `E14`, line 1.
+
+## DJKDRO-CAP-39
+
+A person or an agent learns the product at one public address, from static pages built out of the product's own repository: what it does and does not do, how to install it and make a first run, what its main words mean, how to operate it, what isolation does not protect against, and what each release changed. The estate's own deck, poster and docs pages about the product are HERALD-CAP-68's and not this line's. Success: a person who did not build the product starts at the landing page and finishes a sample run with the site alone; an agent given only the address of `llms.txt` says what isolation does not protect against and names the page that says so; and a broken link, a page without the sentence on Kedro's mark, or a release without its notes stops the build. Detail: PRD `E33`, lines 1 to 9.

@@ -1393,7 +1393,8 @@ _PLAN_FIELD = re.compile(r"^(ticket|status):\s*['\"]?([^'\"\n]*?)['\"]?\s*$", re
 
 def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
     """The `[[epic]]` and `[[entry]]` tables of one initiative, read as `scripts/bmad_v7_verify.py` reads them for its
-    `epics` and `entries` counts, and the status of each entry's plan read from the plan's own frontmatter."""
+    `epics` and `entries` counts, and the status of each entry's plan read from the plan's own frontmatter. One
+    difference: a sliced epic whose `tickets.toml` is lost fails here, where that script reads it as empty."""
     import tomllib
 
     tickets = initiative / "tickets"
@@ -1402,6 +1403,10 @@ def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
     statuses: collections.Counter = collections.Counter()
     for epic in epics:
         folder = tickets / str(epic["slug"]) / "tickets"
+        # An epic not yet sliced into Stories has no `tickets/` folder and counts no entry. A folder that exists
+        # without its `tickets.toml` is a lost file, and the read below fails on it.
+        if not folder.is_dir():
+            continue
         rows = tomllib.loads((folder / "tickets.toml").read_text(encoding="utf-8")).get("entry", [])
         entries += len(rows)
         ids = {str(r["id"]) for r in rows}
