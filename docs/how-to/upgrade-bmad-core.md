@@ -94,14 +94,14 @@ pixi run -e pyforge-guild pyforge steward upgrade bmad-core --target <tag-or-com
 The apply refuses, before any branch exists, a ref that is a branch name, a dirty tree, the `main` branch, and a pre-flight that names a question without an answer or an override that would stop rendering. Then it creates a review branch (`steward/bmad-core-upgrade-<target>`, or `--branch NAME`) and:
 
 1. writes the moved rows' `ref` and skill names into the module set, every other line kept;
-2. installs each row with the Skills CLI's add form, for the install ids the module set names (`claude-code`, `devin` and `universal`, one for each skill folder; the seven harness names are never passed), with `DO_NOT_TRACK=1` and stdin closed, and removes each retired name with its remove form;
+2. installs each row with the Skills CLI's add form, for the install ids the module set names (`claude-code`, `devin` and `universal`, one for each skill folder, and no other id), with `DO_NOT_TRACK=1` and stdin closed, and removes each retired name with its remove form;
 3. writes each moved row's `commit` from the lock;
 4. runs the estate's setup step (`scripts/bmad_setup.py`) with the tracked answers, and stops if it fails;
 5. runs the override check (`scripts/bmad_override_check.py`), and stops on a render that halts;
 6. lays Skill Forge's folders under `.agents/skills/` from the conda package `pixi.lock` pins, each linked into `.claude/skills/` and `.devin/skills/`; a folder equal to the package in content and in each file's executable bit is left as it is;
 7. stages the skill folders, the lock and the module set, and runs the lock check with its layout rules, which stops it on any finding.
 
-Two more forms take no `--target`, `--source` or `--target-tree`, and refuse each: `--apply --restore` restores the skill folders from the lock by the Skills CLI's frozen form, and `--apply --update` moves skills by its update form. An update can move a skill to a ref no row of the module set names; the lock check then stops the apply and names the skill, so the module set is moved on purpose, never by the update.
+Two more forms take no `--target`, `--source` or `--target-tree`, and refuse each: `--apply --restore` restores the skill folders from the lock by the Skills CLI's frozen form, and `--apply --update` moves skills by its update form, which names no agent to the CLI (its `update` takes no `-a`). An update can move a skill to a ref no row of the module set names; the lock check then stops the apply and names the skill, so the module set is moved on purpose, never by the update.
 
 The apply leaves the checkout on the review branch with the changes uncommitted. Review the diff, commit, and land it through a pull request like any other change. An apply whose installs change nothing beside the module set is reported as a refusal, not a success. `_bmad/custom/**` may change only by a rename the pre-flight named (setup moves the override to the new name, bytes kept); the scripts `docs/governance/bmad-estate-scripts.toml` lists, and `_bmad/skf/**`, keep their bytes. Any other change fails the apply and is named.
 

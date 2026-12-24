@@ -109,17 +109,42 @@ def _locked() -> dict[str, dict[str, list[str]]]:
 
 
 @functools.cache
+def _lock_entries() -> tuple[tuple[str, str], ...]:
+    """``(platform, conda url)`` for every entry of the lock's environments that is a record of the package."""
+    head = (_repo_root() / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
+    return tuple(
+        (platform, str(entry.get("conda", "")))
+        for block in yaml.safe_load(head)["environments"].values()
+        for platform, entries in block["packages"].items()
+        for entry in entries
+        if _RECORD.search(str(entry.get("conda", "")))
+    )
+
+
+@functools.cache
 def _locked_records() -> dict[str, tuple[tuple[int, ...], int]]:
     """``{record name: (version, build number)}`` for every record of the package the lock's environments name."""
-    head = (_repo_root() / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
     records: dict[str, tuple[tuple[int, ...], int]] = {}
-    for block in yaml.safe_load(head)["environments"].values():
-        for entries in block["packages"].values():
-            for entry in entries:
-                match = _RECORD_NAME.search(str(entry.get("conda", "")))
-                if match:
-                    records[match.group(1)] = (_version(match.group(2)), int(match.group(3)))
+    for _platform, url in _lock_entries():
+        match = _RECORD_NAME.search(url)
+        if match:
+            records[match.group(1)] = (_version(match.group(2)), int(match.group(3)))
     return records
+
+
+def _unread_records() -> list[str]:
+    """Records of the package whose build string does not end in a build number, which the floor could not judge."""
+    return sorted({url for _platform, url in _lock_entries() if not _RECORD_NAME.search(url)})
+
+
+def _platforms_by_record() -> dict[str, list[str]]:
+    """``{record name: its platforms}``, a platform by its conda name (``osx-arm64-min`` is ``osx-arm64``)."""
+    platforms: dict[str, set[str]] = {}
+    for platform, url in _lock_entries():
+        match = _RECORD_NAME.search(url)
+        if match:
+            platforms.setdefault(match.group(1), set()).add(platform.removesuffix("-min"))
+    return {name: sorted(found) for name, found in platforms.items()}
 
 
 def _python_environments() -> list[str]:
@@ -186,6 +211,7 @@ def test_every_environment_that_composes_python_locks_one_version_inside_the_ran
 def test_no_environment_locks_a_record_below_7_3_0_build_1() -> None:
     records = _locked_records()
     assert records, f"the lock names no {PACKAGE} record"
+    assert not _unread_records(), f"a {PACKAGE} record's build string ends in no build number: {_unread_records()}"
     below = sorted(name for name, key in records.items() if key < BUILD_FLOOR)
     assert not below, f"the lock holds {PACKAGE} below 7.3.0 build 1 (STEWRD-REQ-80): {below}"
 
@@ -196,6 +222,14 @@ def test_the_module_sets_skills_cli_table_names_the_records_the_lock_holds() -> 
     named = sorted(str(item).split(" (", 1)[0] for item in table["records"])
     assert named == sorted(records), (
         f"{MODULE_SET} [skills_cli].records names {named}, and the lock holds {sorted(records)} (STEWRD-REQ-80)"
+    )
+    labelled = {
+        str(item).split(" (", 1)[0]: sorted(part.strip() for part in str(item).split(" (", 1)[1].rstrip(")").split(","))
+        for item in table["records"]
+        if " (" in str(item)
+    }
+    assert labelled == _platforms_by_record(), (
+        f"{MODULE_SET} [skills_cli].records gives the platforms {labelled}, and the lock holds {_platforms_by_record()}"
     )
     versions = sorted({".".join(str(part) for part in version) for version, _build in records.values()})
     assert [table["carried_by"]] == [f"{PACKAGE} {version}" for version in versions], (

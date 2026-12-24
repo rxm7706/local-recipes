@@ -11590,3 +11590,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-21 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-steward-172-2-1: The apply's update form names no agent to the Skills CLI, which then picks its targets from the machine.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-build-1-of-bmad-method-and-three-install-ids/tickets/story-the-skills-cli-is-given-the-module-set-s-install-ids.md`
+  summary: The apply's update form names no agent to the Skills CLI, which then picks its targets from the machine.
+  evidence: 2026-12-23. Found by the two reviews of Story 172.2. `steward upgrade bmad-core --apply --update` runs `update -p -y`, and Skills CLI 1.9.1's `update` takes no `-a`. By the CLI's bundled code, read and not run (`dist/cli.mjs`, which calls `nonInteractiveTargetAgents` of `dist/_chunks/remove.mjs`), it then targets the agent it detects as its host, else the agents it detects on the machine, else every agent in its table. The lock check that ends the apply judges `.agents/skills/`, `.claude/skills/` and `.devin/skills/`; a folder an update laid for another agent is outside what it reads. The behaviour predates Epic 172, which changed the forms that name agents. Closes when the update form names the module set's install ids, once the CLI's `update` takes them, or when the apply fails on a skill folder outside the three, shown red on a fixture.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:1626
+  origin: the independent reviews of steward Story 172.2, 2026-12-23
+  owner: steward
+  severity: low
+  status: open

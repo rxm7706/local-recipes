@@ -725,14 +725,19 @@ class ModuleSetRow:
 
 def read_module_set(repo: Path) -> tuple[tuple[str, ...], tuple[ModuleSetRow, ...]]:
     """``(install ids, rows)`` of the module set: the ids the Skills CLI is given (``install_ids``; Story 172.2,
-    STEWRD-CAP-213), never the names of the harnesses the estate serves (``harnesses``)."""
+    STEWRD-CAP-213), not the list of harnesses the estate serves (``harnesses``). An ``install_ids`` that is no list
+    of plain ids (a non-string, an empty id, an id that starts with a dash, which the CLI would read as an option)
+    reads as none: the apply then refuses it whole, and never goes on with the entries that are left."""
     path = repo / _MODULE_SET_RELATIVE_PATH
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
         raise UpgradeError(f"{_MODULE_SET_RELATIVE_PATH.as_posix()} cannot be read: {exc}") from None
     listed = data.get("install_ids", [])
-    install_ids = tuple(item for item in listed if isinstance(item, str)) if isinstance(listed, list) else ()
+    plain = isinstance(listed, list) and all(
+        isinstance(item, str) and item and not item.startswith("-") for item in listed
+    )
+    install_ids = tuple(listed) if plain else ()
     rows: list[ModuleSetRow] = []
     for raw in data.get("source", []) or []:
         if not isinstance(raw, dict):
@@ -1481,8 +1486,9 @@ def apply_bmad_core_upgrade(
 
     Refuses, before any branch exists, a ref that is a branch name, a dirty tree, ``main``, a pre-flight that names a
     question with no tracked answer or an override that would stop rendering, a Skills CLI or node it cannot find, and,
-    for the two forms that name them, a module set with no ``install_ids`` (STEWRD-REQ-81: the harness names are never
-    passed in their place). Then, on a new review branch:
+    for the two forms that name agents (add and restore), a module set with no usable ``install_ids`` (STEWRD-REQ-81:
+    the harness names are never passed in their place). The update form names no agent and reads no id. Then, on a
+    new review branch:
 
     - ``add`` (``--target REF``): writes each moved row's ``ref`` and skill names into the module set, runs the Skills
       CLI's ``add <repo>/<path>#<ref> -s <skills> -a <install ids> -y`` per row and ``remove`` for each retired name the
@@ -1521,8 +1527,9 @@ def apply_bmad_core_upgrade(
     install_ids, rows = read_module_set(repo)
     if form != "update" and not install_ids:
         raise UpgradeError(
-            f"{_MODULE_SET_RELATIVE_PATH.as_posix()} names no `install_ids`, the ids the Skills CLI is given: "
-            "refuse to apply (the harness names are not passed in their place)"
+            f"{_MODULE_SET_RELATIVE_PATH.as_posix()} names no usable `install_ids` (a list of ids, none empty, "
+            "none starting with a dash), the ids the Skills CLI is given: refuse to apply (the harness names are "
+            "not passed in their place)"
         )
     cli = skills_cli or default_skills_cli(repo)
     env = _skills_env(repo)

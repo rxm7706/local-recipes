@@ -1159,7 +1159,10 @@ def test_v7_module_row_is_installed_through_the_skills_cli_for_the_install_ids(t
     for harness in (".claude/skills", ".devin/skills"):
         assert os.readlink(root / harness / "bmad-os-demo") == "../../.agents/skills/bmad-os-demo"
     out = capsys.readouterr().out
-    assert "row 'utility' provisioned through the Skills CLI (1 skill(s) from acme/utility/skills#v2.0.0" in out
+    assert (
+        "row 'utility' provisioned through the Skills CLI (1 skill(s) from acme/utility/skills#v2.0.0 "
+        "for 3 install id(s) -> .agents/skills)"
+    ) in out
 
 
 def test_v7_a_provisioned_row_names_the_next_step_and_one_that_ran_nothing_does_not(tmp_path, monkeypatch, capsys):
@@ -1309,6 +1312,14 @@ def test_v7_the_skills_cli_hint_names_the_module_sets_install_ids(tmp_path, monk
         f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -a {' '.join(_THREE)} -y"
     )
     assert provision.skills_cli_command("/some/catalog", cwd=tmp_path) == (
+        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
+    )
+    # A module set that names harnesses and no install id: the hint names no agent, never the harness names.
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    assert "\nharnesses = [" in text
+    module_set.write_text(re.sub(r"(?m)^install_ids = .*\n", "", text), encoding="utf-8")
+    assert provision.skills_cli_command("/some/catalog", cwd=root) == (
         f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
     )
 
@@ -1588,6 +1599,8 @@ def test_v7_a_partial_row_runs_the_cli_for_the_missing_skills_and_links_every_wa
     steps = json.loads(capsys.readouterr().out)
     assert [call[call.index("-s") + 1 : call.index("-a")] for call in calls] == [["slides-generator"]]
     assert (steps["skills_installed"], steps["skills_already_installed"]) == (["slides-generator"], ["mcp-builder"])
+    # The report names what the CLI was given: the install ids, under their own key (Story 172.2).
+    assert steps["install_ids"] == list(_THREE) and "harnesses" not in steps
     for harness in (".claude/skills", ".devin/skills"):
         for skill in ("mcp-builder", "slides-generator"):
             assert os.readlink(root / harness / skill) == f"../../.agents/skills/{skill}", (harness, skill)
@@ -1705,6 +1718,33 @@ def test_v7_a_module_set_that_names_no_install_id_is_refused(tmp_path, monkeypat
         "provision: docs/governance/bmad-module-set.toml names no install id (`install_ids`)" in capsys.readouterr().err
     )
     assert calls == []
+
+
+@pytest.mark.parametrize(
+    ("line", "said"),
+    [
+        ('install_ids = ["claude-code", 5]\n', "`install_ids` holds 5, which is no id"),
+        ('install_ids = ["claude-code", ""]\n', "`install_ids` holds '', which is no id"),
+    ],
+    ids=["a number", "an empty id"],
+)
+def test_v7_an_install_id_that_is_no_id_is_refused_and_no_partial_list_is_passed(
+    tmp_path, monkeypatch, capsys, line, said
+):
+    """Story 172.2's review: an entry of ``install_ids`` that is not a plain id was dropped and the rest passed on; it
+    is named now, and nothing runs."""
+    root = _v7_tree(tmp_path, monkeypatch)
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    module_set.write_text(re.sub(r"(?m)^install_ids = .*\n", line, text), encoding="utf-8")
+    _commit_v7(root)
+    calls: list[list[str]] = []
+    monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
+
+    rc = main(["provision", "--module", "tea"])
+
+    assert rc == EXIT_FAILED
+    assert f"docs/governance/bmad-module-set.toml: {said}" in capsys.readouterr().err
     assert calls == []
 
 

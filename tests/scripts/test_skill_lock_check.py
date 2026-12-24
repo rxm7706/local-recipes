@@ -1211,8 +1211,9 @@ def test_this_repository_passes() -> None:
 def test_this_repositorys_install_ids_lay_the_three_skill_folders_by_the_installers_own_table() -> None:
     """Story 172.2 (STEWRD-CAP-213): the three ids the Skills CLI is given lay the three skill folders, one each, and
     every harness the module set serves reads one of them. The folder of an id is read from ``agents.json`` of the
-    ``bmad-method`` package this environment holds, the table the installer itself reads, so an id whose folder a
-    later installer moves fails here."""
+    ``bmad-method`` package this environment holds, the installer's own table, so an id whose folder a later installer
+    moves fails here. The Skills CLI keeps a table of its own inside its bundled code, which this test does not
+    read: the two agree for these ids at 7.3.0, and a CLI that moved one alone would pass here."""
     table = Path(sys.prefix) / "lib/node_modules/bmad-method/agents.json"
     assert table.is_file(), f"{table} is missing: this module runs in an environment that carries bmad-method"
     data = json.loads(table.read_text(encoding="utf-8"))
@@ -1225,3 +1226,17 @@ def test_this_repositorys_install_ids_lay_the_three_skill_folders_by_the_install
     served = {name: folder_of.get(name) for name in module_set["harnesses"]}
     outside = {name: folder for name, folder in served.items() if folder not in m.FOLDERS}
     assert not outside, f"a served harness reads a folder no install id lays: {outside}"
+
+
+def test_this_repositorys_skills_cli_table_names_the_cli_the_installed_package_carries() -> None:
+    """Story 172.1's review: the ``[skills_cli]`` table says which Skills CLI installs the set and which package
+    carries it. Its package name and version are read here from the copy inside the ``bmad-method`` package this
+    environment holds, and ``carried_by`` from that package's own version."""
+    package = Path(sys.prefix) / "lib/node_modules/bmad-method"
+    assert package.is_dir(), f"{package} is missing: this module runs in an environment that carries bmad-method"
+    carrier = json.loads((package / "package.json").read_text(encoding="utf-8"))
+    cli = json.loads((package / "node_modules/skills/package.json").read_text(encoding="utf-8"))
+    table = tomllib.loads((REPO_ROOT / m.MODULE_SET).read_text(encoding="utf-8"))["skills_cli"]
+
+    assert (table["package"], table["version"]) == (cli["name"], cli["version"])
+    assert table["carried_by"] == f"{carrier['name']} {carrier['version']}"

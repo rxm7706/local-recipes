@@ -1658,7 +1658,7 @@ class InstallRecord:
 
     modules: tuple[ModuleRecord, ...]
     rows: tuple[dict[str, object], ...]
-    harnesses: tuple[str, ...]  # the harnesses the estate serves, by name; never passed to the Skills CLI
+    harnesses: tuple[str, ...]  # the harnesses the estate serves, by name; the Skills CLI is given `install_ids`
     install_ids: tuple[str, ...]  # the ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213)
     lock: dict[str, dict[str, object]]
     orphans: tuple[tuple[str, str, str], ...]  # (skill, the record folder it names, why)
@@ -1669,9 +1669,10 @@ _TOML_KINDS = {bool: "a boolean", int: "an integer", float: "a float", str: "a s
 
 
 def _read_module_set(root: Path) -> dict[str, Any]:
-    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, and when ``source``,
+    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, when ``source``,
     ``harnesses`` or ``install_ids`` is there and is not an array, which the readers below would iterate
-    (DW-steward-165-3-11)."""
+    (DW-steward-165-3-11), and when ``install_ids`` holds an entry that is no id (a non-string or an empty string),
+    so no reader drops it and goes on with the rest (Story 172.2's review)."""
     path = root / skill_tree.MODULE_SET
     if not path.is_file():
         return {}
@@ -1685,6 +1686,9 @@ def _read_module_set(root: Path) -> dict[str, Any]:
         if not isinstance(value, list):
             kind = _TOML_KINDS.get(type(value), type(value).__name__)
             raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()}: `{key}` is not an array (it is {kind})")
+    for item in document.get("install_ids", []):
+        if not isinstance(item, str) or not item:
+            raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()}: `install_ids` holds {item!r}, which is no id")
     return document
 
 
@@ -2142,7 +2146,7 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
     Every wanted skill is first held to ``skill_tree.refuse_write``. A row whose skills the lock already holds at the
     row's ref, each a real folder, runs nothing: each missing harness link is made and the row is reported installed.
     Otherwise, on a committed tree whose paths the CLI may write, the CLI installs the missing skills (only those) for
-    the module set's harnesses; the lock is read again, and a skill it still does not hold fails the run. Every wanted
+    the module set's install ids; the lock is read again, and a skill it still does not hold fails the run. Every wanted
     skill then gets its missing harness links. ``FileNotFoundError`` names a missing row or a missing CLI,
     ``RuntimeError`` a refusal, ``subprocess.CalledProcessError`` a CLI that exited non-zero, and
     ``SkillsCliDidNotFinish`` one stopped at its timeout or whose ``node`` could not be run; nothing is written before a

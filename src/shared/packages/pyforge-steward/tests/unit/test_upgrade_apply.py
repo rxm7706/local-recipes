@@ -332,21 +332,38 @@ def test_no_skills_cli_call_of_an_add_apply_carries_a_harness_name_that_is_no_in
         assert not served_only.intersection(agents), args
 
 
-@pytest.mark.parametrize("form", ["add", "restore"])
-def test_an_apply_on_a_module_set_with_no_install_ids_is_refused_before_anything_runs(
-    tmp_path: Path, form: str
-) -> None:
-    """Story 172.2 (STEWRD-REQ-81): with no install ids the apply names the key and runs nothing; it does not fall
-    back to the harness names."""
-    repo = v7_repo(tmp_path / "repo")
+#: What may stand where the module set's ``install_ids`` line stands, none of it a list of plain ids.
+_NO_USABLE_INSTALL_IDS = {
+    "no key": "",
+    "an empty list": "install_ids = []\n",
+    "a string": 'install_ids = "claude-code"\n',
+    "a list with a number": 'install_ids = ["claude-code", 5]\n',
+    "an empty id": 'install_ids = ["claude-code", ""]\n',
+    "an id that starts with a dash": 'install_ids = ["--global", "devin", "universal"]\n',
+}
+
+
+def _replace_install_ids(repo: Path, line: str) -> None:
     module_set = repo / "docs/governance/bmad-module-set.toml"
     text = module_set.read_text(encoding="utf-8")
     assert "\ninstall_ids = " in text
     module_set.write_text(
-        "".join(line for line in text.splitlines(keepends=True) if not line.startswith("install_ids = ")),
+        "".join(line if kept.startswith("install_ids = ") else kept for kept in text.splitlines(keepends=True)),
         encoding="utf-8",
     )
-    git(repo, "commit", "-qam", "the module set names no install id")
+    git(repo, "commit", "-qam", "the module set's install ids are changed")
+
+
+@pytest.mark.parametrize("form", ["add", "restore"])
+@pytest.mark.parametrize("line", _NO_USABLE_INSTALL_IDS.values(), ids=_NO_USABLE_INSTALL_IDS.keys())
+def test_an_apply_on_a_module_set_with_no_usable_install_ids_is_refused_before_anything_runs(
+    tmp_path: Path, form: str, line: str
+) -> None:
+    """Story 172.2 (STEWRD-REQ-81): the add and restore forms name the key and run nothing when ``install_ids`` is
+    missing, empty or holds anything but plain ids. They do not fall back to the harness names, and they do not go
+    on with the entries that are left."""
+    repo = v7_repo(tmp_path / "repo")
+    _replace_install_ids(repo, line)
     fake = FakeTools(repo, target=target_tree(tmp_path / "target"))
     branches = _branches(repo)
     moved = {"target_ref": TARGET_REF, "target_tree": tmp_path / "target"} if form == "add" else {}
@@ -356,6 +373,18 @@ def test_an_apply_on_a_module_set_with_no_install_ids_is_refused_before_anything
 
     assert fake.calls == []
     assert _branches(repo) == branches
+
+
+def test_the_update_form_names_no_agent_and_reads_no_install_id(tmp_path: Path) -> None:
+    """The Skills CLI's ``update`` takes no ``-a``, so the update form is as it was before Story 172.2: it names no
+    agent, and a module set with no install ids does not stop it (DW-steward-172-2-1 holds what that leaves)."""
+    repo = v7_repo(tmp_path / "repo")
+    _replace_install_ids(repo, "")
+    fake = FakeTools(repo, update_moves=("bmad-alpha",), update_ref="v7.9.9")
+
+    upgrade.apply_bmad_core_upgrade(repo=repo, form="update", runner=fake, skills_cli=Path("/fake/cli.mjs"))
+
+    assert fake.argvs()[0][2:] == ("update", "-p", "-y")
 
 
 def test_an_apply_whose_installs_change_nothing_is_a_refusal(tmp_path: Path) -> None:

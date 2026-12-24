@@ -18,7 +18,8 @@ harnesses = ["claude-code", "cursor", "antigravity", "codex", "github-copilot", 
 
 # The ids the Skills CLI is given, one for each of those three folders: operator ruling 2026-12-23, 'Three to install,
 # seven named' (steward Story 172.2, STEWRD-CAP-213). `universal` is the CLI's id for `.agents/skills/`, so a harness
-# that reads that folder needs no id of its own. Steward passes these after `-a`, never a name from `harnesses`.
+# that reads that folder needs no id of its own. Steward passes these after `-a` and no other id; `claude-code` and
+# `devin` are in both lists.
 install_ids = ["claude-code", "devin", "universal"]
 
 # The Skills CLI that installs the set is the copy the locked `bmad-method` conda package carries

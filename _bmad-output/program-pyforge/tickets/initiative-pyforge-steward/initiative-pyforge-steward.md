@@ -122,7 +122,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-78 (FR-79): The module set, the lock and each harness shall list neither `bmad-build` nor `bmad-build-auto`. ← STEWRD-CAP-211
 - STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall list each configuration key that sets an email, as git reports it. ← STEWRD-CAP-212
 - STEWRD-REQ-80 (FR-81): `pixi.lock` shall hold `bmad-method` at 7.3.0 build 1 or later, each record named in the module set's Skills CLI table. ← STEWRD-CAP-196
-- STEWRD-REQ-81 (FR-82): WHEN Steward runs the Skills CLI, Steward shall pass the module set's install ids, never its harness names. ← STEWRD-CAP-213
+- STEWRD-REQ-81 (FR-82): WHEN Steward names agents to the Skills CLI, Steward shall name the module set's install ids and no other id. ← STEWRD-CAP-213
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
