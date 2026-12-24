@@ -6,8 +6,8 @@ hold only relative links to it. Each test here builds a fixture repository laid 
 locked skill, Skill Forge's estate entries (two ``skf-*`` skills and the ``shared`` and ``knowledge`` folders beside
 them), a link to each in ``.claude/skills/`` and a link to each skill in ``.devin/skills/``, a lock, a module set and an
 estate list, all committed, and this repository's own layout check (``scripts/skill_lock_check.py``) copied in. It runs
-one of steward's writers of a skill folder (the upgrade duty's lay step, module provisioning by the plugin path and by a
-module's installer) and holds the tree to that check, run as its command: it exits 0 once the run's output is staged, as
+one of steward's writers of a skill folder (the upgrade duty's lay step, module provisioning by a row, whole or one
+named skill of it) and holds the tree to that check, run as its command: it exits 0 once the run's output is staged, as
 the duty's review commit or the operator's commit would stage it, and a second run changes nothing. A planted writer that
 puts a real folder in a harness folder fails the same assertion on the check's own ``[layout]`` line. The writers
 refuse to write through a link, leave a link that resolves, and refuse a name a locked module owns, by the check's
@@ -18,6 +18,7 @@ It reads ``scripts/skill_lock_check.py`` outside steward's package, so it runs i
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -44,7 +45,6 @@ SEVEN = ("claude-code", "cursor", "antigravity", "codex", "github-copilot", "dev
 THREE = ("claude-code", "devin", "universal")
 SHA = "1" * 40
 PACKAGED_SOURCE = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src"
-LABS_SHARE = ".pixi/envs/pyforge-guild/share/bmad-labs-skills/skills"
 
 # The estate's entries as the fixture lays them, each a real folder under .agents/skills/ (a skill holds a SKILL.md).
 ESTATE_TREE = {
@@ -251,7 +251,7 @@ def _one_tree(
         if not os.path.lexists(root / ".claude/skills" / name):
             _link(root, name)
     _write(root, {f"{PACKAGED_SOURCE}/{rel}": body for rel, body in PACKAGED_TREE.items()})
-    _write(root, {f"{LABS_SHARE}/mcp-builder/SKILL.md": "# mcp-builder\n", SKILLS_CLI: "// the Skills CLI\n"})
+    _write(root, {SKILLS_CLI: "// the Skills CLI\n"})
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "a tree laid as Story 164.9 leaves it")
     return root
@@ -480,7 +480,7 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
 
-    provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+    provision.provision_row("labs", cwd=root, only=("mcp-builder",))
 
     _assert_one_tree(root)
     assert (root / CANONICAL / "mcp-builder").is_dir() and not (root / CANONICAL / "mcp-builder").is_symlink()
@@ -494,7 +494,7 @@ def test_provisioning_writes_the_real_tree_and_makes_both_links(
     _git(root, "commit", "-q", "-m", "provisioned")
 
     before = _snapshot(root)
-    steps = provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+    steps = provision.provision_row("labs", cwd=root, only=("mcp-builder",))
 
     assert steps["skills_installed"] == [] and steps["skills_already_installed"] == ["mcp-builder"]
     assert len(calls) == 1
@@ -506,13 +506,15 @@ def test_provisioning_a_module_by_its_row_writes_the_real_tree_and_makes_both_li
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Story 165.3: `--module utility-skills`, the 6.x name of the utility row, installs that row through the Skills
-    CLI, never the 6.x installer; the layout check exits 0 after it."""
+    CLI; the layout check exits 0 after it."""
     root = _one_tree(tmp_path / "repo", rows=("utility",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
-    monkeypatch.setattr(provision, "_provision_conda_install", lambda *a, **k: pytest.fail("the 6.x installer ran"))
+    monkeypatch.setattr(provision, "repo_root", lambda: root)
 
-    provision.provision_module("utility-skills", cwd=root)
+    result = provision.ProvisionDuty().run(argparse.Namespace(module="utility-skills"))
+
+    assert result.ok, result.summary
 
     assert [call[3:6] for call in calls] == [["acme/utility/skills#v2.0.0", "-s", "bmad-os-demo"]]
     assert (root / CANONICAL / "bmad-os-demo/SKILL.md").read_text(encoding="utf-8") == UPSTREAM["bmad-os-demo"][
@@ -534,7 +536,7 @@ def test_provisioning_tea_by_its_row_holds_the_store_answer_and_leaves_one_tree(
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
 
-    steps = provision.provision_module("tea", cwd=root)
+    steps = provision.provision_row("tea", cwd=root)
 
     assert steps["skills_installed"] == ["bmod-tea", "bmad-tea"]
     config = tomllib.loads((root / "_bmad/custom/config.toml").read_text(encoding="utf-8"))
@@ -557,7 +559,7 @@ def test_provisioning_refuses_a_foreign_folder_in_the_real_tree_that_no_harness_
     with pytest.raises(
         RuntimeError, match=r"\.agents/skills/mcp-builder is a real folder and the lock does not hold it"
     ):
-        provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+        provision.provision_row("labs", cwd=root, only=("mcp-builder",))
 
     assert calls == []
     assert _snapshot(root) == before
@@ -568,7 +570,7 @@ def test_provisioning_refuses_to_write_through_a_link(tmp_path: Path, monkeypatc
     root = _one_tree(tmp_path / "repo", rows=("labs",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
-    provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+    provision.provision_row("labs", cwd=root, only=("mcp-builder",))
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     (elsewhere / "keep.md").write_text("not this estate's\n", encoding="utf-8")
@@ -576,41 +578,29 @@ def test_provisioning_refuses_to_write_through_a_link(tmp_path: Path, monkeypatc
     (root / CANONICAL / "mcp-builder").symlink_to(elsewhere, target_is_directory=True)
 
     with pytest.raises(RuntimeError, match=r"\.agents/skills/mcp-builder is a link"):
-        provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+        provision.provision_row("labs", cwd=root, only=("mcp-builder",))
 
     assert len(calls) == 1
     assert sorted(p.name for p in elsewhere.iterdir()) == ["keep.md"]
     assert (root / CANONICAL / "mcp-builder").is_symlink()
 
 
-def test_the_install_step_refuses_a_target_that_is_a_link(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-    before = _snapshot(root)
-
-    with pytest.raises(RuntimeError, match=r"skf-alpha is a link"):
-        provision._install_tree(root / PACKAGED_SOURCE / "skf-alpha", root / ".claude/skills/skf-alpha")
-
-    assert _snapshot(root) == before
-    assert not any(p.name.startswith(".skf-alpha.") for p in (root / ".claude/skills").iterdir())
-
-
-def test_provisioning_a_name_a_locked_module_owns_runs_no_steward_writer_and_writes_nothing(
+def test_provisioning_a_name_a_locked_module_owns_runs_nothing_and_writes_nothing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A name a locked module owns is the Skills CLI's to write. Once the labs row is installed, a roster left from
-    before the move that names mcp-builder changes nothing: provisioning runs neither the CLI again nor steward's own
-    6.x writer, and writes nothing."""
+    before the move that names mcp-builder changes nothing: provisioning does not run the CLI again and writes
+    nothing."""
     root = _one_tree(tmp_path / "repo", rows=("labs",), roster=("mcp-builder",))
     calls: list[list[str]] = []
     monkeypatch.setattr(provision, "_run_skills_cli", _fake_skills_cli(root, calls))
-    provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+    provision.provision_row("labs", cwd=root, only=("mcp-builder",))
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "provisioned")
-    monkeypatch.setattr(provision, "_copy_setup_skill_dirs", lambda *a, **k: pytest.fail("a 6.x writer ran"))
     config = (root / "_bmad/custom/config.toml").read_bytes()
     before = _snapshot(root)
 
-    provision.provision_plugin_skill("labs", "mcp-builder", cwd=root)
+    provision.provision_row("labs", cwd=root, only=("mcp-builder",))
 
     assert len(calls) == 1
     assert _snapshot(root) == before

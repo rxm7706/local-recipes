@@ -1395,7 +1395,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred 66b476615235 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: the conda-install backend whose failure left copied skill folders behind is gone with the installers it ran (steward Story 173.2): no code of steward copies a skill folder when it provisions, and `--module` runs the module set's row alone (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:323)
   verified: 2026-10-01 — STANDS — Narrower than recorded: only the conda-install backend is still affected. src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1103-1139 _provision_conda_install runs the installer (which copies skills into .claude/skills) at :1105, then can raise at :1117-1121 (skills missing), :1127-1134 (module.yaml missing or malformed) or :1139 (_record_module_manifest) with no cleanup. A retry then finds already_installed False (:1099) and _check_skill_name_collisions (:689-720) refuses on the module's own leftover dirs. The setup-skill backend was fixed by Story 46.4: :974-986 defer _copy_setup_skill_dirs until after both subprocesses succeed, and name this self-lock. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -8711,7 +8712,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-06 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   verified: 2026-12-06 — narrowed to the operator's half — marshal Story 1.13 checked bmad-loop 0.13.2 against marshal (marshal's package and live-tree halves exit 0 in an environment carrying 0.13.2) and widened `src/shared/packages/pyforge-marshal/pyproject.toml`'s cap to `bmad-loop>=0.11.0,<0.14`; a `pixi lock` with the `pyforge-marshal` floor raised to `>=0.13.2` solved the whole `estate` solve-group (exit 0). Open: the operator uploads bmad-suite 2026.12.6 to SelfExplainML, and the `bmad-suite-full` floor then moves through the lock. A floor move to 0.13.2 drops `textual` and `pyte` from every `estate` environment (`DW-steward-100-15-3`).
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: no environment names `bmad-suite` any more, so no solve-group has to take it. Steward Story 173.2 removed the environment `bmad-suite-full` and its feature on the operator's ruling of 2026-12-24 (tests/packaging/test_bmad_suite_full_feature.py:37)
 
 ### DW-steward-100-15-3: conda-forge's `bmad-loop` 0.13.2 dropped `textual`, `tomlkit`, `pyte`, `rich` and `httpx` from its run requirements while upstream's pyproject at v0.13.2 still declares the `tui` and `opencode` extras; the in-repo recipe keeps them.
 
@@ -9046,7 +9048,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 35de22b1daf5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: TEA's conda package left the lock, so no `tea-test-review` command is left to disagree with TEA's skills (steward Story 173.2, operator ruling of 2026-12-24). No bmad record of `pixi.lock` comes from another channel than conda-forge (src/shared/packages/pyforge-steward/tests/meta/test_bmad_packages_come_from_conda_forge.py:120), and marshal's TEA review lens runs the locked skill `bmad-tea-test-review` itself (_bmad/custom/bmad-review.toml:57)
   verified: 2026-12-18 — still-open — the Guild still installs TEA 1.27.2 (pixi.lock:33, `bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda`, from the floor at pixi.toml:1008, read 2026-12-18) while the lock lays TEA's skills at v4.10.3; it closes on the operator's upload of TEA 4.10.3 to a workspace channel and a floor move in `pixi.toml`, a shared file
 
 ### DW-steward-164-6-6: `steward suite advance` can still advance a member that left the suite's active set, by name: it builds its report over all 13 roster rows.
@@ -10419,7 +10422,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 6ed742b9b5bd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: steward Story 173.2 is the Story that retires the path. The install-class backends, the conda `*-install` installers, `merge-config.py` and the 6.x roster are gone: `--module` has one route, the module set's row (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:323), a tree with no module set is refused and runs no installer (src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py:66), and the contract's `merge-config.py` row is removed
   verified: 2026-12-18 — still-open — retiring the 6.x path is a Story of its own, and the lead's decision of 2026-12-12 keeps it until one is named: `provision_module` still branches on `_is_v7_tree` and falls to `_SUPPORTED_MODULES` (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1249, :1269 and :454, read 2026-12-18), which 54 uses in 10 steward files reach (`git grep -c _SUPPORTED_MODULES -- src/shared/packages/pyforge-steward`), with the conda `*-install` installers, `merge-config.py` and the 6.x fixtures of their tests; removing it is a requirement change (the contract's `merge-config.py` row) and more than about an hour
 
 ### DW-steward-165-3-3: The Manticore Studio how-to still installs with the 6.x installer's `--custom-source` form.

@@ -816,7 +816,8 @@ def test_wielded_rows_derive_from_suite_packages_module_class_only(tmp_path: Pat
     assert {r.description for r in rows} == {""}
     assert {r.version for r in rows} == {None}
     by_name = {r.name: r for r in rows}
-    assert by_name["bmad-method-test-architecture-enterprise"].install_hint == "steward provision --module tea"
+    # no module set, so no row to install TEA by, and no command to print (Story 173.2)
+    assert by_name["bmad-method-test-architecture-enterprise"].install_hint is None
 
 
 def test_the_catalog_lists_only_the_members_the_suite_still_wields(tmp_path: Path) -> None:

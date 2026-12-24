@@ -133,7 +133,7 @@ class SuitePackageDef:
     install_class: str = INSTALL_CLASS_MODULE
     wire_pixi_task: str | None = None  # vscode-extension class: pixi task name
     cli_bin: str | None = None  # cli class: executable expected on PATH (default: name)
-    # Story 46.9: the provision.py `_SUPPORTED_MODULES` key (suite:AD-9 roster read).
+    # Story 46.9: the module's code, or the 6.x name of the module-set row it became, read from the install record.
     module_code: str | None = None
     # Story 164.6: left the suite's active set; the row stays, as the manifest's does (CAP-40).
     deprecated: bool = False
@@ -727,16 +727,14 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
                 ok=True,
                 detail="VS Code extension / web: pixi install task not declared",
             )
-        # Story 46.9 (AD-9): a registered module_code reads the roster
-        # `--list-modules` and provision.py's own post-success gate already
-        # treat as the single source of truth, instead of re-deriving an
-        # imprecise skills/_bmad census a second way. `bmb` (no module_code)
-        # still falls through to the (now five-name-aware) census below.
+        # Story 46.9 (AD-9): a registered module_code reads the states
+        # `--list-modules` reports, instead of re-deriving an imprecise
+        # skills/_bmad census a second way. `bmb` (no module_code) still
+        # falls through to the (now five-name-aware) census below.
         if pkg.module_code is not None:
-            # Story 165.3: on a v7 tree the states are the install record's, keyed by module and by module-set row.
-            v7 = read_install_record(cwd=repo) is not None
-            code = _V6_MODULE_NAMES.get(pkg.module_code, pkg.module_code) if v7 else pkg.module_code
-            source = f"install record: {code}" if v7 else f"AD-9 roster: modules.{code}"
+            # Story 165.3: the states are the install record's, keyed by module and by module-set row.
+            code = _V6_MODULE_NAMES.get(pkg.module_code, pkg.module_code)
+            source = f"install record: {code}"
             state = module_install_states(cwd=repo).get(code)
             if state == "installed":
                 return StageProbe(value="wired", ok=True, detail=f"{source} installed")
