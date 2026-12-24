@@ -18,8 +18,8 @@ The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/f
 | the skill names the verbs it left out | `SKILL.md:131` to `:134`, `contracts:207` to `:303` | T `:349`, against `T:118`, which reads the parser; T `:478` | before: 14 verbs with no row and 14 with no paragraph; now: 0 and 0 |
 | a verb or a sub-verb the parser has not is named | `T:191`, `:209` | T `:510`; `planted.py` | exit 0; each of seven planted names is reported |
 | the cited lines land on the names they cite | `SKILL.md:36`, `:175`, `:255`, `:256` | T `:297`, T `:521`, T `:387`; `src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py:124` | before: 4 citations named, `pyproject.toml:L53` twice and `L57` twice; now: none |
-| the body fits skill-check's limits | `SKILL.md` | T `:361`; T's `body_size` | exit 0; 395 lines of 500, 4264 tokens of 5000 |
-| the source commit is in this repository | `metadata.json:9`, `provenance-map.json:6` | `git cat-file -e 07080201fade6557def889ec5a8af91ed36ad666^{commit}`; `git log -1 --format=%H -- src/shared/packages/pyforge-marshal/src` | exit 0; the same commit. The commit named before, `ea2538589c`: `could not get object info` |
+| the body fits skill-check's limits | `SKILL.md` | T `:361`; T's `body_size` | exit 0; 395 lines of 500, 4284 tokens of 5000 |
+| the source commit is in this repository | `metadata.json:9`, `provenance-map.json:6` | `git cat-file -e 07080201fade6557def889ec5a8af91ed36ad666^{commit}`; `git log -1 --format=%H -- src/shared/packages/pyforge-marshal/src` | exit 0; the same commit when the row was written, and marshal Story 142.5 changed the source after it. The commit named before, `ea2538589c`: `could not get object info` |
 | the extract at that source against `provenance-map.json` | `provenance-map.json` | `skf-extract-public-api.py --mode full` with the brief, then `compare_sigs.py` | exit 0; 167 exports in both, the same lines; one signature differs in the blanks around `=` (`run_preflight`) |
 | the seed templates name the result file beside the plan | `F` `dream-first-workflow.md.j2:7`, `tiers.md.j2:4` | U `:147` | before: exit 1, 2 failed; now: passed |
 | the seed templates name the skill that writes the spec and what marshal runs | `F` `dream-first-workflow.md.j2:3`, `:11`, `portability-contract.md.j2:5` | U `:155`, `:167`; `git grep -n "docs/dreams" -- src/shared/packages/pyforge-marshal/src ':(exclude)*/seed/*'` | before: exit 1, 3 failed; now: passed; the search prints `cli/challenge.py:84` and `core/dispatch_reverify.py:98` |
@@ -37,12 +37,12 @@ The writes of each verb the skill describes, read from the code: a branch create
 | `factory dispatch`, the launch (`:48`) | creates the worktree and the story branch from `origin/main` | `cli/dispatch.py:1766` |
 | the same | starts the build session | `cli/dispatch.py:4001` |
 | the same | starts the detached supervisor | `cli/dispatch.py:4129` |
-| the same | with its switches on, starts a paid `readiness` review session first (`:162`) | `cli/dispatch.py:3798`, `cli/challenge.py:722`, `adapters/challenge_harness.py:280` |
+| the same | with its switches on, starts a paid `readiness` review session first (`:164`) | `cli/dispatch.py:3798`, `cli/challenge.py:722`, `adapters/challenge_harness.py:280` |
 | the same | a file that is `built`: no session; the calling process verifies and lands it | `cli/dispatch.py:3704`, `:1476` |
 | the supervisor of a dispatch (`:63`) | commits on the story branch: the checkpoint of an idle session | `dispatch_supervisor/__main__.py:2865`, `core/worktree_checkpoint.py:63` |
 | the same | commits what a finished session left, or a blocked one, or a repair session | `dispatch_supervisor/__main__.py:1745`, `:1002`, `:266` |
 | the same | commits ruff's fixes, `environment.yaml`, a repeated frontmatter key | `core/dispatch_ruff_format.py:234`, `core/dispatch_environment_yaml.py:77`, `core/dispatch_spec_frontmatter.py:411` |
-| the same | commits the follow-up bullets (`:93`) and the `retro(cfe):` files, both in the verification | `dispatch_verify.py:577`, `core/dispatch_cfe_commit.py:249` |
+| the same | commits the follow-up bullets (`:95`) and the `retro(cfe):` files, both in the verification | `dispatch_verify.py:577`, `core/dispatch_cfe_commit.py:249` |
 | the same | pushes the story branch before it verifies | `dispatch_supervisor/__main__.py:2284` |
 | the same | with `verify_fix_loop` on, starts one repair session | `dispatch_supervisor/__main__.py:1469` |
 | the same | after a repair session, commits memlog lines and surface stamps on the story branch | `dispatch_supervisor/__main__.py:1609`, `:1179`, `dispatch_land.py:783`, `:849`, `:917` |
@@ -60,7 +60,7 @@ The writes of each verb the skill describes, read from the code: a branch create
 | `factory dispatch-attach`, `dispatch-resume` (`:153`) | start the supervisor again, with the writes of the supervisor and the landing | `cli/dispatch.py:4193`, `:4451`, `:4538` |
 | `factory checkpoint` (`:160`) | one local commit in the dispatch worktree, or in the loop home | `cli/checkpoint.py:58`, `:89` |
 | `factory drain`, `factory dispatch --stories` (`:121`, `:115`) | the launch of a dispatch for each story, with the writes above | `cli/dispatch.py:6359` |
-| the same | a review session for an open follow-up review row, by the same call; the rows join the backlog at `:5874` | `cli/dispatch.py:6359` |
+| `factory drain` alone | a review session for an open follow-up review row, by the same call; the rows join the backlog at `:5874` | `cli/dispatch.py:6359` |
 | the same | starts the campaign supervisor | `cli/dispatch.py:7107`, `:6742` |
 | `factory spin`, `attach`, `resume` (`:134`) | none: they refuse while parked | `cli/spin.py:1123` |
 | `factory challenge` (`:164`) | starts a paid review session; `--audit` one for each review; no commit | `cli/challenge.py:722`, `:1032`, `adapters/challenge_harness.py:280` |
@@ -205,11 +205,12 @@ Not run or not verified:
 
 ## Review
 
-Three rounds so far by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-3` of this effort.
+Four rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-3` of this effort.
 
 - Round 1 ended with FAIL (code). The second part of this file answers it.
 - Round 2, on `97186aee`, ended with FAIL (code) for two sentences on what `land-story` and a landing write. The builder then listed the writes of each verb from the code: the table above.
-- Round 3, on `a7c86804`, ended with FAIL (code) for one sentence, on the branch `land-story` merges, with four minor points. The lead corrected all five and moved the one citation Story 142.5 displaced. The reviewer has not read these corrections yet.
+- Round 3, on `a7c86804`, ended with FAIL (code) for one sentence, on the branch `land-story` merges, with four minor points. The lead corrected all five and moved the one citation Story 142.5 displaced.
+- Round 4, on `f234d4fe`, read these corrections and passed, with six minor points: three numbers in this file, the row on follow-up reviews in the table, the source commit `SKILL.md` names, and the condition of the commits after a repair session. The lead corrected them after that round; the pass does not cover those last edits.
 
 | Finding of round 3 | What the lead did |
 | --- | --- |
@@ -219,4 +220,4 @@ Three rounds so far by one independent reviewer, who did not build the Story. Th
 | 4, `checkpoint` and a run with no recorded session | `SKILL.md:127`, `contracts:160` |
 | 5, the fast-forward moves the branch that is checked out | `contracts:81` |
 
-- Verdict: FAIL
+- Verdict: PASS

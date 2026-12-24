@@ -66,8 +66,8 @@ session left uncommitted, and its repairs before verification: ruff's fixes, a r
 repeated key in the plan's frontmatter, and conda-forge-expert files as one `retro(cfe):` commit. It pushes the branch
 before it verifies [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L2284]. When verification fails and the
 switch `pyforge.marshal.verify_fix_loop` is on, it can start one more model session in the worktree to repair it
-[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1469]; it commits what that session changed, and a memlog line
-and a new stamp for each initiative whose governed files it moved
+[SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1469]; when that session finishes, it commits what the session
+changed, and a memlog line and a new stamp for each initiative whose governed files it moved
 [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L1609]. When a run that made progress ends failed, blocked or
 stopped from outside and `pyforge.marshal.preserve_refs` is on, it tags the worktree under `preserve/` and pushes the
 tag to `origin` [SRC:src/pyforge/marshal/dispatch_supervisor/__main__.py:L439].

@@ -9,8 +9,8 @@ description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory di
 
 Compiles `src/shared/packages/pyforge-marshal/` (PyPI `pyforge-marshal` 0.1.0) as an
 agentskills.io content skill for the **marshal** station. Source: local path
-`src/shared/packages/pyforge-marshal` @ commit `07080201fa` (`source_ref: local`; the last
-commit that changed the package's source).
+`src/shared/packages/pyforge-marshal` @ commit `07080201fa` (`source_ref: local`; marshal
+Story 142.5 changed the land gate after it, and its citation in the reference follows that change).
 Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; 167 exports, all T1).
 First compiled from `865b95dc951` (Story 29.1); recompiled in place at 0.1.0 on
 2026-11-01 (steward Story 29.4) from the widened scope (`cli/spin.py`,
