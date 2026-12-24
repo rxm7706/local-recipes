@@ -166,7 +166,7 @@ The file is `story-a-landing-reuses-its-verified-verdict-when-only-plan.md`. Bel
 Two rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
 
 - Round 1, on `dfe32077`, ended with FAIL (code): a failed round below a new heading could land, four further faults and six wordings. The second part of this file answers them.
-- Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in the commit after `dc0b3c0e`; the reviewer read that commit in the closeout.
+- Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in the commit after `dc0b3c0e`, which the reviewer has not read yet.
 
 | Finding of round 2 | What the lead did |
 | --- | --- |
