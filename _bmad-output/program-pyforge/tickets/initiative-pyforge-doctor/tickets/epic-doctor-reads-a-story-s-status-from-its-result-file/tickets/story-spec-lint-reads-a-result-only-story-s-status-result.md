@@ -115,3 +115,9 @@ Verdict: FAIL
 
 The sentence is removed, the first review's words are quoted, and the docstring is wrapped, in the commit that adds these lines. A fourth review reads that commit.
 
+Fourth independent review, 2026-12-24, by another session, read-only, on `b512d025`: PASS, with two minor findings, both on the wording of this section. The paragraph on the third review says "the line above" of the first review's verdict, which stands several paragraphs higher; and the paragraph after it says a sentence was removed, where the clause after its semicolon was removed and the rest of the sentence stands. The review found the test file's code unchanged, the docstring's words the same as before, and the third review's three findings answered.
+
+Neither wording is corrected.
+
+Verdict: PASS
+
