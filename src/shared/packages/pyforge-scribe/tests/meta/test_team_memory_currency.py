@@ -65,7 +65,7 @@ TIERS = ("detector", "hook", "prose")
 HOLDS = ("enforcement", "path")
 #: The kept list's bound is the list: the number of rows it held when Story 46.3 landed. Lower it with the list; the
 #: bound test fails when the list is shorter than its bound, so the list cannot grow back to a bound it left.
-KEPT_ROW_LIMIT = 274
+KEPT_ROW_LIMIT = 273
 #: What the live reader must have found to judge anything: a wrong memory path, a registry the loader could not read
 #: or a roster with no denials would otherwise judge nothing and pass.
 RECORD_FLOOR = 200
