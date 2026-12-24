@@ -16208,10 +16208,17 @@ Story 142.1's first build read a review's verdict out of the prose under `## Rev
 
 The lead's design for the rebuild, under the operator's ruling of this date that marshal reads the file v7.3.0 writes and takes the careful reading where v7.3.0 has no twin (this is the lead's design, not the operator's words):
 
-- Only the exact line `Verdict: PASS` or `Verdict: FAIL`, in a section whose level-2 heading begins `Review`, is a verdict; the last one in the file decides.
-- A result file whose `review` key names a level other than `none` and that holds no verdict line is refused by the land gate.
-- A file that carries `## Review Triage Log` reads as it did before the Story, and a later verdict line never clears a failing log.
-- The team's build settings file tells a build that runs a review to write the line.
+- The rule reads only a file whose frontmatter carries the key `review`; a file without the key reads as it did before the Story.
+- A review section is a level-2 heading that holds the word `review` or `re-review`, singular or plural, in any letter case; `## Review Triage Log` keeps its own reader.
+- A verdict is the exact line `Verdict: PASS` or `Verdict: FAIL`, after an optional list marker, outside a code fence.
+- The closing line of the last review section decides: `Verdict: PASS` permits, `Verdict: FAIL` refuses, and any other closing line refuses.
+- A line of a review section that begins with the word `verdict` and a colon and is not one of the two exact forms refuses, wherever it stands.
+- A `review` key that reads `none`, or is empty, owes nothing; a file whose key names a level and that holds no review section is refused.
+- A file that carries `## Review Triage Log` reads as it did before the Story, and a verdict line never clears a failing log.
+- A blocked stop is read from the keys alone, without the heading `## Auto Run Result`, only for a result file; a plan reads as it did before the Story.
+- The team's build settings file tells a build that runs a review to end its review section with the line and to write nothing below it.
+
+The design reached this form in three steps, each after a builder or a reviewer showed a fault in the one before. The first form let the last exact line in the file decide, and a failed review written in looser words after a passing one landed. Reading every file by the rule refused five finished steward plans whose review sections were written before the line existed, so the rule reads only a file that carries the `review` key, which the v7.3.0 build skill writes and the ticket script does not. The rule guards against a careless record, not a hostile one: Story 142.1's result file lists the forms it still lets through.
 
 The same build found that marshal's verification binds to a `## Verification` section with a `**Commands:**` list, while a v7.3.0 build writes `## Verification & AC Proof` with a table, so a v7.3.0 build that ends `built` would be refused (the row DW-marshal-142-1). Marshal binds to the table's commands; Story 142.4 carries it.
 
