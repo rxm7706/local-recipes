@@ -22,7 +22,7 @@ the CLI, never to you)
 - [Writing and debugging tests](hubs/test-design.md) — writing a test, or one that is red in only one environment
 - [Measuring and speeding up code](hubs/perf-measurement.md) — profiling, benchmarking or speeding up code or a suite
 - [Deploy, platform and secret scans](hubs/deploy-platform-security.md) — NKP on kind, secret patterns and redaction, or Langflow platform tests
-- [Skills, BMAD and lint tooling](hubs/skills-tooling.md) — skill rebuilds, a BMAD upgrade or a BMAD v7 name, a conda-forge retro, a claim about rattler-build, pixi or conda-smithy, or ruff/mypy by hand
+- [Skills, BMAD and lint tooling](hubs/skills-tooling.md) — skill rebuilds, a BMAD upgrade or a BMAD v7 name, a conda-forge retro, a claim about rattler-build, pixi or conda-smithy, Kedro, Kedro-Viz, Vizro or an EGM review, or ruff/mypy by hand
 - [Orchestration: sessions, subagents and briefs](hubs/orchestration.md) — briefing, starting or coordinating another session or subagent, or acting on its report
 - [General feedback](hubs/feedback.md) — no topic hub above fits
 
