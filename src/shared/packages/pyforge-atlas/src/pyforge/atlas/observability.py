@@ -6,9 +6,11 @@ module in ``pyforge.atlas`` permitted to import ``openlineage`` / ``opentelemetr
 ``tests/unit/catalog/test_no_inline_io.py::test_observability_libs_only_in_observability``).
 All instrumentation lives here, in a Kedro **Hooks** implementation registered in
 ``settings.HOOKS`` — so EVERY entry point inherits it once (AD-23): a ``kedro run``
-picks up the settings hooks natively, and a Dagster run picks them up too because
-C1's :class:`kedro_dagster.KedroProjectTranslator` runs each node through
-``KedroSession.run`` (settings hooks included). Nodes stay pure DataFrame→DataFrame
+picks up the settings hooks natively, and a Dagster run picks up the node hooks too,
+because kedro-dagster fires them from each node's op through the same hook manager (it
+calls ``Node.run()`` itself, not ``KedroSession.run``). The two pipeline hooks fire only from
+kedro-dagster's hook ops, which no job atlas defines holds today (``DW-atlas-6-3``), so a
+Dagster run of an atlas job opens no pipeline span. Nodes stay pure DataFrame→DataFrame
 (AD-2/AD-6); no instrumentation ever touches a node body.
 
 What is captured

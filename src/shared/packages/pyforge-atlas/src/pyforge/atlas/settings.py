@@ -14,7 +14,7 @@ import os
 # processes writing the same Parquet from different directories).
 #
 # On the Dagster plane this holds for the job kedro-dagster translates, whose two hook ops
-# fire the pipeline hooks. The jobs atlas itself defines select node ops only
+# fire the pipeline hooks. The Kedro jobs atlas itself defines select node ops only
 # (orchestration/definitions.py), so on a Dagster run of one of them the node hooks fire and
 # the pipeline hooks do not: admission takes no lock and no pipeline span opens (measured
 # 2026-12-24, Story 6.3). Tracked as DW-atlas-6-3.

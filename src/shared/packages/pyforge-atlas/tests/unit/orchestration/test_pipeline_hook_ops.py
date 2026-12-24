@@ -20,6 +20,7 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import StatusCode
 
+from pyforge.atlas.admission import RunAdmissionHooks
 from pyforge.atlas.observability import AtlasObservabilityHooks
 from pyforge.atlas.orchestration import definitions as D
 
@@ -53,13 +54,14 @@ def _failures(result: dg.ExecuteInProcessResult) -> list[str]:
 
 
 def test_the_two_hook_ops_run_atlas_hooks_to_the_end(translated_job, tmp_path, monkeypatch):
-    """The before-op and the after-op succeed, and the pipeline span they open is closed.
+    """The before-op and the after-op succeed; the span they open is closed and the locks they take are released.
 
     The observability hook that ``settings.HOOKS`` registers is the one the ops reach, so its spans are captured by
     giving that instance a provider with an in-memory exporter for the length of the test. Admission's locks go to a
     folder of the test, not to the project's own.
     """
     (observability,) = [hook for hook in settings.HOOKS if isinstance(hook, AtlasObservabilityHooks)]
+    (admission,) = [hook for hook in settings.HOOKS if isinstance(hook, RunAdmissionHooks)]
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
@@ -72,10 +74,15 @@ def test_the_two_hook_ops_run_atlas_hooks_to_the_end(translated_job, tmp_path, m
 
     # One run for each op, in the order a whole job runs them: selected together they share no edge (the node ops
     # between them are left out), and Dagster then runs the after-op first.
+    def outstanding() -> int:
+        return sum(len(stack) for stack in admission._tickets.values())  # noqa: SLF001 -- the hook's own record of what it holds
+
+    assert outstanding() == 0
     with dg.DagsterInstance.ephemeral() as instance:
-        for op in (before_op, after_op):
+        for op, held_after in ((before_op, 1), (after_op, 0)):
             result = translated_job.execute_in_process(op_selection=[op], raise_on_error=False, instance=instance)
             assert result.success, _failures(result)
+            assert outstanding() == held_after, f"after {op}"
 
     (span,) = [span for span in exporter.get_finished_spans() if span.name == "pipeline_run"]
     assert span.status.status_code is not StatusCode.ERROR
@@ -86,8 +93,9 @@ def test_no_job_atlas_defines_holds_a_pipeline_hook_op(translated_job):
     """What runs today: the translated job holds the two hook ops, and none of atlas's jobs selects them.
 
     So a Dagster run of an atlas job takes no admission lock and opens no pipeline span. Adding the hook ops to a job
-    is not a one-line change: ``kedro-dagster`` builds each hook op once, for the whole ``__default__`` pipeline, and
-    admission locks every output of the pipeline it is handed.
+    is not a one-line change: ``kedro-dagster`` builds one pair of hook ops for each ``jobs:`` entry of
+    ``conf/base/dagster.yml``, over that entry's pipeline. Atlas declares one entry, ``__default__``, and admission
+    locks every output of the pipeline it is handed.
     """
     assert len(_hook_ops(translated_job)) == 2
 
