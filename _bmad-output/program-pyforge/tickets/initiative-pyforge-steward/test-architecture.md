@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: d7f7d5c9111b0d35
+source_fingerprint: 4de62da7041a83d0
 story_count: 690
-test_file_count: 215
+test_file_count: 216
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,11 +21,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 690
-- **Epics parsed:** 174
-- **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
+- **Epics parsed:** 179
+- **Test files inventoried:** 216 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d7f7d5c9111b0d35`
+- **Source fingerprint:** `4de62da7041a83d0`
 
 ## Risk Assessment
 
@@ -196,6 +196,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
 - Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
 - Epic 173: The estate's bmad packages come from conda-forge (STEWRD-CAP-214)
+- Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
+- Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
+- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 
 ### Low-risk epics
@@ -397,6 +402,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_session.py` | unit | 123.3, 155.3, 165.3, 165.8, 166.5, 168.2 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` | unit | 164.7, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py` | unit | 164.13 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py` | unit | 164.13, 165.1, 165.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py` | unit | 165.5, 166.5 |
