@@ -143,4 +143,80 @@ nine are so through this Story's changes to `AGENTS.md`, `CLAUDE.md`, the parity
 Not run: the full `pr-preflight`, `spec_surface_check.py` as a stamp, `scripts/docs_roadmap.py` and the suites of
 `pyforge-herald`, whose one change here is a sentence of its README.
 
+## The operator's ruling on guideline 6, and what changed
+
+The first ruling covered items 2 and 3 of the Dream-first workflow. The reworded item 2 says a Story's status "moves
+as § Behavioural guidelines item 6 says", and guideline 6 still said a harness run reports by moving its plan's
+`status`.
+
+The operator was then asked, on 2026-12-24: "`AGENTS.md` behavioural guideline 6 says a harness run reports 'by
+moving its plan's `status`'. Since 7.3.0 a new Story has a result file and no plan, and the reworded item 2 now
+points at guideline 6. You ruled on items 2 and 3 only. Reword guideline 6 as well?" The answer: "Reword it too
+(Recommended)". The option read: guideline 6 says the status moves in the Story's plan or result file, in the same
+words item 2 now uses, and guideline 7 follows where it says "change the plan"; no other meaning changes.
+
+What changed:
+
+- `AGENTS.md` guideline 6: "by moving its plan's `status`" is now "by moving the Story's `status` (in its plan where
+  it has one, else in its result file)".
+- `AGENTS.md` guideline 7: "change the plan" is now "change the Story's plan where it has one, else its result file".
+- `docs/reference/agents-md-on-trigger.md`: the longer forms of the two say the same.
+- The parity test has `guideline_status_breaks`: guidelines 6 and 7 each name the result file, on `AGENTS.md` and on
+  the on-trigger page. One test reads the two files and six planted cases hold the rule.
+- `CLAUDE.md` names the eight guidelines and restates neither, `.cursor/rules/specs.mdc` restates item 2 and neither
+  guideline, and the invariants card and its generated twin state neither guideline. None of them changed.
+
+Where the sections above say behavioural guideline 6 still names the plan alone, they describe the files before this
+ruling.
+
+Lines that name only a plan and were left, because no ruling covers them or the ruling keeps them word for word:
+
+- `AGENTS.md:27` (a § Policy line in the `bmad:context` block): "Never write `done` on a plan by hand; a ticket's mark
+  goes through `_bmad/method/scripts/tickets.py`."
+- `docs/reference/agents-md-on-trigger.md:120`, the longer form of that line: "Never write `done` on a plan by hand:
+  a build ends at `built` and marshal marks `done` (operator ruling 2026-12-06 (b)); ..."
+- `docs/reference/agents-md-on-trigger.md:244`, inside guideline 7's longer form: "a plan's `done`". It says what a
+  harness may not write, which the ruling leaves word for word.
+- `docs/reference/agents-md-on-trigger.md:249`, guideline 8's longer form: "a failed review sends the story back with
+  its failures recorded in the plan."
+- `.claude/docs/bmad-v7-knowledge-base.md:703`, a row of a dated snapshot that quotes the ladder of guideline 6 as it
+  stood under v6.
+
+### Red, then green
+
+`T` is the parity test, as above. `K` is ``pixi run --frozen -e pyforge-scribe python -m pytest T -q -k
+'six_and_seven or result_file_guideline_guard'``. No instruction line had changed for the two red runs.
+
+1. The new tests in place and `guideline_status_breaks` applying only the status rules the module already had: `K`
+   exit 1, `5 failed, 2 passed, 289 deselected`. Each of the five planted cases that words a guideline for a plan
+   alone, or drops one, got `[]`. The check of the two files passed on the old wording.
+2. With the rule that each guideline names the result file: `K` exit 1, `1 failed, 6 passed, 289 deselected`, naming
+   `AGENTS.md: guideline 6 does not name the result file`, the same for guideline 7, and both again for
+   `docs/reference/agents-md-on-trigger.md`.
+3. After the rewording: `K` exit 0, `7 passed, 289 deselected`.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+|---|---|---|---|
+| G1: guideline 6 says the status moves in the Story's plan or result file | `AGENTS.md:66`, `docs/reference/agents-md-on-trigger.md:236` | `K` | Exit 0, `7 passed`. |
+| G2: guideline 7 follows where it said "change the plan" | `AGENTS.md:67`, `docs/reference/agents-md-on-trigger.md:243` | `K` | Exit 0, `7 passed`. |
+| G3: no other words of either guideline changed | `AGENTS.md:66`, `AGENTS.md:67` | A script that put the old phrases back into each file and compared it with the file at the branch head before this change | `AGENTS.md` equalled it byte for byte; the on-trigger page equalled it word for word (two items were rewrapped). |
+| G4: either guideline worded for a plan alone fails | `T:3169`, `T:3172`, `T:3185`, `T:3231` | The red runs above | Red as listed, green after. |
+| G5: the parity module passes | `T` | `pixi run --frozen -e pyforge-scribe python -m pytest T -q` | Exit 0, `296 passed`. |
+| G6: `AGENTS.md` within its byte and line budgets | `AGENTS.md:66`, `AGENTS.md:67` | `wc -c AGENTS.md; wc -l AGENTS.md` | 16152 bytes of 16384, 185 lines of 199. |
+| G7: the invariants card states neither guideline and is within 2,048 bytes | `.agents/rules/invariants-card.md` (unchanged) | `grep -nE "State over action\|Harness-owned"` on the card and its twin; `wc -c` | No match; 1541 bytes, the twin 1540. |
+
+| Command | Exit | Result |
+|---|---|---|
+| `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` | 0 | `738 passed, 5 skipped, 724 deselected` |
+| `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` | 0 | `723 passed, 1 skipped, 743 deselected` |
+| `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | 0 | `69 passed` |
+| `pixi run --frozen -e pyforge-guild lint-types` | 0 | Passed. |
+| `pixi run --frozen -e pyforge-guild governance-currency` | 0 | `every skill, script and path named in 13 governed document(s) resolves` |
+
+The lane brief gave `python -m pyforge.doctor.sources governance-currency` for the last check. That exits 2, since
+`governance-currency` is not one of that command's sources; the pixi task of the same name was run instead.
+
+Not run after this change: `detectors-ci`, the full `pr-preflight` and a spec-surface stamp. The on-trigger page's
+`verified:` date was not moved, since the page was not re-verified as a whole.
+
 ## Review
