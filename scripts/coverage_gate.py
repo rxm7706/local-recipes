@@ -43,18 +43,10 @@ Suite = Literal["unit", "integration"]
 DEFAULT_UNIT_THRESHOLD = 80.0
 DEFAULT_INTEGRATION_THRESHOLD = 70.0
 
-# The eight Dream/TEA stations (Story 19.1). ``pyforge-core`` / testing-kit are
-# not stations for this gate.
-STATIONS: tuple[str, ...] = (
-    "atlas",
-    "doctor",
-    "herald",
-    "marshal",
-    "mason",
-    "scribe",
-    "steward",
-    "warden",
-)
+# The eight Dream/TEA stations (Story 19.1), read from the roster (doctor Story 89.1).
+# ``pyforge-core`` / testing-kit are not stations for this gate.
+_ROSTER = Path(__file__).resolve().parents[1] / "docs" / "governance" / "guild-roster.json"
+STATIONS: tuple[str, ...] = tuple(sorted(json.loads(_ROSTER.read_text(encoding="utf-8"))["stations"]))
 
 _PACKAGE_PATH_RE = re.compile(r"(?:^|/)src/shared/packages/pyforge-([a-z0-9-]+)/(?:src|tests)(?:/|$)")
 
