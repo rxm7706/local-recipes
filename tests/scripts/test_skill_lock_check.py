@@ -1214,6 +1214,17 @@ def test_what_python_caches_beside_the_laid_scripts_is_not_judged(laid: Path) ->
     assert code == 0, out
 
 
+@pytest.mark.parametrize(
+    "rel",
+    ["__pycache__/run.cpython-314.pyc", "data/__pycache__/x.pyc", "__pycache__/planted.py"],
+)
+def test_a_tracked_file_under_pycache_of_the_laid_scripts_is_named(laid: Path, rel: str) -> None:
+    # The digest does not read ``__pycache__``, so a file the index holds there would reach a checkout unjudged.
+    _write(laid, f"{LAID}/{rel}", "planted\n")
+    _git(laid, "add", "-f", f"{LAID}/{rel}")
+    _assert_only_rule(laid, "scripts", f"{LAID}/{rel}")
+
+
 def test_an_entry_that_is_no_file_among_the_laid_scripts_cannot_be_judged(laid: Path) -> None:
     os.mkfifo(laid / LAID / "pipe")
     code, out = _run(laid)

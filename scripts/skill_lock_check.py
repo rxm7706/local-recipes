@@ -48,7 +48,8 @@ Rules, each finding one line naming the skill or the path:
   and agent sessions run there, are what the upgrade duty saw laid: the row's ``scripts_digest``, which the apply
   writes after setup (steward Story 173.1), equals ``scripts_digest`` of the folder. A file changed, added or removed
   there is a finding; so is a folder whose row records no digest, a digest with no folder, and a folder that is a
-  link. The digest covers paths and bytes, not modes, and leaves out ``__pycache__``.
+  link. The digest covers paths and bytes, not modes, and leaves out ``__pycache__``; a file the index tracks
+  under such a folder of the laid scripts is a finding of its own. An untracked file there is not judged.
 
 Exit 0 when every rule holds, 1 on a finding, 2 when it cannot judge (an input missing or unreadable, or a root
 that is not in a git checkout).
@@ -468,7 +469,8 @@ def _check_lock_rows(lock: dict[str, dict], by_skill: dict[str, dict]) -> list[F
 
 
 def _check_scripts(root: Path, module_set: dict) -> list[Finding]:
-    """Each row's laid scripts are what the upgrade duty recorded."""
+    """Each row's laid scripts are what the upgrade duty recorded, and the index tracks nothing under ``__pycache__``
+    there, which the digest does not read."""
     findings: list[Finding] = []
     rows = module_set.get("source")
     for row in rows if isinstance(rows, list) else []:
@@ -476,6 +478,11 @@ def _check_scripts(root: Path, module_set: dict) -> list[Finding]:
         if not isinstance(name, str) or not name:
             continue
         rel = laid_scripts(name)
+        findings.extend(
+            Finding("scripts", name, f"{path} is tracked under __pycache__, which {SCRIPTS_KEY} does not read")
+            for path in _git_lines(root, "ls-files", "-z", "--", rel)
+            if "__pycache__" in path.split("/")[:-1]
+        )
         folder = root / rel
         recorded = row.get(SCRIPTS_KEY)
         if not os.path.lexists(folder):
