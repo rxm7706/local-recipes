@@ -1,7 +1,7 @@
 ---
 title: "the adoption register and the install texts say what the tree does"
 ticket: 3
-status: in-review
+status: done
 ---
 
 ## Verification & AC Proof
