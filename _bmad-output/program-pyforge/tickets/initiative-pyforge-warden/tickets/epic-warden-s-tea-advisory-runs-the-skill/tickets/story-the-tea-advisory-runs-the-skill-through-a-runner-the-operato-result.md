@@ -8,7 +8,7 @@ status: in-review
 
 WARDEN-REQ-51 and WARDEN-CAP-23: the TEA advisory runs the skill `bmad-tea-test-review` through the runner the operator names, and reports its result as an advisory.
 
-In this file, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/` and `T/` is `src/shared/packages/pyforge-warden/tests/`. "Before" is the four changed test modules run against the sources of `d0845972`: `37 failed, 135 passed`, exit 1. "After" is the same command on this Story's sources: `172 passed`, exit 0. The command is `pixi run --frozen -e pyforge-warden python -m pytest T/unit/test_tea_advisory.py T/unit/test_cli_doctor.py T/meta/test_public_contract.py T/meta/test_contract_surface.py -q`.
+In this file, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/` and `T/` is `src/shared/packages/pyforge-warden/tests/`. The Story was built in two rounds: the first ends at `8041c978`; the second answers the independent review that sent it back. Line numbers are those of the second round.
 
 ## The runner's contract
 
@@ -16,63 +16,115 @@ The operator names a runner in the environment variable `WARDEN_TEA_REVIEW_RUNNE
 
 | Part | Contract |
 | --- | --- |
-| Command | A command line, split into words as a POSIX shell splits them and run without a shell. The first word is an absolute path. |
-| Arguments | The operator's own words, then `--skill bmad-tea-test-review --base refs/remotes/origin/main --json <file>`. The runner runs that skill, without prompting, on the test files changed in `<base>...HEAD`. |
-| Working folder | The root of the scanned project. The runner leaves the project as it found it; warden does not check that it did. |
-| Environment | Warden's own, credentials included, plus `NO_COLOR=1`. Standard input is empty. Standard output and standard error are discarded. |
-| Output | One JSON object, UTF-8, in `<file>`, a temporary file warden creates and deletes. A review holds `qualityScore` (a number) and `recommendation` (a string), at least one of them, and `violations` (an object of severity to count). Nothing to review is `{"skipped": true, "reason": "<why>"}`. |
+| When | After the scan's verdict is composed and published. The next scan reads the project as the session left it. |
+| Command | A command line, split into words as a POSIX shell splits them and run without a shell. The first word is an absolute path. The later words are not checked. |
+| Arguments | The operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`. `<dir>` is the absolute path of the scanned project's root. The runner runs that skill in that project, without prompting, on the test files changed in `<base>...HEAD`. |
+| Working folder | An empty folder warden makes for the run and deletes after it, not the project. The runner enters the project itself and leaves it as it found it; warden does not check that it did. |
+| Environment | Warden's own, credentials included, plus `NO_COLOR=1`, without `WARDEN_OPTIONAL_SCANNERS` and `WARDEN_TEA_REVIEW_RUNNER`. Standard input is empty. Standard output and standard error are discarded. |
+| Output | One JSON object, UTF-8, at most 1,048,576 bytes, in `<file>`, a temporary file warden creates and deletes. A review holds `qualityScore` (a number from 0 to 100) and `recommendation` (a string), at least one of them, and `violations` (an object of severity to count). Nothing to review is `{"skipped": true, "reason": "<why>"}`. |
 | Exit code | 0 or 1: the review was made, and 1 says it judged the tests poor. Another code: no review, whatever the file holds. |
 | Time | 1800 seconds. Warden then kills the process it started, but not the processes that one started, so the runner bounds its own session. |
 
 The shape and the two exit codes are what the scanner already read from the removed command (`K/tea_advisory.py` at `d0845972`). The findings reach the report as they did then: as counts by severity in the record's `summary`. The scanner does not read the removed command's `findings` list, and did not before.
 
-The variable is the design's own choice, and so is the absolute path. A bare word would be looked up on `PATH` and a relative path in the scanned project, so warden would run what it found there.
+The variable is the design's own choice, and so are the absolute path, the empty folder and the limits. The range 0 to 100 is the skill's own (`.agents/skills/bmad-tea-test-review/steps-c/step-03f-aggregate-scores.md`, line 170).
+
+What the operator takes on: the skill tells the session to run scripts under the scanned project's `_bmad/scripts/` (`.agents/skills/bmad-tea-test-review/SKILL.md`, lines 30 and 50), so the project's code runs in the session, with whatever that session can reach. The how-to and the module's docstring say so in the same two sentences.
+
+The commit message of `4933c931` says the absolute first word keeps a runner from being looked up "in the scanned project". That overstates: a later word, as in `python -m my_runner`, was still looked up there. The message cannot change; the empty folder of the second round is what closes that case.
 
 ## Verification & AC Proof
 
+### First round
+
+"Before" is the four changed test modules of `8041c978` run against the sources of `d0845972`; "after" is the same command on the sources of `8041c978`. The first builder recorded `37 failed, 135 passed` and `172 passed`; the review got 35 failed. Repeated in the second round on a scratch copy of the whole tree (without `recipes/`) that is a git repository of its own: `37 failed, 135 passed`, exit 1, and `172 passed`, exit 0.
+
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| The advisory comes from the named runner, with its score and findings | `K/engines.py:571` reads the setting, `:594` runs the command; `K/tea_advisory.py:195` | `T/unit/test_tea_advisory.py:878`, a stand-in runner through `warden scan` | before: `assert None == [{'tool': 'tea-test-review', 'score': 40, ...}]`, because the scanner looked for `tea-test-review` on `PATH`; after: passed, with score 40, "Request Changes" and `violations(critical=0, high=2, low=0, medium=1)`; the exit code and the report's other keys equal those of the scan with the scanner off |
-| The runner gets the skill, the base and a file, in the scanned project | `K/engines.py:594` | `T/unit/test_tea_advisory.py:897` | before: the stand-in did not start; after: passed |
-| With no runner named the report says so and names the setting | `K/engines.py:584`, `K/tea_advisory.py:230` | `T/unit/test_tea_advisory.py:931`, unset, empty and blank | before: the report held no advisory record; after: passed, reason "no runner is named: set WARDEN_TEA_REVIEW_RUNNER to a command that runs the skill bmad-tea-test-review" |
-| The removed command is not run | `K/engines.py` and `K/tea_advisory.py` no longer look up a command: `grep -n "shutil\|which("` over both prints nothing, exit 1 | `T/unit/test_tea_advisory.py:944`, a stand-in called `tea-test-review` on `PATH` and no runner named | before: the stand-in was started; after: passed, not started |
-| A failing or malformed runner degrades to a skip record | `K/tea_advisory.py:246`, `:267` and the handler between them | `T/unit/test_tea_advisory.py:1025`: exit 2 with a verdict, exit 3, no output, prose, not UTF-8, not an object, an empty object; `:996`: a command that does not exist, a file that is not executable | before: each failed; after: each passed, with the exit code and the other report keys equal to those of the scan with the scanner off |
-| A slow runner degrades to a skip record | the budget at `K/engines.py:307` | `T/unit/test_tea_advisory.py:1035`, with the budget set to 1 second | before: failed; after: passed, "exceeded the 1.0s timeout" |
-| A setting that is not an absolute path, or cannot be split, starts nothing | `K/engines.py:581`, `:589` | `T/unit/test_tea_advisory.py:960` and `:980` | before: failed; after: passed |
-| `--self-check` names what is missing and does not start the runner | `K/engines.py:981` | `T/unit/test_cli_doctor.py:451`, the four cases of roster entry and runner | before: 4 failed; after: passed |
-| The public contract holds the setting and the new row | `contract.md` sections 5, 8.3, 9 and 10.1 | `T/meta/test_public_contract.py:723`, `T/meta/test_contract_surface.py:810` | before: failed; after: passed |
-| No test starts a harness session | `T/conftest.py:417` clears both variables before each test | both suites run with stand-ins for `claude`, `codex`, `gemini`, `cursor-agent`, `copilot`, `devin`, `agy`, `opencode`, `aider`, `bmad-loop` and `tea-test-review` first on `PATH`, each writing a marker when started | suites exit 0; no marker |
-| An operator's own exported runner does not reach the unit tests | `T/conftest.py:417` | `T/unit` run with both variables exported and a runner that writes a marker, with the fixture off and then on | off: 80 failed, marker written; on: 2,095 passed, no marker |
-| The how-to says how to name a runner | `docs/how-to/scan-for-compliance-with-warden.md:115` | the page's command run with a stand-in runner | exit 0; the advisory record the page shows |
+| The advisory comes from the named runner, with its score and findings | `K/engines.py:611` reads the setting, `:635` runs the command; `K/tea_advisory.py:273` | `T/unit/test_tea_advisory.py:894`, a stand-in runner through `warden scan` | before: `assert None == [{'tool': 'tea-test-review', 'score': 40, ...}]`; after: passed, with score 40, "Request Changes" and `violations(critical=0, high=2, low=0, medium=1)`; the exit code and the report's other keys equal those of the scan with the scanner off |
+| With no runner named the report says so and names the setting | `K/engines.py:625`, `K/tea_advisory.py:273` | `T/unit/test_tea_advisory.py:953`, unset, empty and blank | before: the report held no advisory record; after: passed, reason "no runner is named: set WARDEN_TEA_REVIEW_RUNNER to a command that runs the skill bmad-tea-test-review" |
+| The removed command is not run | `grep -n "shutil\|which("` over `K/engines.py` and `K/tea_advisory.py` prints nothing, exit 1 | `T/unit/test_tea_advisory.py:966`, a stand-in called `tea-test-review` on `PATH` and no runner named | before: the stand-in was started; after: passed, not started |
+| A failing or malformed runner degrades to a skip record | `K/tea_advisory.py:314`, `:339` and the handler between them | `T/unit/test_tea_advisory.py:1046`: exit 2 with a verdict, exit 3, no output, prose, not UTF-8, not an object, an empty object; `:1017`: a command that does not exist, a file that is not executable | before: each failed; after: each passed, with the exit code and the other report keys equal to those of the scan with the scanner off |
+| A slow runner degrades to a skip record | the budget at `K/engines.py:308` | `T/unit/test_tea_advisory.py:1056`, with the budget set to 1 second | before: failed; after: passed, "exceeded the 1.0s timeout" |
+| A setting that is not an absolute path, or cannot be split, starts nothing | `K/engines.py:622`, `:630` | `T/unit/test_tea_advisory.py:982` and `:1001` | before: failed; after: passed |
+| `--self-check` names what is missing and does not start the runner | `K/engines.py:1031` | `T/unit/test_cli_doctor.py:451`, the four cases of roster entry and runner | before: 4 failed; after: passed |
+| The public contract holds the setting and the row | `contract.md` sections 5, 8.3, 9 and 10.1 | `T/meta/test_public_contract.py:723`, `T/meta/test_contract_surface.py:812` | before: failed; after: passed |
+| No test starts a harness session | `T/conftest.py:417` clears both variables before each test | first builder: both suites run with stand-ins for `claude`, `codex`, `gemini`, `cursor-agent`, `copilot`, `devin`, `agy`, `opencode`, `aider`, `bmad-loop` and `tea-test-review` first on `PATH`, each writing a marker when started. Not repeated in the second round | suites exit 0; no marker |
 
-One test of the new group passes before and after: `T/unit/test_tea_advisory.py:921`, a named runner is not started while the scanner is not enabled.
+`T/unit/test_tea_advisory.py:943`, a named runner is not started while the scanner is not enabled, passes before and after.
 
-Three changes to the sources were tried and undone, each with `T/unit/test_tea_advisory.py`: without the absolute-path check, 2 failed; without the check for an empty verdict, 1 failed; without the exit-code check, 5 failed.
+### Second round
 
-An earlier run with the fixture on had one failure, `T/unit/test_sast_opengrep.py::test_each_estate_rule_trips_its_fixture_through_warden_scan[eval-exec]`, at a load average near 40. That module passed when run alone (33 passed) and in the repeat of the whole run. The cause was not established.
+"Red" is this round's `T/unit/test_tea_advisory.py` run against the sources of `8041c978` in a scratch copy: `43 failed, 51 passed`, exit 1. "Green" is the same file on this round's sources: `94 passed`, exit 0. The review's own probes were run on `8041c978` first; the waivers probe gave exit 0, `bypassed`, six suppressions, where the scan with the scanner off gave exit 1, `indeterminate`. In the third column, and in the paragraph after the table, a line number with no file is one of `T/unit/test_tea_advisory.py`.
 
-The kill at the time limit was tried by hand with a stand-in that starts a child process: the scan reported the timeout and the child went on to write its marker.
+| Review finding | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| 1. A runner that writes to the project changed the verdict | The plugin reads the roster at the point `around` and starts the runner at the point `after` (`K/tea_advisory.py:394`). The scan calls `after` at `K/cli.py:1786`, once `assemble_report` (`:1747`) has returned the frozen report and `:1776` has published its status; `:1791` fills `advisory` in a copy | `T/unit/test_tea_advisory.py:1113`, eight stand-ins through `warden scan`; each scan is compared with the scan with the scanner off: exit code and every report key but `advisory` | red: writing, deleting and breaking the waivers file, breaking the baseline file and deleting the project each changed the exit code; editing the manifest, deleting the manifest and deleting the roster did not, and failed on "the runner started before the verdict was published". Green: all eight pass |
+| 1. The same for the fix planner, which copies the project's manifests into a pull request | `run_actuator` at `K/cli.py:1667`, before `:1747` | `:1148`, with `--fix-prs-dry-run` | red: the runner had started when the planner was called; green: it had not |
+| 1. The advisory slot holds what it held | `K/tea_advisory.py:411` | `:1167`, `:1180`; `T/meta/test_contract_surface.py` derives the record's keys | red, then green; TEA's record stays first in the list |
+| 2. The runner's folder | `K/engines.py:650`; `--project-root` from `:648` | `:1206`: `python -m planted` and `/bin/sh planted.sh`, with both files planted in the project; `:913`: the arguments, and that the folder is empty, not in the project and gone afterwards; `:1236`: `scan .`; `:1222`: a runner that replaces its folder by a link to the project | red: the project's module and script ran; green: they did not, and the linked project keeps its files |
+| 3. The two settings | `K/engines.py:316`, `:443` | `:1248`; the review's `nest.py` | red: both were in the runner's environment; green: neither is, and another variable of the operator's is. `nest.py` logged a start at depth 0 and none at depth 1 |
+| 4. Numbers | `K/tea_advisory.py:334`, `:263` | `:1269`: a score of 401 digits, 101, -1 and `1e999`; `:1334`: eight counts that are not counts | red: the 401-digit score left no record at all; green: each score is a skip record that names the range, each count is `unknown` |
+| 4. Strings | `K/tea_advisory.py:255` | `:1300`: escape sequences, control characters, a bidirectional mark and a lone surrogate in the recommendation, the reason and a severity, in both formats; `:1322`: 100,000 characters | red: the text report was lost; green: it is printed, and each string of the record is printable |
+| 4. The file itself | `K/engines.py:368`, the limit at `:318` | `:1360`: a file just over the limit, a named pipe, a link to a device | red: the large file was read as a verdict, and with a pipe that no process opens the run was still waiting when it was stopped after 45 seconds; green: each is a skip record that says why |
+| 4. A defect in the review | `K/tea_advisory.py:427` | `:1190` | red: no record; green: a skip record that names the exception's type |
+| 5. The warning | the how-to's section at line 115; the module's docstring | read against `SKILL.md` | the same two sentences in both |
+| 6. The conftest fixture | `T/conftest.py:417` | `:1386`, run in a scratch copy with the fixture's two lines removed, and with its first line removed | exit 1 both times, that test the one that failed; exit 0 with the fixture |
 
-Gates, the red one first:
+Green in the red run too: `:1280` (scores 0, 100 and 85.5 are reported), `:1386` (the fixture was there) and `:86` (with no roster the scan exits 2 and starts no runner).
+
+Nineteen reverts, each of one part of the second round, were run in a scratch copy with `T/unit/test_tea_advisory.py`: each exits 1. They cover the call moved back before the waivers are read and before the fix planner, the working folder, the relative root, the two settings together and one of them, the bounded read, the clean-up of the folder, the score range, the cleaning as a whole and its two halves, the cut, the counts, the record's place, the silent defect, the roster check and the fixture.
+
+#### What the scan reads from the project, and how the list was made
+
+A probe recorded each file the warden process opened or listed under a project that holds a file of each kind below, with the function that did it and whether the runner had started. In each case it had not.
+
+| Input | Read by |
+| --- | --- |
+| The tree | `discovery.discover`, `hygiene.has_adjacent_python_source` |
+| `[tool.pyforge-warden]` in `pyproject.toml` and `pixi.toml` | `config._read_table`, for `ConfigLoader.load` |
+| `pyproject.toml`, `pixi.toml`, `environment.yml`, `recipe.yaml`, `meta.yaml` | the `extract` functions of `pyproject.py`, `pixi.py`, `environment_yml.py`, `recipe_v1.py` and `meta_v0.py` |
+| `pixi.lock`, `conda-lock.yml` | `lockfiles.extract` |
+| `requirements.txt`, `uv.lock` | `pypi_manifests.parse_pypi_manifest`, and osv-scanner |
+| `go.mod`, `package-lock.json` | `native_lockfiles.scan_native_lockfile`, called at `K/cli.py:1226`, which starts osv-scanner. In the probe the two were discovered, and osv-scanner was not started on them |
+| The licence fields of the manifests | `license._read_about_license` |
+| The Python sources and `pyproject.toml` | deptry, and `engines._deptry_requirements_sources` |
+| `[modules.tea]` in `_bmad/custom/config.toml` | `tea_advisory.require_tea_roster` |
+| `.warden-waivers.yaml` | `waiver.load_waivers`, `K/cli.py:1528` |
+| The `--baseline` file | `waiver.load_baseline`, `K/cli.py:1553` |
+
+The probe sees the kinds of file its project holds, so the list is not the proof. The proof is the other direction: `strace -f` over three scans of that project (JSON, text, and text with opengrep enabled; each with `--sbom-output`, `--baseline` and `--fix-prs-dry-run`) shows 902, 902 and 911 file calls that name the project before the runner's start, and from the start on none by the warden process.
+
+In the scan with opengrep, its version check ran into the 10-second limit, and a process that check had started was still loading its own modules when the runner started.
+
+### Gates
+
+The red ones first. All were run in the second round; the last run of each is on the sources of its last code commit.
 
 | Command | Exit |
 | --- | --- |
-| `pixi run --frozen -e pyforge-guild detectors-ci` | 1: `spec-surface` (11 files of this Story, no reconcile line yet) and `docs-currency` |
-| `pixi run --frozen -e pyforge-warden pyforge-warden-test` | 0: 2,386 and 264 passed |
+| `pixi run --frozen -e pyforge-guild detectors-ci` | 1: `spec-surface`, for 13 files under `src/shared/packages/pyforge-warden/` that have no reconcile line yet, and `docs-currency` |
+| `pixi run --frozen -e pyforge-warden pyforge-warden-test`, first run | 1: `T/unit/test_sast_opengrep.py::test_each_estate_rule_trips_its_fixture_through_warden_scan[eval-exec]` failed and 2,428 passed |
+| The same command, after the change below | 0: 2,429 and 264 passed |
 | `pixi run --frozen -e pyforge-warden pyforge-warden-live-test` | 0: 151 passed |
 | `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | 0: 69 passed |
 | `pixi run --frozen -e pyforge-guild lint-types` | 0 |
 
-`docs-currency` names seven pages: `docs/reference/roadmap.md`, `docs/how-to/driving-a-pyforge-station-backlog.md`, `docs/how-to/presentation-deck.md`, `docs/reference/story-spec-flag-block.md`, `docs/explanation/one-chain-lock-and-mop.md`, `docs/explanation/pyforge-estate-overview.md` and `docs/explanation/the-tier-model-and-data-flow.md`. The `sources:` of the last six name no file this Story changed. The first is generated, and its cause was not looked into.
+The opengrep test is the one that failed once in the first round too, where the cause was not established. In this round the load average was near 40, `opengrep --version` took 9.2 seconds, and warden gives a version check 10. With that limit set to 0.2 seconds the test failed in the same way, and with the fixture `slow_start_allowed` (`T/unit/test_sast_opengrep.py:551`), which sets it to 120, it passed.
 
-Not done or not tested:
+`docs-currency` names seven pages. `docs/reference/roadmap.md` is generated from, among other things, the plan statuses of the tickets, and this Story is one of them; it was not regenerated. The `sources:` of the other six name no file this branch changed: `docs/how-to/driving-a-pyforge-station-backlog.md`, `docs/how-to/presentation-deck.md`, `docs/reference/story-spec-flag-block.md`, `docs/explanation/one-chain-lock-and-mop.md`, `docs/explanation/pyforge-estate-overview.md` and `docs/explanation/the-tier-model-and-data-flow.md`.
 
-- The skill was not run, and no runner that starts a session was written or tried. That a harness can meet the contract is not shown.
+### Not done or not tested
+
+- The part of the `verify` line about steward's ledger is open. The row that records this gap, `DW-steward-173-2-1`, is on the branch `w46-steward` and not on this one (`git grep DW-steward-173-2-1 8041c978 -- _bmad-output docs` prints nothing, exit 1); the lead resolves it when the branches are merged.
+- The skill was not run, and no runner that starts a session was written or tried. That a harness can meet the contract is not shown, nor what a harness loads from the project by itself once it works there.
+- Warden does not confine the runner. A stand-in that opened `/dev/tty` wrote to the terminal the scan ran in (a pseudo-terminal), so the cleaning covers what the runner returns and not what it writes there itself.
+- A process the runner leaves behind can go on writing to the project after the scan. The kill at the time limit was tried by hand in the first round: the child of a stopped stand-in went on to write its marker.
+- `--open-fix-prs` was not run; the order was tested with `--fix-prs-dry-run`.
 - The 1800-second budget was tested at 1 second.
 - The tests ran on Linux.
 - A verdict with `promptOnly` is read as `skipped`, as before; no test covers it.
-- The row in steward's ledger that records this gap is not on this branch, so the `verify` line's part about it is not met here.
 - `capabilities-pyforge-warden.md` keeps the capability's former text, which names the removed command and `--agent claude`; that file changes through `bmad-agent-po`.
-- The report schema's description of `advisory` says "null unless one actually ran". With no runner named the slot now holds a skip record. The schema is frozen at 1.1.0 and was left as it is.
+- The report schema's description of `advisory` says "null unless one actually ran". With no runner named the slot holds a skip record. The schema is frozen at 1.1.0 and was left as it is.
 
 ## Review
