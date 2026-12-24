@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: c6853abe50e61731
-story_count: 680
+source_fingerprint: b811a66327f622da
+story_count: 683
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 680
-- **Epics parsed:** 171
+- **Stories parsed:** 683
+- **Epics parsed:** 172
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c6853abe50e61731`
+- **Source fingerprint:** `b811a66327f622da`
 
 ## Risk Assessment
 
@@ -194,6 +194,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 169: The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)
 - Epic 170: The estate runs BMAD v7.3.0 (STEWRD-CAP-196, STEWRD-CAP-209, STEWRD-CAP-210, STEWRD-CAP-211)
 - Epic 171: A commit under a fixture identity is refused (STEWRD-CAP-212)
+- Epic 172: Build 1 of bmad-method, and three install ids (STEWRD-CAP-213)
 
 ### Low-risk epics
 
@@ -1113,6 +1114,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 170.4 | the estate installs conda-forge bmad-method 7.3.0 | none observed |
 | 170.5 | the deprecated build skills leave the estate | none observed |
 | 171.1 | the commit-msg hook refuses a commit under a fixture identity | none observed |
+| 172.1 | the lock holds bmad-method 7.3.0 build 1, and the module set names the locked... | none observed |
+| 172.2 | the Skills CLI is given the module set's install ids | none observed |
+| 172.3 | the upstream to-do list names what bmad-loop must release | none observed |
 
 ## Quality Gates
 
