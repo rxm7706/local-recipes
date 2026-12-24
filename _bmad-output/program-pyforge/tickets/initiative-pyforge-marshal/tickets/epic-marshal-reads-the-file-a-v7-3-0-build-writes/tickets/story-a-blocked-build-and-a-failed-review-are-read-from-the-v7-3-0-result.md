@@ -1,7 +1,7 @@
 ---
 title: "a blocked build and a failed review are read from the v7.3.0 result file"
 ticket: 1
-status: in-progress
+status: in-review
 deferred:
   - summary: "Marshal's verification binds to a `## Verification` section with a `**Commands:**` list, and a v7.3.0 result file has neither, so a v7.3.0 build that ends `built` is refused with MRS-GATE-010."
     evidence: "2026-12-24, read in the code and probed, not seen in a dispatch. On a ticket the binding reads the worktree's plan or result file (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:792`). v7.3.0 names the section `## Verification & AC Proof` and writes a table there (`.agents/skills/bmad-agent-dev/references/finalize.md:26`), and the reader matches the whole line `## Verification`. For the result file of steward Story 172.2, `parse_success_signal` returned `None` and `dispatch_prelaunch.spec_binding_findings` returned MRS-GATE-010. Neither Story 142.1 nor 142.2 names this reading. What a v7.3.0 file binds to is a requirement question (marshal Story 139.2 bound the verification to the plan's own commands), and Story 142.1 did not decide it."
@@ -29,7 +29,7 @@ Built on 2026-12-24 in the worktree of branch `w46-marshal`, on `dab3ff93`, in f
 4. The last line of the last review section that is not blank decides. `Verdict: PASS` permits, and `Verdict: FAIL` refuses under `MRS-DISP-063`. Where that line is anything else, or the section holds no line, the file is refused, save as 6 says, under `MRS-DISP-074`, and the message names the section and quotes the line. So text below a passing line takes the pass away until the section ends with an exact line again.
 5. A line in a review section whose first word is `verdict`, in any letter case, with a colon after it, and that is not one of the two exact forms, refuses the file under `MRS-DISP-074`. Blanks, list markers (`-`, `*`, `+`, `1.`, `1)`), quote marks and emphasis may stand before the word, and blanks and emphasis before the colon. It refuses in each review section, above or below an exact line, and the message quotes it (the last, where there are several).
 6. A file with no review section is refused under `MRS-DISP-074` when its `review` key names a level other than `none`. A key that reads `none`, or is empty, owes no verdict: a review section that states none is no refusal there. Once a line of a review section is an exact verdict, rule 4 holds for that file too.
-7. The latest entry of a `## Review Triage Log` that failed refuses the file under `MRS-DISP-063`, and no line of a review section clears it. A malformed line beside it is quoted in the same message.
+7. The latest entry of a `## Review Triage Log` that failed refuses the file under `MRS-DISP-063`, and no line of a review section clears it. A malformed line beside it is quoted in the same message. A status that does not land is refused under `MRS-DISP-063` too, before a missing verdict line is (T1 `:814`).
 
 `_bmad/custom/bmad-agent-dev.toml:45` tells a build that ran a review to end its `## Review` section with the line, when to write each of the two, to write nothing below it in that section, and to begin no other line there with the word `verdict` and a colon.
 
@@ -81,5 +81,18 @@ T1 is `tests/unit/test_dispatch_reads_the_v7_3_0_result_file.py`, T2 `tests/unit
 | a build is told what the gate reads | `_bmad/custom/bmad-agent-dev.toml:45` | `tests/unit/test_build_session_rules_render.py:129`, which renders the build session and gives the gate the two lines it is told to write, alone and with a line below them | with this source and the settings text of `937dc80b`: exit 1, 1 failed, 15 passed; now: exit 0, 16 passed |
 | the store's own files | the gates of `dab3ff93`, `937dc80b` and this source, with git's blame for each file that has a review section or a `## Review Triage Log` entry and one commit for every line of the others | `corpus.py` in the lane's scratch folder | no reading differs from `dab3ff93` |
 | one change at a time | 82 copies of the source with one change each, the mutant of the first review among them | `mut.py` in the lane's scratch folder, the four modules with the `-k` above | each copy failed a test; the unchanged copy: 299 passed |
+
+The checks, on `0cf5c977`, whose source and tests are those of `449e05e3`, each read from its exit code:
+
+- `pixi run --frozen -e pyforge-guild detectors-ci`: exit 1, on `docs-currency` alone, for nine pages. Six name a file this Story changed among their sources: `docs/how-to/detect-concurrent-agent-activity.md`, `docs/how-to/manage-worktrees-with-bmad.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md`, `docs/how-to/work-from-a-fresh-clone.md`, `docs/reference/judgement-vocabulary.md` and `docs/reference/story-spec-flag-block.md`. `docs/reference/roadmap.md` is generated from the ticket tree. `docs/how-to/presentation-deck.md` and `docs/explanation/the-tier-model-and-data-flow.md` name `docs/foundry/capability-id-map.yaml`, which `dab3ff93` changed. All nine are left to the lead.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: exit 0, 14335 passed, 17 skipped, then 27 passed, 4 skipped.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`: exit 0, 742 passed.
+- `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q`: exit 0, 69 passed.
+- `pixi run --frozen -e pyforge-guild lint-types`: exit 0.
+- `pixi run --frozen -e pyforge-guild bmad-override-check`: exit 0, 8 overrides, 37 disposition rows.
+
+Also changed, beyond the `verify` line. A plan with `## Auto Run Result` and this run's baseline completes as `blocked` with the finalize switch on (T1 `:163`), where at `dab3ff93` it completed as stopped from outside. `blocked_reason` is read in the forms of T1 `:285` in a plan too, since the reader takes the text alone, and that reader now takes a quoted key and a blank before the colon, which T1 `:786` tests for `review` and no test holds for `blocked_reason`. `MRS-DISP-063` for a failed review tells the operator to record a passing one.
+
+Not run: a live dispatch, which the epic's Boundaries exclude, the full `pr-preflight`, `spec_surface_check.py` and the roadmap's regeneration, which are the lead's. Not tested: the plans and result files of other worktrees under these rules. The limits listed above were probed with `probe_limits.py`; T1 `:463`, `:656`, `:696`, `:750` and `:829` hold some of them in the suite.
 
 ## Review
