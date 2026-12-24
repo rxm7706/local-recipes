@@ -27,3 +27,16 @@ In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sou
 What was not changed: the `ledger-regression`, `ledger-direction` and `marshal-durability` messages still say "plan" for either file, and the description of the `home-path-citations-check` task in `pixi.toml` still lists "a plan at done".
 
 ## Review
+
+Independent review, 2026-12-24, by a session that had not built the Story, read-only, on `6ceea079`: PASS, with four minor findings.
+
+- The four parts of the `verify` line are met on that head. The reviewer ran the four test files: 175 passed on the head, 8 failed with the base's sources, and each of five mutations of the change failed a test. Steward's trigger-map test passed (69).
+- Minor 1: `docs/how-to/driving-a-pyforge-station-backlog.md` reads `verified: 2026-12-23` while this Story changed `ledger.py` on 2026-12-24, so `docs-currency` fails until the page is read again and re-dated. This Story's commits do not re-date it.
+- Minor 2: `home_path_citations.py:225` now also exempts, as a done plan, a Story file whose own slug ends in `-result` and which reads `done`. No such file exists on the tree.
+- Minor 3: the message of commit `d5f3d15a` says `ledger-direction` returned nothing for the result-only Stories. With the base's sources it returns five `done-but-unmerged` warnings for them. The message stays as it is.
+- Minor 4: a comment at `test_live_sources_ledger.py:65` says the test never reads the working tree, and `ledger.py:598` reads it.
+- The CPU-budget test that failed twice in the builder's run of the live suite passed when the reviewer ran its file alone (4 passed). The reviewer measured the reader at 1.080 s of CPU with one pathspec and with two, and `doctor check` at 3.59 s and 3.68 s on the base against 3.19 s and 3.36 s on the head. It found nothing in the builder's scratch folder that shows the base failing under the same load, which the builder had said.
+
+Findings 2 and 4 are not fixed by this Story's commits.
+
+Verdict: PASS
