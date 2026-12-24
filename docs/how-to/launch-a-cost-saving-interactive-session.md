@@ -11,7 +11,7 @@ Use `headroom` and `caveman` to cut token cost in your own interactive Claude Co
 
 ## When to Use This
 
-- You run an interactive session yourself, outside `marshal factory dispatch`/`spin`, and want the same savings those runs get for free.
+- You run an interactive session yourself, outside `marshal factory dispatch`, and want the same savings its runs get for free.
 - You are setting up a new machine and need the one-time skill install done.
 - You want to confirm which compression layers are actually active in a running session.
 
@@ -62,4 +62,4 @@ A wrapped session prints its own confirmation on launch, including the proxy URL
 - A one-time skill install that survives across every future session on the machine.
 - A single launch command to remember instead of two separate setup steps each time.
 
-This is the documented convenience path (`CLAUDE.md` § Interactive session path), not a separately measured one — `marshal factory dispatch`/`spin` remain the measured, benchmarked path for anything where the savings need to be tracked.
+This is the documented convenience path (`CLAUDE.md` § Interactive session path), not a separately measured one — `marshal factory dispatch` remains the measured, benchmarked path for anything where the savings need to be tracked (`marshal factory spin` is parked).

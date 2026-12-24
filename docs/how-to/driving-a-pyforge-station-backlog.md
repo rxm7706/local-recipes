@@ -31,12 +31,12 @@ Don't assume a story marked `backlog` still needs full work, and don't assume on
 
 ## How do I choose a dispatch mechanism?
 
-Three options, picked by story size and blast radius. Whichever you pick, the measured way to launch it is `marshal factory dispatch` (one story) or `marshal factory spin` (several); invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
+Three options, picked by story size and blast radius. Whichever you pick, the measured way to launch one story is `marshal factory dispatch`; `marshal factory spin`, for several, is parked (`MRS-SPIN-019`). Invoking a skill bare is allowed but leaves no journal entry or benchmark (`AGENTS.md` § *Dream-first workflow* item 3).
 
 | Mechanism | Use when |
 |---|---|
 | `bmad-agent-dev` | One hand-picked story. Interactive mode for a low-risk change; auto mode (`--set workflow.interactive=false`) when the story writes outside the repo or needs the review pass. |
-| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. |
+| `bmad-loop` | A genuine unattended multi-story run, when you want a whole epic drained without checking in after each story. Parked with `factory spin`. |
 
 Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
