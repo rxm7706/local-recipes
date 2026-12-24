@@ -3,7 +3,7 @@
 # ``pyforge.marshal.seed.model.manifest.load_manifest`` (Story 7.4).
 #
 # Companion doc: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
-# spec-pyforge-marshal/extraction-manifest.md -- the audited classification rationale this file
+# pyforge-marshal/extraction-manifest.md -- the audited classification rationale this file
 # encodes as loadable data. PRD section "The Extraction Manifest"
 # (FR-66..FR-71) and architecture AD-55 are the normative contracts this
 # file is judged against.
