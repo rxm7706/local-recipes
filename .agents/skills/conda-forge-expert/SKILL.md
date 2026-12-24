@@ -311,21 +311,22 @@ regression the same-pass adversarial review caught before it shipped. The file t
 is the **user-level** `~/.pixi/config.toml`, never the project's `.pixi/config.toml`:
 that one is tracked here (it carries `run-post-link-scripts = "insecure"`).
 
-**`read_pixi_config` merges the layers; it does not stop at the first file.** It reads
-`/etc/pixi/config.toml` (on Windows `C:\ProgramData\pixi\config.toml`, the file pixi reads there; `/etc` on Windows
-is a folder of the current drive that an ordinary user may create), `~/.pixi/config.toml` and `./.pixi/config.toml` in that order,
-the later layer winning — pixi's own rule, taken from `pixi config list` on 0.84.2 in a
-scratch workspace, not from memory: a top-level key (a list such as `default-channels`
-included) is replaced whole; `mirrors` is a union over its source URLs, a source named
-twice taking the later layer's targets; `pypi-config` merges per key, and
-`extra-index-urls` concatenates, earlier layer first. Until v8.105.2 the function
+**`read_pixi_config` merges the layers; it does not stop at the first file.** It reads what pixi 0.87.0 reads, in pixi's order (`_pixi_config_layers`), lowest first: the system `rattler` file,
+the system `pixi` file (on Windows `C:\ProgramData\pixi\config.toml`, the file pixi reads there; `/etc` on Windows
+is a folder of the current drive that an ordinary user may create), the user `rattler` files, the user `pixi` files
+(`$XDG_CONFIG_HOME` or `~/.config`, then `$PIXI_HOME` or `~/.pixi`), then the project's `.pixi/config.toml`.
+`PIXI_NO_CONFIG` leaves the project file only; `PIXI_CONFIG_FILE` stands for every system and user file. The later
+layer wins, as `pixi config list` reports its own merged view on 40 layouts of a scratch workspace: a non-empty
+`default-channels` replaces the lower list (an empty one is unset); `mirrors` is a union over its source URLs, a
+source named twice taking the later layer's targets; `pypi-config` merges per key (a shared `rattler` file's table is
+dropped), and `extra-index-urls` concatenates, earlier layer first. One deliberate difference: an empty `PIXI_HOME`
+makes pixi read `./config.toml`; the skill reads nothing for it, so a checkout cannot add an allowlisted host. Until v8.105.2 the function
 returned the first file that existed, and because this repository tracks a project
 config file, a mirror in `~/.pixi/config.toml` never reached the resolvers or this gate
 while pixi itself honoured it (mason Story 40.1). The lesson: **when a helper mimics
 another tool's config lookup, test it with every layer present at once** — the
 single-file tests were green for months because no test put a project file beside a
-user file. A malformed layer is logged and skipped; the other layers still apply. Only
-those three paths are read (`$PIXI_HOME` and `$XDG_CONFIG_HOME/pixi` are not). The gate is host-level, not repo-scoped or resolver-scoped — a
+user file. A malformed layer is logged and skipped; the other layers still apply. The gate is host-level, not repo-scoped or resolver-scoped — a
 JFrog instance fronting several ecosystems under one credential is expected to receive
 that credential for all of them — but it closes the leak that mattered: a public
 fallback host the operator never configured anything for used to receive the header
@@ -1150,7 +1151,7 @@ When `get_build_summary` returns `status: failed`, invoke the six-step triage fr
    | Selector error | Wrong platform guard; recipe.yaml v1 list syntax vs meta.yaml comment |
    | Compiler/stdlib | Missing `stdlib`; wrong ABI; MSVC vs GCC |
    | Test failure | Import error; `pip check` fails; missing test data |
-   | ENV_ISOLATION | rattler-build v0.62+ strict mode; env vars not explicitly passed |
+   | ENV_ISOLATION | A fetch that failed for lack of network, under `--sandbox` or in a test |
    | Version conflict | Pin too tight; incompatible transitive deps |
    | Network/fetch | Source URL changed; checksum mismatch |
 3. **Reduce** — isolate the failing recipe section (don't guess at multiple fixes)
@@ -1451,7 +1452,7 @@ extra:
 |---|---|---|
 | `trigger_build` | Starts a build asynchronously | `trigger_build(config="linux-64")` |
 | `get_build_summary` | Polls build status; returns success/failure + artifacts + error log | `get_build_summary()` |
-| `analyze_build_failure` | Diagnoses root cause from error log. 42 patterns across 13 categories: MISSING_DEPENDENCY, HASH_MISMATCH, COMPILER_ERROR, LINKER_ERROR, STDLIB_MISSING, TEST_FAILURE, ENV_ISOLATION (network/sysroot), BUILD_TOOLS (meson/autotools), MSVC, MACOS_SDK, RESOURCE, PYTEST | `analyze_build_failure(error_log=summary['error_log'])` |
+| `analyze_build_failure` | Diagnoses root cause from error log. Categories: COMPILER, BUILD_TOOLS, BUILD_SCRIPT, LINKER, PACKAGING, MISSING_DEPENDENCY, PYTHON, RATTLER_SCHEMA, RUST, NODE, SOURCE, SYSTEM, TEST_FAILURE, ENV_ISOLATION, MSVC, MACOS_SDK | `analyze_build_failure(error_log=summary['error_log'])` |
 
 ### Security & Maintenance
 | Tool | Description | Example |
@@ -2014,7 +2015,7 @@ requirements:
 
 **Why local gates "miss" issues the CI linter/builds catch** (answers the recurring "why didn't local lint/build catch this before I pushed?"): two distinct mechanisms — (1) `validate_recipe` runs conda-smithy lint and **does** catch noarch-selector / many lints; the opik miss was a **judgment error** (overriding a real lint as a false-positive), not a tooling gap — never dismiss a `validate_recipe` lint without proof. (2) Local `recipe-build` / `validate` run on the **HOST platform only** (linux), so **per-platform** problems can't surface locally — e.g. opik's osx-64 test-env solve failing because `litellm → fastuuid` ships no osx-64 py3.10 build ([G40](#g40-a-dependency-can-drop-a-python-version-in-a-newer-release--a-noarch-consumers-declared-floor-then-cant-resolve-the-deps-latest-build-refines-g38)/[G61](#g61-github-commit-archive-archivecommittargz-sha256-can-drift--github-re-gzips-breaking-the-recorded-checksum)). conda-forge CI builds every subdir, so it finds them. Mitigations: trust `validate_recipe` lints; and for any recipe whose deps include **compiled** transitive packages, run the G40 per-subdir repodata check (each platform has a `pyXY` build at the floor) BEFORE submitting rather than discovering it on CI.
 
-**A local build resolves through the machine's rattler configuration, not pixi's.** rattler-build loads the shared rattler configuration (`/etc/rattler/config.toml`, `~/.config/rattler/config.toml`) and its own (`~/.config/rattler-build/config.toml`) unless it is told not to, so a mirror or a default channel there changes what `recipe-build`, `recipe-build-cross`, `build-local` and `refresh-wave` resolve against. It does not read `~/.pixi/config.toml`, whatever its `--help` says (0.81.0, run on 2026-12-23: with a mirror in that file alone it prints `No configuration file loaded`), so a mirror set for pixi alone never reaches a build. `CFE_RATTLER_NO_CONFIG=1` makes all four pass `--no-config`. It is off by default, because where a rattler configuration carries the mirror, that mirror is the only route to conda-forge behind a firewall (operator decision of 2026-12-23); set it for the build before a submission, on a machine that reaches conda-forge directly. `build-local` reports what rattler-build loaded as `rattler_config` in its result (`none`, or the paths); the two shell builds show rattler-build's own line, `Loaded configuration from: ...` or `No configuration file loaded`.
+**A local build resolves through the machine's rattler configuration, not pixi's.** rattler-build loads the shared rattler configuration (`/etc/rattler/config.toml`, `~/.config/rattler/config.toml`) and its own (`~/.config/rattler-build/config.toml`) unless it is told not to, so a mirror or a default channel there changes what `recipe-build`, `recipe-build-cross`, `build-local`, `refresh-wave` and a native `trigger_build` resolve against. It does not read `~/.pixi/config.toml`, whatever its `--help` says (0.81.0, run on 2026-12-23: with a mirror in that file alone it prints `No configuration file loaded`), so a mirror set for pixi alone never reaches a build. `CFE_RATTLER_NO_CONFIG=1` makes all five pass `--no-config`. It is off by default, because where a rattler configuration carries the mirror, that mirror is the only route to conda-forge behind a firewall (operator decision of 2026-12-23); set it for the build before a submission, on a machine that reaches conda-forge directly. `build-local` reports what rattler-build loaded as `rattler_config` in its result (`none`, or the paths); the two shell builds show rattler-build's own line, `Loaded configuration from: ...` or `No configuration file loaded`.
 
 ### G13. CWD persists across `script:` list entries — and `(cmd)` is not a subshell on Windows cmd.exe
 

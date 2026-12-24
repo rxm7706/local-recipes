@@ -835,7 +835,9 @@ In the pixi config it is `[mirrors]` that redirects the install:
 ```bash
 # Start from the example. Never copy over the project's .pixi/config.toml:
 # that file is tracked. Pixi and the CFE scripts (_http.read_pixi_config)
-# both merge system -> user -> project.
+# both merge system -> user -> project, and both honour PIXI_CONFIG_FILE,
+# PIXI_NO_CONFIG, PIXI_HOME and XDG_CONFIG_HOME. rattler-build reads none of
+# it: a recipe build takes a mirror from ~/.config/rattler/config.toml.
 mkdir -p ~/.pixi
 cp docs/reference/pixi-config-jfrog.example.toml ~/.pixi/config.toml
 $EDITOR ~/.pixi/config.toml    # set JFrog URL + auth + tls-root-certs, add the two PyPI mirrors
