@@ -1,7 +1,7 @@
 ---
 title: "the compiled skill and the seed template say what the code does"
 ticket: 3
-status: in-review
+status: done
 ---
 
 # 142.3 result
