@@ -9888,6 +9888,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: open
   verified: 2026-12-18 — still-open — the two files still differ from the package (`cmp _bmad/skf/shared/scripts/skf-provenance-gap-dispatch.py .pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src/shared/scripts/skf-provenance-gap-dispatch.py` exits 1, 2026-12-18); closing it needs the recipe to carry the estate's two edits (a patch, a rebuild and the operator's upload) or the operator's ruling that the edits go, neither this lane's
 
+  verified: 2026-12-24 — still-open — read again against Skill Forge 14.2.0 (steward Story 173.1): the two edited version 12 files are kept tracked at `_bmad/skf/shared/scripts/`, and Skill Forge 14 runs its own copies under `_bmad/skf/scripts/`, which hold no `retro-mirror` (`grep -rn retro-mirror _bmad/skf/scripts` exits 1). The dispatcher's edit changes no result: version 14's `_classify` (_bmad/skf/scripts/skf-provenance-gap-dispatch.py:484) returned what the edited one returns for each of 7,381 action sequences (up to four of nine values). The schema's edit does: version 14's schema (_bmad/skf/scripts/schemas/skill-brief.v1.json:115) neither requires an amendment's `action` nor limits its values, so it accepts `retro-mirror` and any other word. Setup rewrites `_bmad/skf/scripts/` and the lock check holds `.agents/skills/bmod-skf/`, so carrying the schema edit needs an upstream change or a step of the estate's after setup. Closes when the operator rules that the edits are carried or dropped
+
 ### DW-steward-164-7-2: No session has shown Skill Forge compiling, exporting or updating a skill into the one real tree: that needs an AI harness session, which no build session may start (the operator's).
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-skill-forge-12-runs-beside-v7-and-the-station-br-plan.md`
@@ -9899,6 +9901,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — a Skill Forge compile, export and update on the v7 tree is a harness session only the operator runs; the named link step it would end with exists (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:172, read 2026-12-18), and no session record of the compile exists yet
+
+  verified: 2026-12-24 — still-open — no such session has been run, and its steps change with Skill Forge 14.2.0 (steward Story 173.1): run `skf-init-forge` first; compile one skill with `skf-quick-skill` or `skf-create-skill`; see a real folder under `.agents/skills/` (`skills_output_folder` of `[modules.skf]`, _bmad/custom/config.toml:24) and nothing new under the harness folders; add the name to `docs/governance/estate-skills.toml`; run `python -m pyforge.steward.skill_forge link NAME` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:56); `skill-lock-check` exits 0; then `skf-export-skill` and `skf-update-skill` on it, as the row's evidence says
 
 ### DW-steward-164-7-3: The eighteen-folder equality test, and since the fix of 2026-12-12 the two-file test beside it, skip in CI's steward live job, which installs only the `pyforge-steward` environment, so the packaged source they compare with is absent there.
 
@@ -9912,6 +9916,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: open
   verified: 2026-12-18 — still-open — the pixi task `steward-share-tree-test` still names neither equality test's node id (`grep -n "test_the_eighteen_folders_equal_the_package_pixi_lock_pins\|test_the_module_tree_differs_from_the_package" pixi.toml` exits 1, 2026-12-18); the task is in `pixi.toml`, a shared file (listed for the lead)
 
+  verified: 2026-12-24 — moot-superseded — both tests are removed (steward Story 173.1): `grep -rn PACKAGED_SOURCE src/shared/packages/pyforge-steward/tests` exits 1. The tests that replace them compare the folders with `skills-lock.json` and read no conda package (src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py:80)
+
 ### DW-steward-164-7-4: `lay` also refuses on a ` D` line and on the `??` output of a first lay, where nothing would be lost.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-skill-forge-12-runs-beside-v7-and-the-station-br-plan.md`
@@ -9923,6 +9929,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-18 — still-open — the dirty check still refuses on every line `git status --porcelain --untracked-files=all` prints over the paths it writes (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:136 and :160, read 2026-12-18), ` D` and a first lay's `??` included; reading the porcelain codes so that only a change the lay would lose refuses is a behaviour change with its tests: the ` D` half reads the two-letter code, and the `??` half compares each untracked file with the packaged copy and each link with its expected target (a second walk of both trees), each with a fixture per code, more than about an hour; the refusal is safe meanwhile, nothing is lost by it
+
+  verified: 2026-12-24 — moot-superseded — the `lay` step and its dirty check are removed (steward Story 173.1): the module keeps `link` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:56) and `lookup` (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py:139)
 
 ### DW-steward-164-7-5: `link` reports `not linked` for a harness link whose target is right but spelled another way.
 
