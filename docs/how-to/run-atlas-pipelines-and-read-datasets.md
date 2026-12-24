@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-atlas/tools/bootstrap.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-12-17
+verified: 2026-12-24
 ---
 
 # How to run the atlas pipelines and read their datasets

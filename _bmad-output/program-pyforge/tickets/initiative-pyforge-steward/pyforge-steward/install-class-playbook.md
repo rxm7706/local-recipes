@@ -1,60 +1,57 @@
-# Install-class playbook — the eight that are not STEWRD-CAP-3 modules
+# Install-class playbook — how each piece of the BMAD suite is installed
 
-Companion to `spec-bmad-suite-install-class-wiring` CAP-1. Native commands
-and hazard flags are **cited from** `install-matrix.md`
-(STEWRD-CAP-4 dual-path contract, verified 2026-08-22 against upstream READMEs) —
-never invented here. The npm collision denylist travels with that matrix:
-never install `bmad-dashboard` (caionormando), `bmad-skills` (bacoco), or
+For each piece of the suite: the pixi path, the native wire, the steward verb and what `wired-or-not` reads
+(STEWRD-CAP-27). `pyforge steward provision --help` points here. The native commands and hazards are **cited from**
+`install-matrix.md` (STEWRD-CAP-4), which says what `<ref>` and the Skills CLI are — never invented here. The npm
+collision denylist travels with that matrix: never install `bmad-dashboard` (caionormando), `bmad-skills` (bacoco), or
 `bmad-method-ui` (lorenzogm) expecting the suite.
 
-WDS stays the parent skip (deprecated → `bmad-ux`). The STEWRD-CAP-3 four
-(`bmb`, `tea`, `cis`, `utility-skills`) stay on `steward provision
---module`; manticore graduated to the studio row below (46.6). This page
-does not reopen those decisions.
+A piece whose skills are a row of `docs/governance/bmad-module-set.toml` is provisioned by that row's name:
+`pyforge steward provision --list-modules` prints the rows, and `pyforge steward provision --module <row>` installs what
+is missing of one. `pyforge steward upgrade bmad-core --source <row> --target <ref> --apply` moves one to another ref.
+bmad-loop, Skill Forge and the labs skills are rows too; Skill Forge has been one since 2026-12-24 (steward Story
+173.1). `bmad-method install` is for another project, not for this tree (`install-matrix.md`): a form of it below names
+each module it would lay, with its ref. Commands run from the repository root in the Guild environment
+(`pixi run -e pyforge-guild <command>`), unless a cell says otherwise.
 
-`wired-or-not` (STEWRD-CAP-2) is the class predicate in the rightmost column —
-not a boolean only `--module` targets can satisfy.
-
-Since the move to BMAD v7 (steward Story 164.6, 2026-12-11) three pieces
-below are no longer members of the suite's active set: `bmad-labs-skills`,
-the two dashboards and `bmad-module-template` (the manifest marks them
-`deprecated: true`; `install-matrix.md` moves their rows to its second
-table). Their rows stay here as the install record of a piece that can still
-be installed: the four consented labs skills come from the committed Skills
-CLI lock (Story 164.1), and the opt-in `bmad-ui` environment still installs
-the dashboards. Which class each piece has on v7 is Story 165.3's to say.
+`wired-or-not` (STEWRD-CAP-28) is the class predicate in the rightmost column — not a boolean only `--module` targets
+can satisfy. The versions and the present Wired value of each member are in `adoption-register.md`.
 
 | Piece | Install class | Pixi / PATH | Native wire (cited) | Steward surface | wired-or-not predicate |
 |---|---|---|---|---|---|
-| **bmad-method** | Core / npm CLI installer | conda-forge canonical; SelfExplainML refresh-parity | `npx bmad-method install` (matrix: README L16; bins `bmad`, `bmad-method`) | Epic 14 upgrade + prove-landed; **not** `--module` | installer tree: `_bmad/core` + BMM present; Genesis must never write there |
-| **bmad-loop** | uv-from-git tool / orchestrator | pixi pin (+ optional `uv tool install …@git`) | `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1"` (matrix: README) — not on PyPI | existing `steward provision --runner bmad-loop --env …`; **not** `--module` | runner home / worktree provisionable |
-| **bmad-module-skill-forge** (skf) | Own npx installer (+ module into `_bmad`) | pixi pin (suite pixi gap closed 2026-08-22) | `npx bmad-module-skill-forge install` (matrix: README § Install; Node ≥22, Python ≥3.10, uv) | channel pin + native install; **`--module skf` refused** (Spec non-goal) | skf skills present via its own installer |
-| **bmad-labs-skills** | Claude plugin / `skills add` marketplace | optional pixi package | `npx skills add bmad-labs/skills` (matrix: README "Recommended") or `/plugin marketplace add …` | channel pin + STEWRD-CAP-4 matrix spot-check; **not** `--module`; documented native path (46.5): `steward provision --plugin labs --skill <name>`, consent list of exactly four — `mcp-builder`, `slides-generator`, `multi-repo-git-ops`, `release-please` | plugin path documented; enabled only with operator consent |
-| **bmad-dashboard** / **mybmad-dashboard** | Build / self-host app | pixi `bmad-ui` feature | dashboard: Node 22+, `corepack prepare pnpm@10.26.2`, `pnpm install && pnpm build` (matrix: README); mybmad wielded path: estate Postgres `?schema=mybmad` + `COMPONENT_OIDC_*` (launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY) | Kedro-Viz via atlas's `viz-publish-stage` and the `kedro-viz-export` workflow artifact (atlas Story 30.1; operator console is Lane 1 `/console/`; Guildhall generator retired). mybmad is a consume sidecar shown from django-pyforge chrome after the same OIDC session — **not** `/console/`, **not** `--module` | install task runnable (Kedro-Viz producer wired: `viz-publish-stage` + `kedro-viz-export`; mybmad sidecar process) |
-| **bmad-module-template** | GitHub template scaffold | channel mirror (optional) | GitHub **template repo** — "Use this template" beside `bmad-builder`; not an installable package (matrix) | authoring tool only; **never** `steward provision --module` into `.claude/skills/` | scaffold N/A unless creating a new module repo |
-| **bmad-eval-quality** (joined 2026-09-05, Story 45.1) | Bare CLI — no wiring target | pixi pin `bmad-eval-quality >=0.2.0.dev0` in `feature.local-recipes` (2026-09-05, after the SelfExplainML upload; `bin/eval-quality`) | `npm i -g eval-quality` (README § Install) — conda recipe pins the unreleased 0.2.0 line, npm 0.1.0 lacks `score` | channel pin only; **not** `--module`; the twin-run pilot (Story 45.2) is a consumer of the bin, not a wire | `eval-quality` executable on PATH → `runnable`; else `missing` (`INSTALL_CLASS_CLI`) |
-| **bmad-manticore** (graduated 2026-09-07, Story 46.6) | module (`--custom-source`) — studio, not `--module` | optional pixi package (conda skills unused by the adopted path) | `npx bmad-method install --directory $PYFORGE_STUDIO_ROOT --custom-source https://github.com/bmad-code-org/bmad-manticore --yes --tools <full tool-id list>` (register row 9; both `--directory` and `--yes --tools <ids>` are REQUIRED for a non-interactive run — the bare command hangs on an unanswerable `Installation directory:` prompt, proven across 3 attempts; full command in `docs/reference/manticore-studio.md`) | documented native path (46.6); **not** `--module` for the adopted mechanism; `steward provision --module manticore` remains registered but unused | AD-3 declaration + studio `mc-*` census — `INSTALL_CLASS_STUDIO_MODULE`'s live probe (46.9, already landed) checks `$PYFORGE_STUDIO_ROOT`'s own `_bmad/` + a `mc-*` skill dir; reports `wired` now that 46.6 completed the studio install for real |
+| **bmad-method** | npm CLI installer; five rows of the module set | conda-forge, in `pyforge-guild` | another project: `bmad-method install --directory <project> -m core-tools#<ref>,method#<ref> -t <agents> -y --no-telemetry` (matrix) | `pyforge steward provision --module <row>`; `pyforge steward upgrade bmad-core --target <ref> --apply` moves the five rows on a review branch (without `--apply` it prints the pre-flight report and moves nothing), and `pyforge steward upgrade prove-landed --no-init` judges the move (without `--no-init` it also runs `bmad-loop init` in each loop home marshal does not report parked) | the module record that lists the `bmad` skill is installed → `present` |
+| **bmad-loop** | orchestrator; the row `bmad-loop` | conda-forge, in `pyforge-guild` and `pyforge-marshal` | `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@<ref>"` (matrix), for a machine without this repository — not on PyPI (read 2026-08-22) | `pyforge steward provision --module bmad-loop` for its skills; a loop home is marshal's: `marshal init <slug>` | `scripts/bmad-loop-worktree` present → `provisionable` |
+| **bmad-module-skill-forge** (skf) | the row `skf` | no package in the lock | the Skills CLI, run by `pyforge steward provision --module skf` (matrix); never the `uninstall` of its npm installer, which at 2.1.0 would remove every skill folder (found 2026-09-06; `adoption-register.md` row 3) | `pyforge steward provision --module skf` | `_bmad/skf` or an `skf-*` skill present → `present` |
+| **bmad-method-test-architecture-enterprise** (TEA) | the row `tea` | no package in the lock | another project: `bmad-method install --directory <project> -m core-tools#<ref>,method#<ref>,tea#<ref> -t <agents> -y --no-telemetry` (matrix) | `pyforge steward provision --module tea` | the install record holds `tea` → `wired` |
+| **bmad-eval-quality** | bare CLI — no wiring target | conda-forge, in `pyforge-guild` and `pyforge-steward` | another machine: `npm install -g eval-quality`, never in an environment of this repository (matrix) | `pyforge steward provision --env pyforge-steward`; the twin-run pilot (Story 45.2) uses the command and wires nothing | `eval-quality` on PATH → `runnable`; else `missing` |
+| **bmad-manticore** | studio module, outside this repository | no package in the lock | the two commands and the two setup steps of `docs/how-to/manticore-studio.md`, into `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`, AD-3). Copy the studio's `_bmad/` and `_bmad-output/` out before an upgrade: the README's route to 3.0 removes both (matrix) | none: `pyforge steward suite pipeline-truth` reads the studio | the studio root holds `_bmad/` and an `mc-*` skill → `wired` |
+| **bmad-labs-skills** | the row `labs`, four skills by consent | no package in the lock | the Skills CLI's `add bmad-labs/skills/skills#<ref> -s <name>` (matrix) | `pyforge steward provision --plugin labs --skill <name>`, for exactly four names — `mcp-builder`, `slides-generator`, `multi-repo-git-ops`, `release-please` | all four in `.agents/skills/` → `wired` |
+| **bmad-utility-skills** | the row `utility` | no package in the lock | the Skills CLI, run by `pyforge steward provision --module utility` (matrix) | `pyforge steward provision --module utility` | the install record holds `utility` → `wired` |
+| **bmad-dashboard** / **mybmad-dashboard** | build / self-host app | none since steward Story 173.2; the recipes build them | `pixi run -e cfe recipe-build recipes/bmad-dashboard` and `pixi run -e cfe recipe-build recipes/mybmad-dashboard` (matrix): each writes a conda package under `build_artifacts/`, and no environment installs it. mybmad's wielded path was estate Postgres `?schema=mybmad` + `COMPONENT_OIDC_*` (launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY) | Kedro-Viz via atlas's `viz-publish-stage` and the `kedro-viz-export` workflow artifact (atlas Story 30.1); the operator console is Lane 1 `/console/`. mybmad is a consume sidecar shown from django-pyforge chrome after the same OIDC session — **not** `/console/`, **not** `--module` | its pixi task declared → `runnable`; neither has one now → `missing` |
+| **bmad-module-template** | GitHub template scaffold | none | GitHub **template repo** — "Use this template"; not an installable package (matrix) | authoring tool only; **never** `steward provision --module` into `.claude/skills/` | scaffold → `n/a` |
+
+`bmad-builder` and `bmad-creative-intelligence-suite` have no row here: Toolsmith and Creative, inside BMAD-METHOD, took
+their places at the move to BMAD v7 (`pyforge steward provision --module toolsmith`,
+`pyforge steward provision --module creative`).
 
 ## How then (operator path)
 
-1. Read this playbook (`steward provision --help` points here once STEWRD-CAP-1
-   lands). Cross-check native commands against `install-matrix.md` if a
-   citation has moved.
-2. Pixi-install the six pins the same way as the rest of the suite (parent
-   dual-path contract). Do not add any of them to `_SUPPORTED_MODULES`.
-3. Wire each class with the cited native command / steward verb above.
-   Method first-install is the upstream installer, never steward; steward
-   Epic 14 only upgrades an already-installed core.
-4. Confirm `wired-or-not` per the class predicate (pipeline-truth STEWRD-CAP-1,
-   class-correct per this Spec's STEWRD-CAP-2). Template reports N/A in this
-   monorepo.
+1. Read this playbook (`pyforge steward provision --help` points here). Cross-check a native command against
+   `install-matrix.md` if a citation has moved.
+2. Install the pinned packages with the environment that holds them: `pixi install -e pyforge-guild`. A module's skills
+   need no install on a clone, since the tree tracks them; a new row, or a new skill of a row, goes through
+   `pyforge steward provision --module <row>` on a committed tree.
+3. Move BMAD by its refs with `pyforge steward upgrade bmad-core --target <ref> --apply`, one reviewed change
+   (STEWRD-CAP-196). Without `--apply` the command prints the pre-flight report and moves nothing: read that first.
+4. Confirm `wired-or-not` per the class predicate: `pyforge steward suite pipeline-truth` reports it for the six active
+   members, over the network. For the seven that left the suite, `adoption-register.md` § 4 holds a Wired cell, which a test
+   compares with the same probe; for a cell that begins with `was` the test asks only that the probe no longer finds the member.
 
 ## Fresh-clone class-path (STEWRD-CAP-29) — recorded proof
 
-A fresh clone of this repo already carries method core and skill-forge
-skills in git. Follow this page — never a chat transcript that drives npm
-`Installer` classes. Native commands below are **cited** from
-`install-matrix.md`. Recorded proof: `steward provision --prove-class-path`
+A fresh clone of this repo already carries the method, bmad-loop, Skill Forge and labs skills in git. Follow this page —
+never a chat transcript that drives npm `Installer` classes. Native commands below are **cited** from
+`install-matrix.md`. Recorded proof: `pyforge steward provision --prove-class-path`
 (CI job `pyforge-steward-fresh-clone`).
 
 Operator console after 30.2: Lane 1 `/console/`. Kedro-Viz is staged under
@@ -65,33 +62,26 @@ skips it when absent (herald Story 42.2). A fresh clone has no export.
 The Guildhall generator and its four local-recipes pixi tasks (gen / watch /
 check / drift-check) are deleted — do not resurrect them.
 
-1. **bmad-method** — installer tree `_bmad/core` + `_bmad/bmm` (present on
-   clone). First-install native (not steward): `npx bmad-method install`.
-   Steward Epic 14 only upgrades an already-installed core.
-2. **bmad-loop** — native `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1"`.
-   Steward wrap is `steward provision --runner bmad-loop` (flag stays; Story
-   5.1 reports rather than materializes). Provisionable predicate: runner
-   home `scripts/bmad-loop-worktree`.
-3. **bmad-module-skill-forge** — own installer native
-   `npx bmad-module-skill-forge install` (skills under `_bmad/skf` /
-   `.claude/skills/skf-*`). Never a `--module` target.
-4. **bmad-labs-skills** — plugin path documented:
-   `npx skills add bmad-labs/skills`. Enable only with operator consent.
-   The documented native path is `steward provision --plugin labs --skill
-   <name>` (46.5) — the operator's 2026-09-06 consent list of exactly four:
-   `mcp-builder`, `slides-generator`, `multi-repo-git-ops`, `release-please`.
+1. **bmad-method** — on a clone the install record is present: `skills-lock.json`, and each module's `bmod.toml` under
+   `.agents/skills/`. `pyforge steward provision --module <row>` installs what is missing of a row, and
+   `pyforge steward upgrade bmad-core --target <ref> --apply` moves the rows. The installer `bmad-method` comes with
+   `pixi install -e pyforge-guild`; its `install` is for another project (matrix).
+2. **bmad-loop** — the Guild environment holds the package. On a machine without this repository its native install is
+   `uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@<ref>"`. Marshal makes a loop
+   home: `marshal init <slug>`. Provisionable predicate: runner home `scripts/bmad-loop-worktree`.
+3. **bmad-module-skill-forge** — the skills under `.agents/skills/skf-*` and the scripts under `_bmad/skf` are on the
+   clone. Its row installs what is missing: `pyforge steward provision --module skf`.
+4. **bmad-labs-skills** — the four consented skills are on the clone. The row `labs` installs one that is missing:
+   `pyforge steward provision --plugin labs --skill <name>` (46.5) — the operator's 2026-09-06 consent list of exactly
+   four: `mcp-builder`, `slides-generator`, `multi-repo-git-ops`, `release-please`.
 5. **dashboards** — runnable class path is the Kedro-Viz producer: the
    `viz-publish-stage` pixi task and the `kedro-viz-export` upload in
-   `kedro-viz-publish.yml`. Suite UI build-from-source remains
-   `corepack prepare pnpm@10.26.2` and `pnpm install && pnpm build`
-   (matrix). Not Guildhall `generate.py`.
+   `kedro-viz-publish.yml`. The two suite dashboards build from their recipes:
+   `pixi run -e cfe recipe-build recipes/bmad-dashboard` and
+   `pixi run -e cfe recipe-build recipes/mybmad-dashboard` (matrix). Not
+   Guildhall `generate.py`.
 6. **bmad-module-template** — GitHub **Use this template**. Scaffold N/A
    in this monorepo; do not provision the template into the tree.
-7. **bmad-manticore** — native, entirely outside this repo:
-   `npx bmad-method install --custom-source https://github.com/bmad-code-org/bmad-manticore`
-   (matrix), plus the flags proven required for a non-interactive run
-   (`--directory $PYFORGE_STUDIO_ROOT --yes --tools <ids>`; studio root
-   `$PYFORGE_STUDIO_ROOT`, default `~/pyforge-studio/` — AD-3). Never
-   `--module manticore` for the adopted mechanism (that backend stays
-   registered, unused). Full command, prerequisites, and the isolation
-   proof: `docs/reference/manticore-studio.md` (46.6).
+7. **bmad-manticore** — entirely outside this repo: the commands of `docs/how-to/manticore-studio.md`, into the studio
+   root `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`, AD-3). Copy the studio's `_bmad/` and `_bmad-output/` out
+   before an upgrade (matrix).

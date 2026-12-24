@@ -10,6 +10,11 @@ which runs on every pull request). A filter may name a harness folder or a harne
 link changes what the harness loads; it may not name a path below one. A workflow list that fires on a harness link
 fires on the skill's real folder too.
 
+Steward Story 173.4: the two harness folders are twins. A filter that fires on a ``.claude/skills/`` link fires on the
+``.devin/skills/`` link of the same name, and the other way round, in each ``paths`` list and each live-path array. A
+workflow's ``on.<event>`` list is read by GitHub's filter rules and a live-path array by git's pathspec rules, since
+the ``changes`` step hands the array to ``git diff``.
+
 The program store's lines wait on the Stories that own them (``WAITING``); an entry whose file no longer names such a
 path fails, so the list only shrinks.
 """
@@ -18,6 +23,8 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
+import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -67,7 +74,8 @@ def workflow_lists(path: Path) -> Iterator[tuple[str, list[str]]]:
             if isinstance(block, dict) and isinstance(block.get(key), list):
                 yield f"on.{event}.{key}", [str(entry) for entry in block[key]]
     for match in _ARRAY.finditer(text):
-        yield f"{match.group(1)}_paths", match.group(2).split()
+        # the words bash reads: quotes removed, comments dropped, so a comment names no path
+        yield f"{match.group(1)}_paths", shlex.split(match.group(2), comments=True)
 
 
 def frontmatter_surface_lines(text: str) -> list[str]:
@@ -205,3 +213,94 @@ def pip_install_missing_link_entries(path: Path) -> dict[str, list[str]]:
 
 def test_the_pip_install_filters_keep_both_harness_link_entries() -> None:
     assert pip_install_missing_link_entries(PIP_INSTALL) == {"on.push.paths": [], "on.pull_request.paths": []}
+
+
+def tracked(*pathspecs: str) -> set[str]:
+    """The tracked paths git's pathspec rules match."""
+    listing = subprocess.run(
+        ["git", "ls-files", "-z", "--", *pathspecs], cwd=REPO_ROOT, check=True, capture_output=True, text=True
+    ).stdout
+    return {path for path in listing.split("\0") if path}
+
+
+def twin_links() -> dict[str, str]:
+    """Each tracked ``.claude/skills`` link that has a tracked ``.devin/skills`` link of its name, with that twin."""
+    listed = tracked(".claude/skills", ".devin/skills")
+    twins = {path: path.replace(".claude/", ".devin/", 1) for path in sorted(listed) if path.startswith(".claude/")}
+    return {claude: devin for claude, devin in twins.items() if devin in listed}
+
+
+def fired_by(name: str, entries: list[str], paths: set[str]) -> set[str]:
+    """The ``paths`` one list fires on, read as its reader reads it (``name`` as ``workflow_lists`` yields it)."""
+    if name.startswith("on."):
+        return {path for path in paths if preflight_ci.filter_matches(entries, path)}
+    return tracked(*entries) & paths
+
+
+def one_folder_only(name: str, entries: list[str], twins: dict[str, str]) -> list[str]:
+    """The twin links one list tells apart: it fires on one of the two and not on the other."""
+    fired = fired_by(name, entries, {*twins, *twins.values()})
+    gaps = []
+    for claude, devin in twins.items():
+        if (claude in fired) != (devin in fired):
+            fires, silent = (claude, devin) if claude in fired else (devin, claude)
+            gaps.append(f"{fires} (and not {silent})")
+    return gaps
+
+
+def test_a_filter_that_fires_on_a_skill_link_fires_on_its_twin() -> None:
+    twins = twin_links()
+    assert len(twins) > 100, f"only {len(twins)} twin links found: the link read went blind"
+    gaps: dict[str, str] = {}
+    firing: set[str] = set()
+    for workflow in sorted(WORKFLOWS.glob("*.y*ml")):
+        for name, entries in workflow_lists(workflow):
+            label = f"{workflow.name} {name}"
+            if fired_by(name, entries, set(twins)):
+                firing.add(label)
+            if found := one_folder_only(name, entries, twins):
+                gaps[label] = f"{len(found)} links, the first: {found[0]}"
+    assert gaps == {}
+    # one list of each kind that reads the links, so neither reader went blind
+    assert {"pyforge-station-tests.yml marshal_live_paths", "pyforge-pip-install.yml on.push.paths"} <= firing
+
+
+@pytest.mark.parametrize(
+    ("name", "entries", "told_apart"),
+    [
+        ("on.pull_request.paths", [".claude/**"], True),
+        ("on.push.paths", [".devin/skills/**"], True),
+        ("on.push.paths", [".claude/skills/pyforge-*"], True),
+        ("on.push.paths", [".claude/**", ".devin/skills/**"], False),
+        ("on.push.paths", [".claude/skills/pyforge-*", ".devin/skills/pyforge-*"], False),
+        ("x_live_paths", [".claude/skills"], True),
+        ("x_live_paths", [".claude"], True),
+        ("x_live_paths", [".devin/skills"], True),
+        ("x_live_paths", [".claude/skills", ".devin/skills"], False),
+        ("x_live_paths", [".claude", ".devin"], False),
+        ("x_live_paths", [".agents/skills"], False),
+    ],
+)
+def test_a_planted_filter_that_names_one_harness_folder_is_found(
+    name: str, entries: list[str], told_apart: bool
+) -> None:
+    assert bool(one_folder_only(name, entries, twin_links())) is told_apart
+
+
+def test_a_planted_array_is_read_as_bash_reads_it(tmp_path: Path) -> None:
+    planted = tmp_path / "planted.yml"
+    planted.write_text(
+        "on: push\n"
+        "jobs:\n"
+        "  changes:\n"
+        "    steps:\n"
+        "      - run: |\n"
+        "          x_paths=(\n"
+        "            # .devin/skills is named by this comment alone\n"
+        "            '.claude/skills'\n"
+        "          )\n",
+        encoding="utf-8",
+    )
+    lists = dict(workflow_lists(planted))
+    assert lists == {"x_paths": [".claude/skills"]}
+    assert one_folder_only("x_paths", lists["x_paths"], twin_links())

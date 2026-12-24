@@ -25,6 +25,7 @@ on:
       - 'CLAUDE.md'
       - 'GEMINI.md'
       - '.claude/**'
+      - '.devin/**'
       # The skills' real folder (steward Story 164.11): the harness folders hold only links to it, and git
       # tracks nothing below a link.
       - '.agents/skills/**'
@@ -54,6 +55,7 @@ on:
       - 'CLAUDE.md'
       - 'GEMINI.md'
       - '.claude/**'
+      - '.devin/**'
       # The skills' real folder (steward Story 164.11): the harness folders hold only links to it, and git
       # tracks nothing below a link.
       - '.agents/skills/**'

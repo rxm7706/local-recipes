@@ -10,12 +10,14 @@ deferrals as a ``deferred:`` list in its plan, so every plan and story file of
 the initiative is read, and the ledger is the initiative's, both from the store
 adapter (``pyforge.doctor.sources.store``). Marshal Story 142.2: BMAD v7.3.0
 writes no such list, so a bullet under ``## Follow-ups`` of a Story's
-``-result.md``, or under ``## Deferred from: ...`` of the initiative's
-``deferred-work.md``, is a deferral too.
+``-result.md``, or anywhere in the initiative's ``deferred-work.md``, is a
+deferral too. That section of a ``-plan.md`` is not read.
 
 Story 21.8 / CAP-9: a deferral citing no resolvable repo path is **refused**
-(not appended). Refusals go to stderr and count toward exit code 1 when nothing
-ingestible remains for a project; partial batches still ingest resolvable rows.
+(not appended), and so is a bullet whose last sentence begins with ``Severity``
+and does not give one of ``low``, ``medium`` and ``high`` (marshal Story 142.2).
+Refusals go to stderr and count toward exit code 1 when nothing ingestible
+remains for a project; partial batches still ingest the rows not refused.
 
 Imports the pure helpers from ``pyforge.doctor.sources.chain`` — the same
 algorithms the ``deferred-work`` detector uses — rather than duplicating
@@ -44,10 +46,9 @@ from pyforge.doctor.sources.chain import (  # noqa: E402
     DeferredWorkHome,
     deferred_work_homes,
     discover_plan_deferrals,
-    finding_has_resolvable_location,
     format_frontmatter_intake_entry,
-    format_intake_location_refusal,
     frontmatter_deferral_in_tracked,
+    intake_refusal,
     legacy_entry_for_frontmatter_deferral,
     mint_id_for_entry,
 )
@@ -91,8 +92,8 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
     minted_ids: list[str] = []
     refused: list[str] = []
     for finding in to_ingest:
-        if not finding_has_resolvable_location(finding):
-            refused.append(format_intake_location_refusal(finding))
+        if refusal := intake_refusal(finding):
+            refused.append(refusal)
             continue
         try:
             new_id = mint_id_for_entry(
@@ -122,7 +123,7 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
         return _Outcome(
             slug,
             "refused",
-            f"{slug}: refused {len(refused)} deferral(s) — no resolvable `location:`",
+            f"{slug}: refused {len(refused)} deferral(s), each for the reason on stderr",
             refused=len(refused),
         )
 
@@ -147,7 +148,7 @@ def _ingest_project(slug: str, home: DeferredWorkHome) -> _Outcome:
 
     ids_str = ", ".join(minted_ids)
     refused_note = (
-        f"; refused {len(refused)} with no resolvable `location:`"
+        f"; refused {len(refused)}, each for the reason on stderr"
         if refused
         else ""
     )
@@ -182,10 +183,10 @@ def main() -> int:
     if not args.fix:
         print(
             "this script ingests a plan's `deferred:` list, the bullets under "
-            "`## Follow-ups` of a result file and those under `## Deferred "
-            "from: ...` of an initiative's deferred-work.md into each "
-            "project's tracked deferred-work-ledger.md. Nothing is written "
-            "without --fix. Pass --fix [--project SLUG ...].",
+            "`## Follow-ups` of a result file and every bullet of an "
+            "initiative's deferred-work.md into each project's tracked "
+            "deferred-work-ledger.md. Nothing is written without --fix. Pass "
+            "--fix [--project SLUG ...].",
             file=sys.stderr,
         )
         return 2
@@ -228,9 +229,9 @@ def main() -> int:
             exit_code = 1
     if refused_total:
         print(
-            f"\n{refused_total} deferral(s) refused — each "
-            f"cited no resolvable `location:`. Add a repo file path before "
-            f"intake can promote the entry into the tracked ledger."
+            f"\n{refused_total} deferral(s) refused, each for the reason on "
+            f"stderr. Correct the text it names, then run this again: this run "
+            f"wrote no row for a refused deferral."
         )
     return exit_code
 

@@ -10,7 +10,6 @@ from pathlib import Path
 from pyforge.steward.upgrade import (
     _BMAD_LOOP_UV_GIT_SPEC,
     _INSTALL_MATRIX_REL,
-    _MANTICORE_CUSTOM_SOURCE_URL,
     _SKF_PREFLIGHT,
     _SKILLS_CLI_RELATIVE_PATH,
     NATIVE_PATH_SPOT_CHECK_CATALOG,
@@ -24,9 +23,9 @@ from pyforge.steward.upgrade import (
 
 _EXECUTABLE_CLASS_IDS = (
     "npm-cli",
+    "cli",
     "own-npx",
     "installer-selection",
-    "custom-source",
     "plugin-marketplace",
     "uv-from-git",
 )
@@ -45,12 +44,11 @@ def _seed_matrix(repo: Path) -> Path:
         "# Dual-path install matrix — test fixture citation source\n"
         "Class → gate spot-check candidates:\n"
         "npm CLI → bmad-method --version\n"
+        "bare CLI → eval-quality --help\n"
         f"own-npx → python {_SKF_PREFLIGHT} --project-root . --config-only\n"
-        "installer-selection → TEA via bmad-tea-install\n"
-        "custom-source → manticore dry-run\n"
+        "installer-selection → bmad-method install --help\n"
         f"plugin-marketplace → node {_SKILLS_CLI} add --help\n"
-        "uv-from-git → uv tool install --help (native: uv tool install "
-        "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v0.11.1)\n"
+        f"uv-from-git → uv tool install --help (native: uv tool install {_BMAD_LOOP_UV_GIT_SPEC})\n"
         "build-from-source → dashboards excluded from the gate (build cost), "
         "listed check-by-doc.\n",
         encoding="utf-8",
@@ -147,21 +145,13 @@ def test_catalog_covers_seven_matrix_classes_with_cited_argv():
 
     assert by_id["npm-cli"].argv == ("bmad-method", "--version")
     assert by_id["own-npx"].argv == (sys.executable, _SKF_PREFLIGHT, "--project-root", ".", "--config-only")
-    assert by_id["installer-selection"].argv == ("bmad-tea-install", "--help")
-    assert by_id["custom-source"].argv == (
-        "bmad-method",
-        "install",
-        "--custom-source",
-        _MANTICORE_CUSTOM_SOURCE_URL,
-        "--help",
-    )
-    assert _MANTICORE_CUSTOM_SOURCE_URL == ("https://github.com/bmad-code-org/bmad-manticore")
+    assert by_id["cli"].argv == ("eval-quality", "--help")
+    assert by_id["installer-selection"].argv == ("bmad-method", "install", "--help")
     assert by_id["plugin-marketplace"].argv == ("node", _SKILLS_CLI, "add", "--help")
     assert by_id["uv-from-git"].argv == ("uv", "tool", "install", "--help")
     assert _BMAD_LOOP_UV_GIT_SPEC in by_id["uv-from-git"].citation
-    assert "@v0.11.1" in _BMAD_LOOP_UV_GIT_SPEC
-    assert "bmad-loop" in _BMAD_LOOP_UV_GIT_SPEC
-    assert "git+https://github.com/bmad-code-org/bmad-loop.git" in _BMAD_LOOP_UV_GIT_SPEC
+    # No version here: `<ref>` is the module set's (Story 173.3).
+    assert _BMAD_LOOP_UV_GIT_SPEC == "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@<ref>"
     assert by_id["build-from-source"].mode == "check-by-doc"
     assert by_id["build-from-source"].argv is None
 
@@ -268,33 +258,17 @@ def test_catalog_argv_cited_in_tracked_install_matrix():
     text = matrix.read_text(encoding="utf-8")
     # Matrix wraps long lines; collapse whitespace for citation matching.
     compact = re.sub(r"\s+", " ", text)
-    assert "npm CLI → `bmad-method --version`" in compact
-    assert f"python {_SKF_PREFLIGHT} --project-root . --config-only" in compact
-    assert "bmad-tea-install" in compact
-    assert "manticore" in compact.lower() or "custom-source" in compact
-    assert f"node {_SKILLS_CLI} add --help" in compact
-    assert "uv tool install --help" in compact
     # The constant mirrors the matrix's bmad-loop row verbatim (DW-FU-15-4-3).
     assert _BMAD_LOOP_UV_GIT_SPEC in compact
     assert "check-by-doc" in compact
     assert "dashboard" in compact.lower()
-    # Executable catalog argv pieces must not invent packages absent from matrix.
+    # Each command the catalog starts is a code span of the matrix, whole (Story 173.3). The interpreter's own path is
+    # this machine's, so the matrix writes `python`.
     for entry in NATIVE_PATH_SPOT_CHECK_CATALOG:
         if entry.argv is None:
             continue
-        joined = " ".join(entry.argv)
-        if entry.class_id == "npm-cli":
-            assert "bmad-method" in compact and "--version" in joined
-        elif entry.class_id == "own-npx":
-            assert " ".join(entry.argv[1:]) in compact
-        elif entry.class_id == "installer-selection":
-            assert "bmad-tea-install" in compact
-        elif entry.class_id == "custom-source":
-            assert _MANTICORE_CUSTOM_SOURCE_URL in compact or "bmad-manticore" in compact
-        elif entry.class_id == "plugin-marketplace":
-            assert joined in compact
-        elif entry.class_id == "uv-from-git":
-            assert "bmad-loop" in compact and "git+" in compact
+        command = " ".join("python" if part == sys.executable else part for part in entry.argv)
+        assert f"`{command}`" in compact, f"{entry.class_id}: the matrix does not cite `{command}`"
 
 
 def test_advisory_fail_keeps_cli_exit_ok(tmp_path: Path, monkeypatch, capsys):

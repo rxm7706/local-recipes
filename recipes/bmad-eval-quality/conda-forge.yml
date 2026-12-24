@@ -37,6 +37,11 @@ bot:
   inspection: update
   check_solvable: true
   run_deps_from_wheel: true
+  version_updates:
+    sources:
+      - githubreleases
+    allowed_tag_globs:
+      - v[0-9]*.[0-9]*.[0-9]*
 conda_install_tool: pixi
 conda_build_tool: rattler-build
 shellcheck:

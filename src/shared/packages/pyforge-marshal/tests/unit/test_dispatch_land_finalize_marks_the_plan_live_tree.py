@@ -133,9 +133,10 @@ def _follow_up_example() -> tuple[str, str]:
 
 
 def test_the_deferrals_of_a_v7_3_0_build_and_its_review_reach_the_ledger_on_origin_main(tmp_path, monkeypatch):
-    """The build's result file holds the item the build settings give as their example, and the review's bullet is in
-    the initiative's ``deferred-work.md``. Finalize publishes one row for each; a second run publishes nothing. The
-    result file has no ``followup_review_recommended``, so no follow-up review row is with them."""
+    """The build's result file holds the item the build settings give as their example, and the initiative's
+    ``deferred-work.md`` a bullet as a review appends one, which needs ``core.active_initiative``
+    (``DW-marshal-142-2-1``). Finalize publishes one row for each; a second run publishes nothing. The result file has
+    no ``followup_review_recommended``, so no follow-up review row is with them."""
     checkout = _checkout_root()
     heading, item = _follow_up_example()
     [named] = re.findall(r"(\S+\.py):\d+", item)

@@ -107,6 +107,8 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-REQ-76 (FR-76): A named Atlas node shall produce the query-plane estate source ← ATLAS-CAP-68
 - ATLAS-REQ-77 (FR-77): The Vizro boards shall read the datasets that the pipelines write ← ATLAS-CAP-69
 - ATLAS-REQ-78 (FR-78): Atlas shall record its public contract beside the Spec and hold the record to the code ← ATLAS-CAP-73
+- ATLAS-REQ-79 (FR-79): Atlas's dashboard shall build and render every page on the `vizro` the lock holds, with no error notification on a page load ← ATLAS-CAP-8
+- ATLAS-REQ-80 (FR-80): Atlas shall run its pipelines and its MCP runner on the `kedro` the lock holds, with no deprecated Kedro call ← ATLAS-CAP-9
 - ATLAS-CAP-1: Atlas shall run each unit of ingestion or compute as a pure function with declared inputs and outputs, ordered by the dependency graph
 - ATLAS-CAP-2: Atlas shall keep data-access logic out of node functions and send each credential only to the host it belongs to
 - ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in one reusable dataset class, never in a node

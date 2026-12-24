@@ -1,6 +1,6 @@
 # Skills, BMAD and lint tooling
 
-Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, checking a claim about rattler-build, pixi, conda-smithy or the conda-forge docs, or running ruff/mypy by hand.
+Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name, closing a conda-forge effort, checking a claim about rattler-build, pixi, conda-smithy or the conda-forge docs, or about Kedro, Kedro-Viz or Vizro, starting an EGM review, or running ruff/mypy by hand.
 
 ## Entries
 
@@ -31,3 +31,5 @@ Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name,
 - [when-the-estate-stops-carrying-a-skill-that-its-upstream-mod](../feedback/when-the-estate-stops-carrying-a-skill-that-its-upstream-mod.md) — Removing an installed skill: sweep its readers; the module's own record keeps naming it
 - [what-rattler-build-pixi-conda-smithy-and-the-conda-forge-doc](../reference/what-rattler-build-pixi-conda-smithy-and-the-conda-forge-doc.md) — conda-forge upstream facts: after the CFE skill open docs/reference/cfe-upstream-agent-card.md; a snapshot backs it
 - [an-edit-to-agents-skills-conda-forge-expert-scripts-scan-pro](../feedback/an-edit-to-agents-skills-conda-forge-expert-scripts-scan-pro.md) — Editing scan_project.py or github_version_checker.py moves a line doctor's hygiene test pins; move the pin too
+- [what-kedro-its-datasets-and-plugins-kedro-viz-and-vizro-do-w](../reference/what-kedro-its-datasets-and-plugins-kedro-viz-and-vizro-do-w.md) — Before Kedro, Kedro-Viz or Vizro work, open the matching knowledge base under .claude/docs/
+- [how-the-elephant-goldfish-model-plugin-is-used-was-read-agai](../reference/how-the-elephant-goldfish-model-plugin-is-used-was-read-agai.md) — Before an EGM review, open .claude/docs/egm-knowledge-base.md section 1 and run the stages in order

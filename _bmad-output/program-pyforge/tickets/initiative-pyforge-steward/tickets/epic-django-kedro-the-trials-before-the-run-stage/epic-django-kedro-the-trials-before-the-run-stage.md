@@ -1,0 +1,70 @@
+---
+type: epic
+title: "The trials before the Run stage (django-kedro; DJKDRO-CAP-1)"
+parent: initiative-pyforge-steward
+covers: [DJKDRO-CAP-1]
+okrs: [OKR-5, OKR-10]
+invariants: [INV-1, INV-4, INV-5, INV-17]
+sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
+after: []
+refined: false
+risk: high
+---
+
+# The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
+
+## Description
+
+The architecture spine rests on choices that nobody has tried: one container for each run, one door out of it, accounts that keep the service's parts apart, and a reference project that runs unchanged. This epic builds only the thin path (the root step, the supervisor, one door with its relay, the client's runner, and a command that signs in and calls operations, with no console), and puts it through the containment trial and the reference run. Nothing else of the product is built until both are read.
+
+## Outcome
+
+The operator reads, row by row, whether a Kedro run can be isolated on one machine and what it costs, before any later epic builds on it.
+
+## OKRs
+
+The PRD's rows as written. Each band is a proposal, and the operator has agreed none.
+
+| Id | Measure | Today | Passable | Good | Excellent | Measured by, and when | Epics |
+|---|---|---|---|---|---|---|---|
+| **OKR-5** Time to a true state | Longest time a run in the product's own container still shows `running` after its process is gone, counted while the service is up | No shared state exists | 5 min | 60 s | 15 s | Nightly test that kills processes; the administrator page | E01, E11 |
+| **OKR-10** Estate pipelines | Pipelines of the reference project, out of 12, that run here with no change to their nodes and write the same outputs as on the host | 0 | 3 | 8 | 12 | Each pipeline run in both places against the same source answers, each release | E01, E19, E20 |
+
+## Invariants
+
+The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
+
+- INV-1 — No project code in the web process: This epic shall keep the rule as the PRD states it.
+- INV-4 — Isolated runs: This epic shall keep the rule as the PRD states it.
+- INV-5 — Limited runs: This epic shall keep the rule as the PRD states it.
+- INV-17 — No silent calls: This epic shall keep the rule as the PRD states it.
+
+## Done when
+
+- Every row of the containment trial stands recorded as pass or fail on the hosts that the spine names, except the row on Kedro-Viz, with the measurement and the settings of the host beside it (gate `QG-008`; INV-4, INV-5, INV-17).
+- `seed_gaps` has gone from the request to a closed record, and its outputs equal those of a run on the host against the same recorded answers, or each difference has a cause (OKR-10).
+- The time from claim to first node stands recorded for 20 warm runs. At 10 seconds or less at the 95th percentile the spine's bar is met; over 60 seconds, ruling 10 goes back to the operator.
+- Each failed row names the decision that falls and what takes its place, and the spine has been changed to match before Epic 175 is sliced.
+
+## Boundaries
+
+- Non-goal: the store trial, which comes before `E04`; the row on Kedro-Viz and the proof of node states under Kedro's runners, which come before the Watch stage.
+- Non-goal: a console, an installer for others, or any setting placed by hand that the design says the product makes.
+- Touch point: `pyforge-atlas` — its pipeline `seed_gaps` is the reference run; owner: atlas.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-1
+- dream — docs/dreams/django-kedro.md, section Operator rulings
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section What must be proved first, and section The reference project
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section The trials: pass line, fail line, what falls
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-architecture.md, section BLOCKERS
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Scope and non-goals, the row Run, and section What the estate's own project needs first
+
+## Notes
+
+- Decision: 2026-12-24 — this epic is not in the PRD's epic map. The spine puts its trials before the first build, so they get an epic of their own; the rest of the stage follows the map as written.
+- Waits on the product's name (ruling 5) because: the thin path is the first code, and the name stands in its folder, its package and its command.
+- Waits on the hosts, the pass lines and the testability seams because: the parent's open questions to steward, the operator and the architect ask for them before the trials.
+- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.

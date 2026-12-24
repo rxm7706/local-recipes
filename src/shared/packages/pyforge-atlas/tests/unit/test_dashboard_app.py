@@ -75,7 +75,7 @@ def test_build_dashboard_identity_ops_registers_four_panes():
         obj = _dm_get(f"data::identity-ops::{pane}")
         assert obj is not None
         assert isinstance(obj.load(), pd.DataFrame)
-    assert any(isinstance(c, vm.AgGrid) for c in page.components)
+    assert any(isinstance(c, vm.Table) for c in page.components)
 
 
 def test_build_dashboard_factory_status_carries_build_stamp():
@@ -84,7 +84,7 @@ def test_build_dashboard_factory_status_carries_build_stamp():
     stamp_card = next(c for c in page.components if isinstance(c, vm.Card))
     assert STAMP in stamp_card.text
     assert "AD-17" in stamp_card.text
-    grid = next(c for c in page.components if isinstance(c, vm.AgGrid))
+    grid = next(c for c in page.components if isinstance(c, vm.Table))
     assert grid.figure["defaultColDef"]["cellDataType"] == "text"
 
 

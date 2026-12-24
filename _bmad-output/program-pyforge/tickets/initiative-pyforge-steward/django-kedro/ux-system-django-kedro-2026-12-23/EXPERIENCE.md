@@ -1,0 +1,734 @@
+---
+name: '[NAME] console'
+status: draft
+updated: 2026-12-24
+sources:
+  - ../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md
+  - ../../../../../../docs/dreams/django-kedro.md
+  - ../../../../../../docs/dreams/pyforge-unifying-strategy.md
+  - ../../../../../../docs/reference/library-llms-full.md
+---
+
+# [NAME] console: how it behaves
+
+For the person who builds the first release. Tokens and looks are in [DESIGN.md](DESIGN.md); names in braces, such as
+`{components.fixed-four}`, are defined there. This file and DESIGN.md win over any sketch.
+
+**Contents:** [Foundation](#foundation) · [Information architecture](#information-architecture) ·
+[Voice and tone](#voice-and-tone) · [Component patterns](#component-patterns) · [State patterns](#state-patterns) ·
+[Live updates](#live-updates) · [Optional parts](#optional-parts) · [What a team may change](#what-a-team-may-change) ·
+[Timers](#timers) · [Runs that keep no data](#runs-that-keep-no-data) · [People and agents](#people-and-agents) ·
+[Exports, lineage and meaning](#exports-lineage-and-meaning) ·
+[Interaction primitives](#interaction-primitives) · [Accessibility floor](#accessibility-floor) ·
+[Key screens](#key-screens) · [How it is built](#how-it-is-built) · [Key flows](#key-flows) ·
+[Testing with outside people](#testing-with-outside-people) ·
+[What a requirement should hold the build to](#what-a-requirement-should-hold-the-build-to)
+
+## Foundation
+
+A web console, made of server-rendered Django pages that htmx updates in place, as the estate's rule asks. It is used
+mostly at a desk, on a wide screen, beside a terminal. On a phone a person watches, cancels, reads a receipt and,
+later, approves. Browsers are those of the PRD's
+[Supported versions](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#supported-versions).
+
+**The first person at the screen** is a platform-minded engineer on the operator's own estate (ruling 14 of the
+Dream), who already has a Dagster screen and a Vizro dashboard for the same pipelines. The console earns its place
+there with what those two do not hold: the four fixed things, the receipt and the comparison. It links to both and
+repeats neither.
+
+**The idea that carries the design.** A run is four things, fixed before it starts: the commit, the package lock, the
+parameters, the inputs. The same strip of four stands on the form, the live page, the receipt and the approval, and
+the comparison lists them in the same order. A person learns it once.
+
+**Three promises of the interface.**
+
+1. It never claims more than it knows. What the service fixed or saw has a solid edge. What it was told has a dashed
+   edge and a word that says so.
+2. Every refusal names its reason and the next thing to do.
+3. Nothing that matters disappears by itself.
+
+## Information Architecture
+
+```mermaid
+flowchart TD
+    IN[Sign in] --> P[Projects]
+    SETUP[Set-up, once after install] --> P
+    P --> REG[Register a project]
+    P --> ONE[One project]
+    ONE --> PIPE[Pipeline and its run form]
+    ONE --> DS[Datasets]
+    ONE --> ACC[Access]
+    ONE --> SET[Project settings]
+    ONE -. part .-> DB[Dashboards]
+    PIPE --> RUN[Run: live, then its receipt]
+    PIPE --> TIM[Timer]
+    R[Runs, all projects] --> RUN
+    RUN --> CMP[Two runs compared]
+    RUN --> REP[Before a replay]
+    RUN --> EXP[Export]
+    RUN --> VER[A dataset version]
+    DS --> VER
+    VER --> RUN
+    DB -. source line .-> VER
+    F[Find, on every page] --> RUN
+    F --> VER
+    ADM[Administration] --> PARTS[Parts]
+    W[Waiting for you] -. later .-> RUN
+```
+
+**Every place.** "When" gives the PRD's epic, or the Dream's ruling where the PRD as read has no epic for it.
+
+| Place | Address | Reached from | What it is for | When |
+|---|---|---|---|---|
+| Set-up | `/setup/` | The link the installer prints | Make the first account, run the sample, choose how people sign in | E06 |
+| Sign in | `/sign-in/` | Any address, signed out | Sign in, then return to that address | E01, E05 |
+| Projects | `/` | The top bar | Every project this person may see, with its last run and what is going now | E03 |
+| Register a project | `/projects/new/` | Projects | Name a repository and a directory | E01 |
+| One project | `/p/churn/` | Projects | Its pipelines, and the tabs below | E03 |
+| Run form | `/p/churn/pipelines/scoring/` | Project, or a past run | Fill in and start | E01, E03 |
+| Timer, and all timers of a project | `/p/churn/pipelines/scoring/timer/`, `/p/churn/timers/` | Run form, project | See and set when a pipeline runs by itself | Ruling 18 |
+| Runs | `/runs/`, `/p/churn/runs/` | Top bar, project tab | Find a run by project, pipeline, person, state and where it ran | E03 |
+| A run | `/p/churn/runs/418/` | Runs, form, dataset version | Watch it; afterwards, read its receipt | E01, E02 |
+| Before a replay | `/p/churn/runs/418/replay/` | A receipt | See what can be repeated, then start | E07 |
+| Two runs compared | `/p/churn/compare/412...418/` | A receipt, Runs | See what changed | E07 |
+| Export | `/p/churn/runs/418/export/` | A receipt | Make the evidence bundle | E08 |
+| Datasets | `/p/churn/datasets/` | Project tab | Every dataset the project's runs wrote | E04 |
+| A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E04 |
+| A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04 |
+| Access | `/p/churn/access/` | Project tab | Who may see, run and manage; which projects may read | E05 |
+| Project settings | `/p/churn/settings/` | Project tab | Secrets, limits, places, own links, first page | E01, ruling 15 |
+| Dashboards | `/p/churn/dashboards/` | Project tab | Dashboards of the project, with the versions each shows | Part, ruling 15 |
+| Kedro-Viz hand-off | `/p/churn/pipelines/scoring/explore/` | "Open in" | Leave for a page the project controls | E02, part |
+| Administration | `/administration/` | The person's menu | Health, parts, people and sign-in, limits, record and audit, appearance | E06, INV-20 |
+| What is on here | `/parts/` | The foot of every page | Which parts are on, readable by everyone | Ruling 15 |
+| Your page | `/me/` | The top bar | Tokens, second factor, theme, density, time zone | E05 |
+| Find | `/find/?q=` | The top bar | One box for a run, a commit, a dataset, a digest | E03, E04 |
+| Not here | any | A wrong or closed address | One page for "does not exist" and "not yours" | E01 |
+
+**Room kept for later.** All but the template button have a sketch. None adds a second way to do something that exists.
+
+| Place | Where it will stand | When |
+|---|---|---|
+| Waiting for you | In the top bar, between Runs and the find box, with a count | E09 |
+| Agents | No place of their own. They appear in Runs, on receipts and in Waiting for you | E10 |
+| Start from a template | A second button beside "Register a project" | E12 |
+| More forms of Export | The same Export button, also on a comparison and on a dataset version | Ruling 16 |
+| About, the page nobody wrote | A project tab before Access | Ruling 16 |
+| Lineage | "Where it came from" on a dataset version and on a receipt | Ruling 16 |
+| Meaning, and the glossary | "What it means" on a dataset; the glossary at `/glossary/`, one for each install | Ruling 16 |
+| A pipeline that keeps no data | A property of a pipeline, a session page in place of the receipt until it ends | Ruling 17 |
+
+**Chrome.** One top bar: the brand slot, Projects, Runs, the find box, Help, the person. A breadcrumb under it. Inside
+a project, one row of tabs: Pipelines, Runs, Datasets, Dashboards (part), About (later), Access, Settings. A tab that a
+person may not use is absent. The foot of every page names the version, the licence and the parts that are on.
+
+**Rules of address.**
+
+- A run has one address for life. The live page becomes the receipt at the same address.
+- WHEN a run ends while a person watches it, the console shall keep the page as it is and offer "Show the receipt".
+  WHEN a person opens an ended run, the console shall show the receipt first.
+- A comparison, a filtered list, a log line and a graph node each have an address that a person can send.
+- IF a person holds no grant on a thing, THEN the console shall answer with the same page and status as for a thing that
+  does not exist (Refuse by default, INV-7).
+
+**Depth.** One dialog at a time, and only to confirm an act. Replay, export, turning a part on and approving are pages.
+
+**Widths.**
+
+| Width | What changes |
+|---|---|
+| 1200px and up | Graph and log side by side; form and strip of four side by side |
+| 760 to 1199px | Graph above log; the strip after the fields |
+| Under 760px | The node list opens in place of the graph; tables become blocks; the strip is two by two |
+
+Sketches of the places that are not one of the five moments: [first sign-in](wireframes/the-rest-of-the-map.html#state=setup),
+[first run](wireframes/the-rest-of-the-map.html#state=first), [sign in](wireframes/the-rest-of-the-map.html#state=signin),
+[projects](wireframes/the-rest-of-the-map.html#state=projects), [no projects yet](wireframes/the-rest-of-the-map.html#state=noprojects),
+[register](wireframes/the-rest-of-the-map.html#state=register), [a project](wireframes/the-rest-of-the-map.html#state=project),
+[before a replay](wireframes/the-rest-of-the-map.html#state=replay), [export](wireframes/the-rest-of-the-map.html#state=evidence),
+[access](wireframes/the-rest-of-the-map.html#state=access), [health](wireframes/the-rest-of-the-map.html#state=admin). The
+rest are linked where they are described.
+
+## Voice and Tone
+
+Plain, exact, unhurried. The product says what happened, why, and what to do next. It does not praise, apologise or
+joke. A sentence names who did a thing: Ana, the timer, Dagster, [NAME].
+
+| Write | Not |
+|---|---|
+| This commit cannot run. It holds no package lock, so nobody could repeat the run. | Error: missing lockfile! |
+| The run passed its memory limit of 4 GB. [NAME] stopped it. | Oops, something went wrong |
+| Succeeded, as Dagster reports | Success |
+| No rows were kept. | Unfortunately, data is unavailable |
+| 1 thing changed before the run, and 3 of 4 outputs differ. | Changes detected |
+| Nobody was asked: churn does not require approval. | N/A |
+
+- A button is a verb and its object: "Run scoring", "Cancel run". "Stop" is never a button, because `stopped` is what a
+  limit does.
+- A time is a clock time with its day. A list may say "Yesterday"; a receipt never does. A receipt gives the time zone.
+- A number carries its unit. Thousands are set apart with a narrow no-break space.
+- The console never says "proof" or "guaranteed". It says what it fixed, saw or was told.
+
+**Words that differ from the PRD.** Two PRD nouns collide on the screen, so the console uses another word.
+
+| PRD noun | On the screen | Why |
+|---|---|---|
+| Dataset version, `committed` | Held | It would stand beside "commit 8f3c21d" and read as a git commit |
+| Environment lock | Package lock | The form also asks for a Kedro environment |
+| Kedro configuration environment | Kedro configuration | The same clash, from the other side |
+| `pruned`, `unpinned`, and every run state | The same word, capitalised | |
+
+## Component Patterns
+
+Behaviour only. Looks are in [DESIGN.md](DESIGN.md#components); all sixteen are drawn in
+[mockups/components.html](mockups/components.html).
+
+| Component | Behaviour |
+|---|---|
+| Button | A press that starts something takes effect once. The request carries a key made with the page, so a second press, or a press after a lost answer, returns the same run |
+| State mark | Always shape and word. Where the state is old, the word says "as of" and a time. Where another tool said it, the word says "as Dagster reports" |
+| Tag | Qualifies; never replaces a state |
+| Strip of four | Cells in the order commit, package lock, parameters, inputs. Its heading says when they were fixed and by whom. A missing one says "Missing" |
+| Field | Built from the parameter's type. Its help holds the project's description and the type in words. A type that was guessed carries "Type inferred". A nested type becomes a titled group |
+| Notice | In the page, above what it is about. `role="alert"` for a failure or a lost connection, `role="status"` for the rest |
+| Table | Sort and filter are links and a form, so they work without scripts and have an address. Fifty rows, then "Older" |
+| Graph and list | One switch, remembered for each person. Both hold the same facts |
+| Log | Follows the newest line until the reader scrolls up; "Follow" returns. See [Live updates](#live-updates) |
+| Facts | A question that has no answer says so in words; the row is never dropped |
+| Copyable id | Copies the whole id and says "Copied" |
+| Open in | Links to other tools. A link to a tool that does not answer stays, and says since when |
+| Source line | Names versions and runs, each a link, and leads back to the project. The product makes it, never the page it stands on |
+| Tabs | Links to pages, not panels |
+| Dialog | Focus starts on the button that changes nothing. `Esc` closes it |
+| Top bar | "Find" takes a run number, a commit, a dataset name or a digest, and goes straight to a single match |
+
+## State Patterns
+
+**A run.** The words are fixed; nobody can change them.
+
+| State | The page says | What a person can do |
+|---|---|---|
+| `requested` | Requested | Nothing; it lasts a moment |
+| `refused` | Refused, before anything ran, and which of the four is missing | Change and run |
+| `waiting` | Waiting for an approver, since when (E09) | Cancel; an approver decides |
+| `waiting`, after a change | This request changed at 10:51, so its approval no longer counts (E09) | An approver decides again |
+| `rejected` | Rejected by whom, with the reason (E09) | Change and run |
+| `queued` | Queued, 2nd in line. All 4 places are busy | Cancel |
+| `running`, before the first node | Preparing: installing packages, 131 of 214 | Cancel |
+| `running` | Running, 4 of 8 nodes done, 1 min 12 s of 1 hour | Cancel, pause updates |
+| `running`, after a cancel | Cancelling. Its processes have up to 30 s to stop | Nothing |
+| `succeeded` | Succeeded, and how many versions it wrote | Replay, change and run, compare, export |
+| `failed` in a node | Failed, in which node, with the error and its line | Go to the error, change and run |
+| `failed` before a node | Failed before it started: its packages could not be installed | Read the install output |
+| `stopped` | Stopped, and which limit it passed | See who can raise it |
+| `cancelled` | Cancelled, by whom | Change and run |
+| `lost` | Lost, its processes are gone, and when they were last seen | See which versions were finished |
+
+IF the service or its machine was down, THEN the receipt of a lost run shall give two times: when the run was last seen, and
+when it was declared lost.
+
+**A node.** Not started, running, done, failed, stopped here, not reached, not reported, last seen running. IF a runner
+reports no nodes, THEN the console shall mark every node "Not reported" and shall show no progress figure.
+
+**A dataset version.** Held: the store has the rows. Pruned: the rows were removed on a day, by a rule; the record
+stays. Unpinned: the store was only told where it is, and it may have changed since.
+
+**Who vouches for a run.** Three kinds, told apart by a tag beside the state.
+
+| Kind | Tag | The strip says | What is missing |
+|---|---|---|---|
+| Started and run here | none | Fixed at 09:41:07, before anything ran | Nothing |
+| Handed to an orchestrator | On Dagster | Fixed at 09:41:07, then handed to Dagster | Limits, the log and the end are Dagster's; the page links there |
+| Started elsewhere, reported by the hook | Reported | Reported by the run, not fixed by [NAME] | No cancel, no exact replay, no log; outputs are unpinned |
+
+On the receipt of a reported run each line carries "Checked" or "Reported". Checked means that the service compared it
+with something it holds: the commit is in the repository, the store served the input. WHILE a reported run is going, the
+console shall say "Running, last heard 14 s ago" and shall offer no cancel.
+
+**A kept file.** A version may be a file and not rows. Its page gives the name, size and digest in place of columns, and a
+comparison says Equal or Different with no count of rows.
+
+**A trial install** (ruling 22). IF the service was installed with no root, THEN the foot of every page shall say "Trial
+install: runs are less separated from the service", every receipt shall say so beside "Ran in its own container", and
+Health shall list it among the settings that are weaker.
+
+**A replay.** Its title line carries "Replay of 418". Its versions are never "Latest", and the dataset page says so.
+IF a pipeline writes outside the store, THEN the console shall name each target and ask before a replay writes it.
+
+**A comparison.** Equal, Different with the rows and columns that changed, or Not comparable with the reason. The first
+sentence of the page counts them.
+
+**A page.**
+
+| State | Treatment |
+|---|---|
+| Loading | Pages arrive whole. Only three things take longer: reading a new commit, counting changed rows, making an export. Each shows what it is doing and how long it took before, and goes on if the person leaves |
+| Empty | One sentence that says why it is empty, one that says what fills it, at most one button |
+| Nothing found | What was searched, and where to look instead |
+| No access | "Either no such page exists, or it belongs to a project you have no access to" |
+| Access ended while looking | The stream closes; the page says "Your access to churn ended at 10:02" and shows no newer data |
+| The service does not answer a form | "It may have started the run, or not. Press Run again: the same request never starts a second run" |
+| Signed out while typing | Sign in, then back to the form with every value kept |
+
+## Live Updates
+
+One stream feeds a run page with four kinds of message: the run's state, a node's state, numbered log lines, and a beat.
+Server-sent events carry them well, because nothing goes back up the stream; the Architect chooses.
+
+- WHILE the stream is open, the console shall show the time of the service's last word.
+- WHEN lines arrive, the console shall add them at the end, in at most ten batches a second. [ASSUMPTION: ten]
+- IF no beat has arrived for 12 seconds, THEN the console shall say "This page lost its connection", change "Running" to
+  "Running, as of 09:42:19", stop the clock, and say "That does not stop the run". It shall not say that the run is still
+  going, because the page cannot know. [ASSUMPTION: a beat every 5 seconds, 12 seconds of silence]
+- WHILE the connection is lost, the console shall try again after 1, 2, 4 and 8 seconds and then every 30, each with a
+  random spread, and shall show the wait and a "Try now" button.
+- WHEN the connection returns, the console shall ask for the lines after the last one it holds, put a marker row where
+  the gap was, and say how many lines arrived.
+- WHILE a browser tab is hidden for more than 60 seconds, the console shall close its stream, and shall reopen it when the
+  tab is seen. A browser gives one host about six connections under HTTP/1.1, and each stream holds one.
+- WHEN a person presses "Pause updates", the console shall hold the page still and say how many lines wait.
+- IF the log passed its size limit, THEN the log shall show one row in place of the cut, with the number of lines cut.
+
+**Ten thousand lines.** The page holds at most 2,000 lines; 500 earlier ones come at a press, and the newest are one
+press away. "Find in log" asks the service, because the browser's own search sees only the lines on the page. The whole
+log is one link away as text. Measured on 2026-12-23 in headless Chromium with the processor slowed four times, with
+one row for each line:
+
+| Lines on the page | First drawing | Adding 20 lines, mean |
+|---|---|---|
+| 2,000 | 307 ms | 9 ms |
+| 10,000 | 1,560 ms | 35 ms |
+| 100,000 | 10,846 ms | 389 ms |
+
+## Optional Parts
+
+The core works with every part off. A part adds to a slot; it never changes a page's order, a state's word or the record.
+
+| Slot | With no part on | A part adds |
+|---|---|---|
+| Where a run executes | The receipt says "Ran in its own container". The form asks nothing | Dagster, Airflow: a choice on the form or in project settings, the tag, "as Dagster reports" |
+| Where rows live | "Held in PostgreSQL", or "Held as a file" for a file the store keeps (ruling 19) | DuckLake (ruling 20): the same line with another name |
+| Open in | The line is absent | Kedro-Viz, Dagster, Airflow, a dashboard, a project's own links |
+| Dashboards | No tab, no "Shown in". See "With no dashboards" below | Vizro: the tab, "Shown in" on a version, the source line |
+| Asked by | A person, a token or a timer | The agent door: "Ana's agent, for Ana" |
+
+**Rules.**
+
+- A slot with one possible value shows a fact, not a control.
+- IF a part is off, THEN the console shall show nothing of it, except to an administrator on the Parts page. No page
+  advertises a part.
+- IF a part is on and does not answer, THEN its links shall stay and say since when, and the page around them shall work.
+- IF a project depends on a part that is off, THEN the service shall refuse its new runs and name the part. It shall never
+  fall back in silence: not to another place, and not past an approval.
+- The live graph, the log and the receipt belong to the core. Kedro-Viz is for exploring, not for watching.
+
+**Which parts are on.** The foot of every page names them and links to "What is on here", which says in one line what each
+changes for the reader. An administrator turns one on at *Administration, Parts*: read what it changes, give its
+address, check the connection, turn it on. The page holds a table of what [NAME] can promise in each place a run can
+execute. Turning one off first names the projects that depend on it.
+Sketches: [Parts](wireframes/the-rest-of-the-map.html#state=parts), [turn one on](wireframes/the-rest-of-the-map.html#state=turnon),
+[turn one off](wireframes/the-rest-of-the-map.html#state=turnoff), [what is on](wireframes/the-rest-of-the-map.html#state=whatson),
+[a receipt with every part off](mockups/receipt.html#state=partsoff).
+
+**Pages the project controls.** Kedro-Viz and Vizro pages come from project code, which is untrusted (ruling 10).
+
+- The console shall open them in a new tab, at an address that shares neither origin nor cookies with the console, and
+  shall say so first.
+- Another port on the same host is not enough: a browser sends cookies to every port of a host.
+- For Kedro-Viz, prefer the static build, made in a container for each commit and served with a policy that sandboxes it.
+  Its page asks for fonts from Google; the same policy must block that (No silent calls, INV-17).
+- The console promises its accessibility level for its own pages. The hand-off page says that these are not its own.
+
+**Dashboards, there and back.** A Vizro dashboard is a running program. It cannot be put inside another page and it has no
+sign-in of its own, so it is a place the product takes a person to.
+
+- **There.** From a version: "Shown in: Churn overview. It now shows v31, not this version. Open it at v14." From a run:
+  "Open in". From the project: the Dashboards tab, which names the version each dashboard shows.
+- **Signing in.** The service signs the person in to that one dashboard with a pass that lasts 15 minutes and is renewed
+  only WHILE the person may see the project. IF that right ends, THEN the dashboard shall close with the page's words for
+  "access ended". [ASSUMPTION: 15 minutes]
+- **Back.** The source line heads every dashboard: the versions, the run, and "Back to churn".
+- **Files.** A dashboard's own button saves a table as CSV or a workbook with no word of where it came from. The page says
+  so, and points to the version.
+- IF a dashboard runs elsewhere, THEN the console shall list it and say that it does not know what it shows.
+
+**With no dashboards.** The product must read well with none: Vizro's maintainers said in October 2026 that its public
+development is slowing. The page never leaves a hole where a chart might be. In its place a person has:
+
+| They want to | They use |
+|---|---|
+| See what a run made | The receipt: each version with its rows, columns and digest |
+| See whether a figure moved | The comparison, with the rows and columns that changed |
+| Look at a chart | A picture that a node saved, shown as a picture on the version's page [ASSUMPTION: the files the store keeps may be pictures] |
+| Open the tool the team already has | A link of the team's own under "Open in" |
+| Take the rows away | Export |
+
+The console says "dashboard" wherever it can, and names Vizro only on the Parts page and in "What is on here", so another
+tool could take the slot.
+Sketches: [dashboards](wireframes/the-rest-of-the-map.html#state=dashboards), [the way back](wireframes/the-rest-of-the-map.html#state=board),
+[the hand-off](wireframes/the-rest-of-the-map.html#state=explore).
+
+## What a Team May Change
+
+| Who | May change | Where |
+|---|---|---|
+| A person | Theme, density, time zone; saved views with their columns, sort and filter | Your page; "Save this view" |
+| A project owner | The first page of the project, from blocks in an order: a note, saved views, dashboards, pipelines. Links of the team's own under "Open in". Where runs execute and rows live, among the parts that are on | Project settings |
+| An administrator | The name, the mark and its one hue; parts; limits | Appearance, Parts, Limits |
+
+**Nobody may change** the words, shapes and hues of states; the four and their order; the questions of a receipt, their
+order and its last sentence; what the record holds; the columns Run and State in any list of runs. A receipt from one
+install must read the same in another. A note is plain text with links, shown as the team's own words. No setting takes
+HTML, a style sheet or a script.
+Sketches: [a saved view](wireframes/the-rest-of-the-map.html#state=saveview), [a team's first page](wireframes/the-rest-of-the-map.html#state=landing),
+[project settings](wireframes/the-rest-of-the-map.html#state=psettings), [appearance](wireframes/the-rest-of-the-map.html#state=appearance).
+
+## Timers
+
+A pipeline has at most one timer (ruling 18). It starts that pipeline and does nothing else: no waiting for another
+pipeline, no making up lost times.
+
+- **In words.** "Every weekday at 07:00 in Europe/Berlin", chosen from lists, with the next three times written out.
+  "Write it as cron" is there for who asks; a line that the lists cannot express is shown as cron, with its next three
+  times.
+- **Whose rights.** The person who saved it. Runs say "Mirela, by the timer". IF that person can no longer run the
+  project, THEN the timer shall pause and say so, and an owner can take it over.
+- **Which commit.** Always this one, until someone changes it; or the newest commit of a branch at that moment.
+  [ASSUMPTION: the first is the default]
+- **When it cannot start.** IF the last run is still going, or the service was down, THEN the service shall skip that time
+  and list it with the reason and a "Run it now" button.
+- **Where to see them.** A Timer column on the project's pipelines, and one page with every timer of the project: when,
+  next, whose rights, how the last one ended, the tray, and the times that did not start. Two failures in a row put a notice on
+  that page and on the project.
+- **When an orchestrator takes over.** The row says "Every weekday at 02:00, kept by Dagster", gives the next time as
+  Dagster tells it, and links there. [NAME]'s own timer is off, so nothing runs twice. When the project comes back, its
+  timer returns paused.
+
+Sketches: [set a timer](wireframes/the-rest-of-the-map.html#state=timer), [all timers](wireframes/the-rest-of-the-map.html#state=timers).
+
+## Runs That Keep No Data
+
+Later than the first release (ruling 17). The tag is "Keeps no data". An owner sets it on the pipeline, in project
+settings, for every run of it, so that nobody looks for rows that were never kept. It stands on the pipeline, the form,
+the run, the receipt and the timer.
+
+1. **The form** asks for the conditions, when to run, and what is wanted at the end: a dashboard to look at, a workbook, a
+   slide deck, a Markdown deck. On a timer only a file is offered, because nobody is there to look at a dashboard.
+   With dashboards off, that choice is absent.
+2. **The session.** When the run ends, its page is the session: the dashboard, the files to take, what goes and what
+   stays, who else is looking, and "The session is open until 10:45". A notice comes 10 and 2 minutes before the end.
+   "Keep it open 30 min more" is one press. "End session now" asks once.
+3. **The end.** The working data and its container are removed. A dashboard tab still open keeps the picture it last drew
+   and answers nothing. IF the working data cannot be removed, THEN the page shall say what is still there and that the
+   service keeps trying.
+4. **The receipt** says "No rows were kept", lists each source with its row count and fingerprint, and what came out. "Can
+   it be repeated" answers: the code, packages and parameters can; the sources are read as they are on that day. Rows
+   cannot be compared; settings and fingerprints can. [ASSUMPTION: the receipt may hold the shape and the fingerprint of a
+   source, which the Dream still asks in its question 14]
+5. **A timed run nobody watched** leaves its file in the tray for up to 72 hours (ruling 21). The tray is a list on the
+   timers page: the file, the run, "Waits until Thu 11 Nov, 06:02, then deleted", and "Fetch it". The project's pipelines
+   say "1 file waits". Afterwards the row and the receipt say who fetched it, or "Deleted on Thu 4 Nov, 06:02. Nobody
+   fetched it". The tray says that a file in it holds data.
+
+Sketches: [form](wireframes/the-rest-of-the-map.html#state=nform), [session](wireframes/the-rest-of-the-map.html#state=session),
+[receipt](wireframes/the-rest-of-the-map.html#state=nreceipt).
+
+## People and Agents
+
+One list, one record, one set of rules (INV-8). An agent has no page, no icon and no lane of its own.
+
+- **Who asked** always has two halves: on whose behalf, and by which way in. "Ana, in the console." "Mirela, by the API
+  with the token nightly." "Mirela, by the timer." "Ana's agent, for Ana, through the agent door." The first release
+  already records both halves.
+- **Seeing agent work.** Runs can be filtered by "Asked by: agents". The state word an agent receives is the word on the
+  page.
+- **Approving (E09).** "Waiting for you" lists requests. One request is one page: who asks, in whose name; the strip of
+  four with "Exactly this will run"; and, in each cell, what differs from the last good run. The four are fixed when the
+  request is made, inputs included, so that nothing moves between the decision and the start.
+- The approver confirms who they are again before the decision counts. There is no way to approve several at once.
+- An agent's own explanation is shown as a quotation, "In its own words, not checked", and never inside the strip.
+- IF any of the four changes after an approval, THEN the console shall say "This request changed at 10:51, so its approval
+  no longer counts", show what changed, and ask again.
+- **Suggestions (ruling 16).** An agent may suggest a description or a term. It stands in a dashed frame as "Suggested by
+  Ana's agent. Not accepted", with Accept, Edit then accept, and Refuse. It has no effect, and appears in no export, until
+  a person accepts it. Both names go in the audit record. A refused text is not suggested again.
+
+Sketches: [approve](wireframes/the-rest-of-the-map.html#state=approve), [a void approval](wireframes/the-rest-of-the-map.html#state=void),
+[runs in one list](wireframes/the-rest-of-the-map.html#state=runs).
+
+## Exports, Lineage and Meaning
+
+Later than the first release (ruling 16).
+
+- **Export.** One button, always last in the row of actions, on a run, a comparison and a dataset version. It offers the
+  evidence bundle, a workbook, a slide deck, a Markdown deck. Every sheet and slide carries the source line. A column
+  classed as personal is left out unless the person asks. [Sketch](wireframes/the-rest-of-the-map.html#state=export).
+- **About.** Rebuilt after every run. Each text carries its origin: from the code, with file and line; from the runs;
+  written by a person, with the day; suggested by an agent. A person corrects code text in the code, or writes their
+  own beside it, which then comes first. [Sketch](wireframes/the-rest-of-the-map.html#state=about).
+- **Lineage.** The same graph and list pair, from a source to a dashboard or a file. A step in a project the reader may not
+  see stands as "Not yours to see", so that the path has no silent gap. [Sketch](wireframes/the-rest-of-the-map.html#state=lineage).
+- **Meaning.** Owner, description and classification of a dataset and its columns, and terms from the glossary. It is
+  never part of a run record. [Sketch](wireframes/the-rest-of-the-map.html#state=meaning).
+
+## Interaction Primitives
+
+- **Keyboard.** Everything a mouse reaches, a keyboard reaches. No single-key shortcuts, so none can clash with a screen
+  reader or be pressed by accident.
+- **In the graph.** One Tab stop. Down goes to the first node that reads what this one wrote; Up goes back the same way.
+  Right and Left step through all nodes in running order. Home and End go to the first and last. Enter moves the log to
+  where the node began. In a lineage graph, Right and Left follow the path, Down and Up step through all.
+- **In the log.** Arrow keys, Page Up and Page Down scroll. End returns to following.
+- **Mouse.** Click acts. Nothing needs a drag, a double click or a hover. Zoom has buttons.
+- **Forms.** Enter submits only from the button. A value is checked when the person leaves the field and again on submit.
+- **Never:** toasts, endless scrolling, a page that moves by itself, a dialog on a dialog, a greyed button, a colour as the
+  only sign, confetti, a countdown in seconds.
+
+## Accessibility Floor
+
+WCAG 2.2 level AA on every page of the console (Usable by keyboard and screen reader, INV-19). Contrast figures are in
+[DESIGN.md](DESIGN.md#colors).
+
+**Focus order.** Skip link, top bar, breadcrumb, then the page in reading order.
+
+| Moment | Order in the page | Steps that matter by keyboard |
+|---|---|---|
+| Fill in a form | Commit, Kedro configuration, parameters in the project's order, tags, the strip, Run | On an invalid value, focus goes to the notice, whose link goes to the field |
+| Watch | Pause, Cancel, the strip, "Open in", Graph or List, zoom, the graph (one stop), log tools, the log | "Skip to log" is the second link on the page |
+| Read a receipt | Replay, Change and run, Compare, Export, the strip, the answers | Each question is a term in a list, so a screen reader can step through them |
+| Compare | Change a run, the count, before the run, outputs | The head cell of each column names its run |
+| Find the run behind a version | Day, Find the version, Open run, the versions | Focus goes to the answer after a search |
+
+**The graph in words.** The list view is the text alternative, and holds every fact of the graph: name, state, time, what
+a node reads, what it writes. The graph itself has a name with a summary: "Pipeline scoring as a graph. 4 of 8 nodes
+done, 1 running, 3 not started." Each node's name is its label, state, time and place: "score_customers, running, since
+09:42:10, node 5 of 8".
+
+**What is announced.**
+
+- Politely: a node that starts or ends, the end of a run that went well, a copied id, a connection that returned. At most
+  one message every 5 seconds; several become one: "3 more nodes done, 12 of 40". [ASSUMPTION: 5 seconds]
+- At once: a run that failed, stopped or was lost; a lost connection; a form that was not accepted; a session that ends in
+  2 minutes.
+- Never: log lines as they arrive. A count of new warnings and errors joins the polite message.
+
+**Motion and colour.** Nothing loops. A changed node, row or line fades once in 600 ms, or not at all when the reader asks
+for reduced motion. "Pause updates" stops everything that changes by itself. State never rests on hue.
+
+**Time.** A session or sign-in that is about to end says so at least 2 minutes before, and one press extends it.
+
+**Checks, each release.** An automated scan of every page in both themes. A keyboard walk through the five moments. A
+screen-reader walk through the same five, with NVDA in Firefox and VoiceOver in Safari, that ends with the listener
+saying which node failed and why. [ASSUMPTION: these two pairs] The catalog lists no accessibility checker, so the
+Architect must choose one.
+
+## Key Screens
+
+The five moments of the first release. Detail beyond this belongs to each epic's own document.
+
+### Fill in a typed form
+
+**For:** E01, E03. **Sketch:** [run-form.html](mockups/run-form.html). **Order:** what it does and when it last went well;
+code; parameters; tags; the strip "This run will use"; Run.
+
+- The form opens at the newest commit the service has already read, so it opens at once. "Check main for new commits" is an
+  act of the person. WHEN a new commit is read, the console shall carry the changed values over and name any that no
+  longer fits.
+- The form sends the commit id it shows, never the branch name. What a person saw is what runs.
+- The strip fills in as the form changes, inputs included, so nothing in the run is a surprise.
+- States: [ready](mockups/run-form.html#state=ready), [no parameters](mockups/run-form.html#state=empty),
+  [reading a commit](mockups/run-form.html#state=reading), [a value breaks the rule](mockups/run-form.html#state=bad),
+  [no package lock](mockups/run-form.html#state=nolock), [the project cannot be read](mockups/run-form.html#state=unreadable),
+  [the branch moved](mockups/run-form.html#state=moved), [no answer from the service](mockups/run-form.html#state=lost),
+  [no right to run](mockups/run-form.html#state=viewer), [with Dagster on](mockups/run-form.html#state=place).
+- A value that breaks a rule makes no run. A request that the service refuses, because one of the four is missing, makes a
+  run in state `refused` with a receipt of its own.
+
+### Watch the graph and the log
+
+**For:** E01, E02. **Sketch:** [watch.html](mockups/watch.html); "Play the run" plays it. **Order:** state and progress;
+notice; the strip; graph beside log.
+
+- Choosing a node moves the log to where that node began. It does not filter, because two nodes may write at once.
+- When the log lives elsewhere, the node list takes its place.
+- States: [running](mockups/watch.html#state=running), [queued](mockups/watch.html#state=queued),
+  [preparing](mockups/watch.html#state=preparing), [ten thousand lines](mockups/watch.html#state=many),
+  [lost connection](mockups/watch.html#state=lost), [connection back](mockups/watch.html#state=back),
+  [cancelling](mockups/watch.html#state=cancelling), [ended well](mockups/watch.html#state=ended),
+  [failed in a node](mockups/watch.html#state=failed), [packages would not install](mockups/watch.html#state=envfail),
+  [stopped at a limit](mockups/watch.html#state=stopped), [nodes not reported](mockups/watch.html#state=nonodes),
+  [reported from a terminal](mockups/watch.html#state=reported), [on Dagster](mockups/watch.html#state=handed),
+  [Dagster does not answer](mockups/watch.html#state=handeddown).
+
+### Read a finished run as a receipt
+
+**For:** E01, E04, E07, E08. **Sketch:** [receipt.html](mockups/receipt.html). **Order:** state; actions; the strip; then
+seven questions, the first five as in Reviewer's answers (OKR-6): who asked, who approved, what code, what data, what
+changed, can it be repeated, what happened.
+
+- "Can it be repeated" is worked out when the page is opened, because a pruned input changes the answer.
+- Results that passed between nodes in memory and were not kept are named, so nobody looks for them.
+- It prints as a document, with whole ids.
+- States: [ended well](mockups/receipt.html#state=succeeded), [failed](mockups/receipt.html#state=failed),
+  [refused](mockups/receipt.html#state=refused), [lost](mockups/receipt.html#state=lost),
+  [a replay that differs](mockups/receipt.html#state=replay), [an input was pruned](mockups/receipt.html#state=pruned),
+  [reported](mockups/receipt.html#state=reported), [ran on Dagster](mockups/receipt.html#state=handed),
+  [every part off](mockups/receipt.html#state=partsoff), [no access](mockups/receipt.html#state=noaccess).
+
+### Lay two runs side by side
+
+**For:** E07. **Sketch:** [compare.html](mockups/compare.html). **Order:** one sentence that counts; before the run;
+outputs. The older run, or the original, stands at the left.
+
+- Only what differs is open. "Show the 9 facts that are the same" opens the rest.
+- The page never says that one change caused another.
+- A replay that differs gets the sentence "A replay repeats the ingredients, not the result", and the usual reasons.
+- States: [two that differ](mockups/compare.html#state=differ), [a replay that matches](mockups/compare.html#state=equal),
+  [a replay that differs](mockups/compare.html#state=replaydiff), [not comparable](mockups/compare.html#state=notcomp),
+  [still counting](mockups/compare.html#state=loading), [pick the other run](mockups/compare.html#state=empty),
+  [no access to one](mockups/compare.html#state=half).
+
+### Find the run behind a version
+
+**For:** E04. **Sketch:** [dataset.html](mockups/dataset.html). **Order:** "Which version was in use on a given day?"; the
+answer, with the run that wrote it; the versions.
+
+- A reviewer has a figure and a date, seldom a version id. The day question answers with what "latest" meant then: the
+  newest version from a run that succeeded, replays left out.
+- "Written by run churn 287" is the first and largest line on a version.
+- States: [found by day](mockups/dataset.html#state=day), [all versions](mockups/dataset.html#state=all),
+  [held](mockups/dataset.html#state=one), [pruned](mockups/dataset.html#state=pruned),
+  [unpinned](mockups/dataset.html#state=unpinned), [written by a replay](mockups/dataset.html#state=replayed),
+  [nothing written yet](mockups/dataset.html#state=empty), [nothing found](mockups/dataset.html#state=nothing).
+
+## How It Is Built
+
+| Layer | What it holds | With scripts off |
+|---|---|---|
+| Plain pages | Everything: every form, table, receipt, comparison and setting is a page or a form post | All of it works |
+| Updated in place by htmx | Field checks, filters, reading a commit, counting rows, state, nodes and log lines | Pages load whole. A live page shows the state at that moment and a "Refresh" link; it does not reload itself |
+| Small scripts, no framework, no build step | Graph: arrow keys, zoom. Log: follow, hold 2,000 lines. Copy | The graph is drawn and each node is a link into the list. The log is pages of 500 lines |
+
+**The graph needs no script component.** The service lays it out once for each commit and pipeline, when it reads the
+commit, and keeps the drawing. A run's page adds states to it. Node names come from the project, so they are written as
+text, never as markup. Graphviz is in the estate's catalog; the sketches were laid out with it.
+
+**What the other way would cost.** Kedro-Viz publishes a React component that accepts run states. Its npm notes ask for
+React 18 and offer no server rendering, so the page would hold nothing until its script ran. The installed Kedro-Viz
+12.5.0 application was measured on 2026-12-23: its main script is 7.2 MB, 2.4 MB compressed, against 17 KB for the htmx
+2.0.9 that the estate's host serves. The component alone may be smaller; nobody has measured it. Whether it meets
+level AA is not known either.
+
+**Budget.** At most 40 KB of compressed script on any page, htmx included. [ASSUMPTION: 40]
+
+**Large graphs.** Above 60 nodes the graph opens with its Kedro namespaces folded, each with a count of nodes done. Above
+300 the list opens first. [ASSUMPTION: 60 and 300]
+
+## Key Flows
+
+Four are the PRD's [journeys](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#journeys), by name. Two follow the
+Dream's later rulings. Names beyond the PRD's four people are invented.
+
+### Flow 1: Ana runs a pipeline and gets the same result again
+
+1. Ana signs in. Projects lists the four she may see (`E05`).
+2. She opens churn, then scoring, and changes `threshold` to 0.45. A bar marks the field, and the strip shows 0.42 struck
+   out (`E03`).
+3. She presses "Run scoring". The strip's upper rule turns solid: "Fixed at 09:41:07" (`E01`).
+4. Nodes turn to Done beside the log. She chooses `build_features`; the log moves to where it began (`E02`).
+5. The run ends. A notice says that 4 versions were written. She opens the receipt (`E04`).
+6. In spring she opens run 418 from a colleague's link and presses "Replay exactly".
+7. **Climax:** "The replay matches: all 4 outputs are equal" (`E07`). She sends that address as her answer.
+
+**When it goes wrong:** one output differs. The comparison names it, says that one input was only pointed at, and says
+that a replay repeats the ingredients, not the result.
+
+### Flow 2: Jonas installs the service on a machine with no internet
+
+1. Jonas runs one command. It prints a set-up link and a code that works once (`E06`).
+2. He makes the recovery account and runs the sample, which needs no internet (`E06`, `E01`).
+3. **Climax:** eleven minutes after the command he watches the sample's nodes turn to Done on his own machine.
+4. He connects the identity provider, maps a group to runner, and signs in as himself (`E05`).
+5. He lowers churn's memory to 2 GB and starts a run. It ends as "Stopped. It passed its memory limit of 2 GB" (`E01`).
+
+**When it goes wrong:** no container runtime. The installer names it and changes nothing.
+
+### Flow 3: Ruth reconstructs a run she never saw
+
+1. Ruth has a figure from a report dated 30 June. She opens `scores` and asks which version was in use that day.
+2. **Climax:** "On 30 June 2027 the latest version was v14. Run churn 287 wrote it" (`E04`).
+3. The receipt answers in her order: who asked, who approved, what code, what data. One input is unpinned (`E01`).
+4. She compares it with the run before. One parameter changed (`E07`).
+5. She exports the bundle and checks its digests on her own computer (`E08`). From `E09` it also names the approver.
+
+**When it goes wrong:** v14 was pruned. The page says when and by which rule; the receipt still opens; replay says no and
+names the input.
+
+### Flow 4: Ana's agent asks, and a person decides
+
+1. The agent lists pipelines and asks for a run for Ana with `threshold` at 0.50 (`E10`).
+2. Jonas sees "Waiting for you (1)". The page says who asks, for whom, and shows the four (`E09`).
+3. Two cells say what differs from run 418. The other two say "The same as 418".
+4. **Climax:** he approves this exact run, after confirming who he is. An hour later the agent reads "Succeeded".
+5. Ana finds the run in the list everyone uses: "Ana's agent, for Ana", approved by Jonas.
+
+**When it goes wrong:** the value changes to 0.55 after the approval. The page says that the approval no longer counts,
+and the run waits.
+
+### Flow 5: Jonas plugs in Dagster and follows a chart back
+
+1. Jonas opens Administration, Parts, reads what Dagster changes, gives its address and checks the connection.
+2. As owner of churn he picks Dagster. The timer's row now says "kept by Dagster".
+3. The night's run appears in Runs with "On Dagster" and "Succeeded, as Dagster reports".
+4. In the morning a colleague asks about a bar on the Churn overview. He follows its source line: `scores` v31.
+5. **Climax:** two links from a chart, he reads the commit and the one parameter that changed.
+
+**When it goes wrong:** Dagster stops answering during a run. The page says "Running, as of 09:42:17" and that nobody knows
+the rest.
+
+### Flow 6: Ana makes the board pack and leaves nothing behind
+
+1. Ana opens `board_pack`, tagged "Keeps no data", sets the month and asks for a dashboard.
+2. The run ends and its page says "The session is open until 10:45".
+3. She shows the dashboard in a meeting, takes the workbook, and presses "Keep it open 30 min more" once.
+4. **Climax:** she ends the session. The page says "No rows were kept", and the receipt is there with two fingerprints.
+
+**When it goes wrong:** she closes her laptop. The session ends at its time; the receipt says so.
+
+## Testing with Outside People
+
+For Unaided run (OKR-3): ten Kedro users who have not seen the console, before each release that changes it. The first
+rounds use people of the operator's own estate, because they are the first customer; their results do not count for
+OKR-3. Each works alone, thinks aloud and gets no help. At least two use a keyboard only and at least one a screen reader.
+
+| Task | It passes when | It fails when |
+|---|---|---|
+| Change a parameter, run, find the result | Done in 5 minutes, less the run's own time | They ask where to start, or change a file |
+| Say what a run is doing, in three states: preparing, stopped, lost connection | All three told right | They say that a stopped run failed because of the code, or that a lost connection stopped the run |
+| Given a figure and a date, name the run behind it | In 3 minutes, without the person who made it | They open runs one by one |
+| Say what changed between two runs | They name the parameter and the outputs | They name a cause the page did not give |
+| Explain a replay that differs | "The ingredients were the same, the result was not" | "The product is broken", or "someone changed the data" as a fact |
+| Fix a refused run | They make the lock with the command shown | They look for a way to skip it |
+| Tell a run made here from a reported one | They say what was not checked | They would sign for the reported one |
+| Turn a part on, and say what it changed (administrators) | They find Parts, and name one thing that is now Dagster's | They expect old runs to change |
+
+**Read the numbers with care.** The PRD's bands of 60, 80 and 90 per cent are 6, 8 and 9 people of ten. Eight of ten is a 95
+per cent interval of 49 to 94 per cent, so one round finds problems; it does not prove a share. A task that three people
+fail for the same reason goes back to design, whatever the share.
+
+## What a Requirement Should Hold the Build To
+
+The operator's words "a modern UI / intuitive User Experience will be a selling point too" have no requirement in the PRD as
+read. These lines are proposals for the Product Manager, without ids. Each can fail.
+
+- The console shall let 8 of 10 new Kedro users finish the first task above unaided, and 8 of 10 the third.
+- The console shall show every state as a mark and a word, and every state it did not see itself with its source or its
+  time.
+- WHEN the service refuses or ends something, the console shall name the reason and one next act on the same page.
+- The console shall give every run, comparison, filtered list and log line an address that opens the same view for
+  anyone with the right to see it.
+- The console shall stay usable with scripts turned off, except for live updates.
+- The console shall carry at most 40 KB of compressed script on a page.
+- The console shall take every colour, size and font from the tokens in DESIGN.md. A build check shall reject any other.
+- Each release shall pass a visual comparison of the five moments, in both themes, at 1440, 820 and 375px.
+- With every optional part off, no page shall show a gap, a greyed control or a mention of the part.

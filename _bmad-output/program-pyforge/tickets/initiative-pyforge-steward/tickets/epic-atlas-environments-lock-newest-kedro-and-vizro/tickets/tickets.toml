@@ -1,0 +1,25 @@
+# The entries of Epic 180, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the atlas member's floors and the lock hold the newest Kedro and Vizro"
+description = "The atlas member's two manifests floor `kedro` at 1.9.0, `vizro` at 1.0.1, `kedro-datasets` at 9.6.0, `kedro-dagster` at 0.8.1, `duckdb` at 2.0.1 and `dagster` at 1.13.28, and the atlas feature floors `kedro-telemetry` at 0.9.0. `pixi.lock` is written with the pinned pixi and `environment.yaml` regenerated, and a test reads the lock and holds the four environments that carry atlas to the three floors."
+verify = "a test that reads `pixi.lock` and the atlas member's manifests fails on the lock as it stood and passes after the move: each of `pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack` holds `kedro` 1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later on each platform it locks, and the member's `pixi.toml` and `pyproject.toml` name one floor for each library both declare; the lock's diff, read by environment, holds `kedro`, `vizro`, `kedro-telemetry` and `flask-caching` and no other mover; `pixi lock --check` exits 0 under the pinned pixi and `pixi install --locked -e pyforge-atlas` passes in a clean clone; `environment.yaml` is as its export writes it; `pin-policy-check` and `pixi-version-check` exit 0"
+covers = ["STEWRD-REQ-88"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the upstream to-do list and the library catalog say what would not move"
+description = "The upstream to-do list gains two items: `dagster` stays at 1.13.28 while its command-line packages require `typer` below 0.26, and `kedro-mcp` 0.1.2 does not import beside `fastmcp` 4. The comment beside `kedro-mcp` in `pixi.toml` and the library catalog say what was measured, and the catalog names the versions the lock holds."
+verify = "`upstream-todos-check` exits 0 with both items in the list, each with `state` `proposed`, `fix_kind` `source` and evidence that names the packages, the versions and the date read; `llms-full-check` exits 0; the catalog's lines for `kedro-mcp`, `kedro-skills` and `dagster` say what is installed and what does not work; once `main` holds the four knowledge bases under `.claude/docs/`, their lines on what atlas's environment resolves name the locked versions"
+covers = ["STEWRD-CAP-167"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
