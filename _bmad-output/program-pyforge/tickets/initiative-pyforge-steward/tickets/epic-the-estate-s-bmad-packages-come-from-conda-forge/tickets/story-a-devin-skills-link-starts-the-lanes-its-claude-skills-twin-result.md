@@ -14,7 +14,7 @@ the workflows of `b76c96ac` with the new tests in the tree; green runs are on th
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |---|---|---|---|
 | V1, the filter test fails on a filter that names one folder without its twin, and passes after | `$T/meta/test_skill_path_filters.py:251` (the test), `:226` (the twin links), `:233` (how each list is read), `:240` (the gaps) | `$Q $PY -m pytest $T/meta/test_skill_path_filters.py -q -p no:cacheprovider` | Red: `1 failed, 28 passed`, exit 1. Green: `29 passed`, exit 0 |
-| V2, planted | `$T/meta/test_skill_path_filters.py:284` (eleven planted lists), `:290` (a planted array with a comment and a quoted entry), `:78` (the array is split as quoted words without comments) | the command of V1 | The planted cases are among the `29 passed` |
+| V2, planted | `$T/meta/test_skill_path_filters.py:284` (eleven planted lists), `:290` (a planted array with a comment and a quoted entry), `:78` (an array's words are read with quotes removed and comments dropped) | the command of V1 | The planted cases are among the `29 passed` |
 | V3, the trigger map test passes | `$T/meta/test_station_tests_trigger_map.py:2360` (what the new test reads from the root) | `$Q $PY -m pytest $T/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider` | Red: `1 failed, 68 passed`, exit 1. Green: `69 passed`, exit 0 |
 | V4, the preflight selects the same lanes for a link and its twin | `$T/unit/test_preflight_selection.py:1533`, `:1550` (four skills: `bmad-build`, `bmad-agent-po`, `conda-forge-expert`, `pyforge-scribe`) | `$Q $PY -m pytest $T/unit/test_preflight_selection.py -q -k devin_link -p no:cacheprovider` | Red: `4 failed, 116 deselected`, exit 1. Green: `4 passed, 116 deselected`, exit 0 |
 | V4, the lanes by name | `$S/lanes.py`, a scratch script that calls `_select_for_a_link` of the file above for each folder | `$Q $PY $S/lanes.py` | Both listings are below |
@@ -22,7 +22,7 @@ the workflows of `b76c96ac` with the new tests in the tree; green runs are on th
 | V5, the pip-install filters | `.github/workflows/pyforge-pip-install.yml:50`, `:52`, `:77`, `:79` | the command of V1 | `29 passed` |
 | V5, the seed oracle filters | `.github/workflows/marshal-local-recipes-seed-oracle.yml:28`, `:58` | the command of V1 | `29 passed` |
 | V6, what `.devin/` holds | `.devin/skills/` | `git ls-files .devin \| awk -F/ '{print $1"/"$2}' \| uniq -c` | `117 .devin/skills` |
-| V7, no list by hand in the preflight | `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py:387` (the workflows are read at run time) | `grep -nE "\.claude\|\.devin" src/shared/packages/pyforge-steward/src/pyforge/steward/preflight*.py scripts/pre_push_preflight.sh docs/governance/ci-surfaces.yaml` | No line, exit 1 |
+| V7, the preflight's files and the CI-surfaces registry name neither folder | `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py:387` (the workflows are read at run time) | `grep -nE "\.claude\|\.devin" src/shared/packages/pyforge-steward/src/pyforge/steward/preflight*.py scripts/pre_push_preflight.sh docs/governance/ci-surfaces.yaml` | No line, exit 1 |
 
 ### Red runs
 
