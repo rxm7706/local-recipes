@@ -382,11 +382,14 @@ def test_the_lookup_names_the_skill_whose_override_v7s_resolver_cannot_read(
     assert lines[-1] == "skill-forge: 2 of 3 lookups resolved"
 
 
-def test_the_lookup_names_the_skill_whose_override_has_no_resolver_to_merge_it(tmp_path: Path) -> None:
+def test_the_lookup_names_every_skill_when_v7s_resolver_is_missing(tmp_path: Path) -> None:
+    """DW-steward-164-7-10: Skill Forge 12's helper fell back to the skill's bundled file, so a missing resolver failed
+    only a skill with an override; version 14's helper stops."""
     root = _lookup_tree(tmp_path / "repo", v7_resolver=False)
-    _write(root, {"_bmad/custom/skf-agent.toml": '[agent]\non_complete = "a team hook"\n'})
 
-    assert skill_forge.lookup_failures(root) == {"skf-agent": "exit 1: not found"}
+    assert skill_forge.lookup_failures(root) == dict.fromkeys(
+        ("skf-agent", "skf-good", "skf-other"), "exit 1: not found"
+    )
 
 
 def test_the_lookup_names_a_skill_whose_customize_toml_holds_no_one_table(tmp_path: Path) -> None:
