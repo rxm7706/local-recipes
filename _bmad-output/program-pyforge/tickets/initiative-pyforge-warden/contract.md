@@ -357,7 +357,7 @@ tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (
 | `osv-scanner` | `>=2.4.0,<2.5` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range; reads the offline database (section 5). | WARDEN-CAP-4, WARDEN-CAP-11 |
 | `pixi` | `>=0.85.0,<0.86` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
 | `opengrep` | `>=1.30.2,<1.31` | The estate `SelfExplainML` channel, linux-64 only, a run-dependency of the package's `pixi.toml` at the same range. | WARDEN-CAP-25 |
-| `tea-test-review` | none | BMAD TEA's headless CLI, run as `tea-test-review --base refs/remotes/origin/main --agent claude` under an 1800 s budget, so it needs the `tea` roster entry and an agent CLI on `PATH` (`--agent claude`); provisioned under `spec-pyforge-steward:STEWRD-CAP-33`. | WARDEN-CAP-23 |
+| `tea-test-review` | none | BMAD TEA's headless CLI, run as `tea-test-review --base refs/remotes/origin/main --agent claude` under an 1800 s budget, so it needs the `tea` roster entry and an agent CLI on `PATH` (`--agent claude`). No environment of the workspace holds the CLI since steward Story 173.2 (DW-steward-173-2-1). | WARDEN-CAP-23 |
 
 ### 10.2 Bundled data
 
@@ -465,7 +465,7 @@ exists in that Spec and that each path named exists.
 | The MCP face: `start_audit` and `get_audit` (section 6) | `django_warden_fabric/mcp_asgi.py` | `spec-pyforge-unifying-strategy:UNIFY-CAP-4`, `spec-pyforge-unifying-strategy:UNIFY-CAP-20` |
 | The station skill and the persona | `.claude/skills/pyforge-warden/`, `.claude/skills/bmad-agent-warden/` | `spec-pyforge-unifying-strategy:UNIFY-CAP-15`, `spec-pyforge-unifying-strategy:UNIFY-CAP-16` |
 | The two review lenses warden wields, `bmad-os-review-pr` and `bmad-os-findings-triage` (warden Story 11.1) | `.claude/skills/bmad-os-review-pr/`, `.claude/skills/bmad-os-findings-triage/` | `spec-pyforge-steward:STEWRD-CAP-32` (Station routing) |
-| The TEA advisory's provisioning: the `tea` roster entry and the `tea-test-review` task (section 10.1) | steward's `provision --module tea` | `spec-pyforge-steward:STEWRD-CAP-33` |
+| The TEA advisory's roster entry, `[modules.tea]` of `_bmad/custom/config.toml` (section 10.1); the command it also needs is provisioned nowhere (DW-steward-173-2-1) | steward's `provision --module tea` | `spec-pyforge-steward:STEWRD-CAP-33` |
 
 ### Recorded as-is
 

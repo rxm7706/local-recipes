@@ -1,7 +1,25 @@
 ---
 title: "the bmad packages only SelfExplainML holds leave the lock"
 ticket: 2
-status: in-review
+status: in-progress
+deferred:
+  - summary: "Warden's optional scanner `tea-test-review` runs a command that no environment holds, so WARDEN-CAP-23 and the Warden half of STEWRD-CAP-33 cannot be met until the operator rules whether the advisory is retired or run through the skill `bmad-tea-test-review`."
+    evidence: >-
+      2026-12-24. Found by the review of steward Story 173.2, which took TEA's conda package, the one that carries the
+      command, out of the lock (`pixi.lock` names no record of it). Read while answering that review: the scanner looks
+      the command up on `PATH`
+      (`src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:225`), and when it is absent the plugin
+      adds no note (`src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:376`). Measured on a folder
+      with a `[modules.tea]` table: `warden scan --format json --warn-only` prints the same bytes with
+      `WARDEN_OPTIONAL_SCANNERS=tea-test-review` and without it, exit 0 both times, so the report does not say that the
+      scanner did not run; only `warden scan --self-check` says that the binary is not on `PATH`. The scanner is off by
+      default, and no gate reads it. The review lens of the same name follows the skill since that Story
+      (`_bmad/custom/bmad-review.toml:57`), so the Marshal half of STEWRD-CAP-33 does not rest on the command. Severity
+      high: whoever enables the scanner gets no result and no word of it, and no other way to run it is left. Closes
+      when the operator has ruled and either the scanner leaves with the two capability lines reworded, or it runs the
+      skill, with a test shown red first.
+    location: src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:225
+    severity: high
 ---
 
 ## Outcome

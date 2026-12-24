@@ -106,7 +106,10 @@ no adjacent Python source).
 `profile-local` are stubs; `opengrep` (SAST) and `tea-test-review` are
 advisory lenses that add `advisory_notes`, never `plugin_findings`. A
 default run does not require them. Enable
-with `WARDEN_OPTIONAL_SCANNERS` (comma-separated ids). Enabling an optional
+with `WARDEN_OPTIONAL_SCANNERS` (comma-separated ids). Enabling
+`tea-test-review` adds nothing in this workspace: it runs the command of that
+name, which no environment holds since steward Story 173.2 took TEA's conda
+package out of the lock (DW-steward-173-2-1). Enabling an optional
 scanner may add `plugin_findings`; it cannot replace the Warden verdict
 (only `publish_pr_gate_verdict`, owner `"warden"`, publishes the PR-gate).
 A successful optional-plugin scan is not a competing PR-gate. Missing or

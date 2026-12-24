@@ -2,10 +2,10 @@
 
 Wraps today's ``register_engine`` factories as the default plugin bundle.
 Optional commercial scanners are stubs (no vendor SDKs). ``tea-test-review``
-(Story 11.2) is the one optional scanner that is real production wiring,
-not a stub -- it shells out to a runnable CLI (steward 46.3's pixi task)
-and appends a non-``Finding`` advisory note, never a stub finding; see
-``tea_advisory.py``. Plugins register through ``pyforge.core.hooks`` only;
+(Story 11.2) is not a stub: it shells out to TEA's CLI of that name and
+appends a non-``Finding`` advisory note, never a stub finding. No environment
+of this estate holds that CLI since steward Story 173.2, so here it adds
+nothing; see ``tea_advisory.py``. Plugins register through ``pyforge.core.hooks`` only;
 this module does not ship a second loader and does not
 ``load_entry_points()`` the shared group (other stations' plugins would
 load).
