@@ -1279,7 +1279,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DISP-071": Verdict.ERROR,
     "MRS-DISP-072": Verdict.ERROR,
     "MRS-DISP-073": Verdict.ERROR,
-    "MRS-DISP-074": Verdict.ERROR,  # Marshal Story 142.1 (CAP-314): a review the file names states no verdict.
+    "MRS-DISP-074": Verdict.ERROR,  # Marshal Story 142.1 (CAP-314): no exact line states the review's verdict.
     "MRS-SPIN-017": Verdict.WARN,
     # Story 28.3 (Genesis seeds the token-economy kit,
     # SPEC-marshal-token-economy CAP-3/CAP-4): a kit item that preflight

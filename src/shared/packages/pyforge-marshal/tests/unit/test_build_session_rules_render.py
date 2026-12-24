@@ -28,7 +28,7 @@ from types import ModuleType
 
 import pytest
 
-from pyforge.marshal.core.dispatch_harness_done import last_review_verdict
+from pyforge.marshal.core.dispatch_harness_done import last_review_verdict, malformed_verdict_line
 
 pytestmark = pytest.mark.live_tree
 
@@ -127,7 +127,8 @@ def test_the_five_facts_keep_their_key_in_the_words_this_skill_needs() -> None:
 
 
 def test_the_verdict_lines_a_session_is_told_to_write_are_the_ones_the_land_gate_reads() -> None:
-    """Marshal Story 142.1 (MARSHL-CAP-314): the fact quotes two lines, and marshal's gate reads each as a verdict."""
+    """Marshal Story 142.1 (MARSHL-CAP-314): the fact quotes two lines, and marshal's gate reads each as a verdict and
+    neither as a malformed one. It also says how the malformed line that refuses the file begins."""
     check = _support()
     facts = check.render_session(_repo_root()).section(check.FACTS)
     (fact,) = [line for line in facts.splitlines() if line.startswith(f"- {check.REVIEW_VERDICT.marker}")]
@@ -136,6 +137,9 @@ def test_the_verdict_lines_a_session_is_told_to_write_are_the_ones_the_land_gate
         ("## Review: Verdict: PASS", False),
         ("## Review: Verdict: FAIL", True),
     ]
+    assert [malformed_verdict_line(f"## Review\n\n{line}\n") for line in told] == [None, None]
+    assert "Begin no other line of a review section with `Verdict:`" in fact
+    assert malformed_verdict_line("## Review\n\nVerdict: a third wording\n") == "Verdict: a third wording"
 
 
 def test_the_one_follow_up_rule_is_no_override_entry() -> None:

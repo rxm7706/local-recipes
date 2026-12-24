@@ -1999,8 +1999,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-072",
         "MRS-DISP-073",
         # Marshal Story 142.1 (CAP-314): the land-only re-dispatch of a file whose `review` key names a level other
-        # than `none` and that holds no line `Verdict: PASS` or `Verdict: FAIL` in a review section -- ERROR, exit
-        # before verify/land, as MRS-DISP-063 does.
+        # than `none` and that holds no line `Verdict: PASS` or `Verdict: FAIL` in a review section, or that holds a
+        # line there which begins `Verdict:` and is neither -- ERROR, exit before verify/land, as MRS-DISP-063 does.
         "MRS-DISP-074",
         # Story 28.2, the same layer on the OTHER engine: `marshal factory
         # spin` launches `bmad-loop run`, and bmad-loop -- not marshal --

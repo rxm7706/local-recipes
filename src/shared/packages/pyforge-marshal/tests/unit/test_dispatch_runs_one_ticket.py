@@ -305,16 +305,18 @@ class BlameTreeVcs(TreeVcs):
     [
         ("- Level: medium\n- Verdict: PASS", None),
         ("- Two confirmed defects are open.\n- Verdict: FAIL", "MRS-DISP-063"),
-        ("- Verdict: FAIL, two confirmed defects are open\n- Tests: PASS", "MRS-DISP-074"),
+        ("- Verdict: PASS\n\n## Re-review\n\n- Verdict: FAIL", "MRS-DISP-063"),
+        ("- Verdict: PASS\n- Verdict: FAIL, two confirmed defects are open", "MRS-DISP-074"),
+        ("- Failed: two confirmed defects are open\n- Tests: PASS", "MRS-DISP-074"),
         ("", "MRS-DISP-074"),
     ],
-    ids=["passed", "failed", "prose", "empty"],
+    ids=["passed", "failed", "re-review", "malformed", "prose", "empty"],
 )
 def test_a_built_result_file_is_landed_only_when_the_review_it_records_passed(
     checkout: Path, monkeypatch: pytest.MonkeyPatch, review: str, code: str | None
 ) -> None:
-    """Marshal Story 142.1 (MARSHL-CAP-314): the land gate reads the review from the ``## Review`` section of the file
-    a v7.3.0 build writes, ``<stem>-result.md``, and the refusal is journaled under the code the operator is shown."""
+    """Marshal Story 142.1 (MARSHL-CAP-314): the land gate reads the review from the review sections of the file a
+    v7.3.0 build writes, ``<stem>-result.md``, and the refusal is journaled under the code the operator is shown."""
     vcs, harness, process = BlameTreeVcs(checkout), RecordingHarness(checkout), ScriptProcess()
     landing = FakeLanding()
     monkeypatch.setattr(dispatch_cli, "_attempt_harness_done_cap4", landing)

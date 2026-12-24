@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import ast
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import takewhile
 
@@ -438,18 +438,21 @@ def land_fail_operator_message(
 _REVIEW_TRIAGE_LOG_HEADING_RE = re.compile(r"^##\s+Review Triage Log\s*$")
 
 # Marshal Story 142.1 (MARSHL-CAP-314): v7.3.0 records a "verdict" under ``## Review`` and gives it no words
-# (``references/finalize.md``, "Review Record"). So the gate reads no prose: one exact line is a verdict.
+# (``references/finalize.md``, "Review Record"). So the gate reads no prose: one exact line is a verdict, and a line
+# that begins as one and is not exact refuses the file.
 _LEVEL_TWO_HEADING_RE = re.compile(r"^ {0,3}##(?:\s|$)")
-#: A section whose heading opens with the word ``Review``, an earlier build's Triage Log aside.
-_REVIEW_HEADING_RE = re.compile(r"^ {0,3}##\s+Review\b(?!\s+Triage Log\s*$)")
+#: The whole word ``review``, which makes a level-2 heading a review section's. An underscore is emphasis, no letter.
+_REVIEW_WORD_RE = re.compile(r"(?<![^\W_])review(?![^\W_])", re.IGNORECASE)
 _VERDICT_LINE_RE = re.compile(r"^(?:[-*] )?(\*\*)?Verdict: (PASS|FAIL)(?(1)\*\*)\s*$")
+_VERDICT_OPENING_RE = re.compile(r"^(?:[-*] )?(?:\*\*)?Verdict:")
 _CODE_FENCE_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}(?=[^`]*$)|~{3,})")
 _UNCOMMITTED_BLAME_SHA = "0" * 40
 
 #: Story 89.1: the status is not finished work, the file cannot be dated, or its last review failed.
 _LAND_ONLY_REFUSED_CODE = "MRS-DISP-063"
-#: Marshal Story 142.1: the file's ``review`` key names a review whose verdict it does not state.
-_REVIEW_VERDICT_MISSING_CODE = "MRS-DISP-074"
+#: Marshal Story 142.1: the file does not state its review's verdict in an exact line. The ``review`` key names a review
+#: and no line states a verdict, or a line that begins as a verdict is malformed.
+_REVIEW_VERDICT_UNSTATED_CODE = "MRS-DISP-074"
 
 
 @dataclass(frozen=True)
@@ -472,11 +475,15 @@ class LandOnlySpecGateVerdict:
     #: Story 142.1: the level the ``review`` key names, when that review alone keeps the file from landing because no
     #: line states its verdict.
     unstated_review: str | None = None
+    #: Story 142.1: the last malformed verdict line of the review sections, which refuses the file.
+    malformed_verdict: str | None = None
 
     @property
     def refusal_code(self) -> str:
         """The finding code a refusal carries (Story 142.1)."""
-        return _LAND_ONLY_REFUSED_CODE if self.unstated_review is None else _REVIEW_VERDICT_MISSING_CODE
+        if self.failed_heading is None and (self.unstated_review or self.malformed_verdict):
+            return _REVIEW_VERDICT_UNSTATED_CODE
+        return _LAND_ONLY_REFUSED_CODE
 
 
 def review_triage_heading_records_failure(heading: str) -> bool:
@@ -505,17 +512,14 @@ def iter_review_triage_heading_lines(spec_text: str) -> tuple[tuple[int, str], .
     return tuple(found)
 
 
-def last_review_verdict(spec_text: str) -> tuple[str, bool] | None:
-    """The last verdict of the file's review sections (Story 142.1), as ``(entry, failed)``, or ``None`` when no line
-    states one.
+def _review_section_lines(spec_text: str) -> Iterator[tuple[str, str]]:
+    """Each line of the file's review sections (Story 142.1), as ``(heading, line)``.
 
-    A verdict is a line that is exactly ``Verdict: PASS`` or ``Verdict: FAIL``, after an optional list marker and
-    within optional ``**``; no other wording, case or position is one. A review section runs from a level-2 heading
-    that opens with the word ``Review`` to the next level-2 heading. A line inside a code fence is not read, and a
-    fence that never closes runs to the end of the file."""
+    A review section runs from a level-2 heading that holds the whole word ``review``, in any letter case, to the next
+    level-2 heading; an earlier build's ``## Review Triage Log`` is none. A line inside a code fence is left out, and
+    a fence that never closes runs to the end of the file."""
     section: str | None = None
     fence: str | None = None
-    last: tuple[str, bool] | None = None
     for line in spec_text.splitlines():
         if fence is not None:
             mark = line.strip()
@@ -526,9 +530,33 @@ def last_review_verdict(spec_text: str) -> tuple[str, bool] | None:
         if opened is not None:
             fence = opened.group(1)
         elif _LEVEL_TWO_HEADING_RE.match(line):
-            section = line.strip() if _REVIEW_HEADING_RE.match(line) else None
-        elif section is not None and (verdict := _VERDICT_LINE_RE.match(line)) is not None:
+            heading = line.strip()
+            is_review = _REVIEW_WORD_RE.search(heading) and not _REVIEW_TRIAGE_LOG_HEADING_RE.match(heading)
+            section = heading if is_review else None
+        elif section is not None:
+            yield section, line
+
+
+def last_review_verdict(spec_text: str) -> tuple[str, bool] | None:
+    """The last verdict of the file's review sections (Story 142.1), as ``(entry, failed)``, or ``None`` when no line
+    states one.
+
+    A verdict is a line that is exactly ``Verdict: PASS`` or ``Verdict: FAIL``, after an optional list marker and
+    within optional ``**``."""
+    last: tuple[str, bool] | None = None
+    for section, line in _review_section_lines(spec_text):
+        if (verdict := _VERDICT_LINE_RE.match(line)) is not None:
             last = (f"{section}: Verdict: {verdict.group(2)}", verdict.group(2) == "FAIL")
+    return last
+
+
+def malformed_verdict_line(spec_text: str) -> str | None:
+    """The last malformed verdict of the file's review sections (Story 142.1), or ``None``: a line that begins
+    ``Verdict:``, after an optional list marker and optional ``**``, and is no verdict ``last_review_verdict`` reads."""
+    last: str | None = None
+    for _section, line in _review_section_lines(spec_text):
+        if _VERDICT_OPENING_RE.match(line) and not _VERDICT_LINE_RE.match(line):
+            last = line.strip()
     return last
 
 
@@ -566,8 +594,9 @@ def evaluate_land_only_spec_gate(
 
     Marshal Story 142.1 (MARSHL-CAP-314): a file may hold a review in two places, and both must permit. The latest
     heading of a ``## Review Triage Log``, by git blame, is an earlier build's record. The last verdict line of the
-    review sections (``last_review_verdict``) is a v7.3.0 build's. Where the ``review`` key names a level other than
-    ``none`` and no line states a verdict, the review that ran is not shown to have passed, so the file is refused."""
+    review sections (``last_review_verdict``) is a v7.3.0 build's. A malformed one (``malformed_verdict_line``) refuses
+    the file, beside a passing line too. Where the ``review`` key names a level other than ``none`` and no line states
+    a verdict, the review that ran is not shown to have passed, so the file is refused."""
     if blame is None:
         return LandOnlySpecGateVerdict(
             permitted=False,
@@ -592,15 +621,17 @@ def evaluate_land_only_spec_gate(
             failed_heading = heading
             break
     review = last_review_verdict(spec_text)
-    if failed_heading is None and review is not None:
+    malformed_verdict = malformed_verdict_line(spec_text)
+    if failed_heading is None and malformed_verdict is None and review is not None:
         entry, failed = review
         failed_heading = entry if failed else None
-    if not status_ok or failed_heading is not None:
+    if not status_ok or failed_heading is not None or malformed_verdict is not None:
         return LandOnlySpecGateVerdict(
             permitted=False,
             spec_status=spec_status,
             failed_heading=failed_heading,
             unevaluable=False,
+            malformed_verdict=malformed_verdict,
         )
     level = _frontmatter_text(spec_text, _REVIEW_LEVEL_KEY)
     unstated_review = level if review is None and level is not None and level.lower() != "none" else None
@@ -625,14 +656,20 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
             "exactly `Verdict: PASS` or `Verdict: FAIL`"
         )
         land = "or end its `## Review` section with that review's verdict line to land finished work"
-    elif verdict.failed_heading is not None:
-        detail = f"worktree spec status is {status!r}, latest review entry {verdict.failed_heading!r}"
-        land = (
-            "or record a review that passed in the same section, with the status in-review, built or done, "
-            "to land finished work"
-        )
     else:
         detail = f"worktree spec status is {status!r}"
+        steps: list[str] = []
+        if verdict.failed_heading is not None:
+            detail += f", latest review entry {verdict.failed_heading!r}"
+            steps.append("record a review that passed in the same section")
+        if verdict.malformed_verdict is not None:
+            detail += (
+                f", and the line {verdict.malformed_verdict!r} of a review section begins as a verdict and is not "
+                "exactly `Verdict: PASS` or `Verdict: FAIL`"
+            )
+            steps.append("write the review's verdict on that line in one of the two forms")
+        if steps:
+            land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (
         f"story {story_key!r} land-only re-dispatch refused ({detail}) — "
         f"set status to ready-for-dev and re-dispatch to resume implementation, {land}"

@@ -347,6 +347,15 @@ def _assert_no_verdict(verdict: LandOnlySpecGateVerdict) -> None:
     assert verdict.refusal_code == "MRS-DISP-074"
 
 
+def _assert_malformed(verdict: LandOnlySpecGateVerdict, line: str) -> None:
+    """The gate refused the file because ``line`` begins as a verdict and is neither form, and quotes it."""
+    assert not verdict.permitted
+    assert (verdict.failed_heading, verdict.unevaluable) == (None, False)
+    message = land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+    assert repr(line.strip()) in message and "`Verdict: PASS`" in message and "`Verdict: FAIL`" in message
+    assert verdict.refusal_code == "MRS-DISP-074"
+
+
 def _assert_failed(verdict: LandOnlySpecGateVerdict, entry: str = _FAILED) -> None:
     assert not verdict.permitted
     assert verdict.failed_heading == entry
@@ -375,8 +384,8 @@ def test_the_exact_line_is_a_verdict(line: str) -> None:
 
 
 #: The lines the Story's review probed the first build with (``probe_lines.py``). That build read a verdict out of the
-#: prose, wrong in both directions; no line here is one.
-_PROSE = (
+#: prose, wrong in both directions; no line here is one. Those that begin as a verdict line does refuse the file.
+_PROBED = (
     # A failing review in other words.
     "- Verdict: CHANGES_REQUESTED",
     "- Verdict: REQUEST_CHANGES",
@@ -442,6 +451,8 @@ _PROSE = (
     "- Response to the verdict: no change made",
     "- Note on the verdict: clear misreading",
 )
+_MALFORMED = [line for line in _PROBED if line.startswith("- Verdict:")]
+_PROSE = [line for line in _PROBED if line not in _MALFORMED]
 
 
 @pytest.mark.parametrize("line", _PROSE)
@@ -455,16 +466,48 @@ def test_prose_is_no_verdict_and_changes_none(line: str) -> None:
 @pytest.mark.parametrize(
     "line",
     [
-        "- verdict: PASS",
+        *_MALFORMED,
+        "- Verdict: FAIL, two defects",
+        "Verdict: PASS, on the second round",
+        "* Verdict: PASS | FAIL",
         "- Verdict: pass",
-        "- VERDICT: PASS",
+        "- Verdict: Fail",
         "- Verdict:PASS",
         "- Verdict:  PASS",
         "- Verdict: PASS.",
         "- Verdict: PASSED",
         "- **Verdict:** PASS",
         "- **Verdict: PASS",
+        "**Verdict: PASS** on both rounds",
+        "- Verdict: PASS**",
+        "- Verdict: `PASS`",
+        "Verdict:",
+        "- Verdict:",
+        "- **Verdict:**",
+        "- Verdict: ",
+    ],
+)
+def test_a_malformed_verdict_line_refuses_whatever_the_file_holds_beside_it(line: str) -> None:
+    """A line that begins ``Verdict:``, after an optional list marker and optional bold, and is neither exact form."""
+    for exact in (_PASS, _FAIL):
+        _assert_malformed(_rounds(f"## Review\n\n{exact}", line), line)
+        _assert_malformed(_rounds(f"## Review\n\n{line}", exact), line)
+    _assert_malformed(_rounds(f"## Review\n\n{line}"), line)
+
+
+def test_the_last_malformed_line_is_the_one_quoted() -> None:
+    _assert_malformed(
+        _rounds("## Review\n\n- Verdict: pass\n- Verdict: FAIL, one defect"), "- Verdict: FAIL, one defect"
+    )
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- verdict: PASS",
+        "- VERDICT: PASS",
         "- `Verdict: PASS`",
+        "- **Verdict**: PASS",
         "+ Verdict: PASS",
         "1. Verdict: PASS",
         "-  Verdict: PASS",
@@ -475,34 +518,55 @@ def test_prose_is_no_verdict_and_changes_none(line: str) -> None:
         "- Second reviewer, Verdict: PASS",
     ],
 )
-def test_another_case_wording_or_position_is_no_verdict(line: str) -> None:
+def test_a_line_that_does_not_begin_as_a_verdict_is_not_read(line: str) -> None:
+    """Neither a verdict nor a malformed one, in either word: such a FAIL after a passing line still lands."""
     _assert_no_verdict(_rounds(f"## Review\n\n{line}"))
     _assert_failed(_rounds(f"## Review\n\n{_FAIL}", line))
+    assert _rounds(f"## Review\n\n{_PASS}", line.replace("PASS", "FAIL")).permitted
 
 
-_STATED_FAIL = "## Review\n\n- Verdict: FAIL, two confirmed defects are open"
+_STATED = "- Verdict: FAIL, two confirmed defects are open"
+_STATED_FAIL = f"## Review\n\n{_STATED}"
 
 
 @pytest.mark.parametrize(
     "rounds",
     [
-        (_STATED_FAIL, "- Tests: PASS"),
-        (_STATED_FAIL, "- Fixed both. Suite (PASS)."),
-        (_STATED_FAIL, "- In answer, the statement is reworded and the suite that was red reads\n  PASS now."),
-        ("## Review\n\n- Level: medium\n- Verdict: CHANGES_REQUESTED",),
-        ("## Review\n\n- Verdict: No, do not land this",),
-        (_STATED_FAIL, "- Verdict: NO-GO"),
         ("## Review",),
         ("## Review\n\n- Level: medium\n- Coverage gaps: the second reviewer never answered",),
         ("## Review\n\n| Level | Verdict | Rejected findings |\n| --- | --- | --- |\n| medium | PASS | none |",),
-        ("## Review\n\n- Verdict: 3 findings fixed, 1 rejected; pass",),
         ("## Review\n\n### Verdict\n\nfailed",),
     ],
-    ids=["A", "A2", "A3", "B", "C", "C2", "D", "D2", "G", "H", "K"],
+    ids=["D", "D2", "G", "K"],
 )
-def test_a_review_that_states_no_exact_verdict_is_refused(rounds: tuple[str, ...]) -> None:
+def test_a_review_that_states_no_verdict_is_refused(rounds: tuple[str, ...]) -> None:
     """The cases of the review's ``gate.py`` that hold no verdict line, under the letters it gives them."""
     _assert_no_verdict(_rounds(*rounds))
+
+
+@pytest.mark.parametrize(
+    ("rounds", "line"),
+    [
+        ((_STATED_FAIL, "- Tests: PASS"), _STATED),
+        ((_STATED_FAIL, "- Fixed both. Suite (PASS)."), _STATED),
+        (
+            (_STATED_FAIL, "- In answer, the statement is reworded and the suite that was red reads\n  PASS now."),
+            _STATED,
+        ),
+        (("## Review\n\n- Level: medium\n- Verdict: CHANGES_REQUESTED",), "- Verdict: CHANGES_REQUESTED"),
+        (("## Review\n\n- Verdict: No, do not land this",), "- Verdict: No, do not land this"),
+        ((_STATED_FAIL, "- Verdict: NO-GO"), "- Verdict: NO-GO"),
+        (
+            ("## Review\n\n- Verdict: 3 findings fixed, 1 rejected; pass",),
+            "- Verdict: 3 findings fixed, 1 rejected; pass",
+        ),
+        ((_STATED_FAIL, f"- Fixed both. Suite (PASS).\n{_PASS}"), _STATED),
+    ],
+    ids=["A", "A2", "A3", "B", "C", "C2", "H", "A2-with-the-line"],
+)
+def test_a_review_with_a_malformed_verdict_is_refused(rounds: tuple[str, ...], line: str) -> None:
+    """The cases of ``gate.py`` whose verdict line is malformed. No later line clears one, a passing verdict neither."""
+    _assert_malformed(_rounds(*rounds), line)
 
 
 @pytest.mark.parametrize(
@@ -513,9 +577,8 @@ def test_a_review_that_states_no_exact_verdict_is_refused(rounds: tuple[str, ...
         (
             f"## Review\n\n| Level | Verdict | Rejected findings |\n| --- | --- | --- |\n| medium | PASS | none |\n\n{_PASS}",
         ),
-        (_STATED_FAIL, f"- Fixed both. Suite (PASS).\n{_PASS}"),
     ],
-    ids=["I", "J", "G-with-the-line", "A2-with-the-line"],
+    ids=["I", "J", "G-with-the-line"],
 )
 def test_a_review_that_ends_with_the_passing_line_lands(rounds: tuple[str, ...]) -> None:
     verdict = _rounds(*rounds)
@@ -546,20 +609,58 @@ def test_git_blame_dates_no_verdict_line(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "heading",
-    ["## Reviewers", "## Reviewer files", "## Reviews", "## Re-review", "## Notes", "## Verification & AC Proof"],
+    [
+        "## Reviewers",
+        "## Reviewer files",
+        "## Reviews",
+        "## Preview",
+        "## Rereview",
+        "## Review2",
+        "## Notes",
+        "## Verification & AC Proof",
+    ],
 )
 def test_a_verdict_line_in_another_section_is_not_read(heading: str) -> None:
-    """A review section's heading opens with the word ``Review``. ``## Re-review`` is case E2 of ``gate.py``, and a
-    FAIL there after a passing ``## Review`` still lands."""
+    """No heading here holds the whole word ``review``. A malformed line under one is not read either."""
     _assert_no_verdict(_rounds(f"{heading}\n\n{_PASS}"))
     _assert_failed(_rounds(f"## Review\n\n{_FAIL}", f"{heading}\n\n{_PASS}"))
-    assert _rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{_FAIL}").permitted
+    assert _rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{_FAIL}\n{_STATED}").permitted
 
 
-@pytest.mark.parametrize("heading", ["## Review", "## Review record (2026-11-22)", "## Review (loop 2, verification)"])
+_REVIEW_HEADINGS = pytest.mark.parametrize(
+    "heading",
+    [
+        "## Review",
+        "## Review record (2026-11-22)",
+        "## Review (loop 2, verification)",
+        "## Re-review",
+        "## Second review",
+        "## Code Review",
+        "## REVIEW",
+        "## 3. Independent re-review: round 2",
+        "## _Review_",
+        "## Review ##",
+        "   ## Re-review",
+        "## Review Triage Log, second round",
+        "## review triage log",
+    ],
+)
+
+
+@_REVIEW_HEADINGS
 def test_each_review_section_is_read(heading: str) -> None:
+    """A review section's heading holds the whole word ``review``, in any case and anywhere in it. ``## Re-review``
+    after a passing ``## Review`` is case E2 of ``gate.py``."""
+    failed = f"{heading.strip()}: Verdict: FAIL"
+    _assert_failed(_rounds(f"## Review\n\n{_PASS}", f"{heading}\n\n{_FAIL}"), failed)
+    _assert_failed(_rounds(f"{heading}\n\n{_FAIL}"), failed)
     assert _rounds(f"{heading}\n\n{_PASS}").permitted
-    _assert_failed(_rounds(f"{heading}\n\n{_FAIL}"), f"{heading}: Verdict: FAIL")
+    assert _rounds(f"## Review\n\n{_FAIL}", f"{heading}\n\n{_PASS}").permitted
+
+
+@_REVIEW_HEADINGS
+def test_a_malformed_verdict_refuses_in_each_review_section(heading: str) -> None:
+    _assert_malformed(_rounds(f"{heading}\n\n{_STATED}", f"## Review\n\n{_PASS}"), _STATED)
 
 
 @pytest.mark.parametrize(
@@ -572,12 +673,14 @@ def test_a_verdict_line_inside_a_code_fence_is_not_read(fence: str) -> None:
     _assert_no_verdict(_rounds(f"## Review\n\n{fence.format(_PASS)}"))
     _assert_failed(_rounds(f"## Review\n\n{_FAIL}\n\n{fence.format(_PASS)}"))
     assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_FAIL)}").permitted
+    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_STATED)}").permitted
 
 
 @pytest.mark.parametrize("fence", ["```text\n## Notes\n```", "~~~\n```\n~~~", "- ```text\n  ls\n  ```"])
 def test_a_verdict_line_after_a_code_fence_is_read(fence: str) -> None:
     assert _rounds(f"## Review\n\n{fence}\n\n{_PASS}").permitted
     _assert_failed(_rounds(f"## Review\n\n{fence}\n\n{_FAIL}"))
+    _assert_malformed(_rounds(f"## Review\n\n{_PASS}\n\n{fence}\n\n{_STATED}"), _STATED)
 
 
 def test_a_file_with_the_proof_table_alone_is_refused() -> None:
@@ -598,11 +701,19 @@ def test_any_level_but_none_owes_a_verdict(written: str) -> None:
 
 @pytest.mark.parametrize("written", [None, '"none"', "none", "None # no review ran", '""', "", "null"])
 def test_a_file_that_names_no_level_owes_none(written: str | None) -> None:
-    """``tickets.py mark`` writes no ``review`` key, and an earlier build's plan has none. A FAIL refuses there too."""
+    """``tickets.py mark`` writes no ``review`` key, and an earlier build's plan has none. A FAIL refuses there too,
+    and so does a malformed line."""
     head = _result_file("built", review=None if written is None else "x").replace('review: "x"', f"review: {written}")
     assert _rounds(_PROOF, head=head).permitted
     assert _rounds("## Review\n\n- Level: none", head=head).permitted
     _assert_failed(_rounds(f"## Review\n\n{_FAIL}", head=head))
+    _assert_malformed(_rounds(f"## Review\n\n{_STATED}\n{_PASS}", head=head), _STATED)
+
+
+def test_a_malformed_verdict_is_quoted_beside_a_status_that_does_not_land() -> None:
+    verdict = _rounds(f"## Review\n\n{_STATED}", status="in-progress")
+    _assert_malformed(verdict, _STATED)
+    assert "worktree spec status is 'in-progress'" in land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
 
 
 def test_a_status_that_does_not_land_is_the_refusal_named() -> None:
@@ -626,18 +737,28 @@ def test_a_failed_triage_log_is_cleared_by_no_line_under_review(answer: str) -> 
     _assert_failed(_rounds(f"## Review\n\n{answer}", head=failed), "2026-12-01 - Independent review: FAIL (3 high)")
 
 
+def test_a_failed_triage_log_and_a_malformed_verdict_are_both_named() -> None:
+    """The log's failure stays the refusal, under its own code, and the message quotes the line beside it."""
+    verdict = _rounds(f"## Review\n\n{_STATED}", head=_log("Independent review: FAIL"))
+    _assert_failed(verdict, "Independent review: FAIL")
+    assert repr(_STATED) in land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
+
+
 def test_a_passed_triage_log_and_a_review_section_must_both_permit() -> None:
     passed = _log("2026-10-11: Independent review: PASS")
     assert _rounds(head=passed).permitted
     assert _rounds(f"## Review\n\n{_PASS}", head=passed).permitted
     assert _rounds("## Review\n\n- FAIL, in prose", head=passed).permitted
     _assert_failed(_rounds(f"## Review\n\n{_FAIL}", head=passed))
+    _assert_malformed(_rounds(f"## Review\n\n{_STATED}\n{_PASS}", head=passed), _STATED)
     _assert_no_verdict(_rounds("## Review", head=passed.replace("status: built", "status: built\nreview: medium")))
 
 
 def test_a_verdict_line_inside_the_triage_log_is_not_read() -> None:
-    """The log's ``###`` headings are its record, as before this Story, though its own heading opens with ``Review``."""
+    """The log's ``###`` headings are its record, as before this Story, though its own heading holds the word."""
     assert _rounds(head=_log(f"Independent review: PASS\n\n{_FAIL}")).permitted
+    assert _rounds(head=_log(f"Independent review: PASS\n\n{_STATED}")).permitted
+    assert _rounds(head=_log(f"Independent review: PASS\n\n{_FAIL}").replace("## Review T", " ## Review T")).permitted
     _assert_failed(_rounds(head=_log(f"Independent review: FAIL\n\n{_PASS}")), "Independent review: FAIL")
 
 
