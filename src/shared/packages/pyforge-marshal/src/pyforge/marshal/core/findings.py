@@ -1966,8 +1966,10 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 22.17: harness-done land-only independent verify raised before
         # gate findings were produced -- ERROR, same tier as a refused gate.
         "MRS-DISP-062",
-        # Story 89.1: land-only re-dispatch refused — worktree spec not in-review/done or latest
-        # Review Triage Log entry records a failed review (ERROR, exit before verify/land).
+        # Story 89.1: land-only re-dispatch refused — worktree spec not in-review/built/done, or its latest
+        # review entry records a failed review (ERROR, exit before verify/land). Marshal Story 142.1: an entry is
+        # a `## Review Triage Log` heading or a verdict line under `## Review`, and a file whose `review` key names
+        # a review it does not record is refused too.
         "MRS-DISP-063",
         # Story 93.1: scribe recall failed on factory dispatch -- WARN, launch proceeds.
         "MRS-DISP-064",

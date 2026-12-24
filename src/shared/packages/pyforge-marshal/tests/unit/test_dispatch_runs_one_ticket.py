@@ -22,9 +22,11 @@ from test_drain_reads_the_ticket_tree import _plan as _drain_plan
 from pyforge.marshal.adapters import harness_bmadbuild
 from pyforge.marshal.cli import dispatch as dispatch_cli
 from pyforge.marshal.core import dispatch as dispatch_core
+from pyforge.marshal.core.dispatch_completion import DispatchGitFacts
 from pyforge.marshal.core.dispatch_fleet import FleetCampaignMode
 from pyforge.marshal.core.dispatch_landing import DispatchLandingVerdict
 from pyforge.marshal.core.findings import REGISTERED_CODES
+from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 pytestmark = pytest.mark.live_tree
 
@@ -289,6 +291,62 @@ def test_a_blocked_plan_reports_its_reason_and_is_never_landed_or_marked(
     assert "the fixture blocks it" in attempt.findings[-1].message
     assert landing.calls == [] and len(harness.launches) == 1
     _no_mark(process)
+
+
+class BlameTreeVcs(TreeVcs):
+    """``TreeVcs`` whose blame dates every line of a file by one commit."""
+
+    def line_blame_facts(self, **_kwargs: object) -> dict[int, tuple[str, int]]:
+        return dict.fromkeys(range(1, 100), ("c" * 40, 100))
+
+
+@pytest.mark.parametrize("passed", [True, False], ids=["passed", "failed"])
+def test_a_built_result_file_is_landed_only_when_the_review_it_records_passed(
+    checkout: Path, monkeypatch: pytest.MonkeyPatch, passed: bool
+) -> None:
+    """Marshal Story 142.1 (MARSHL-CAP-314): the land gate reads the review from the ``## Review`` section of the file
+    a v7.3.0 build writes, ``<stem>-result.md``."""
+    vcs, harness, process = BlameTreeVcs(checkout), RecordingHarness(checkout), ScriptProcess()
+    landing = FakeLanding()
+    monkeypatch.setattr(dispatch_cli, "_attempt_harness_done_cap4", landing)
+    result = _launched(checkout, vcs, harness, process)
+    assert result.name.endswith("-result.md")
+    verdict = "PASS" if passed else "FAIL, two confirmed defects are open"
+    result.write_text(
+        '---\ntitle: "Ready one"\nticket: 1\nstatus: built\ninteractive: false\nreview: "medium"\n---\n\n'
+        f"## Verification & AC Proof\n\n## Review\n\n- Level: medium\n- Verdict: {verdict}\n",
+        encoding="utf-8",
+    )
+
+    attempt = _dispatch(checkout, "7.1", vcs=vcs, harness=harness, process=process)
+
+    assert _codes(attempt) == ([] if passed else ["MRS-DISP-063"])
+    assert len(landing.calls) == (1 if passed else 0)
+    assert len(harness.launches) == 1
+    if not passed:
+        assert "two confirmed defects are open" in attempt.findings[-1].message
+
+
+def test_the_stop_tickets_py_records_is_read_as_blocked(checkout: Path) -> None:
+    """Marshal Story 142.1: a v7.3.0 build that stops before it recorded a baseline leaves what ``tickets.py mark
+    --blocked`` writes into a new result file, and nothing else."""
+    vcs, harness, process = TreeVcs(checkout), RecordingHarness(checkout), ScriptProcess()
+    result = _launched(checkout, vcs, harness, process)
+    worktree = harness.launches[0]["worktree"]
+    reason = 'the ticket says "A: B" and the code says C -- which is right?'
+    ticket_tree.mark(worktree, _STEWARD, "7.1", "blocked", blocked_reason=reason, runner=process)
+    text = result.read_text(encoding="utf-8")
+    assert "baseline_revision" not in text and "## " not in text
+
+    halt = supervisor_main._blocked_halt_reason(
+        fs=FakeFs(),
+        repo_root=checkout,
+        slug=_STEWARD,
+        story_key="7.1",
+        worktree=worktree,
+        git_facts=DispatchGitFacts("a" * 40, "a" * 40, (), branch_merged=False, story_merged_on_main=False),
+    )
+    assert halt == (reason, False)
 
 
 # -- the drain -------------------------------------------------------------------------------------------------
