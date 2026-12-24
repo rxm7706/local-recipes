@@ -109,8 +109,11 @@ _SPEC_SURFACE_OBLIGATION = (
     "`spec-surface` names; the guard fails your verification naming any "
     "path you leave out. Never pass --write-baseline: a producer that "
     "stamps its own baseline launders drift instead of reconciling it. "
-    "Every `deferred:` entry you write must cite a real repo path in "
-    "`location:`.\n"
+    "Record each separate problem you leave in the file your build writes: "
+    "in a plan, as a `deferred:` entry that cites a real repo path in "
+    "`location:`; in a result file, as one list item under the level-2 "
+    "heading `## Follow-ups` that names the file by its path from the "
+    "repository root.\n"
 )
 
 

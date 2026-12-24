@@ -280,6 +280,16 @@ def test_spec_surface_obligation_states_the_full_s13_7_contract() -> None:
     assert "location:" in _SPEC_SURFACE_OBLIGATION
 
 
+def test_the_prompt_says_how_each_file_records_a_problem_left() -> None:
+    """Marshal Story 142.4 (MARSHL-REQ-269): a plan takes a `deferred:` entry; the result file of a v7.3.0 build takes
+    a list item under `## Follow-ups`, as the ``Follow-up items`` fact of ``_bmad/custom/bmad-agent-dev.toml`` says."""
+    said = " ".join(_SPEC_SURFACE_OBLIGATION.split())
+    assert "in a plan, as a `deferred:` entry that cites a real repo path in `location:`" in said
+    assert "in a result file, as one list item under the level-2 heading `## Follow-ups`" in said
+    assert "names the file by its path from the repository root" in said
+    assert "Every `deferred:` entry you write" not in said
+
+
 def test_dispatch_prompt_carries_the_spec_surface_obligation(tmp_path: Path, bare_path: Path) -> None:
     """The obligation constant is not just defined -- it is actually wired
     into the prompt every dispatched session receives (``dispatch()``'s
