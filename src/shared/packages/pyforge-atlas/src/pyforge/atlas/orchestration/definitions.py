@@ -34,16 +34,18 @@ admission. Cross-run admission is now enforced UPSTREAM of the executor, by
 output dataset, taken in ``before_pipeline_run``, so a second run over an overlapping
 output set is rejected — or, with an explicitly requested bounded wait, retried to a
 finite deadline (a poll, NOT an ordered queue) — before
-any node executes. Because it rides the hook manager, it covers the Dagster plane, the
-CLI and the MCP ``run_*`` tools alike. Two caveats live with it, both recorded in
+any node executes. Because it rides the hook manager, it covers the CLI and the MCP
+``run_*`` tools, and the Dagster plane wherever kedro-dagster's two hook ops run. No job this
+module defines holds those ops (see ``build_definitions``), so today it covers no Dagster run
+of an atlas job (``DW-atlas-6-3``). Two caveats live with it for the day one does, both recorded in
 ``admission.py``: the ``in_process`` executor is load-bearing here (a multiprocess
 executor would exit the hook op's subprocess and drop the lock before the first node
 ran), and release on this plane is process-local (``DW-AD23-2``).
 
 Dagster's own run queue is not wasted by this. Once ``DW-C1-1``'s daemon lands,
 ``QueuedRunCoordinator`` remains a complementary nicety for Dagster-originated runs;
-the hook-level lock stays the actual safety property, because it is the only one that
-also covers MCP and CLI triggers.
+the hook-level lock stays the actual safety property for MCP and CLI triggers, and for a
+Dagster run from the day a job holds the hook ops (``DW-atlas-6-3``).
 
 **Offline / dryrun**: building these definitions performs NO network IO — the
 Kedro catalog datasets take injected fetchers that default to offline (Wave B),
@@ -775,8 +777,8 @@ def build_definitions(
     """Compile the Kedro project into Dagster ``Definitions`` (offline).
 
     Builds the base job via :class:`~kedro_dagster.KedroProjectTranslator`
-    (the single execution plane — ops run through ``KedroSession.run`` via the
-    ``kedro_run`` resource), injects per-op timeouts + retry, and derives the
+    (the single execution plane — its ops call ``Node.run()`` and fire the hooks
+    themselves; see the module docstring), injects per-op timeouts + retry, and derives the
     cadence + bootstrap + Phase-P jobs as op-subsets, each with its own
     schedule (Phase P deliberately gets none — AC-6).
 
@@ -804,7 +806,11 @@ def build_definitions(
     executor_def = base_job.executor_def
     budgeted_graph = _with_per_op_budgets(base_job.graph)
 
-    # ops in the migrated DAG (excluding kedro-dagster's synthetic hook ops).
+    # ops in the migrated DAG (excluding kedro-dagster's synthetic hook ops). Every Kedro job below is a selection
+    # of `node_ops`, so NO job atlas defines holds `before_pipeline_run_hook_*` or `after_pipeline_run_hook_*`: on a
+    # Dagster run of an atlas job the node hooks fire and no pipeline hook does — no admission lock, no pipeline
+    # span (measured 2026-12-24, Story 6.3; tests/unit/orchestration/test_pipeline_hook_ops.py holds it). Why adding
+    # them is a decision, not a one-line change: admission.py's first Dagster boundary, and DW-atlas-6-3.
     all_ops = {n.name for n in base_job.graph.nodes}
     node_ops = {n for n in all_ops if not _is_hook_op(n)}
 

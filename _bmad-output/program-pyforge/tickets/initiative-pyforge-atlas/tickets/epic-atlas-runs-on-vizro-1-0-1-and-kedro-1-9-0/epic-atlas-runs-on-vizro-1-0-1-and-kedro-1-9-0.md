@@ -19,7 +19,7 @@ Minted 2026-12-24 from the station Dream's entry of that date, "Atlas runs on Vi
 
 ## Outcome
 
-Atlas's dashboard builds and renders every page under Vizro 1.0.1. A page whose data fails on opening, over the fixture data or a missing data root, is caught by a test, not by a reader; the page-load test runs no filter's or reset's callback. Atlas's pipelines run on Kedro 1.9.0 through a Kedro session and the MCP runner with no deprecated call, and the kedro-skills tasks name the skills 0.3.0 ships. On the Dagster plane the pipeline span carries the run's name, and `after_pipeline_run` still raises there (`DW-AD23-2`, residual 1, open since before this epic).
+Atlas's dashboard builds and renders every page under Vizro 1.0.1. A page whose data fails on opening, over the fixture data or a missing data root, is caught by a test, not by a reader; the page-load test runs no filter's or reset's callback. Atlas's pipelines run on Kedro 1.9.0 through a Kedro session and the MCP runner with no deprecated call, and the kedro-skills tasks name the skills 0.3.0 ships. Where `kedro-dagster`'s hook ops run, the pipeline span carries the run's name; `after_pipeline_run` raised there until atlas Story 6.3 (`DW-AD23-2`, residual 1), which also measured that no job atlas defines runs those ops (`DW-atlas-6-3`).
 
 ## Requirements
 
@@ -40,7 +40,7 @@ Atlas's dashboard builds and renders every page under Vizro 1.0.1. A page whose 
 
 - Non-goal: the floors and the lock, which steward's Epic 180 owns; `kedro-datasets` 10.0.0, which conda-forge does not have; the six other skills `kedro-skills` 0.3.0 ships; a redesign of any page.
 - The tracked copy of the catalog skill keeps the audited 0.1.1 text and its Atlas overrides: no text of 0.3.0 lands in atlas's skill folders without an audit (ATLAS-CAP-70).
-- Not closed here: on the Dagster plane `kedro-dagster` fires `after_pipeline_run` without `run_result`, which `AtlasObservabilityHooks` declares, so the hook raises there and the pipeline span stays open (`DW-AD23-2`, residual 1, in atlas's deferred-work ledger; `tests/unit/test_admission.py` pins the raise).
+- Not closed here, and closed since by atlas Story 6.3 (Epic 6): `kedro-dagster`'s after-op fires `after_pipeline_run` without `run_result`, which `AtlasObservabilityHooks` declared, so the hook raised in that op (`DW-AD23-2`, residual 1). Story 6.3 ran the op, made the hook declare no argument, and found that no job atlas defines holds the op: on a Dagster run of an atlas job no pipeline hook fires (`DW-atlas-6-3`, open).
 - The four screenshots of the headless render are the building session's files, outside the repository; the epic's retrospective says where.
 - Touch point: `pixi.toml` holds the two kedro-skills tasks in the atlas feature; steward's Epic 180 edits the same file for the floors.
 
