@@ -42,13 +42,13 @@ through the Skills CLI the locked `bmad-method` package carries. Steward
 never reimplements that installer (AD-1).
 
 Story 173.2 (STEWRD-CAP-214) RETIRED the mechanism before it: the setup-skill
-scripts of `bmad-builder` (Story 6.1) and the `*-install` entry points of the
-TEA, CIS, utility-skills and manticore conda packages (Story 15.3), with the
-roster those backends wrote and `--list-modules` read back, and the copy of a
-labs skill out of its conda package (Story 46.5). No locked package holds
-those installers since the bmad packages that only SelfExplainML holds left
-the lock, so the backends are deleted rather than left to fail, as
-`--runner`'s was. A tree with no module set is refused by name.
+scripts of `bmad-builder` (Story 6.1), the `*-install` entry points of the TEA,
+CIS, utility-skills and manticore conda packages (Story 15.3), the code that
+wrote the 6.x roster in `_bmad/custom/config.toml` and read it back (its tables
+stay there), and the copy of a labs skill out of its conda package (Story 46.5).
+No locked package holds those installers since the bmad packages that only
+SelfExplainML holds left the lock, so the backends are deleted rather than left
+to fail, as `--runner`'s was. A tree with no module set is refused by name.
 
 `--list-modules` (Story 6.2): `module_install_states`, a read-only reading of
 the tree's v7 install record, and `format_module_states`, which mirrors

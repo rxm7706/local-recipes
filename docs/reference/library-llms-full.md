@@ -725,8 +725,9 @@ All in `local-recipes` unless noted (bmad-method also in the base `python` featu
 conda-forge: steward Story 173.2 (operator ruling of 2026-12-24) took the bmad packages that only SelfExplainML
 holds out of the lock. TEA's skills, the utility skills and the four labs skills are in the tree through the module
 set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
-(`docs/how-to/manticore-studio.md`); none needs its conda package. These power the planning/dev workflow
-documented in `CLAUDE.md` and `_bmad-output/`.
+(`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. TEA's commands left with
+its package, so warden's optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1). These power the
+planning/dev workflow documented in `CLAUDE.md` and `_bmad-output/`.
 
 - **bmad-method** (>=7.3.0, <8) — the v7 installer/CLI (`bmad-method install|update|status`).
   The package carries no skill sources: it installs each module's skills (agents, planning

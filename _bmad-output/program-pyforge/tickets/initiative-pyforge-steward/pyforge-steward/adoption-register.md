@@ -64,7 +64,8 @@ ruling 2026-12-07 (ar), 'Leave the suite (Recommended)'; their skills stay insta
 164.1), and § 2 still routes them. The rows below are as they stood at the move, but for the Wired column: a Wired
 cell that begins with `was` is the value the row held at the move, kept as history, and every other Wired cell is
 what steward's live wired probe reads (a test in `tests/meta/test_adoption_register.py` holds the two to each other).
-The `bmad-ui` pixi environment still installs the two dashboards on request.
+No pixi environment installs the two dashboards: `bmad-ui`, which did on request, left the workspace with their
+packages (steward Story 173.2, 2026-12-24).
 
 | # | Member (version) | Install class | Wired (row date) | Verdict | Wielder | Provisioning path | Hazards | Status / story |
 |---|---|---|---|---|---|---|---|---|

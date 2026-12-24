@@ -1001,10 +1001,11 @@ pre-commit = ">=4.7.0"
 # local-recipes carries: bmad-method comes from the python feature, bmad-loop is pyforge-marshal's
 # run-dep, skill-forge is in the linux-64 table below, and bmad-eval-quality is here. No table of
 # this file names a bmad package that conda-forge lacks (steward Story 173.2, operator ruling of
-# 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The other two active members
-# need no conda package: TEA's skills come from the module set
+# 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The skills of the other two
+# active members come without their conda packages: TEA's from the module set
 # (docs/governance/bmad-module-set.toml, the `tea` row) and manticore's from the studio's own
-# install (docs/how-to/manticore-studio.md).
+# install (docs/how-to/manticore-studio.md). TEA's commands left with its package, so warden's
+# optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1).
 bmad-eval-quality = ">=10.3.0"
 uv = ">=0.13.9"                  # `uv run scripts/memlog.py` -- every Spec write goes through it
 pyyaml = ">=6.0.5"                # fleet_picture, failure_catalog_check, cfe_rebuild_guard_check, bmad_loop_baseline_drift_check
