@@ -1004,8 +1004,7 @@ pre-commit = ">=4.7.0"
 # 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The skills of the other three
 # active members come without their conda packages: TEA's and Skill Forge's from the module set
 # (docs/governance/bmad-module-set.toml, the `tea` and `skf` rows; Skill Forge's conda package holds
-# its command line and no skill since version 13, and nothing here runs that command, steward Story
-# 173.1) and manticore's from the studio's own
+# its command line and no skill since version 13, steward Story 173.1) and manticore's from the studio's own
 # install (docs/how-to/manticore-studio.md). TEA's commands left with its package, so warden's
 # optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1).
 bmad-eval-quality = ">=10.3.0"

@@ -1,6 +1,6 @@
 ---
 name: "running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil"
-description: "Rebuild a station skill with skf-update-skill only with its sidecar, forge data and PATH set first"
+description: "Set the sidecar, the forge data and PATH before you rebuild a station skill with skf-update-skill"
 metadata:
   type: feedback
 ---

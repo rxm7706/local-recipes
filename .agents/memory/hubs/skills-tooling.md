@@ -5,7 +5,7 @@ Read when: rebuilding a station skill, upgrading BMAD or meeting a BMAD v7 name,
 ## Entries
 
 - [bmad-runs-cfe-retro](../feedback/bmad-runs-cfe-retro.md) — Close every conda-forge effort with a conda-forge-expert retro and a CHANGELOG entry, even with no findings
-- [running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil](../feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md) — Rebuild a station skill with skf-update-skill only with its sidecar, forge data and PATH set first
+- [running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil](../feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md) — Set the sidecar, the forge data and PATH before you rebuild a station skill with skf-update-skill
 - [upgrade-bmad-core-and-the-skf-custom-module-only-through-pix](../feedback/upgrade-bmad-core-and-the-skf-custom-module-only-through-pix.md) — Move BMAD only through pyforge steward upgrade bmad-core --target <ref>, never a raw bmad-method or skf update
 - [lint-one-file-the-way-lint-types-does](../feedback/lint-one-file-the-way-lint-types-does.md) — Lint one file as lint-types does: package code from its package dir, _bmad/scripts with --config from the root
 - [keep-line-counts-when-rewording-cited-source](../feedback/keep-line-counts-when-rewording-cited-source.md) — When a compiled skill cites source lines, reword comments and docstrings keeping their line counts

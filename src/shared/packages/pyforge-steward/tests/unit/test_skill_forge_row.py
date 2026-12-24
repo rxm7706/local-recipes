@@ -96,8 +96,8 @@ def test_the_estates_own_list_names_no_skill_forge_folder() -> None:
 
 
 def test_no_environment_carries_skill_forges_conda_package() -> None:
-    """The row supplies the skills, and nothing in this repository runs the package's command, so neither the manifest,
-    the lock nor the pin policy names it. It would come back with the caller that needs it."""
+    """The row supplies the skills, and what still runs the package's command does so through ``npx`` (the upgrade duty's
+    advisory spot check, ``upgrade.py``), so neither the manifest, the lock nor the pin policy names the package."""
     named = [
         f"{rel}:{number}"
         for rel in ("pixi.toml", "pixi.lock", "docs/governance/pin-policy.yaml")

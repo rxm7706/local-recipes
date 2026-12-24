@@ -38,7 +38,13 @@ This file's first build stopped before any change; its record is kept at the end
 
 ### Gates
 
-(the final run's verdicts are added below this line)
+Read from exit codes. The runs were on the commits `62f6b781` and `b37d7044`; what came after them is this file, one comment in `pixi.toml`, one docstring and one memory line, for which the checks named at the end were run again.
+
+- **Exit 1:** `detectors-ci`, on two detectors. `spec-surface` reports eight files of mason and warden that changed without a `Surface reconcile` line. `docs-currency` reports stale pages. Compared with the same check in a clone at `ce25af91`, this Story made these stale or staler: `docs/how-to/adopt-the-operating-model-with-marshal-seed.md`, `docs/how-to/recipe-testing-and-builds.md`, `docs/how-to/refresh-the-estate.md`, `docs/how-to/work-from-a-fresh-clone.md`, `docs/reference/bmad-v7-agent-card.md` and `docs/reference/marshal-seed-findings.md`. `platform-policy-suite` measured nothing, because its environment is not installed here.
+- **Exit 0 on `b37d7044`:** `skill-lock-check`, `bmad-override-check`, `bmad-estate-check`, `pixi lock --check`, `pyforge-steward-live-test`, `pyforge-marshal-live-test`, `scripts-lib-test`.
+- **Exit 0 on `62f6b781`:** `pyforge-steward-test`, `test_station_tests_trigger_map.py`, `lint-types`, `pyforge-scribe-test`, `pyforge-scribe-live-test`, `pyforge-marshal-test`, and the changed test files of atlas, doctor, herald, mason and warden, each in its own environment.
+- **Exit 0 after the last edit:** `pixi lock --check`, `test_skill_forge_row.py`, `test_bmad_packages_come_from_conda_forge.py`, scribe's team-memory tests, `skill-lock-check`.
+- `upgrade prove-landed --no-init --skip-native-spot-checks` exits 0, `verdict: PASS`, with the eight loop homes parked.
 
 ### Not run, and what remains
 
