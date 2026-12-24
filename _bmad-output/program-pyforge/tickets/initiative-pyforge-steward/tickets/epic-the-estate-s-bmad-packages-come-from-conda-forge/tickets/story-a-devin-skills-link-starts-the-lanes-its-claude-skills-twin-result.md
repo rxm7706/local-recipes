@@ -1,7 +1,7 @@
 ---
 title: "a `.devin/skills` link starts the lanes its `.claude/skills` twin starts"
 ticket: 4
-status: in-review
+status: done
 ---
 
 ## Verification & AC Proof
@@ -16,7 +16,7 @@ the workflows of `b76c96ac` with the new tests in the tree; green runs are on th
 | V1, the filter test fails on a filter that names one folder without its twin, and passes after | `$T/meta/test_skill_path_filters.py:251` (the test), `:226` (the twin links), `:233` (how each list is read), `:240` (the gaps) | `$Q $PY -m pytest $T/meta/test_skill_path_filters.py -q -p no:cacheprovider` | Red: `1 failed, 28 passed`, exit 1. Green: `29 passed`, exit 0 |
 | V2, planted | `$T/meta/test_skill_path_filters.py:284` (eleven planted lists), `:290` (a planted array with a comment and a quoted entry), `:78` (an array's words are read with quotes removed and comments dropped) | the command of V1 | The planted cases are among the `29 passed` |
 | V3, the trigger map test passes | `$T/meta/test_station_tests_trigger_map.py:2360` (what the new test reads from the root) | `$Q $PY -m pytest $T/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider` | Red: `1 failed, 68 passed`, exit 1. Green: `69 passed`, exit 0 |
-| V4, the preflight selects the same lanes for a link and its twin | `$T/unit/test_preflight_selection.py:1533`, `:1550` (four skills: `bmad-build`, `bmad-agent-po`, `conda-forge-expert`, `pyforge-scribe`) | `$Q $PY -m pytest $T/unit/test_preflight_selection.py -q -k devin_link -p no:cacheprovider` | Red: `4 failed, 116 deselected`, exit 1. Green: `4 passed, 116 deselected`, exit 0 |
+| V4, the preflight selects the same lanes for a link and its twin | `$T/unit/test_preflight_selection.py:1533`, `:1550` (four link names: `bmad-build`, which no skill of the tree has, and the skills `bmad-agent-po`, `conda-forge-expert`, `pyforge-scribe`) | `$Q $PY -m pytest $T/unit/test_preflight_selection.py -q -k devin_link -p no:cacheprovider` | Red: `4 failed, 116 deselected`, exit 1. Green: `4 passed, 116 deselected`, exit 0 |
 | V4, the lanes by name | `$S/lanes.py`, a scratch script that calls `_select_for_a_link` of the file above for each folder | `$Q $PY $S/lanes.py` | Both listings are below |
 | V5, the station tests' filters | `.github/workflows/pyforge-station-tests.yml:51`, `:124`, `:312`, `:342`, `:392`, `:422`, `:480`, `:509`, `:582`, `:669` | the command of V1 | `29 passed` |
 | V5, the pip-install filters | `.github/workflows/pyforge-pip-install.yml:50`, `:52`, `:77`, `:79` | the command of V1 | `29 passed` |
@@ -43,7 +43,7 @@ E         steward_live: read `.devin/skills` (from ROOT_HANDOFF_INPUTS[...test_s
 1 failed, 68 passed in 50.29s
 ```
 
-`test_preflight_selection.py -k devin_link`, for each of the four skills:
+`test_preflight_selection.py -k devin_link`, for each of the four link names:
 
 ```
 E       At index 0 diff: ('detectors-ci', 'pyforge-guild') != ('target-version-check', 'pyforge-guild')
@@ -113,6 +113,13 @@ pyforge-scribe: .claude link 19 lanes, .devin link 19 lanes, equal: True
   written inline in a `git diff` command is not read by it.
 - A `.claude/skills` link with no `.devin/skills` link of its name is not compared (`cf-atlas-legacy` and
   `.export-manifest.json`, by `diff` of the two `git ls-files` listings).
-- The preflight selection was compared for the links of four skills, each added. A removed link was not tried.
+- The preflight selection was compared for four link names (three skills of the tree and `bmad-build`), each
+  added. A removed link was not tried.
 
 ## Review
+
+2026-12-24, one independent review at `97008e8e`: `FAIL (wording)`, code, tests and workflows found sound. Three
+sentences corrected by the lead on the integration branch with the review's text: the docstring at
+`test_preflight_selection.py:1551`, the four link names in this file, and the comment above the live arrays of
+`pyforge-station-tests.yml`. The commit message of `96d0b1a9` keeps "four skills". `docs/reference/github-workflows.md`
+regenerated after the merge with `pixi run -e pyforge-guild docs-github-workflows`.

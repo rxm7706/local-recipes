@@ -302,7 +302,8 @@ jobs:
           # and steward's. `<s>_paths` is the package half's (its own package: it reads nothing outside it);
           # `<s>_live_paths` is the live-tree half's, the paths its pytest.mark.live_tree modules read (the array the
           # whole suite carried before, renamed, and what the derivation added since), derived by steward's
-          # tests/meta/test_station_tests_trigger_map.py.
+          # tests/meta/test_station_tests_trigger_map.py. An array that names a harness skill folder names its twin
+          # too, whether or not a test of that job reads the twin (Story 173.4, STEWRD-REQ-85).
           atlas_paths=(
             src/shared/packages/pyforge-atlas
           )

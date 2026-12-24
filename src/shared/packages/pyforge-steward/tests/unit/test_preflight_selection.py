@@ -1548,7 +1548,7 @@ def _select_for_a_link(tmp_path: Path, folder: str, skill: str) -> list[prefligh
 @pytest.mark.usefixtures("workflow_changes_bash")
 @pytest.mark.parametrize("skill", ["bmad-build", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
 def test_a_devin_link_selects_the_lanes_its_claude_twin_selects(tmp_path: Path, skill: str) -> None:
-    """Steward Story 173.4: a skill of the lock, a persona, the recipe skill and a station skill."""
+    """Steward Story 173.4: a name outside the tree (``bmad-build``), a persona, the recipe skill, a station skill."""
     claude = _select_for_a_link(tmp_path / "claude", ".claude/skills", skill)
     devin = _select_for_a_link(tmp_path / "devin", ".devin/skills", skill)
 
