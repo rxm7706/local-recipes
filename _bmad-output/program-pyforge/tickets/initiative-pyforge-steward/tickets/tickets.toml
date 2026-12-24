@@ -1251,7 +1251,7 @@ description = "Minted 2026-12-24 from the station Dream's entry of that date, \"
 covers = ["STEWRD-CAP-214", "STEWRD-REQ-82", "STEWRD-REQ-83", "STEWRD-REQ-84", "STEWRD-REQ-85", "STEWRD-CAP-193", "STEWRD-CAP-30", "STEWRD-CAP-191", "STEWRD-REQ-66", "STEWRD-CAP-15"]
 
 [[epic]]
-id = 175
+id = 179
 slug = "epic-a-capability-s-marker-moves-to-shipped-through-a-tool"
 title = "A capability's marker moves to shipped through a tool (STEWRD-CAP-215)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"A capability's marker moves to shipped through a tool, and a check holds it\"."
