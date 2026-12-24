@@ -9,7 +9,7 @@ baseline_revision: "79ff00f530b043477607db9c8a2f9aabda21c6fc"
 
 DOCTOR-CAP-115, for the specification linter. `sources/spec_lint.py`, Doctor's code beside the copy under `bmad_spec_lint/`, supplies the status. `git diff deb12ec2 -- src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint` prints nothing.
 
-In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` and `T/` is `src/shared/packages/pyforge-doctor/tests/unit/`. "Before" is the new tests run against the `src/` tree of the `baseline_revision` above, exported with `git archive` and put first on `PYTHONPATH`. That baseline is one commit after `deb12ec2`, the commit that answers the two findings below (`git log --oneline deb12ec2..79ff00f5`). Each `pytest` command ran as `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/<module> -q`.
+In the table, `S/` is `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` and `T/` is `src/shared/packages/pyforge-doctor/tests/unit/`. "Before" is the new tests run against the Doctor package's `src/` tree at the `baseline_revision` above, exported with `git archive` and put first on `PYTHONPATH`. That baseline is one commit after `deb12ec2`, the commit that answers the two findings below (`git log --oneline deb12ec2..79ff00f5`). Each `pytest` command ran as `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/<module> -q -p no:cacheprovider`.
 
 ## Verification & AC Proof
 
@@ -41,29 +41,29 @@ A result file that reads `done` or `dropped` does not make the copy skip its Sto
 
 ### A finished result-only Story's frontmatter
 
-The source drops a finished result-only Story before the linter runs (`S/spec_lint.py:102`), so the linter is not given that file. On a fixture whose Story frontmatter is not valid YAML, `spec-lint` reports `spec-lint-unavailable` when the Story has a done plan and an OK `spec-lint` row when it has a done result file. `ticket-trace` on the second fixture reports `ticket-trace-unavailable` and names the file. The two `unavailable` rows were WARN in that run, which did not pass `--fail-unevaluable`.
+The source drops a finished result-only Story before the linter runs (`S/spec_lint.py:102`), so the linter is not given that file. On a fixture whose Story frontmatter is not valid YAML, `spec-lint` reports `spec-lint-unavailable` when the Story has a done plan and an OK `spec-lint` row when it has a done result file. `ticket-trace` on the second fixture reports `ticket-trace-unavailable` and names the file. Those `unavailable` rows were WARN, as that run did not pass `--fail-unevaluable`.
 
 ## The task description
 
 The description of the `spec-lint-check` task in `pixi.toml` said every epic and story ticket is handed over whatever its status. It now says that a story, spike or bug ticket whose result file reads `done` or `dropped` is not handed to the linter and is listed as skipped. It does not say that the linter reads a plan only, because the linter also reads the ticket file's own `status`. `docs/how-to/pixi-tasks.md` is regenerated from it with `pixi run --frozen -e pyforge-guild docs-pixi-tasks`; the same task with `-- --check` then printed `current`.
 
-Two other places still say what the description said, and are left as they are. Both are in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`:
+These also say what the description said, and are left as they are. They are in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/`:
 
 - `prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`, lines 1101-1102 and 1880.
-- `capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:437`, the DOCTOR-CAP-106 block, which says the source filters no ticket by status. A capability's text changes through `bmad-agent-po`.
+- `capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:437`, the DOCTOR-CAP-106 block, which says the source filters no ticket by status. It is capability text, which this correction does not edit.
 
 ## The two findings of Story 88.1's review
 
 These answer minor findings 2 and 4 of the review in Story 88.1's result file, which this branch has not edited since `deb12ec2`.
 
-- Finding 2: `home-path-citations` exempted a done Story file whose slug ends in `-result`. `S/home_path_citations.py:232` now exempts a done `-result.md` file when it names a `ticket`, and judges one that names none. `T/test_sources_home_path_citations.py`, `test_a_done_story_file_whose_slug_ends_in_result_is_judged`, run against the `src/` tree of `deb12ec2`, gave `1 failed, 81 deselected` (exit 1). It passes on this head.
+- Finding 2: `home-path-citations` exempted a done Story file whose slug ends in `-result`. `S/home_path_citations.py:232` now exempts a done `-result.md` file when it names a `ticket`, and judges one that names none. `T/test_sources_home_path_citations.py`, `test_a_done_story_file_whose_slug_ends_in_result_is_judged`, run against the Doctor package's `src/` tree at `deb12ec2`, gave `1 failed, 81 deselected` (exit 1). It passes on this head.
 - Finding 4: the docstring at `T/test_live_sources_ledger.py:65` said `ledger-regression` never reads the working tree. It reads the epic ids from it (`S/ledger.py:598`, `epic_ids`), and the docstring now says so.
 
 ## Checks
 
-Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line that does not name a commit was run on `6033b648`, the last commit that changes a file other than this one. The red ones are first.
+Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line that does not name a commit was run with the files of `6033b648` outside this one; the commits after it change this file alone. The red ones are first.
 
-- `detectors-ci` (`pixi run --frozen -e pyforge-guild detectors-ci`): @@DETECTORS@@
+- `detectors-ci` (`pixi run --frozen -e pyforge-guild detectors-ci`): exit 1 on `bd294d2a`. The failing row is `docs-currency`, with the 14 findings listed below; 57 rows passed and `platform-policy-suite` was unmeasured, its environment not being installed here. The `ticket-trace` row passed while carrying a `ticket-trace-unavailable` WARN for the guild initiative, `timed out waiting for ticket store`. Run alone on that commit with `--fail-unevaluable`, as the blocking step runs it, `ticket-trace` exited 0 with an OK row for each of the nine initiatives.
 - `docs-currency` alone (`python -m pyforge.doctor.sources docs-currency --json` in `pyforge-guild`): exit 2, 14 findings, listed below.
 - The live `ticket-trace` test run alone (`test_live_sources_ticket_trace.py` with `-k test_the_source_reads_a_report_for_each_initiative_of_this_repository`): exit 1, at a load average of 47 to 54 on 16 cores, with `timed out waiting for ticket store` for marshal and atlas.
 - `pyforge-doctor-test`: exit 0, 3517 passed.
@@ -72,7 +72,7 @@ Each verdict is the command's exit code, in this worktree, on 2026-12-24. A line
 - `lint-types` in `pyforge-guild`: exit 0.
 - `scripts-lib-test` in `pyforge-guild`: exit 0, 1754 passed, 3 skipped.
 
-`pyforge-doctor-live-test` is not green, and the session that wrote this section did not run it whole. The builder's logs hold six runs of its main step: one passed with 1662 tests, and in five one test failed, the `ticket-trace` test above, with `timed out waiting for ticket store`. That test's file run alone passed twice in the builder's logs. The review report says the reviewer ran that one test once on `32017cd4`, at a load of 39.7 to 42.9, and it passed in 66 s. Run alone for this section it failed once, as listed above. This change starts no ticket script: a spy on `subprocess.Popen` counted no `tickets.py` start in a live `spec-lint` run or in `test_sources_spec_lint.py`, and `git diff deb12ec2` shows no change to `ticket_trace.py` or `tickets.py`. No run on the sources of `deb12ec2` is recorded, so it is not shown that the test fails there.
+`pyforge-doctor-live-test` is not green, and the session that wrote this section did not run it whole. The builder's logs hold six runs of its main step: one passed with 1662 tests, and in five one test failed, the `ticket-trace` test above, with `timed out waiting for ticket store`. That test's file run alone passed twice in the builder's logs. The review report says the reviewer ran that one test once on `32017cd4`, at a load of 39.7 to 42.9, and it passed in 66 s. Run alone for this section it failed once at a load average of 47 to 54, as listed above, and passed once at 22 to 28 (1 passed in 17.6 s). This change starts no ticket script: a spy on `subprocess.Popen` counted no `tickets.py` start in a live `spec-lint` run or in `test_sources_spec_lint.py`, `git diff deb12ec2` shows no change to `ticket_trace.py` or `tickets.py`, and no line that diff adds under the package's `src/` names `run_argv`, `subprocess`, `Popen` or `tickets.py`. No run on the sources of `deb12ec2` is recorded, so it is not shown that the test fails there.
 
 The live task's second step, the speed-budget file, runs when the main step passes (the task joins the two with `&&`). In the builder's one run that reached it, 1 test failed and 3 passed, on the 5.0 s CPU budget. In the builder's logs that file run alone failed once (median 6.19 s of CPU) and passed once (4 passed). `git diff deb12ec2` does not touch the file.
 
