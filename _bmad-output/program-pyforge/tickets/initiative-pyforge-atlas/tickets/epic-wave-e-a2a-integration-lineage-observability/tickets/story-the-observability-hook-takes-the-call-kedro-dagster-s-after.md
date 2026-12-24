@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: no-new-user-surface   # the hook takes the call as kedro-dagster makes it, and four comments are corrected; no command, option or setting is added
 ---
 
 # the observability hook takes the call kedro-dagster's after-op makes
