@@ -994,7 +994,7 @@ It is a global command: it works outside a Kedro project too, and then uses the 
 | `.agents/skills/<id>/SKILL.md` | The canonical copy | Always |
 | `.agents/skills/.installed.json` | State: versions and checksums | Always |
 | A block in `AGENTS.md` between `<!-- kedro-skills:<id>:start -->` and `:end` | Codex CLI and any agent that reads it | Always, whatever `--ide` says. Creates the file if missing |
-| `.claude/skills/<id>/SKILL.md` | Claude Code | A full copy, found by its description |
+| `skills/<id>/SKILL.md` in the `.claude` folder | Claude Code | A full copy, found by its description |
 | `.cursor/rules/<id>.mdc` | Cursor | A pointer with `globs:` |
 | `.github/instructions/<id>.instructions.md` | GitHub Copilot | A pointer with `applyTo:` |
 

@@ -494,7 +494,7 @@ may start two copies of each reviewer (`I: agents/synthesizer.md`).
 ## 9. This repository's wrapper: `marshal factory challenge`
 
 Sources: `R: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`, `core/challenge.py`,
-`adapters/challenge_harness.py`; `R: .claude/skills/pyforge-marshal/SKILL.md`, *Before `marshal factory challenge`*;
+`adapters/challenge_harness.py`; `R:` the `pyforge-marshal` skill's `SKILL.md`, *Before `marshal factory challenge`*;
 the capabilities are MARSHL-CAP-298 to MARSHL-CAP-303. Where the glossary and the code differ, the code is given here.
 
 ### 9.1 What it is, compared with the plugin's protocol
