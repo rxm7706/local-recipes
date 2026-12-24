@@ -41,7 +41,7 @@ A dispatch of a v7.3.0 build is read as it ended: blocked when it stopped blocke
 
 - Non-goal: a live dispatch; un-parking the loop homes (MARSHL-CAP-309); the bmad-loop policy template, which waits with the park.
 - A plan an earlier build wrote keeps its reading: the old keys and headings are still read where a file carries them.
-- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name `bmad-build-auto`; the product owner rewords or drops each, with the decision on the initiative's memlog first, before Story 142.3 is done.
+- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 named `bmad-build-auto` until 2026-12-24; the initiative's memlog holds the decisions of that date that reworded each.
 
 ## References
 

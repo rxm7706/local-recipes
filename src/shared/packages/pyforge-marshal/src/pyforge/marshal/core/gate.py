@@ -841,9 +841,9 @@ def check_proof_table(has_section: bool, rows: tuple[tuple[str, str, str], ...] 
     ``MRS-GATE-023`` (WARN) once for each row that is. A command the policy does not run is no finding: the table is a
     record of what the build ran, not a promise the policy must keep.
 
-    Two tables that prove nothing are not refused: one with ``NOT VERIFIED`` in every row, and one whose command cells
-    hold ``n/a``, ``none``, ``TBD``, ``not run``, ``skipped``, ``...``, ``<br>``, ``&mdash;``, ``&nbsp;``,
-    ``<!-- todo -->`` or ``\\|``, each of which counts as a command."""
+    A table that proves nothing can still pass: one with ``NOT VERIFIED`` in every row, or one whose command cells hold
+    text that names no command, such as ``n/a``, ``none``, ``TBD``, ``not run``, ``skipped``, ``...``, ``<br>``,
+    ``&mdash;``, ``&nbsp;``, ``<!-- todo -->`` or ``\\|``: any such text counts as a command."""
     section = "`## Verification & AC Proof`"
     missing: list[str] = []
     if not has_section:
@@ -881,8 +881,8 @@ def bind_story_file(
 
     ``declared_commands`` and ``proof`` are what ``core.spec_binding.read_story_file`` read. The commands are held by
     ``check_spec_binding`` and the proof by ``check_proof_table``; a plan with both is held by both. A file with no
-    proof and no declared commands binds to nothing, which ``check_spec_binding`` refuses. The record names each
-    section that was read and what it holds."""
+    proof and no ``## Verification`` heading is refused; one with that heading and no command is not. The record names
+    each section that was read and what it holds."""
     findings: tuple[Finding, ...] = ()
     sections: list[str] = []
     has_section, rows = proof if proof is not None else (False, None)

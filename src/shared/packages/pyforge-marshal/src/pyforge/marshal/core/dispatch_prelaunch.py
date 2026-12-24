@@ -9,8 +9,8 @@ reuses ``spec_binding_findings`` to refuse the same story inside
 ``dispatch_once`` before it provisions anything.
 
 The predicates never decide anything the launch path does not already decide:
-``spec_binding_findings`` is ``gate.check_spec_binding`` over
-``spec_binding.parse_success_signal`` (the pair the post-session gate runs),
+``spec_binding_findings`` holds the commands ``spec_binding.read_story_file`` reads
+to the policy (the post-session gate also holds a proof to its table),
 ``unmet_deps`` reads the same ``**Deps:**`` graph ``spec_deps`` builds for the
 parallel wave. Only the prose-park detector and the inert-override check are
 new -- and both only REPORT: the declared skip (``skip_policies``) stays the one

@@ -58,9 +58,11 @@ of truth.
 
 ## The two gates this matters for
 
-- **`MRS-GATE-010`**: the story's spec has no `## Verification` →
-  `**Commands:**` section, so there is nothing to bind against. A story
-  spec carries one before it reaches `marshal factory dispatch`. After a
+- **`MRS-GATE-010`**: there is nothing to bind against: the story's spec
+  or plan has no `## Verification` heading and no
+  `## Verification & AC Proof` section. A story spec carries a
+  `## Verification` → `**Commands:**` list before it reaches
+  `marshal factory dispatch`. After a
   build the code also refuses a `-result.md`, or a plan with a
   `## Verification & AC Proof` section, whose proof table is missing, has
   no row, or has a row that names no command and is not marked
@@ -94,8 +96,9 @@ it.
 The `expected:` text is yours to write; only the backtick-quoted command is
 compared.
 
-A story spec of `type: feature` also carries a `flag:` block or a
-`flag-exempt:` value in its frontmatter; its one shape is
+A story spec of `type: feature`, and a v7 Story of `type: story` minted
+from 2026-12-24, also carries a `flag:` block or a `flag-exempt:` value in
+its frontmatter; its one shape is
 [the story-spec flag block](story-spec-flag-block.md).
 
 ## When a station's `verify_commands` changes
