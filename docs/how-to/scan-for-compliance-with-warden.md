@@ -114,12 +114,12 @@ These flags decide which findings compose which status. Each also has a key in a
 
 ### 7. Add TEA's review of the changed tests
 
-The optional scanner `tea-test-review` adds a review of the test files changed since `refs/remotes/origin/main` to the report, as an advisory: a poor score does not change the status or the exit code. It is off by default.
+The optional scanner `tea-test-review` adds a review of the test files changed since `refs/remotes/origin/main` to the report, as an advisory: warden starts the review after it has composed the verdict, so neither a poor score nor what the review writes to the project changes that scan's status or exit code. The next scan reads the project as the review left it. The scanner is off by default.
 
 The review is the skill `bmad-tea-test-review`, and running a skill means starting a coding agent session. Warden does not start one by itself. It runs a command that you name, the runner. It ships no runner and does not look for one.
 
 :::caution
-The runner starts an agent session, with your credentials, inside the scanned project. Name one only for a project whose files you would let that agent read as instructions. Set the two variables for the one command, as below, not in your shell profile or a tracked file: while both are set, a scan of any project that holds the `[modules.tea]` table below starts the runner.
+The skill tells the agent session to run scripts under the scanned project's `_bmad/scripts/`, so enabling this scanner on a project means that project's code runs in the agent session, with whatever that session can reach. Enable it only for a project and a branch whose authors you trust, never for a pull request from outside. Warden does not confine the session, and gives it the environment of the scan, credentials included. Set the two variables for the one command, as below, not in your shell profile or a tracked file: while both are set, a scan of any project that holds the `[modules.tea]` table below starts the runner.
 :::
 
 ```bash
@@ -128,7 +128,7 @@ WARDEN_TEA_REVIEW_RUNNER="/absolute/path/to/your-runner" \
 pixi run -e pyforge-warden pyforge warden scan <path> --format json
 ```
 
-`WARDEN_TEA_REVIEW_RUNNER` holds a command line. Quote a word that contains a space, as in a shell; no shell runs it, so variables and pipes in it do nothing. The first word must be an absolute path. Warden does not read a runner from a configuration key or a file.
+`WARDEN_TEA_REVIEW_RUNNER` holds a command line. Quote a word that contains a space, as in a shell; no shell runs it, so variables and pipes in it do nothing. The first word must be an absolute path. A script you name after it needs one too, because the runner does not start in the project. Warden does not read a runner from a configuration key or a file.
 
 The scanned project must also hold a `[modules.tea]` table in `_bmad/custom/config.toml`. Without it the scan refuses the scanner with a `config-validation` error and exits `2`.
 
@@ -136,11 +136,11 @@ What your runner has to do:
 
 | Part | Contract |
 | --- | --- |
-| Arguments | Your own words come first. Warden then adds `--skill bmad-tea-test-review --base refs/remotes/origin/main --json <file>`. |
-| Work | Run that skill, without prompting, on the test files changed in `<base>...HEAD`, then turn its Markdown report into the JSON below. The skill's `customize.toml` describes the settings for an unattended run: `headless`, `review_files` (the files to review) and `output_file_override` (where the report goes). |
-| Working folder | The root of the scanned project. Leave the project as you found it. |
-| Environment | The environment of the scan, plus `NO_COLOR=1`. Standard input is empty. Standard output and standard error are discarded. |
-| Output, after a review | One JSON object in `<file>`, UTF-8: `qualityScore` (a number), `recommendation` (a string) and `violations` (an object that counts the findings by severity). At least one of the first two must be there. |
+| Arguments | Your own words come first. Warden then adds `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`. `<dir>` is the absolute path of the scanned project's root. |
+| Work | Run that skill in that project, without prompting, on the test files changed in `<base>...HEAD`, then turn its Markdown report into the JSON below. The skill's `customize.toml` describes the settings for an unattended run: `headless`, `review_files` (the files to review) and `output_file_override` (where the report goes). |
+| Working folder | An empty folder that warden makes for the run and deletes after it, not the project: a command that looks a file up in its working folder does not find the project's. Your runner enters the project itself; leave it as you found it. |
+| Environment | The environment of the scan, credentials included, plus `NO_COLOR=1` and without the two variables above, so that a scan started inside the session does not start the runner again. Standard input is empty. Standard output and standard error are discarded. |
+| Output, after a review | One JSON object in `<file>`, UTF-8, at most 1,048,576 bytes: `qualityScore` (a number from 0 to 100), `recommendation` (a string) and `violations` (an object that counts the findings by severity). At least one of the first two must be there. |
 | Output, with nothing to review | `{"skipped": true, "reason": "<why>"}` in `<file>`. |
 | Exit code | `0` or `1` when the review was made; `1` says it judged the tests poor. Another code says there is no review, whatever the file holds. |
 | Time | 1800 seconds. Warden then kills the process it started, but not a session that process started, so give the session a shorter limit of its own. |
@@ -163,7 +163,7 @@ When there is no review, the list holds a record with `"skipped": true` and the 
 no runner is named: set WARDEN_TEA_REVIEW_RUNNER to a command that runs the skill bmad-tea-test-review
 ```
 
-A runner that does not exist, exits with another code, runs out of time or writes something else is reported the same way. `--self-check` says whether the `[modules.tea]` table and a runner are there, and does not start the runner.
+A runner that does not exist, exits with another code, runs out of time or writes something else is reported the same way. Warden takes escape sequences and control characters out of the text the runner returns, cuts a string after 300 characters, and shows a count that is not a whole number from 0 to 1,000,000 as `unknown`. `--self-check` says whether the `[modules.tea]` table and a runner are there, and does not start the runner.
 
 ## How to tell it worked
 
