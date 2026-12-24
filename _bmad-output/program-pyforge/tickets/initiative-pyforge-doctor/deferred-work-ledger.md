@@ -5117,7 +5117,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred a8d6795207a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed by steward Story 179.1, the option "Tool plus check" the operator chose: `scripts/bmad_v7_fold.py --ship <id>` moves a marker from ready to shipped (`ship_markers`, scripts/bmad_v7_fold.py:1327), `--repair` leaves a marker that opens with a dated status (scripts/bmad_v7_fold.py:1736), and `steward cutover plan --check` reports a ready marker whose covering Stories all read done (src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:576). The step is written at AGENTS.md:8 and in section 4 of the chain standard (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:222)
 
 ### DW-doctor-89-3-6: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
 
