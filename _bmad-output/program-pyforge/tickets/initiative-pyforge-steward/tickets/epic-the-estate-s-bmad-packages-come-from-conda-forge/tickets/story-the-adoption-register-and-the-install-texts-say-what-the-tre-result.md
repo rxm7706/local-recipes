@@ -147,7 +147,7 @@ stands above this section is the first round. `$R` is `$S/r2` and `CO` is
 
 | Finding | Change (file:line) | Test or command | Red | Green |
 |---|---|---|---|---|
-| F1 | `CO/install-matrix.md:25`, `:37`, `:39`, `:42`; `CO/install-class-playbook.md:22`, `:25`; `CO/adoption-register.md:19`, `:24`; `docs/how-to/manticore-studio.md:48`; `docs/governance/machine-readiness.yaml:356` | `$T/unit/test_provision_install_class_playbook.py:234`, `:241`, `:260`, `:269` | on the three pages and the `machine-readiness.yaml` of `749e5296`: `15 failed, 12 passed`, exit 1 | `28 passed`, exit 0 |
+| F1 | `CO/install-matrix.md:25`, `:37`, `:39`, `:42`; `CO/install-class-playbook.md:22`, `:25`; `CO/adoption-register.md:19`, `:24`; `docs/how-to/manticore-studio.md:48`; `docs/governance/machine-readiness.yaml:356` | `$T/unit/test_provision_install_class_playbook.py:234`, `:241`, `:260`, `:269` | on the three pages and the `machine-readiness.yaml` of `749e5296`: `15 failed, 13 passed`, exit 1 | `28 passed`, exit 0 |
 | F2 | `CO/adoption-register.md:19`, `:23`; `CO/install-class-playbook.md:11`, `:22`, `:44`, `:67`; `CO/install-matrix.md:21`; `docs/reference/bmad-estate-llms-full.md:297` | `$T/unit/test_provision_install_class_playbook.py:178` | the same run | the same run |
 | F3 | `CO/install-matrix.md:57`, `:58`; `CO/install-class-playbook.md:30`, `:80`; `$P/src/pyforge/steward/fresh_clone.py:38` | `$T/unit/test_fresh_clone_class_path.py:64` | on the three pages of `749e5296`: `1 failed, 29 passed`, exit 1 | `30 passed`, exit 0 |
 | F4 | `CO/install-matrix.md:41`; `CO/install-class-playbook.md:26` | `$T/unit/test_provision_install_class_playbook.py:280` | the run of F1 | the run of F1 |
@@ -293,3 +293,5 @@ Each in its station's environment, each exit 0: herald's `meta/test_release_comm
 - Manticore's README at v4.0.0.
 - `test_upgrade_native_path_spot_checks.py` passes on the `upgrade.py` of `749e5296` too (`10 passed`, exit 0): the change
   there is the text of a citation and a fixture's line.
+
+2026-12-24, the second review, at `44723dc0`: `FAIL (wording)`, code and tests found sound: one sentence of medium severity (register row 9 said that the studio's own lock names the commit; the studio on the operator's machine records the branch) and six of low severity. The lead corrected the seven sentences and regenerated the estate page. Its three minor code notes are not acted on here: the installer guard of `test_provision_install_class_playbook.py` does not read an installer command with no module list, the `v7.3.0` of `docs/how-to/manticore-studio.md` is held by no test, and `cli.py` imports `suite` on each call.

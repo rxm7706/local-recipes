@@ -24,7 +24,7 @@ Use the lock's `bmad-method` installer and the Skills CLI it carries to set up H
 Skip it on a machine that never renders video. One other thing reads it: steward's live suite checks the adoption register's `wired` row against this install on any machine where `CI` is unset ([How to run and read the pre-push preflight](run-and-read-pr-preflight.md)). Otherwise nothing from it is provisioned into this repository's `.agents/skills/`, `_bmad/` or `_bmad-output/`.
 
 :::caution[An upgrade can cost the studio its work]
-Manticore's own README treats the upgrade to 3.0 as a reinstall: it tells the reader to back up the studio's `_bmad/` and `_bmad-output/` folders and then to remove both. The first holds the studio's settings and the second its output. Copy both out of the studio before you move it to another manticore, and compare them after the install. This was read on 2026-09-06, and again on 2026-12-24 in the README of 3.1.0.dev0 (commit `c9bcf759`).
+Manticore's own README treats the upgrade to 3.0 as a reinstall: it tells the reader to back up anything custom they want to keep, then to remove the studio's `_bmad/` and `_bmad-output/` folders and reinstall. The first holds the studio's settings and the second its output, so copy both out of the studio before you move it to another manticore, and compare them after the install. This was read on 2026-09-06, and again on 2026-12-24 in the README of 3.1.0.dev0 (commit `c9bcf759`).
 :::
 
 :::note[Prerequisites]
