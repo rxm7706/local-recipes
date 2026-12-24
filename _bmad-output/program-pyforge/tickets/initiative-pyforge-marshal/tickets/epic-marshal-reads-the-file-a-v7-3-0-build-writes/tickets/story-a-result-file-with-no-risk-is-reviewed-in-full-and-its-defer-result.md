@@ -1,7 +1,7 @@
 ---
 title: "a result file with no `risk` is reviewed in full, and its deferrals reach the ledger"
 ticket: 2
-status: in-review
+status: done
 ---
 
 # 142.2 result
