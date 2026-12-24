@@ -1,7 +1,7 @@
 ---
 title: "no reader keeps a hand-typed copy of a value the Charter fixes"
 ticket: 1
-status: in-review
+status: in-progress
 baseline_revision: "54b200ad"
 deferred:
   - summary: "Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal."
@@ -32,6 +32,24 @@ deferred:
       image itself was not built or run.
     location: src/platform/compose/mcp-host/Containerfile:21
     severity: medium
+  - summary: "`scripts/worktree_sweep.py` reads DELETE for a closed-PR branch that names no station when the first station by name holding its Story key reads done and another holder does not."
+    evidence: >-
+      2026-12-24. When `station_of` finds no station in a branch name, `ledger_status_for_branch`
+      (`scripts/worktree_sweep.py:922`) returns the status of the first station in `STATIONS` order that holds the key
+      (`scripts/worktree_sweep.py:929-931`), and `verdict_for_remote_branch` reads DELETE for a closed pull request when
+      that status is done (`scripts/worktree_sweep.py:1063-1066`). A scratch script over this tree's tickets found 17 of
+      1152 keys where the first holder is done and another holder is not: 22-3, 22-4, 29-2, 33-2, 39-2, 40-1, 44-1,
+      44-2, 44-4, 44-5, 44-6, 44-8, 44-9, 44-10, 44-11, 49-1 and 87-2. The holders that are not done read blocked,
+      backlog, in-review and, for 87-2, dropped. For each of the 17, a made branch `<key>-planted` with a closed pull
+      request and the ancestor test stubbed to false read DELETE; the script of `54b200ad`, loaded the same way, gave
+      the same 17 keys and the same verdict. Under `--remote --execute` a DELETE row's branch is deleted on origin after
+      `write_and_push_archive_twin` returns no error (`scripts/worktree_sweep.py:1377-1386`), so a wrong DELETE removes
+      the branch; the function's docstring says a tag or `origin/main` then holds the tip (read, not run). None of the
+      32 local and remote-tracking branch names in this clone names no station and carries one of the 17 keys; branches
+      that exist only on GitHub were not listed. A fix would have to decide what a branch that names no station reads
+      when the stations that hold its key disagree, and whether a dropped Story counts as not done.
+    location: scripts/worktree_sweep.py:929
+    severity: high
 ---
 
 # 89.1 result
