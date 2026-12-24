@@ -329,7 +329,7 @@ def test_factory_status_exposes_a_semantic_table(dashboard):
     """Agent-legibility: the factory page exposes its data through an AgGrid (semantic
     HTML table) with a stable column schema."""
     factory_page = next(p for p in dashboard.pages if p.id == "factory-status")
-    assert any(isinstance(c, vm.AgGrid) for c in factory_page.components)
+    assert any(isinstance(c, vm.Table) for c in factory_page.components)
     frame = fs.build_factory_status_frame(build_stamp=STAMP)
     assert list(frame.columns) == fs.FRAME_COLUMNS
 
@@ -340,7 +340,7 @@ def test_factory_status_grid_pins_text_celldatatype(dashboard):
     every later status string. Offline regression lock for the fix (mirrors the
     Playwright-only e2e coverage at a fast, deterministic layer)."""
     factory_page = next(p for p in dashboard.pages if p.id == "factory-status")
-    grid = next(c for c in factory_page.components if isinstance(c, vm.AgGrid))
+    grid = next(c for c in factory_page.components if isinstance(c, vm.Table))
     assert grid.figure["defaultColDef"]["cellDataType"] == "text"
 
 

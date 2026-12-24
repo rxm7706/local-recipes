@@ -291,6 +291,6 @@ def test_identity_workbook_page_is_bsl_driven(tmp_path, write_parquet):
 
 def test_identity_workbook_page_has_grid(dashboard):
     page = next(p for p in dashboard.pages if p.id == "identity-workbook")
-    grids = [c for c in page.components if isinstance(c, vm.AgGrid)]
+    grids = [c for c in page.components if isinstance(c, vm.Table)]
     assert len(grids) == 1
     assert grids[0].id == "identity-workbook--grid"
