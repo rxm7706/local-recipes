@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -2037,6 +2038,23 @@ def test_ship_refuses_a_ticket_file_that_is_not_utf_8(folded, name: str) -> None
     held = tree(root)
     proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
     assert proc.returncode == 1 and proc.stderr.startswith("refused: ") and "utf-8" in proc.stderr, proc.stderr
+    assert tree(root) == held
+
+
+def test_ship_refuses_a_ticket_file_it_may_not_open(folded) -> None:
+    _before, root = folded
+    set_marker(root, "STEWRD-CAP-1", "(ready 2026-09-01)")
+    held = tree(root)
+    path = root / WARDEN_TICKET
+    path.chmod(0)
+    try:
+        if os.access(path, os.R_OK):
+            pytest.skip("this user reads a file of mode 0")
+        proc = run(FOLD, root, "--ship", "STEWRD-CAP-1")
+    finally:
+        path.chmod(0o644)
+    assert proc.returncode == 1 and proc.stderr.startswith("refused: "), proc.stderr
+    assert "Permission denied" in proc.stderr and "initiative-pyforge-warden.md" in proc.stderr
     assert tree(root) == held
 
 
