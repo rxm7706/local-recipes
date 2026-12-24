@@ -1,7 +1,7 @@
 ---
 title: "the observability hook takes the call kedro-dagster's after-op makes"
 ticket: 3
-status: in-progress
+status: done
 interactive: true
 review: none
 deferred:
