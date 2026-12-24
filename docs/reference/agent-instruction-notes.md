@@ -239,6 +239,8 @@ Scribe Story 44.6 took off `docs/reference/agents-md-on-trigger.md` and its inde
 
 - `bmad-method install --action update -y` is not idempotent here: pass `--directory <repo>` (else a closed stdin exits 0 having written nothing) and `--modules core,bmm,skf` (else the cached custom module skf is deleted); re-apply local skill edits from the cached package diff (failure-modes.md traps 12-16).
 
+[2026-12-24, BMAD v7.3.0: this describes the 6.x installer. The estate no longer runs `bmad-method install` on this tree: `pyforge steward provision --module <row>` lays a row's missing skills, and `pyforge steward upgrade bmad-core --target <ref> --apply` moves BMAD's rows. `install-class-playbook.md` of steward's initiative gives the forms for another project.]
+
 #### Running and verifying: the planning detectors and the ledger write
 
 - Planning edits keep `chain-completeness-check`, `dream-chain-check`, `dreams-hygiene-check`, `deferred-work-check`, `ledger-regression-check` and `story-status-check` green; epic stories and their ledger keys land in the same commit — **and so do epic headings and their `epic-<n>` keys.** Since 2026-09-14 `chain-completeness` INV-B compares `## Epic <n>` headings against `epic-<n>` ledger keys in *both* directions, so a heading with no key, or a key with no heading, is now a FAIL rather than an invisible gap. Two live orphans existed for weeks under the old check (steward Epic 18 was an `###`, marshal Epic 29 had no heading at all).
