@@ -330,10 +330,10 @@ items:
       - clears when langchainhub lifts the cap, or when the langflow recipe drops the dependency
     target:
       tracker: github
-      repo: conda-forge/langchainhub-feedstock
+      repo: conda-forge/langflow-feedstock
       kind: issue
-      verified: 2026-12-21
-    fix_kind: source
+      verified: 2026-12-24
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
