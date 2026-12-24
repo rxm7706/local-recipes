@@ -64,7 +64,8 @@ ruling 2026-12-07 (ar), 'Leave the suite (Recommended)'; their skills stay insta
 164.1), and § 2 still routes them. The rows below are as they stood at the move, but for the Wired column: a Wired
 cell that begins with `was` is the value the row held at the move, kept as history, and every other Wired cell is
 what steward's live wired probe reads (a test in `tests/meta/test_adoption_register.py` holds the two to each other).
-The `bmad-ui` pixi environment still installs the two dashboards on request.
+No pixi environment installs the two dashboards: `bmad-ui`, which did on request, left the workspace with their
+packages (steward Story 173.2, 2026-12-24).
 
 | # | Member (version) | Install class | Wired (row date) | Verdict | Wielder | Provisioning path | Hazards | Status / story |
 |---|---|---|---|---|---|---|---|---|
@@ -73,5 +74,5 @@ The `bmad-ui` pixi environment still installs the two dashboards on request.
 | 8 | `bmad-utility-skills` 2.0.0 @HEAD | module | was wired | **wield** | herald, doctor, warden, scribe, marshal, steward (§ 2) | `steward provision --module utility-skills` | no upstream tags; no LICENSE file upstream (recipe vendors MIT text; conda-forge submission held) | 46.2 + station routing stories |
 | 10 | `bmad-labs-skills` 1.0.0.dev0 @HEAD | plugin-path (consent) | wired | **wield — skill-by-skill** | atlas (`mcp-builder`), herald (`slides-generator`), marshal (`multi-repo-git-ops`), steward (`release-please`) | `steward provision --plugin labs --skill <name>` (the one wrapped, pinned writer — AD-1; 46.5) | third-party (thuantan2060); `bmad-skills` on npm is unrelated (bacoco) | 46.5 |
 | 11 | `bmad-module-template` 0.1.0 @HEAD | scaffold | n/a | wield (authoring tool only) | steward / `bmad-builder` | none (never `steward provision --module` into `.claude/skills/`) | placeholder LICENSE is not a reason to copy it into the live skill tree | 52.1 |
-| 12 | `bmad-dashboard` 1.2.2.dev0 | vscode-extension | runnable | wield (opt-in dev surface) | marshal | `bmad-dashboard-install` pixi task | npm `bmad-dashboard` is an unrelated collision; never the console (`retired-console-check`) | — |
-| 13 | `mybmad-dashboard` 0.1.0.dev0 | vscode-extension (a Next.js app) | runnable | wield (sidecar: estate Postgres schema mybmad + estate OIDC) | steward (host chrome tile) | `mybmad` launcher; Prisma `?schema=mybmad` on estate `DATABASE_URL`; Keycloak `COMPONENT_OIDC_*` | consume sidecar — not `/console/`, not station nine, not Better Auth on the wielded path; launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY | 52.1 |
+| 12 | `bmad-dashboard` 1.2.2.dev0 | vscode-extension | was runnable | wield (opt-in dev surface) | marshal | `bmad-dashboard-install` pixi task | npm `bmad-dashboard` is an unrelated collision; never the console (`retired-console-check`) | — |
+| 13 | `mybmad-dashboard` 0.1.0.dev0 | vscode-extension (a Next.js app) | was runnable | wield (sidecar: estate Postgres schema mybmad + estate OIDC) | steward (host chrome tile) | `mybmad` launcher; Prisma `?schema=mybmad` on estate `DATABASE_URL`; Keycloak `COMPONENT_OIDC_*` | consume sidecar — not `/console/`, not station nine, not Better Auth on the wielded path; launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY | 52.1 |

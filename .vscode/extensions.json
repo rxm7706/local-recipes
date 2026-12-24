@@ -16,10 +16,10 @@
   // - marp-team.marp-vscode — Herald Marp decks under presentations/*/src/marp/
   //
   // Omitted on purpose:
-  // - BMAD Dashboard (official Method UI) — conda .vsix via
-  //   `pixi` feature bmad-ui → `pixi run bmad-dashboard-install`
-  //   (`code --install-extension` on the bundled vsix). Not a gallery ID.
-  // - MyBMAD — web app (`pixi run mybmad up`), not a VS Code extension.
+  // - BMAD Dashboard (official Method UI) — a .vsix for BMad Method V6 projects,
+  //   in no environment since steward Story 173.2; its recipe stays under
+  //   recipes/bmad-dashboard. Not a gallery ID.
+  // - MyBMAD — a web app (recipes/mybmad-dashboard), not a VS Code extension.
   // - copilot-bridge — sideload-only .vsix, no marketplace (NG1);
   //   docs/specs/copilot-bridge-vscode-extension.md (superseded / absorbed).
   // - @bmad Copilot adapter — not a shipped extension; upstream brief into

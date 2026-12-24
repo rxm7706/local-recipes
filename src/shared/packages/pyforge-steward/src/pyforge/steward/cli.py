@@ -1175,20 +1175,20 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     <name> [--json]` / `--env <name>` / `--runner bmad-loop --env <name>` /
     `--list [--json]` / `--verify` shape verbatim.
     """
-    # Keep "supported: ..." in sync with provision.py's `_SUPPORTED_MODULES`
-    # (that module is deliberately not imported here -- see its own comment).
-    # WDS is an explicit skip (deprecated upstream → bmad-ux); never listed.
+    # A module is its row in the module set (Story 165.3), so the help names that file and no list of names,
+    # which would age; `--list-modules` prints the rows. The 6.x names and the conda packages' installers
+    # they ran are gone (Story 173.2).
     provision_parser.add_argument(
         "--list-modules",
         action="store_true",
-        help="list every registered module with installed/available state (derived from the filesystem)",
+        help="list every module of the install record and the module set with its state (derived from the filesystem)",
     )
     provision_parser.add_argument(
         "--module",
         metavar="NAME",
         help=(
-            "BMAD module to provision (supported: bmb, cis, manticore, tea, "
-            "utility-skills; WDS is skip-decided — deprecated upstream)"
+            "BMAD module to provision, by the name of its row in docs/governance/bmad-module-set.toml: "
+            "the skills of the row that the lock does not hold are installed through the Skills CLI"
         ),
     )
     provision_parser.add_argument(
@@ -1204,8 +1204,8 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
         "--plugin",
         metavar="NAME",
         help=(
-            "plugin-path install class to provision from by name (supported: "
-            "labs — bmad-labs-skills); never a --module target. See "
+            "plugin-path install class to provision one consented skill from, by name "
+            "(supported: labs — the row of that name in the module set, bmad-labs/skills). See "
             "install-class-playbook.md"
         ),
     )

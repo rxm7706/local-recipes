@@ -724,8 +724,8 @@ class WieldedSuiteSource(CatalogSourcePlugin):
             about = _read_recipe_about(ctx.repo_root, pkg.name)
             repository = f"https://github.com/{pkg.github_repo}" if pkg.github_repo else None
             code = pkg.module_code or (pkg.wire_bmad_config_keys[0] if pkg.wire_bmad_config_keys else None)
-            # Story 165.3's review (D10): on a v7 tree a module is its row in the module set, so the hint is the
-            # command that installs that row, or none; `pixi add` is no route there either.
+            # Story 165.3's review (D10): a module is its row in the module set, so the hint is the command that
+            # installs that row, or none; `pixi add` is no route on a tree with a module set either.
             if code:
                 hint = module_provision_hint(code, cwd=ctx.repo_root)
             else:

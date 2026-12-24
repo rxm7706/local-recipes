@@ -62,7 +62,7 @@ same change.
 | STEWRD-CAP-18..STEWRD-CAP-20 | `provision.py`, `cli.py` | package | `unit/test_provision_module.py`, `unit/test_provision_list_modules.py` | |
 | STEWRD-CAP-21 | `suite.py`, `cli.py` | package | `unit/test_suite_pipeline_truth.py`, `unit/test_suite_fetchers_fail_open.py` | |
 | STEWRD-CAP-22 | `suite_advance.py`, `suite.py`, `cli.py` | package | `unit/test_suite_advance.py` | `anaconda upload` stays the operator's step by design. |
-| STEWRD-CAP-23 | `provision.py` | live-tree | `unit/test_provision_module_installers.py` | |
+| STEWRD-CAP-23 | `provision.py` | package, live-tree | `unit/test_provision_module.py`, `unit/test_locked_utility_skills.py` | A module is its row in the module set (Story 165.3): `tea` and `utility-skills`, the 6.x name of the `utility` row, install by their rows. `bmb`, `cis` and `manticore` have no row and are refused, and the conda packages' installers that laid all five are retired (Story 173.2). |
 | STEWRD-CAP-24 | `upgrade.py` | package | `unit/test_upgrade_native_path_spot_checks.py` | The matrix itself is the companion `install-matrix.md`. |
 | STEWRD-CAP-25 | — | other-station | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py` | Doctor's suite-drift surfaces. |
 | STEWRD-CAP-26 | — | script, other-station | `recipes/bmad-suite/recipe.yaml`, `tests/packaging/test_bmad_suite_full_feature.py`, `.agents/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py` | Detailed by STEWRD-CAP-40..STEWRD-CAP-43. |
@@ -70,7 +70,7 @@ same change.
 | STEWRD-CAP-28 | `suite.py` | live-tree | `unit/test_suite_wired_class_predicates.py` | |
 | STEWRD-CAP-29 | `fresh_clone.py`, `provision.py`, `cli.py` | live-tree | `unit/test_fresh_clone_class_path.py` | |
 | STEWRD-CAP-30 | `suite.py`, `provision.py` | live-tree | `meta/test_adoption_register.py` | |
-| STEWRD-CAP-31 | `provision.py` | live-tree | `unit/test_provision_module_installers.py` | |
+| STEWRD-CAP-31 | `provision.py` | live-tree | `unit/test_skill_writers_keep_one_tree.py` | |
 | STEWRD-CAP-32 | — | live-tree | `meta/test_adoption_register.py` | The routing lives in the persona skills and `adoption-register.md`. |
 | STEWRD-CAP-33 | — | other-station | `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py` | The Warden advisory finding and Marshal's review lens. |
 | STEWRD-CAP-34 | `suite.py` | live-tree, attended | `unit/test_suite_wired_class_predicates.py` | The studio-root predicate is tested; rendering one station video is the operator's run. |
@@ -82,7 +82,7 @@ same change.
 | STEWRD-CAP-40 | `suite.py` | package, other-station | `unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py` | The manifest is `recipes/bmad-suite/suite-members.yaml`. |
 | STEWRD-CAP-41 | — | script | `recipes/bmad-suite/recipe.yaml` | |
 | STEWRD-CAP-42 | — | other-station | `.agents/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py`, `.agents/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_batch.py` | The generator is a conda-forge-expert script. |
-| STEWRD-CAP-43 | — | script | `tests/packaging/test_bmad_suite_full_feature.py` | |
+| STEWRD-CAP-43 | — | script | `tests/packaging/test_bmad_suite_full_feature.py` | Story 173.2 removed the feature and the environment `bmad-suite-full` on the operator's ruling of 2026-12-24; the test holds that they stay gone. |
 | STEWRD-CAP-44..STEWRD-CAP-45 | `measures.py`, `cli.py` | package | `unit/test_measures.py` | |
 | STEWRD-CAP-46 | — | other-station | `src/shared/packages/pyforge-core/tests/unit/test_league_measure.py`, `src/shared/packages/pyforge-core/tests/unit/test_league_measure_reads_the_tracked_catalog.py` | The validator lives in pyforge-core. |
 | STEWRD-CAP-47 | — | none | — | A declared slot: v1 implements no board. |
@@ -222,7 +222,7 @@ same change.
 | STEWRD-CAP-211 | `provision.py` | package, live-tree | `meta/test_deprecated_build_skills_gone.py`, `unit/test_provision_list_modules.py` | Story 170.5 (Epic 170; the steward Dream entry of 2026-12-23, "The deprecated build skills leave the estate"): the `method` row of the module set, `skills-lock.json`, the three skill folders, `.cursor/rules/` and `_bmad/custom/` hold neither `bmad-build` nor `bmad-build-auto`, and the live-tree test names what is left. `provision.py` reads the module set as the estate's choice of a module's skills (`read_install_record`), so `--list-modules` reads `method installed`; `upgrade.py` installs the skills a row lists and no others, so it does not bring the two back. |
 | STEWRD-CAP-212 | — | script | `tests/scripts/test_commit_msg_hook.py` | Story 171.1 (Epic 171; the steward Dream entry of 2026-12-23, "A commit under a fixture identity is refused"): `scripts/commit_msg_hook.py` reads the author and the committer git will write and refuses the commit when either email has no domain or sits in a reserved or single-label one, listing each configuration key that sets an email, with the scope and file git reports. Run by the `pyforge-doctor-scripts-test` task; its git tests commit in a scratch repository whose hook is the script, and one test scans the lines where a tracked test names a git identity key for an address the hook would pass. |
 | STEWRD-CAP-213 | `provision.py`, `upgrade.py` | package, live-tree, script | `unit/test_provision_module.py`, `unit/test_upgrade_apply.py`, `tests/scripts/test_skill_lock_check.py` | Story 172.2 (Epic 172; the steward Dream entry of 2026-12-23, "conda-forge's build 1 of bmad-method 7.3.0, and the operator rules how the estate installs"): the module set's `install_ids` (`claude-code`, `devin`, `universal`) are what the BMAD apply's add, remove and restore steps and module provisioning pass to the Skills CLI after `-a`, and no other id (two of the seven names of `harnesses`, `claude-code` and `devin`, are install ids too); the add form, the restore form and module provisioning refuse a module set with no usable install id, and the update form names no agent. `scripts/skill_lock_check.py` holds the three ids as a closed list, and its test reads the locked installer's own table for the folder each id lays. |
-| STEWRD-CAP-214 | — | none | — | Story 173.2 (Epic 173; the steward Dream entry of 2026-12-24, "The estate's bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0 move") is minted and not built: no steward module or test realizes it yet, and the Story's builder names them here. |
+| STEWRD-CAP-214 | `provision.py` | package, live-tree, script | `meta/test_bmad_packages_come_from_conda_forge.py`, `unit/test_provision_module.py`, `tests/packaging/test_bmad_suite_full_feature.py` | Story 173.2 (Epic 173; the steward Dream entry of 2026-12-24, "The estate's bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0 move"): `pixi.lock` holds no `bmad-*` or `mybmad-*` record from another channel than conda-forge, no pixi task runs a command that left, and the lens `tea-test-review` in `_bmad/custom/bmad-review.toml` runs the skill `bmad-tea-test-review`; the live-tree test reads all three. `provision.py` keeps one way to install a module, its row in the module set; the backends that ran the departed packages' installers are gone. |
 
 ## Capabilities of other Specs this package realizes
 
@@ -247,4 +247,3 @@ no capability claims is listed here, one row each, with the reason:
 
 | Test module | Reason |
 |---|---|
-| `unit/test_deferral_flatten.py` | Deferral burn-down checks (flatten collisions, the CIS skill tuple, a sync field-type refusal) that no one capability claims. |

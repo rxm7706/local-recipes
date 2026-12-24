@@ -1395,7 +1395,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred 66b476615235 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: the conda-install backend whose failure left copied skill folders behind is gone with the installers it ran (steward Story 173.2): no code of steward copies a skill folder when it provisions, and `--module` runs the module set's row alone (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:323)
   verified: 2026-10-01 — STANDS — Narrower than recorded: only the conda-install backend is still affected. src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1103-1139 _provision_conda_install runs the installer (which copies skills into .claude/skills) at :1105, then can raise at :1117-1121 (skills missing), :1127-1134 (module.yaml missing or malformed) or :1139 (_record_module_manifest) with no cleanup. A retry then finds already_installed False (:1099) and _check_skill_name_collisions (:689-720) refuses on the module's own leftover dirs. The setup-skill backend was fixed by Story 46.4: :974-986 defer _copy_setup_skill_dirs until after both subprocesses succeed, and name this self-lock. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -8711,7 +8712,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-06 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   verified: 2026-12-06 — narrowed to the operator's half — marshal Story 1.13 checked bmad-loop 0.13.2 against marshal (marshal's package and live-tree halves exit 0 in an environment carrying 0.13.2) and widened `src/shared/packages/pyforge-marshal/pyproject.toml`'s cap to `bmad-loop>=0.11.0,<0.14`; a `pixi lock` with the `pyforge-marshal` floor raised to `>=0.13.2` solved the whole `estate` solve-group (exit 0). Open: the operator uploads bmad-suite 2026.12.6 to SelfExplainML, and the `bmad-suite-full` floor then moves through the lock. A floor move to 0.13.2 drops `textual` and `pyte` from every `estate` environment (`DW-steward-100-15-3`).
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: no environment names `bmad-suite` any more, so no solve-group has to take it. Steward Story 173.2 removed the environment `bmad-suite-full` and its feature on the operator's ruling of 2026-12-24 (tests/packaging/test_bmad_suite_full_feature.py:37)
 
 ### DW-steward-100-15-3: conda-forge's `bmad-loop` 0.13.2 dropped `textual`, `tomlkit`, `pyte`, `rich` and `httpx` from its run requirements while upstream's pyproject at v0.13.2 still declares the `tui` and `opencode` extras; the in-repo recipe keeps them.
 
@@ -9046,7 +9048,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 35de22b1daf5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: the two versions this row compares are no longer both here. TEA's conda package left the lock (steward Story 173.2, operator ruling of 2026-12-24; src/shared/packages/pyforge-steward/tests/meta/test_bmad_packages_come_from_conda_forge.py:120 holds it out), and marshal's TEA review lens follows the locked skill `bmad-tea-test-review` instead of the command (_bmad/custom/bmad-review.toml:57). One caller of the command remains: warden's optional scanner looks `tea-test-review` up on `PATH` and finds none (src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:225), and DW-steward-173-2-1 carries that. An earlier close of the same day named no remaining caller
   verified: 2026-12-18 — still-open — the Guild still installs TEA 1.27.2 (pixi.lock:33, `bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda`, from the floor at pixi.toml:1008, read 2026-12-18) while the lock lays TEA's skills at v4.10.3; it closes on the operator's upload of TEA 4.10.3 to a workspace channel and a floor move in `pixi.toml`, a shared file
 
 ### DW-steward-164-6-6: `steward suite advance` can still advance a member that left the suite's active set, by name: it builds its report over all 13 roster rows.
@@ -10419,7 +10422,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 6ed742b9b5bd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — retired: steward Story 173.2 is the Story that retires the path. `git grep -n -E '_SUPPORTED_MODULES|CondaInstallBackend|bmad-[a-z-]+-install|merge-config|provisioned_by' -- src/shared/packages/pyforge-steward/src` finds no match in provision.py: the install-class backends, provisioning's calls of the conda `*-install` installers and of `merge-config.py`, and the code that wrote and read the 6.x roster have left it. The same command finds one installer call outside provisioning: the upgrade duty's native-path check still names `bmad-tea-install` (src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2369) and runs it with `--help` (src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:2562), and steward Story 173.3's entry names that check among what moves (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-bmad-packages-come-from-conda-forge/tickets/tickets.toml:31). Its other matches are a comment (src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py:549) and a pixi task name the wired probe looks for (src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py:248). An earlier wording of this close named no call that stays. The tables the roster code wrote stay in `_bmad/custom/config.toml` (`[modules.tea]` at _bmad/custom/config.toml:35): `--module` has one route, the module set's row (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:323), a tree with no module set is refused and runs no installer (src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py:66), and the contract's `merge-config.py` row is removed
   verified: 2026-12-18 — still-open — retiring the 6.x path is a Story of its own, and the lead's decision of 2026-12-12 keeps it until one is named: `provision_module` still branches on `_is_v7_tree` and falls to `_SUPPORTED_MODULES` (src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1249, :1269 and :454, read 2026-12-18), which 54 uses in 10 steward files reach (`git grep -c _SUPPORTED_MODULES -- src/shared/packages/pyforge-steward`), with the conda `*-install` installers, `merge-config.py` and the 6.x fixtures of their tests; removing it is a requirement change (the contract's `merge-config.py` row) and more than about an hour
 
 ### DW-steward-165-3-3: The Manticore Studio how-to still installs with the 6.x installer's `--custom-source` form.
@@ -11600,4 +11604,26 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: the independent reviews of steward Story 172.2, 2026-12-23
   owner: steward
   severity: low
+  status: open
+
+### DW-steward-173-2-1: Warden's optional scanner `tea-test-review` runs a command that no environment holds, so WARDEN-CAP-23 and the Warden half of STEWRD-CAP-33 are not met; the operator ruled "Run it through the skill" on 2026-12-24, and the gap stays open until warden Story 40.1 lands.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-bmad-packages-come-from-conda-forge/tickets/story-the-bmad-packages-only-selfexplainml-holds-leave-the-lock-result.md`
+  summary: Warden's optional scanner `tea-test-review` runs a command that no environment holds, so WARDEN-CAP-23 and the Warden half of STEWRD-CAP-33 are not met; the operator ruled "Run it through the skill" on 2026-12-24, and the gap stays open until warden Story 40.1 lands.
+  evidence: 2026-12-24. Found by the review of steward Story 173.2, which took TEA's conda package, the one that carries the command, out of the lock (`pixi.lock` names no record of it). Read while answering that review: the scanner looks the command up on `PATH` (`src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:225`), and when it is absent the plugin adds no note (`src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:376`). Measured on a folder with a `[modules.tea]` table: `cmp` finds the two reports of `warden scan --format json --warn-only`, one with `WARDEN_OPTIONAL_SCANNERS=tea-test-review` and one without it, equal, exit 0 both times, so the report does not say that the scanner did not run; `warden scan --self-check` says that the binary is not on `PATH`. The scanner is off by default. The review lens of the same name follows the skill since that Story (`_bmad/custom/bmad-review.toml:57`), so the Marshal half of STEWRD-CAP-33 does not rest on the command. Severity high: enabled for a target with that table, the report carries no result and no word of the absence. On 2026-12-24 the operator ruled: "Run it through the skill". Warden Epic 40, Story 40.1, carries it (`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-tea-advisory-runs-the-skill/`). The row stays open until Story 40.1 lands; that Story's `verify` line asks for this row to be resolved by a line that cites path:line.
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py:225
+  origin: spec-deferred d25f1d30b6d5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: high
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-steward-173-2-2: No environment of the workspace holds the `mybmad` launcher since the environment `bmad-ui` left, while STEWRD-CAP-125 and STEWRD-CAP-126 speak of mybmad, and its database schema, a comment in the chart's values and its host tile remain.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-bmad-packages-come-from-conda-forge/tickets/story-the-bmad-packages-only-selfexplainml-holds-leave-the-lock-result.md`
+  summary: No environment of the workspace holds the `mybmad` launcher since the environment `bmad-ui` left, while STEWRD-CAP-125 and STEWRD-CAP-126 speak of mybmad, and its database schema, a comment in the chart's values and its host tile remain.
+  evidence: 2026-12-24. Found by the second review of steward Story 173.2, which removed the feature and environment `bmad-ui`, where the package `mybmad-dashboard` was installed; `grep -c mybmad` prints 0 for `pixi.lock`, `pixi.toml` and `environment.yaml`. The recipe stays and declares the launcher (`recipes/mybmad-dashboard/recipe.yaml:52`). The two capability lines are `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:254` (STEWRD-CAP-125, mybmad on the estate PostgreSQL and Keycloak/OIDC) and `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:255` (STEWRD-CAP-126, the host shows mybmad). What remains: the schema and its grants (`src/platform/db/changelog/changes/pyforge-mybmad-1-schema.sql:4`, `src/platform/db/changelog/changes/pyforge-mybmad-2-app-role-grants.sql:6`, included at `src/platform/db/changelog/db.changelog-master.yaml:102` and `src/platform/db/changelog/db.changelog-master.yaml:105`); a comment in the chart's values (`src/platform/deploy/charts/platform/values.yaml:456`), which with line 457 is what `git grep -i mybmad -- src/platform/deploy` lists; and the host tile (`src/shared/packages/django-pyforge/src/django_pyforge/sidecars.py:34`, `src/shared/packages/django-pyforge/src/django_pyforge/context_processors.py:31`, `src/shared/packages/django-pyforge/src/django_pyforge/templates/django_pyforge/switcher.html:8`), a link to `MYBMAD_PUBLIC_URL`, by default `http://127.0.0.1:3000` (`src/shared/packages/django-pyforge/src/django_pyforge/sidecars.py:15`). Closes when an environment holds the launcher again, or when STEWRD-CAP-125 and STEWRD-CAP-126 are reworded or retired and what remains follows.
+  location: src/shared/packages/django-pyforge/src/django_pyforge/sidecars.py:34
+  origin: spec-deferred 37767fad9a97 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
