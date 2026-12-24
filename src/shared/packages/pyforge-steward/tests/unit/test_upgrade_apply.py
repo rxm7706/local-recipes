@@ -35,6 +35,7 @@ from upgrade_testkit import (
     TARGET_REF,
     TARGET_SHA,
     TEA_SHA,
+    THREE,
     FakeTools,
     git,
     isolate_git,
@@ -102,7 +103,7 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
     argvs = fake.argvs()
     assert all(Path(args[0]).name == "node" and args[1] == "/fake/cli.mjs" for args in argvs[:3])
     assert [args[2:] for args in argvs[:3]] == [
-        ("add", f"{BMAD_METHOD}/skills/core-tools#{TARGET_REF}", "-s", "bmad-help", "-a", *SEVEN, "-y"),
+        ("add", f"{BMAD_METHOD}/skills/core-tools#{TARGET_REF}", "-s", "bmad-help", "-a", *THREE, "-y"),
         (
             "add",
             f"{BMAD_METHOD}/skills/method#{TARGET_REF}",
@@ -111,10 +112,10 @@ def test_an_add_apply_moves_the_rows_and_the_layout_check_exits_0(tmp_path: Path
             "bmad-gamma",
             "bmod-method",
             "-a",
-            *SEVEN,
+            *THREE,
             "-y",
         ),
-        ("remove", "bmad-beta", "bmad-old", "-a", *SEVEN, "-y"),
+        ("remove", "bmad-beta", "bmad-old", "-a", *THREE, "-y"),
     ]
     env = fake.calls[0][1]
     assert env is not None and env["DO_NOT_TRACK"] == "1"
@@ -318,13 +319,87 @@ def test_an_update_that_moves_a_skill_to_a_ref_no_row_names_stops_at_the_lock_ch
     assert "stopped:  at lock-check" in upgrade.format_apply(report, as_json=False)
 
 
+def test_no_skills_cli_call_of_an_add_apply_carries_a_harness_name_that_is_no_install_id(tmp_path: Path) -> None:
+    """Story 172.2 (STEWRD-REQ-81): the ids after ``-a`` are the module set's install ids and no other id, so no
+    name of a harness that is not an install id too."""
+    _repo, fake, _report = _add_apply(tmp_path)
+
+    served_only = set(SEVEN) - set(THREE)
+    calls = [args for args in fake.argvs() if "-a" in args]
+    assert calls, fake.argvs()
+    for args in calls:
+        agents = args[args.index("-a") + 1 : args.index("-y")]
+        assert agents == THREE, args
+        assert not served_only.intersection(agents), args
+
+
+#: What may stand where the module set's ``install_ids`` line stands, none of it a list of ids. The string is one
+#: with no hyphen, so that a reader that walked its letters would take each for an id.
+_NO_USABLE_INSTALL_IDS = {
+    "no key": "",
+    "an empty list": "install_ids = []\n",
+    "a string": 'install_ids = "universal"\n',
+    "a list with a number": 'install_ids = ["claude-code", 5]\n',
+    "an empty id": 'install_ids = ["claude-code", ""]\n',
+    "an id that starts with a dash": 'install_ids = ["--global", "devin", "universal"]\n',
+    "a blank id": 'install_ids = [" "]\n',
+    "a star": "install_ids = ['*']\n",
+    "a dash after a space": 'install_ids = ["claude-code", " --global"]\n',
+    "two ids in one entry": 'install_ids = ["claude-code devin"]\n',
+}
+
+
+def _replace_install_ids(repo: Path, line: str) -> None:
+    module_set = repo / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    assert "\ninstall_ids = " in text
+    module_set.write_text(
+        "".join(line if kept.startswith("install_ids = ") else kept for kept in text.splitlines(keepends=True)),
+        encoding="utf-8",
+    )
+    git(repo, "commit", "-qam", "the module set's install ids are changed")
+
+
+@pytest.mark.parametrize("form", ["add", "restore"])
+@pytest.mark.parametrize("line", _NO_USABLE_INSTALL_IDS.values(), ids=_NO_USABLE_INSTALL_IDS.keys())
+def test_an_apply_on_a_module_set_with_no_usable_install_ids_is_refused_before_anything_runs(
+    tmp_path: Path, form: str, line: str
+) -> None:
+    """Story 172.2 (STEWRD-REQ-81): the add and restore forms name the key and run nothing when ``install_ids`` is
+    missing, empty, no list, or holds an entry that is no id (``skill_tree.is_install_id``). They do not fall back to
+    the harness names, and they do not go on with the entries that are left."""
+    repo = v7_repo(tmp_path / "repo")
+    _replace_install_ids(repo, line)
+    fake = FakeTools(repo, target=target_tree(tmp_path / "target"))
+    branches = _branches(repo)
+    moved = {"target_ref": TARGET_REF, "target_tree": tmp_path / "target"} if form == "add" else {}
+
+    with pytest.raises(upgrade.UpgradeError, match="install_ids"):
+        upgrade.apply_bmad_core_upgrade(repo=repo, form=form, runner=fake, skills_cli=Path("/fake/cli.mjs"), **moved)
+
+    assert fake.calls == []
+    assert _branches(repo) == branches
+
+
+def test_the_update_form_names_no_agent_and_reads_no_install_id(tmp_path: Path) -> None:
+    """The Skills CLI's ``update`` takes no ``-a``, so the update form is as it was before Story 172.2: it names no
+    agent, and a module set with no install ids does not stop it (DW-steward-172-2-1 holds what that leaves)."""
+    repo = v7_repo(tmp_path / "repo")
+    _replace_install_ids(repo, "")
+    fake = FakeTools(repo, update_moves=("bmad-alpha",), update_ref="v7.9.9")
+
+    upgrade.apply_bmad_core_upgrade(repo=repo, form="update", runner=fake, skills_cli=Path("/fake/cli.mjs"))
+
+    assert fake.argvs()[0][2:] == ("update", "-p", "-y")
+
+
 def test_an_apply_whose_installs_change_nothing_is_a_refusal(tmp_path: Path) -> None:
     repo = v7_repo(tmp_path / "repo")
     fake = FakeTools(repo)
 
     report = upgrade.apply_bmad_core_upgrade(repo=repo, form="restore", runner=fake, skills_cli=Path("/fake/cli.mjs"))
 
-    assert fake.argvs()[0][2:] == ("install", "--frozen-lockfile", "-a", *SEVEN)
+    assert fake.argvs()[0][2:] == ("install", "--frozen-lockfile", "-a", *THREE)
     assert report.stopped_at is None and report.lock_findings == ()
     assert report.zero_diff and not report.ok
     assert json.loads(upgrade.format_apply(report, as_json=True))["trap_id"] == upgrade.TRAP_SILENT_NOOP_APPLY
@@ -530,7 +605,7 @@ def test_the_command_exits_1_and_names_the_trap_on_an_apply_that_changes_nothing
     payload = json.loads(capsys.readouterr().err)  # a not-ok duty prints to stderr
     assert (payload["ok"], payload["zero_diff"], payload["stopped_at"]) == (False, True, None)
     assert payload["trap_id"] == upgrade.TRAP_SILENT_NOOP_APPLY
-    assert payload["steps"][0]["argv"][1:] == [str(cli), "install", "--frozen-lockfile", "-a", *SEVEN]
+    assert payload["steps"][0]["argv"][1:] == [str(cli), "install", "--frozen-lockfile", "-a", *THREE]
     assert "review/cli-zero-diff" in _branches(repo)
 
 

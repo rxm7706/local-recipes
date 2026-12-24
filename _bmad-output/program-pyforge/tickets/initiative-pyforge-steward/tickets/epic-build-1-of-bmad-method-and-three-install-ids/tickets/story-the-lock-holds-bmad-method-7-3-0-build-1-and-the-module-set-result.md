@@ -1,0 +1,50 @@
+---
+title: "172.1: the lock holds bmad-method 7.3.0 build 1, and the module set names the locked records"
+ticket: 1
+status: done
+interactive: false
+review: none
+---
+
+# 172.1 result
+
+## Verification & AC Proof
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| STEWRD-REQ-80 — the lock | `pixi.lock:93`, and the record of each other environment and platform: `bmad-method-7.3.0-hb68f8a3_1` on linux-64 and osx-arm64-min, `bmad-method-7.3.0-h3ae0c29_1` on win-64 | `pixi lock --check` with the pinned pixi, 0.85.0 (`.pixi/envs/pyforge-guild/bin/pixi`) | exit 0 |
+| how the lock moved | `pixi.toml:58` and `pixi.toml:2426` read `>=7.3.0,<8`, as before | both sites set to `{ version = ">=7.3.0,<8", build-number = ">=1" }` and `pixi lock`; both sites put back and `pixi lock` again; each with pixi 0.85.0 | the first run moved the records; the second printed "Lock-file was already up-to-date"; `git diff 355704d1 819fb5ef --stat -- pixi.toml` is empty |
+| what moved | `pixi.lock:93` the first `bmad-method` record; `pixi.lock:41` the first `git` record | the lock at `355704d1` and at `819fb5ef`, each environment's records compared, and the diff of the lock read | 15 of 36 environments changed, the 15 that carry `bmad-method`. Removed: the two build-0 records, on 36 environment and platform pairs. Added: the two build-1 records on the same pairs; `git` 2.56.1 on 13 pairs of 8 environments (`bmad-suite-full`, `build`, `gcloud`, `grayskull`, `linux`, `local-recipes`, `vuln-db`, `win`), with `perl`, `pcre2`, `libxcrypt`, `libintl`, `libcurl`, `libpsl` and `libssh2` where an environment lacked them. `bmad-method` is the only package whose record was both removed and added. Two records kept their file and changed one line of their data: the `purls` of `markupsafe` and of `lxml` read `source=hash-mapping` where they read `source=compressed-mapping` |
+| STEWRD-REQ-80 — the floor is held | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py:48` `BUILD_FLOOR`; `:125` `_locked_records`; `:211` the test | the pin test file, on the lock at build 0 | `1 failed, 4 passed`: "the lock holds bmad-method below 7.3.0 build 1 (STEWRD-REQ-80): ['bmad-method-7.3.0-h1f5b060_0', 'bmad-method-7.3.0-h3ae0c29_0']" |
+| STEWRD-REQ-80 — the table names the lock's records | `docs/governance/bmad-module-set.toml:36` `carried_by`; `:37` `records`; `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py:219` the test | the pin test file after the lock moved and before the table changed; then with the table changed | `1 failed, 4 passed`: the table names the two build-0 records and the lock holds the two build-1 records; then `5 passed` |
+| no record escapes the floor, and the table's platforms are held | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py:135` `_unread_records`, a record whose build string ends in no number; `:140` `_platforms_by_record`; `:219` the table test compares each record's platforms | the pin test file; then with the table's two platform lists swapped | `5 passed`; then `1 failed, 4 passed` |
+| the table's Skills CLI is the package's | `docs/governance/bmad-module-set.toml:35` `version`; `tests/scripts/test_skill_lock_check.py:1231` reads the `package.json` of the Skills CLI inside the `bmad-method` package of the environment that runs it | the test; then with the table's `version` set to `0.0.1` | passes; fails |
+| the export | `environment.yaml:13` | `pixi project export conda-environment -e build` with pixi 0.85.0, compared with the file | equal |
+| the first tree's suites | `pixi.toml:1537` `scripts-lib-test`; `pixi.toml:935` `pyforge-doctor-scripts-test`; `pixi.toml:662` `pyforge-steward-test`; `pixi.toml:669` `pyforge-steward-live-test`; `pixi.toml:1616` `lint-types` | each task with `pixi run --frozen` in its own environment, on the tree of `819fb5ef` with the stamps staged | `scripts-lib-test` exit 0, 1754 passed, 3 skipped. `pyforge-doctor-scripts-test` exit 1, 1 failed: `tests/scripts/test_skill_tree_move.py`, whose fixture module set named no install id; with `install_ids` in that fixture, exit 0, 2636 passed, 134 skipped. `pyforge-steward-test` exit 0: 3087 passed, 3 skipped, and 33 passed. `pyforge-steward-live-test` exit 0: 2614 passed, 4 skipped, and 75 passed. `lint-types` exit 0 |
+| the first tree's detectors | `pixi.toml:1808` `detectors-ci` | `pixi run --frozen -e pyforge-guild detectors-ci`, on the same tree; then `docs-currency` alone after each of the next two commits | exit 1 on `docs-currency` alone: seven pages list `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py` or `docs/foundry/upstream-todos.yaml` under `sources:` and were dated before the change. Each was read against the change and re-dated; `detectors-ci` exit 0 on the tree that became `d8d4c8cc`. After that commit `docs-currency` exited 2 on an eighth page, `docs/how-to/air-gapped-mirror-setup.md`, which lists a re-dated page; re-dated in `3dbcb4e5`, where `docs-currency` exited 0 |
+| the tree of `35fd7537`, clean | the same tasks, and `pixi.toml:1413` `skill-lock-check`, `pixi.toml:1393` `pin-policy-check`, `pixi.toml:1385` `bmad-estate-check`, `pixi.toml:1389` `llms-full-check`, `pixi.toml:1876` `upstream-todos-check` | the whole tasks on the commit, clean tree; the five checks, `pyforge steward cutover plan --check` and `pixi lock --check` on its working tree before it was committed | exit 0 each. `scripts-lib-test`: 1754 passed, 3 skipped. `pyforge-doctor-scripts-test`: 2637 passed, 134 skipped. `pyforge-steward-test`: 3089 passed, 3 skipped, and 33 passed. `pyforge-steward-live-test`: 2625 passed, 4 skipped, and 75 passed. `lint-types`, `detectors-ci` and scribe's meta tests exit 0; `docs-currency` exit 0 after the commit |
+| the tree of `405b454e` | `pixi.toml:1616`, `:1808`, `:1413`, `:1393`, `:1385`, `:1389`, `:1876`, `:1537`, `:935`, `:662`, `:669` | before the commit, its result files apart: the two tasks and five checks with `pixi run --frozen -e pyforge-guild`, `pyforge steward cutover plan --check`, `pixi lock --check` with pixi 0.85.0, and fourteen test files, nine that this branch changes and five that read what it changes. On the commit, clean tree: `lint-types`, `detectors-ci` and the four whole suites | exit 0 each. The fourteen files: ten of steward's, `482 passed`; four of the scripts', `250 passed`. `scripts-lib-test`: 1754 passed, 3 skipped. `pyforge-doctor-scripts-test`: 2637 passed, 134 skipped. `pyforge-steward-test`: 3093 passed, 3 skipped, and 33 passed. `pyforge-steward-live-test`: 2633 passed, 4 skipped, and 75 passed. Scribe's meta tests exit 0 |
+| merged with `main` | `66e5c4ac`, the merge of `0f6ed87e` (pull requests 16 and 17) into this branch | `git merge-tree` before the merge; on the merged tree before its commit, `lint-types`, `detectors-ci`, the five checks, `pyforge steward cutover plan --check`, `pixi lock --check` and the fourteen files, and no whole suite; `docs-currency` and the spec-surface check after the commit | seven files conflicted: four initiative memlogs, kept as main's lines and then this branch's; the spec-surface baseline, taken as main's; the pixi tasks page and the roadmap, regenerated. `id-mint-collision` passes: this branch adds seven ids over `main` and none collides. `detectors-ci` exited 1 on `docs-currency` alone, which did not yet find two sources of main's new page in the history of an uncommitted merge; `docs-currency` exit 0 after the commit, the spec-surface check exit 0. Every other check exit 0; the fourteen files `482 passed` and `250 passed`; `pixi lock --check` exit 0 and `environment.yaml` equal to its export on the merged `pixi.toml` |
+| this commit's working tree, these result files apart | `pixi.toml:1616` `lint-types`; `pixi.toml:1808` `detectors-ci` | the two tasks; three steward test files (`test_provision_module.py`, `test_upgrade_apply.py`, `test_skill_writers_keep_one_tree.py`) | exit 0 each: `lint-types` and `detectors-ci`. The three files: `247 passed`. The whole suites were not run on this tree |
+| the full gate | `pixi.toml:1896` `pr-preflight` | `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight -- --jobs 4`, on `6d609217`, clean tree, after the merge of `main` | exit 0; 53 of 53 lanes ran; the receipt is posted on `6d609217a5fa`. The commit that adds this line is gated again before it is pushed, and no row here can name that commit |
+
+## Review
+
+2026-12-23, two independent reviewers on `355704d1..3dbcb4e5`, each a session that had not built the Story: one read the code and its tests, one the chain and the records.
+
+- The code review: PASS. Minor: the lock also changed one line of two records that are no part of the move, which the row "what moved" now says; a record whose build string ended in no number would have escaped both tests; the table's platforms and its Skills CLI version were held by nothing. Each of the last two has a test now.
+- The records review: PASS. Minor, on this file: the detectors row left out the second red and the eighth page; some rows cited no file and line; one row cited a path no tracked file holds. The rows say so, cite their lines, and the last is gone.
+
+2026-12-23, a third independent reviewer on `35fd7537`, the commit that answered the first two.
+
+- PASS. Minor, on this file: a row said "fourteen touched test files" of fourteen files of which the branch changes nine; and this section had left out the records review's finding on the detectors row. Both are corrected above.
+
+2026-12-23, a fourth independent reviewer on `405b454e`.
+
+- PASS for this Story.
+
+2026-12-23, a fifth independent reviewer on `6d609217` and on the merge of `main`, `66e5c4ac`.
+
+- The merge: PASS. This Story: PASS. Minor, on this file: the merge's row did not say that no whole suite ran on the merged tree; it says so now.
+
+Marked `done` through `tickets.py mark` on 2026-12-24, on the operator's word of 2026-12-23: "mark stories done, push and open the PR when green".

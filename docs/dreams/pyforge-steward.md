@@ -13202,3 +13202,31 @@ So:
 Out of scope: the fixtures, each of which writes into its own repository when no hook variable reaches it; a second place that unsets the variables.
 
 Owner `spec-pyforge-steward` (Epic 171, Story 171.1; STEWRD-CAP-212).
+
+## 2026-12-23 — conda-forge's build 1 of bmad-method 7.3.0, and the operator rules how the estate installs
+
+conda-forge published build 1 of `bmad-method` 7.3.0 on 2026-12-23. It adds a second command, `bmad-install-all`, and two run requirements, `git` and `python >=3.11`; its source is the archive build 0 was made from. The operator wrote (2026-12-23): "we can start with actually installing the latest from conda-forge which has the bmad-method updated to 7.3.0 the installer has been updated and now installs all the modules -- we want to install for all our harness which I think is just claude, devin and universal", and asked for planning, research and questions before any change.
+
+**What the new command does.** The feedstock's recipe says it: `bmad-install-all` runs `bmad-method install -m <modules> -t <agent ids> -y`, with every module the package lists and, unless `-t` is given, every agent id; a `-m` or a `-t` given to it replaces its list.
+
+**Found, in two trials the same day**, in scratch folders outside the repository, with the installer the lock held (build 0, the same source) given the arguments the wrapper passes, with the three ids in place of its list of every agent and `--no-telemetry` added: `-m method,toolsmith,tea,bmad-loop,creative,founder -t claude-code,devin,universal -y --no-telemetry`:
+
+- The three ids lay the estate's own layout: real folders under `.agents/skills/`, links under `.claude/skills/` and `.devin/skills/`. `universal` is the installer's id for `.agents/skills/`.
+- A module code with no `#ref` installs the head of its repository's default branch, and the lock row it writes has no `ref`. BMAD-METHOD came at `2047f07b`, where the tag `v7.3.0` is `8ab4695d`.
+- On a copy of the estate's skill folders, lock and `_bmad/`, the command added `bmad-build`, `bmad-build-auto` and `bmod-bmad-loop`, took the `ref` from the eleven `method` rows, and replaced the three bmad-loop skills with the bytes of bmad-loop's `main`. The modules with nothing missing were left alone.
+- bmad-loop's module record, `skills/bmod-bmad-loop/bmod.toml` on its `main` (version 0.13.2, no release after `v0.13.2`), lists `bmad-build-auto` among its `required_skills`.
+- In an empty folder the installer wrote no `_bmad/` and ended by telling the user to say 'bmad setup' to their agent. It ran `npm view bmad-method@latest version`. By its source (`src/skills-cli.js`), `--no-telemetry` sets `DO_NOT_TRACK=1` for the Skills CLI; the trials' logs do not show the variable.
+
+The operator answered question cards on 2026-12-23 after writing "i am probably going to go with your recommendations I just want to understand each choice, and the implications". Each answer below is the label of the option chosen.
+
+- **The pinned path stays the only writer.** Asked what should write the estate's skill tree once build 1 is locked: "Pinned path only (Recommended)". STEWRD-CAP-196 already says the estate never moves BMAD by an installer choosing versions, and a module code with no ref is that. `steward upgrade bmad-core` stays the one writer; `bmad-install-all` runs in a scratch folder, never against the estate's tree. No line is added for it.
+- **The estate locks build 1.** `pixi.lock` holds `bmad-method` at 7.3.0 build 1 or later in every environment that carries it, and the module set's Skills CLI table names the records the lock holds; a test holds the two together, where until now nothing read the table (STEWRD-REQ-80).
+- **Three ids install, and seven harnesses stay named.** Asked which ids the install should use: "Three to install, seven named (Recommended)". Where steward names agents to the Skills CLI, it names `claude-code`, `devin` and `universal`, and no other id; the module set still names the seven harnesses the estate serves, as rulings (x) and (aa) of 2026-12-07 chose them. Two of the seven, `claude-code` and `devin`, are install ids too; the other five no longer go to the CLI (STEWRD-CAP-213, STEWRD-REQ-81).
+- **bmad-loop waits for upstream.** Asked how the estate should hold bmad-loop: "Wait for upstream (Recommended)". The three skills stay at the tag `v0.13.2` with no module record, as ruling (z) left them, and the upstream to-do list gains the item that says what bmad-loop has to release first.
+- **Order.** Asked whether the suite's pins, the adoption register, the stations' follow-through and the open epics belong to this change: "After waves 1 to 3 (Recommended)". And, typed by the operator: "before we start this larger effort we wait for 84c5663c-23e2-4264-a0ca-7cb179d110d0 to complete, get merged in - then we refresh our worktree / branch from main - that we dont skip anything in wave 4". Asked later what could be done meanwhile, the operator chose to start this change on a branch, with its push and its merge held until that session's work has merged.
+
+Two more answers of the same day are recorded where they apply: "Set all seven (Recommended)" in the notes of seven capability-ledger rows, and "Confirm closed (Recommended)" on Epic 171's memlog.
+
+Out of scope: `recipes/bmad-method`, which follows the feedstock's text once the conda-forge-expert change of the other session has merged; the suite members' pins and the adoption register; a session-hook rule against a bare install, since the lock check already fails on what such an install leaves.
+
+Owner `spec-pyforge-steward` (Epic 172; STEWRD-CAP-213, STEWRD-REQ-80, STEWRD-REQ-81; STEWRD-CAP-196 stands as written).

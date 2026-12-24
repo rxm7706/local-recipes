@@ -1054,9 +1054,12 @@ def test_a_failed_install_replace_puts_the_previous_tree_back(tmp_path, monkeypa
 
 
 # ── Story 165.3 (STEWRD-CAP-196, STEWRD-CAP-191): a module is its row in the module set, installed by the Skills
-# CLI the locked bmad-method carries (Story 164.1), for the seven harnesses, into the real tree (Story 164.13) ────────
+# CLI the locked bmad-method carries (Story 164.1), for the module set's install ids (Story 172.2, STEWRD-CAP-213),
+# into the real tree (Story 164.13) ──────────────────────────────────────────────────────────────────────────────────
 
 _SEVEN = ("claude-code", "cursor", "antigravity", "codex", "github-copilot", "devin", "gemini-cli")
+#: The ids the Skills CLI is given: one for each of the three skill folders, never a name of ``_SEVEN`` in its place.
+_THREE = ("claude-code", "devin", "universal")
 _CLI = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs"
 _V7_ROWS = {"labs": ("mcp-builder", "slides-generator"), "tea": ("bmad-tea",), "utility": ("bmad-os-demo",)}
 
@@ -1080,6 +1083,7 @@ def _v7_tree(root: Path, monkeypatch: pytest.MonkeyPatch, *, installed: tuple[st
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     rows = dict(_V7_ROWS, **({"labs": skills} if skills is not None else {}))
     text = "schema = 1\nharnesses = [" + ", ".join(f'"{h}"' for h in _SEVEN) + "]\n"
+    text += "install_ids = [" + ", ".join(f'"{i}"' for i in _THREE) + "]\n"
     for name, names in rows.items():
         quoted = ", ".join(f'"{n}"' for n in names)
         text += (
@@ -1137,7 +1141,7 @@ def _tree_bytes(root: Path) -> list[tuple[str, str | bytes]]:
     return out
 
 
-def test_v7_module_row_is_installed_through_the_skills_cli_for_the_seven_harnesses(tmp_path, monkeypatch, capsys):
+def test_v7_module_row_is_installed_through_the_skills_cli_for_the_install_ids(tmp_path, monkeypatch, capsys):
     root = _v7_tree(tmp_path, monkeypatch)
     calls: list[list[str]] = []
     monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
@@ -1148,12 +1152,17 @@ def test_v7_module_row_is_installed_through_the_skills_cli_for_the_seven_harness
     prefix = root / ".pixi/envs/pyforge-guild"
     assert calls == [
         [str(prefix / "bin/node"), str(root / _CLI), "add", "acme/utility/skills#v2.0.0", "-s", "bmad-os-demo"]
-        + ["-a", *_SEVEN, "-y", "--json"]
+        + ["-a", *_THREE, "-y", "--json"]
     ]
+    # STEWRD-REQ-81: no name of a served harness that is not an install id reaches the CLI.
+    assert not (set(_SEVEN) - set(_THREE)).intersection(calls[0])
     for harness in (".claude/skills", ".devin/skills"):
         assert os.readlink(root / harness / "bmad-os-demo") == "../../.agents/skills/bmad-os-demo"
     out = capsys.readouterr().out
-    assert "row 'utility' provisioned through the Skills CLI (1 skill(s) from acme/utility/skills#v2.0.0" in out
+    assert (
+        "row 'utility' provisioned through the Skills CLI (1 skill(s) from acme/utility/skills#v2.0.0 "
+        "for 3 install id(s) -> .agents/skills)"
+    ) in out
 
 
 def test_v7_a_provisioned_row_names_the_next_step_and_one_that_ran_nothing_does_not(tmp_path, monkeypatch, capsys):
@@ -1292,17 +1301,25 @@ def test_v7_plugin_skill_the_row_does_not_name_is_refused(tmp_path, monkeypatch,
     assert calls == []
 
 
-def test_v7_the_skills_cli_hint_names_the_module_sets_harnesses(tmp_path, monkeypatch):
-    """The review of Story 165.3: the hint the catalog prints installs for the module set's harnesses, and names none
-    on a tree with no module set."""
+def test_v7_the_skills_cli_hint_names_the_module_sets_install_ids(tmp_path, monkeypatch):
+    """The review of Story 165.3, and Story 172.2: the hint the catalog prints installs for the module set's install
+    ids, and names none on a tree with no module set."""
     from pyforge.steward import provision
 
     (tmp_path / "v7").mkdir()
     root = _v7_tree(tmp_path / "v7", monkeypatch)
     assert provision.skills_cli_command("/some/catalog", cwd=root) == (
-        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -a {' '.join(_SEVEN)} -y"
+        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -a {' '.join(_THREE)} -y"
     )
     assert provision.skills_cli_command("/some/catalog", cwd=tmp_path) == (
+        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
+    )
+    # A module set that names harnesses and no install id: the hint names no agent, never the harness names.
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    assert "\nharnesses = [" in text
+    module_set.write_text(re.sub(r"(?m)^install_ids = .*\n", "", text), encoding="utf-8")
+    assert provision.skills_cli_command("/some/catalog", cwd=root) == (
         f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
     )
 
@@ -1582,6 +1599,8 @@ def test_v7_a_partial_row_runs_the_cli_for_the_missing_skills_and_links_every_wa
     steps = json.loads(capsys.readouterr().out)
     assert [call[call.index("-s") + 1 : call.index("-a")] for call in calls] == [["slides-generator"]]
     assert (steps["skills_installed"], steps["skills_already_installed"]) == (["slides-generator"], ["mcp-builder"])
+    # The report names what the CLI was given: the install ids, under their own key (Story 172.2).
+    assert steps["install_ids"] == list(_THREE) and "harnesses" not in steps
     for harness in (".claude/skills", ".devin/skills"):
         for skill in ("mcp-builder", "slides-generator"):
             assert os.readlink(root / harness / skill) == f"../../.agents/skills/{skill}", (harness, skill)
@@ -1679,11 +1698,15 @@ def test_v7_a_skill_the_lock_holds_at_an_older_ref_is_installed_again_at_the_row
     assert json.loads((root / "skills-lock.json").read_text(encoding="utf-8"))["skills"]["bmad-tea"]["ref"] == "v2.0.0"
 
 
-def test_v7_a_module_set_that_names_no_harness_is_refused(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("line", ["install_ids = []\n", ""], ids=["an empty list", "no key"])
+def test_v7_a_module_set_that_names_no_install_id_is_refused(tmp_path, monkeypatch, capsys, line):
+    """Story 172.2 (STEWRD-REQ-81): with no install ids nothing runs; the seven harness names, which the module set
+    still holds, are not passed in their place."""
     root = _v7_tree(tmp_path, monkeypatch)
     module_set = root / "docs/governance/bmad-module-set.toml"
     text = module_set.read_text(encoding="utf-8")
-    module_set.write_text(re.sub(r"(?m)^harnesses = .*$", "harnesses = []", text), encoding="utf-8")
+    assert "\nharnesses = [" in text and "\ninstall_ids = [" in text
+    module_set.write_text(re.sub(r"(?m)^install_ids = .*\n", line, text), encoding="utf-8")
     _commit_v7(root)
     calls: list[list[str]] = []
     monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
@@ -1691,8 +1714,64 @@ def test_v7_a_module_set_that_names_no_harness_is_refused(tmp_path, monkeypatch,
     rc = main(["provision", "--module", "tea"])
 
     assert rc == EXIT_FAILED
-    assert "provision: docs/governance/bmad-module-set.toml names no harness" in capsys.readouterr().err
+    assert (
+        "provision: docs/governance/bmad-module-set.toml names no install id (`install_ids`)" in capsys.readouterr().err
+    )
     assert calls == []
+
+
+@pytest.mark.parametrize(
+    ("line", "said"),
+    [
+        ('install_ids = ["claude-code", 5]\n', "`install_ids` holds 5, which is no id"),
+        ('install_ids = ["claude-code", ""]\n', "`install_ids` holds '', which is no id"),
+        ('install_ids = ["--global", "devin", "universal"]\n', "`install_ids` holds '--global', which is no id"),
+        ('install_ids = [" "]\n', "`install_ids` holds ' ', which is no id"),
+        ("install_ids = ['*']\n", "`install_ids` holds '*', which is no id"),
+        ('install_ids = ["claude-code", " --global"]\n', "`install_ids` holds ' --global', which is no id"),
+    ],
+    ids=["a number", "an empty id", "a leading dash", "a blank id", "a star", "a dash after a space"],
+)
+def test_v7_an_install_id_that_is_no_id_is_refused_and_no_partial_list_is_passed(
+    tmp_path, monkeypatch, capsys, line, said
+):
+    """Story 172.2's reviews: an entry of ``install_ids`` that is no id (``skill_tree.is_install_id``) was dropped and
+    the rest passed on, or passed to the CLI as it stood; it is named now, and nothing runs."""
+    root = _v7_tree(tmp_path, monkeypatch)
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    module_set.write_text(re.sub(r"(?m)^install_ids = .*\n", line, text), encoding="utf-8")
+    _commit_v7(root)
+    calls: list[list[str]] = []
+    monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
+
+    rc = main(["provision", "--module", "tea"])
+
+    assert rc == EXIT_FAILED
+    assert f"docs/governance/bmad-module-set.toml: {said}" in capsys.readouterr().err
+    assert calls == []
+
+
+def test_v7_an_install_id_that_is_no_id_does_not_stop_what_only_reads_the_module_set(tmp_path, monkeypatch, capsys):
+    """Story 172.2's third review: the refusal belongs to what installs. A reader that lists or reports names no
+    agent, so an entry that is no id leaves it as it was: the record is read, the list prints, the hint for a module
+    stands, and the command steward prints names no agent."""
+    from pyforge.steward import provision
+
+    root = _v7_tree(tmp_path, monkeypatch)
+    module_set = root / "docs/governance/bmad-module-set.toml"
+    text = module_set.read_text(encoding="utf-8")
+    module_set.write_text(
+        re.sub(r"(?m)^install_ids = .*\n", 'install_ids = ["claude-code", 5]\n', text), encoding="utf-8"
+    )
+
+    record = provision.read_install_record(cwd=root)
+    assert record is not None and record.install_ids == () and record.bad_install_ids == ("5",)
+    assert provision.module_provision_hint("tea", cwd=root) == "steward provision --module tea"
+    assert provision.skills_cli_command("/some/catalog", cwd=root) == (
+        f"pixi run -e pyforge-guild node {_CLI} add /some/catalog -y"
+    )
+    assert main(["provision", "--list-modules"]) == EXIT_OK, capsys.readouterr().err
 
 
 def test_v7_a_provisioned_row_with_a_real_harness_folder_refuses_before_any_link(tmp_path, monkeypatch, capsys):
@@ -1917,13 +1996,10 @@ def test_v7_a_tea_config_the_line_edit_cannot_keep_refuses_before_the_cli_runs(t
 
 @pytest.mark.parametrize(
     ("old", "new", "said"),
-    [
-        ('"claude-code", "cursor"', '"--global", "cursor"', "the harness '--global'"),
-        ('repo = "acme/tea"', 'repo = "-acme/tea"', "the source '-acme/tea/skills#v2.0.0'"),
-    ],
-    ids=["harness", "repository"],
+    [('repo = "acme/tea"', 'repo = "-acme/tea"', "the source '-acme/tea/skills#v2.0.0'")],
+    ids=["repository"],
 )
-def test_v7_a_harness_or_repository_that_starts_with_a_dash_refuses_before_the_cli_runs(
+def test_v7_a_repository_that_starts_with_a_dash_refuses_before_the_cli_runs(
     tmp_path, monkeypatch, capsys, old, new, said
 ):
     """DW-steward-165-3-9: the Skills CLI reads a token that starts with a dash as an option, not as what the row names."""
@@ -1947,7 +2023,7 @@ def test_v7_a_harness_or_repository_that_starts_with_a_dash_refuses_before_the_c
     assert _tree_bytes(root) == before
 
 
-@pytest.mark.parametrize("key", ["source", "harnesses"])
+@pytest.mark.parametrize("key", ["source", "harnesses", "install_ids"])
 def test_v7_a_module_set_key_that_is_not_an_array_is_named_not_a_type_error(tmp_path, monkeypatch, capsys, key):
     """DW-steward-165-3-11: `source = 5` raised `TypeError` ("'int' object is not iterable") out of the record reader."""
     from pyforge.steward import provision

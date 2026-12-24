@@ -303,6 +303,6 @@ def test_a_store_tickets_py_cannot_read_fails_the_store_row_naming_the_folder(es
 def test_the_fixture_lock_and_module_set_name_bmad_method_at_the_current_ref(estate) -> None:
     """The estate the gate passes is the v7 shape: BMAD-METHOD's rows at one pinned ref, and the lock at it."""
     repo, _loops = estate
-    _harnesses, rows = upgrade_gate.read_module_set(repo)
+    _install_ids, rows = upgrade_gate.read_module_set(repo)
     assert {(row.ref, row.commit) for row in rows if row.repo == BMAD_METHOD} == {(CURRENT_REF, CURRENT_SHA)}
     assert read_lock(repo)["bmad"]["ref"] == CURRENT_REF

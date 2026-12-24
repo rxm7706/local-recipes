@@ -121,6 +121,8 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-77 (FR-78): The module set, the lock and the installed skills shall name v7.3.0, with the team's build settings in `bmad-agent-dev.toml`. ← STEWRD-CAP-210
 - STEWRD-REQ-78 (FR-79): The module set, the lock and each harness shall list neither `bmad-build` nor `bmad-build-auto`. ← STEWRD-CAP-211
 - STEWRD-REQ-79 (FR-80): WHEN the `commit-msg` hook refuses an email, the hook shall list each configuration key that sets an email, as git reports it. ← STEWRD-CAP-212
+- STEWRD-REQ-80 (FR-81): `pixi.lock` shall hold `bmad-method` at 7.3.0 build 1 or later, each record named in the module set's Skills CLI table. ← STEWRD-CAP-196
+- STEWRD-REQ-81 (FR-82): WHEN Steward names agents to the Skills CLI, Steward shall name the module set's install ids and no other id. ← STEWRD-CAP-213
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -333,6 +335,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-210: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill` listed and the team's build settings under `bmad-agent-dev`.
 - STEWRD-CAP-211: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships.
 - STEWRD-CAP-212: Steward's `commit-msg` hook shall refuse a commit whose author or committer email has no domain or sits in a reserved or single-label one.
+- STEWRD-CAP-213: Steward shall install the BMAD module set through the ids `claude-code`, `devin` and `universal`, the module set still naming each served harness.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.

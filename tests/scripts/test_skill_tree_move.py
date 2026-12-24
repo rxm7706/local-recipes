@@ -111,6 +111,8 @@ def _module_set() -> str:
         [
             "schema = 1",
             "harnesses = [" + ", ".join(f'"{h}"' for h in SEVEN) + "]",
+            # The ids the Skills CLI is given (steward Story 172.2); the layout check holds them as it holds the seven.
+            'install_ids = ["claude-code", "devin", "universal"]',
             "",
             "[[source]]",
             'name = "mod"',

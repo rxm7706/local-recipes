@@ -25,6 +25,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -93,6 +94,18 @@ def locked_name_findings(repo: Path, names: tuple[str, ...]) -> list[str]:
         check.Finding(finding.rule, finding.subject, "is a skill the module set or the lock names").line()
         for finding in check.estate_findings(names, locked)
     ]
+
+
+#: An agent id as the installer's and the Skills CLI's tables write them: lower-case letters, digits and hyphens, a
+#: letter or a digit first.
+_INSTALL_ID = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+def is_install_id(value: object) -> bool:
+    """Whether *value* is one agent id and nothing else (Story 172.2): a string of lower-case letters, digits and
+    hyphens that starts with a letter or a digit. A number, an empty or blank string, ``*`` (every agent, to the Skills
+    CLI), a leading dash (an option, to the CLI) and two ids in one string are none."""
+    return isinstance(value, str) and _INSTALL_ID.fullmatch(value) is not None
 
 
 def is_one_folder_name(name: str) -> bool:

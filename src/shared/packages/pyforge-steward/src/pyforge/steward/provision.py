@@ -1658,7 +1658,9 @@ class InstallRecord:
 
     modules: tuple[ModuleRecord, ...]
     rows: tuple[dict[str, object], ...]
-    harnesses: tuple[str, ...]
+    harnesses: tuple[str, ...]  # the harnesses the estate serves, by name; the Skills CLI is given `install_ids`
+    install_ids: tuple[str, ...]  # the ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213); none if one is bad
+    bad_install_ids: tuple[str, ...]  # each entry of `install_ids` that is no id, as `repr` writes it
     lock: dict[str, dict[str, object]]
     orphans: tuple[tuple[str, str, str], ...]  # (skill, the record folder it names, why)
 
@@ -1668,8 +1670,10 @@ _TOML_KINDS = {bool: "a boolean", int: "an integer", float: "a float", str: "a s
 
 
 def _read_module_set(root: Path) -> dict[str, Any]:
-    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, and when ``source`` or
-    ``harnesses`` is there and is not an array, which the readers below would iterate (DW-steward-165-3-11)."""
+    """The module set as parsed. ``RuntimeError`` names the file when it is not valid TOML, and when ``source``,
+    ``harnesses`` or ``install_ids`` is there and is not an array, which the readers below would iterate
+    (DW-steward-165-3-11). An entry of ``install_ids`` that is no id is not this reader's to refuse: what only lists
+    or reports reads on, and what installs refuses it (``provision_row``, the BMAD apply)."""
     path = root / skill_tree.MODULE_SET
     if not path.is_file():
         return {}
@@ -1678,7 +1682,7 @@ def _read_module_set(root: Path) -> dict[str, Any]:
             document = tomllib.load(f)
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as exc:
         raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()} is not valid TOML ({exc})") from exc
-    for key in ("source", "harnesses"):
+    for key in ("source", "harnesses", "install_ids"):
         value = document.get(key, [])
         if not isinstance(value, list):
             kind = _TOML_KINDS.get(type(value), type(value).__name__)
@@ -1710,6 +1714,9 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
     module_set = _read_module_set(root)
     rows = tuple(row for row in module_set.get("source", ()) or () if isinstance(row, dict))
     harnesses = tuple(h for h in module_set.get("harnesses", ()) or () if isinstance(h, str))
+    listed = module_set.get("install_ids", ()) or ()
+    bad_install_ids = tuple(repr(i) for i in listed if not skill_tree.is_install_id(i))
+    install_ids = () if bad_install_ids else tuple(listed)
     lock = _read_lock_skills(root)
     tree = root / skill_tree.CANONICAL
     folders = sorted(p.name for p in tree.iterdir() if p.is_dir()) if tree.is_dir() else []
@@ -1765,6 +1772,8 @@ def read_install_record(*, cwd: str | Path) -> InstallRecord | None:
         modules=tuple(records[name] for name in sorted(records)),
         rows=rows,
         harnesses=harnesses,
+        install_ids=install_ids,
+        bad_install_ids=bad_install_ids,
         lock=lock,
         orphans=tuple(orphans),
     )
@@ -1850,7 +1859,8 @@ def release_tag_version(ref: object) -> str | None:
 #
 # A module is provisioned by its row in `docs/governance/bmad-module-set.toml` and the route of Story 164.1: the Skills
 # CLI the locked `bmad-method` carries, run with the environment's `node` in the installer's argv form
-# (`src/skills-cli.js` `addArgv`, less its `--metadata` and `--copy`), for the module set's harnesses, with telemetry
+# (`src/skills-cli.js` `addArgv`, less its `--metadata` and `--copy`), for the module set's install ids (Story 172.2:
+# `claude-code`, `devin` and `universal`, never a harness name in their place), with telemetry
 # off, and only on a committed tree, since the CLI replaces a folder under `.agents/skills/` by its name alone. The CLI
 # writes the locked names; steward's own writers still never do (Story 164.13). Adding a row is the operator's tracked edit: a row needs the commit its
 # ref resolved to, and the module set changes together with the lock.
@@ -1862,12 +1872,13 @@ _SKILLS_CLI_TIMEOUT_S = 600
 
 def skills_cli_command(source: str, *, cwd: str | Path) -> str:
     """The Skills CLI the locked bmad-method carries, as a command to paste at the checkout's root: ``add <source>`` for
-    the module set's harnesses (none named when the tree has no module set)."""
+    the module set's install ids (none named when the tree has no module set, or when an entry of them is no id)."""
     try:
-        harnesses = [h for h in _read_module_set(Path(cwd)).get("harnesses", ()) or () if isinstance(h, str)]
+        listed = _read_module_set(Path(cwd)).get("install_ids", ()) or ()
     except RuntimeError:
-        harnesses = []
-    agents = f" -a {' '.join(harnesses)}" if harnesses else ""
+        listed = ()
+    install_ids = list(listed) if all(skill_tree.is_install_id(i) for i in listed) else []
+    agents = f" -a {' '.join(install_ids)}" if install_ids else ""
     cli = (_GUILD_ENV_RELATIVE_PATH / _SKILLS_CLI_RELATIVE_PATH).as_posix()
     return f"pixi run -e pyforge-guild node {cli} add {source}{agents} -y"
 
@@ -1904,9 +1915,9 @@ def _node_binary(prefix: Path) -> Path:
 
 
 def skills_cli_argv(
-    row: dict[str, object], skills: tuple[str, ...], harnesses: tuple[str, ...], *, prefix: Path
+    row: dict[str, object], skills: tuple[str, ...], install_ids: tuple[str, ...], *, prefix: Path
 ) -> list[str]:
-    """The argv that installs ``skills`` of ``row`` for ``harnesses``: the installer's form without its ``--metadata``
+    """The argv that installs ``skills`` of ``row`` for ``install_ids``: the installer's form without its ``--metadata``
     and ``--copy`` (``-s`` and ``-a`` swallow every following non-dash token, so ``-y`` and ``--json`` come after
     them)."""
     return [
@@ -1917,7 +1928,7 @@ def skills_cli_argv(
         "-s",
         *skills,
         "-a",
-        *harnesses,
+        *install_ids,
         "-y",
         "--json",
     ]
@@ -2137,7 +2148,7 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
     Every wanted skill is first held to ``skill_tree.refuse_write``. A row whose skills the lock already holds at the
     row's ref, each a real folder, runs nothing: each missing harness link is made and the row is reported installed.
     Otherwise, on a committed tree whose paths the CLI may write, the CLI installs the missing skills (only those) for
-    the module set's harnesses; the lock is read again, and a skill it still does not hold fails the run. Every wanted
+    the module set's install ids; the lock is read again, and a skill it still does not hold fails the run. Every wanted
     skill then gets its missing harness links. ``FileNotFoundError`` names a missing row or a missing CLI,
     ``RuntimeError`` a refusal, ``subprocess.CalledProcessError`` a CLI that exited non-zero, and
     ``SkillsCliDidNotFinish`` one stopped at its timeout or whose ``node`` could not be run; nothing is written before a
@@ -2160,17 +2171,21 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
     wanted = only if only is not None else row_skills
     if not wanted:
         raise RuntimeError(f"the row {name!r} of {skill_tree.MODULE_SET.as_posix()} names no skill")
-    if not record.harnesses:
-        raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()} names no harness")
-    # The CLI reads a token that starts with a dash as an option (DW-steward-165-3-9); row and skill names are held to
-    # that by `is_one_folder_name`, the harnesses and the row's source here.
-    dashed = [f"the harness {h!r} starts with a dash" for h in record.harnesses if h.startswith("-")]
-    if _row_source(row).startswith("-"):
-        dashed.append(f"the source {_row_source(row)!r} starts with a dash")
-    if dashed:
+    if record.bad_install_ids:
+        # No partial list is passed, and no entry the CLI would read as an option or as every agent.
         raise RuntimeError(
-            f"{skill_tree.MODULE_SET.as_posix()}: {'; '.join(dashed)}, which the Skills CLI would read as an option, "
-            "so nothing is run"
+            f"{skill_tree.MODULE_SET.as_posix()}: `install_ids` holds {record.bad_install_ids[0]}, which is no id "
+            "(an id is lower-case letters, digits and hyphens, a letter or a digit first), so nothing is run"
+        )
+    if not record.install_ids:
+        # STEWRD-REQ-81: the harness names the module set still holds are not passed in their place.
+        raise RuntimeError(f"{skill_tree.MODULE_SET.as_posix()} names no install id (`install_ids`)")
+    # The CLI reads a token that starts with a dash as an option (DW-steward-165-3-9); row and skill names are held to
+    # that by `is_one_folder_name`, the install ids by `is_install_id` above, and the row's source here.
+    if _row_source(row).startswith("-"):
+        raise RuntimeError(
+            f"{skill_tree.MODULE_SET.as_posix()}: the source {_row_source(row)!r} starts with a dash, which the "
+            "Skills CLI would read as an option, so nothing is run"
         )
     if name == _TEA_ROW:  # an answer the line edit cannot hold refuses here, before anything runs or is written
         _module_key_held_text(
@@ -2194,7 +2209,7 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
                 f"the Skills CLI the locked bmad-method carries is missing at {prefix / _SKILLS_CLI_RELATIVE_PATH}: "
                 "run `pixi install -e pyforge-guild`"
             )
-        argv = skills_cli_argv(row, missing, record.harnesses, prefix=prefix)
+        argv = skills_cli_argv(row, missing, record.install_ids, prefix=prefix)
         try:
             _run_skills_cli(argv, cwd=root)
         except subprocess.TimeoutExpired as exc:
@@ -2217,7 +2232,7 @@ def provision_row(name: str, *, cwd: str | Path, only: tuple[str, ...] | None = 
         "route": "skills-cli",
         "row": name,
         "source": _row_source(row),
-        "harnesses": list(record.harnesses),
+        "install_ids": list(record.install_ids),
         "skills_installed": list(missing),
         "skills_already_installed": [skill for skill in wanted if skill not in missing],
         "argv": argv,
@@ -2240,7 +2255,7 @@ def _format_row_steps(kind: str, steps: dict[str, object]) -> str:
     if installed:
         head = (
             f"provision {kind}: row {row!r} provisioned through the Skills CLI ({len(installed)} skill(s) from "
-            f"{steps.get('source')} for {len(steps.get('harnesses') or [])} harness(es) -> {_SKILLS_RELATIVE_PATH})"
+            f"{steps.get('source')} for {len(steps.get('install_ids') or [])} install id(s) -> {_SKILLS_RELATIVE_PATH})"
         )
     else:
         head = (

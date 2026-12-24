@@ -10,7 +10,12 @@ tracked and what is ignored.
 Rules, each finding one line naming the skill or the path:
 
 - ``harnesses``: the module set's harness list is exactly the seven ids of operator rulings 2026-12-07 (x),
-  'Several harnesses', and (aa), 'All seven'. The lock records no harness, so the set holds the list.
+  'Several harnesses', and (aa), 'All seven': the harnesses the estate serves. The lock records no harness, so the
+  set holds the list.
+- ``install``: the module set's ``install_ids`` are exactly the three ids the Skills CLI is given (operator ruling
+  2026-12-23, 'Three to install, seven named'; steward Story 172.2, STEWRD-CAP-213): ``claude-code`` for
+  ``.claude/skills/``, ``devin`` for ``.devin/skills/`` and ``universal``, the CLI's id for ``.agents/skills/``,
+  which the other five harnesses read.
 - ``ref``: every row's ref and every lock entry's ref is a release tag or a full 40-hex commit, never a branch
   name (CAP-191: "A ref is a release tag or a full commit, never a branch"). Offline, a branch is any ref of
   neither shape.
@@ -82,6 +87,8 @@ HARNESSES = frozenset(
         "gemini-cli",
     }
 )
+#: The ids the Skills CLI is given, one for each of ``FOLDERS`` (operator ruling 2026-12-23; Story 172.2).
+INSTALL_IDS = ("claude-code", "devin", "universal")
 LOCK_VERSION = 2
 
 # DW-steward-165-1-6: `\Z`, not `$`, which also matches before a final newline.
@@ -264,6 +271,25 @@ def _check_harnesses(module_set: dict) -> list[Finding]:
             "harnesses",
             MODULE_SET,
             f"the harness list is {listed!r}, not the seven ids {sorted(HARNESSES)} (operator rulings (x) and (aa))",
+        )
+    ]
+
+
+def _check_install_ids(module_set: dict) -> list[Finding]:
+    listed = module_set.get("install_ids")
+    ids = _names(listed)
+    if (
+        isinstance(listed, list)
+        and len(ids) == len(listed) == len(INSTALL_IDS)
+        and set(ids) == set(INSTALL_IDS)
+    ):
+        return []
+    return [
+        Finding(
+            "install",
+            MODULE_SET,
+            f"`install_ids` is {listed!r}, not the three ids {sorted(INSTALL_IDS)} the Skills CLI is given "
+            "(operator ruling 2026-12-23, STEWRD-CAP-213)",
         )
     ]
 
@@ -707,6 +733,7 @@ def check(root: Path) -> list[Finding]:
     ignored = _ignored(root, [f"{folder}/{name}" for folder, name in entries])
     by_skill, findings = _rows(module_set)
     findings += _check_harnesses(module_set)
+    findings += _check_install_ids(module_set)
     findings += _check_lock_rows(lock, by_skill)
     findings += estate_findings(estate, set(by_skill) | set(lock))
     findings += _check_folders(root, lock, tracked)

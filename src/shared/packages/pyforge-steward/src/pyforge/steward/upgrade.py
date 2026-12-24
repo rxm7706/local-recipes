@@ -11,7 +11,7 @@ target offers. A ref that is not a release tag or a full commit is refused, by t
 
 Its apply (``--apply``) runs on a committed tree, never on ``main``, on a new review branch, in one of three forms:
 the add form writes the moved rows' ``ref`` and skill names into the module set and installs them through the
-Skills CLI the locked bmad-method package carries (``DO_NOT_TRACK=1``, stdin closed, the seven harnesses the module
+Skills CLI the locked bmad-method package carries (``DO_NOT_TRACK=1``, stdin closed, the install ids the module
 set names), removes each retired name and writes each row's ``commit`` from the lock; ``--restore`` restores from the
 lock by the frozen form; ``--update`` moves skills by the update form. Each then runs the estate's setup step with the
 tracked answers, the override check (a render that halts stops it), lays Skill Forge's folders from the conda package
@@ -724,13 +724,18 @@ class ModuleSetRow:
 
 
 def read_module_set(repo: Path) -> tuple[tuple[str, ...], tuple[ModuleSetRow, ...]]:
-    """``(harness ids, rows)`` of the module set."""
+    """``(install ids, rows)`` of the module set: the ids the Skills CLI is given (``install_ids``; Story 172.2,
+    STEWRD-CAP-213), not the list of harnesses the estate serves (``harnesses``). An ``install_ids`` that is no list,
+    or that holds an entry which is no id (``skill_tree.is_install_id``), reads as none: the apply then refuses it
+    whole, and never goes on with the entries that are left."""
     path = repo / _MODULE_SET_RELATIVE_PATH
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
         raise UpgradeError(f"{_MODULE_SET_RELATIVE_PATH.as_posix()} cannot be read: {exc}") from None
-    harnesses = tuple(item for item in data.get("harnesses", []) or [] if isinstance(item, str))
+    listed = data.get("install_ids", [])
+    plain = isinstance(listed, list) and all(skill_tree.is_install_id(item) for item in listed)
+    install_ids = tuple(listed) if plain else ()
     rows: list[ModuleSetRow] = []
     for raw in data.get("source", []) or []:
         if not isinstance(raw, dict):
@@ -747,7 +752,7 @@ def read_module_set(repo: Path) -> tuple[tuple[str, ...], tuple[ModuleSetRow, ..
         )
     if not rows:
         raise UpgradeError(f"{_MODULE_SET_RELATIVE_PATH.as_posix()} names no [[source]] row")
-    return harnesses, tuple(rows)
+    return install_ids, tuple(rows)
 
 
 def select_rows(rows: Sequence[ModuleSetRow], names: Sequence[str] | None) -> tuple[ModuleSetRow, ...]:
@@ -1225,7 +1230,7 @@ def build_preflight_report(
     fetched by git into a temporary folder (``fetch_target_tree``) and removed after.
     """
     ref = refuse_branch_ref(repo, target_ref)
-    _harnesses, rows = read_module_set(repo)
+    _install_ids, rows = read_module_set(repo)
     moved = select_rows(rows, sources)
     if target_tree is not None:
         if not target_tree.is_dir():
@@ -1478,14 +1483,16 @@ def apply_bmad_core_upgrade(
     the lock.
 
     Refuses, before any branch exists, a ref that is a branch name, a dirty tree, ``main``, a pre-flight that names a
-    question with no tracked answer or an override that would stop rendering, and a Skills CLI or node it cannot find.
-    Then, on a new review branch:
+    question with no tracked answer or an override that would stop rendering, a Skills CLI or node it cannot find, and,
+    for the two forms that name agents (add and restore), a module set with no usable ``install_ids`` (STEWRD-REQ-81:
+    the harness names are never passed in their place). The update form names no agent and reads no id. Then, on a
+    new review branch:
 
     - ``add`` (``--target REF``): writes each moved row's ``ref`` and skill names into the module set, runs the Skills
-      CLI's ``add <repo>/<path>#<ref> -s <skills> -a <harnesses> -y`` per row and ``remove`` for each retired name the
+      CLI's ``add <repo>/<path>#<ref> -s <skills> -a <install ids> -y`` per row and ``remove`` for each retired name the
       estate installs, takes away the folder, the harness links and the lock row the CLI leaves of such a name
       (STEWRD-CAP-209), and writes each row's ``commit`` from the lock;
-    - ``restore``: the frozen form, ``install --frozen-lockfile -a <harnesses>``;
+    - ``restore``: the frozen form, ``install --frozen-lockfile -a <install ids>``;
     - ``update``: the update form, ``update -p -y``, which can move a skill to a ref no row names.
 
     Each form then runs the estate's setup step with the tracked answers and the override check (a halting render
@@ -1515,7 +1522,13 @@ def apply_bmad_core_upgrade(
                 )
     assert_clean_tree(repo)
     refuse_main(repo)
-    harnesses, rows = read_module_set(repo)
+    install_ids, rows = read_module_set(repo)
+    if form != "update" and not install_ids:
+        raise UpgradeError(
+            f"{_MODULE_SET_RELATIVE_PATH.as_posix()} names no usable `install_ids` (a list of agent ids, each of "
+            "lower-case letters, digits and hyphens, a letter or a digit first), the ids the Skills CLI is given: "
+            "refuse to apply (the harness names are not passed in their place)"
+        )
     cli = skills_cli or default_skills_cli(repo)
     env = _skills_env(repo)
     node = shutil.which("node", path=env["PATH"]) or "node"
@@ -1577,14 +1590,14 @@ def apply_bmad_core_upgrade(
                 "-s",
                 *preflight.skills_after(row),
                 "-a",
-                *harnesses,
+                *install_ids,
                 "-y",
             ]
             if not step(f"skills-cli add {row.name}", argv, tool_env=env):
                 break
         retired = [item.name for item in preflight.retired if item.name in _lock_skills(repo)]
         if stopped is None and retired:
-            step("skills-cli remove", [*base, "remove", *retired, "-a", *harnesses, "-y"], tool_env=env)
+            step("skills-cli remove", [*base, "remove", *retired, "-a", *install_ids, "-y"], tool_env=env)
         if stopped is None:
             before_removal = set(list_changed_paths(repo))
             for name in retired:
@@ -1606,7 +1619,7 @@ def apply_bmad_core_upgrade(
                         "set's commit is left as it was and the lock check judges it"
                     )
     elif form == "restore":
-        step("skills-cli restore", [*base, "install", "--frozen-lockfile", "-a", *harnesses], tool_env=env)
+        step("skills-cli restore", [*base, "install", "--frozen-lockfile", "-a", *install_ids], tool_env=env)
     else:
         step("skills-cli update", [*base, "update", "-p", "-y"], tool_env=env)
 

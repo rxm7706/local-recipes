@@ -1671,8 +1671,8 @@ def _add_upgrade_subparsers(upgrade_parser: argparse.ArgumentParser) -> None:
         help=(
             "CAP-10 deliberate apply on a committed tree, never on main, on a new review branch: the add form "
             "writes the moved rows' ref and skill names into the module set and installs them with the Skills CLI "
-            "the locked bmad-method package carries (DO_NOT_TRACK=1, stdin closed, the module set's seven "
-            "harnesses); then setup with the tracked answers, the override check, Skill Forge's folders from its "
+            "the locked bmad-method package carries (DO_NOT_TRACK=1, stdin closed, the module set's install "
+            "ids); then setup with the tracked answers, the override check, Skill Forge's folders from its "
             "conda package and the lock check, each of which stops it"
         ),
     )

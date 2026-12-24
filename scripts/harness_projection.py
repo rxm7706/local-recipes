@@ -7,8 +7,8 @@ The invariants card (Story 43.2). ``.cursor/rules/invariants-card.mdc`` is the c
 ``alwaysApply: true``, rendered from ``.agents/rules/invariants-card.md`` (the one source, an Antigravity always-on
 rule). Both are force-added; ``.cursor/`` stays ignored.
 
-The team-memory index (Story 46.4). ``INDEX_ROWS`` holds one row for each of the seven harnesses the Skills CLI installs
-for, each naming the surface the harness loads without being asked, the vendor behaviour the row rests on, the
+The team-memory index (Story 46.4). ``INDEX_ROWS`` holds one row for each of the seven harnesses the module set serves,
+each naming the surface the harness loads without being asked, the vendor behaviour the row rests on, the
 documentation address, and the level the repository can claim (documented, or live-verified), or, for a harness with no
 such surface (Codex), the reason. Four kinds of row:
 
@@ -93,7 +93,7 @@ EXIT_COULD_NOT_RUN = 2
 class IndexRow(NamedTuple):
     """One harness's way to the team-memory index (Story 46.4)."""
 
-    harness: str  #: a key of the parity test's ``SKILL_DIRS``: the seven harnesses the Skills CLI installs for
+    harness: str  #: a key of the parity test's ``SKILL_DIRS``: the seven harnesses the module set serves
     kind: str  #: ``import``, ``rendered-file``, ``rendered-block`` or ``none``
     surface: str  #: the tracked file the harness loads without being asked; empty for ``none``
     basis: str  #: the vendor behaviour the row rests on
