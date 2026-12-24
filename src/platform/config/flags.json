@@ -630,6 +630,21 @@
         "cleanup_by": ""
       }
     },
+    "pyforge.warden.tea_test_review": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "warden",
+        "story": "40-2-the-tea-advisory-starts-nothing-while-its-flag-is-off",
+        "created": "2026-12-24",
+        "on_everywhere": "",
+        "cleanup_by": ""
+      }
+    },
     "pyforge.steward.ledger_query_postgres_sync": {
       "state": "ENABLED",
       "variants": {

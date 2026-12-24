@@ -974,6 +974,8 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": False,
     },
+    # warden Story 40.2 (WARDEN-CAP-23): the TEA advisory, off everywhere.
+    "pyforge.warden.tea_test_review": False,
     # Story 76.3: steward's ledger-query and glass flags, off everywhere.
     "pyforge.steward.ledger_query_postgres_sync": False,
     "pyforge.steward.ledger_query_dossier_export": False,

@@ -15,14 +15,13 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
-import shlex
 import subprocess
-import sys
 import time
 import types
 from pathlib import Path
 
 import pytest
+from pyforge.testing_kit.flags import flagd_tree
 
 from pyforge.warden import feeds
 from pyforge.warden.cli import main
@@ -446,17 +445,30 @@ def test_doctor_bypass_without_reason_is_still_a_usage_error(capsys, tmp_path):
     assert "--bypass requires --reason" in captured.err
 
 
+_TEA_RUNNER = "/opt/stand-in/runner"
+_ENGINES_CHECKED = {"deptry", "osv-scanner"}
+
+
+@pytest.fixture
+def commands(monkeypatch) -> list[str]:
+    """The first word of each command the self-check starts. This module replaces ``subprocess.run``, so a runner
+    that left a marker when it started would prove nothing here."""
+    started: list[str] = []
+    answer = _fake_version_run()
+    monkeypatch.setattr(subprocess, "run", lambda argv, **kwargs: (started.append(argv[0]), answer(argv, **kwargs))[1])
+    return started
+
+
 @pytest.mark.parametrize("roster", [True, False], ids=["roster", "no-roster"])
 @pytest.mark.parametrize("named", [True, False], ids=["runner-named", "no-runner"])
-def test_self_check_names_which_half_of_the_tea_advisory_is_missing(monkeypatch, capsys, tmp_path, roster, named):
+def test_self_check_names_which_half_of_the_tea_advisory_is_missing(
+    monkeypatch, capsys, tmp_path, commands, roster, named
+):
     """Story 11.2 (suite:AD-9), Story 40.1: the advisory needs the ``[modules.tea]`` roster entry and a runner the
     operator names. The check names what is missing, is ``ok`` in all four cases (an advisory lens has no gate to
     fail against), and does not start the runner."""
-    started = tmp_path / "started"
-    runner = tmp_path / "stand_in.py"
-    runner.write_text(f"open({str(started)!r}, 'w').close()\n", encoding="utf-8")
     if named:
-        monkeypatch.setenv("WARDEN_TEA_REVIEW_RUNNER", shlex.join([sys.executable, str(runner)]))
+        monkeypatch.setenv("WARDEN_TEA_REVIEW_RUNNER", _TEA_RUNNER)
     if roster:
         bmad_custom = tmp_path / "_bmad" / "custom"
         bmad_custom.mkdir(parents=True)
@@ -466,14 +478,72 @@ def test_self_check_names_which_half_of_the_tea_advisory_is_missing(monkeypatch,
 
     captured = capsys.readouterr()
     assert rc == 0
-    assert not started.exists()
+    assert set(commands) == _ENGINES_CHECKED
     tea_line = next(line for line in captured.out.splitlines() if line.startswith("  [self-check] tea "))
     assert " ok -- " in tea_line
     assert ("no [modules.tea] roster entry" in tea_line) is not roster
     assert ("steward provision --module tea" in tea_line) is not roster
     assert ("no runner is named: set WARDEN_TEA_REVIEW_RUNNER" in tea_line) is not named
     assert ("WARDEN_OPTIONAL_SCANNERS=tea-test-review" in tea_line) is (roster and named)
+    assert ("pyforge.warden.tea_test_review" in tea_line) is (roster and named)
     assert "PATH" not in tea_line
+
+
+@pytest.fixture
+def tea_ready(monkeypatch, tmp_path) -> None:
+    """A project whose roster names ``tea``, a runner named and the scanner enabled: only the flag is open."""
+    monkeypatch.setenv("WARDEN_TEA_REVIEW_RUNNER", _TEA_RUNNER)
+    monkeypatch.setenv("WARDEN_OPTIONAL_SCANNERS", "tea-test-review")
+    monkeypatch.delenv("PYFORGE_ENVIRONMENT", raising=False)
+    (tmp_path / "_bmad" / "custom").mkdir(parents=True)
+    (tmp_path / "_bmad" / "custom" / "config.toml").write_text("[modules.tea]\n", encoding="utf-8")
+
+
+@pytest.mark.parametrize("variant", ["on", "off"])
+def test_self_check_reports_the_flag_of_an_enabled_tea_advisory(
+    monkeypatch, capsys, tmp_path, tea_ready, commands, variant
+):
+    """Story 40.2 (WARDEN-REQ-52): with the scanner enabled the check reads the flag, says how to turn it on while
+    it is off, stays ``ok`` and does not start the runner."""
+    monkeypatch.setenv(
+        "PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, {"pyforge.warden.tea_test_review": variant}, name="tree.json"))
+    )
+
+    rc = main(["scan", str(tmp_path), "--self-check"])
+
+    tea_line = next(line for line in capsys.readouterr().out.splitlines() if line.startswith("  [self-check] tea "))
+    assert rc == 0
+    assert set(commands) == _ENGINES_CHECKED
+    assert " ok -- " in tea_line
+    assert "pyforge.warden.tea_test_review" in tea_line
+    assert ("the flag pyforge.warden.tea_test_review is off" in tea_line) is (variant == "off")
+    assert ("PYFORGE_FLAGS_PATH" in tea_line) is (variant == "off")
+    assert ("a scan of this project tries to start the runner" in tea_line) is (variant == "on")
+
+
+def test_self_check_counts_a_flag_it_cannot_read_as_off(monkeypatch, capsys, tmp_path, tea_ready, commands):
+    """An unknown environment makes ``read_boolean`` raise; the self-check read no flag before Story 40.2 and still
+    reports."""
+    monkeypatch.setenv("PYFORGE_ENVIRONMENT", "nowhere")
+
+    rc = main(["scan", str(tmp_path), "--self-check"])
+
+    tea_line = next(line for line in capsys.readouterr().out.splitlines() if line.startswith("  [self-check] tea "))
+    assert rc == 0
+    assert set(commands) == _ENGINES_CHECKED
+    assert "the flag pyforge.warden.tea_test_review counts as off" in tea_line
+    assert "nowhere" in tea_line
+
+
+def test_self_check_reads_no_flag_for_a_scanner_that_is_not_enabled(monkeypatch, capsys, tmp_path, tea_ready):
+    monkeypatch.delenv("WARDEN_OPTIONAL_SCANNERS")
+    monkeypatch.setenv("PYFORGE_ENVIRONMENT", "nowhere")
+
+    rc = main(["scan", str(tmp_path), "--self-check"])
+
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "nowhere" not in captured.out + captured.err
 
 
 def test_the_old_spelling_is_refused(tmp_path, capsys):
