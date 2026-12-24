@@ -114,7 +114,7 @@ These flags decide which findings compose which status. Each also has a key in a
 
 ### 7. Add TEA's review of the changed tests
 
-The optional scanner `tea-test-review` adds a review of the test files changed since `refs/remotes/origin/main` to the report, as an advisory: warden starts the review after it has composed the verdict, so neither a poor score nor what the review writes to the project changes that scan's status or exit code. The next scan reads the project as the review left it. The scanner is off by default.
+The optional scanner `tea-test-review` adds a review of the test files changed since `refs/remotes/origin/main` to the report, as an advisory: warden starts the review after it has composed the verdict, so neither a poor score nor what the review writes to the project changes that scan's status or exit code. That was tested on projects that do not hold warden itself; a scan of a project that holds warden's own installed files was not. The next scan reads the project as the review left it. The scanner is off by default.
 
 The review is the skill `bmad-tea-test-review`, and running a skill means starting a coding agent session. Warden does not start one by itself. It runs a command that you name, the runner. It ships no runner and does not look for one.
 

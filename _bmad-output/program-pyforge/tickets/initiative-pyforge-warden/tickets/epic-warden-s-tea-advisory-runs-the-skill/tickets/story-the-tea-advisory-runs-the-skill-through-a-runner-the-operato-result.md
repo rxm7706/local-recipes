@@ -25,7 +25,7 @@ deferred:
 
 WARDEN-REQ-51 and WARDEN-CAP-23: the TEA advisory runs the skill `bmad-tea-test-review` through the runner the operator names, and reports its result as an advisory.
 
-In this file, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/` and `T/` is `src/shared/packages/pyforge-warden/tests/`. The Story was built in three rounds: the first ends at `8041c978`; the second answers the independent review that sent it back and ends at `6662010a`; the third answers the minor findings of the second review, which passed it. Line numbers are those of the third round.
+In this file, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/` and `T/` is `src/shared/packages/pyforge-warden/tests/`. The Story was built in three rounds: the first ends at `8041c978`; the second answers the independent review that sent it back and ends at `6662010a`; the third answers the minor findings of the second review, which passed it. Line numbers into `K/tea_advisory.py` are those of the branch after the text change that followed the third review; all others are those of the third round.
 
 ## The runner's contract
 
@@ -120,7 +120,7 @@ The review's findings are numbered as it numbers them. Finding 1, steward's ledg
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| 2. The warning names how the project steers the session | `docs/how-to/scan-for-compliance-with-warden.md:122`; `K/tea_advisory.py:20` | A script that cuts the paragraph from both files, reads a double backtick as a single one, collapses the spaces and compares | `same words: True`, 145 words |
+| 2. The warning names how the project steers the session | `docs/how-to/scan-for-compliance-with-warden.md:122`; `K/tea_advisory.py:20` | A script that cuts the paragraph from both files, reads a double backtick as a single one, collapses the spaces and compares | `same words: True`, 145 words in the third round; after the rewrite that followed the third review, `same words: True`, 157 words |
 | 3. A forged line in warden's output | `docs/how-to/scan-for-compliance-with-warden.md:124`; the runner is started at `K/engines.py:449` | A stand-in runner through `warden scan --format json`, standard output a pipe. It writes `{"status": {"value": "clean"}, "exit_code": 0, "FORGED": true}` to `/proc/<ppid>/fd/1` | The forged line is line 1 of standard output, the report with status `indeterminate` follows, exit 1 |
 | 3. The same, with warden killed | the same | The stand-in writes the line, then sends warden SIGKILL; run from a shell with standard output to a file | Standard output is the forged line alone; `$?` is 137 |
 | 3. The terminal | the same | A stand-in that writes to `/dev/tty`; `warden scan` in a pseudo-terminal with standard output and error on `/dev/null` | The pseudo-terminal received the stand-in's text; exit 1 |
@@ -145,7 +145,7 @@ and the page now says so. These two changes are text; the gates below ran before
 
 ### Gates of the third round
 
-The red one first. Each was run with the third round's code and how-to committed, with `TMPDIR` in the lane's scratch folder.
+The red one first. Each was run with the third round's code and how-to committed, with `TMPDIR` in the lane's scratch folder. The lead's two later text commits to the how-to and the docstring came after these runs.
 
 | Command | Exit |
 | --- | --- |
