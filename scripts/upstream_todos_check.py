@@ -24,8 +24,8 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 import sbom_gap_derive  # noqa: E402
 
-# The values a registry word is compared with are tuples, not sets: a list or a mapping where the word belongs is
-# then reported as an unknown value, where a set lookup would raise TypeError (steward Story 164.19).
+# The VALID_ values are tuples: a list or a mapping compared with a tuple is simply not in it and is reported, where
+# a set lookup would raise TypeError (steward Story 164.19).
 VALID_STATES = ("proposed", "drafted", "filed", "tracking", "resolved", "retired")
 OPERATOR_STATES = frozenset({"filed", "tracking", "resolved", "retired"})
 VALID_DECIDED_BY = ("agent", "operator")

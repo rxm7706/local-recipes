@@ -154,7 +154,7 @@ def test_unknown_state(tmp_path: Path) -> None:
 def test_a_list_or_mapping_where_a_word_belongs_is_a_finding(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], field: str, message: str, value: object
 ) -> None:
-    """Steward Story 164.19: the check reports the field and exits as it does for any finding. It does not raise."""
+    """Steward Story 164.19: the check names the field and its value and exits 1, its code for findings."""
     import yaml
 
     item = _base_item(id="odd")
