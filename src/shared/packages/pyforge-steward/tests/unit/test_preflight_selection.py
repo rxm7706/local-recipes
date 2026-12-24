@@ -1530,6 +1530,32 @@ def test_a_skill_edit_selects_the_cfe_net_and_a_planted_harness_filter_does_not(
     assert "test-ci-meta" not in selected_tasks(select(planted))
 
 
+def _select_for_a_link(tmp_path: Path, folder: str, skill: str) -> list[preflight.LaneKey]:
+    """The lanes selected for a branch whose one change is the link ``<folder>/<skill>``."""
+    tmp_path.mkdir()
+    repo = make_repo(tmp_path, {})
+    link = repo / folder / skill
+    link.parent.mkdir(parents=True)
+    link.symlink_to(f"../../.agents/skills/{skill}")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "link")
+    selection = select(repo)
+    assert selection.all_reason is None
+    assert list(selection.changed_paths) == [f"{folder}/{skill}"]
+    return selected_lanes(selection)
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+@pytest.mark.parametrize("skill", ["bmad-build", "bmad-agent-po", "conda-forge-expert", "pyforge-scribe"])
+def test_a_devin_link_selects_the_lanes_its_claude_twin_selects(tmp_path: Path, skill: str) -> None:
+    """Steward Story 173.4: a skill of the lock, a persona, the recipe skill and a station skill."""
+    claude = _select_for_a_link(tmp_path / "claude", ".claude/skills", skill)
+    devin = _select_for_a_link(tmp_path / "devin", ".devin/skills", skill)
+
+    assert live("scribe") in {task for task, _env in claude}, "the .claude link selects no station's live half"
+    assert devin == claude
+
+
 # ---------------------------------------------------------------------------
 # Story 71.15 (CAP-159, operator ruling (co)): a branch bound for the execution branch is judged against that branch
 # ---------------------------------------------------------------------------
