@@ -31,7 +31,7 @@ No line of `AGENTS.md` was found stale by this epic's work, and none is proposed
 
 ## Optional code follow-ups
 
-- The reserved names in `scripts/commit_msg_hook.py` leave out `internal`, `home.arpa`, `onion` and `alt`; an address under one of them passes the hook (the closure check's first finding).
+- The reserved names in `scripts/commit_msg_hook.py` leave out `internal`, `home.arpa`, `onion` and `alt`; an address under one of them passes the hook (the closure check's first finding). An address at an IPv4 literal passes too: measured on 2026-12-23, `t@127.0.0.1` and `t@[127.0.0.1]`.
 - "A wrong identity" still stands in the hook's docstring (`scripts/commit_msg_hook.py:30`), in the capability's success text and in the Dream entry, where the epic's Outcome now says a fixture's identity.
 
 ## Verdict
@@ -40,7 +40,7 @@ No line of `AGENTS.md` was found stale by this epic's work, and none is proposed
 
 The closure check returned CLOSE with three minor findings on wording: "reserved" in STEWRD-CAP-212 promises more than the hook's list holds; the epic's Outcome said "a wrong identity" where the hook refuses a fixture's (`test@test.com` passes); and the epic's memlog said the hook runs in every linked worktree and every loop home. The epic file answers the three at its closure (its memlog, the closure lines of 2026-12-23).
 
-Two things stay open past the close: the two notes under Optional code follow-ups, and the worktrees of item 1.
+What stays open past the close: the two notes under Optional code follow-ups, and the worktrees of item 1.
 
 ## Assumptions
 
