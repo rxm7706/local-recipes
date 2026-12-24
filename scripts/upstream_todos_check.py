@@ -184,6 +184,17 @@ def check_registry(
             kind = target.get("kind")
             if kind not in VALID_TARGET_KINDS:
                 findings.append(f"{item_id}: unknown target.kind {kind!r}")
+            # The target agrees with who has to act (docs/how-to/track-upstream-todos.md).
+            fix_kind = raw.get("fix_kind")
+            repo = target.get("repo")
+            if fix_kind == "feedstock" and not (
+                isinstance(repo, str) and repo.startswith("conda-forge/") and repo.endswith("-feedstock")
+            ):
+                findings.append(
+                    f"{item_id}: fix_kind feedstock needs a conda-forge feedstock as target.repo, not {repo!r}"
+                )
+            if kind == "pr-close" and fix_kind in VALID_FIX_KINDS and fix_kind != "ours":
+                findings.append(f"{item_id}: target.kind pr-close needs fix_kind ours, not {fix_kind!r}")
         elif "target" in raw:
             findings.append(f"{item_id}: target must be a mapping")
 

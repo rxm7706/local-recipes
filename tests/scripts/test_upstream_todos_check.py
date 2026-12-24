@@ -209,9 +209,48 @@ def test_unknown_fix_kind(tmp_path: Path, value: object) -> None:
 
 @pytest.mark.parametrize("value", ["source", "feedstock", "ours"])
 def test_known_fix_kinds_pass(tmp_path: Path, value: str) -> None:
-    reg = {"schema_version": 1, "items": [_base_item(id="ok-kind", fix_kind=value)]}
+    item = _base_item(id="ok-kind", fix_kind=value)
+    item["target"]["repo"] = "conda-forge/sample-feedstock"
+    reg = {"schema_version": 1, "items": [item]}
     findings = mod.check_registry(reg, gaps_text=GAPS_DOC.read_text(encoding="utf-8"), repo_root=tmp_path)
     assert not any("ok-kind" in f for f in findings)
+
+
+@pytest.mark.parametrize(
+    "repo",
+    ["org/repo", "conda-forge/staged-recipes", "org/sample-feedstock", None],
+    ids=["project", "staged-recipes", "another-owner", "none"],
+)
+def test_a_feedstock_item_whose_target_is_no_conda_forge_feedstock(tmp_path: Path, repo: object) -> None:
+    """Steward Story 164.19: the how-to says a ``feedstock`` item's target is the feedstock that has to change."""
+    item = _base_item(id="astray", fix_kind="feedstock")
+    item["target"]["repo"] = repo
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == [f"astray: fix_kind feedstock needs a conda-forge feedstock as target.repo, not {repo!r}"]
+
+
+@pytest.mark.parametrize("fix_kind", ["source", "feedstock"])
+def test_a_pr_close_target_that_is_not_ours(tmp_path: Path, fix_kind: str) -> None:
+    """Steward Story 164.19: closing a pull request of ours is our own act."""
+    item = _base_item(id="closer", fix_kind=fix_kind)
+    item["target"].update(kind="pr-close", repo="conda-forge/sample-feedstock")
+    findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
+    assert findings == [f"closer: target.kind pr-close needs fix_kind ours, not {fix_kind!r}"]
+
+
+@pytest.mark.parametrize(
+    ("fix_kind", "repo", "kind"),
+    [
+        ("source", "conda-forge/sample-feedstock", "issue"),
+        ("feedstock", "conda-forge/sample-feedstock", "comment"),
+        ("ours", "conda-forge/staged-recipes", "pr-close"),
+    ],
+    ids=["source-filed-on-a-feedstock", "feedstock", "ours"],
+)
+def test_a_target_that_agrees_with_its_fix_kind(tmp_path: Path, fix_kind: str, repo: str, kind: str) -> None:
+    item = _base_item(id="agrees", fix_kind=fix_kind)
+    item["target"].update(repo=repo, kind=kind)
+    assert mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path) == []
 
 
 def test_observed_on_drafted(tmp_path: Path) -> None:
