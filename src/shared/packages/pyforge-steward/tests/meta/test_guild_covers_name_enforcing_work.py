@@ -8,8 +8,8 @@ which Story built it and point at that Story's plan, which must exist and read `
 station Story, or whose plan cites no done plan of that station, is the cover this test fails on.
 
 The ``tickets.py`` of BMAD v7.3.0 names a Story's new record ``-result.md``, where an earlier one is ``-plan.md``
-(Story 164.20). "Plan" in this module's messages and names of cases stands for either one: the guild entry's own
-record and the record it cites may each be a plan or a result file, and both are read the same way.
+(Story 164.20). "Plan" in this module's messages stands for either one: the guild entry's own record and the record
+it cites may each be a plan or a result file, and both are read the same way.
 
 The module reads the guild's tickets and the stations' records, so it is a live-tree test; the repository root is
 found inside a function, never at import.
@@ -106,8 +106,8 @@ def cover_problems(root: Path) -> list[str]:
     """Each cover of a guild id whose ticket names no work that enforces it: an entry that names no station Story, an
     entry with no plan, a plan that names another Story or cites no plan of the Story's station, and a cited plan that
     is missing, not ``done`` or the plan of another Story than the one named (``_station_entry_key`` must start
-    ``<N>-<M>-`` for ``<station> Story N.M``). A result file counts as a plan does, on both sides; a Story file whose
-    name ends as a record's does is not one."""
+    ``<N>-<M>-`` for ``<station> Story N.M``). A result file counts as a plan does, on both sides; a
+    cited file with an unquoted ``type: story``, ``spike`` or ``bug`` line is a ticket, not one."""
     problems: list[str] = []
     for slug, entry, tickets in _guild_entries(root):
         ids = [cover for cover in entry.get("covers", []) if GUILD_ID.fullmatch(cover)]
