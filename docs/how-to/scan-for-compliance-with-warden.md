@@ -2,8 +2,9 @@
 sources:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py
+  - src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
-verified: 2026-12-17
+verified: 2026-12-24
 ---
 
 # How to scan for compliance with warden
@@ -15,6 +16,7 @@ Use the `warden scan` CLI to check a project's Python, conda and pixi manifests 
 - You want a compliance verdict on a project directory before a change lands.
 - You are adopting the gate on a project that already has findings.
 - You need the report as JSON, or a CycloneDX SBOM beside it.
+- You want TEA's review of the changed tests in the same report.
 - A scan gave a result you do not trust and you want to check the scanner's own environment.
 
 ## When to skip this
@@ -40,11 +42,11 @@ pixi run -e pyforge-warden pyforge warden scan --self-check
 `--self-check` is a flag on `scan`, not a separate command. It checks the engines, the offline OSV database and the feed caches, scans no project and uses no network:
 
 ```text
-warden: doctor status=problem checks=7
-  [doctor] deptry ok -- within tested range <0.26,>=0.25.1
-  [doctor] osv-scanner ok -- within tested range <2.5,>=2.4.0
-  [doctor] osv-db problem -- OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY is unset or empty -- no offline OSV database configured
-  [doctor] kev-feed ok -- operating air-gapped: kev feed not present -- ...
+warden: self-check status=problem checks=7
+  [self-check] deptry ok -- within tested range <0.26,>=0.25.1
+  [self-check] osv-scanner ok -- within tested range <2.5,>=2.4.0
+  [self-check] osv-db problem -- OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY is unset or empty -- no offline OSV database configured
+  [self-check] kev-feed ok -- operating air-gapped: kev feed not present -- ...
 ```
 
 It exits `0` when every check is healthy and `2` otherwise. It never exits `1`, because it reports on the environment, not on a project.
@@ -109,6 +111,61 @@ These flags decide which findings compose which status. Each also has a key in a
 | `--warn-as-error` | A composed `warn` exits `1`; the text report prints a `[warn-as-error]` line naming why. |
 
 `--baseline PATH` suppresses the findings a committed `.warden-baseline.yaml` lists, and `--baseline-emit` prints a stanza for such a file without suppressing anything. `--bypass --reason TEXT` marks every remaining finding `bypassed` and prints a waiver stanza for a human to commit; it never writes into the scanned tree.
+
+### 7. Add TEA's review of the changed tests
+
+The optional scanner `tea-test-review` adds a review of the test files changed since `refs/remotes/origin/main` to the report, as an advisory: warden starts the review after it has composed the verdict, so neither a poor score nor what the review writes to the project changes that scan's status or exit code. That was tested on projects that do not hold warden itself; a scan of a project that holds warden's own installed files was not. The next scan reads the project as the review left it. The scanner is off by default.
+
+The review is the skill `bmad-tea-test-review`, and running a skill means starting a coding agent session. Warden does not start one by itself. It runs a command that you name, the runner. It ships no runner and does not look for one.
+
+:::caution
+The scanned project steers the agent session. The skill takes scripts, activation steps, rules, settings and facts from files of the project, and it reads the project's changed test files and other files, which an agent can take as instructions. Among them are scripts under the project's `_bmad/scripts/`; `activation_steps_prepend`, `activation_steps_append`, `on_complete` and `persistent_facts` from `_bmad/custom/bmad-tea-test-review.toml`, `_bmad/custom/bmad-tea-test-review.user.toml`, `_bmad/custom/rules.toml` and `_bmad/custom/rules.user.toml`; and settings from `_bmad/config.toml`, `_bmad/custom/config.toml`, `_bmad/custom/config.user.toml` and the `bmod.toml` of a skill folder in the project. This list is not complete: treat every file of the project as able to steer the session. Your runner's agent tool may also load instruction files, settings, hooks and skills of the project by itself, the skill `bmad-tea-test-review` among them. So enabling this scanner on a project means that project's code runs in the agent session, with whatever that session can reach. Enable it only for a project and a branch whose authors you trust, never for a pull request from outside.
+
+Warden does not confine the session, and gives it the environment of the scan, credentials included. The session can write to your terminal and into warden's own output. With this advisory on, the scan's verdict is its exit code; do not trust its printed report on its own. A session can also change the exit code: stand-in runners that signalled warden gave 130, 137 and 143. None gave 0, and nothing proves a session cannot, so a scan with this advisory on is no stronger than your trust in the project. Set the two variables for the one command, as below, not in your shell profile or a tracked file: while both are set, a scan of any project that holds the `[modules.tea]` table below starts the runner.
+:::
+
+```bash
+WARDEN_OPTIONAL_SCANNERS=tea-test-review \
+WARDEN_TEA_REVIEW_RUNNER="/absolute/path/to/your-runner" \
+pixi run -e pyforge-warden pyforge warden scan <path> --format json
+```
+
+`WARDEN_TEA_REVIEW_RUNNER` holds a command line. Quote a word that contains a space, as in a shell; no shell runs it, so variables and pipes in it do nothing. The first word must be an absolute path. A script you name after it needs one too, because the runner does not start in the project. Warden does not read a runner from a configuration key or a file.
+
+The scanned project must also hold a `[modules.tea]` table in `_bmad/custom/config.toml`. Without it the scan refuses the scanner with a `config-validation` error and exits `2`.
+
+What your runner has to do:
+
+| Part | Contract |
+| --- | --- |
+| Arguments | Your own words come first. Warden then adds `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`. `<dir>` is the absolute path of the scanned project's root. |
+| Work | Run that skill in that project, without prompting, on the test files changed in `<base>...HEAD`, then turn its Markdown report into the JSON below. The skill's `customize.toml` describes the settings for an unattended run: `headless`, `review_files` (the files to review) and `output_file_override` (where the report goes). |
+| Working folder | An empty folder that warden makes for the run and deletes after it, not the project: a command that looks a file up in its working folder does not find the project's. Your runner enters the project itself; leave it as you found it. |
+| Environment | The environment of the scan, credentials included, plus `NO_COLOR=1` and without the two variables above, so that a scan started inside the session does not start the runner again. Standard input is empty. Standard output and standard error are discarded. |
+| Output, after a review | One JSON object in `<file>`, UTF-8, at most 1,048,576 bytes: `qualityScore` (a number from 0 to 100), `recommendation` (a string) and `violations` (an object that counts the findings by severity). At least one of the first two must be there. |
+| Output, with nothing to review | `{"skipped": true, "reason": "<why>"}` in `<file>`. |
+| Exit code | `0` or `1` when the review was made; `1` says it judged the tests poor. Another code says there is no review, whatever the file holds. |
+| Time | 1800 seconds. Warden then kills the process it started, but not a session that process started, so give the session a shorter limit of its own. |
+
+For example, a review that found two high and one medium violation:
+
+```json
+{"qualityScore": 40, "recommendation": "Request Changes", "violations": {"critical": 0, "high": 2, "medium": 1, "low": 0}}
+```
+
+It appears in the report's `advisory` list, with the score, the recommendation and the findings counted by severity:
+
+```json
+{"tool": "tea-test-review", "score": 40, "recommendation": "Request Changes", "summary": "tea-test-review: recommendation=Request Changes score=40 violations(critical=0, high=2, low=0, medium=1)"}
+```
+
+When there is no review, the list holds a record with `"skipped": true` and the `reason`, and the scan goes on. This is the reason when no runner is named:
+
+```text
+no runner is named: set WARDEN_TEA_REVIEW_RUNNER to a command that runs the skill bmad-tea-test-review
+```
+
+A runner that does not exist, exits with another code, runs out of time or writes something else is reported the same way. Warden takes escape sequences and control characters out of the text the runner returns, cuts a string after 300 characters, and shows a count that is not a whole number from 0 to 1,000,000 as `unknown`. `--self-check` says whether the `[modules.tea]` table and a runner are there, and does not start the runner.
 
 ## How to tell it worked
 

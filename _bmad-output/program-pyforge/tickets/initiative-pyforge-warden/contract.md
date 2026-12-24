@@ -199,7 +199,7 @@ Each row is one variable in one unit and one role. The kernel's roles: `read` (t
 `pass-through` (credentials the fleet `git clone` inherits from `os.environ`, never put in argv or a URL; the clone
 sees only those and the allowlist `fleet._GIT_CLONE_NAMES` / `_GIT_CLONE_PREFIXES` names, and the clone's `rev-parse`
 runs without them), `set` (set for the actuator, the in-process scan or a fleet `git` call) and `setting` (a Django
-setting the host's settings module may define). The kernel reads exactly seven variables and sets exactly four for
+setting the host's settings module may define). The kernel reads exactly eight variables and sets exactly four for
 engines; its `pixi lock` (the fix-target solver's probe and a fix's re-solve) runs with `--no-install`, so it builds
 no PyPI sdist, and with the parent environment minus every variable that carries a credential
 (`engines.scrubbed_environment`), and it never runs on a copy whose manifest uses pixi-build (a `[package]` section,
@@ -215,6 +215,7 @@ names the reason and `PixiSourceBuildRefusedError` carries it into the run's fai
 | `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` | kernel | read | `pyforge/warden/vuln.py` | WARDEN-CAP-11: the offline OSV database root; unset means no database and an `indeterminate` vulnerability axis |
 | `PYFORGE_WARDEN_FEED_CACHE_DIR` | kernel | read | `pyforge/warden/feeds.py` | WARDEN-CAP-11: the KEV, EPSS and end-of-life cache root; no default |
 | `WARDEN_OPTIONAL_SCANNERS` | kernel | read | `pyforge/warden/scanner_plugins.py` | WARDEN-CAP-27: comma-separated optional scanner ids to enable (WARDEN-CAP-23, WARDEN-CAP-25) |
+| `WARDEN_TEA_REVIEW_RUNNER` | kernel | read | `pyforge/warden/engines.py` | WARDEN-CAP-23: the command line of the runner the operator names for the TEA advisory, its first word an absolute path; no default, and warden reads none from a configuration key or a file (section 10.1) |
 | `NO_COLOR` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-10: `1` for every engine subprocess, through the single subprocess helper |
 | `SEMGREP_SEND_METRICS` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-25: `off` for opengrep |
 | `OPENGREP_ENABLE_VERSION_CHECK` | kernel | set for engine | `pyforge/warden/engines.py` | WARDEN-CAP-25: `0` for opengrep |
@@ -278,7 +279,7 @@ The test derives this table from `hooks.PR_GATE_HOOK_SPECS` and reads each row's
 
 | Hook spec | Owner | What plugins do there | CAP |
 |---|---|---|---|
-| `pyforge.warden.pr_gate.scan` | `warden` | Every scanner plugin, default and optional, attaches here (`around`). | WARDEN-CAP-27 |
+| `pyforge.warden.pr_gate.scan` | `warden` | Every scanner plugin, default and optional, attaches here (`around`). The scan calls it again at `after`, once the verdict is published; `tea-test-review` starts its runner there. | WARDEN-CAP-27 |
 | `pyforge.warden.pr_gate.aggregate` | `warden` | Scanner plugins may attach to fold their output before the verdict. | WARDEN-CAP-27 |
 | `pyforge.warden.pr_gate.verdict` | `warden` | Owner-matched: only warden's `WardenVerdictOwner` publishes; a second publisher is refused. | WARDEN-CAP-27 |
 
@@ -319,7 +320,7 @@ row's entry points (`none` when there is none) and plugin class.
 | `ghas` | `warden-ghas` | `GhasScanPlugin` | Stub: no vendor SDK; the SAST slot `opengrep` sits beside it. | WARDEN-CAP-27 |
 | `profile-local` | `warden-profile-local` | `ProfileLocalScanPlugin` | Stub. | WARDEN-CAP-27 |
 | `opengrep` | none | `OpengrepScanPlugin` | Runs the `opengrep` engine (section 10.1) with the bundled `sast-rules/`; selectable only while the flag `pyforge.warden.sast_opengrep` is on (section 4). | WARDEN-CAP-25 |
-| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's `tea-test-review` (section 10.1); refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
+| `tea-test-review` | none | `TeaAdvisoryScanPlugin` | Runs BMAD TEA's skill `bmad-tea-test-review` through the runner `WARDEN_TEA_REVIEW_RUNNER` names (section 10.1), after the verdict is composed, and starts nothing when it names none; refuses with `config-validation` when the `suite:AD-9` module roster (steward's spine) has no `tea` entry. | WARDEN-CAP-23 |
 
 ## 9. The report's open slots
 
@@ -334,7 +335,7 @@ keys (present only when set) and that its builder cell names a module that exist
 |---|---|---|---|
 | `advisory[] (opengrep)` | `tool`, `rule_id`, `path`, `line`, `severity`, `summary` | none | `pyforge/warden/sast.py`: `OpengrepAdvisoryNote.to_dict` (WARDEN-CAP-25) |
 | `advisory[] (tea-test-review)` | `tool`, `score`, `recommendation`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a run with a trusted verdict (WARDEN-CAP-23) |
-| `advisory[] (tea-test-review, skipped)` | `tool`, `skipped`, `reason`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a run that started and gave no trusted verdict (WARDEN-CAP-23) |
+| `advisory[] (tea-test-review, skipped)` | `tool`, `skipped`, `reason`, `summary` | none | `pyforge/warden/tea_advisory.py`: `TeaAdvisoryScanPlugin`, a review that was not made: no usable runner is named, or its run gave no trusted verdict (WARDEN-CAP-23) |
 | `actuation` | `dry_run`, `outcomes` | none | `pyforge/warden/actuator.py`: `Actuation.to_json_dict` (WARDEN-CAP-12, WARDEN-CAP-24) |
 | `actuation.outcomes[]` | `finding_id`, `action`, `subject`, `status`, `pr_url`, `detail` | `fix_resolution`, `manifest_fix`, `ecosystem` | `pyforge/warden/actuator.py`: one per proposal, sorted by `finding_id`; `status` is `planned`, `opened`, `skipped` or `failed` (WARDEN-CAP-12, WARDEN-CAP-24, WARDEN-CAP-26) |
 | `actuation.outcomes[].fix_resolution` | `target`, `candidates`, `attempts`, `solver`, `failure_detail` | none | `pyforge/warden/fix_solver.py`: `FixTargetResolution.to_json_dict` (WARDEN-CAP-24) |
@@ -349,7 +350,7 @@ keys (present only when set) and that its builder cell names a module that exist
 Each engine runs as a subprocess through the kernel's single subprocess helper in `engines.py` (WARDEN-CAP-10). A range is a
 tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (exit 2), never a silent pass, and
 `--self-check` reports it. The test derives the rows from every `*_VERSION_RANGE` constant of `engines.py` plus
-`tea-test-review`, which has none, and reads each row's range.
+`tea-test-review`, a runner the operator names, which has none, and reads each row's range.
 
 | Engine | Tested range | Where it comes from | CAP |
 |---|---|---|---|
@@ -357,7 +358,7 @@ tested range, not a pin (NFR-C1): an engine outside it is `engine-unavailable` (
 | `osv-scanner` | `>=2.4.0,<2.5` | conda-forge, a run-dependency of the package's own `pixi.toml` at the same range; reads the offline database (section 5). | WARDEN-CAP-4, WARDEN-CAP-11 |
 | `pixi` | `>=0.85.0,<0.86` | The workspace's pixi; the floor is the root `pixi.toml`'s `requires-pixi`. The fix-target solver runs `pixi lock` on a throwaway copy. | WARDEN-CAP-24 |
 | `opengrep` | `>=1.30.2,<1.31` | The estate `SelfExplainML` channel, linux-64 only, a run-dependency of the package's `pixi.toml` at the same range. | WARDEN-CAP-25 |
-| `tea-test-review` | none | BMAD TEA's headless CLI, run as `tea-test-review --base refs/remotes/origin/main --agent claude` under an 1800 s budget, so it needs the `tea` roster entry and an agent CLI on `PATH` (`--agent claude`). No environment of the workspace holds the CLI since steward Story 173.2 (DW-steward-173-2-1). | WARDEN-CAP-23 |
+| `tea-test-review` | none | The command `WARDEN_TEA_REVIEW_RUNNER` names (section 5), which runs the skill `bmad-tea-test-review`: the operator's own words, then `--skill bmad-tea-test-review --project-root <dir> --base refs/remotes/origin/main --json <file>`, in an empty folder and without the two settings that enabled it, under a 1800 s budget. Warden ships no runner and does not look for one. It reads the JSON object in `<file>` on exit 0 or 1, and on no other code, and bounds and cleans what it reads; the whole contract is the docstring of `pyforge/warden/tea_advisory.py`. Needs the `tea` roster entry (`spec-pyforge-steward:STEWRD-CAP-33`). | WARDEN-CAP-23 |
 
 ### 10.2 Bundled data
 
@@ -465,7 +466,7 @@ exists in that Spec and that each path named exists.
 | The MCP face: `start_audit` and `get_audit` (section 6) | `django_warden_fabric/mcp_asgi.py` | `spec-pyforge-unifying-strategy:UNIFY-CAP-4`, `spec-pyforge-unifying-strategy:UNIFY-CAP-20` |
 | The station skill and the persona | `.claude/skills/pyforge-warden/`, `.claude/skills/bmad-agent-warden/` | `spec-pyforge-unifying-strategy:UNIFY-CAP-15`, `spec-pyforge-unifying-strategy:UNIFY-CAP-16` |
 | The two review lenses warden wields, `bmad-os-review-pr` and `bmad-os-findings-triage` (warden Story 11.1) | `.claude/skills/bmad-os-review-pr/`, `.claude/skills/bmad-os-findings-triage/` | `spec-pyforge-steward:STEWRD-CAP-32` (Station routing) |
-| The TEA advisory's roster entry, `[modules.tea]` of `_bmad/custom/config.toml` (section 10.1); the command it also needs is provisioned nowhere (DW-steward-173-2-1) | steward's `provision --module tea` | `spec-pyforge-steward:STEWRD-CAP-33` |
+| The TEA advisory's provisioning: the `tea` roster entry and the `tea-test-review` task (section 10.1) | steward's `provision --module tea` | `spec-pyforge-steward:STEWRD-CAP-33` |
 
 ### Recorded as-is
 

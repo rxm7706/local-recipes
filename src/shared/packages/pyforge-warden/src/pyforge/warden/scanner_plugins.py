@@ -2,10 +2,10 @@
 
 Wraps today's ``register_engine`` factories as the default plugin bundle.
 Optional commercial scanners are stubs (no vendor SDKs). ``tea-test-review``
-(Story 11.2) is not a stub: it shells out to TEA's CLI of that name and
-appends a non-``Finding`` advisory note, never a stub finding. No environment
-of this estate holds that CLI since steward Story 173.2, so here it adds
-nothing; see ``tea_advisory.py``. Plugins register through ``pyforge.core.hooks`` only;
+(Story 11.2) is the one optional scanner that is real production wiring,
+not a stub -- it runs the command the operator names (Story 40.1) and
+appends a non-``Finding`` advisory note, never a stub finding; see
+``tea_advisory.py``. Plugins register through ``pyforge.core.hooks`` only;
 this module does not ship a second loader and does not
 ``load_entry_points()`` the shared group (other stations' plugins would
 load).
@@ -220,7 +220,7 @@ def scanner_plugin_registry() -> PluginRegistry:
         registry.register(cls())
     # Story 11.2: registered directly (not via OPTIONAL_SCAN_PLUGINS -- see
     # the OPTIONAL_SCANNER_IDS comment above). No injected runner here: a
-    # shipped registry always resolves the real tea-test-review binary.
+    # shipped registry runs the command the operator's setting names.
     registry.register(TeaAdvisoryScanPlugin())
     # Story 15.1: SAST advisory lens (CAP-25) — registered directly like TEA.
     registry.register(OpengrepScanPlugin())

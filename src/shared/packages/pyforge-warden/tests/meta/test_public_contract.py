@@ -79,8 +79,8 @@ SET = "set"
 PASS_THROUGH = "pass-through"
 SETTING = "setting"
 
-# Story 26.1's frozen equalities (the spec's own words: the derived kernel read set is exactly the seven,
-# the set-for-engine set exactly the four).
+# Story 26.1's frozen equalities: the derived kernel read set (Story 40.1 added its eighth, the TEA runner)
+# and the set-for-engine set.
 KERNEL_READS = frozenset(
     {
         "GH_TOKEN",
@@ -90,6 +90,7 @@ KERNEL_READS = frozenset(
         "OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY",
         "PYFORGE_WARDEN_FEED_CACHE_DIR",
         "WARDEN_OPTIONAL_SCANNERS",
+        "WARDEN_TEA_REVIEW_RUNNER",
     }
 )
 KERNEL_SETS_FOR_ENGINE = frozenset(
@@ -719,7 +720,7 @@ def test_flags_match_code_tree_and_overlays(contract_text: str) -> None:
     assert _live_flag_problems(contract_text) == []
 
 
-def test_kernel_env_reads_are_exactly_the_seven() -> None:
+def test_kernel_env_reads_are_exactly_the_eight() -> None:
     assert _role(_kernel_env(), READ) == KERNEL_READS
 
 
