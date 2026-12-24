@@ -3516,3 +3516,32 @@ def test_an_untracked_story_file_of_an_unknown_type_leaves_its_entrys_own_findin
     subprocess.run([git, "-C", str(root), "rm", "-q", "--cached", str(story)], check=True)
 
     assert _kinds(_tree_json(root, capsys)[1]) == ["flag-story-file-missing"]
+
+
+def test_a_tickets_kind_is_its_story_files_type_where_it_has_one(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """`tickets.py` reads the kind from the Story file, so an entry left at `type: spike` hides no Story."""
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Became a story", type="spike", story={"type": "story"}),
+        kit.Entry(id=2, title="Became a spike", story={"type": "spike"}),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+
+
+@pytest.mark.parametrize("kind", ["Story", "task", ""])
+def test_an_entry_of_an_unknown_kind_with_no_story_file_is_judged_as_a_story(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str
+):
+    root = _fixture(tmp_path)
+    _v7_store(root, kit.Entry(id=1, title="Bare entry", table={"type": kind}))
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert (rc, _kinds(payload)) == (1, ["flag-story-file-missing"])

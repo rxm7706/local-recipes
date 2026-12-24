@@ -389,6 +389,7 @@ def in_v7_scope(kind: str, *, ref: str, from_v6: bool, listed: Collection[str]) 
     ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``from_v6`` whether the ticket
     came from a v6 story spec, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
     and `bug` is read as a Story, so a ticket whose kind is missing or misspelt is judged and not passed over.
+    ``from_v6`` is the entry's `v6_key`: `tickets.py` never writes the field, and the gate trusts it.
     """
     return not from_v6 and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed
 
