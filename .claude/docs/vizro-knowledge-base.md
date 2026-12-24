@@ -5,8 +5,9 @@ knowledge base that lets an AI coding agent build, test, embed and operate Vizro
 dashboards fed by Kedro pipelines.
 
 This page describes one version: `vizro` 1.0.1, the newest release and the newest on conda-forge on that day, with `vizro-mcp`
-0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment holds `vizro` 1.0.1 in the lock. It moved there from
-0.1.60 on 2026-12-24; section 2 says what a move from 0.1.x takes and what this one took.
+0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment holds `vizro` 1.0.1 in the lock, with `pandas`
+3.0.6 where this page's checks ran on 2.3.3 (section 15). It moved there from 0.1.60 on 2026-12-24; section 2 says what a
+move from 0.1.x takes and what this one took.
 
 Agents: read section 1 first. For an error message go to section 13. For a task from start to finish go to section 14.
 
@@ -1541,7 +1542,7 @@ stops the whole application (section 13.2), and a page without one fails quietly
 
 ## 15. Gaps
 
-The checks behind this page ran with `pandas` 2.3.3. This repository's root `pixi.toml` floors `pandas` at 3.x, so
+The checks behind this page ran with `pandas` 2.3.3. This repository's `pyforge-atlas` environment holds `pandas` 3.0.6, so
 behaviour that depends on pandas (filters on column types, null handling, the datasets the Kedro helper loads) is
 unverified on pandas 3.
 
@@ -1611,4 +1612,3 @@ An overview from outside upstream was treated as a list of leads. Each was check
 | Catalog data refreshes when pipelines run again, without a restart | Confirmed for data **[run]**; not for schema, new datasets or new pages; a cache delays it | section 8.4 |
 | Supported dataset types | Pandas only, by a text match on the type name | section 8.3 |
 | Four configuration syntaxes: pydantic, Python dict, YAML, JSON | Confirmed. The last three need explicit `type` keys, and cannot define custom classes | `docs/user-guides/dashboard`; section 3.2 |
-

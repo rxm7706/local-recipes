@@ -303,7 +303,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-264 (FR-264): One leaf module shall run the ticket tree's own script to read the tree ← spec-pyforge-core:CORE-CAP-17
 - MARSHL-REQ-265 (FR-265): The testing kit shall write a small v7 store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
 - MARSHL-REQ-266 (FR-266): The build harness shall launch `bmad-agent-dev` in auto mode and read the Story's status from its plan or result file ← MARSHL-CAP-313
-- MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its `## Review` heading ← MARSHL-CAP-314
+- MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its Markdown-parsed `## Review` heading ← MARSHL-CAP-314
 - MARSHL-REQ-268 (FR-268): WHEN a result file carries no `risk`, Marshal shall review the Story in full and ask for no follow-up review by key ← MARSHL-CAP-314
 - MARSHL-REQ-269 (FR-269): WHEN a build records a deferral, Marshal shall carry it to the initiative's deferred-work ledger from the file v7.3.0 writes ← MARSHL-CAP-314
 - MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314

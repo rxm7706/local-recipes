@@ -4,6 +4,8 @@ ticket: 3
 status: done
 ---
 
+The entry covers `STEWRD-REQ-84` and `STEWRD-CAP-30`.
+
 ## Verification & AC Proof
 
 In the commands, `$Q` is `~/.cache/pyforge-w46/when-quiet-ends.sh`, `$PY` is `.pixi/envs/pyforge-steward/bin/python`,
