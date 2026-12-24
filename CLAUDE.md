@@ -10,9 +10,9 @@ import below — keep this line bare (SCRIBE-CAP-27).
 
 ## Interactive session path
 
-`marshal factory dispatch` / `spin` are the **measured** path (policy-rendered, journaled,
-benchmarked). An interactive Claude Code session on the shared checkout is the **documented
-convenience path** — the same instruments, wired by hand, from repo root:
+`marshal factory dispatch` is the **measured** path (policy-rendered, journaled, benchmarked);
+`marshal factory spin` is parked (`MRS-SPIN-019`). An interactive Claude Code session on the shared
+checkout is the **documented convenience path** — the same instruments, wired by hand, from repo root:
 
 ```bash
 caveman-install --only claude --with-hooks   # once per machine: output-compression skill + hooks

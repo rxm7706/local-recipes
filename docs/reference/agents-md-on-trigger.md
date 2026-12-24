@@ -29,7 +29,7 @@ each section states the v7 form of the root's rule, and what the move made moot 
 | Meeting a BMAD v7 name or command, or installing, updating or upgrading BMAD | § Known pitfalls, BMAD v7 is installed; an upgrade goes through steward |
 | Checking a claim about rattler-build, pixi, conda-smithy or conda-forge policy, or moving one of their pins | § Known pitfalls, conda-forge upstream facts have a dated snapshot and a card |
 | Meeting the retired 6.x dev-skill name in a loop policy | § Known pitfalls, `DevPolicy.skill` is an adapter discriminator |
-| Writing a plan's status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
+| Writing a status or a ticket from a worktree | § Known pitfalls, The planning store is per worktree |
 | A scribe lane reds while another preflight runs | § Known pitfalls, One full `pr-preflight` at a time per machine |
 | Applying a behavioural principle: its full text and rulings | § Behavioural guidelines |
 | Capturing, recalling or promoting a team record; the entries every PR author hits | § Team memory |
@@ -59,19 +59,21 @@ each section states the v7 form of the root's rule, and what the move made moot 
    beside its initiative ticket; they decompose the Spec and never stand in for it (Charter § The
    Lexicon §2).
 2. **Keep status current, whoever does the work** (Claude, Cursor, Gemini, Devin, Copilot, a human,
-   any framework). A Story's status is its plan's own frontmatter `status` (`story-<slug>-plan.md`
-   beside its epic's `tickets.toml`), the only status: `draft → ready-for-dev → in-progress →
+   any framework). A Story's only status is the frontmatter `status` of one file beside its epic's
+   `tickets.toml`: its plan, `story-<slug>-plan.md`, where it has one, else its result file,
+   `story-<slug>-result.md`. It runs `draft → ready-for-dev → in-progress →
    in-review → built → done`, where `built` is a build's last status and marshal marks `done`
    (ruling (b)); marshal's one status table is
    `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py`, and
    `_bmad/method/scripts/tickets.py status` reads the tree. A requirement line carries its dates
    (`(ready <date>)`, then `(shipped <date>)` once met; the chain standard,
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4);
-   a plan moves as § *Behavioural guidelines* item 6 says.
-3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-agent-dev`) can drive
-   a ready Story's build unattended. The default way to run
-   a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
-   both journal the run and benchmark it against the shared substrate/compression layers.
+   a status moves as § *Behavioural guidelines* item 6 says.
+3. **Autonomy, and the measured front door.** Marshal can drive a ready Story's build unattended
+   through `bmad-agent-dev`. The default way to run a story is `marshal factory dispatch`: it
+   journals the run and benchmarks it against the shared substrate/compression layers.
+   `marshal factory spin`, the multi-story path through `bmad-loop`, is parked and refuses with
+   `MRS-SPIN-019` (MARSHL-CAP-309).
    Invoking `bmad-agent-dev` bare is a sanctioned but unmeasured path — it forgoes those layers,
    the journal entry, and the per-harness savings benchmark that reads it.
 4. **Gap-closure is not exempt, nor is realization work.** Closing a realization gap, realizing a
@@ -201,7 +203,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 
 ### The planning store is per worktree
 
-- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a plan's status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
+- Only `implementation-artifacts/` is the backlinked Tier-3 store shared across a station's worktrees. The planning store, `_bmad-output/program-pyforge/` — every ticket, `tickets.toml`, plan and memlog — is an ordinary per-worktree tracked tree; never point a status write or a ticket edit at another worktree's copy or the primary checkout. Caught twice independently on the v6 store (2026-09-06/07, parallel build dispatches): an agent told its own implementation subagent the ledger was backlinked, and the subagent wrote the status flip into the shared primary checkout instead of its own worktree.
 
 ### One full `pr-preflight` at a time per machine
 
@@ -231,16 +233,17 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    carries it as a requirement line written through `bmad-agent-po`, and a numbered Story, an entry
    of the ticket tree, precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
    not exempt; a standalone `recipes/` change is the one carve-out (§ *Dream-first workflow* item 5).
-6. **State over action** — when a harness drives (`marshal factory dispatch` / `spin`, `bmad-loop`,
-   `bmad-agent-dev`), report progress by moving the plan's frontmatter `status` through
+6. **State over action** — when a harness drives (`marshal factory dispatch`, `bmad-loop`,
+   `bmad-agent-dev`, or `marshal factory spin`, which is parked), report progress by moving the Story's
+   frontmatter `status`, in its plan where it has one, else in its result file, through
    `draft → ready-for-dev → in-progress → in-review → built`, where a build stops, and marshal marks
-   `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by
-   narrating in chat. That is the ladder of marshal's one status table,
+   `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by narrating
+   in chat. That is the ladder of marshal's one status table,
    `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py`.
 7. **Harness-owned ledgers are read-only** — inside a harness run, never write what it writes (the
-   run's own state under Tier 3, and a plan's `done`); change the plan and let the harness
-   reconcile. Outside a run, a ticket's mark goes through the ticket tree's own script (§ Policy
-   detail).
+   run's own state under Tier 3, and a plan's `done`); change the Story's plan where it has one, else
+   its result file, and let the harness reconcile. Outside a run, a ticket's mark goes through the
+   ticket tree's own script (§ Policy detail).
 8. **Implementation and review stay separate** — implementation and adversarial review never run as
    one persona in one session: the reviewer reads the diff against the Spec, not the implementer's
    summary, and a failed review sends the story back with its failures recorded in the plan.
@@ -512,8 +515,8 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
    - A hand-landed story merges with `--subject "Merge <slug>/<key> into main"` so
      `landing_evidence` can read the key.
    - One PR may carry stories from several stations (#2240, #2319): each story still lives in its own
-     station's ticket tree with its own plan; the merge subject names one key; marshal marks each
-     landed plan `done`.
+     station's ticket tree with its own plan or result file; the merge subject names one key; marshal
+     marks each landed Story `done`.
 8. **New Dreams — Dream Registry & Doctor Hygiene Tests**:
    - When creating a new Tier-0 Dream in `docs/dreams/<slug>.md`, add its table row to `docs/dreams/README.md`.
    - Run `pixi run -e pyforge-doctor pyforge-doctor-test` to ensure `test_live_tree_dream_readme_missing_count` and `dreams-hygiene` pass.
