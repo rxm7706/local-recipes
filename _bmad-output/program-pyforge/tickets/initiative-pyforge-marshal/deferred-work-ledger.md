@@ -12119,3 +12119,14 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
   status: open
+
+### DW-marshal-142-4-1: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-marshal-s-verification-binds-to-the-proof-table-a-v7-3-0-bui-result.md`
+  summary: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+  evidence: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039` binds when there is a text to read, and a probe with neither file ends with the verdict `clean`, no finding and no `spec_binding`, so a build that wrote nothing passes this check. Severity: medium
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039
+  origin: spec-deferred edddde0e23c0 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.4
+  status: open
