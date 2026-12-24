@@ -12085,3 +12085,14 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-marshal-142-1-3: The land gate's reading of a review's verdict departs from how markdown reads a file in six forms, and a plan's `blocked_reason` reads differently from before Story 142.1 in three
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md`
+  summary: The land gate's reading of a review's verdict departs from how markdown reads a file in six forms, and a plan's `blocked_reason` reads differently from before Story 142.1 in three
+  evidence: 2026-12-24, found by the second independent review of Story 142.1 with its probes, on commit 800a96c9; no tracked file holds any of these forms (the review's store check over 3,714 tracked files found no reading that differs from the base). Looser than the rule: an inner code fence indented eight blanks closes the outer fence, so a quoted `- Verdict: PASS` inside a fence decides; a fence line indented four blanks opens a fence that hides a later `## Re-review` whose closing line is FAIL; a level-1 heading or an underlined level-2 heading after a failing verdict does not end the section, so a passing line below it decides; a review heading inside an HTML comment is read; an empty or null `review` key owes nothing, as `none` does. Stricter than the rule: a verdict line whose list marker is `+ ` or `1. ` is refused, and the heading `## The review_model key` opens a review section. A plan's `blocked_reason` reads differently from the base dab3ff93 in three forms: an indented key under another key was read and is not, an unquoted sentence was not read and is, and `null` was read as that word and is read as nothing. A later round on the lane branch drafted fixes for the fences, the underscore and the plan's reading; it was not landed, because its fence rule let through two shapes that 800a96c9 refuses.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:454
+  origin: spec-deferred 309313fedb41 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
