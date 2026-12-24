@@ -8,7 +8,7 @@ status: in-review
 
 ## What was built
 
-Section 1 of `CHAIN-STANDARD.md` draws the program tree. Sections 0 to 7, 9, 11 and 12 name the v7 ticket, memlog,
+This Story covers CHNSTN-CAP-9. Section 1 of `CHAIN-STANDARD.md` draws the program tree. Sections 0 to 7, 9, 11 and 12 name the v7 ticket, memlog,
 epic, Story, plan and result file beside the v6 names they replaced. A capability is cited by its prefixed id. Section 4
 states the station status that CHNSTN-CAP-6 has stated since 2026-12-24. Sections 8 and 10 were not edited (the sha1 of
 each section's text is the same at `d0845972` and on this branch).
