@@ -43,8 +43,8 @@ was observed in it.
 
 This repository's atlas environments (`pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack`) hold in
 the lock the versions this page describes: `kedro` 1.9.0, `kedro-datasets` 9.6.0, `kedro-dagster` 0.8.1,
-`kedro-telemetry` 0.9.0 and `kedro-viz` 12.6.0. Three differ: `dagster` is 1.13.28 (section 11.3 says why),
-`openlineage-python` is 1.55.0, and `pandas` is 3.0.6, where this page was verified on 2.3.3.
+`kedro-telemetry` 0.9.0 and `kedro-viz` 12.6.0. Four differ: `python` is 3.14.10, `dagster` is 1.13.28 (section 11.3
+says why), `openlineage-python` is 1.55.0, and `pandas` is 3.0.6, where this page was verified on 2.3.3.
 
 ### 0.2 Combinations that do not work
 
@@ -1569,8 +1569,8 @@ Facts for whoever maintains these files.
   `typer <0.26` [obs, `pixi search`], and the estate floors `typer` above that. The session moving the atlas
   environments reported on 2026-12-24 that 1.13.28 is the last release without the cap, so those environments keep
   it. This page still describes 1.13.35, the newest on conda-forge.
-- This page was verified in an environment solved with `pandas <3` (2.3.3). The repository's root `pixi.toml` floors
-  `pandas` at 3.x, so every statement here about a pandas-backed dataset is unverified on pandas 3.
+- This page was verified in an environment solved with `pandas <3` (2.3.3). This repository's atlas
+  environments hold `pandas` 3.0.6, so every statement here about a pandas-backed dataset is unverified there.
 - `pixi.toml` asks for `kedro-mcp` with `fastmcp >=4.2.10` in the `local-recipes` environment. The lock holds the same
   conda-forge build that fails on import (section 4.1).
 
