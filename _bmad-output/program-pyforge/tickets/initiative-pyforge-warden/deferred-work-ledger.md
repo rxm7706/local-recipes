@@ -1447,3 +1447,14 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-warden-40-2: A scanned project can turn the TEA advisory's flag on for itself.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-s-tea-advisory-runs-the-skill/tickets/story-the-tea-advisory-starts-nothing-while-its-flag-is-off-result.md`
+  summary: A scanned project can turn the TEA advisory's flag on for itself.
+  evidence: A scanned project can turn the TEA advisory's flag on for itself. `resolve_flags_path` at src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py:43 reads the first flag tree it finds from the folder a command starts in, upwards, when `PYFORGE_FLAGS_PATH` is not set and also, without a message, when it names no file. A scan started inside a project that holds its own `src/platform/config/flags.json` reads that tree, so the project decides `pyforge.warden.tea_test_review`; a stand-in runner started that way in the build and in the review of warden Story 40.2. The scanner and the runner still have to be set by the operator, and the how-to says all of this. Severity: medium
+  location: src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py:43
+  origin: spec-deferred 39891fbb3817 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open

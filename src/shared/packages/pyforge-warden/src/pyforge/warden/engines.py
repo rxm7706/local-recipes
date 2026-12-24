@@ -1083,7 +1083,7 @@ def _doctor_check_tea(target: Path) -> DoctorCheck:
     elif enabled:
         message = (
             f"tea-test-review: [modules.tea] roster entry present, a runner named, the flag {TEA_TEST_REVIEW_FLAG} on "
-            "and the scanner enabled -- a scan of this project starts the runner"
+            "and the scanner enabled -- a scan of this project tries to start the runner"
         )
     else:
         message = (

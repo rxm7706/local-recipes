@@ -118,14 +118,14 @@ The optional scanner `tea-test-review` adds a review of the test files changed s
 
 The review is the skill `bmad-tea-test-review`, and running a skill means starting a coding agent session. Warden does not start one by itself. It runs a command that you name, the runner. It ships no runner and does not look for one.
 
-A scan starts the runner when three conditions hold: the flag is on, the scanner is enabled, and a runner is named. The flag is off in each environment of `src/platform/config/flag-overlays.json`, so turning it on is your act. By turning it on you take on what the caution says: from then on two environment variables are enough for a scan to start an agent session that the scanned project steers and warden does not confine.
+A scan starts the runner when three conditions hold: the flag is on, the scanner is enabled, and a runner is named. The flag is off in each environment of `src/platform/config/flag-overlays.json`, so in that tree turning it on is your act. By turning it on you take on what the caution says: from then on two environment variables are enough for a scan to start an agent session that the scanned project steers and warden does not confine.
 
 :::caution
 The scanned project steers the agent session. The skill takes scripts, activation steps, rules, settings and facts from files of the project, and it reads the project's changed test files and other files, which an agent can take as instructions. Among them are scripts under the project's `_bmad/scripts/`; `activation_steps_prepend`, `activation_steps_append`, `on_complete` and `persistent_facts` from `_bmad/custom/bmad-tea-test-review.toml`, `_bmad/custom/bmad-tea-test-review.user.toml`, `_bmad/custom/rules.toml` and `_bmad/custom/rules.user.toml`; and settings from `_bmad/config.toml`, `_bmad/custom/config.toml`, `_bmad/custom/config.user.toml` and the `bmod.toml` of a skill folder in the project. This list is not complete: treat every file of the project as able to steer the session. Your runner's agent tool may also load instruction files, settings, hooks and skills of the project by itself, the skill `bmad-tea-test-review` among them. So enabling this scanner on a project means that project's code runs in the agent session, with whatever that session can reach. Enable it only for a project and a branch whose authors you trust, never for a pull request from outside.
 
 Warden does not confine the session, and gives it the environment of the scan, credentials included. The session can write to your terminal and into warden's own output. With this advisory on, the scan's verdict is its exit code; do not trust its printed report on its own. A session can also change the exit code: stand-in runners that signalled warden gave 130, 137 and 143. None gave 0, and nothing proves a session cannot, so a scan with this advisory on is no stronger than your trust in the project. Set the three variables for the one command, as below, not in your shell profile or a tracked file: while they are set, a scan of any project that holds the `[modules.tea]` table below starts the runner.
 
-The flag is a guard for you, not against the project. Without `PYFORGE_FLAGS_PATH` warden reads the flag tree it finds from the folder you start it in, upwards, so a scan started inside a project that holds its own `src/platform/config/flags.json` reads that one.
+The flag is a guard for you, not against the project. Without `PYFORGE_FLAGS_PATH`, or when it names no file, warden reads the flag tree it finds from the folder you start it in, upwards, so a scan started inside a project that holds its own `src/platform/config/flags.json` reads that one.
 :::
 
 Turn the flag on first, in a copy of the flag tree, so that no tracked file changes. From the root of the repository:
@@ -190,7 +190,7 @@ This is the reason when the flag is on and no runner is named:
 no runner is named: set WARDEN_TEA_REVIEW_RUNNER to a command that runs the skill bmad-tea-test-review
 ```
 
-A runner that does not exist, exits with another code, runs out of time or writes something else is reported the same way. Warden takes escape sequences and control characters out of the text the runner returns, cuts a string after 300 characters, and shows a count that is not a whole number from 0 to 1,000,000 as `unknown`. `--self-check` says whether the `[modules.tea]` table and a runner are there and, when `WARDEN_OPTIONAL_SCANNERS` enables the scanner, whether the flag is on. It does not start the runner.
+A runner that does not exist, exits with another code, runs out of time or writes something else is reported the same way. Warden takes escape sequences and control characters out of the text the runner returns, cuts a string after 300 characters, and shows a count that is not a whole number from 0 to 1,000,000 as `unknown`. `--self-check` says whether the `[modules.tea]` table and a runner are there and, when `WARDEN_OPTIONAL_SCANNERS` enables the scanner, says so when the flag is off. It does not start the runner.
 
 ## How to tell it worked
 

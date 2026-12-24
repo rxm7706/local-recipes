@@ -518,6 +518,7 @@ def test_self_check_reports_the_flag_of_an_enabled_tea_advisory(
     assert "pyforge.warden.tea_test_review" in tea_line
     assert ("the flag pyforge.warden.tea_test_review is off" in tea_line) is (variant == "off")
     assert ("PYFORGE_FLAGS_PATH" in tea_line) is (variant == "off")
+    assert ("a scan of this project tries to start the runner" in tea_line) is (variant == "on")
 
 
 def test_self_check_counts_a_flag_it_cannot_read_as_off(monkeypatch, capsys, tmp_path, tea_ready, commands):

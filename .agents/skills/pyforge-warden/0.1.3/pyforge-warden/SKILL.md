@@ -113,7 +113,8 @@ the OSV database and the KEV, EPSS and end-of-life feeds. Its JSON document keep
 while three conditions hold: the flag `pyforge.warden.tea_test_review` is on, `WARDEN_OPTIONAL_SCANNERS` enables the
 scanner, and `WARDEN_TEA_REVIEW_RUNNER` names a runner. The flag is off in each environment of the flag tree. Do not
 turn it on, enable the scanner or name a runner without the operator's explicit ask. An enabled scanner that did not
-run leaves one record in the report's `advisory` list, with the reason.
+run leaves one record in the report's `advisory` list, with the reason. One case differs: with the flag on and no
+`[modules.tea]` table in the project, the scan records a `config-validation` error and exits 2.
 <!-- [/MANUAL:additional-notes] -->
 
 ## Station MCP runner

@@ -8,7 +8,7 @@ status: in-review
 
 WARDEN-REQ-52, WARDEN-CAP-23.
 
-In the tables, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/`, TEA is `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`, and SELF is `src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py`. Line numbers are those of `811ac79b`, the lane's code commit. The scratch folder is `warden-40-2`.
+In the tables, `K/` is `src/shared/packages/pyforge-warden/src/pyforge/warden/`, TEA is `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`, and SELF is `src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py`. Line numbers are those of `811ac79b`, the lane's code commit; the how-to's are those of `6612db26`. The scratch folder is `warden-40-2`.
 
 ## Verification & AC Proof
 
@@ -100,4 +100,20 @@ Warden's other test files, each run alone, each exit 0:
 - A scan with the flag off that the station's MCP face or a fleet scan starts.
 - The how-to's `sed` command with a `sed` other than GNU's.
 
+## Follow-ups
+
+- A scanned project can turn the TEA advisory's flag on for itself. `resolve_flags_path` at src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py:43 reads the first flag tree it finds from the folder a command starts in, upwards, when `PYFORGE_FLAGS_PATH` is not set and also, without a message, when it names no file. A scan started inside a project that holds its own `src/platform/config/flags.json` reads that tree, so the project decides `pyforge.warden.tea_test_review`; a stand-in runner started that way in the build and in the review of warden Story 40.2. The scanner and the runner still have to be set by the operator, and the how-to says all of this. Severity: medium
+
 ## Review
+
+One round by an independent reviewer, who did not build the Story, on `e20450c3..6612db26` and the merge `92189322`. The report is in the scratch folder `review-40-2` of this effort. It ended with FAIL (wording): no fault in the code, four texts not true in one case each, and one new message no test held. Under the operator's rule of 2026-12-24 for this effort, the lead corrected the texts and closed the review.
+
+| Finding | What the lead did |
+| --- | --- |
+| 1, the line numbers of the how-to | the sentence above the table names both commits |
+| 2, a `PYFORGE_FLAGS_PATH` that names no file | the reviewer's texts in the how-to, and the item under `## Follow-ups` |
+| 3, `--self-check` and the flag | the reviewer's texts in the how-to and the companion; `engines.py:1086` says "tries to start" |
+| 4, the scan with no `[modules.tea]` table | one sentence in the compiled skill |
+| 5, the message of an enabled scanner with the flag on | one more assertion in `test_self_check_reports_the_flag_of_an_enabled_tea_advisory` |
+
+- Verdict: PASS
