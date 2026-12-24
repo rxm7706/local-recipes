@@ -1,7 +1,7 @@
 ---
 title: "a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one"
 ticket: 1
-status: in-review
+status: done
 ---
 
 # 179.1 result

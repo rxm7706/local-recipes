@@ -2148,7 +2148,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-215"
     cited_as: ["spec-pyforge-steward CAP-215", "spec-pyforge-steward:CAP-215", "pyforge-steward:CAP-215"]
     handle: "Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict."
-    marker: "(ready 2026-12-24)"
+    marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "PLTFRM-CAP-1"
     spec: "pyforge-unifying-strategy"
