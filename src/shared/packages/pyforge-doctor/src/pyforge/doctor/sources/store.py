@@ -26,7 +26,7 @@ What it hands a source, for one initiative:
   (doctor Story 83.6);
 * ``deferred_work_ledger``: the initiative's ledger, when it has one, and ``deferred_work_ledger_path``: where it is,
   for a writer that creates it (doctor Story 83.7); ``initiative_deferred_work``: the ``deferred-work.md`` beside it,
-  which ``bmad-code-review`` appends to (marshal Story 142.2);
+  whose every bullet is a deferral (marshal Story 142.2);
 * ``initiative_memlog``: where the initiative's ``.memlog.md`` is, which every Spec of the initiative shares (doctor
   Story 83.4);
 * ``tier3_folder``: a station's gitignored Tier-3 folder, which may be absent (operator ruling 2026-12-07 (ae)), and
@@ -927,9 +927,10 @@ def deferred_work_ledger_path(repo_root: Path, initiative: str) -> Path:
 
 
 def initiative_deferred_work(repo_root: Path, initiative: str) -> Path:
-    """Where ``initiative``'s ``deferred-work.md`` is, beside its ticket, whether or not it is there: the file
-    ``bmad-code-review`` appends a deferred finding to, which the intake carries to the ledger (marshal Story 142.2).
-    Raises ``StoreUnavailable`` as ``initiative_folder`` does."""
+    """Where ``initiative``'s ``deferred-work.md`` is, beside its ticket, whether or not it is there: the file the
+    intake carries each bullet of to the ledger (marshal Story 142.2). A BMAD v7.3.0 build or review writes there when
+    ``core.active_initiative`` is set, which no tracked file of this repository does (``DW-marshal-142-2-1``). Raises
+    ``StoreUnavailable`` as ``initiative_folder`` does."""
     return initiative_folder(repo_root, initiative) / _DEFERRED_WORK
 
 

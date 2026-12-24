@@ -1,10 +1,12 @@
 """A deferral written as a bullet reaches the deferred-work check (marshal Story 142.2, MARSHL-REQ-269).
 
 A BMAD v7.3.0 build has no ``deferred:`` list. The team's build settings give it one form for a problem it leaves, a
-bullet under ``## Follow-ups`` of its ``-result.md``, and ``bmad-code-review`` appends a bullet under ``## Deferred
-from: ...`` of the initiative's ``deferred-work.md``. ``chain.parse_bullet_deferrals`` reads both, and
-``chain.discover_plan_deferrals`` hands them to the ``deferred-work`` check and to the intake beside the frontmatter
-items. Each tree here is a program store the testing kit builds; the intake script's own tests are in
+bullet under ``## Follow-ups`` of its ``-result.md``. An initiative's ``deferred-work.md`` holds nothing but deferrals,
+so each of its bullets is one. ``chain.parse_bullet_deferrals`` reads both files, and
+``chain.discover_plan_deferrals`` hands the bullets to the ``deferred-work`` check and to the intake beside the
+frontmatter items. ``bmad-code-review`` appends its deferred findings to that ``deferred-work.md`` when
+``core.active_initiative`` is set, and to a file no reader takes when it is not (``DW-marshal-142-2-1``). Each tree
+here is a program store the testing kit builds; the intake script's own tests are in
 ``tests/scripts/test_deferred_work_intake.py``.
 """
 
@@ -28,10 +30,10 @@ _ITEM = '---\ntitle: "Canary"\nticket: 1\nstatus: built\ndeferred:\n  - summary:
 
 def _build(target: Path, *, result: str | None = None, notes: str | None = None, plan: str | None = None) -> Path:
     """A store whose doctor initiative holds the entry 14.1 with a story file, ``result`` as its result file (or
-    ``plan`` as its plan), ``notes`` as the initiative's ``deferred-work.md``, and two source files a bullet may name.
+    ``plan`` as its plan), ``notes`` as the initiative's ``deferred-work.md``, and four files a bullet may name.
     Returns the initiative's folder."""
-    for name in ("a", "b"):
-        path = target / "src" / f"{name}.py"
+    for name in ("src/a.py", "src/b.py", "Makefile", "scripts/tool"):
+        path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("X = 1\n", encoding="utf-8")
     files = {_RESULT: result} if result is not None else {}
@@ -68,9 +70,11 @@ def _open(target: Path) -> list[str]:
 
 
 def _ingest(target: Path) -> str:
-    """Append every finding's ledger block, as the intake renders it; the ledger's text."""
+    """Append the ledger block of each finding that has none, as the intake renders it; the ledger's text."""
     ledger = store.deferred_work_ledger_path(target, "doctor")
     for finding in _found(target):
+        if chain.frontmatter_deferral_in_tracked(finding, ledger.read_text(encoding="utf-8")):
+            continue
         new_id = chain.mint_id_for_entry(
             chain.legacy_entry_for_frontmatter_deferral(finding), "doctor", target / "no-tier3.md", ledger
         )
@@ -105,7 +109,7 @@ def test_a_result_file_s_follow_up_bullet_is_a_deferral(tmp_path: Path) -> None:
     assert _open(tmp_path) == []
 
 
-def test_a_review_s_bullet_in_the_initiative_s_deferred_work_file_is_a_deferral(tmp_path: Path) -> None:
+def test_a_bullet_a_review_appends_to_the_initiative_s_deferred_work_file_is_a_deferral(tmp_path: Path) -> None:
     folder = _build(
         tmp_path,
         notes="# Deferred work\n\n## Deferred from: code review (2026-12-24) of story-canary-result.md\n\n"
@@ -119,6 +123,35 @@ def test_a_review_s_bullet_in_the_initiative_s_deferred_work_file_is_a_deferral(
     assert _open(tmp_path) == [finding.spec_rel]
     ledger = _ingest(tmp_path)
     assert "under `## Deferred from: code review (2026-12-24) of story-canary-result.md`" in ledger
+    assert _open(tmp_path) == []
+
+
+def test_each_bullet_of_the_initiative_s_deferred_work_file_is_a_deferral_under_any_heading_or_none(
+    tmp_path: Path,
+) -> None:
+    """A v7.3.0 build that is asked to defer writes to that file and is given no heading for it. The row says where the
+    bullet stood."""
+    _build(
+        tmp_path,
+        notes="- With no heading. `src/a.py`\n\n# Deferred work\n\n- Under the title. `src/a.py`\n\n"
+        "## Follow-ups\n\n1. Under other words. `src/b.py`\n   - a nested point\n\n"
+        "### 2026-12-24 ###\n\n* Under a level-3 heading. `src/b.py`\n\n```text\n- Quoted. `src/a.py`\n```\n",
+    )
+
+    ledger = _ingest(tmp_path)
+
+    assert [line.partition(": ")[2] for line in ledger.splitlines() if line.startswith("### DW-")] == [
+        "With no heading.",
+        "Under the title.",
+        "Under other words.",
+        "Under a level-3 heading.",
+    ]
+    assert [line.partition(" — ")[2] for line in ledger.splitlines() if line.startswith("  origin:")] == [
+        "ingested from a bullet (marshal Story 142.2)",
+        "ingested from a bullet under `# Deferred work` (marshal Story 142.2)",
+        "ingested from a bullet under `## Follow-ups` (marshal Story 142.2)",
+        "ingested from a bullet under `### 2026-12-24` (marshal Story 142.2)",
+    ]
     assert _open(tmp_path) == []
 
 
@@ -142,9 +175,8 @@ _READ_NOTES = f"## Deferred from: code review (2026-12-24)\n\n{_READ}"
         {"result": f"{_HEAD}## Review\n\n- Another section. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}### Follow-ups\n\n- A level-3 heading. `src/a.py`\n", "notes": _READ_NOTES},
         {"result": f"{_HEAD}## Follow-ups\n\nNone.\n", "notes": _READ_NOTES},
-        {"result": f"{_HEAD}## Follow-ups\n\n{_READ}", "notes": "## Follow-ups\n\n- Wrong file. `src/a.py`\n"},
     ],
-    ids=["a-plan", "a-result-s-deferred-from", "another-section", "level-3", "no-bullet", "notes-follow-ups"],
+    ids=["a-plan", "a-result-s-deferred-from", "another-section", "level-3", "no-bullet"],
 )
 def test_no_other_place_is_read(tmp_path: Path, files: dict[str, str]) -> None:
     _build(tmp_path, **files)
@@ -190,6 +222,18 @@ def test_a_fence_a_bullet_opens_with_ends_where_it_closes(tmp_path: Path) -> Non
     ]
 
 
+@pytest.mark.parametrize("line", ["* * *", "- - -", "_ _ _", " *  *  * ", "- - - - -", "***", "---", "___"])
+def test_a_thematic_break_is_no_bullet_and_ends_the_one_above_it(tmp_path: Path, line: str) -> None:
+    _build(
+        tmp_path,
+        result=f"{_HEAD}## Follow-ups\n\n- One. `src/a.py` Severity: low\n{line}\nProse.\n\n{line}\n\n- Two. `src/b.py`\n",
+    )
+    assert [(f.evidence, f.severity) for f in _found(tmp_path)] == [
+        ("One. `src/a.py` Severity: low", "low"),
+        ("Two. `src/b.py`", ""),
+    ]
+
+
 @pytest.mark.parametrize(
     ("bullet", "summary"),
     [
@@ -209,6 +253,8 @@ def test_the_summary_is_the_first_sentence(tmp_path: Path, bullet: str, summary:
     ("named", "location"),
     [
         ("`src/a.py`", "src/a.py"),
+        ("the `Makefile`", "Makefile"),
+        ("scripts/tool:7", "scripts/tool:7"),
         ("`src/a.py:12`", "src/a.py:12"),
         ("`src/a.py:12-20`", "src/a.py:12-20"),
         ("src/a.py:12.", "src/a.py:12"),
@@ -251,17 +297,32 @@ def test_a_bullet_that_names_no_file_is_refused_with_the_message_and_stays_a_fin
 @pytest.mark.parametrize(
     ("ending", "severity"),
     [
-        ("Severity: low", "low"),
-        ("severity: HIGH.", "high"),
-        ("**Severity: medium**", "medium"),
+        (". Severity: low", "low"),
+        (". severity: HIGH.", "high"),
+        (". **Severity: medium**", "medium"),
+        (". **Severity**: medium", "medium"),
+        (". **Severity:** medium.", "medium"),
+        (". _Severity_: medium", "medium"),
+        (". Severity: *high*", "high"),
+        (". Severity: `low`.", "low"),
+        (". `Severity: medium`", "medium"),
+        (". `Severity`: medium", "medium"),
+        (". (Severity: medium)", "medium"),
+        (". (Severity: medium.)", "medium"),
+        (". Severity: medium, since the cell is lost.", "medium"),
+        (".\n  - Severity: medium", "medium"),
+        (" (severity: medium)", "medium"),
+        (", **severity**: low", "low"),
         ("", ""),
-        ("Severity: dreadful", ""),
-        ("It printed `severity: high` and went on.", ""),
+        (". It printed `severity: high`.", ""),
+        (". It printed `severity: high` and went on.", ""),
+        (". Severity: low is what it had. It is worse now.", ""),
     ],
 )
-def test_a_severity_is_the_bullet_s_last_words(tmp_path: Path, ending: str, severity: str) -> None:
-    """With none the row has no ``severity:`` line, as a ``deferred:`` item without one gives no such line."""
-    finding = _one(tmp_path, f"- A thing in `src/a.py`. {ending}".rstrip())
+def test_a_severity_is_what_the_bullet_ends_with(tmp_path: Path, ending: str, severity: str) -> None:
+    """The marks around the word or the value are free. With no severity the row has no
+    ``severity:`` line, as a ``deferred:`` item without one gives no such line."""
+    finding = _one(tmp_path, f"- A thing in `src/a.py`{ending}")
     assert finding.severity == severity
     block = chain.format_frontmatter_intake_entry("DW-x-1", finding)
     assert [line for line in block.splitlines() if line.startswith("  severity:")] == (
@@ -269,22 +330,87 @@ def test_a_severity_is_the_bullet_s_last_words(tmp_path: Path, ending: str, seve
     )
 
 
+@pytest.mark.parametrize(
+    "last",
+    [
+        "Severity: dreadful",
+        "**Severity**: critical.",
+        "_Severity_: ?",
+        "(Severity: none)",
+        "- Severity:",
+        "Severity: low to medium",
+        "severity unknown",
+    ],
+)
+def test_a_last_sentence_that_begins_with_severity_and_gives_none_is_refused(tmp_path: Path, last: str) -> None:
+    """The message quotes the sentence and names the three values, and the check goes on failing."""
+    finding = _one(tmp_path, f"- A thing in `src/a.py`. {last}")
+    assert finding.severity == ""
+    refusal = chain.intake_refusal(finding)
+    assert refusal.startswith(f"refused {finding.spec_rel!r} ('A thing in `src/a.py`.'): ")
+    assert last in refusal
+    assert "`Severity: low`, `Severity: medium` or `Severity: high`" in refusal
+    assert _open(tmp_path) == [finding.spec_rel]
+
+
+@pytest.mark.parametrize("ending", ["", ". Severity: low", ". It printed `severity: dreadful`.", ", severity unknown"])
+def test_no_other_ending_is_refused(tmp_path: Path, ending: str) -> None:
+    assert chain.intake_refusal(_one(tmp_path, f"- A thing in `src/a.py`{ending}")) == ""
+
+
 # -- the ledger ----------------------------------------------------------------------------------------------------
 
 
-def test_a_row_outlives_the_file_it_names_and_a_reworded_ending(tmp_path: Path) -> None:
-    """The row's fingerprint holds the summary and the first path the bullet names, never whether the file is there:
-    the fix that removes the file, or a sentence added to the bullet, brings no second row."""
-    folder = _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `src/a.py:1` has no caller.\n")
+def _rewrite(target: Path, old: str, new: str) -> None:
+    [result] = target.rglob("story-canary-result.md")
+    text = result.read_text(encoding="utf-8")
+    assert old in text
+    result.write_text(text.replace(old, new), encoding="utf-8")
+
+
+def _locations(ledger: str) -> list[str]:
+    return [line.partition(": ")[2] for line in ledger.splitlines() if line.startswith("  location:")]
+
+
+def test_a_row_outlives_the_file_it_names_and_words_added_to_the_bullet(tmp_path: Path) -> None:
+    """The row's fingerprint holds the summary and the first token with a file's name, never whether the file is
+    there: neither the fix that removes the file, nor words added after the first sentence, brings a second row. Words
+    such as ``lock`` and ``and/or`` name no file, so they may stand before the path."""
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `src/a.py:1` has no caller.\n")
     assert "### DW-doctor-14-1: A dead file.\n" in _ingest(tmp_path)
     assert _open(tmp_path) == []
 
     (tmp_path / "src" / "a.py").unlink()
     assert _open(tmp_path) == []
 
-    result = folder / "tickets" / "epic-canary-fixture" / _RESULT
-    result.write_text(result.read_text(encoding="utf-8").replace("no caller.", "no caller. Removed."), encoding="utf-8")
+    _rewrite(tmp_path, "no caller.", "no caller. Removed.")
     assert _open(tmp_path) == []
+
+    _rewrite(tmp_path, "`src/a.py:1`", "Its lock helper, its md page and/or its patch in `src/a.py:1`")
+    assert _open(tmp_path) == []
+
+
+@pytest.mark.parametrize("words", ["", "The lock is", "Read/write calls and/or a patch of the db are"])
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("src/a.py:3", "src/b.py:9"),
+        ("src/a.py", "src/gone.py"),
+        ("Makefile", "scripts/tool:7"),
+        ("scripts/tool", "Makefile"),
+    ],
+)
+def test_two_bullets_with_one_first_sentence_and_two_files_are_two_rows(
+    tmp_path: Path, words: str, first: str, second: str
+) -> None:
+    """The second is written after the first has its row, which is the order that would lose it."""
+    first_bullet = f"- The writer takes no lock. {words} lost in `{first}`.\n"
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n{first_bullet}")
+    assert _locations(_ingest(tmp_path)) == [first]
+    assert _open(tmp_path) == []
+
+    _rewrite(tmp_path, first_bullet, first_bullet + first_bullet.replace(first, second))
+    assert len(_open(tmp_path)) == 1
 
 
 def test_the_row_says_where_the_bullet_stood_and_a_deferred_item_s_row_reads_as_before(tmp_path: Path) -> None:
