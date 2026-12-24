@@ -195,9 +195,12 @@ WARN and nothing else: no OK row. The suite pass's watched set adds the
 suite members whose GitHub repository is a lock source and drops every member
 ``suite-members.yaml`` marks deprecated (rulings 2026-12-07 (aq) and (ar));
 a lock-sourced member's installed version is the ref its skills are locked at
-(ruling (z): bmad-loop at its released tag; Skill Forge since steward Story
-173.1), any other's is its ``pixi.lock`` pin, and only a member neither names
-falls back to the environments' ``conda-meta`` filenames.
+(ruling (z): bmad-loop at its released tag), any other's is its ``pixi.lock``
+pin, and only a member neither names falls back to the environments'
+``conda-meta`` filenames. A recipe maps to a lock source by its GitHub
+``cfe-upstream-name``, or, when its registry is another one, by its
+``cfe-upstream-repo``: Skill Forge's releases are asked of npm, and its skills
+are locked from its GitHub repository (steward Story 173.1).
 """
 
 from __future__ import annotations
@@ -486,6 +489,9 @@ _SUITE_MANIFEST_REL = Path("recipes/bmad-suite/suite-members.yaml")
 #: ``_NPM_LATEST_URL``'s precedent for a bare unauthenticated metadata GET.
 _PYPI_JSON_URL = "https://pypi.org/pypi/{package}/json"
 
+#: A recipe's ``cfe-upstream-repo`` when it is a GitHub repository's URL.
+_GITHUB_REPO_URL_RE = re.compile(r"https://github\.com/([^/\s]+/[^/\s]+?)(?:\.git)?/?\Z")
+
 
 def _parse_release_triple(text: str) -> tuple[int, int, int] | None:
     """Lenient counterpart to ``_parse_version`` for CAP-4's suite pass
@@ -581,7 +587,7 @@ def _lock_source_members(target: Path, lock: dict[str, dict[str, str]] | None, c
     whose recipe maps them to a GitHub repository ``skills-lock.json``
     installs skills from (doctor Story 83.9: the watched suite is derived
     from the lock's sources beside the ``bmad-*`` pins). The mapping is each
-    package's own tracked recipe (``_github_owner_repo``), never a name table
+    package's own tracked recipe (``_lock_source_of``), never a name table
     here; a lock source no recipe maps is not watched, since no upstream
     probe could resolve it."""
     sources = _lock_sources(lock)
@@ -599,8 +605,11 @@ def _lock_source_members(target: Path, lock: dict[str, dict[str, str]] | None, c
 
 
 def _lock_source_of(target: Path, name: str, sources: dict[str, list[str]]) -> str | None:
-    """The ``skills-lock.json`` source ``name``'s recipe maps it to
-    (``_github_owner_repo``), or ``None``. The recipe's text is read first
+    """The ``skills-lock.json`` source ``name``'s recipe maps it to, or
+    ``None``: its GitHub ``cfe-upstream-name`` (``_github_owner_repo``), else
+    the repository its ``cfe-upstream-repo`` names (``_upstream_repository``:
+    Skill Forge's ``cfe-upstream-name`` is its npm name, steward Story
+    173.1). The recipe's text is read first
     and parsed only when it names a lock source: the pure-Python YAML parse
     of every ``recipes/bmad-*`` recipe cost the check more than all the rest
     of its offline work together (0.7 s of 1.1 s under a profiler, 21 parses
@@ -611,7 +620,7 @@ def _lock_source_of(target: Path, name: str, sources: dict[str, list[str]]) -> s
         return None
     if not any(source in text for source in sources):
         return None
-    owner_repo = _github_owner_repo(target, name)
+    owner_repo = _github_owner_repo(target, name) or _upstream_repository(target, name)
     return owner_repo if owner_repo in sources else None
 
 
@@ -666,6 +675,21 @@ def _upstream_registry(target: Path, package: str) -> str | None:
     except OSError, ValueError, yaml.YAMLError, KeyError, TypeError, AttributeError:
         pass
     return None
+
+
+def _upstream_repository(target: Path, package: str) -> str | None:
+    """The ``owner/repo`` that ``extra.cfe-upstream-repo`` names in
+    ``recipes/<package>/recipe.yaml``, or ``None`` when it is absent,
+    unreadable or no ``https://github.com/<owner>/<repo>`` URL (steward Story
+    173.1). It says where the package's source is, whatever registry its
+    releases are asked of (``_upstream_registry``)."""
+    try:
+        recipe_path = target / "recipes" / package / "recipe.yaml"
+        data = yaml.safe_load(recipe_path.read_text(encoding="utf-8"))
+        match = _GITHUB_REPO_URL_RE.match(data["extra"]["cfe-upstream-repo"])
+    except OSError, ValueError, yaml.YAMLError, KeyError, TypeError, AttributeError:
+        return None
+    return match.group(1) if match else None
 
 
 def _source_kind(target: Path, package: str) -> str | None:
@@ -851,9 +875,9 @@ def _lock_source_versions(
     target: Path, packages: tuple[str, ...], lock: dict[str, dict[str, str]] | None
 ) -> dict[str, tuple[tuple[int, int, int], str]]:
     """``{name: (triple, version)}`` for each package whose recipe maps it to
-    a ``skills-lock.json`` source: the oldest release tag its skills are
-    locked at, its leading ``v`` dropped. A source with a skill locked at a
-    commit carries no version and gives nothing here."""
+    a ``skills-lock.json`` source (``_lock_source_of``): the oldest release
+    tag its skills are locked at, its leading ``v`` dropped. A source with a
+    skill locked at a commit carries no version and gives nothing here."""
     sources = _lock_sources(lock)
     found: dict[str, tuple[tuple[int, int, int], str]] = {}
     for name in packages:
