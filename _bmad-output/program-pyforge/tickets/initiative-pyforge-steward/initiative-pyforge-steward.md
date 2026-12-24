@@ -149,7 +149,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-20: Every `--module` failure path shall name anything already created in the `DutyResult` and relay the wrapped installer's own stderr to the operator.
 - STEWRD-CAP-21: One command shall report, for each active suite package, its upstream, recipe, channel and installed versions and wired state, naming drift per stage.
 - STEWRD-CAP-22: One command shall take a stale package through autotick, build, test, publish and listing verification, landing as a reviewable PR, never auto-merged.
-- STEWRD-CAP-23: `steward provision --module` shall support `bmb`, `tea`, `cis`, `utility-skills` and `manticore`, each addition manifest-recorded and skill-name-collision-checked.
+- STEWRD-CAP-23: `steward provision --module` shall install the module-set rows `core-tools`, `method`, `toolsmith`, `creative`, `founder`, `tea`, `bmad-loop`, `utility` and `labs`, lock-recorded and collision-checked.
 - STEWRD-CAP-24: The upgrade verification gate shall spot-check one native install path per class against a tracked per-package install matrix, `install-matrix.md`.
 - STEWRD-CAP-25: Doctor's suite-drift surfaces shall show channel-versus-recipe and recipe-versus-upstream drift, the GitHub-releases fallback unblinding the 7 npm-invisible packages.
 - STEWRD-CAP-26: One `bmad-suite` conda metapackage and canonical manifest shall install every active channel product at upstream-aligned pins.
@@ -169,7 +169,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-40: `recipes/bmad-suite/suite-members.yaml` shall list every channel product by conda name, marking `deprecated: true` the packages removed from SelfExplainML.
 - STEWRD-CAP-41: `recipes/bmad-suite/recipe.yaml` shall be a `noarch: generic` metapackage whose `requirements.run` pins each active manifest member at `>=` the resolved upstream version.
 - STEWRD-CAP-42: One command shall resolve each member's upstream latest by registry class, rewrite the metapackage pin block and version stamp and print a diff summary.
-- STEWRD-CAP-43: The estate shall publish `bmad-suite` to SelfExplainML and add an optional `feature.bmad-suite-full` in `pixi.toml` that depends on it.
+- STEWRD-CAP-43: The estate shall publish `bmad-suite` to SelfExplainML and add an optional `feature.bmad-suite-full` in `pixi.toml` that depends on it (retired 2026-12-24).
 - STEWRD-CAP-44: The measure catalog shall be an operator-authored set covering human, agent and team, written as named rows in state `on`, `off` or `archived`.
 - STEWRD-CAP-45: The measure catalog shall add a new already-counted source as a new row and archive a dead source, reserving its id.
 - STEWRD-CAP-46: Herald, Atlas, Marshal and Doctor shall read the measure catalog and cite `on` rows only, minting no stealth metrics.

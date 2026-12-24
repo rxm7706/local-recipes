@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-23"
-source_sha: "d18cf9220bd8c966ee01df921c733b116d3b7737"
+updated: "2026-12-24"
+source_sha: "24e3dfccad30c80037fe96dde42335cfc0c3d7b9"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -5456,8 +5456,8 @@ capabilities:
     station: pyforge-steward
     heading: Channel publish + pixi feature (optional follow-on)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: rebuild
-    state: planned
+    mode: retire
+    note: retired 2026-12-24 by the operator's ruling that the bmad-suite metapackage leaves the lock; steward Story 173.2 removed the feature and the environment bmad-suite-full (modes.md rule 1)
   - id: STEWRD-CAP-44
     spec: pyforge-steward
     station: pyforge-steward
