@@ -122,7 +122,7 @@ The image job (`guild-container`, docker and podman) had no path gate, so the ne
 
 This also takes away builds that ran before this Story: 1742 of the 1891 tracked `*.py` files under `tests/` folders already started the workflow, and a push of nothing but such files built the images and now does not. The nightly canary (`.github/workflows/ci-canary.yml`) builds the image with docker, and this Story does not change that file.
 
-`guild_image` reads the same `$BASE...HEAD` diff as the other outputs. On a push `BASE` is `HEAD~1`, so a pull request's merge commit is judged by all it merged, and a direct push of several commits by its last one (read in the step, not run). The image job now needs `changes`, so by GitHub's `needs` rule a failed `changes` job skips it (not run either).
+`guild_image` reads the same `$BASE...HEAD` diff as the other outputs. On a push `BASE` is `HEAD~1`, so a pull request's merge commit is judged by all it merged, and a direct push of several commits by its last one (read in the step, not run). The image job now needs `changes`, so by GitHub's `needs` rule a failed `changes` job skips it (not run either). The workflow's `concurrency` block also cancels a run in progress on the same ref, so when a push that changes only test Python cancels the run of an earlier push, this workflow builds no image for the earlier one (read in the workflow, not run).
 
 Tests of the gate:
 
