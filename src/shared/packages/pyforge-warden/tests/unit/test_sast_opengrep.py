@@ -20,6 +20,7 @@ import yaml
 from pyforge.core import flags as core_flags
 from pyforge.core.hooks import PluginRegistry
 
+from pyforge.warden import engines
 from pyforge.warden.engines import OPENGREP_VERSION_RANGE, build_opengrep_scan_argv, run_opengrep_engine
 from pyforge.warden.hooks import PR_GATE_SCAN, invoke_pr_gate
 from pyforge.warden.sast import (
@@ -546,7 +547,15 @@ def test_run_opengrep_advisory_hands_the_engine_an_absolute_target(monkeypatch, 
     assert seen[0].resolve() == (tmp_path / "repo").resolve()
 
 
+@pytest.fixture
+def slow_start_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``opengrep --version`` took 9 seconds at a load average of 40 (2026-12-24), and warden gives a version check 10.
+    The tests that run the real binary are about its rules, not its start."""
+    monkeypatch.setattr(engines, "ENGINE_VERSION_CHECK_TIMEOUT_SECONDS", 120)
+
+
 @needs_opengrep
+@pytest.mark.usefixtures("slow_start_allowed")
 def test_planted_rule_trips_the_planted_fixture_with_the_real_binary() -> None:
     """AC3: a test that runs the planted rule passes ``rules_dir``."""
     notes = run_opengrep_advisory(FIXTURE_ROOT, rules_dir=PLANTED_RULES_DIR)
@@ -554,6 +563,7 @@ def test_planted_rule_trips_the_planted_fixture_with_the_real_binary() -> None:
 
 
 @needs_opengrep
+@pytest.mark.usefixtures("slow_start_allowed")
 @pytest.mark.parametrize("rule_id", ESTATE_RULE_IDS)
 def test_each_estate_rule_trips_its_fixture_through_warden_scan(
     monkeypatch, tmp_path: Path, capsys, rule_id: str
