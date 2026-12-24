@@ -22,7 +22,7 @@ The paths are short. `SKILL.md` and `contracts` are `SKILL.md` and `references/f
 | the seed templates name the result file beside the plan | `F` `dream-first-workflow.md.j2:7`, `tiers.md.j2:4` | U `:145` | before: exit 1, 2 failed; now: passed |
 | the seed templates name the skill that writes the spec and what marshal runs | `F` `dream-first-workflow.md.j2:3`, `:11`, `portability-contract.md.j2:5` | U `:153`, `:157`; `git grep -n "docs/dreams" -- src/shared/packages/pyforge-marshal/src ':(exclude)*/seed/*'` | before: exit 1, 3 failed; now: passed; the search prints `cli/challenge.py:84` and `core/dispatch_reverify.py:98` |
 | the README's verb table says which factory verbs are parked | `src/shared/packages/pyforge-marshal/README.md:44` | read against `marshal factory --help` | `spin`, `attach` and `resume` start `[parked]` |
-| marshal's two suites | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | at e53dbc73, one after the other: exit 0, 14581 passed, 17 skipped, then 27 passed, 4 skipped; exit 0, 757 passed. NOT VERIFIED at the head: not run after the last change of `contracts:70` to `:75` |
+| marshal's two suites | | `pyforge-marshal-test`, `pyforge-marshal-live-test` | at e53dbc73, one after the other: exit 0, 14581 passed, 17 skipped, then 27 passed, 4 skipped; exit 0, 757 passed. NOT VERIFIED at the head: not run after the last change of `contracts:71` to `:75` |
 
 Red runs, `~/.cache/pyforge-w46/when-quiet-ends.sh .pixi/envs/pyforge-marshal/bin/python -m pytest <file> -q -p no:cacheprovider`, with the tests written and the text as it stood:
 
@@ -68,8 +68,8 @@ Gates, each `pixi run --frozen -e pyforge-guild <task>` unless another command i
 
 Not run or not verified:
 
-- Marshal's two suites after the last change of `contracts:70` to `:75`. T and `tests/meta/test_skf_domain_skill.py` ran after it: exit 0, 30 passed.
-- `contracts:73` says that no verdict line may stand below the last review section, as the lead gave the rule of Story 142.5. The code of this branch does not hold it: `below.py` in the scratch folder gives `evaluate_land_only_spec_gate` a file whose review section ends with `Verdict: PASS` and that has `Verdict: FAIL` under a later `## Notes`, and prints `FAIL below permitted`.
+- Marshal's two suites after the last change of `contracts:71` to `:75`. T and `tests/meta/test_skf_domain_skill.py` ran after it: exit 0, 30 passed.
+- `contracts:72` says that no verdict line may stand below the last review section, as the lead gave the rule of Story 142.5. The code of this branch does not hold it: `below.py` in the scratch folder gives `evaluate_land_only_spec_gate` a file whose review section ends with `Verdict: PASS` and that has `Verdict: FAIL` under a later `## Notes`, and prints `FAIL below permitted`.
 - `detectors-ci`, the full `pr-preflight` and `spec_surface_check.py`: the lane brief leaves them to the lead. The files of the skill, the three templates, `README.md` and `docs/foundry/tier3-readers.toml` changed, and their surface stamps are not written.
 - `skf-update-skill` was not run. The skill, its reference, its brief, `metadata.json` and `provenance-map.json` were edited by hand at version 0.1.5.
 - What the new verb paragraphs say was read in the code and in `--help`. `teardown`, `retire --execute`, `adapters`, `upstream`, `login`, `benchmark` and `preserve` were not run.
