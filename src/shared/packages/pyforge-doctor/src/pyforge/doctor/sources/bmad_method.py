@@ -195,9 +195,9 @@ WARN and nothing else: no OK row. The suite pass's watched set adds the
 suite members whose GitHub repository is a lock source and drops every member
 ``suite-members.yaml`` marks deprecated (rulings 2026-12-07 (aq) and (ar));
 a lock-sourced member's installed version is the ref its skills are locked at
-(ruling (z): bmad-loop at its released tag), any other's is its ``pixi.lock``
-pin (ruling (y): Skill Forge, laid from its conda package), and only a member
-neither names falls back to the environments' ``conda-meta`` filenames.
+(ruling (z): bmad-loop at its released tag; Skill Forge since steward Story
+173.1), any other's is its ``pixi.lock`` pin, and only a member neither names
+falls back to the environments' ``conda-meta`` filenames.
 """
 
 from __future__ import annotations

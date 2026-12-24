@@ -460,11 +460,12 @@ def test_on_a_v7_tree_a_method_record_below_the_floor_is_drift(tmp_path: Path, m
     assert finding.path == "bmad-method" and "not installed" not in finding.message, finding
 
 
-def test_on_a_v7_tree_skill_forge_reads_its_own_installer_manifest(tmp_path: Path, monkeypatch):
+def test_on_a_v7_tree_skill_forge_reads_its_own_module_record(tmp_path: Path, monkeypatch):
+    """Steward Story 173.1: Skill Forge is a module of the lock, so its record folder ``bmod-skf`` holds its version."""
     monkeypatch.setattr("pyforge.marshal.seed.detect.referenced_deps.shutil.which", lambda _name: None)
     _v7_module_record(tmp_path, "7.2.1")
-    config_dir = tmp_path / "_bmad" / "_config"
-    config_dir.mkdir(parents=True)
-    (config_dir / "skf-manifest.yaml").write_text("version: 12.0.0\nmodule: skf\n", encoding="utf-8")
+    record = tmp_path / ".agents" / "skills" / "bmod-skf"
+    record.mkdir(parents=True)
+    (record / "bmod.toml").write_text('[bmod]\ncode = "skf"\nversion = "14.2.0"\n', encoding="utf-8")
 
-    assert referenced_dep_findings(_manifest(_referenced("bmad-skill-forge", ">=12.0.0")), tmp_path) == ()
+    assert referenced_dep_findings(_manifest(_referenced("bmad-skill-forge", ">=14.0.0")), tmp_path) == ()

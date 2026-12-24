@@ -400,6 +400,26 @@ def test_a_skill_outside_the_lock_has_no_ref_and_is_never_reported_missing(estat
     assert "missing" not in text.lower()
 
 
+def test_skill_forge_held_by_the_lock_is_a_module_and_the_page_speaks_of_no_install_record(estate_root: Path) -> None:
+    """Steward Story 173.1: from version 13 on Skill Forge is a module of the lock, and no install record is left."""
+    repo = "armelhbobdad/bmad-module-skill-forge"
+    (estate_root / catalog.SKF_RECORD_RELPATH).unlink()
+    _skill(estate_root, "bmod-skf", "Required bmod metadata. Never invoke this skill.")
+    _record(estate_root, "bmod-skf", '[bmod]\ncode = "skf"\nversion = "14.2.0"\nskills = ["skf-forger"]\n')
+    _record(estate_root, "skf-forger", '[skill]\nbmod = "bmod-skf"\n')
+    locked = {**_LOCKED, "bmod-skf": (repo, "v14.2.0"), "skf-forger": (repo, "v14.2.0")}
+    _write(estate_root, catalog.LOCK_RELPATH, _lock_text(locked))
+
+    estate = catalog.derive(estate_root)
+    text = catalog.render(estate, today=date(2026, 12, 24))
+
+    forger = _by_name(estate)["skf-forger"]
+    assert (forger.kind, forger.owner, forger.ref) == (catalog.KIND_MODULE, "skf", "v14.2.0")
+    assert "### Module `skf` 14.2.0 (1)" in text
+    for gone in (catalog.SKF_RECORD_RELPATH.as_posix(), "**Skill Forge (skf):**", "conda package", "outside the lock"):
+        assert gone not in text, gone
+
+
 def test_a_lock_entry_the_tree_does_not_hold_is_named_as_such_never_as_a_skill(estate_root: Path) -> None:
     locked = dict(_LOCKED)
     locked["bmad-os-gh-triage"] = (_UTILITY_REPO, _UTILITY_COMMIT)

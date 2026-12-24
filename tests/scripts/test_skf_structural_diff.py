@@ -1,4 +1,4 @@
-"""Tests for _bmad/skf/shared/scripts/skf-structural-diff.py (Story 27.1)."""
+"""Tests for _bmad/skf/scripts/skf-structural-diff.py (Story 27.1)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-_SCRIPT = REPO_ROOT / "_bmad/skf/shared/scripts/skf-structural-diff.py"
+_SCRIPT = REPO_ROOT / "_bmad/skf/scripts/skf-structural-diff.py"
 
 
 _CORE_COUNTS = ("added", "removed", "changed", "moved", "unchanged")

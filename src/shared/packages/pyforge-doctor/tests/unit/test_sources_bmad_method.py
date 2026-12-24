@@ -3530,8 +3530,8 @@ def test_bmad_loop_s_installed_version_is_its_locked_tag_not_its_conda_pin(
 
 
 def test_skill_forge_s_installed_version_is_its_pixi_lock_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Ruling (y): Skill Forge stays outside the lock, laid from its conda package, so its installed version is the
-    # pixi.lock pin -- the newest across the lock's records, and ahead of whatever an environment holds.
+    # A member the skills lock does not hold, as Skill Forge was until steward Story 173.1: its installed version is
+    # the pixi.lock pin -- the newest across the lock's records, and ahead of whatever an environment holds.
     _write_pixi(tmp_path, _PIXI_V7 + 'bmad-module-skill-forge = ">=13.0.0,<14"\n')
     _write_installed(tmp_path, "7.2.0")
     _write_pixi_lock(

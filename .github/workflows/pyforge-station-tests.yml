@@ -514,8 +514,8 @@ jobs:
             '_bmad-output/program-pyforge/tickets/initiative-pyforge-*/initiative-pyforge-*.md'
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
             _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
+            _bmad/custom/config.toml
             _bmad/scripts/resolve_customization.py
-            _bmad/skf/config.yaml
             archive/docs/intake/sentinel
             docs/dreams/README.md
             docs/foundry/capability-id-map.yaml

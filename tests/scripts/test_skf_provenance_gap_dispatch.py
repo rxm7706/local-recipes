@@ -1,4 +1,11 @@
-"""Tests for _bmad/skf/shared/scripts/skf-provenance-gap-dispatch.py (Story 27.1)."""
+"""Tests for the estate's edit of Skill Forge 12's skf-provenance-gap-dispatch.py and its brief schema (mason Story
+27.1).
+
+Skill Forge 14 runs its own copies, under `_bmad/skf/scripts/`, and they lack the edit. The two edited version 12 files
+stay under `_bmad/skf/shared/scripts/`, where nothing of Skill Forge 14 reads them, until the operator rules whether the
+edit is carried or dropped (DW-steward-164-7; steward Story 173.1). These tests hold those two files, not what a
+Skill Forge run does.
+"""
 
 from __future__ import annotations
 
