@@ -21,7 +21,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 
 # The explicit bmad-* member pins carried under [feature.local-recipes.dependencies]: every one is a conda-forge
-# package. A fourth, bmad-module-skill-forge, lives in [feature.local-recipes.target.linux-64.dependencies].
+# package. Skill Forge's left with steward Story 173.1: its skills come from the module set.
 # bmad-eval-quality is in the shared table since 2026-09-09 (mason Story 14.1);
 # `test_eval_quality_pin_lives_in_the_shared_table` below holds that placement.
 LOCAL_RECIPES_BMAD_PINS = {"bmad-method", "bmad-eval-quality", "bmad-loop"}

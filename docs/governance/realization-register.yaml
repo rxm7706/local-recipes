@@ -35,22 +35,6 @@ rows:
   authority: CAP-10
   notes: Core apply then prove-landed
   class: installer-tree
-- package: bmad-module-skill-forge
-  env: pyforge-guild
-  realize:
-    steps:
-    - - bmad-module-skill-forge
-      - update
-    operator_gate: true
-  probe:
-    expect: locked-version
-    path: _bmad/_config/skf-manifest.yaml
-    key: version
-  test:
-  - bmad-drift-check
-  owner: pyforge-steward
-  authority: CAP-16
-  class: installer-tree
 - package: bmad-eval-quality
   env: pyforge-guild
   realize:

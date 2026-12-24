@@ -93,3 +93,16 @@ def test_the_estates_own_list_names_no_skill_forge_folder() -> None:
 
     assert sorted(name for name in listed if name.startswith("skf-") or name in (RECORD, "shared", "knowledge")) == []
     assert [name for name in ("shared", "knowledge") if (CANONICAL / name).exists()] == []
+
+
+def test_no_environment_carries_skill_forges_conda_package() -> None:
+    """The row supplies the skills, and nothing in this repository runs the package's command, so neither the manifest,
+    the lock nor the pin policy names it. It would come back with the caller that needs it."""
+    named = [
+        f"{rel}:{number}"
+        for rel in ("pixi.toml", "pixi.lock", "docs/governance/pin-policy.yaml")
+        for number, line in enumerate((REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), 1)
+        if "bmad-module-skill-forge" in line and not line.lstrip().startswith("#")
+    ]
+
+    assert named == []
