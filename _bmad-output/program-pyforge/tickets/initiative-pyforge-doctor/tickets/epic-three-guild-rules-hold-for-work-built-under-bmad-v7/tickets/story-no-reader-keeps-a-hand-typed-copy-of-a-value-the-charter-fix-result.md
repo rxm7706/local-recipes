@@ -1,7 +1,7 @@
 ---
 title: "no reader keeps a hand-typed copy of a value the Charter fixes"
 ticket: 1
-status: in-progress
+status: in-review
 baseline_revision: "54b200ad"
 deferred:
   - summary: "Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal."
@@ -65,7 +65,7 @@ deferred:
 | it passes after | the readers listed below | `T` | `25 passed`, exit 0 |
 | each copy that stays is held to the roster by a test that fails when the copy is changed | `KEPT`: 39 files, 55 copies | a scratch script that renames one name in each kept copy in turn, in memory, and runs the scan on that file; and `T:217` on a made-up file for each list | `55 kept copies changed one at a time, 0 not reported` |
 | doctor's fallback holds the roster's four guild Dreams | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:113`, held by its row in `KEPT` | the finished scan over `54b200ad` | `chain.py: KEPT names 1 of the roster's guild_dreams and the file holds 0`; `T` passes on this branch |
-| the suites of each package touched exit 0 | doctor, steward and marshal; core and the testing kit, whose tests read the workflow | see Checks | steward, core and the testing kit exit 0 in this round; marshal exited 0 before the first review; doctor's package half exits 0, and its live-tree half was not run whole in this round |
+| the suites of each package touched exit 0 | doctor, steward and marshal; core and the testing kit, whose tests read the workflow | see Checks | in the first fix round, on a tree that held the image gate, doctor's package half, steward's two suites, core and the testing kit exited 0; marshal exited 0 before the first review; the second fix round ran no whole suite, and neither fix round ran doctor's live-tree half whole |
 
 ### Where each reader takes the list
 
@@ -99,7 +99,7 @@ Each reader this Story changed, from a second scratch script (`compare_readers.p
 | the pattern in steward's `workspace.py` | differs: roster order | two alternations; the two functions that use them returned the same for 312 branch names |
 | `worktree_sweep.STATIONS` | the same again | the first station that holds a key |
 
-The order is the base's, so the base's rule stands, with its fault. On this tree, for 17 of 1152 keys the first station by name that holds the key is done while another holder is not, and a branch that names no station, with a closed pull request and no earlier rule to keep it, reads DELETE on such a key. This Story does not change that, and no row was filed for it: this round had no id to mint.
+The order is the base's, so the base's rule stands, with its fault. On this tree, for 17 of 1152 keys the first station by name that holds the key is done while another holder is not, and a branch that names no station, with a closed pull request and no earlier rule to keep it, reads DELETE on such a key. This Story does not change that; the second fix round filed it as `DW-doctor-89-1-3`.
 
 ### The other kept copies
 
@@ -134,30 +134,52 @@ It reads files that git tracks and whose name ends in `.py`. It does not read ot
 
 The workflow `.github/workflows/pyforge-station-tests.yml` lists `**/*.py` under both `on.pull_request.paths` and `on.push.paths`, `doctor_live_paths` holds `'*.py'`, and steward's trigger map declares that input. Before the declaration that test failed (exit 1), naming the scan.
 
-Of the 3527 tracked `*.py` files, 157 match no `on.push.paths` entry of `54b200ad`, 149 of them under a `tests/` folder. Run through the `changes` step, each of the 157 fires `doctor_live` and no other station job. So a pull request or a push to main that changes such a file now runs the `changes` job and `doctor-live-test`, Doctor's whole live-tree half, in two shards at the normal count.
+Of the 3527 tracked `*.py` files, 157 match no `on.push.paths` entry of `54b200ad` as steward's local matcher reads it, and the same 157 match no `on.pull_request.paths` entry of it; 149 of them are under a `tests/` folder. Run through the `changes` step, as a push and as a pull request, each of the 157 fires `doctor_live` and no other station job. A scratch script (`cost.py`), run in the second fix round, printed these figures.
 
-The image job (`guild-container`, docker and podman) had no path gate, so the new trigger would have built both images on such a push. The `changes` step now writes `guild_image` (`.github/workflows/pyforge-station-tests.yml:756`), false when a push changes nothing but Python under `tests/` folders, which `.dockerignore` keeps out of the image; the job builds unless the output is `false`. Of the 157, a push of one of the 149 test files alone builds no image. A push of any of the other eight builds it, and the image holds them: `.dockerignore` excludes none of `.ci_support/`, `evals/`, `build-locally.py` or `test-recipes.py`, and re-includes `.bmad-loop/bmad_loop_hook.py`.
+For a change to one of the 155 of them that the same matcher finds under `**/*.py`, the new trigger costs:
 
-This also takes away builds that ran before this Story: 1742 of the 1891 tracked `*.py` files under `tests/` folders already started the workflow, and a push of nothing but such files built the images and now does not. The nightly canary (`.github/workflows/ci-canary.yml`) builds the image with docker, and this Story does not change that file.
+- on a pull request, the `changes` job and `doctor-live-test`, Doctor's whole live-tree half, in two shards for a diff of one such file;
+- on a push to main, those two and `guild-container`, which builds the image with docker and with podman. That job's `if:` reads no output of `changes` (`.github/workflows/pyforge-station-tests.yml:2003`), so it builds unless a pause variable is set;
+- on a push to main, the new run also cancels a run in progress on main (`.github/workflows/pyforge-station-tests.yml:193-195`; read in the workflow, not run).
 
-`guild_image` reads the same `$BASE...HEAD` diff as the other outputs. On a push `BASE` is `HEAD~1`, so a pull request's merge commit is judged by all it merged, and a direct push of several commits by its last one (read in the step, not run). The image job now needs `changes`, so by GitHub's `needs` rule a failed `changes` job skips it (not run either). The workflow's `concurrency` block also cancels a run in progress on the same ref, so when a push that changes only test Python cancels the run of an earlier push, this workflow builds no image for the earlier one (read in the workflow, not run).
+Two of the 157, `build-locally.py` and `test-recipes.py` at the repository root, do not match `**/*.py` as steward's local matcher reads it: `_glob_to_regex` (`src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py:299`) keeps the `/` of `**/` as a character the path must hold. The `changes` step fires `doctor_live` for both. Whether GitHub starts the workflow for a change to one of those two alone was not checked. Steward's trigger-map test matches `on.pull_request.paths` against one representative file for each read (`src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:2680`), and it passes.
 
-Tests of the gate:
+### A gate on the image job, built and reverted
 
-- `test_station_tests_trigger_map.py:3266` runs the `changes` step on one-file diffs. Red before the change (`assert None == 'false'`, `1 failed, 69 deselected`, exit 1), and red again at its `.dockerignore` line before `.dockerignore` was added to `steward_live_paths` (exit 1).
-- `test_station_tests_shard_counts.py:144` holds that `guild_image` is not counted in the job budget. Red with the skip taken out (`{'herald': [1]} != {'herald': [1, 2]}`, exit 1).
-- A first version wrote `guild_image` after the shard table; `scripts-lib-test` then failed four shard-count tests, because the table is read to the end of the step. The output is written before it.
-- A scratch script ran the step on a diff of two files and on renames: a test file edited with a script, true; a test file renamed out of `tests/`, true; a script renamed into `tests/`, true; a test file deleted, false.
+The first fix round added a gate (`a5cd8f08`, `33c9d28b`): the `changes` step wrote `guild_image`, and `guild-container` did not build on a push that the step judged to change nothing but Python under `tests/` folders. The second independent review failed the Story on it, and the two commits are reverted (`d9c6d7c9`, `96c0280f`). `git diff d402ec08 HEAD` over the workflow, `test_station_tests_trigger_map.py` and `test_station_tests_shard_counts.py` prints nothing. `docs/reference/github-workflows.md` was regenerated after the revert and did not change.
 
-Not run: the workflow on GitHub, and an image build.
+The gate read `HEAD~1...HEAD`, and a push can hold several commits. The second review showed this by running the step in made repositories. Its script, run again in the second fix round on the workflow of `6f742929`, printed `guild_image` false for a two-commit push (a script, then a test file) and for a three-commit push (`pixi.lock`, a package source file, then a test file). The message of commit `6f742929` says the gate "reads one push's own diff". That is false: it read the last commit's diff.
+
+The station outputs of the `changes` step take the same base on a push (`.github/workflows/pyforge-station-tests.yml:276`; the same text is at line 274 of `54b200ad`): in the two-commit case `core` also read false, though the first commit edits a script. Narrowing when the image job builds is a change to steward's workflow (`docs/governance/ci-surfaces.yaml` names `pyforge-steward` as owner of `station-tests.guild-container`) and belongs in a Story of its own.
 
 ### The deferred-work row
 
-The row `DW-doctor-89-1` said four literals outside the test folders hold the eight names and more. There are five: `scripts/bmad_v7_fold_guild.py:78` was missing (a scratch `ast` pass over 1625 files, strings included, prints those five and core's `exit_domains.py:33`). The `deferred:` entry above is corrected. The intake script appends blocks and matches one by a fingerprint of its summary and location, so the two rows this branch had added to the ledger were taken out and written again by `python scripts/deferred_work_intake.py --fix --project doctor` (exit 0, `ingested 2 spec-frontmatter deferral(s)`, ids `DW-doctor-89-1` and `DW-doctor-89-1-2`). `git diff d402ec08` over the ledger shows the first row's text and fingerprint changed and the second row as it was.
+The row `DW-doctor-89-1` said four literals outside the test folders hold the eight names and more. There are five: `scripts/bmad_v7_fold_guild.py:78` was missing (a scratch `ast` pass over 1625 files, strings included, prints those five and core's `exit_domains.py:33`). The `deferred:` entry above is corrected. The intake script appends blocks and matches one by a fingerprint of its summary and location, so the two rows this branch had added to the ledger were taken out and written again by `python scripts/deferred_work_intake.py --fix --project doctor` (exit 0, `ingested 2 spec-frontmatter deferral(s)`, ids `DW-doctor-89-1` and `DW-doctor-89-1-2`). `git diff d402ec08` over the ledger shows the first row's text and fingerprint changed, the second row as it was, and a third row added.
+
+`DW-doctor-89-1-3` (severity high) records the sweep's first-station fallback: `ledger_status_for_branch` (`scripts/worktree_sweep.py:922`) gives a branch that names no station the first holder's status, so a closed-PR branch reads DELETE on 17 of 1152 keys although another holder is not done. A scratch script (`keys.py`) printed the same 17 keys and the DELETE verdict for this head and for the script of `54b200ad`. The second fix round filed it with the same intake command (exit 0, `ingested 1 spec-frontmatter deferral(s)`).
 
 ## Checks
 
-Each verdict is the command's exit code, in this worktree, on 2026-12-24, after the review round. The red ones are first.
+Each verdict is the command's exit code, in this worktree, on 2026-12-24.
+
+### Second fix round
+
+Run one at a time at head `c441b88e`; the commits after it change this file. None was red.
+
+- Steward's `test_station_tests_trigger_map.py`, alone: exit 0, 69 passed.
+- `tests/scripts/test_worktree_sweep.py`: exit 0, 105 passed.
+- The scan, alone: exit 0, 25 passed.
+- `tests/scripts/test_station_tests_shard_counts.py`: exit 0, 5 passed.
+- `deferred-work-check`: exit 0.
+- `lint-types`: exit 0.
+- `scripts/ci_surface_gates.py --check`: exit 0.
+- `docs-github-workflows`: exit 0, the page unchanged; `-- --check`: exit 0.
+
+No whole suite, `detectors-ci`, `spec-surface` run or `docs-currency` run was made in this round.
+
+### First fix round
+
+These ran on a tree that held the image gate. The red ones are first.
 
 - `detectors-ci`: exit 1, on three rows. `ticket-trace`: steward Story 173.1's record does not name STEWRD-CAP-15; this branch changes no file of steward's initiative. `spec-surface` and `docs-currency`: below.
 - `scripts-lib-test`: exit 1, 1 failed, 1755 passed, 3 skipped. The failed test runs `ticket-trace` and stops on the same steward line.
@@ -173,11 +195,11 @@ Each verdict is the command's exit code, in this worktree, on 2026-12-24, after 
 - `scripts/ci_surface_gates.py --check` and `--render --dry-run` (which named no file to render): exit 0.
 - `docs-github-workflows -- --check`: exit 0.
 
-`spec-surface` names four files of this Story: `scripts/coverage_gate.py` for `coverage-gate-independence` (fail), and, as `drift-presumed` warnings, `scripts/chain_currency_sweep_check.py` and the scan for `pyforge-doctor`, and `preflight_budget.py` for `pyforge-core`. Its other failing lines name mason and warden files this Story did not change.
+In that round `spec-surface` named four files of this Story: `scripts/coverage_gate.py` for `coverage-gate-independence` (fail), and, as `drift-presumed` warnings, `scripts/chain_currency_sweep_check.py` and the scan for `pyforge-doctor`, and `preflight_budget.py` for `pyforge-core`. Its other failing lines named mason and warden files this Story did not change.
 
-`docs-currency` lists five authored pages for a file this Story changed: `docs/how-to/manage-worktrees-with-bmad.md` (`worktree_sweep.py`, `workspace.py`), `docs/how-to/recipe-testing-and-builds.md` (the workflow), `docs/how-to/reconcile-spec-surface.md` and `docs/how-to/run-a-deferral-burn-down.md` (`chain.py`), and `docs/how-to/work-from-a-fresh-clone.md` (`workspace.py`). Its one stale generated page is `docs/reference/roadmap.md`, which is not regenerated here.
+In that round `docs-currency` listed five authored pages for a file this Story changed: `docs/how-to/manage-worktrees-with-bmad.md` (`worktree_sweep.py`, `workspace.py`), `docs/how-to/recipe-testing-and-builds.md` (the workflow), `docs/how-to/reconcile-spec-surface.md` and `docs/how-to/run-a-deferral-burn-down.md` (`chain.py`), and `docs/how-to/work-from-a-fresh-clone.md` (`workspace.py`). Its one stale generated page was `docs/reference/roadmap.md`, which this branch does not regenerate.
 
-Marshal's two suites exited 0 before the first review and were not run again: this round changes no file of marshal's. `pyforge-doctor-live-test` was not run whole in this round. Before the first review it exited 1 on the ticket-store lock (1 failed, 1679 passed), and the failing file passed alone.
+Marshal's two suites exited 0 before the first review and were not run again: neither fix round changes a file of marshal's. `pyforge-doctor-live-test` was not run whole in either fix round. Before the first review it exited 1 on the ticket-store lock (1 failed, 1679 passed), and the failing file passed alone.
 
 Not run: the full `pr-preflight`; `src/platform/tests` (no file under `src/platform/` or `django-pyforge` changed); the rest of herald's suites; the suites of atlas, mason, scribe and warden; the workflow itself on GitHub; an image build.
 
