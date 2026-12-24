@@ -1541,7 +1541,7 @@ stops the whole application (section 13.2), and a page without one fails quietly
 
 ## 15. Gaps
 
-The checks behind this page ran with `pandas` 2.3.3. This repository's root `pixi.toml` floors `pandas` at 3.x, so
+The checks behind this page ran with `pandas` 2.3.3. This repository's `pyforge-atlas` environment holds `pandas` 3.0.6, so
 behaviour that depends on pandas (filters on column types, null handling, the datasets the Kedro helper loads) is
 unverified on pandas 3.
 

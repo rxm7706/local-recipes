@@ -5,7 +5,8 @@ request for a knowledge base that lets an AI coding agent use, embed, extend and
 help. It describes one version: `kedro-viz` 12.6.0 (released 2026-11-06) and the npm component `@quantumblack/kedro-viz`
 12.6.0 (2026-11-09). Section 2.3 lists what upstream's `main` branch holds beyond that release.
 
-This is a dated snapshot. It is not revised in place: section 15 says how a later release is recorded. Agents: read
+This is a dated snapshot of one version. When a newer release reaches conda-forge the page is rewritten for it: section
+15 says how. Agents: read
 section 1 first. For an error, go to section 12. For a check in a pipeline of work, go to section 13.
 
 Out of scope, each with its own file beside this one: the Kedro framework (`kedro-knowledge-base.md`); Kedro's ecosystem
