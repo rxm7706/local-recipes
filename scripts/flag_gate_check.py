@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The flag gate (doctor Story 34.2, FTFLAG-CAP-2).
 
-From the rule date every story of ``type: feature`` carries a ``flag:`` block or a
+From the rule date every story of ``type: feature``, and every Story of ``type: story`` minted under BMAD v7 from
+2026-12-24 (doctor Story 89.2), carries a ``flag:`` block or a
 ``flag-exempt:`` value from the closed list in ``docs/governance/guild-roster.json``
 (``scripts/flag_rule.py`` is the pure reader of that rule, Story 34.1). This check judges the
 stories and keeps the one flag tree (``src/platform/config/flags.json``, canopy:AD-11) honest.
@@ -15,9 +16,20 @@ the adapter cannot read, or whose adapter cannot be loaded, is exit 2 (unknown),
 subject's station is its initiative's; its order is its epic and entry ids. Below, "spec" means a subject, and a
 story at ``built`` (finished by its build, not yet landed: ruling (aw)) is judged as a ``done`` one is.
 
+**A result file is no plan** (doctor Story 89.2). A build of BMAD v7.3.0 writes ``story-<slug>-result.md``, which has
+neither a type nor a key, so the story is judged from its Story file, and its status and its ``## Verification & AC
+Proof`` (the section that names a two-state test) are read from the result file.
+
+**A Story minted under BMAD v7** (doctor Story 89.2) is in the rule's scope when it is an entry of ``type: story`` that
+the baseline's ``v7_stories`` does not list (``flag_rule.in_v7_scope``); a spike and a bug are not. It is judged from
+its Story file whatever stands beside it, or from its build plan while it has no Story file. One with neither is a
+finding and not passed over, since nothing can carry its key.
+
 Tree mode (no arguments) walks every subject and the tree:
 
-    FAIL  flag-missing          a post-rule ``type: feature`` spec that carries neither
+    FAIL  flag-missing          a post-rule ``type: feature`` spec, or a v7 Story in scope, that carries neither
+    FAIL  flag-story-file-missing
+                                a v7 Story in scope with no Story file, and no build plan, to carry its key
     FAIL  flag-exempt-unknown   a ``flag-exempt:`` value that is not on the roster's list
     FAIL  flag-key-not-in-tree  a ``done`` spec whose ``flag.key`` the tree does not hold, unless the key's
                                 owning station retired it (``retires-flag:``, Story 34.7)
@@ -178,6 +190,7 @@ FAIL = "fail"
 WARN = "warn"
 
 K_MISSING = "flag-missing"
+K_NO_STORY_FILE = "flag-story-file-missing"
 K_EXEMPT_UNKNOWN = "flag-exempt-unknown"
 K_NOT_IN_TREE = "flag-key-not-in-tree"
 K_ORPHAN = "flag-key-orphan"
@@ -231,6 +244,11 @@ class Subject:
     station: str  # ``pyforge-<initiative>``
     order: tuple[int, int]  # (epic id, entry id), for ordering declarations (Story 34.6)
     v6_key: str  # the entry's ``v6_key`` (``""`` for a story minted after the move)
+    v7: bool = False  # a Story minted under BMAD v7 that is in the rule's scope (doctor Story 89.2)
+    ref: str = ""  # ``<initiative>:<epic id>.<entry id>``; ``""`` for a file that joins no entry
+    record: str = ""  # the result file or plan that stands beside the Story file judged, or ``""``
+    status: str = ""  # with a ``record``, the entry's status, which the store reads from it
+    carries_key: bool = True  # False for a ``v7`` Story with neither a Story file nor a build plan
 
 
 #: Every subject the last listing found, by its path: ``station_of`` and the declaration order read it. Each run
@@ -317,14 +335,57 @@ def _ordinal(value: object) -> int:
         return 0
 
 
+def _kind(entry: Any) -> str:
+    """The ticket's kind as BMAD's own script reads it: its Story file's ``type`` once it has one, else its entry's."""
+    source = entry.story_frontmatter if entry.story_frontmatter is not None else entry.table
+    return str(source.get("type") or "")
+
+
+def _entry_subject(
+    root: Path, store: Any, name: str, entry: Any, *, v7: bool, tracked: Collection[str] | None
+) -> Subject | None:
+    """The subject of one entry, or None for an entry with no file that the v7 scope leaves out.
+
+    Its build plan, else its Story file; for a Story in the v7 scope (``v7``, doctor Story 89.2) its Story file, else its
+    build plan. A result file holds no key, so it stands for neither: an entry in the v7 scope with nothing else is
+    named by its result file, else by its place in the epic's breakdown (``tickets.toml#<id>``), and is judged, not
+    passed over. With ``tracked``, a file git does not track is no file."""
+
+    def held(path: Path | None) -> str:
+        rel = flag_rule.repo_relative(path, root) if path is not None else ""
+        return rel if tracked is None or rel in tracked else ""
+
+    story, record = held(entry.story_file), held(entry.plan)
+    plan = "" if record.endswith(store.RESULT_SUFFIX) else record
+    carrier = (story or plan) if v7 else (plan or story)
+    rel = carrier or record or (f"{store.epic_breakdown_rel(name, entry.epic.slug)}#{entry.id}" if v7 else "")
+    if not rel:
+        return None
+    beside = record if record != rel else ""
+    return Subject(
+        rel,
+        f"pyforge-{name}",
+        (_ordinal(entry.epic.id), _ordinal(entry.id)),
+        entry.v6_key or "",
+        v7=v7,
+        ref=f"{name}:{entry.ref}",
+        status=entry.status if beside else "",
+        record=beside,
+        carries_key=bool(carrier) or not v7,
+    )
+
+
 def subjects(root: Path) -> list[Subject]:
-    """Every story of the planning store under ``root``: each entry's plan, else its story file, and every plan or
+    """Every story of the planning store under ``root``: each entry as ``_entry_subject`` reads it, and every plan or
     story file of an epic that joins no entry (one whose frontmatter cannot be read names no ticket, and is judged
     so, never left out). In a git checkout only tracked files count, as everywhere in this gate (doctor Story 83.6).
 
     Raises ``StoreUnreadable`` when the adapter cannot list the store (no ``tickets/`` folder, an unreadable ticket):
-    the gate cannot say which stories exist, so it never judges an empty list as clean."""
+    the gate cannot say which stories exist, so it never judges an empty list as clean. Raises
+    ``flag_rule.BaselineUnreadable`` when the baseline cannot say which v7 Stories the rule leaves out."""
     store = _store_adapter()
+    listed = flag_rule.load_v7_baseline(root)
+    tracked = set(_list_files(root, ("_bmad-output",))) if (root / ".git").exists() else None
     found: dict[str, Subject] = {}
     try:
         for name in store.initiatives(root):
@@ -332,22 +393,43 @@ def subjects(root: Path) -> list[Subject]:
             joined: set[str] = set()
             for entry in store.entries(root, name):
                 joined.update(flag_rule.repo_relative(p, root) for p in (entry.plan, entry.story_file) if p)
-                path = entry.plan if entry.plan is not None else entry.story_file
-                if path is not None:
-                    rel = flag_rule.repo_relative(path, root)
-                    order = (_ordinal(entry.epic.id), _ordinal(entry.id))
-                    found[rel] = Subject(rel, station, order, entry.v6_key or "")
+                ref = f"{name}:{entry.ref}"
+                v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, from_v6=entry.v6_key is not None, listed=listed)
+                subject = _entry_subject(root, store, name, entry, v7=v7, tracked=tracked)
+                if subject is not None:
+                    found[subject.rel] = subject
             for path in store.ticket_files(root, name):
                 rel = flag_rule.repo_relative(path, root)
                 if rel not in joined:
-                    found[rel] = Subject(rel, station, (0, 0), "")
+                    # A Story file that joins no entry has no reference the baseline could list it by.
+                    frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=root)
+                    v7 = (
+                        frontmatter is not None
+                        and frontmatter.get("type") == "story"
+                        and flag_rule.V6_TYPE_FIELD not in frontmatter
+                    )
+                    found[rel] = Subject(rel, station, (0, 0), "", v7=v7)
     except store.StoreUnavailable as exc:
         raise StoreUnreadable(f"the planning store cannot be read: {exc}") from exc
-    if (root / ".git").exists():
-        tracked = set(_list_files(root, ("_bmad-output",)))
-        found = {rel: subject for rel, subject in found.items() if rel in tracked}
+    if tracked is not None:
+        found = {rel: subject for rel, subject in found.items() if rel.partition("#")[0] in tracked}
     _SUBJECTS.update(found)
     return [found[rel] for rel in sorted(found)]
+
+
+def v7_stories(root: Path) -> list[str]:
+    """The reference of every v7 Story of the planning store under ``root``, sorted, whatever the baseline lists: what
+    ``flag_rule_baseline.py`` stamps and prunes its v7 list from (doctor Story 89.2). Raises as ``subjects`` does."""
+    store = _store_adapter()
+    try:
+        return sorted(
+            f"{name}:{entry.ref}"
+            for name in store.initiatives(root)
+            for entry in store.entries(root, name)
+            if flag_rule.in_v7_scope(_kind(entry), ref="", from_v6=entry.v6_key is not None, listed=())
+        )
+    except store.StoreUnavailable as exc:
+        raise StoreUnreadable(f"the planning store cannot be read: {exc}") from exc
 
 
 def story_specs(root: Path) -> list[str]:
@@ -495,6 +577,16 @@ def station_of(rel: str) -> str:
     return subject.station if subject is not None else ""
 
 
+def read_story(root: Path, rel: str) -> tuple[dict[str, Any] | None, str]:
+    """``flag_rule.read_frontmatter`` of the subject at ``rel``, with the status a Story file does not carry: the store
+    reads it from the result file or plan beside it (doctor Story 89.2)."""
+    frontmatter, why = flag_rule.read_frontmatter(rel, repo_root=root)
+    subject = subject_of(rel)
+    if frontmatter is not None and subject is not None and subject.status:
+        frontmatter["status"] = subject.status
+    return frontmatter, why
+
+
 def _unknown_exemption(frontmatter: Mapping[str, Any], exemptions: Sequence[str]) -> Any:
     """The ``flag-exempt:`` value when it is non-blank and off the roster's list, else None.
 
@@ -548,7 +640,7 @@ def env_default_judge_targets(
     """
     groups: dict[tuple[str, str], list[tuple[tuple[int, int], str]]] = {}
     for rel in spec_rels:
-        frontmatter, _ = flag_rule.read_frontmatter(rel, repo_root=root)
+        frontmatter, _ = read_story(root, rel)
         if frontmatter is None:
             continue
         if not _landed(frontmatter):
@@ -674,12 +766,26 @@ def judge_spec(
     """The findings for one story spec. ``frontmatter`` None (with ``why``) reads as ``neither``,
     in scope: a spec whose frontmatter cannot be read is never silently out of the rule."""
     station = station_of(rel)
+    subject = subject_of(rel)
+    v7 = subject is not None and subject.v7
+    if subject is not None and not subject.carries_key:
+        return [
+            Finding(
+                K_NO_STORY_FILE,
+                FAIL,
+                f"{subject.ref}, a Story minted under BMAD v7, must carry a `flag:` block or a `flag-exempt:` value and "
+                "has no tracked Story file to carry it: write the file with `tickets.py pull` and give it the key "
+                "(a result file does not carry one)",
+                path=rel,
+                station=station,
+            )
+        ]
     if frontmatter is None:
         in_scope = True
         verdict, reasons = flag_rule.NEITHER, (why,)
         unknown = None
     else:
-        in_scope = flag_rule.in_scope(frontmatter)
+        in_scope = v7 or flag_rule.in_scope(frontmatter)
         verdict, reasons = flag_rule.classify_frontmatter(frontmatter, exemptions)
         unknown = _unknown_exemption(frontmatter, exemptions)
 
@@ -697,11 +803,12 @@ def judge_spec(
     elif in_scope and verdict == flag_rule.NEITHER:
         detail = "; ".join(reasons)
         if post_rule:
+            what = "a Story of `type: story` minted under BMAD v7" if v7 else "a post-rule `type: feature` spec"
             findings.append(
                 Finding(
                     K_MISSING,
                     FAIL,
-                    f"a post-rule `type: feature` spec must carry a `flag:` block or a `flag-exempt:` value: {detail}",
+                    f"{what} must carry a `flag:` block or a `flag-exempt:` value: {detail}",
                     path=rel,
                     station=station,
                 )
@@ -888,7 +995,8 @@ _TREE_CALL = re.compile(r"\b\w*flagd_tree\w*[ \t]*\(")
 _VARIANT = re.compile(r"""["'](on|off)["']""")
 _DEF_KEYWORD = re.compile(r"\bdef$")  # the keyword itself, never an identifier that merely ends in "def"
 _TEST_NAME = re.compile(r"^(?:test_.*\.py|.*_test\.py|.*\.(?:test|spec)\.\w+)$")
-_VERIFICATION_HEADING = re.compile(r"^##[ \t]+Verification[ \t]*$", re.MULTILINE)
+# A result file of BMAD v7.3.0 heads the section `## Verification & AC Proof` (doctor Story 89.2).
+_VERIFICATION_HEADING = re.compile(r"^##[ \t]+Verification(?:[ \t]+&[ \t]+AC Proof)?[ \t]*$", re.MULTILINE)
 _LEVEL_TWO_HEADING = re.compile(r"^##[ \t]", re.MULTILINE)
 _FENCED = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(.*?)^[ \t]*\1[ \t]*$", re.MULTILINE | re.DOTALL)
 _INLINE = re.compile(r"`([^`\n]+)`")
@@ -994,8 +1102,11 @@ def judge_two_state(
     if not key or key in retired_gone:
         return []
     station = station_of(rel)
+    subject = subject_of(rel)
     try:
         spec_text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        if subject is not None and subject.record:  # what a build wrote beside the Story file judged
+            spec_text += "\n" + (root / subject.record).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []  # the frontmatter was read a moment ago; a file that vanished is judged elsewhere
 
@@ -1089,7 +1200,7 @@ def judge_one(
     *,
     env_default_targets: frozenset[str],
 ) -> list[Finding]:
-    frontmatter, why = flag_rule.read_frontmatter(rel, repo_root=root)
+    frontmatter, why = read_story(root, rel)
     post_rule = flag_rule.is_post_rule(rel, baseline=inputs.baseline, repo_root=root)
     findings = judge_spec(
         rel,
@@ -1191,7 +1302,7 @@ def run_spec(root: Path, raw: str, *, run_date: date | None = None) -> int:
         if rel not in listed:
             raise flag_rule.FlagRuleError(
                 f"{rel} is not a story of the planning store (an entry's build plan, or its story file while it "
-                "has no plan)"
+                "has no plan; for a Story minted under BMAD v7, its Story file)"
             )
         env_targets = env_default_judge_targets(root, inputs.exemptions, listed)
         findings = judge_one(root, inputs, rel, env_default_targets=env_targets)

@@ -687,6 +687,36 @@ def test_the_same_cap_with_its_key_in_the_tree_lists_the_key(tmp_path: Path, cap
     assert _header(report, "Runtime CAPs with no flag") == 0
 
 
+def test_a_v7_storys_key_gates_its_cap_from_the_story_file_a_result_file_stands_beside(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """Doctor Story 89.2: a build of BMAD v7.3.0 writes a result file with no key, and the Story file keeps it."""
+    root = _fixture(tmp_path, tree_keys=[KEY])
+    _spec(root)
+    _entries(root, (1, "`cli.py`"))
+    _code(root, "cli.py", 'sub.add_parser("frobnicate")\n')
+    block = {
+        "key": KEY,
+        "provider": "openfeature-file",
+        "default": "on",
+        "scope": "global",
+        "fallback": "the legacy behaviour",
+        "cleanup": "90 days after ON",
+    }
+    story_file = {"covers": [_cap(1)], "flag": block}  # `tickets.py pull` copies the entry's `covers`
+    flagged = _Ticket(title="flagged", v6_key=None, covers=(_cap(1),), story=story_file)
+    _add_ticket(root, "atlas", flagged, 1, 2)
+    [story] = root.glob("_bmad-output/**/story-flagged.md")
+    story.with_name("story-flagged-result.md").write_text(
+        "---\ntitle: flagged\nticket: 2\nstatus: in-review\n---\n", encoding="utf-8"
+    )
+
+    report = _report(root, tmp_path, capsys)
+
+    assert f"`{KEY}`" in _row(report, 1)
+    assert _header(report, "Runtime CAPs with no flag") == 0
+
+
 def test_a_key_the_tree_lacks_reads_none_naming_the_key_and_still_counts_as_unflagged(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
