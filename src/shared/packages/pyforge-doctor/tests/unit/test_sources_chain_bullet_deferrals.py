@@ -30,9 +30,9 @@ _ITEM = '---\ntitle: "Canary"\nticket: 1\nstatus: built\ndeferred:\n  - summary:
 
 def _build(target: Path, *, result: str | None = None, notes: str | None = None, plan: str | None = None) -> Path:
     """A store whose doctor initiative holds the entry 14.1 with a story file, ``result`` as its result file (or
-    ``plan`` as its plan), ``notes`` as the initiative's ``deferred-work.md``, and four files a bullet may name.
+    ``plan`` as its plan), ``notes`` as the initiative's ``deferred-work.md``, and six files a bullet may name.
     Returns the initiative's folder."""
-    for name in ("src/a.py", "src/b.py", "Makefile", "scripts/tool"):
+    for name in ("src/a.py", "src/b.py", "Makefile", "scripts/tool", "web/Footer.astro", "web/Header.astro"):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("X = 1\n", encoding="utf-8")
@@ -373,9 +373,9 @@ def _locations(ledger: str) -> list[str]:
 
 
 def test_a_row_outlives_the_file_it_names_and_words_added_to_the_bullet(tmp_path: Path) -> None:
-    """The row's fingerprint holds the summary and the first token with a file's name, never whether the file is
-    there: neither the fix that removes the file, nor words added after the first sentence, brings a second row. Words
-    such as ``lock`` and ``and/or`` name no file, so they may stand before the path."""
+    """The row's fingerprint holds the summary and the path of the file, never whether the file is there nor the line:
+    neither the fix that removes the file, nor a corrected line, nor words added after the first sentence, brings a
+    second row. ``lock``, ``and/or`` and ``self.lock`` name no file in a folder, so they may stand before the path."""
     _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead file. `src/a.py:1` has no caller.\n")
     assert "### DW-doctor-14-1: A dead file.\n" in _ingest(tmp_path)
     assert _open(tmp_path) == []
@@ -389,8 +389,30 @@ def test_a_row_outlives_the_file_it_names_and_words_added_to_the_bullet(tmp_path
     _rewrite(tmp_path, "`src/a.py:1`", "Its lock helper, its md page and/or its patch in `src/a.py:1`")
     assert _open(tmp_path) == []
 
+    _rewrite(tmp_path, "Its lock helper", "`self.lock`, and its lock helper")
+    assert _open(tmp_path) == []
 
-@pytest.mark.parametrize("words", ["", "The lock is", "Read/write calls and/or a patch of the db are"])
+    _rewrite(tmp_path, "src/a.py:1", "src/a.py:40")
+    assert _open(tmp_path) == []
+
+
+def test_a_row_outlives_a_file_whose_extension_no_list_holds(tmp_path: Path) -> None:
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n- A dead page. `web/Footer.astro:1` has no caller.\n")
+    _ingest(tmp_path)
+    (tmp_path / "web" / "Footer.astro").unlink()
+    assert _open(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "",
+        "The lock is",
+        "Read/write calls and/or a patch of the db are",
+        "`self.lock` is",
+        "Under `mock.patch` it is",
+    ],
+)
 @pytest.mark.parametrize(
     ("first", "second"),
     [
@@ -398,6 +420,7 @@ def test_a_row_outlives_the_file_it_names_and_words_added_to_the_bullet(tmp_path
         ("src/a.py", "src/gone.py"),
         ("Makefile", "scripts/tool:7"),
         ("scripts/tool", "Makefile"),
+        ("web/Footer.astro:3", "web/Header.astro:9"),
     ],
 )
 def test_two_bullets_with_one_first_sentence_and_two_files_are_two_rows(
@@ -411,6 +434,43 @@ def test_two_bullets_with_one_first_sentence_and_two_files_are_two_rows(
 
     _rewrite(tmp_path, first_bullet, first_bullet + first_bullet.replace(first, second))
     assert len(_open(tmp_path)) == 1
+
+
+_TWINS = [
+    ("`src/a.py:3` loses a row.", "`src/a.py:9` loses a column."),
+    ("See `src/b.py`. `Makefile:3` loses a row.", "See `src/b.py`. `scripts/tool:9` loses a row."),
+]
+
+
+@pytest.mark.parametrize(("first", "second"), _TWINS)
+@pytest.mark.parametrize("ingested", [True, False])
+def test_two_bullets_that_would_share_a_row_are_not_one_in_silence(
+    tmp_path: Path, first: str, second: str, ingested: bool
+) -> None:
+    """One first sentence, and one path the fingerprint takes: the second bullet has no row of its own to get, so the
+    check fails on it and intake refuses it, whether or not the first has its row."""
+    head = f"{_HEAD}## Follow-ups\n\n- The writer takes no lock. {first}\n"
+    _build(tmp_path, result=head)
+    if ingested:
+        _ingest(tmp_path)
+    _rewrite(tmp_path, head, f"{head}- The writer takes no lock. {second}\n")
+
+    one, two = _found(tmp_path)
+
+    assert one.fingerprint == two.fingerprint
+    assert chain.intake_refusal(one) == ""
+    refusal = chain.intake_refusal(two)
+    assert refusal.startswith(f"refused {two.spec_rel!r} ('The writer takes no lock.'): ")
+    assert "first sentence" in refusal
+    assert len(_open(tmp_path)) == (1 if ingested else 2)
+
+
+def test_one_bullet_written_twice_is_one(tmp_path: Path) -> None:
+    bullet = "- The writer takes no lock. `src/a.py:3` loses a row.\n"
+    _build(tmp_path, result=f"{_HEAD}## Follow-ups\n\n{bullet}{bullet}")
+    assert [chain.intake_refusal(finding) for finding in _found(tmp_path)] == ["", ""]
+    _ingest(tmp_path)
+    assert _open(tmp_path) == []
 
 
 def test_the_row_says_where_the_bullet_stood_and_a_deferred_item_s_row_reads_as_before(tmp_path: Path) -> None:

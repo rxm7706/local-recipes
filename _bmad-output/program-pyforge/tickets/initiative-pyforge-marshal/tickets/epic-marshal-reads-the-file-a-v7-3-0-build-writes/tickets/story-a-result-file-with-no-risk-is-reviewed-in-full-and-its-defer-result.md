@@ -14,14 +14,15 @@ The paths are short: `chain.py` and `store.py` are in `src/shared/packages/pyfor
 | --- | --- | --- | --- |
 | MARSHL-REQ-268, a result file with no `risk` is held at full review depth | `gate.py:868`, `spec_low_risk.py:4` | C `:2660`, `gate evaluate --story` on a ticket whose `-result.md` has v7.3.0's keys, a one-file diff | mutant that reads no `risk` as low: exit 1, `(None, 'low', 1) == (None, 'standard', 3)`; this source: `risk` null, tier `standard`, 3 cycles; with `risk: "low"` in the file, tier `low`, 1 cycle |
 | MARSHL-REQ-268, no follow-up review by key | `dispatch_harness_done.py:177`, `:199` | R `:921`, a `built` and a `done` result file with and without the key | mutants that read a missing key as true, one for each line: exit 1, `assert True is False` and a candidate that is not `None`; this source: none asked without the key, both with it |
-| MARSHL-REQ-269, a deferral in the result file reaches the ledger | `chain.py:3980`, `:4070`, `:4175` | F `:135`, `finalize_dispatch_land` over a real git store and a bare remote, with the item the build settings give as their example | base: exit 1, the ledger on the remote's `main` holds no row (`assert [] == [('DW-marshal-1-1', ...`); this source: the row `DW-marshal-1-1` with its location and severity |
-| MARSHL-REQ-269, a bullet in the initiative's `deferred-work.md` reaches the ledger. A v7.3.0 build or review writes there when `core.active_initiative` is set, which this checkout does not set (`DW-marshal-142-2-1`) | `chain.py:4070`, `:4202`, `store.py:929` | F `:135`, a bullet under `## Deferred from: code review (2026-12-24)`; D `:112`; D `:129`, bullets under no heading, a title, `## Follow-ups` and a level-3 heading | base: no row; reviewed: D `:129` exit 1, `assert [] == ['With no hea...`; this source: the row `DW-marshal-deferred-work`, and four rows |
-| a deferral in the ledger is not ingested twice | `chain.py:4089`, `:4097` | F `:135`, a second finalize; I `:397`, a second `--fix`; D `:375`, after the named file is deleted, after a sentence is added to the bullet, and after "Its lock helper, its md page and/or its patch in" is put before the path | reviewed: D `:375` exit 1, the check has a finding again; this source: the ledger text is equal after the second run, and the check has no finding |
-| two bullets with one first sentence and two files are two rows | `chain.py:4064`, `:4089` | I `:446`, the second written after the first has its row; D `:403`, 12 cases, `Makefile` and `scripts/tool` among them | reviewed: exit 1, `['scripts/canary.py:3'] == ['scripts/can...s/other.py:9']`; this source: two rows |
-| a bullet that names no file of the repository is refused | `chain.py:4265`, `:4281`, `:4299` | I `:423`; D `:287`; D `:277`, 20 ways to name a file | this source: exit 1 from the script, `missing resolvable ` with `location:` on stderr, the ledger as it was, and the check still fails on the bullet |
-| a severity is read with marks around it, and one that is none of the three is refused | `chain.py:4037`, `:4299` | D `:322`, 20 endings; D `:345`, 7 last sentences; I `:470`, `Severity: critical` | reviewed: `assert '' == 'medium'`, and the script exits 0 with a row; this source: the value, and exit 1 with the sentence on stderr |
-| a thematic break is no bullet | `chain.py:4015` | D `:226`, 8 forms | reviewed: exit 1, a finding `('* *', '')`, or the break in the text of the bullet above it; this source: the two bullets |
-| the frontmatter `deferred:` list reads as before | `chain.py:4175` | D `:416`, the whole ledger row of a `deferred:` item; `test_sources_chain_deferred_work.py` and the 11 earlier tests of I | this source: passed |
+| MARSHL-REQ-269, a deferral in the result file reaches the ledger | `chain.py:3983`, `:4077`, `:4183` | F `:135`, `finalize_dispatch_land` over a real git store and a bare remote, with the item the build settings give as their example | base: exit 1, the ledger on the remote's `main` holds no row (`assert [] == [('DW-marshal-1-1', ...`); this source: the row `DW-marshal-1-1` with its location and severity |
+| MARSHL-REQ-269, a bullet in the initiative's `deferred-work.md` reaches the ledger. A v7.3.0 build or review writes there when `core.active_initiative` is set, which this checkout does not set (`DW-marshal-142-2-1`) | `chain.py:4077`, `:4210`, `store.py:929` | F `:135`, a bullet under `## Deferred from: code review (2026-12-24)`; D `:112`; D `:129`, bullets under no heading, a title, `## Follow-ups` and a level-3 heading | base: no row; reviewed: D `:129` exit 1, `assert [] == ['With no hea...`; this source: the row `DW-marshal-deferred-work`, and four rows |
+| a deferral in the ledger is not ingested twice | `chain.py:4067`, `:4096` | F `:135`, a second finalize; I `:397`, a second `--fix`; D `:375`, after the named file is deleted, after a sentence is added to the bullet, after "`self.lock`, and its lock helper, its md page and/or its patch in" is put before the path, and after the line changes; D `:402`, after a `.astro` file is deleted | reviewed: D `:375` exit 1, the check has a finding again; this source: the ledger text is equal after the second run, and the check has no finding |
+| two bullets with one first sentence and two files are two rows, unless the first path with a folder and an extension is the same in both | `chain.py:4067`, `:4096` | I `:446`, the second written after the first has its row; D `:426`, 25 cases, `Makefile`, `scripts/tool`, `web/Footer.astro`, `self.lock` and `mock.patch` among them | reviewed: exit 1, `['scripts/canary.py:3'] == ['scripts/can...s/other.py:9']`; `255d62da`: exit 1, the 10 cases with `self.lock` and `mock.patch`; this source: two rows |
+| a bullet that would share an earlier one's row is refused | `chain.py:4109`, `:4239`, `:4308` | D `:447`, 4 cases, and `:468`, one bullet written twice, which is one; I `:470` | `255d62da`: exit 1, `assert 0 == 1`, the exit code of the script; this source: exit 1 with the reason on stderr, the check fails on the second, the ledger as it was |
+| a bullet that names no file of the repository is refused | `chain.py:4274`, `:4290`, `:4308` | I `:423`; D `:287`; D `:277`, 20 ways to name a file | this source: exit 1 from the script, `missing resolvable ` with `location:` on stderr, the ledger as it was, and the check still fails on the bullet |
+| a severity is read with marks around it, and one that is none of the three is refused | `chain.py:4040`, `:4308` | D `:322`, 20 endings; D `:345`, 7 last sentences; I `:497`, `Severity: critical` | reviewed: `assert '' == 'medium'`, and the script exits 0 with a row; this source: the value, and exit 1 with the sentence on stderr |
+| a thematic break is no bullet | `chain.py:4018` | D `:226`, 8 forms | reviewed: exit 1, a finding `('* *', '')`, or the break in the text of the bullet above it; this source: the two bullets |
+| the frontmatter `deferred:` list reads as before | `chain.py:4183` | D `:476`, the whole ledger row of a `deferred:` item; `test_sources_chain_deferred_work.py` and the 11 earlier tests of I | this source: passed |
 | a build is told the form | `_bmad/custom/bmad-agent-dev.toml:48`, `docs/governance/bmad-override-dispositions.toml:256` | B `:92`, `:183`, the rendered session | base settings: exit 1, 2 failed; this source: passed |
 | the module text says what v7.3.0 writes | `spec_low_risk.py:4`, `:32`, `gate.py:844` | `git grep -nE "plan template carries\|build step 2\|build's step 2" -- src/shared/packages/pyforge-marshal` | `5e7752a4`: three lines; now: exit 1, no line |
 | marshal's two suites exit 0 | | `pyforge-marshal-test`, `pyforge-marshal-live-test`, on `93494a6a` | exit 0, 14339 passed, 17 skipped and 27 passed, 4 skipped; exit 0, 744 passed. Not run on the second pass |
@@ -31,7 +32,7 @@ Red runs of the first pass, with the tests of `52a64752`, each by `red.sh` in th
 | Log | Source | Tests | Exit | Last line |
 | --- | --- | --- | --- | --- |
 | `red-doctor.txt` | base | D | 1 | 44 failed |
-| `red-fence.txt` | the first pass's source without the line that is `chain.py:4019` now | D | 1 | 1 failed, 43 passed |
+| `red-fence.txt` | the first pass's source without the line that is `chain.py:4022` now | D | 1 | 1 failed, 43 passed |
 | `red-intake.txt` | base | I | 1 | 2 failed, 11 passed |
 | `red-finalize.txt` | base, with the new build settings | F | 1 | 1 failed, 2 passed |
 | `red-render.txt` | base | B `-k "holds_every_rule or follow-up"` | 1 | 2 failed, 15 deselected |
@@ -74,7 +75,7 @@ Gates of the first pass:
 ### Not run or not verified
 
 - `detectors-ci`, `pr-preflight` and `spec_surface_check.py`: not run.
-- The four station suites on the second pass's source: not run, by the lead's rule; owed.
+- The four station suites on the source of the second and third passes: not run, by the lead's rule; owed.
 - No v7.3.0 build was dispatched: the tests write the result file themselves.
 - Forms of markdown the reader takes otherwise than markdown does, from `probe-misread.py` in the scratch folder:
   - Read as no finding, with no message: a finding written as a paragraph, in a result file or in `deferred-work.md`, in a table or in a block quote; a heading `## Follow-up`, `## Follow-ups:` or one underlined with dashes; a bullet below a code fence that no line closes.
@@ -84,15 +85,15 @@ Gates of the first pass:
 - Forms the reader takes otherwise than their writer may mean, from `pass2/probe-forms.py` and `pass2/probe.py` in the scratch folder:
   - A severity with a sentence after it is not read, with no message: `Severity: high. Found by hand.`
   - A last sentence that is about severity itself is read as one: `Severity is lost when it is high in ...` gives `high`, and with no value in it the bullet is refused.
-  - Two bullets with one first sentence, one file and one line have one fingerprint: the second gets no row when it is written after the first has its own. A new line number in a bullet that has its row brings a second row.
-  - An attribute named like a file, `response.json`, is taken for the path of the fingerprint.
-  - A bullet whose one file has no known extension (`Makefile`) is a finding again when that file is deleted.
+  - Two bullets with one first sentence and one path of the fingerprint cannot both have a row, though they are two problems: the later is refused until its first sentence is worded another way.
+  - A bullet that has its row and whose first sentence is changed, or before whose path another path with a folder and an extension is put, is a finding again.
+  - A bullet whose one file has no extension (`Makefile`, `scripts/tool`), or an unlisted extension and no folder (`page.astro`), is a finding again when that file is deleted.
 - The reader looks for a named file on disk: the probe's folder is no git repository, and its `pixi.toml` is accepted. A file git ignores was not tested.
 
 ## Follow-ups
 
 - With no active initiative set, a review's deferred findings go to a file the intake does not read. `bmad-code-review` appends them to `deferred-work.md` in the folder that `_bmad/scripts/render_skill.py:550` takes from `core.active_initiative`; no tracked `_bmad/*.toml` sets that key (`git grep` exits 1), and the skill rendered in this worktree names `_bmad-output/deferred-work.md`, not a file in an initiative's folder. Severity: medium
-- A `## Follow-ups` section in a plan is not read. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4202` takes the heading from a `-result.md`, and a v7.3.0 build updates the `-plan.md` where the Story has one (`.agents/skills/bmad-agent-dev/references/finalize.md:6`). Read there too, it would bring two findings on the live tree, both from one herald plan of 2026-11-25: one is `DW-herald-54-1-1`, which is resolved, and the other names no file, so the check would fail on it. Severity: medium
+- A `## Follow-ups` section in a plan is not read. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4210` takes the heading from a `-result.md`, and a v7.3.0 build updates the `-plan.md` where the Story has one (`.agents/skills/bmad-agent-dev/references/finalize.md:6`). Read there too, it would bring two findings on the live tree, both from one herald plan of 2026-11-25: one is `DW-herald-54-1-1`, which is resolved, and the other names no file, so the check would fail on it. Severity: medium
 
 ## Review
 
@@ -100,12 +101,12 @@ An independent review read `52a64752` and ended with FAIL (code): one major find
 
 | Finding | Change |
 | --- | --- |
-| 1, major: a plain word such as `lock` or `and/or` is taken for the path of the fingerprint, so a second problem is lost | `chain.py:4064`, `:4089`; the docstring of `chain.py:4070` and of D `:375`; the row on a second ingestion above |
-| 2, a review's deferral does not reach the ledger in this checkout | the row above, `store.py:929`, `chain.py:3948` and `:4175`, the docstrings of D and of F `:135`. The message of commit `9439488c` stays as it is |
+| 1, major: a plain word such as `lock` or `and/or` is taken for the path of the fingerprint, so a second problem is lost | `chain.py:4067`, `:4096`; the docstring of `chain.py:4077` and of D `:375`; the row on a second ingestion above |
+| 2, a review's deferral does not reach the ledger in this checkout | the row above, `store.py:929`, `chain.py:3950` and `:4183`, the docstrings of D and of F `:135`. The message of commit `9439488c` stays as it is |
 | 3, the build fact says that each item is carried | `_bmad/custom/bmad-agent-dev.toml:48` names what is refused, what is taken for one, that a plan is not read, and which `deferred-work.md` is read |
-| 4, a spaced thematic break is read as an item | `chain.py:4015` |
-| 5, a severity in emphasis, backticks or parentheses is lost | `chain.py:4037`; `scripts/deferred_work_intake.py` refuses by `chain.py:4299` |
-| 6, an item of `deferred-work.md` with no heading is ignored | `chain.py:3980`, `:4070` |
+| 4, a spaced thematic break is read as an item | `chain.py:4018` |
+| 5, a severity in emphasis, backticks or parentheses is lost | `chain.py:4040`; `scripts/deferred_work_intake.py` refuses by `chain.py:4308` |
+| 6, an item of `deferred-work.md` with no heading is ignored | `chain.py:3983`, `:4077` |
 
 `DW-marshal-142-2-2` stays open: read in plans too, the section brings findings on the live tree. `pass2/would_mint.py` in the scratch folder, on `0a571a77`, exit 0, its lines shortened here:
 
@@ -121,7 +122,7 @@ Red runs on the reviewed source:
 
 | Log | Tests | Exit | Last line |
 | --- | --- | --- | --- |
-| `pass2/red-doctor.txt` | D | 1 | 45 failed, 46 passed; 11 of the 45 fail for want of `chain.intake_refusal`, whose behaviour I `:470` shows |
+| `pass2/red-doctor.txt` | D | 1 | 45 failed, 46 passed; 11 of the 45 fail for want of `chain.intake_refusal`, whose behaviour I `:497` shows |
 | `pass2/red-intake.txt` | I | 1 | 2 failed, 13 passed |
 
 Green runs and gates of the second pass, on the source of `0a571a77`, by `pass2/checks4.sh` and `pass2/checks5.sh`:
@@ -142,3 +143,23 @@ Green runs and gates of the second pass, on the source of `0a571a77`, by `pass2/
 | `pyforge-guild` | `scripts/deferred_work_intake.py --fix --project marshal` | 0 | `all 370 deferral(s) already in tracked ledger` |
 
 The first run of the four `tests/scripts/` files exited 1: `test_race_condition_when_the_tracked_ledger_did_not_exist_at_snapshot_time` of `test_deferred_work_promote.py` found a ledger that the first pass's run of the same test had left in the same `TMPDIR`, outside its own `tmp_path` (`test_deferred_work_promote.py:165` and `:1070`). In a new `TMPDIR` it passed. This Story does not change that file.
+
+### Third pass
+
+A second independent review read `255d62da` and ended with PASS: no blocker, no major finding, four minor ones. The lead changed the source for three of them and a comment for the fourth.
+
+| Finding | Change |
+| --- | --- |
+| R1, code: `self.lock`, `mock.patch` or a file with an unlisted extension before the path makes two problems one row, the second lost with no message | `chain.py:4067`: a path with a folder and an extension comes first, whatever the extension, and the line number is no part of the fingerprint; `chain.py:4109`, `:4239`, `:4308`: a bullet that would still share an earlier one's row is refused, so none is lost with no message |
+| R2, code: an item whose only file has an unlisted extension comes back when that file goes, and the script says what is not so | `chain.py:4067`; `scripts/deferred_work_intake.py:233`: "this run wrote no row for a refused deferral" |
+| R3, code: `Severity: medium, in `spec_low_risk.py`.` is refused | none: the refusal prints the sentence and the three forms, so nothing is lost with no message |
+| R4, wording: the comment says that a code span around a severity is free | the comment above `_SEVERITY_START_RE` in `chain.py` |
+
+The rows `DW-marshal-142-2-1` and `DW-marshal-142-2-2` carry the fingerprints of this source; neither had landed.
+
+| Log, in `/home/rxm7706/.cache/pyforge-w46/story-142-2/pass3` | Source | Tests | Exit | Last line |
+| --- | --- | --- | --- | --- |
+| `red-1422-doctor.log` | `255d62da` | D | 1 | 16 failed, 94 passed |
+| `red-1422-intake.log` | `255d62da` | I | 1 | 1 failed, 15 passed |
+| `green-1422-doctor.log` | this source | D | 0 | 110 passed |
+| `green-1422-intake.log` | this source | I | 0 | 16 passed |

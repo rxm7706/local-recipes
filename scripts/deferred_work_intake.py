@@ -230,8 +230,8 @@ def main() -> int:
     if refused_total:
         print(
             f"\n{refused_total} deferral(s) refused, each for the reason on "
-            f"stderr. Correct the text it names, then run this again: nothing "
-            f"of a refused deferral is in the tracked ledger."
+            f"stderr. Correct the text it names, then run this again: this run "
+            f"wrote no row for a refused deferral."
         )
     return exit_code
 
