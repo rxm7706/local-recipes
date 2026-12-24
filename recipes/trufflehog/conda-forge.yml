@@ -15,11 +15,11 @@ test: native_and_emulated
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
 
 #### CFE metadata AND comments
 # CFE comments
-#    Compiled Go CLI. inspection is hint-all (not update-grayskull) and
+#    Compiled Go CLI. inspection is hint (not update) and
 #    run_deps_from_wheel is omitted: there is no Python wheel. The ARM
 #    provider block is the compiled pre-seed. linux_aarch64 cross-builds on
 #    linux_64; osx_arm64 cross-builds on osx_64. This block is local-only

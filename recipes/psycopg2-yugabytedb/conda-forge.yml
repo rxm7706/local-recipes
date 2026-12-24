@@ -15,7 +15,7 @@ test: native_and_emulated
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: true
 
 #### CFE metadata AND comments
