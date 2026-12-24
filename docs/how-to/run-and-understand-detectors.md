@@ -71,7 +71,7 @@ angle brackets and a tool's own file at its fixed place under a hidden home fold
 name a place, not a file only one machine has, so they pass, and so does anything under `~/.cache/pyforge-preflight-tmp/`,
 the one documented scratch folder. A file deeper in a tool's folder (a note under `~/.claude/projects/`) and a work note
 under `~/.cache/<work>/` are citations; `.cache` is not a relaxed root. A skill that `skills-lock.json` installs is the vendor's text and is skipped.
-Records that are never rewritten (anything under `archive/`, a memlog, a dated Dream entry, a plan at `done`) are
+Records that are never rewritten (anything under `archive/`, a memlog, a dated Dream entry, a plan or a result file at `done`) are
 counted on the summary row and not judged. A citation is fixed by stating the rule where it was cited, or by naming the
 team-memory record that holds it. Run it through its task, `home-path-citations-check`; it exits `2` on a citation.
 

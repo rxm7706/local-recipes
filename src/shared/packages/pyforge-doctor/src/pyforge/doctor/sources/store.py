@@ -96,8 +96,11 @@ _LEDGER = "deferred-work-ledger.md"
 _MEMLOG = ".memlog.md"
 _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
-#: A plan's file name (``tickets.py`` names a plan ``<leaf stem>-plan.md``).
-_PLAN_SUFFIX = "-plan.md"
+#: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
+#: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
+_RESULT_SUFFIX = "-result.md"
+#: How the name of a file that holds a Story's status ends: its plan's, ``<leaf stem>-plan.md``, or its result file's.
+PLAN_SUFFIXES = ("-plan.md", _RESULT_SUFFIX)
 #: The frontmatter keys a revision's plans are read for by one ``git grep`` (``plan_grep_argv``).
 _PLAN_GREP_KEYS = ("status", "story", "ticket")
 #: Statuses an epic's entries end in: ``done``, and ``dropped``, which is terminal (operator ruling 2026-12-07 (af)).
@@ -707,10 +710,10 @@ def _initiative_of(prefixes: Mapping[str, str], rel: str) -> tuple[str, str] | N
 
 
 def _plan_epic(rest: str) -> str | None:
-    """The epic folder of a path below an initiative folder that is a plan, ``tickets/<epic>/tickets/<name>-plan.md``,
-    else ``None``."""
+    """The epic folder of a path below an initiative folder that is named as a plan or a result file is,
+    ``tickets/<epic>/tickets/<name>-plan.md`` or ``<name>-result.md``, else ``None``."""
     parts = rest.split("/")
-    if len(parts) == 4 and parts[0] == _TICKETS and parts[2] == _TICKETS and parts[3].endswith(_PLAN_SUFFIX):
+    if len(parts) == 4 and parts[0] == _TICKETS and parts[2] == _TICKETS and parts[3].endswith(PLAN_SUFFIXES):
         return parts[1]
     return None
 
@@ -802,9 +805,9 @@ def epic_statuses(
 
 @dataclass(frozen=True)
 class PlanAtRevision:
-    """One plan as a revision holds it (doctor Story 83.5): its initiative, its repository-relative path, the folder
-    name of its epic, and its frontmatter ``status``, ``story`` (the v6 ledger key the conversion carried) and
-    ``ticket``, each ``None`` when the frontmatter holds no such key."""
+    """One plan, or one result file (doctor Story 88.1), as a revision holds it (doctor Story 83.5): its initiative,
+    its repository-relative path, the folder name of its epic, and its frontmatter ``status``, ``story`` (the v6 ledger
+    key the conversion carried) and ``ticket``, each ``None`` when the frontmatter holds no such key."""
 
     initiative: str
     path: str
@@ -815,10 +818,11 @@ class PlanAtRevision:
 
 
 def plan_grep_argv(repo_root: Path, rev: str | None) -> list[str]:
-    """The arguments, after ``git``, of the one ``git grep`` that reads every plan's frontmatter fences and keys at
-    ``rev`` (doctor Story 83.5), or, with ``rev`` ``None``, in the working tree, untracked plans among them and
-    ignored files not. The source runs it through ``cli_bridge.run_git``, where an exit of 1 means no match, and hands
-    the output to ``plans_at_revision``.
+    """The arguments, after ``git``, of the one ``git grep`` that reads every plan's and result file's frontmatter
+    fences and keys at ``rev`` (doctor Story 83.5), or, with ``rev`` ``None``, in the working tree, untracked files
+    among them and ignored files not. Each of ``PLAN_SUFFIXES`` is one pathspec of that one grep (doctor Story 88.1).
+    The source runs it through ``cli_bridge.run_git``, where an exit of 1 means no match, and hands the output to
+    ``plans_at_revision``.
 
     The fence and the keys go to git as ONE extended pattern, ``^(---|status:|story:|ticket:)``, not one ``-e`` each
     (doctor Story 6.14): with one pattern git searches a whole file for its next matching line at once, while with
@@ -828,16 +832,19 @@ def plan_grep_argv(repo_root: Path, rev: str | None) -> list[str]:
     root = Path(repo_root)
     store = planning_store.initiative_dir(root, "guild").parent.relative_to(root).as_posix()
     pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
-    pathspec = f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{_PLAN_SUFFIX}"
+    pathspecs = [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
     where = [rev] if rev is not None else ["--untracked"]
-    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", pathspec]
+    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *pathspecs]
 
 
 def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[str, tuple[PlanAtRevision, ...]]:
-    """The plans ``rev`` holds (the working tree's with ``rev`` ``None``), by initiative, from the output of
-    ``plan_grep_argv`` (doctor Story 83.5). A key is
-    read from a file's frontmatter only: the lines between its first line, a fence, and the next fence. A plan whose
-    first line is no fence has no frontmatter and so no status."""
+    """The plans and result files ``rev`` holds (the working tree's with ``rev`` ``None``), by initiative, from the
+    output of ``plan_grep_argv`` (doctor Story 83.5). A key is read from a file's frontmatter only: the lines between
+    its first line, a fence, and the next fence. A plan whose first line is no fence has no frontmatter and so no
+    status.
+
+    A file named ``-result.md`` that names no ``ticket`` is left out (doctor Story 88.1): the slug of a Story file can
+    end in ``-result``, and the ticket tree joins a result file to its Story by that key."""
     prefixes = initiative_prefixes(repo_root)
     head = f"{rev}:" if rev is not None else ""
     lines: dict[str, list[tuple[int, str]]] = {}
@@ -860,6 +867,8 @@ def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[
                     key, _, value = text.partition(":")
                     if key in _PLAN_GREP_KEYS and key not in values:
                         values[key] = _scalar(value)
+        if rel.endswith(_RESULT_SUFFIX) and not values.get("ticket"):
+            continue
         out.setdefault(hit[0], []).append(
             PlanAtRevision(
                 initiative=hit[0],
