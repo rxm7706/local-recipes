@@ -30,7 +30,7 @@ VALID_STATES = ("proposed", "drafted", "filed", "tracking", "resolved", "retired
 OPERATOR_STATES = frozenset({"filed", "tracking", "resolved", "retired"})
 VALID_DECIDED_BY = ("agent", "operator")
 VALID_TARGET_KINDS = ("issue", "pr-close", "comment")
-# Who has to change something: the project itself, its conda-forge feedstock, or us (steward Story 164.18).
+# Who has to change something: the project itself, conda-forge, or us (steward Story 164.18).
 VALID_FIX_KINDS = ("feedstock", "ours", "source")
 REQUIRED_FIELDS = frozenset(
     {"id", "source", "evidence", "target", "fix_kind", "state", "decided_by", "date"}
@@ -187,11 +187,15 @@ def check_registry(
             # The target agrees with who has to act (docs/how-to/track-upstream-todos.md).
             fix_kind = raw.get("fix_kind")
             repo = target.get("repo")
+            # A package conda-forge does not hold yet has no feedstock: its recipe goes to staged-recipes.
             if fix_kind == "feedstock" and not (
-                isinstance(repo, str) and repo.startswith("conda-forge/") and repo.endswith("-feedstock")
+                isinstance(repo, str)
+                and repo.startswith("conda-forge/")
+                and (repo.endswith("-feedstock") or repo == "conda-forge/staged-recipes")
             ):
                 findings.append(
-                    f"{item_id}: fix_kind feedstock needs a conda-forge feedstock as target.repo, not {repo!r}"
+                    f"{item_id}: fix_kind feedstock needs a conda-forge feedstock or staged-recipes as target.repo, "
+                    f"not {repo!r}"
                 )
             if kind == "pr-close" and fix_kind in VALID_FIX_KINDS and fix_kind != "ours":
                 findings.append(f"{item_id}: target.kind pr-close needs fix_kind ours, not {fix_kind!r}")

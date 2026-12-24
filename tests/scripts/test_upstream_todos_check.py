@@ -218,15 +218,17 @@ def test_known_fix_kinds_pass(tmp_path: Path, value: str) -> None:
 
 @pytest.mark.parametrize(
     "repo",
-    ["org/repo", "conda-forge/staged-recipes", "org/sample-feedstock", None],
-    ids=["project", "staged-recipes", "another-owner", "none"],
+    ["org/repo", "org/sample-feedstock", "org/staged-recipes", "conda-forge/conda-smithy", None],
+    ids=["project", "another-owner-feedstock", "another-owner-staged-recipes", "conda-forge-tool", "none"],
 )
-def test_a_feedstock_item_whose_target_is_no_conda_forge_feedstock(tmp_path: Path, repo: object) -> None:
-    """Steward Story 164.19: the how-to says a ``feedstock`` item's target is the feedstock that has to change."""
+def test_a_feedstock_item_whose_target_is_no_conda_forge_recipe_home(tmp_path: Path, repo: object) -> None:
+    """Steward Story 164.19: a ``feedstock`` item's target is a conda-forge feedstock or staged-recipes."""
     item = _base_item(id="astray", fix_kind="feedstock")
     item["target"]["repo"] = repo
     findings = mod.check_registry({"schema_version": 1, "items": [item]}, gaps_text="", repo_root=tmp_path)
-    assert findings == [f"astray: fix_kind feedstock needs a conda-forge feedstock as target.repo, not {repo!r}"]
+    assert findings == [
+        f"astray: fix_kind feedstock needs a conda-forge feedstock or staged-recipes as target.repo, not {repo!r}"
+    ]
 
 
 @pytest.mark.parametrize("fix_kind", ["source", "feedstock"])
@@ -243,9 +245,10 @@ def test_a_pr_close_target_that_is_not_ours(tmp_path: Path, fix_kind: str) -> No
     [
         ("source", "conda-forge/sample-feedstock", "issue"),
         ("feedstock", "conda-forge/sample-feedstock", "comment"),
+        ("feedstock", "conda-forge/staged-recipes", "issue"),
         ("ours", "conda-forge/staged-recipes", "pr-close"),
     ],
-    ids=["source-filed-on-a-feedstock", "feedstock", "ours"],
+    ids=["source-filed-on-a-feedstock", "feedstock", "feedstock-for-a-new-package", "ours"],
 )
 def test_a_target_that_agrees_with_its_fix_kind(tmp_path: Path, fix_kind: str, repo: str, kind: str) -> None:
     item = _base_item(id="agrees", fix_kind=fix_kind)
