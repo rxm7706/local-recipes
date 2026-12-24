@@ -5,8 +5,9 @@ knowledge base that lets an AI coding agent build, test, embed and operate Vizro
 dashboards fed by Kedro pipelines.
 
 This page describes one version: `vizro` 1.0.1, the newest release and the newest on conda-forge on that day, with `vizro-mcp`
-0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment holds `vizro` 1.0.1 in the lock. It moved there from
-0.1.60 on 2026-12-24; section 2 says what a move from 0.1.x takes and what this one took.
+0.1.5 and `kedro` 1.9.0. This repository's `pyforge-atlas` environment holds `vizro` 1.0.1 in the lock, with `pandas`
+3.0.6 where this page's checks ran on 2.3.3 (section 15). It moved there from 0.1.60 on 2026-12-24; section 2 says what a
+move from 0.1.x takes and what this one took.
 
 Agents: read section 1 first. For an error message go to section 13. For a task from start to finish go to section 14.
 

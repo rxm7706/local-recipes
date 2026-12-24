@@ -1368,7 +1368,8 @@ graphs; a date for the next release.
 
 1. Compare `kedro_viz.__version__`, and the versions named at the top of section 0, with the newest that conda-forge
    offers.
-2. If neither moved, change nothing. If a release appeared, read `RELEASE.md` from 12.6.0 up to it, and rewrite
+2. If neither moved, change nothing but a statement about this repository that the repository has outdated: correct
+   that in place. If a release appeared, read `RELEASE.md` from 12.6.0 up to it, and rewrite
    the sections it changes for the new version. The page describes one version; do not add an addendum beside the body.
 3. Read the difference of these files between the two tags. They hold most of the facts here:
    `package/kedro_viz/launchers/` (section 3); `integrations/kedro/data_loader.py` and `data_access/managers.py` (4);
