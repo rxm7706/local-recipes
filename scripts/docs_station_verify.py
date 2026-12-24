@@ -96,8 +96,9 @@ it.
 The `expected:` text is yours to write; only the backtick-quoted command is
 compared.
 
-A story spec of `type: feature` also carries a `flag:` block or a
-`flag-exempt:` value in its frontmatter; its one shape is
+A story spec of `type: feature`, and a v7 Story of `type: story` minted
+from 2026-12-24, also carries a `flag:` block or a `flag-exempt:` value in
+its frontmatter; its one shape is
 [the story-spec flag block](story-spec-flag-block.md).
 
 ## When a station's `verify_commands` changes
