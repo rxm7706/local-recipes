@@ -55,13 +55,14 @@ reconciles the floors, and a human reconciles undocumented deps and ghost entrie
 Everything runs through pixi environments. Nothing here is installed globally.
 
     pixi install -e pyforge-foundry-full        # laptop SBOM (CUTOVR-CAP-12) — everyday PyForge work
-    pixi install -e local-recipes               # recipe factory at scale (~10 GB) — optional add-on
+    pixi install -e cfe                         # the recipe factory — recipe work
+    pixi install -e local-recipes               # the operator's lab, the widest closure (~10 GB) — optional add-on
 
     pixi shell -e pyforge-guild                 # enter the Guild session env (inside the SBOM)
     pixi run -e pyforge-guild <task> -- <args>  # detectors, ledger sync, fleet-picture, …
-    pixi shell -e local-recipes                 # enter the full factory env when installed
+    pixi shell -e local-recipes                 # enter the lab env when installed
     pixi run -e local-recipes python script.py  # one-shot with the widest library closure
-    pixi run -e local-recipes <task> -- <args>  # recipe-build, atlas bootstrap, … (docs/how-to/pixi-tasks.md)
+    pixi run -e cfe <task> -- <args>            # recipe-build, atlas bootstrap, … (docs/how-to/pixi-tasks.md)
     pixi run -e vuln-db vdb-refresh             # tasks scoped to other envs
 
 - **Laptop install: `pyforge-foundry-full`.** Unless an entry names another env,
