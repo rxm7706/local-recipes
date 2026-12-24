@@ -12119,3 +12119,14 @@ status: open
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
   status: open
+
+### DW-marshal-142-5: A code fence that never closes, below the review section, hides a later round from marshal's land gate.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-the-land-gate-reads-a-result-file-s-sections-through-a-markd-result.md`
+  summary: A code fence that never closes, below the review section, hides a later round from marshal's land gate.
+  evidence: A code fence that never closes, below the review section, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563 leaves out every line of a fence, and markdown runs an unclosed fence to the end of the file. So a file with a passing review, then `## Follow-ups` with an unclosed fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way. Inside the last review section such a file is refused. Severity: low
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563
+  origin: spec-deferred ac5478cccaff — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: low
+  promoted: 2026-12-24 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open

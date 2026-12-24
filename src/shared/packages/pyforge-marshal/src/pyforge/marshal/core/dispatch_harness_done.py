@@ -470,7 +470,8 @@ _UNCOMMITTED_BLAME_SHA = "0" * 40
 #: Story 89.1: the status is not finished work, the file cannot be dated, or its last review failed.
 _LAND_ONLY_REFUSED_CODE = "MRS-DISP-063"
 #: Marshal Story 142.1: no exact line states the review's verdict. The last review section does not end with one, a
-#: line of a review section only looks like one, or a line below the last one is or looks like one (Story 142.5).
+#: line of a review section only looks like one, or a line below the last one is or looks like one, or the text is
+#: nested too deep to read (Story 142.5).
 _REVIEW_VERDICT_UNSTATED_CODE = "MRS-DISP-074"
 #: What a refusal tells the operator to write (Story 142.5).
 _VERDICT_LINE_RULE = (
@@ -563,7 +564,7 @@ def _readings(page: SyntaxTreeNode, lines: Sequence[str]) -> dict[int, str]:
         comment = block.type == "html_block" and not _skip_leading_banner(block.content)
         if comment or block.type in ("fence", "code_block"):
             readings.update(dict.fromkeys(_source_lines(block), ""))
-        elif block.tag in ("h1", "h2") and _VERDICT_LOOK_RE.match(_heading_text(block)):
+        elif block.type == "heading" and _VERDICT_LOOK_RE.match(_heading_text(block)):
             readings[_source_lines(block).start] = "malformed"
         elif block.type == "paragraph" and block.level <= 2 and holder is not None and holder.type != "blockquote":
             marker = "" if holder.is_root else f"{holder.info}{holder.markup} "
@@ -775,7 +776,7 @@ def land_only_spec_refusal_message(*, story_key: str, verdict: LandOnlySpecGateV
             detail += (
                 f", and the line {verdict.stray_verdict!r} stands below the last review section, in no review section"
             )
-            steps.append("put that line under a `## Review` heading or take it away")
+            steps.append("take that line away, or write its verdict at the end of the last review section")
         if steps:
             land = f"or {' and '.join(steps)}, with the status in-review, built or done, to land finished work"
     return (

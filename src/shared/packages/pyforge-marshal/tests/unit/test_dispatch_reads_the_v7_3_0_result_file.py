@@ -372,7 +372,7 @@ def _assert_stray(verdict: LandOnlySpecGateVerdict, line: str) -> None:
     assert (verdict.failed_heading, verdict.malformed_verdict, verdict.unevaluable) == (None, None, False)
     message = land_only_spec_refusal_message(story_key="51.11", verdict=verdict)
     assert f"the line {line.strip()!r} stands below the last review section, in no review section" in message, message
-    assert "put that line under a `## Review` heading or take it away" in message
+    assert "take that line away, or write its verdict at the end of the last review section" in message
     assert verdict.refusal_code == "MRS-DISP-074"
 
 
@@ -563,7 +563,6 @@ def test_the_last_malformed_line_is_the_one_quoted() -> None:
     "line",
     [
         "- `Verdict: PASS`",
-        "### Verdict: PASS",
         "| Verdict: PASS |",
         "- Second reviewer, Verdict: PASS",
         "- Verdicts: PASS and PASS",

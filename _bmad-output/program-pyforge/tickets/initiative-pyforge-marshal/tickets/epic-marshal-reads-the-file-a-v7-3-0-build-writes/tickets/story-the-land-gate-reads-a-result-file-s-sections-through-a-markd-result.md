@@ -156,3 +156,25 @@ The file is `story-a-landing-reuses-its-verified-verdict-when-only-plan.md`. Bel
 - `markdown-it-py` 4.3.0, which other environments of the lock hold: the tests ran on 4.2.0.
 - No v7.3.0 build was dispatched: the tests write the result files themselves.
 - The bodies in which pandoc reads otherwise are in `pandoc-7.txt` and `pandoc-8.txt`, and after the fix round in `pandoc-7b.txt` and `pandoc-8b.txt`.
+
+## Follow-ups
+
+- A code fence that never closes, below the review section, hides a later round from marshal's land gate. src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py:563 leaves out every line of a fence, and markdown runs an unclosed fence to the end of the file. So a file with a passing review, then `## Follow-ups` with an unclosed fence, then `## Re-review` with a failing line lands on the first review. The base of marshal Story 142.5 reads it the same way. Inside the last review section such a file is refused. Severity: low
+
+## Review
+
+Two rounds by one independent reviewer, who did not build the Story. The reports are in the scratch folder `review-142-5` of this effort.
+
+- Round 1, on `dfe32077`, ended with FAIL (code): a failed round below a new heading could land, four further faults and six wordings. The second part of this file answers them.
+- Round 2, on `dfe32077..dc0b3c0e`, passed with four minor findings. The lead answered them in the commit after `dc0b3c0e`; the reviewer read that commit in the closeout.
+
+| Finding of round 2 | What the lead did |
+| --- | --- |
+| 1, a heading of level 3 to 6 that reads as a verdict | refused as one of level 1 or 2 is: `core/dispatch_harness_done.py:566`. Over the 3,771 files of the store with a status, as they stand and with a `review` key of `medium` or `none` put in, no answer changes |
+| 2, the step of the stray line's message | it says to take the line away, or to write its verdict at the end of the last review section |
+| 3, an unclosed fence below the section | the item under `## Follow-ups` |
+| 4, the comment on `MRS-DISP-074` | it names the text nested too deep |
+
+The build fact in `_bmad/custom/bmad-agent-dev.toml` says the rule on lines below the last review section since the same commit.
+
+- Verdict: PASS

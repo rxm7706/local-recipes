@@ -184,6 +184,13 @@ def test_a_verdict_below_the_last_review_section_refuses(line: str, heading: str
     _assert_stray(_rounds(_section(_PASS), f"\n{heading}\n\n{_PASS}\n\n## Files\n\n{line}\n\nNone.", head=head), line)
 
 
+def test_a_verdict_heading_of_any_level_below_the_last_review_section_refuses() -> None:
+    for marks in ("#", "##", "###", "######"):
+        for word in ("PASS", "FAIL"):
+            line = f"{marks} Verdict: {word}"
+            _assert_stray(_rounds(_section(_PASS), f"\n## Second pass\n\n{line}"), line)
+
+
 def test_a_verdict_between_two_review_sections_counts_neither_way() -> None:
     for between in (_PASS, _FAIL, _STATED):
         apart = f"\n# Second pass\n\n{between}"
@@ -303,7 +310,16 @@ def test_an_exact_line_markdown_reads_as_something_else_refuses(block: str) -> N
 
 
 @pytest.mark.parametrize(
-    "heading", ["# Verdict: FAIL", "## Verdict: FAIL", "## **Verdict**: FAIL", "# Verdict: PASS", "- ## Verdict: PASS"]
+    "heading",
+    [
+        "# Verdict: FAIL",
+        "## Verdict: FAIL",
+        "### Verdict: FAIL",
+        "###### Verdict: PASS",
+        "## **Verdict**: FAIL",
+        "# Verdict: PASS",
+        "- ## Verdict: PASS",
+    ],
 )
 def test_a_heading_that_looks_like_a_verdict_refuses(heading: str) -> None:
     """Read as a heading, a failing one would end the section at the passing line above it."""
