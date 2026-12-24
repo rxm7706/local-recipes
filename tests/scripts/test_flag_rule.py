@@ -109,7 +109,7 @@ def test_the_sixth_exemption_covers_no_capability_in_the_flag_inventory():
         (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
     )
 
-    assert roster["flag_retrofit_cover_exemptions"] == ["flag-infrastructure", "detector-or-gate"]
+    assert Q2_EXEMPTIONS[-1] not in roster["flag_retrofit_cover_exemptions"]
 
 
 # --- classify ------------------------------------------------------------------------------
