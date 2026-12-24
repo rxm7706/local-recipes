@@ -263,78 +263,78 @@ owner = "steward Story 164.10 (the four governance Specs fold into the guild ini
 
 [[fold_judgment]]
 id = "F01"
-line = 86
+line = 97
 text = "steward's initiative, with five Specs and epics, folds first (the Story repairs it first on a scratch copy); the other seven follow in name order."
 operator = false
 
 [[fold_judgment]]
 id = "F02"
-line = 102
+line = 113
 text = "the Specs of one initiative fold in a fixed order, the station's own Spec first: steward, unifying-strategy, python-foundry-cutover, foundry-regenerate-not-fold, foundry-capability-ledger; marshal, core, testing-charter."
 why = "upstream removes a requirement line that names the folding Spec's folder (`migrate_v6.py`), so the order is held by the script, never read from the disk."
 operator = false
 
 [[fold_judgment]]
 id = "F03"
-line = 141
+line = 152
 text = "a list is CAP ids with only list glue between neighbours (a comma, a semicolon, `/`, `&`, `+`, `and`, `or`, `to`, `through`, a dash, `..`, `…`), markup, a possessive and one parenthetical remark allowed; a bare id that continues a list a Spec's name or prefix began is that Spec's."
 operator = false
 
 [[fold_judgment]]
 id = "F04"
-line = 427
+line = 438
 text = "a capability's sub-entry other than intent, success and verified (constraints, routing, non-goals, an italic remark) is carried on its requirement line as `[name] text` after the success text; the archive keeps it as written."
 operator = false
 
 [[fold_judgment]]
 id = "F05"
-line = 664
+line = 675
 text = "in a build plan (one whose frontmatter `spec:` does not name the station's Spec), the story file of an entry with no plan, and an epic's own file, a bare `CAP-n` in a file that names an absorbed Spec reads through the capability whose provenance marker (`← spec-<old> CAP-n`) names that Spec and number; two such markers leave it as written and listed."
 why = "those files were written against the absorbed Specs' numbers: of 47 epic tokens read by hand on the folded store (`24df28c0db`), across every station that has any, 45 read right through the marker; one is F14's arrow, and one takes its qualifier from the line before and is read wrongly either way (a finding of the Story)."
 operator = false
 
 [[fold_judgment]]
 id = "F06"
-line = 528
+line = 539
 text = "any other bare `CAP-n` is the station Spec's when that Spec defines the number (in a companion or Spec file, its own Spec's); else it stays as written and is listed in the fold record."
 operator = false
 
 [[fold_judgment]]
 id = "F07"
-line = 1032
+line = 1043
 text = "`surface`, `surface-drift-exclude`, `owner-dream`, `covers-dreams` and `fold-exemption` stand in the ticket's frontmatter under those names, each a mapping from Spec slug to the value that Spec had; a Spec without a key gets no entry under it."
 operator = false
 
 [[fold_judgment]]
 id = "F08"
-line = 1110
+line = 1121
 text = "an epic that realizes another initiative's capability (J13's grammar on its stories' FR/AD lines) restates it as its own requirement line under the foreign prefixed id; its entries cover that line; neither of its two cover places lists it."
 why = "the form the prefix rehearsal's probe found `trace` to take without a finding; the capability's home initiative still reads it uncovered (Story 166.4 stops on that question)."
 operator = true
 
 [[fold_judgment]]
 id = "F09"
-line = 435
+line = 446
 text = "`<!--` in a capability's text is written `&lt;!--` on its requirement line; the archive keeps it as written."
 why = "upstream's fold and `tickets.py` strip `<!--…-->` across lines: an inline-code mention of an HTML marker in scribe's CAP-27 hid CAP-28 to CAP-30 from the fold and from `trace`."
 operator = false
 
 [[fold_judgment]]
 id = "F10"
-line = 605
+line = 616
 text = "a citation whose Spec defines no such number (an archived Spec's old numbers, such as `pap:CAP-10`) stays as written and is listed in the fold record; it is never given a prefix that would name no capability."
 operator = false
 
 [[fold_judgment]]
 id = "F11"
-line = 610
+line = 621
 text = "a qualified citation keeps its qualifier as written and the id after it takes its Spec's prefix: `spec-pyforge-steward STEWRD-CAP-195`, `fcl:CAPBLT-CAP-2`, `pyforge-atlas:ATLAS-CAP-68`; the map lists every qualifier a Spec was cited by."
 why = "the least text the repair can change and still write every id with its prefix; dropping the qualifier is the other reading, and the operator's to choose."
 operator = true
 
 [[fold_judgment]]
 id = "F12"
-line = 841
+line = 852
 text = "where several Specs fold into one initiative, each Spec's companions first move into the folder the prefix table names; a `./` or `../` path in them is recomputed to the same target, one that does not exist among them, a bare name stays a sibling, and a folder-qualified path to a moved companion gains the folder."
 why = "upstream's fold then moves the folder up one level and recomputes only a target that exists, as it does for a single Spec's companions; a path that was already broken (the conversion moved companions one level up without rebasing them) stays broken and is listed for the 164.3 fix lane, not repaired here."
 operator = false
@@ -345,70 +345,70 @@ operator = false
 
 [[fold_judgment]]
 id = "F13"
-line = 648
+line = 659
 text = "outside those files (a ticket, a PRD, an architecture document, research, every other file, and a plan whose `spec:` names the station's Spec), a bare `CAP-n` that a provenance marker of an absorbed Spec the file names could read stays as written and is listed, and so does the rest of its list; one no marker could read is the station Spec's (F06). A number only a provenance annotation names (`reads spec-x:CAP-n`, no marker) is listed there all the same, as one a marker could read, though in a build plan or an epic file it reads only as F22 says."
 why = "those files cite the station's numbers and the absorbed Specs' alike: of the 59 prose PRD tokens the marker read on `24df28c0db`, about 3 are the absorbed Spec's, about 36 the station's and about 20 neither (the steward PRD's canopy cites unifying-strategy's numbers), so a token is listed, never guessed."
 operator = false
 
 [[fold_judgment]]
 id = "F14"
-line = 623
+line = 634
 text = "a bare `CAP-n` an arrow points at (`←`, `<-`, `→`, `->`), and the list it starts, is the station Spec's whatever Spec the file names, but for an id of that list that stands on the left of a re-key (F21): a PRD line's `← CAP-n` and a re-key's `→ CAP-n` name the station's capability. A remark `CAP-m (← CAP-n` right after a capability id is no such arrow: it names the number an absorbed Spec gave that capability, and stays as written and listed."
 why = "on `24df28c0db` the 68 arrow-led PRD tokens (25 of them headings), the 31 on mason's epic PRD-copy lines and the 15 on marshal's ticket PRD lines took the marker's reading, each a wrong id. Of 2,438 arrow-led bare ids in the store before the fold, 12, all in plans, are such a remark (`CAP-163 (← CAP-5; Story 22.5's one-in-flight guard`), where the station's reading is wrong too."
 operator = false
 
 [[fold_judgment]]
 id = "F15"
-line = 659
+line = 670
 text = "a list of bare ids takes one reading: in the files F05 names, through one absorbed Spec's markers when every id of it has one, the station's when none has one; a list that would read some ids one way and the rest another, or through two Specs' markers, stays as written and is listed whole."
 why = "the atlas plan of Story 46.2 lists `CAP-1, CAP-35, CAP-36, …`, the atlas Spec's own numbers, and the marker of spec-conda-forge-packaging-inventory-operations CAP-1 read its first id alone as ATLAS-CAP-51."
 operator = false
 
 [[fold_judgment]]
 id = "F16"
-line = 1727
+line = 1797
 text = "a run copies the store and the map aside, folds every initiative it names in place, and on a refusal, from a Spec's own text or from upstream's fold, writes the store and the map back from the copy, so the tree is byte for byte as it was."
 why = "a Spec the fold refused in a later initiative left the earlier ones folded and the map unwritten; the fold runs in the tree because upstream resolves a companion against the project root (`resolve_companion`), and a staged store without the rest of the tree typed `docs/reference/test-charter.md` as unresolved."
 operator = false
 
 [[fold_judgment]]
 id = "F17"
-line = 1468
+line = 1541
 text = "`--repair` reads a bare `CAP-n` only in a plan, and only as the plan's initiative's station Spec, when the map defines that number there, no provenance marker (a map row's `cited_as` form naming a Spec other than its own) of a Spec the plan names could read any id of its list, and the fold record does not list that number for that file; every other bare id is left and listed, and a `verified:` entry the fold carried into the ticket is left as written."
 why = "a bare id written after the fold has no reading the repair can prove; the plan's own initiative is the one the brief allows, the marker reading being the fold's alone (F05). On the folded store a repair that skipped the record read 5 plan ids the fold had listed (marshal's `CAP-17` beside `spec-pyforge-core`'s markers) and rewrote 2 lines of a `verified:` entry in steward's ticket."
 operator = false
 
 [[fold_judgment]]
 id = "F18"
-line = 1385
+line = 1458
 text = "`--repair` writes a path to a folded Spec's `SPEC.md` as the initiative's ticket, its memlog as the initiative's memlog, a companion as the homes record leads, and the Spec's folder as the one all its files went to; a folder whose files went to two places, and a glob over one, are left and listed."
 why = "upstream's fold writes every reference to the Spec it folds as the ticket (`rebase_links`), and the conversion's homes records say where each other file went; a glob over a folder cannot follow files that went to two places."
 operator = false
 
 [[fold_judgment]]
 id = "F19"
-line = 1532
+line = 1605
 text = "`--repair` reads a relative path that no longer resolves, in a file the conversion moved, from the folder the file stood in under v6 (the homes record's v6 path), and writes it to what it named there when that has a home that exists now: the homes record's for a v6 planning file, else the same path outside the v6 projects folder; a path that resolved nowhere then, or names a v6 project folder, is left."
 why = "the conversion kept a token that starts with `./` or `../` as written (`scripts/bmad_v7_convert.py`), so a file it moved one folder deeper lost its relative links; the homes records are the one account of where each v6 file went."
 operator = false
 
 [[fold_judgment]]
 id = "F20"
-line = 644
+line = 655
 text = "a bare `CAP-n` that no arrow points at and no provenance marker could read, in a build plan whose `spec:` names a Spec of the prefix table other than the station's, is that Spec's when it defines the number (`UNIFY-CAP-1` for a plan of `spec-pyforge-unifying-strategy`); a number that Spec does not define stays as written and is listed, never the station's."
 why = "a plan of `spec-pyforge-core`, `python-foundry-cutover`, `foundry-capability-ledger`, `pyforge-testing-charter`, `foundry-regenerate-not-fold` or `spec-pyforge-unifying-strategy` cites that Spec's numbers, not the station's: on the folded store of `8ad623e947` 88 tokens in 10 plans (marshal 19, steward 69) read the station's capability that shared the number, and 11 of the 69 steward tokens name a number their declared Spec does not define and now stay as written and listed."
 operator = false
 
 [[fold_judgment]]
 id = "F21"
-line = 589
+line = 600
 text = "a bare `CAP-n` that stands on the left of a re-key (`CAP-1 -> CAP-288`, `CAP-3 →` at a line's end) is a number an absorbed Spec gave a capability, never the station's: it reads as the Spec its plan's `spec:` names when that is a Spec of the table other than the station's and defines the number; otherwise it stays as written and is listed. Such an id opens its own pair: it does not continue the list before it when only a bracket joins them (`CAP-291 (CAP-1 -> CAP-288`) or when that list is led by an arrow (`CAP-288, CAP-2 -> CAP-289`). The id the arrow points at stays the station's (F14)."
 why = "the left-hand side of a re-key names the number an absorbed Spec gave, so reading it as the station's (the arrow rule read both sides alike) pointed it at an unrelated capability: on the folded store of `8ad623e947` 10 such ids in 3 plans (marshal 3, scribe 7) read as the station's and now stay as written and listed; the one wrapped after its arrow (`CAP-3 →` then `CAP-290, CAP-4 → ...`) leaves its target readable."
 operator = false
 
 [[fold_judgment]]
 id = "F22"
-line = 641
+line = 652
 text = "in a build plan or an epic file, a bare `CAP-n` that no provenance marker reads and that a provenance annotation (`reads spec-x:CAP-n`, no marker) names for a Spec the file names is that Spec's (`HERALD-CAP-56` for `reads spec-pyforge-herald:CAP-56`) when the Spec is in the table and defines the number, the file cites that Spec's number itself (by a qualifier or a prefix) or its line cites that Spec, no citation in the file names the number of another Spec, and a plan that declares a Spec declares that one; one annotation and the file that disagree, two annotations, or nothing in the file that backs the Spec leave it as written and listed with the rest of its list, never the station's."
 why = "an annotation is evidence about a number, not a marker for the capability that carries it: on the folded store of `8ad623e947` the two steward Pages plans' `CAP-56` (\"herald Story 31.1, CAP-56\", the file citing `spec-pyforge-herald:CAP-56`) is herald's capability (the docs site deploys to a second host), which `reads spec-pyforge-herald:CAP-56` names, and read as steward's CAP-56 (\"Package the Nebari / Nebi lineage\") it would be wrong; the six bare `CAP-17` and `CAP-13` of two marshal plans, which an annotation `works with spec-pyforge-core:CAP-17` names and no citation in the file backs (one plan cites marshal's CAP-17), stay as written and listed, never marshal's."
 operator = false

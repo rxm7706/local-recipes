@@ -36,7 +36,7 @@ A capability built by Stories that all read `done` reads `shipped` in the id map
 ## Boundaries
 
 - Non-goal: deriving a capability's status from its Stories alone; the operator chose the tool and the check.
-- A capability folded from an archived Spec keeps the marker its Spec gave it; it has no live Story to read.
+- A capability that no Story of the live ticket tree covers is not reported and keeps the marker its row holds.
 - The `not met` and `superseded` qualifiers of the chain standard keep their forms; the tool keeps a qualifier it finds.
 
 ## References
