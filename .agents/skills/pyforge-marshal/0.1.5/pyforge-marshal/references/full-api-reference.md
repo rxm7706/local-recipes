@@ -159,10 +159,10 @@ stations call the `marshal` CLI, never these names.
 
 ### `core/verdict.py`
 
-- `classify(code: str) -> Verdict` — Total classification: a registered finding ``code`` -> its lattice member (AD-31). [AST:src/pyforge/marshal/core/verdict.py:L1443]
-- `compute_verdict(findings: Iterable[Finding], *, floor: Verdict = Verdict.CLEAN) -> Verdict` — The verdict for a command: the maximum (strongest, per ``LATTICE_ORDER``) over every emitted finding's classification, plus a command-declared ``floor`` (AD-31). [AST:src/pyforge/marshal/core/verdict.py:L1460]
-- `exit_code_for(verdict: Verdict | str) -> int` — Project a ``Verdict`` to its process exit code -- TOTAL over the closed 6-member lattice (AD-7). [AST:src/pyforge/marshal/core/verdict.py:L1480]
-- `relay_exit_code(child_code: int) -> int` — Project a RELAYED child process's exit code into the frozen domain (AD-7) -- for the handlers that hand a terminal to another process and report its result instead of an ``Envelope``'s (Story 3.3's ``marshal … [AST:src/pyforge/marshal/core/verdict.py:L1487]
+- `classify(code: str) -> Verdict` — Total classification: a registered finding ``code`` -> its lattice member (AD-31). [AST:src/pyforge/marshal/core/verdict.py:L1444]
+- `compute_verdict(findings: Iterable[Finding], *, floor: Verdict = Verdict.CLEAN) -> Verdict` — The verdict for a command: the maximum (strongest, per ``LATTICE_ORDER``) over every emitted finding's classification, plus a command-declared ``floor`` (AD-31). [AST:src/pyforge/marshal/core/verdict.py:L1461]
+- `exit_code_for(verdict: Verdict | str) -> int` — Project a ``Verdict`` to its process exit code -- TOTAL over the closed 6-member lattice (AD-7). [AST:src/pyforge/marshal/core/verdict.py:L1481]
+- `relay_exit_code(child_code: int) -> int` — Project a RELAYED child process's exit code into the frozen domain (AD-7) -- for the handlers that hand a terminal to another process and report its result instead of an ``Envelope``'s (Story 3.3's ``marshal … [AST:src/pyforge/marshal/core/verdict.py:L1488]
 
 ### `mcp/server.py`
 
