@@ -1,19 +1,23 @@
 # Team override for bmad-review — local-recipes / PyForge factory.
 # Personal overrides go in bmad-review.user.toml (gitignored).
 #
-# Story 31.3 (spec-bmad-suite-lifecycle CAP-4; AD-4, AD-10): adds
-# `tea-test-review` as an ADVISORY marshal review lens, beside the shipped
-# `edge-case-hunter`. AD-4 boundary: this file is the sole placement for the
-# lens (the lens ITSELF lives only here, never as a `.bmad-loop/policy.toml`
-# key, and never as an in-place edit to a skill file -- the `review_min_score`
-# value it reads at runtime IS a real rendered policy.toml key, per AD-9,
-# just one the harness itself never reads back);
+# Story 31.3 (spec-bmad-suite-lifecycle CAP-4; AD-4, AD-10): one ADVISORY
+# marshal review lens beside the shipped `edge-case-hunter`: TEA's review of
+# the tests a change touches. AD-4 boundary: this file is the sole placement
+# for the lens (the lens ITSELF lives only here, never as a
+# `.bmad-loop/policy.toml` key, and never as an in-place edit to a skill file
+# -- the `review_min_score` value it reads at runtime IS a real rendered
+# policy.toml key, per AD-9, just one the harness itself never reads back);
 # its findings are appended to the review output as `warn`-severity
 # observations only -- they never join `detectors`/`detectors-ci`, and they
 # never change a run's `done`/`review` routing (Warden's own PR-verdict exit
 # code, and bmad-loop's own review-verdict routing, are both unaffected by
-# this lens's existence or its findings, matching pixi.toml's own
-# `tea-test-review` task description).
+# this lens's existence or its findings).
+#
+# Steward Story 173.2 (STEWRD-CAP-214, 2026-12-24): the lens runs the skill
+# `bmad-tea-test-review`, which the module set installs
+# (`docs/governance/bmad-module-set.toml`, the `tea` row). The command line it
+# ran before came from TEA's conda package, which left the lock.
 
 [[workflow.lenses]]
 code = "tea-test-review"
@@ -26,7 +30,7 @@ Check whether TEA is provisioned before doing anything else: read
 does not, or the file/key cannot be read, report zero findings and stop --
 this lens is refused cleanly (AD-10), not a failure.
 
-Resolve `min_score` (the review-quality floor to pass to `tea-test-review`):
+Resolve `min_score` (the review-quality floor the score below is held to):
 if the content under review is a real git worktree with a rendered
 `.bmad-loop/policy.toml` at its root (or an ancestor, walking up from the
 content's own path) containing a `[review]` table with a `min_score` key
@@ -34,44 +38,71 @@ that parses as a plain integer, use that value. If the key is present but
 does not parse as a plain integer (malformed rendering, hand-edited file),
 or no such file/key exists at all, use 80 (Marshal's own `core/policy.py`
 `DEFAULT_POLICY["review_min_score"]`, spec-bmad-suite-lifecycle open
-question 2's own upstream-example answer) -- never pass a non-integer or
-guessed value to `--min-score`.
+question 2's own upstream-example answer) -- never compare the score with a
+non-integer or guessed value.
 
-Run, from the repository root, with a hard wall-clock budget of 30 minutes
-(matching `tea-test-review`'s own `--timeout-ms` default) and using a
-uniquely-named temp file for `--json` that you delete after reading it
-(success or failure): `pixi run -e pyforge-guild tea-test-review --
---base <the content's base ref, or refs/remotes/origin/main if none is
-stated> --min-score <the resolved value> --json <that temp file>` (the pixi
-task already supplies `--base refs/remotes/origin/main` as its own default,
-and a repeated `--base` replaces it -- override it only when the content
-under review states a different base, and write a stated `origin/<branch>`
-as `refs/remotes/origin/<branch>`: TEA diffs `<base>...HEAD`, and a short
-name resolves to a local branch or tag of that name first -- steward Story
-70.1). Treat ANY of the
-following as an environment failure, not a verdict: the command cannot run
-at all (`tea-test-review` not installed, the pixi environment missing, a
-non-git-repo target); it exits with any code other than 0 or 1 (2/3 are the
-tool's own documented environment/agent/parse-failure codes, but also treat
-an unexpected/killed/timeout exit the same way); or it exits 0/1 but the
-JSON file is missing, empty, or fails to parse as JSON. In every such case,
-report ONE finding at this lens's own discretion describing the problem,
-and stop -- never retry, never fall back to a different invocation, never
-fabricate findings from a report you could not actually read.
+Resolve the review set: the test files the content adds or changes and that
+exist after the change. For a branch or commit range, list them with
+`git diff --name-only --diff-filter=d <base>...HEAD` from the repository
+root, where `<base>` is the content's stated base ref, or
+`refs/remotes/origin/main` if none is stated. Write a stated
+`origin/<branch>` as `refs/remotes/origin/<branch>`: a short name resolves to
+a local branch or tag of that name first (steward Story 70.1). For a staged
+diff, take the paths and hunks from the diff itself. Keep each file's
+changed-line ranges in the new file, from the hunk headers of the same diff
+with `--unified=0`; write a hunk that only deletes lines as
+`deleted-after:<line>`. If the review set is empty, report zero findings and
+stop.
 
-On a genuine successful run (exit 0 or 1, JSON parsed cleanly -- both exit
-codes are real verdicts, not failures), read the JSON verdict file. For each
-named issue in its report (Critical / High / Medium violations, a
-below-floor quality score, a below-floor file count, a recommendation at or
-above --fail-on's threshold), emit ONE finding in this skill's canonical
-shape with `lens: "tea-test-review"` and an explicit note that its severity
-is capped at `warn` regardless of what `tea-test-review` itself called it --
-this lens never asserts high/medium/low per bmad-review's own triage
-vocabulary, and its findings must never be treated as revoking the reviewed
-story's sign-off (AD-4: advisory only). If the verdict is a clean pass with
-no issues, report zero findings.
+Run the skill `bmad-tea-test-review` yourself, in this session: read
+`.agents/skills/bmad-tea-test-review/SKILL.md` from the repository root and
+follow it in its headless mode, with these inputs and no others:
 
-Do not invoke any skill, and do not spawn subagents of your own -- you are
-the reviewer. Return your findings as text in your final message; do not
-route them through any findings-reporting tool the host may offer.
+- `headless: true`
+- `review_files`: the review set, comma-separated, relative to the repository
+  root
+- `review_mode: pr`, with the changed-line ranges of each file
+- `context_files`: empty, unless the content names a story; then that story's
+  file
+- `output_file_override`: a uniquely-named Markdown file in the system
+  temporary directory, never a path inside the repository
+- `generate_inline_comments: false`
+- `tea_run_id`: a value unique to this run (the current time to the second
+  and the process id will do)
+- execution mode `sequential`, stated explicitly, so that the skill's worker
+  steps run one after another in this session
+
+No program supplies the skill's convention baseline here, so measure it from
+the repository's files as step 2 of the skill says, and never estimate it.
+Run no test and change no file of the repository.
+
+Treat ANY of the following as an environment failure, not a verdict: the
+skill's folder, or the folder `bmod-tea` beside it, is missing; the skill
+stops before its report is complete (it names a setup step, a migration or a
+missing input); the run is not complete after 30 minutes; or the report file
+is missing, or holds no `**Quality Score**: <n>/100` line, no
+`**Recommendation**:` line or no `## Reviewed Files` section that names a file
+of the review set. In every such case, report ONE finding at this lens's own
+discretion describing the problem, and stop -- never retry, never run another
+tool in the skill's place, never fabricate findings from a report you could
+not actually read.
+
+On a complete report, read it back from the file. For each named issue in it
+(each Critical, High or Medium violation; a quality score below `min_score`;
+a recommendation of `Request Changes` or `Block`), emit ONE finding in this
+skill's canonical shape with `lens: "tea-test-review"` and an explicit note
+that its severity is capped at `warn` regardless of what the report itself
+called it -- this lens never asserts high/medium/low per bmad-review's own
+triage vocabulary, and its findings must never be treated as revoking the
+reviewed story's sign-off (AD-4: advisory only). If the report names no such
+issue, report zero findings.
+
+When you are done, whether the run succeeded or not, delete the report file
+and this run's worker files, `/tmp/tea-test-review-*-<tea_run_id>.json`, and
+nothing else.
+
+Apart from following that one skill's files in this session, do not invoke any
+skill, and do not spawn subagents of your own -- you are the reviewer. Return
+your findings as text in your final message; do not route them through any
+findings-reporting tool the host may offer.
 """
