@@ -50,18 +50,22 @@ mamba env export > environment.yml
 ### grayskull (Python/R packages)
 
 ```bash
+# --use-v1-format writes recipe.yaml (without it: meta.yaml); the flags are the
+# ones the `pypi` and `cran` tasks of the `grayskull` env pass
+
 # From PyPI
-grayskull pypi <package-name>
-grayskull pypi <package-name>==1.2.3        # Specific version
-grayskull pypi https://github.com/user/repo # From GitHub
+grayskull pypi --strict-conda-forge --use-v1-format <package-name>
+grayskull pypi --strict-conda-forge --use-v1-format <package-name>==1.2.3        # Specific version
+grayskull pypi --strict-conda-forge --use-v1-format https://github.com/user/repo # From GitHub
 
 # From CRAN
-grayskull cran <package-name>
+grayskull cran --strict-conda-forge --use-v1-format <package-name>
 
-# Options
-grayskull pypi <pkg> --strict-conda-forge   # Strict mode
-grayskull pypi <pkg> --output recipes/      # Output directory
+# Output directory
+grayskull pypi --strict-conda-forge --use-v1-format <pkg> --output recipes/
 ```
+
+After generating, review `context.python_min` (it can be below the conda-forge floor) and `source.url` (grayskull 3.1.1 writes `pypi.org`; use `files.pythonhosted.org`).
 
 ### rattler-build generate-recipe
 
@@ -91,8 +95,12 @@ rattler-build bump-recipe -r recipe.yaml --check-only
 rattler-build build -r recipe.yaml
 rattler-build build -r recipe.yaml -c conda-forge
 
-# With variant config
-rattler-build build -r recipe.yaml --variant-config .ci_support/win64.yaml
+# With variant configs. Every --variant-config file outranks the one rattler-build
+# loads beside the recipe, so a recipe's own conda_build_config.yaml goes last.
+rattler-build build -r recipes/<name>/recipe.yaml \
+  --variant-config .ci_support/win64.yaml \
+  --variant-config .pixi/envs/cfe/conda_build_config.yaml \
+  --variant-config recipes/<name>/conda_build_config.yaml   # only if the recipe has one
 
 # Target platform
 rattler-build build -r recipe.yaml --target-platform linux-64

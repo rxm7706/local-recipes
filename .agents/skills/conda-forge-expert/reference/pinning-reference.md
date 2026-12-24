@@ -499,17 +499,20 @@ specifier").
 
 ### Active Variant Matrix (May 2026)
 
-The conda-forge staged-recipes repo ships these `.ci_support/*.yaml` variant configs:
+This repository's `.ci_support/` holds these variant configs:
 
 | Variant config | Platform | Purpose |
 |---|---|---|
 | `linux64.yaml` | linux-64 | Default Linux x86_64 build (no CUDA) |
 | `linux64_cuda129.yaml` | linux-64 | Linux x86_64 with CUDA 12.9 |
 | `linux64_cuda130.yaml` | linux-64 | Linux x86_64 with CUDA 13.0 |
-| `linux_aarch64.yaml` | linux-aarch64 | Linux ARM64 (no CUDA, NVIDIA Tegra excepted) |
-| `osx_64.yaml` | osx-64 | macOS Intel |
-| `osx_arm64.yaml` | osx-arm64 | macOS Apple Silicon (added May 2026) |
+| `linux64_cuda102.yaml`, `linux64_cuda110.yaml`, `linux64_cuda111.yaml`, `linux64_cuda112.yaml`, `linux64_cuda118.yaml`, `linux64_cuda120.yaml` | linux-64 | Older CUDA configs still on disk; do not build a new recipe against them |
+| `linux_aarch64.yaml` | linux-aarch64 | Linux ARM64 (no CUDA) |
+| `osx64.yaml` | osx-64 | macOS Intel |
+| `osxarm64.yaml` | osx-arm64 | macOS Apple Silicon; the file the skill's local builder reads |
+| `osx_arm64.yaml` | osx-arm64 | Same content as `osxarm64.yaml` |
 | `win64.yaml` | win-64 | Windows x86_64 |
+| `local_testing_overrides.yaml` | linux, osx | `c_stdlib_version` values for local builds, not for CI |
 
 `linux64.yaml` and `linux_aarch64.yaml` no longer pin a Python or a `python_min` (May 2026 upstream change). A recipe at the default floor declares no `python_min`: conda-forge-pinning supplies it (SKILL.md § Python Version Policy rule 6).
 
@@ -537,7 +540,7 @@ conda install -c conda-forge -c conda-forge/label/mpi-external mpich
 
 ## CI Support Files
 
-Platform-specific configs in `.ci_support/`:
+Platform-specific configs a rerender writes into a feedstock's `.ci_support/`:
 
 ```
 .ci_support/
@@ -645,13 +648,17 @@ requirements:
 
 ### 5. Test Pin Ranges
 
-Before submission:
+Before submission, read the versions conda-forge builds today from the pinning
+(`python_min` is the oldest Python, the last `python` entry the newest; `numpy`
+is the version builds compile against), then test both ends:
 ```bash
-# Test with oldest supported version
-mamba create -n test python=3.10 numpy=1.26 mypackage
+grep -A6 -E '^(python|python_min|numpy):' "$CONDA_PREFIX/conda_build_config.yaml"
 
-# Test with newest
-mamba create -n test python=3.12 numpy=2.0 mypackage
+# Oldest Python
+mamba create -n test-floor python=<python_min> mypackage
+
+# Newest
+mamba create -n test-newest python=<newest python> mypackage
 ```
 
 ## Common Issues

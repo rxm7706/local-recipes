@@ -157,7 +157,9 @@ default is the identity mapping, so the leg runs on a GitHub Actions `macos-15`
 runner and, host == target, its test phase runs. Live exemplar: `pythran-feedstock`
 (`noarch_platforms: [linux_64, osx_arm64, win_64]`, rerendered 2026-08-18). Set
 `build_platform: {osx_arm64: osx_64}` only if you deliberately want the cross
-route on the Intel image (tests then skip). **Adding more platforms is
+route on the Intel image. On that leg conda-smithy adds `--test skip` when `test`
+is `native` or `native_and_emulated`; with `test` unset it adds no skip flag
+(conda-smithy 2026.12.22). **Adding more platforms is
 pure waste for most pure-Python recipes** — with no platform branch in the
 recipe, every subdir builds the same artifact, so the extra subdirs only add
 **test runs**, not different artifacts.
@@ -266,7 +268,9 @@ feedstock under the `conda-forge` org. Leave on.
 | `check_solvable` | Before opening a bump PR, the bot solves the environment to verify the new version actually resolves. Saves CI time on impossible bumps |
 | `run_deps_from_wheel` | When grayskull-updating, pull `requirements.run:` straight from the wheel's metadata instead of inferring. Higher fidelity |
 
-Both default-on for new feedstocks and almost never worth turning off.
+`check_solvable` defaults to `True` and `run_deps_from_wheel` to `False` (the bot's
+`cf_tick_schema.json`), so a recipe that wants the second sets it. Once on, both are
+almost never worth turning off.
 
 ### Runner resource tuning: `workflow_settings.free_disk_space`, `azure.force`, `azure.max_parallel`, `azure.settings_*`
 
@@ -578,8 +582,9 @@ noarch_platforms:
 # routes WHERE THE BUILD LEG'S RUNNER LIVES — the produced artifact
 # is platform-agnostic, but the host that executes the build script
 # still runs on real hardware. Setting e.g. `osx_arm64: osx_64`
-# means "the osx_arm64 test leg runs on an osx_64 host with the
-# noarch artifact tested against the osx_arm64 runtime profile."
+# puts the osx_arm64 leg on an osx_64 runner. Under `test: native`
+# or `native_and_emulated` (set below) conda-smithy adds
+# `--test skip` to that leg.
 # Useful when native runners for a target subdir are slow, scarce,
 # or absent (Apple-silicon CI was scarce pre-2024; emulated aarch64
 # is slower than native linux_64 + cross-test).
@@ -598,9 +603,9 @@ build_platform:
 #   unset / `all`         → every leg's tests (the default)
 #   `native`              → only on native platforms
 #   `native_and_emulated` → native, or with an emulator
-# `native_and_emulated` validates that the noarch artifact actually
-# works on each target subdir's emulator — catches subprocess/path
-# bugs that a linux_64-only test would miss.
+# `native_and_emulated` keeps the tests of the emulated linux legs,
+# which catches subprocess/path bugs that a linux_64-only test would
+# miss. It skips those of the cross-built osx_arm64 leg.
 test: native_and_emulated
 ```
 

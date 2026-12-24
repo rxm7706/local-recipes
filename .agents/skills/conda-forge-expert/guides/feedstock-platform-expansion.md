@@ -377,6 +377,8 @@ either applies them or builds on them.
      --variant-config /tmp/<feedstock>-work/.ci_support/<target>_pythonX.Y.____cpython.yaml \
      --output-dir build_artifacts/<target>
    ```
+   Pass that one variant file: the rerender already merged the recipe's own
+   `conda_build_config.yaml` and `variants.yaml` into it.
 
    **Outcomes that are OK:**
    - Green build → cross-toolchain works locally; CI is very likely green
