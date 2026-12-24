@@ -553,6 +553,17 @@ def test_a_v7_story_is_in_scope_unless_the_baseline_lists_it_or_it_came_from_v6(
     assert flag_rule.in_v7_scope("story", ref="doctor:89.2", from_v6=True, listed=listed) is False
     for kind in ("spike", "bug"):
         assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", from_v6=False, listed=listed) is False
+    # A kind v7 does not write is judged as a Story's is, and not passed over.
+    for kind in ("Story", "task", ""):
+        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", from_v6=False, listed=listed) is True
+
+
+def test_the_kinds_of_a_v7_ticket_are_the_ones_the_ticket_tree_reads():
+    """The gate refuses a Story file of another type, so its list must be the reader's own."""
+    ticket_tree = pytest.importorskip("pyforge.core.ticket_tree")
+
+    assert set(flag_rule.V7_KINDS) == ticket_tree._LEAF_TYPES
+    assert flag_rule.V7_KINDS_OUT_OF_SCOPE < set(flag_rule.V7_KINDS)
 
 
 def test_a_baseline_with_no_v7_list_puts_every_v7_story_in_scope(tmp_path: Path):

@@ -67,8 +67,9 @@ FLAG_FIELDS = ("key", "provider", "default", "scope", "fallback", "cleanup")
 # Doctor Story 83.6: a story file's `type` is its ticket's kind; the build type its v6 story spec declared is kept here.
 V6_TYPE_FIELD = "v6_type"
 
-# Doctor Story 89.2: the ticket kinds of BMAD v7 that need no key (FTFLAG-CAP-1), and the baseline's list of the v7
-# Stories minted before the rule reached v7.
+# Doctor Story 89.2: the ticket kinds BMAD v7 writes (`tickets.py`'s `LEAF_TYPES`), the two that need no key
+# (FTFLAG-CAP-1), and the baseline's list of the v7 Stories minted before the rule reached v7.
+V7_KINDS = ("story", "spike", "bug")
 V7_KINDS_OUT_OF_SCOPE = frozenset({"spike", "bug"})
 V7_STORIES_FIELD = "v7_stories"
 
@@ -388,6 +389,7 @@ def in_v7_scope(kind: str, *, ref: str, from_v6: bool, listed: Collection[str]) 
     ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``from_v6`` whether the ticket
     came from a v6 story spec, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
     and `bug` is read as a Story, so a ticket whose kind is missing or misspelt is judged and not passed over.
+    ``from_v6`` is the entry's `v6_key`: `tickets.py` never writes the field, and the gate trusts it.
     """
     return not from_v6 and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed
 

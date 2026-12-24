@@ -62,6 +62,8 @@ Re-anchored in place at 0.1.4 on 2026-12-20 after scribe Story 46.5 (SCRIBE-CAP-
 them (`skf-update-skill`'s moved-export path); `models.py` gains `TEAM_MEMORY_DIR` and `TEAM_MEMORY_ROOT`,
 the one declared home of checked-in team memory, `.agents/memory`, which capture, compile, promote and
 the CLI read.
+Re-anchored in place at 0.1.4 on 2026-12-24 after scribe Story 49.1: the citation of the README's compile extras
+moved one line down; no export moved.
 62 exports documented (42 functions, 20 classes; T1 by ast-grep, with `GraphSchemaMissing`
 read by eye at T1-low): the nine CLI functions
 (`capture_cmd`, `graph_compile`, `recall_cmd`, `index_build`, `index_report`,
@@ -99,7 +101,7 @@ Run from the repository root (never a hardcoded absolute path)
 `scribe catalog` run from the session default environment, `pyforge-guild`,
 which carries the core package; `scribe graph compile` with an extra, `scribe
 index …` and the station suite run in `-e pyforge-scribe`, which adds the heavy
-compile extras [SRC:README.md:L29-L34]:
+compile extras [SRC:README.md:L30-L35]:
 
 ```bash
 pixi run -e pyforge-guild scribe capture --type project --text "..."

@@ -25,11 +25,16 @@ the baseline's ``v7_stories`` does not list (``flag_rule.in_v7_scope``); a spike
 its Story file whatever stands beside it, or from its build plan while it has no Story file. One with neither is a
 finding and not passed over, since nothing can carry its key.
 
+**A Story file whose ``type`` BMAD v7 does not write** (``Story``, ``task``, or none; doctor Story 89.2) is a finding
+too, whatever key it holds: ``tickets.py`` reads the file as no ticket's, so its entry seems to have no Story file.
+
 Tree mode (no arguments) walks every subject and the tree:
 
     FAIL  flag-missing          a post-rule ``type: feature`` spec, or a v7 Story in scope, that carries neither
     FAIL  flag-story-file-missing
                                 a v7 Story in scope with no Story file, and no build plan, to carry its key
+    FAIL  flag-story-type-unknown
+                                a Story file (it names no ``ticket``) whose ``type`` is not ``story``, ``spike`` or ``bug``
     FAIL  flag-exempt-unknown   a ``flag-exempt:`` value that is not on the roster's list
     FAIL  flag-key-not-in-tree  a ``done`` spec whose ``flag.key`` the tree does not hold, unless the key's
                                 owning station retired it (``retires-flag:``, Story 34.7)
@@ -191,6 +196,7 @@ WARN = "warn"
 
 K_MISSING = "flag-missing"
 K_NO_STORY_FILE = "flag-story-file-missing"
+K_STORY_TYPE = "flag-story-type-unknown"
 K_EXEMPT_UNKNOWN = "flag-exempt-unknown"
 K_NOT_IN_TREE = "flag-key-not-in-tree"
 K_ORPHAN = "flag-key-orphan"
@@ -249,6 +255,7 @@ class Subject:
     record: str = ""  # the result file or plan that stands beside the Story file judged, or ``""``
     status: str = ""  # with a ``record``, the entry's status, which the store reads from it
     carries_key: bool = True  # False for a ``v7`` Story with neither a Story file nor a build plan
+    odd_type: str = ""  # what a Story file says for its ``type`` when BMAD v7 does not write it, as a finding words it
 
 
 #: Every subject the last listing found, by its path: ``station_of`` and the declaration order read it. Each run
@@ -375,10 +382,27 @@ def _entry_subject(
     )
 
 
+def _loose_subject(rel: str, station: str, frontmatter: Mapping[str, Any] | None) -> Subject:
+    """The subject of a file of an epic's ``tickets/`` folder that joins no entry.
+
+    A plan and a result file name their ``ticket``; a file that names none is a Story file, which the ticket tree joins
+    by its ``type``. One whose type BMAD v7 does not write is kept with what it says (doctor Story 89.2). Otherwise it
+    is a v7 Story in scope when it is of ``type: story`` and came from no v6 spec: it has no reference the baseline
+    could list it by."""
+    if frontmatter is None:
+        return Subject(rel, station, (0, 0), "")
+    kind = frontmatter.get("type")
+    if "ticket" not in frontmatter and kind not in flag_rule.V7_KINDS:
+        return Subject(rel, station, (0, 0), "", odd_type="no `type`" if kind is None else f"`type: {kind}`")
+    v7 = kind == "story" and flag_rule.V6_TYPE_FIELD not in frontmatter
+    return Subject(rel, station, (0, 0), "", v7=v7)
+
+
 def subjects(root: Path) -> list[Subject]:
     """Every story of the planning store under ``root``: each entry as ``_entry_subject`` reads it, and every plan or
-    story file of an epic that joins no entry (one whose frontmatter cannot be read names no ticket, and is judged
-    so, never left out). In a git checkout only tracked files count, as everywhere in this gate (doctor Story 83.6).
+    story file of an epic that joins no entry (``_loose_subject``; one whose frontmatter cannot be read names no
+    ticket, and is judged so, never left out). An entry whose Story file has a type BMAD v7 does not write is named by
+    that file. In a git checkout only tracked files count, as everywhere in this gate (doctor Story 83.6).
 
     Raises ``StoreUnreadable`` when the adapter cannot list the store (no ``tickets/`` folder, an unreadable ticket):
     the gate cannot say which stories exist, so it never judges an empty list as clean. Raises
@@ -390,25 +414,24 @@ def subjects(root: Path) -> list[Subject]:
     try:
         for name in store.initiatives(root):
             station = f"pyforge-{name}"
-            joined: set[str] = set()
-            for entry in store.entries(root, name):
-                joined.update(flag_rule.repo_relative(p, root) for p in (entry.plan, entry.story_file) if p)
+            entries = store.entries(root, name)
+            joined = {flag_rule.repo_relative(p, root) for e in entries for p in (e.plan, e.story_file) if p}
+            misread: set[tuple[Path, str]] = set()  # (epic folder, entry id) of each Story file of an unknown type
+            for path in store.ticket_files(root, name):
+                rel = flag_rule.repo_relative(path, root)
+                if rel in joined or (tracked is not None and rel not in tracked):
+                    continue
+                frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=root)
+                found[rel] = _loose_subject(rel, station, frontmatter)
+                if frontmatter is not None and found[rel].odd_type:
+                    misread.add((path.parent.parent, str(frontmatter.get("id"))))
+            for entry in entries:
                 ref = f"{name}:{entry.ref}"
                 v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, from_v6=entry.v6_key is not None, listed=listed)
                 subject = _entry_subject(root, store, name, entry, v7=v7, tracked=tracked)
-                if subject is not None:
-                    found[subject.rel] = subject
-            for path in store.ticket_files(root, name):
-                rel = flag_rule.repo_relative(path, root)
-                if rel not in joined:
-                    # A Story file that joins no entry has no reference the baseline could list it by.
-                    frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=root)
-                    v7 = (
-                        frontmatter is not None
-                        and frontmatter.get("type") == "story"
-                        and flag_rule.V6_TYPE_FIELD not in frontmatter
-                    )
-                    found[rel] = Subject(rel, station, (0, 0), "", v7=v7)
+                if subject is None or (not subject.carries_key and (entry.epic.folder, entry.id) in misread):
+                    continue
+                found[subject.rel] = subject
     except store.StoreUnavailable as exc:
         raise StoreUnreadable(f"the planning store cannot be read: {exc}") from exc
     if tracked is not None:
@@ -768,6 +791,19 @@ def judge_spec(
     station = station_of(rel)
     subject = subject_of(rel)
     v7 = subject is not None and subject.v7
+    if subject is not None and subject.odd_type:
+        takes = ", ".join(f"`{kind}`" for kind in flag_rule.V7_KINDS)
+        return [
+            Finding(
+                K_STORY_TYPE,
+                FAIL,
+                f"this file names no `ticket` and has {subject.odd_type}: a Story file takes one of the types {takes}, "
+                "and `tickets.py` reads a file of another type as no ticket's, so an entry it was written for seems to have "
+                "no Story file; a note that is no Story's goes outside `tickets/`",
+                path=rel,
+                station=station,
+            )
+        ]
     if subject is not None and not subject.carries_key:
         return [
             Finding(

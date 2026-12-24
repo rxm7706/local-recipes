@@ -15,6 +15,12 @@
 # success. Do NOT swap this for `multiprocess`/`k8s`/`celery` (e.g. during DW-C1-1's
 # daemon bring-up) without first moving acquisition out of the op, or admission on the
 # Dagster plane is void. The CLI and MCP planes are unaffected either way.
+#
+# Measured 2026-12-24 (Story 6.3): that op is in the job kedro-dagster translates and in NO
+# job the glue derives from it, since each derived job selects node ops only. So on a
+# Dagster run of an atlas job admission takes no lock today, under any executor. The
+# warning above applies from the day the hook ops join a job. Tracked as
+# DW-atlas-6-3.
 executors:
   in_process:
     in_process: {}

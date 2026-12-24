@@ -1172,6 +1172,24 @@ def test_a_pre_rule_feature_spec_with_neither_block_nor_exemption_is_in_its_stat
     assert "_None._" in warden
 
 
+def test_a_warned_storys_status_is_read_from_the_result_file_beside_its_story_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """Doctor Story 89.2: a Story file carries no status; the result file a build of BMAD v7.3.0 writes does."""
+    root = _fixture(tmp_path)
+    title = "old feature"
+    ticket = _Ticket(title=title, v6_key="3-2-old-feature", story={"v6_type": "feature"})
+    _add_ticket(root, "atlas", ticket, 3, 2)
+    [story] = root.glob("_bmad-output/**/story-old-feature.md")
+    story.with_name("story-old-feature-result.md").write_text(
+        f"---\ntitle: {title}\nticket: 2\nstatus: in-review\n---\n", encoding="utf-8"
+    )
+    rel = story.relative_to(root).as_posix()
+    _baseline(root, [rel])
+
+    assert _warned_rows(_report(root, tmp_path, capsys)) == [("3-2-old-feature", "in-review", rel)]
+
+
 def test_only_the_specs_the_gate_warns_on_are_warned(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     names = {
         "warned": "spec-1-1-warned.md",
