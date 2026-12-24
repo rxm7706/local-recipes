@@ -5173,3 +5173,36 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-doctor-89-1: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+  evidence: 2026-12-24, an `ast` pass over the tracked `*.py` files outside the test folders and `archive/`, for a tuple, list or set, a dict's keys, or a string that is no docstring, holding all eight station names and at least one entry more. `src/platform/mcp_host/app.py:79` (`DEFAULT_STATIONS`, with `flags`), `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py:59` (`DEFAULT_TIER`, with five more environments), `scripts/fleet_scan.py:2921` (`PROGRAM_DREAM`, a dict, with `presenton-pixi-image`), `scripts/cap_citation_rewrite.py:84` (`OWNER_WORDS`, with seven more words) and `scripts/bmad_v7_fold_guild.py:78` (`OTHER_SPEC_WORD`, a pattern that names `vocabulary` before the stations). `git grep -w` for those five names over the test folders finds one file, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, and it does not compare the value with the roster. The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the roster. A tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight.
+  location: src/platform/mcp_host/app.py:79
+  origin: spec-deferred b1d6db1a03a6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1-2: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
+  evidence: 2026-12-24, found while deciding whether `django_pyforge/events/constants.py` may import core. The runtime stage of `src/platform/compose/mcp-host/Containerfile:18-28` copies the environment, `mcp_host`, `django_pyforge` and `django_marshal_portal`. The environment holds pyforge-core as an editable `.pth` naming the checkout's `src/shared/packages/pyforge-core/src`, a path the runtime stage does not copy. With those three packages copied to a scratch folder and the two `.pth` paths taken off `sys.path`, the `mcp-host` environment's Python raised `ModuleNotFoundError: No module named 'pyforge.core'` on `import mcp_host.app`; the import is `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:12`, reached from `mcp_auth.py:26`. The image itself was not built or run.
+  location: src/platform/compose/mcp-host/Containerfile:21
+  origin: spec-deferred 4586c9212915 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-89-1-3: `scripts/worktree_sweep.py` reads DELETE for a closed-PR branch that names no station when the first station by name holding its Story key reads done and another holder does not.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: `scripts/worktree_sweep.py` reads DELETE for a closed-PR branch that names no station when the first station by name holding its Story key reads done and another holder does not.
+  evidence: 2026-12-24. When `station_of` finds no station in a branch name, `ledger_status_for_branch` (`scripts/worktree_sweep.py:922`) returns the status of the first station in `STATIONS` order that holds the key (`scripts/worktree_sweep.py:929-931`), and `verdict_for_remote_branch` reads DELETE for a closed pull request when that status is done (`scripts/worktree_sweep.py:1063-1066`). A scratch script over this tree's tickets found 17 of 1152 keys where the first holder is done and another holder is not: 22-3, 22-4, 29-2, 33-2, 39-2, 40-1, 44-1, 44-2, 44-4, 44-5, 44-6, 44-8, 44-9, 44-10, 44-11, 49-1 and 87-2. The holders that are not done read blocked, backlog, in-review and, for 87-2, dropped. For each of the 17, a made branch `<key>-planted` with a closed pull request and the ancestor test stubbed to false read DELETE; the script of `54b200ad`, loaded the same way, gave the same 17 keys and the same verdict. Under `--remote --execute` a DELETE row's branch is deleted on origin after `write_and_push_archive_twin` returns no error (`scripts/worktree_sweep.py:1375-1386`), so a wrong DELETE removes the branch; the function's docstring says a tag or `origin/main` then holds the tip (read, not run). None of the 32 local and remote-tracking branch names in this clone names no station and carries one of the 17 keys; branches that exist only on GitHub were not listed. A fix would have to decide what a branch that names no station reads when the stations that hold its key disagree, and whether a dropped Story counts as not done.
+  location: scripts/worktree_sweep.py:929
+  origin: spec-deferred e642fec5e2bf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: high
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

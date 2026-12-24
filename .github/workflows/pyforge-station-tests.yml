@@ -112,6 +112,7 @@ on:
       - 'tests/scripts/test_deck_currency.py'
       - 'tests/scripts/test_deck_facts.py'
       - 'tests/scripts/test_pre_shell_hook.py'
+      - '**/*.py'
   push:
     branches: [main]
     paths:
@@ -183,6 +184,7 @@ on:
       - 'tests/scripts/test_deck_currency.py'
       - 'tests/scripts/test_deck_facts.py'
       - 'tests/scripts/test_pre_shell_hook.py'
+      - '**/*.py'
   workflow_dispatch:
 
 permissions:
@@ -374,6 +376,7 @@ jobs:
             scripts
             skills-lock.json
             src
+            '*.py'
           )
           herald_paths=(
             src/shared/packages/pyforge-herald

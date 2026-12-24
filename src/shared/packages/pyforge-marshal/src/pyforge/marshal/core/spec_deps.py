@@ -20,6 +20,8 @@ import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
+from pyforge.core.roster import STATIONS
+
 from . import ticket_status
 from .identity import MalformedStoryKeyError, StoryKey, normalize, render_feed_key, station_name
 
@@ -42,7 +44,7 @@ NO_DEP_RE = re.compile(r"^\s*(?:—|–|-|none|nothing|n/?a)(?![\w-])", re.I)
 # A station named in front of an id (``steward 102.2``, ``Steward Story 158.5``) says the id is that
 # station's, not the epics file's own. Only the eight stations are read; a station's own name in
 # front of its own ids (``herald 58.1`` in herald's epics) is an own dependency.
-_STATION_NAMES = "atlas|doctor|herald|marshal|mason|scribe|steward|warden"
+_STATION_NAMES = "|".join(STATIONS)
 _FOREIGN_LEAD_RE = re.compile(
     rf"(?<![\w-])(?P<name>(?:pyforge-)?(?:{_STATION_NAMES}))\s+(?:Stor(?:y|ies)\s+)?$",
     re.I,

@@ -101,6 +101,7 @@ import _protected_refs_ruleset_lib as pr_rules
 from pyforge.core import planning_store, preserve_refs, ticket_tree
 from pyforge.core.flags import read_boolean
 from pyforge.core.loop_home import loop_home_root
+from pyforge.core.roster import STATIONS as ROSTER_STATIONS
 from pyforge.marshal.core import ticket_status
 
 PRESERVE_REFS_FLAG = "pyforge.marshal.preserve_refs"
@@ -117,7 +118,9 @@ RULESET_OPERATOR_ACT = (
 HOME = Path.home()
 LOOP_HOMES_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 DEFAULT_PRESERVE_DIR = HOME / ".local" / "state" / "pyforge-marshal" / "worktree-preserve"
-STATIONS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
+#: The roster's stations in name order, which is not the roster's own order. ``ledger_status_for_branch`` gives a
+#: branch that names no station the status of the first station that holds its key, so this order picks the verdict.
+STATIONS = tuple(sorted(ROSTER_STATIONS))
 PROTECTED_BRANCH_PREFIXES = ("attempt-preserve/", "loop/", "recover/", "rescue/")
 #: Marshal Story 139.18: the statuses the table counts as done, and those whose unmerged work may be the live attempt
 #: (not started, in flight, built and awaiting landing, or blocked); a dropped story's is neither.

@@ -24,6 +24,7 @@ from pyforge.core import planning_store
 from pyforge.core.errors import PyforgeError
 from pyforge.core.flags import FlagConfigError, read_boolean
 from pyforge.core.process import PosixProcess, ProcessError, ProcessPort, ProcessResult
+from pyforge.core.roster import STATIONS, long_form
 
 from .adapters.harness_bmadloop import _SURFACE_RECONCILE_COMMAND
 from .adapters.session_group_psutil import PsutilSessionGroup, process_cmdline, process_is_zombie
@@ -419,19 +420,7 @@ _DEFERRED_WORK_CHECK_COMMAND = "pixi run --frozen -e pyforge-guild deferred-work
 _STATION_PACKAGE_SRC_PARTS = ("src", "shared", "packages")
 #: The eight Dream/TEA stations in ``scripts/coverage_gate.py`` ``STATIONS``
 #: (``pyforge-core`` / testing-kit are not coverage-gate stations).
-_COVERAGE_GATE_STATION_SLUGS: frozenset[str] = frozenset(
-    f"pyforge-{name}"
-    for name in (
-        "atlas",
-        "doctor",
-        "herald",
-        "marshal",
-        "mason",
-        "scribe",
-        "steward",
-        "warden",
-    )
-)
+_COVERAGE_GATE_STATION_SLUGS: frozenset[str] = frozenset(long_form(name) for name in STATIONS)
 
 
 def _coverage_gate_command_for_station(station_slug: str) -> str:

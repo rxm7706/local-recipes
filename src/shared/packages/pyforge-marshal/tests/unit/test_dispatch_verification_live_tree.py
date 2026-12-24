@@ -1628,15 +1628,9 @@ def test_evaluate_dispatch_verification_commit_attribution_mutation_guard(
 
 
 def test_coverage_gate_slugs_match_the_script() -> None:
-    import ast
+    import runpy
 
     from pyforge.marshal.dispatch_verify import _COVERAGE_GATE_STATION_SLUGS
 
-    tree = ast.parse((_repo_root() / "scripts" / "coverage_gate.py").read_text(encoding="utf-8"))
-    stations = next(
-        node.value
-        for node in tree.body
-        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "STATIONS"
-    )
-    names = [elt.value for elt in stations.elts if isinstance(elt, ast.Constant)]
-    assert _COVERAGE_GATE_STATION_SLUGS == {f"pyforge-{name}" for name in names}
+    stations = runpy.run_path(str(_repo_root() / "scripts" / "coverage_gate.py"))["STATIONS"]
+    assert _COVERAGE_GATE_STATION_SLUGS == {f"pyforge-{name}" for name in stations}

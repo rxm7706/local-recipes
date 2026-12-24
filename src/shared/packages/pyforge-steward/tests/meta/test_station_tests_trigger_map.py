@@ -1611,6 +1611,7 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "`doctor check <root>` runs every registered source over the live tree",
     ),
     "PYTHON_SOURCES": (_PYTHON_TREES, "env_hygiene discovers every python file under the root"),
+    "TRACKED_PYTHON": (("**/*.py",), "the roster-copy scan reads every tracked *.py file (doctor Story 89.1)"),
     "BMAD_SUITE_PINS": (
         ("recipes/bmad-suite/suite-members.yaml", "pixi.toml", "_bmad/**"),
         "the bmad-method source reads the suite roster and the pixi floor from the root",
@@ -1855,6 +1856,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "writer the shape scan cites",
         ),
         "src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py": _H["TICKET_STORE"],
+        "src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py": _H["TRACKED_PYTHON"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],

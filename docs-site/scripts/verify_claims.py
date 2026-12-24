@@ -43,9 +43,10 @@ if str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 from pyforge.core import planning_store, ticket_tree  # noqa: E402
 
-#: the dossier sections that are stations, each measured from ``src/shared/packages/pyforge-<id>`` and counted from
-#: the station's initiative (``pyforge.core.ticket_tree.read_statuses``)
-STATIONS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
+# the dossier sections that are stations, each measured from ``src/shared/packages/pyforge-<id>`` and counted from
+# the station's initiative (``pyforge.core.ticket_tree.read_statuses``)
+from pyforge.core.roster import STATIONS  # noqa: E402
+
 #: the one scale-table ``section:`` that is not a station: the shared leaf package, ``pyforge-core``
 CORE = "core"
 #: the check keys a section's stats may carry, the hero's, and a table block's
