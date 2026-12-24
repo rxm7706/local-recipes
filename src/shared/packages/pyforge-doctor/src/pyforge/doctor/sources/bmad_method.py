@@ -828,7 +828,7 @@ def _installed_suite_versions(
     raw_version_text)}`` -- from the first record that names it (doctor
     Story 83.9): the ref ``skills-lock.json`` locks the package's skills at,
     when its recipe maps it to a lock source and that ref is a release tag
-    (ruling 2026-12-07 (z)); else its ``pixi.lock`` pin (ruling (y)); else,
+    (ruling 2026-12-07 (z)); else its ``pixi.lock`` pin; else,
     for a tree with neither, the environments' ``conda-meta`` filenames."""
     installed: dict[str, tuple[tuple[int, int, int], str]] = _lock_source_versions(target, packages, lock)
     rest = tuple(name for name in packages if name not in installed)
