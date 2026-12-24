@@ -92,6 +92,12 @@ caller's own ``policy_commands`` -- this module performs no spec-file read
 itself, matching every other function in this module's "caller already
 gathered the fact" shape).
 
+Marshal Story 142.4's ``check_proof_table`` judges the file a BMAD v7.3.0
+build writes. It gives ``MRS-GATE-010`` for a proof table that is missing,
+has no row, or has a row with no command that is not marked ``NOT VERIFIED``,
+and ``MRS-GATE-023`` (WARN) for a row that is. ``bind_story_file`` applies
+the check, or the two, that a file calls for.
+
 Story 2.8's ``classify_review_tier``/``resolve_review_cycles`` (FR-185)
 register no seventh code. A story's review COST, not its pass/fail
 outcome, is a pure SCHEDULING decision -- the same "not every function
@@ -821,6 +827,85 @@ def check_spec_binding(
         for command in dict.fromkeys(declared_commands)
         if " ".join(command.split()) not in normalized_policy
     )
+
+
+# --- marshal Story 142.4: the proof table a BMAD v7.3.0 build writes -----------
+
+
+def check_proof_table(has_section: bool, rows: tuple[tuple[str, str, str], ...] | None) -> tuple[Finding, ...]:
+    """What keeps the proof a v7.3.0 build wrote from binding, and what it left unverified, from what
+    ``core.spec_binding.read_story_file`` read. Pure, no I/O.
+
+    ``MRS-GATE-010`` (ERROR) when the file has no proof section, no proof table in it or no row in the table, and once
+    for each row whose command column is empty or only a dash and that is not marked ``NOT VERIFIED``.
+    ``MRS-GATE-023`` (WARN) once for each row that is. A command the policy does not run is no finding: the table is a
+    record of what the build ran, not a promise the policy must keep.
+
+    A table that proves nothing can still pass: one with ``NOT VERIFIED`` in every row, or one whose command cells hold
+    text that names no command, such as ``n/a``, ``none``, ``TBD``, ``not run``, ``skipped``, ``...``, ``<br>``,
+    ``&mdash;``, ``&nbsp;``, ``<!-- todo -->`` or ``\\|``: any such text counts as a command."""
+    section = "`## Verification & AC Proof`"
+    missing: list[str] = []
+    if not has_section:
+        missing = [f"has no {section} section, so it says nothing the build ran"]
+    elif rows is None:
+        header = "| ID | Implementation (file:line) | Executed Test / Command | Observed Result |"
+        missing = [f"holds no proof table: its {section} section needs one headed `{header}`"]
+    elif not rows:
+        missing = [f"holds a proof table with no row under {section}"]
+    missing += [
+        f"names no command for {name!r}: its `Executed Test / Command` cell is empty or only a dash"
+        for name, _command, state in rows or ()
+        if state == "no-command"
+    ]
+    return tuple(
+        Finding(code="MRS-GATE-010", severity=Severity.ERROR, message=f"the file the build wrote {what}")
+        for what in missing
+    ) + tuple(
+        Finding(
+            code="MRS-GATE-023",
+            severity=Severity.WARN,
+            message=f"the build marked {name!r} NOT VERIFIED in its proof table",
+        )
+        for name, _command, state in rows or ()
+        if state == "not-verified"
+    )
+
+
+def bind_story_file(
+    declared_commands: tuple[str, ...] | None,
+    proof: tuple[bool, tuple[tuple[str, str, str], ...] | None] | None,
+    policy_commands: tuple[str, ...],
+) -> tuple[dict[str, object], tuple[Finding, ...]]:
+    """Bind a story's file to the policy after a build: the ``spec_binding`` record and the findings. Pure, no I/O.
+
+    ``declared_commands`` and ``proof`` are what ``core.spec_binding.read_story_file`` read. The commands are held by
+    ``check_spec_binding`` and the proof by ``check_proof_table``; a plan with both is held by both. A file with no
+    proof and no ``## Verification`` heading is refused; one with that heading and no command is not. The record names
+    each section that was read and what it holds."""
+    findings: tuple[Finding, ...] = ()
+    sections: list[str] = []
+    has_section, rows = proof if proof is not None else (False, None)
+    if proof is None or declared_commands is not None:
+        findings += check_spec_binding(declared_commands, policy_commands)
+    if declared_commands is not None:
+        sections.append("## Verification")
+    if proof is not None:
+        findings += check_proof_table(has_section, rows)
+    if has_section:
+        sections.append("## Verification & AC Proof")
+    record: dict[str, object] = {
+        "sections": sections,
+        "has_binding": declared_commands is not None or bool(rows),
+        "declared_commands": list(declared_commands) if declared_commands is not None else None,
+        "proof_rows": (
+            [{"id": name, "command": command, "verified": state != "not-verified"} for name, command, state in rows]
+            if rows is not None
+            else None
+        ),
+        "violations": sum(finding.severity is Severity.ERROR for finding in findings),
+    }
+    return record, findings
 
 
 # --- Story 2.8: risk-tiered review depth, cycle count only (FR-185) ---------

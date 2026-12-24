@@ -58,9 +58,15 @@ of truth.
 
 ## The two gates this matters for
 
-- **`MRS-GATE-010`**: the story's spec has no `## Verification` →
-  `**Commands:**` section, so there is nothing to bind against. A story
-  spec carries one before it reaches `marshal factory dispatch`.
+- **`MRS-GATE-010`**: there is nothing to bind against: the story's spec
+  or plan has no `## Verification` heading and no
+  `## Verification & AC Proof` section. A story spec carries a
+  `## Verification` → `**Commands:**` list before it reaches
+  `marshal factory dispatch`. After a
+  build the code also refuses a `-result.md`, or a plan with a
+  `## Verification & AC Proof` section, whose proof table is missing, has
+  no row, or has a row that names no command and is not marked
+  `NOT VERIFIED`.
 - **`MRS-GATE-011`**: the spec declares a command that is not among the
   station's current `verify_commands`. The compare collapses runs of
   whitespace and is otherwise a plain string match, with no argument

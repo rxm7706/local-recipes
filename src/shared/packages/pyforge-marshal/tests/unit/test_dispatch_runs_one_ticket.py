@@ -354,6 +354,28 @@ def test_a_built_result_file_is_landed_only_when_the_review_it_records_passed(
     assert blocked == ([] if code is None else [code, code])
 
 
+def _earlier_result(root: Path, body: str) -> Path:
+    """The result file an earlier v7.3.0 build of steward 7.1 left in the checkout, at ``draft``."""
+    (story,) = planning_store.initiative_dir(root, _STEWARD).glob("tickets/*/tickets/story-ready-one.md")
+    result = story.with_name("story-ready-one-result.md")
+    keys = 'title: "Ready one"\nticket: 1\nstatus: draft\ninteractive: false\nreview: "medium"\n'
+    result.write_text(f"---\n{keys}---\n\n{body}", encoding="utf-8")
+    return result
+
+
+@pytest.mark.parametrize("commands", ["", "## Verification\n\n**Commands:**\n\n- `no-policy-runs-this-command`\n"])
+def test_a_result_file_an_earlier_build_left_keeps_no_ticket_from_launching(checkout: Path, commands: str) -> None:
+    """Marshal Story 142.4 (MARSHL-REQ-270): a ``-result.md`` binds to nothing before a launch, whatever it holds. The
+    session to come writes the proof table again."""
+    vcs, harness, process = TreeVcs(checkout), RecordingHarness(checkout), ScriptProcess()
+    result = _earlier_result(checkout, commands)
+
+    attempt = _dispatch(checkout, "7.1", vcs=vcs, harness=harness, process=process)
+
+    assert _codes(attempt) == []
+    assert [Path(launch["spec_path"]).name for launch in harness.launches] == [result.name]
+
+
 def test_the_stop_tickets_py_records_is_read_as_blocked(checkout: Path) -> None:
     """Marshal Story 142.1: a v7.3.0 build that stops before it recorded a baseline leaves what ``tickets.py mark
     --blocked`` writes into a new result file, and nothing else."""
@@ -467,3 +489,17 @@ def test_the_drain_plan_reads_a_ticket_as_dispatch_does_and_binds_its_verificati
     assert "planning-artifacts" not in json.dumps(envelope)
     assert "MRS-GATE-011" in json.dumps(envelope)
     assert "no-policy-runs-this-command" in json.dumps(envelope)
+
+
+def test_the_drain_plan_refuses_no_ticket_for_a_result_file_an_earlier_build_left(
+    checkout: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Marshal Story 142.4 (MARSHL-REQ-270): the plan of a drain binds a ``-result.md`` to nothing, as the launch does."""
+    monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
+    _earlier_result(checkout, "## Verification\n\n**Commands:**\n\n- `no-policy-runs-this-command`\n")
+
+    _code, envelope = _drain_plan(checkout, ScriptProcess(), capsys)
+
+    (station,) = envelope["data"]["stations"]
+    assert station["next_story"] == "7.1", station
+    assert (station["would_dispatch"], station["refusals"]) == (True, [])

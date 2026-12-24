@@ -12073,7 +12073,8 @@ status: open
   origin: spec-deferred 319a6d8e6352 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-12-24 — fixed: a file named `-result.md`, or one that carries `## Verification & AC Proof` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_binding.py:203), binds by its proof table: a missing table, a table with no row and a row with no command that is not marked `NOT VERIFIED` are each refused with MRS-GATE-010 and a message that says which (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:835). A plan that also declares commands is held to them as before (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:875). The verification of a dispatch binds through `bind_story_file` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1052), and before a launch a `-result.md`, or a file with the proof section and no declared command, binds to nothing (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_prelaunch.py:60). Held by `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table_live_tree.py::test_a_result_file_a_v7_3_0_build_wrote_verifies`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_build_that_filled_its_proof_table_binds`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_row_with_no_command_refuses_and_names_the_row`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_an_item_marked_not_verified_is_reported_and_does_not_refuse`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_a_plan_binds_to_its_commands_and_to_its_proof_table`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_binds_to_the_proof_table.py::test_the_journal_says_which_section_was_read_and_what_the_table_recorded`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py::test_gate_evaluate_story_binds_to_the_proof_table_of_a_v7_3_0_result_file`, `src/shared/packages/pyforge-marshal/tests/unit/test_gate.py::test_text_renders_the_sections_that_were_read_and_each_row_of_a_proof_table`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_prelaunch.py::test_a_plan_with_a_proof_section_keeps_its_commands_before_a_launch`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py::test_a_result_file_an_earlier_build_left_keeps_no_ticket_from_launching` and `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py::test_the_drain_plan_refuses_no_ticket_for_a_result_file_an_earlier_build_left` (marshal Story 142.4).
 
 ### DW-marshal-142-1-2: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
 
@@ -12117,4 +12118,15 @@ status: open
   origin: spec-deferred 2fecba36bb92 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.2
+  status: open
+
+### DW-marshal-142-4-1: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-marshal-s-verification-binds-to-the-proof-table-a-v7-3-0-bui-result.md`
+  summary: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding.
+  evidence: A dispatched ticket whose worktree holds no plan and no result file is verified with no binding. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039` binds when there is a text to read, and a probe with neither file ends with the verdict `clean`, no finding and no `spec_binding`, so a build that wrote nothing passes this check. The review of Story 142.4 found more files that are joined to no ticket or are not the one read, and each ended `verified` with no `spec_binding` and no finding: a result file with no readable `ticket:` key, one whose frontmatter never closes, one with no frontmatter, an empty one, and one numbered for another ticket; a ticket with both a plan and a result file, where the result file held a table with no row; and an initiative with one story file the tree reader rejects. Severity: medium
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:1039
+  origin: spec-deferred 2e7a762011a7 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2026-12-24 — ingested from a bullet, with an id of the range the lead gave Story 142.4
   status: open

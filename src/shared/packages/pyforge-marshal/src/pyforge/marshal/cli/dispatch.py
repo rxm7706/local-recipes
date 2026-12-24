@@ -3221,12 +3221,12 @@ def dispatch_once(
     # spec cannot bind -- same predicate and guard-appended commands as the
     # post-session gate (`dispatch_verify.evaluate_dispatch_verification`).
     verify_commands = _verify_commands_with_surface_guard(effective_policy)
-    # Marshal Story 139.2: a ticket binds to its plan's `## Verification`; with no plan yet (the build writes it)
-    # nothing binds before the launch, and the post-session gate binds to the plan the build wrote.
-    binding_text = spec_text if ticket is None else ticket.plan_text
+    # Marshal Story 139.2: a ticket binds to its plan's `## Verification`; with no plan yet, or a file that binds by its
+    # proof table alone (Story 142.4), nothing binds before the launch; the post-session gate binds to what is written.
+    binding_text, binding_name = (spec_text, None) if ticket is None else (ticket.plan_text, ticket.plan.name)
     binding_refusal = (
         dispatch_prelaunch.spec_binding_refusal_finding(
-            dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands)
+            dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands, file_name=binding_name)
         )
         if ticket is None or binding_text is not None
         else None
