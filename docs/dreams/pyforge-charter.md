@@ -1301,4 +1301,4 @@ The operator ruled on 2026-12-24 that the epics that could not close are fixed i
 
 So each reader takes the value from the roster or from core's recorded copy; a reader that cannot import core keeps a copy that a test holds to the roster; and a test reports any other hand-typed copy.
 
-Owner `initiative-pyforge-guild` (Epic 1, Story 1.2; GLDCHR-CAP-3 stands as written).
+Owner `initiative-pyforge-guild` (Epic 1; built by doctor Story 89.1, since the guild builds nothing itself; GLDCHR-CAP-3 stands as written).

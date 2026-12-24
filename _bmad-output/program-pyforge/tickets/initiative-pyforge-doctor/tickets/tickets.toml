@@ -625,3 +625,10 @@ slug = "epic-doctor-reads-a-story-s-status-from-its-result-file"
 title = "Doctor reads a Story's status from its result file (DOCTOR-CAP-115)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"A Story whose status sits in a result file is a Story the ledger checks cannot see\"."
 covers = ["DOCTOR-CAP-115", "DOCTOR-REQ-44"]
+
+[[epic]]
+id = 89
+slug = "epic-three-guild-rules-hold-for-work-built-under-bmad-v7"
+title = "Three guild rules hold for work built under BMAD v7"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"Three of the guild's rules do not hold for work built under BMAD v7\"."
+covers = []

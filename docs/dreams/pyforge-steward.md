@@ -13290,4 +13290,4 @@ Four Stories of this effort were built and each was read by a session that had n
 - **Guideline 6 follows item 2.** Asked whether `AGENTS.md` behavioural guideline 6 should be reworded too: "Reword it too (Recommended)".
 - **Story 164.18's findings are fixed before it is marked.** Asked whether to mark Story 164.18 done after its review passed with three minor findings: "Fix the findings first". Story 164.19 carries them.
 
-Owner `spec-pyforge-steward` (Epic 164, Story 164.19; STEWRD-CAP-167 stands as written).
+Owner `spec-pyforge-steward` (Epic 164, Stories 164.19 and 164.20; STEWRD-CAP-167 stands as written).

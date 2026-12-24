@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 373b1abe92639b54
-story_count: 259
-test_file_count: 155
+source_fingerprint: 49c8d1b5a899f45d
+story_count: 262
+test_file_count: 156
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 259
-- **Epics parsed:** 87
-- **Test files inventoried:** 155 under `src/shared/packages/pyforge-doctor/tests/`
+- **Stories parsed:** 262
+- **Epics parsed:** 88
+- **Test files inventoried:** 156 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `373b1abe92639b54`
+- **Source fingerprint:** `49c8d1b5a899f45d`
 
 ## Risk Assessment
 
@@ -62,6 +62,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 69: The chain-currency sweep scans the fleet once (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 70: The flag scripts read each story spec once and each path without walking its parents (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 76: The deferral burn-down closes what is done and fixes what is small
+- Epic 89: Three guild rules hold for work built under BMAD v7
 
 ### Low-risk epics
 
@@ -197,6 +198,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py` | unit | 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_home_path_citations.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_hygiene.py` | unit | 58.1 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ledger.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py` | unit | 58.2, 74.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py` | unit | 58.1, 83.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py` | unit | 58.1 |
@@ -548,6 +550,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 87.1 | the specification linter runs from Doctor's package | none observed |
 | 88.1 | the ledger checks see a Story whose status sits in a result file | none observed |
 | 88.2 | spec-lint reads a result-only Story's status | none observed |
+| 89.1 | no reader keeps a hand-typed copy of a value the Charter fixes | none observed |
+| 89.2 | a Story built under BMAD v7 is in the flag gate's scope | none observed |
+| 89.3 | the chain standard draws the v7 tree | none observed |
 
 ## Quality Gates
 
