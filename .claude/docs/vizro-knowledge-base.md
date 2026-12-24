@@ -1612,4 +1612,3 @@ An overview from outside upstream was treated as a list of leads. Each was check
 | Catalog data refreshes when pipelines run again, without a restart | Confirmed for data **[run]**; not for schema, new datasets or new pages; a cache delays it | section 8.4 |
 | Supported dataset types | Pandas only, by a text match on the type name | section 8.3 |
 | Four configuration syntaxes: pydantic, Python dict, YAML, JSON | Confirmed. The last three need explicit `type` keys, and cannot define custom classes | `docs/user-guides/dashboard`; section 3.2 |
-
