@@ -83,3 +83,26 @@ It reads files that git tracks and whose name ends in `.py`. It does not read ot
 
 Doctor's live-tree job in `.github/workflows/pyforge-station-tests.yml` now fires on a change to any `*.py` file, and steward's trigger map declares that input. Before the declaration that test failed (exit 1), naming the scan.
 
+## Checks
+
+Each verdict is the command's exit code, in this worktree, on 2026-12-24. The red ones are first.
+
+- `detectors-ci`: exit 1, on three rows. `ticket-trace`: steward Story 173.1's record does not name STEWRD-CAP-15; this branch changes no file of steward's initiative. `spec-surface` and `docs-currency`: below.
+- `scripts-lib-test`: exit 1, 1 failed, 1753 passed, 3 skipped. The failed test runs `ticket-trace` and stops on the same steward line.
+- `pyforge-doctor-live-test`: exit 1, 1 failed, 1679 passed. `test_live_sources_ticket_trace.py` failed with `timed out waiting for ticket store`; run alone it passed (1 passed, exit 0). The task's second step did not start; `test_check_speed_budget.py` run alone: 4 passed, exit 0.
+- `pyforge-doctor-test`: exit 0, 3517 passed.
+- `pyforge-steward-test` and `pyforge-steward-live-test`: exit 0 both.
+- `pyforge-marshal-test` and `pyforge-marshal-live-test`: exit 0 both.
+- `pyforge-core-test` and `pyforge-core-live-test`: exit 0 both. No file of core's changed.
+- `pyforge-doctor-scripts-test` in `pyforge-ci`: exit 0, 2637 passed, 134 skipped.
+- Steward's `test_station_tests_trigger_map.py`: exit 0, 69 passed.
+- Herald's `test_verify_claims_emit.py`, `test_no_store_path_literals.py` and `test_one_generator.py`: exit 0, 56 passed, 28 skipped.
+- `lint-types`: exit 0.
+
+`spec-surface` names four files of this Story: `scripts/coverage_gate.py` for `coverage-gate-independence` (fail), and, as `drift-presumed` warnings, `scripts/chain_currency_sweep_check.py` and the scan for `pyforge-doctor`, and `preflight_budget.py` for `pyforge-core`. Its other lines name files this Story did not change.
+
+`docs-currency` lists five authored pages for a file this Story changed: `docs/how-to/manage-worktrees-with-bmad.md`, `docs/how-to/recipe-testing-and-builds.md`, `docs/how-to/reconcile-spec-surface.md`, `docs/how-to/run-a-deferral-burn-down.md` and `docs/how-to/work-from-a-fresh-clone.md`. It also listed `docs/reference/github-workflows.md`, which is regenerated here (`docs-github-workflows -- --check` then exited 0), and `docs/reference/roadmap.md`, which is not.
+
+Not run: the full `pr-preflight`; `src/platform/tests` (no file under `src/platform/` or `django-pyforge` changed); the rest of herald's suites; the workflow itself on GitHub.
+
+## Review
