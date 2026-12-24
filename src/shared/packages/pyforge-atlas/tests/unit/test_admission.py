@@ -744,13 +744,13 @@ def test_the_hooks_are_callable_on_both_the_kedro_and_the_dagster_plane(tmp_path
         assert _is_free(tmp_path, "a"), f"not released on the {plane_kwargs} plane"
 
 
-def test_admission_releases_before_the_observability_hookcallerror_on_the_dagster_plane(tmp_path):
-    """DW-AD23-2, pinned. kedro-dagster's after-op omits kedro's ``run_result``; pluggy's
-    missing-argument check is per-IMPL, so ``AtlasObservabilityHooks`` (which still declares
-    it) raises ``HookCallError``. Admission is dispatched FIRST — bought by
-    ``@hook_impl(tryfirst=True)``, NOT by its position in ``settings.HOOKS`` (review pass 3
-    measured tuple position to be insufficient) — so the locks are already released when that
-    raise happens."""
+def test_admission_and_observability_both_take_the_call_of_the_dagster_plane(tmp_path):
+    """kedro-dagster's after-op omits kedro's ``run_result``, and pluggy's missing-argument
+    check is per-IMPL. Until Story 6.3 ``AtlasObservabilityHooks.after_pipeline_run`` declared
+    ``run_result`` and raised ``HookCallError`` on this call (DW-AD23-2, residual 1), after
+    admission had released. It declares no argument now, so the call returns and the lock is
+    free. That admission is dispatched FIRST is held by
+    ``test_admission_is_dispatched_first_on_a_real_session_not_merely_last_in_the_tuple``."""
     from pyforge.atlas.observability import AtlasObservabilityHooks
 
     hooks = RunAdmissionHooks(lock_root=tmp_path)
@@ -761,9 +761,9 @@ def test_admission_releases_before_the_observability_hookcallerror_on_the_dagste
     run_params = {"run_id": "dagster-plane"}
 
     hook_manager.hook.before_pipeline_run(run_params=run_params, pipeline=pipe, catalog=catalog)
-    with pytest.raises(Exception, match="run_result"):
-        hook_manager.hook.after_pipeline_run(run_results=None, run_params=run_params, pipeline=pipe, catalog=catalog)
-    assert _is_free(tmp_path, "a"), "admission must release before the E2 hook raises"
+    assert not _is_free(tmp_path, "a")
+    hook_manager.hook.after_pipeline_run(run_results=None, run_params=run_params, pipeline=pipe, catalog=catalog)
+    assert _is_free(tmp_path, "a")
 
 
 # --------------------------------------------------------------------------- #

@@ -804,7 +804,13 @@ def build_definitions(
     executor_def = base_job.executor_def
     budgeted_graph = _with_per_op_budgets(base_job.graph)
 
-    # ops in the migrated DAG (excluding kedro-dagster's synthetic hook ops).
+    # ops in the migrated DAG (excluding kedro-dagster's synthetic hook ops). Every Kedro job below is a selection
+    # of `node_ops`, so NO job atlas defines holds `before_pipeline_run_hook_*` or `after_pipeline_run_hook_*`: on a
+    # Dagster run of an atlas job the node hooks fire, inside each node op, and no pipeline hook does. Run admission
+    # takes no lock there and no pipeline span opens (measured 2026-12-24, Story 6.3;
+    # tests/unit/orchestration/test_pipeline_hook_ops.py holds it). Adding the hook ops is a decision, not a one-line
+    # change: kedro-dagster builds each once, for the whole `__default__` pipeline, and admission locks every output
+    # of the pipeline it is handed. Tracked as DW-atlas-6-3.
     all_ops = {n.name for n in base_job.graph.nodes}
     node_ops = {n for n in all_ops if not _is_hook_op(n)}
 

@@ -310,14 +310,11 @@ class AtlasObservabilityHooks:
         span.set_attribute("pyforge.pipeline", ",".join(str(name) for name in names))
         self._pipelines.append(_PipelineFrame(span=span))
 
+    # Declares no argument, since it reads none. pluggy refuses an implementation whose declared argument the call
+    # lacks, and kedro-dagster's after-op passes `run_results=None` where Kedro passes `run_result`: with `run_result`
+    # named here that op failed with `HookCallError` (Story 6.3; DW-AD23-2, residual 1).
     @hook_impl
-    def after_pipeline_run(
-        self,
-        run_params: dict[str, Any],
-        run_result: dict[str, Any],
-        pipeline: Any,
-        catalog: Any,
-    ) -> None:
+    def after_pipeline_run(self) -> None:
         self._close_pipeline(StatusCode.OK)
 
     @hook_impl

@@ -13,6 +13,12 @@ import os
 # CWD-relative — a CWD-relative root would silently void admission between two
 # processes writing the same Parquet from different directories).
 #
+# On the Dagster plane this holds for the job kedro-dagster translates, whose two hook ops
+# fire the pipeline hooks. The jobs atlas itself defines select node ops only
+# (orchestration/definitions.py), so on a Dagster run of one of them the node hooks fire and
+# the pipeline hooks do not: admission takes no lock and no pipeline span opens (measured
+# 2026-12-24, Story 6.3). Tracked as DW-atlas-6-3.
+#
 # Admission is acquired BEFORE every other before_pipeline_run and released BEFORE every
 # other after_pipeline_run — but that comes from the `@hook_impl(tryfirst=True)` markers on
 # RunAdmissionHooks, NOT from its position in this tuple. Kedro registers entry-point plugins

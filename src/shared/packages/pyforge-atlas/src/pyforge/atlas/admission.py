@@ -59,12 +59,20 @@ Boundaries — write them down rather than overclaim
   ``kedro run`` that is immediate; for the long-lived MCP server it is not. Recorded, not
   "fixed": releasing another run's ticket would be actively wrong under a concurrently-serving
   process. Tracked as ``DW-AD23-2``.
+* **The Dagster-plane boundaries below describe the job kedro-dagster translates, not a job
+  atlas defines.** ``orchestration/definitions.py`` makes each of atlas's jobs a selection of
+  node ops, so none holds kedro-dagster's two hook ops: on a Dagster run of an atlas job
+  neither ``before_pipeline_run`` nor ``after_pipeline_run`` fires, and this module takes no
+  lock (measured 2026-12-24, Story 6.3;
+  ``tests/unit/orchestration/test_pipeline_hook_ops.py`` holds it). Adding the hook ops is a
+  decision: kedro-dagster builds each once, for the whole ``__default__`` pipeline, so every
+  job would lock every output of the DAG. Tracked as ``DW-atlas-6-3``.
 * **Dagster-plane release is process-local.** kedro-dagster fires the hooks itself from a
   ``before_pipeline_run_hook_<job>`` op, and its after-op calls ``after_pipeline_run``
   without kedro's ``run_result`` argument. Ours declares only the subset it reads, so it
-  releases; ``AtlasObservabilityHooks.after_pipeline_run`` still declares ``run_result`` and
-  pluggy raises ``HookCallError`` from it — *after* our release has run. Tracked as
-  ``DW-AD23-2`` (E2-owned).
+  releases. ``AtlasObservabilityHooks.after_pipeline_run`` declared ``run_result`` until
+  Story 6.3, and pluggy raised ``HookCallError`` from it on that call — *after* our release
+  had run; it declares no argument now (``DW-AD23-2``, residual 1).
 * **A FAILED Dagster run releases nothing in-process.** kedro-dagster's after-op is SKIPPED
   when an upstream op fails, and it fires ``on_pipeline_error`` from a
   ``@dg.run_failure_sensor`` that executes in the Dagster DAEMON process — where

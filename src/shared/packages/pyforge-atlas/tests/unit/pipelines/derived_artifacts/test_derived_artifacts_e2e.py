@@ -254,7 +254,7 @@ def _pipeline_span_attribute(run_params: dict) -> str:
     client, _events = make_capturing_client()
     hooks = AtlasObservabilityHooks(tracer_provider=provider, openlineage_client=client)
     hooks.before_pipeline_run(run_params, None, None)
-    hooks.after_pipeline_run(run_params, {}, None, None)
+    hooks.after_pipeline_run()
     (span,) = [s for s in exporter.get_finished_spans() if s.name == "pipeline_run"]
     return str(span.attributes["pyforge.pipeline"])
 
