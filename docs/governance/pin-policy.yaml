@@ -466,16 +466,6 @@ holds:
   authority: "operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'; Story 164.5, which lifts the cap below 7 of Story 100.8 on the BMAD v7 execution branch, at the floor of operator ruling 2026-12-11 (by), 7.2.1; Story 170.4 raises the floor to 7.3.0 after conda-forge published that package (operator 2026-12-23)"
   owner: pyforge-steward
   until: the operator rules on a move to BMAD core 8
-- package: bmad-module-skill-forge
-  hold: cap
-  cap: <13
-  features:
-  - local-recipes.target.linux-64
-  - pyforge-guild.target.linux-64
-  reason: Skill Forge ships a major release every few days (3.0.0 on 2026-10-04, 12.0.0 on 2026-11-20); a major moves by the operator's ruling and through the steward apply, which re-applies the module tree and the local edits, never through a library refresh
-  authority: 'operator ruling 2026-12-06 ("Finish Skill Forge 12"; Story 100.10), which lifts the hold of 2026-12-04 (estate plan held 3.0.0 -> 12.0.0); the operator ruled the ceiling below 13 the same day ("Keep <13 (Recommended)")'
-  owner: pyforge-steward
-  until: the operator rules on the next Skill Forge major
 - package: hatchling
   hold: never-move
   features:

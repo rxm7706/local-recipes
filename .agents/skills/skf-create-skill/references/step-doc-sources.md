@@ -1,37 +1,30 @@
 ---
 nextStepFile: 'step-auto-shard.md'
-detectDocsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-docs.py'
-  - '{project-root}/src/shared/scripts/skf-detect-docs.py'
-sourceTreeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-source-tree.py'
-  - '{project-root}/src/shared/scripts/skf-source-tree.py'
-emitEnvelopeProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py'
-  - '{project-root}/src/shared/scripts/skf-emit-result-envelope.py'
+detectDocsHelper: '{project-root}/_bmad/skf/scripts/skf-detect-docs.py'
+sourceTreeHelper: '{project-root}/_bmad/skf/scripts/skf-source-tree.py'
+emitEnvelopeHelper: '{project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 5a: Doc Sources
 
 ## STEP GOAL:
 
-Record detected documentation pages and README — or, for a docs-only skill, the brief's documentation URLs — with content hashes in metadata.json so that downstream audit (analyze-skill) can detect when upstream docs have changed since the skill was compiled.
+Record detected documentation pages and README (or, for a docs-only skill, the brief's documentation URLs) with content hashes in metadata.json so that downstream audit (analyze-skill) can detect when upstream docs have changed since the skill was compiled.
 
 ## Rules
 
-- Auto-proceed step — no user interaction required
-- Graceful failure — if doc detection fails, skip with a warning and proceed to validate
+- Auto-proceed step: no user interaction required
+- Graceful failure: if doc detection fails, skip with a warning and proceed to validate
 - Do not modify any compiled artifact other than `metadata.json`
 - Do not block the pipeline on any doc detection error
-- A HARD HALT, once step 3 §2a has bound `{source_tree}`, first runs `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}` (resolved from `{sourceTreeProbeOrder}`) and goes on whatever it prints, and emits through `{emitEnvelopeHelper}`, resolved from `{emitEnvelopeProbeOrder}` when it is not bound: it stages `{"phase": "<phase>", "halt_reason": "<halt_reason>", "reason": "<the halt message, one line>", "summary": {"halt_reason": "<halt_reason>", "evidence_report": null}}`, plus `"path"` when the HALT names a file or folder, as `{run_dir}/halt.json`, runs `uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"`, displays the line it prints (the halt message alone when no path resolves) and stops with the HALT's exit code. After its envelope, under `--batch` it ends only this brief: return to `references/batch-mode.md` §3, even when the halt reads as the end of the run.
+- An evidence note that says doc detection went wrong is also a warning, so the result envelope carries it: each note this step adds that starts `Doc sources: detection partial`, `Doc sources: not recorded` or `Doc sources: README and docs/ read on the default branch`. Write the note to `{run_dir}/doc-sources-warning.txt` with a file write, never `echo` (an error message can hold quotes or `$( )`), then, from `{project-root}`, run `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "$(cat "{run_dir}/doc-sources-warning.txt")"`
+- A HARD HALT, once step 3 §2a has bound `{source_tree}`, first runs `uv run {sourceTreeHelper} close --tree "{source_tree}"` from `{project-root}` and goes on whatever it prints, and emits through `{emitEnvelopeHelper}`, read again from the frontmatter when it is not bound: it stages `{"phase": "<phase>", "halt_reason": "<halt_reason>", "reason": "<the halt message, one line>", "summary": {"halt_reason": "<halt_reason>", "evidence_report": null}}`, plus `"path"` when the HALT names a file or folder, as `{run_dir}/halt.json`, runs `uv run {emitEnvelopeHelper} emit-halt --workflow skf-create-skill --run-dir "{run_dir}" --target stderr < "{run_dir}/halt.json"`, displays the line it prints (the halt message alone when the emitter is missing) and stops with the HALT's exit code. After its envelope, under `--batch` it ends only this brief: return to `references/batch-mode.md` §3, even when the halt reads as the end of the run.
 
 ## MANDATORY SEQUENCE
 
 ### 1. Check for Upstream Doc Detection Results
 
-**Resolve `{detectDocsHelper}`** from `{detectDocsProbeOrder}`; first existing path wins: §2, §2a and §3 run it. If no candidate exists, **HARD HALT** (exit code 3, `helper-missing`, phase `doc-sources`): "Cannot record the doc sources: skf-detect-docs.py is missing. Re-install SKF, then re-run create-skill."
+`{detectDocsHelper}` is SKF's `skf-detect-docs.py` helper under the module root: §2, §2a and §3 run it. If it is missing, **HARD HALT** (exit code 3, `helper-missing`, phase `doc-sources`): "Cannot record the doc sources: skf-detect-docs.py is missing. Ask the bmad skill to run `bmad setup skf` from the project root, then re-run create-skill."
 
 Check if `doc_detection_results` is already populated in the workflow context (set by BS auto-brief in the forge-auto pipeline).
 
@@ -48,21 +41,28 @@ Otherwise check that `{source_repo}` is available from the skill brief.
 - Add evidence note: `"Doc sources: detection skipped, no source_repo in brief"`
 - Skip to step 3, with no detected entries.
 
-**If `{source_repo}` is available:**
+**If `{source_repo}` is a local folder (never `github.com/owner/repo`, although step 3 reads that form as a local source too, with `{source_ref}` `local`) or a repository on another host than `github.com` or `www.github.com` (`https://gitlab.com/owner/repo`, `git@gitlab.com:owner/repo.git`):**
+- Run no detection: the helper reads only github.com repositories, and exits 2 with `INVALID_URL` on any other source
+- Add evidence note: `"Doc sources: detection skipped, {source_repo} is not a github.com repository"`
+- Skip §2a and continue at §3, with no detected entries: it still records the README of a local source.
 
-Invoke the detect-docs script, saving what it prints:
+**For every other `{source_repo}`, a github.com repository in whatever form the brief gives it:**
+
+Invoke the detect-docs script with `{source_repo}` as the brief writes it, saving what it prints. The helper reads `https://github.com/<owner>/<repo>` (`http://` or a `www.` host too, optionally ending in `.git` or `/`) and exits 2 on another form (`owner/repo`, `github.com/owner/repo`, an SSH URL, a URL below the repository's root), so the run says that its docs were not detected. Do not turn `owner/repo` into a URL here: a folder such as `packages/lib` has the same shape.
 
 ```bash
 uv run {detectDocsHelper} \
   --repo-url {source_repo} \
+  --ref "{source_ref}" \
   [--skip-pages-api] > "{run_dir}/doc-detection.json"
 ```
 
-Pass no `--local-path`: step 3 read a remote source from a private tree that step 7 removes, and a `file://` URL into it could never be fetched again at audit time. Without it the helper lists the `docs/` folder through the GitHub API, whose raw file URLs `skf-audit-skill` can fetch again.
+`--ref` is the ref step 3 resolved, as §3 passes it to `record-sources`: the helper reads the README and the `docs/` folder at that ref, so a `docs/` page's raw URL, and the hash recorded for it, are the version the skill documents, not the default branch's. `HEAD` and `local` read the default branch. Pass no `--local-path`: step 3 read a remote source from a private tree that step 7 removes, and a `file://` URL into it could never be fetched again at audit time. Without it the helper lists the `docs/` folder through the GitHub API, whose raw file URLs `skf-audit-skill` can fetch again.
 
 **Handle exit codes:**
 - **Exit 0** (found ≥1 doc) or **Exit 1** (none found): `{run_dir}/doc-detection.json` holds the detected entries for §3.
 - **Exit 2** (error): §3 gets no detected entries; add evidence note: `"Doc sources: detection partial, skf-detect-docs.py error (exit 2)"`
+- **A `REF_FALLBACK` line on stderr** (with exit 0 or 1): the GitHub API could not resolve `{source_ref}`, so the helper read the README and `docs/` on the default branch; keep the entries and add evidence note: `"Doc sources: README and docs/ read on the default branch, the GitHub API could not resolve ref {source_ref}"`
 
 ### 2a. Docs-Only: Hash the Brief's Documentation URLs
 

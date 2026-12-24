@@ -23,6 +23,9 @@ read from the run folder by path, so no score is copied out of the report:
   --coherence   aggregate-coherence.py --output: combinedCoherence -> coherence
   --external    combine-external-scores.py --output: externalScore -> externalValidation
   --surface     load-coverage-inputs.py surface --output: its `state2` counts
+  --surface-choice  read-command-surface.py select --output: `noExportSurface`
+                true when its `verdict` is `command` and its `why` is
+                `no-export-surface`, false otherwise
 Each file sets its fields and wins over the same field in the JSON; a file
 that holds an error envelope or lacks its field is refused (exit 2).
 Two flags must agree with the files, so a flag a long run lost cannot skip
@@ -33,6 +36,16 @@ Cap 2 or the State 2 deduction (exit 2 otherwise):
                 holds the counts only when it was built from the provenance
                 map and metadata.json without reading the source, State 2 by
                 construction (a null `state2` beside `state2: true` is fine)
+  --surface-choice  with --coverage, a `command` verdict needs a coverage
+                file whose `denominatorSource` is `command`, and an `export`
+                verdict one whose is not
+A command coverage file without --surface-choice is scored right, not
+refused: the choice is read from the surface-choice.json beside it and a note
+in `scoringNotes` says so (an `export` verdict there makes it the shadow
+score, which takes no choice). With none to read there, --signatures decides: a
+`totalDocumented` and `totalTypes` of 0 mean no export was compared, so both
+categories are skipped, with a note. Only when neither says it, and the
+points would count, is the input refused (exit 2).
 
 Input schema (one object):
   {
@@ -51,7 +64,11 @@ Input schema (one object):
                             metadata-only and remote-only skip Signature Accuracy
                             and Type Coverage, as Quick tier does>",
     "toolingStatus": "<optional: 'ok', or the tooling problem, e.g. 'frontmatter-validator-timeout'>",
-    "state2Counts": {"provenance": N, "metadata": N, "union": N}   # optional, State 2
+    "state2Counts": {"provenance": N, "metadata": N, "union": N},  # optional, State 2
+    "noExportSurface": <bool, optional: the command surface decides because the
+                        export surface counts no name, so no export signature
+                        or type was compared; skips Signature Accuracy and Type
+                        Coverage>
   }
 
 Verdict order (each step reads the one before it):
@@ -75,7 +92,7 @@ Verdict override (post-score caps and threshold fallback, steps 4 and 5):
   `effectiveResult` (the final verdict after caps/fallback), `capReason`
   (string or null), `thresholdFallback` (bool), and `originalThreshold` (the
   pre-fallback threshold, or null). When neither engages, those keys are omitted
-  and `result` is the final verdict. `result` itself is never mutated — it is
+  and `result` is the final verdict. `result` itself is never mutated; it is
   always the pre-cap/pre-fallback score-vs-threshold (or evidence-floor) verdict.
 
 Exit codes (same convention as reconcile-coverage.py):
@@ -84,7 +101,7 @@ Exit codes (same convention as reconcile-coverage.py):
   2  input parsed but schema/semantics invalid, or a score file refused
 
 Both 1 and 2 emit an {"error": ..., "code": "INVALID_INPUT"} envelope on stdout,
-so the presence of that envelope — not the specific code — is what tells a caller
+so the presence of that envelope, not the specific code, is what tells a caller
 the input was refused. A refused input is distinct from an unavailable script:
 the numbers handed in are wrong and must be fixed, NOT hand-computed into a total
 from the values this script declined to score. score.md §3c keys on that
@@ -145,16 +162,16 @@ STATE2_DEDUCTION = 10
 
 # --- Redistribution equivalence classes (moved here from scoring-rules.md) ---
 #
-# Determinism note for maintainers — NOT reader-model context. The redistributed
+# Determinism note for maintainers: NOT reader-model context. The redistributed
 # `weights` / `activeCategories` / `skippedCategories` output depends ONLY on
 # three things: the base table (contextual vs naive), whether Signature Accuracy
 # + Type Coverage are skipped (Quick tier OR docsOnly OR state2 OR stackSkill OR
-# referenceApp OR State 3/4), and whether External Validation is skipped
+# referenceApp OR State 3/4 OR noExportSurface), and whether External Validation is skipped
 # (externalValidation is null). Every (mode × tier × docsOnly × state2 ×
 # stackSkill × referenceApp × analysisConfidence)
 # cell with an identical skip set + base table therefore reduces to the same
 # equivalence class below and emits identical final weights for identical input
-# scores — only the `skipReasons` string differs. The prompt (score.md) never
+# scores; only the `skipReasons` string differs. The prompt (score.md) never
 # names a class or fixture; it sets the flags and reads the script's output back.
 # The rightmost column pins each class to a representative fixture in
 # test/fixtures/compute-score-contract.json (see test-compute-score-contract.py);
@@ -162,9 +179,9 @@ STATE2_DEDUCTION = 10
 #
 # |  # | mode       | tier   | docsOnly | state2 | base       | sig/type skip          | ext skip | class | representative fixture           |
 # |----|------------|--------|----------|--------|------------|------------------------|----------|-------|----------------------------------|
-# |  1 | contextual | Deep   | F        | F      | contextual | —                      | if null  | A     | suite_a_all_active               |
-# |  2 | contextual | Forge+ | F        | F      | contextual | —                      | if null  | A     | suite_k_forge_plus               |
-# |  3 | contextual | Forge  | F        | F      | contextual | —                      | if null  | A     | suite_p_contextual_forge         |
+# |  1 | contextual | Deep   | F        | F      | contextual | none                   | if null  | A     | suite_a_all_active               |
+# |  2 | contextual | Forge+ | F        | F      | contextual | none                   | if null  | A     | suite_k_forge_plus               |
+# |  3 | contextual | Forge  | F        | F      | contextual | none                   | if null  | A     | suite_p_contextual_forge         |
 # |  4 | contextual | Quick  | F        | F      | contextual | Quick tier             | if null  | B     | suite_c_quick_tier               |
 # |  5 | contextual | Deep   | T        | F      | contextual | docs-only              | if null  | B     | suite_r_contextual_deep_docsonly |
 # |  6 | contextual | Forge+ | T        | F      | contextual | docs-only              | if null  | B     | (equiv.)                         |
@@ -175,9 +192,9 @@ STATE2_DEDUCTION = 10
 # | 11 | contextual | Forge  | F        | T      | contextual | State 2                | if null  | B     | (equiv.)                         |
 # | 12 | contextual | Quick  | F        | T      | contextual | Quick + State 2        | if null  | B     | (equiv.)                         |
 # | 13 | contextual | *      | T        | T      | contextual | docs-only + State 2    | if null  | B     | (equiv.)                         |
-# | 14 | naive      | Deep   | F        | F      | naive      | —                      | if null  | C     | suite_q_naive_deep               |
-# | 15 | naive      | Forge+ | F        | F      | naive      | —                      | if null  | C     | (equiv.)                         |
-# | 16 | naive      | Forge  | F        | F      | naive      | —                      | if null  | C     | suite_b_naive                    |
+# | 14 | naive      | Deep   | F        | F      | naive      | none                   | if null  | C     | suite_q_naive_deep               |
+# | 15 | naive      | Forge+ | F        | F      | naive      | none                   | if null  | C     | (equiv.)                         |
+# | 16 | naive      | Forge  | F        | F      | naive      | none                   | if null  | C     | suite_b_naive                    |
 # | 17 | naive      | Quick  | F        | F      | naive      | Quick tier             | if null  | D     | suite_e_triple_skip              |
 # | 18 | naive      | Deep   | T        | F      | naive      | docs-only              | if null  | D     | suite_s_naive_deep_docsonly      |
 # | 19 | naive      | Forge+ | T        | F      | naive      | docs-only              | if null  | D     | (equiv.)                         |
@@ -189,8 +206,9 @@ STATE2_DEDUCTION = 10
 # | 25 | naive      | Quick  | F        | T      | naive      | Quick + State 2        | if null  | D     | (equiv.)                         |
 # | 26 | naive      | *      | T        | T      | naive      | docs-only + State 2    | if null  | D     | (equiv.)                         |
 #
-# Stack skills (stackSkill), reference-app skills (referenceApp) and State 3/4
-# runs (analysisConfidence metadata-only or remote-only) share the skip set of
+# Stack skills (stackSkill), reference-app skills (referenceApp), runs the
+# command surface decides for want of an export surface (noExportSurface) and
+# State 3/4 runs (analysisConfidence metadata-only or remote-only) share the skip set of
 # the docsOnly/state2 rows: contextual → class B, naive → class D; only
 # skipReasons differs (fixtures suite_u_stack_skill_deep,
 # suite_v_reference_app_deep, suite_ab_naive_forge_metadata_only). Quick-tier
@@ -233,7 +251,7 @@ def validate_input(inp):
     if not inp.get("tier") or inp["tier"] not in valid_tiers:
         return f"Missing or invalid required field: tier (must be one of: {', '.join(valid_tiers)})"
 
-    # H3: reject string booleans — bare true/false only.
+    # H3: reject string booleans (bare true/false only).
     # `bool` is a subclass of `int` in Python; accept only actual bools or the
     # absence of the field. Strings like "true"/"false" and ints 0/1 are rejected
     # to catch the common YAML/JSON hand-editing mistake of quoting the value.
@@ -243,7 +261,7 @@ def validate_input(inp):
                 return (
                     f"Field `{field}` must be a bare boolean (true/false). "
                     f"Got {type(inp[field]).__name__}: {inp[field]!r}. "
-                    "String 'true'/'false' or 0/1 is not accepted — "
+                    "String 'true'/'false' or 0/1 is not accepted: "
                     "this typically indicates a YAML/JSON quoting mistake."
                 )
 
@@ -293,6 +311,19 @@ def validate_input(inp):
 # --- Core Scoring Function ---
 
 
+def _signature_skip_reasons(inp):
+    """Why Signature Accuracy and Type Coverage are skipped, one reason per condition that holds; [] when they count."""
+    return [reason for holds, reason in (
+        (inp.get("tier") == "Quick", "Quick tier"),
+        (inp.get("docsOnly") is True, "docs-only mode"),
+        (inp.get("state2") is True, "State 2 (provenance-map)"),
+        (inp.get("stackSkill") is True, "stack skill (external type surface)"),
+        (inp.get("referenceApp") is True, "reference-app (no library export signatures)"),
+        (inp.get("analysisConfidence") in NO_LOCAL_SOURCE, "no local source (State 3/4)"),
+        (inp.get("noExportSurface") is True, "command surface (no export signature or type to compare)"),
+    ) if holds]
+
+
 def compute_score(inp):
     # 1. Validate
     validation_error = validate_input(inp)
@@ -304,8 +335,6 @@ def compute_score(inp):
     docs_only = inp.get("docsOnly") is True
     state2 = inp.get("state2") is True
     stack_skill = inp.get("stackSkill") is True
-    reference_app = inp.get("referenceApp") is True
-    no_local_source = inp.get("analysisConfidence") in NO_LOCAL_SOURCE
     threshold = inp.get("threshold") if inp.get("threshold") is not None else DEFAULT_THRESHOLD
     scores = inp["scores"]
 
@@ -314,22 +343,8 @@ def compute_score(inp):
 
     # 3. Determine skip set
     skip_reasons = {}
-    skip_sig_type = tier == "Quick" or docs_only or state2 or stack_skill or reference_app or no_local_source
-
-    if skip_sig_type:
-        reasons = []
-        if tier == "Quick":
-            reasons.append("Quick tier")
-        if docs_only:
-            reasons.append("docs-only mode")
-        if state2:
-            reasons.append("State 2 (provenance-map)")
-        if stack_skill:
-            reasons.append("stack skill (external type surface)")
-        if reference_app:
-            reasons.append("reference-app (no library export signatures)")
-        if no_local_source:
-            reasons.append("no local source (State 3/4)")
+    reasons = _signature_skip_reasons(inp)
+    if reasons:
         reason = " + ".join(reasons)
         skip_reasons["signatureAccuracy"] = reason
         skip_reasons["typeCoverage"] = reason
@@ -342,7 +357,7 @@ def compute_score(inp):
     for cat in skip_reasons:
         if scores.get(cat) is not None:
             warnings.append(
-                f"{cat} score provided ({scores[cat]}) but category is skipped — score ignored"
+                f"{cat} score provided ({scores[cat]}) but category is skipped, score ignored"
             )
 
     # Validate active categories have scores
@@ -412,7 +427,7 @@ def compute_score(inp):
     # Weight sum for verification
     weight_sum = round2(sum(final_weights[cat] for cat in CATEGORIES))
 
-    # 7. Determine result — MINIMUM-EVIDENCE FLOOR first, then PASS/FAIL.
+    # 7. Determine result: MINIMUM-EVIDENCE FLOOR first, then PASS/FAIL.
     # skf-test-skill grades other skills; a false PASS is catastrophic.
     # If the evidence base is too thin to cross-validate itself, force
     # INCONCLUSIVE (a gate, not a pass/fail).
@@ -431,8 +446,8 @@ def compute_score(inp):
         # but they collapse to just exportCoverage (shouldn't happen given the
         # first clause, kept for robustness), still force INCONCLUSIVE.
         floor_reasons.append(
-            "Quick tier: Export Coverage alone is insufficient evidence "
-            "— add a second active category by upgrading tier or enabling "
+            "Quick tier: Export Coverage alone is insufficient evidence; "
+            "add a second active category by upgrading tier or enabling "
             "external validators"
         )
     elif tier == "Quick":
@@ -449,7 +464,7 @@ def compute_score(inp):
         ) and non_export_active_scores:
             floor_reasons.append(
                 "Quick tier: Export Coverage is the sole scoring contributor "
-                "(other active categories scored 0) — insufficient evidence"
+                "(other active categories scored 0), insufficient evidence"
             )
 
     if floor_reasons:
@@ -479,11 +494,11 @@ def compute_score(inp):
                 f"tooling degraded (toolingStatus: {tooling_status}): capped below threshold "
                 "until the tooling is restored"
             )
-        # Cap 2 — docs-only mode with no external validators available.
+        # Cap 2: docs-only mode with no external validators available.
         if docs_only and scores.get("externalValidation") is None:
             cap_fired = True
             cap_reasons.append(
-                "docs-only without external validators — capped below threshold"
+                "docs-only without external validators: capped below threshold"
             )
         if cap_fired:
             cap_reason = "; ".join(cap_reasons)
@@ -529,7 +544,7 @@ def compute_score(inp):
         "weightSum": weight_sum,
     }
 
-    # Verdict-override fields — emitted as an atomic group only when a post-score
+    # Verdict-override fields: emitted as an atomic group only when a post-score
     # cap or the threshold fallback engaged (mirrors the conditional `warnings` /
     # `inconclusiveReasons` fields). When absent, `result` is the final verdict.
     if overrides_engaged:
@@ -596,6 +611,8 @@ def _build_parser() -> argparse.ArgumentParser:
     files.add_argument("--coherence", metavar="PATH", help="aggregate-coherence.py output: combinedCoherence")
     files.add_argument("--external", metavar="PATH", help="combine-external-scores.py output: externalScore")
     files.add_argument("--surface", metavar="PATH", help="load-coverage-inputs.py surface output: state2")
+    files.add_argument("--surface-choice", metavar="PATH",
+                       help="read-command-surface.py select output: noExportSurface")
     return parser
 
 
@@ -673,7 +690,64 @@ def apply_score_files(inp, args):
             inp["state2Counts"] = {"provenance": state2.get("provenanceCount"),
                                    "metadata": state2.get("metadataCount"),
                                    "union": state2.get("unionCount")}
+    if args.surface_choice is not None:
+        _apply_surface_choice(inp, args)
     return inp
+
+
+def _apply_surface_choice(inp, args):
+    """Set `noExportSurface` from read-command-surface.py select's result: true when the command surface decides
+    because the export surface counts no name, so nothing compared an export signature or type. With --coverage,
+    a `command` verdict needs a command coverage file and an `export` one any other, so the shadow surface's
+    coverage is never scored as the verdict's."""
+    path = args.surface_choice
+    data = _read_score_file(path, "surface-choice")
+    verdict = data.get("verdict")
+    if verdict not in ("export", "command"):
+        raise ScoreFileError(f"--surface-choice {path} is not read-command-surface.py select's result (no `verdict`)")
+    if args.coverage is not None:
+        source = _read_score_file(args.coverage, "coverage").get("denominatorSource")
+        if isinstance(source, str) and (source == "command") != (verdict == "command"):
+            raise ScoreFileError(
+                f"--surface-choice {path} names the {verdict} surface as the verdict's, but --coverage "
+                f"{args.coverage} is the {source!r} branch's: pass the verdict surface's coverage.json")
+    inp["noExportSurface"] = verdict == "command" and data.get("why") == "no-export-surface"
+
+
+def _supply_surface_choice(inp, args):
+    """A note saying how a command coverage file passed without --surface-choice was scored, None when nothing was
+    left out. A run that lost the flag used to score Signature Accuracy and Type Coverage although no export was
+    compared. The shadow score passes none on purpose: the choice beside its coverage then says `export`."""
+    if args.coverage is None or args.surface_choice is not None or "noExportSurface" in inp:
+        return None
+    if _read_score_file(args.coverage, "coverage").get("denominatorSource") != "command":
+        return None
+    beside = Path(args.coverage).with_name("surface-choice.json")
+    try:
+        verdict = _read_score_file(beside, "surface-choice").get("verdict")
+    except ScoreFileError:
+        verdict = None  # no choice to read there: the signature scores may still tell
+    if verdict == "export":
+        return None
+    if verdict == "command":
+        args.surface_choice = str(beside)
+        _apply_surface_choice(inp, args)
+        return f"--surface-choice was not passed for a command coverage file: the choice was read from {beside}"
+    counts = []
+    if args.signatures is not None:
+        data = _read_score_file(args.signatures, "signatures")
+        counts = [data.get("totalDocumented"), data.get("totalTypes")]
+    if counts == [0, 0]:
+        inp["noExportSurface"] = True
+        return ("--surface-choice was not passed for a command coverage file: Signature Accuracy and Type Coverage are "
+                f"skipped, as {args.signatures} compared no export")
+    scores = inp.get("scores") or {}
+    given = any(scores.get(category) is not None for category in ("signatureAccuracy", "typeCoverage"))
+    if given and None in (counts or [None]) and not _signature_skip_reasons(inp):
+        raise ScoreFileError(
+            f"--coverage {args.coverage} is the command surface's, and nothing says whether an export signature or "
+            "type was compared: pass read-command-surface.py select's result with --surface-choice")
+    return None
 
 
 def _resolve_input(args: argparse.Namespace) -> str:
@@ -701,14 +775,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(make_error(f"Invalid JSON: {exc.msg}"), indent=2))
         return 1
 
+    note = None
     if isinstance(data, dict):
         try:
             data = apply_score_files(data, args)
+            note = _supply_surface_choice(data, args)
         except ScoreFileError as exc:
             print(json.dumps(make_error(str(exc)), indent=2))
             return 2
 
     result = compute_score(data)
+    if note and "error" not in result:
+        result["scoringNotes"] = [*result.get("scoringNotes", []), note]
     print(json.dumps(result, indent=2))
     # A rejected input exits 2, matching reconcile-coverage.py. Exiting 0 here
     # made a malformed scoring input indistinguishable from a scored run, so the

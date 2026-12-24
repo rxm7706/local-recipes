@@ -91,7 +91,9 @@ def test_fresh_clone_path_rejects_improvised_npm_installer():
 def test_fresh_clone_path_does_not_drive_module_skill_forge():
     section = _section()
     assert "provision --module skf" not in section
-    assert module_provision_hint("skf", cwd=_repo_root()) is None
+    # Story 173.1: Skill Forge is a row of the module set, so the hint names it; the section's own text on Skill Forge
+    # is Story 173.3's to rewrite.
+    assert module_provision_hint("skf", cwd=_repo_root()) == "steward provision --module skf"
 
 
 def test_deleted_guildhall_pixi_tasks_stay_gone():

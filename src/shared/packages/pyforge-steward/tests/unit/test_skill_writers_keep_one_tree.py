@@ -3,15 +3,15 @@ nothing steward writes puts a real folder into a harness folder.
 
 Since Story 164.9 every skill is a real folder under ``.agents/skills/``, and ``.claude/skills/`` and ``.devin/skills/``
 hold only relative links to it. Each test here builds a fixture repository laid the way Story 164.9 leaves this one: a
-locked skill, Skill Forge's estate entries (two ``skf-*`` skills and the ``shared`` and ``knowledge`` folders beside
-them), a link to each in ``.claude/skills/`` and a link to each skill in ``.devin/skills/``, a lock, a module set and an
-estate list, all committed, and this repository's own layout check (``scripts/skill_lock_check.py``) copied in. It runs
-one of steward's writers of a skill folder (the upgrade duty's lay step, module provisioning by a row, whole or one
-named skill of it) and holds the tree to that check, run as its command: it exits 0 once the run's output is staged, as
-the duty's review commit or the operator's commit would stage it, and a second run changes nothing. A planted writer that
-puts a real folder in a harness folder fails the same assertion on the check's own ``[layout]`` line. The writers
-refuse to write through a link, leave a link that resolves, and refuse a name a locked module owns, by the check's
-own estate rule. The upgrade duty's tree fingerprint walks the real tree, through each link.
+locked skill, the estate's own entries (two skills and two folders that are no skill), a link to each in
+``.claude/skills/`` and a link to each skill in ``.devin/skills/``, a lock, a module set and an estate list, all
+committed, and this repository's own layout check (``scripts/skill_lock_check.py``) copied in. It runs steward's writer
+of a skill folder, module provisioning by a row, whole or one named skill of it (the upgrade duty's lay step from a
+conda package, the other writer, is retired by Story 173.1), and holds the tree to that check, run as its command: it
+exits 0 once the run's output is staged, as the operator's commit would stage it, and a second run changes nothing. A
+planted writer that puts a real folder in a harness folder fails the same assertion on the check's own ``[layout]``
+line. The writer refuses to write through a link and refuses a name a locked module owns, by the check's own estate
+rule. The upgrade duty's tree fingerprint walks the real tree, through each link.
 
 It reads ``scripts/skill_lock_check.py`` outside steward's package, so it runs in steward's live-tree half.
 """
@@ -44,7 +44,6 @@ SEVEN = ("claude-code", "cursor", "antigravity", "codex", "github-copilot", "dev
 #: The ids the Skills CLI is given (Story 172.2, STEWRD-CAP-213).
 THREE = ("claude-code", "devin", "universal")
 SHA = "1" * 40
-PACKAGED_SOURCE = ".pixi/envs/pyforge-guild/lib/node_modules/bmad-module-skill-forge/src"
 
 # The estate's entries as the fixture lays them, each a real folder under .agents/skills/ (a skill holds a SKILL.md).
 ESTATE_TREE = {
@@ -53,16 +52,6 @@ ESTATE_TREE = {
     "skf-campaign/SKILL.md": "# skf-campaign\n",
     "shared/helpers.md": "an older helper\n",
     "knowledge/index.md": "knowledge\n",
-}
-# The locked package Skill Forge's skills are laid from: skf-alpha and shared differ from the tree, the rest equal it.
-PACKAGED_TREE = {
-    "skf-alpha/SKILL.md": "# skf-alpha, the locked release\n",
-    "skf-alpha/steps/step-01.md": "the locked step\n",
-    "skf-alpha/steps/step-02.md": "a step the older release did not have\n",
-    "skf-campaign/SKILL.md": "# skf-campaign\n",
-    "shared/helpers.md": "the locked helper\n",
-    "knowledge/index.md": "knowledge\n",
-    "module.yaml": "code: skf\n",
 }
 ESTATE_NAMES = ("skf-alpha", "skf-campaign", "shared", "knowledge", "mcp-builder", "bmad-os-demo")
 
@@ -250,7 +239,6 @@ def _one_tree(
     for name in locked:
         if not os.path.lexists(root / ".claude/skills" / name):
             _link(root, name)
-    _write(root, {f"{PACKAGED_SOURCE}/{rel}": body for rel, body in PACKAGED_TREE.items()})
     _write(root, {SKILLS_CLI: "// the Skills CLI\n"})
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "a tree laid as Story 164.9 leaves it")
@@ -293,21 +281,6 @@ def _snapshot(root: Path) -> dict[str, str]:
     return out
 
 
-def _skf_module() -> upgrade.CustomModuleDef:
-    return upgrade.load_custom_modules(
-        {
-            "custom_modules": [
-                {
-                    "name": "skf",
-                    "own_installer": ["bmad-module-skill-forge", "update"],
-                    "packaged_source": PACKAGED_SOURCE,
-                    "beside_skills": ["shared", "knowledge"],
-                }
-            ]
-        }
-    )[0]
-
-
 def _harness_entries_are_links(root: Path) -> list[str]:
     return [
         entry.relative_to(root).as_posix()
@@ -343,129 +316,6 @@ def test_a_planted_writer_that_puts_a_real_folder_in_a_harness_folder_fails_the_
         "skill-lock-check: [layout] skf-planted: .claude/skills/skf-planted is a real folder; a harness folder holds "
         "only relative links to .agents/skills/skf-planted"
     ) in str(caught.value).splitlines()
-
-
-# --- the upgrade duty's lay step -------------------------------------------------------------------------------------
-
-
-def test_the_lay_step_writes_the_real_tree_and_leaves_the_links(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    _assert_one_tree(root)
-    assert laid == ("skf-alpha", "shared"), notes
-    assert _harness_entries_are_links(root) == []
-    assert (root / CANONICAL / "skf-alpha/SKILL.md").read_text(encoding="utf-8") == "# skf-alpha, the locked release\n"
-    assert (root / CANONICAL / "skf-alpha/steps/step-02.md").is_file()
-    assert (root / CANONICAL / "shared/helpers.md").read_text(encoding="utf-8") == "the locked helper\n"
-    for folder in HARNESS_FOLDERS:
-        assert os.readlink(root / folder / "skf-alpha") == "../../.agents/skills/skf-alpha"
-    _git(root, "commit", "-q", "-m", "laid")
-
-    before = _snapshot(root)
-    again, again_notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert (again, again_notes) == ((), ())
-    assert _snapshot(root) == before
-    assert _git(root, "status", "--porcelain") == ""
-
-
-def test_the_lay_step_makes_a_missing_link_and_lays_a_missing_folder(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-    # Each path is built from the folder names: a literal naming a path this repository tracks would read as a read of it.
-    _git(root, "rm", "-q", "-r", *(f"{folder}/skf-campaign" for folder in (CANONICAL, *HARNESS_FOLDERS)))
-    _git(root, "rm", "-q", ".claude/skills/knowledge")
-    _git(root, "commit", "-q", "-m", "a module folder and a link gone")
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert laid == ("skf-alpha", "skf-campaign", "shared"), notes
-    assert os.readlink(root / ".claude/skills/knowledge") == "../../.agents/skills/knowledge"
-    assert not os.path.lexists(root / ".devin/skills/knowledge")
-    for folder in HARNESS_FOLDERS:
-        assert os.readlink(root / folder / "skf-campaign") == "../../.agents/skills/skf-campaign"
-    _assert_one_tree(root)
-
-
-def test_the_lay_step_refuses_to_write_through_a_link_in_the_real_tree(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-    elsewhere = tmp_path / "elsewhere"
-    elsewhere.mkdir()
-    (elsewhere / "keep.md").write_text("not this estate's to replace\n", encoding="utf-8")
-    shutil.rmtree(root / CANONICAL / "shared")
-    (root / CANONICAL / "shared").symlink_to(elsewhere, target_is_directory=True)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert "shared" not in laid
-    assert any("could not lay" in n and ".agents/skills/shared" in n and "link" in n for n in notes), notes
-    assert (root / CANONICAL / "shared").is_symlink()
-    assert sorted(p.name for p in elsewhere.iterdir()) == ["keep.md"]
-
-
-def test_the_swap_refuses_a_set_aside_copy_that_is_a_link(tmp_path: Path) -> None:
-    """A run that finds ``.<name>.replaced`` and no ``<name>`` puts the old copy back first; when that copy is a link,
-    the swap refuses before it writes anything through it (``upgrade._replace_skill_dir``, Story 165.2: the 165.1
-    review's surviving mutant S6)."""
-    skills = tmp_path / CANONICAL
-    skills.mkdir(parents=True)
-    packaged = tmp_path / "packaged" / "shared"
-    packaged.mkdir(parents=True)
-    (packaged / "helpers.md").write_text("the locked helper\n", encoding="utf-8")
-    elsewhere = tmp_path / "elsewhere"
-    elsewhere.mkdir()
-    (elsewhere / "keep.md").write_text("not this estate's to replace\n", encoding="utf-8")
-    (skills / ".shared.replaced").symlink_to(elsewhere, target_is_directory=True)
-
-    with pytest.raises(skill_tree.SkillWriteRefused, match="shared is a link"):
-        upgrade._replace_skill_dir(packaged, skills / "shared")
-
-    assert (skills / "shared").is_symlink()
-    assert sorted(p.name for p in elsewhere.iterdir()) == ["keep.md"]
-    assert sorted(p.name for p in skills.iterdir()) == ["shared"]
-
-
-def test_the_lay_step_leaves_a_harness_link_that_resolves_elsewhere(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-    elsewhere = tmp_path / "elsewhere"
-    elsewhere.mkdir()
-    (root / ".claude/skills/shared").unlink()
-    (root / ".claude/skills/shared").symlink_to(elsewhere, target_is_directory=True)
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert "shared" in laid
-    assert os.readlink(root / ".claude/skills/shared") == str(elsewhere)
-    assert (root / CANONICAL / "shared/helpers.md").read_text(encoding="utf-8") == "the locked helper\n"
-    assert any(".claude/skills/shared" in n and "left as it is" in n for n in notes), notes
-
-
-def test_the_lay_step_refuses_a_real_folder_in_a_harness_folder_and_writes_nothing_for_it(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo")
-    (root / ".devin/skills/skf-alpha").unlink()
-    (root / ".devin/skills/skf-alpha").mkdir()
-    (root / ".devin/skills/skf-alpha/SKILL.md").write_text("# someone's real copy\n", encoding="utf-8")
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert "skf-alpha" not in laid
-    assert any("could not lay" in n and ".devin/skills/skf-alpha" in n and "real" in n for n in notes), notes
-    assert (root / CANONICAL / "skf-alpha/SKILL.md").read_text(encoding="utf-8") == "# skf-alpha, the older release\n"
-    assert (root / ".devin/skills/skf-alpha/SKILL.md").read_text(encoding="utf-8") == "# someone's real copy\n"
-
-
-def test_the_lay_step_refuses_a_name_a_locked_module_owns(tmp_path: Path) -> None:
-    root = _one_tree(tmp_path / "repo", locked=("locked-one", "skf-campaign"))
-    (root / CANONICAL / "skf-campaign/SKILL.md").write_text("# the lock's copy, edited\n", encoding="utf-8")
-
-    laid, notes = upgrade._lay_custom_module_skill_dirs(root, _skf_module())
-
-    assert "skf-campaign" not in laid
-    assert any(
-        "skill-lock-check: [estate] skf-campaign: is a skill the module set or the lock names" in n for n in notes
-    ), notes
-    assert (root / CANONICAL / "skf-campaign/SKILL.md").read_text(encoding="utf-8") == "# the lock's copy, edited\n"
 
 
 # --- module provisioning ---------------------------------------------------------------------------------------------
@@ -638,8 +488,8 @@ def test_the_fingerprint_enters_a_link_inside_a_skill(tmp_path: Path) -> None:
     one = _versioned_skill(tmp_path / "one", "0.1.7")
     other = _versioned_skill(tmp_path / "other", "0.1.6")
 
-    assert "active/SKILL.md" in upgrade._fingerprint_skill_dir(one)
-    assert upgrade._fingerprint_skill_dir(one) != upgrade._fingerprint_skill_dir(other)
+    assert "active/SKILL.md" in upgrade._fingerprint_tree(one, one)
+    assert upgrade._fingerprint_tree(one, one) != upgrade._fingerprint_tree(other, other)
 
 
 def test_the_fingerprint_of_a_harness_folder_reads_the_real_tree_through_its_links(tmp_path: Path) -> None:
@@ -657,7 +507,7 @@ def test_the_fingerprint_does_not_loop_on_a_link_to_its_own_parent(tmp_path: Pat
     _write(skill, {"SKILL.md": "# loop\n"})
     (skill / "self").symlink_to(".", target_is_directory=True)
 
-    assert upgrade._fingerprint_skill_dir(skill) == {"SKILL.md": hashlib.sha256(b"# loop\n").hexdigest()}
+    assert upgrade._fingerprint_tree(skill, skill) == {"SKILL.md": hashlib.sha256(b"# loop\n").hexdigest()}
 
 
 # --- the guards the separate review of Story 164.13 found held by no test (closed by steward Story 165.1) ------------
@@ -669,7 +519,7 @@ def test_the_fingerprint_reads_a_link_to_a_file(tmp_path: Path) -> None:
     (skill / "alias.md").symlink_to("SKILL.md")
 
     digest = hashlib.sha256(b"# linked\n").hexdigest()
-    assert upgrade._fingerprint_skill_dir(skill) == {"SKILL.md": digest, "alias.md": digest}
+    assert upgrade._fingerprint_tree(skill, skill) == {"SKILL.md": digest, "alias.md": digest}
 
 
 def test_the_fingerprint_reads_a_loop_of_two_links_as_no_file(tmp_path: Path) -> None:
@@ -678,7 +528,7 @@ def test_the_fingerprint_reads_a_loop_of_two_links_as_no_file(tmp_path: Path) ->
     (folder / "a").symlink_to("b")
     (folder / "b").symlink_to("a")
 
-    assert upgrade._fingerprint_skill_dir(folder) == {"f": hashlib.sha256(b"kept\n").hexdigest()}
+    assert upgrade._fingerprint_tree(folder, folder) == {"f": hashlib.sha256(b"kept\n").hexdigest()}
 
 
 @pytest.mark.skipif(os.geteuid() == 0, reason="root reads a folder of mode 0, so the fixture cannot be unreadable")
@@ -687,7 +537,7 @@ def test_the_fingerprint_reads_a_folder_it_cannot_read_as_no_file(tmp_path: Path
     _write(folder, {"ok.txt": "read\n", "locked/hidden.txt": "unread\n"})
     (folder / "locked").chmod(0)
     try:
-        found = upgrade._fingerprint_skill_dir(folder)
+        found = upgrade._fingerprint_tree(folder, folder)
     finally:
         (folder / "locked").chmod(0o755)
 

@@ -15,21 +15,18 @@
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
-<!-- bmad-estate-digest: installed=b27a98f0cf8d -->
-<!-- bmad-estate-digest: skills=15f8efe94685 -->
-<!-- bmad-estate-digest: phases=bd8b28c3076f -->
-<!-- bmad-estate-digest: suite=ed7f3100aca4 -->
-<!-- bmad-estate-digest: pins=7b1d50f4c3e3 -->
+<!-- bmad-estate-digest: installed=2637bc5a0bb2 -->
+<!-- bmad-estate-digest: skills=aa44e3f4497f -->
+<!-- bmad-estate-digest: phases=1d21fa04d974 -->
+<!-- bmad-estate-digest: suite=f0e1e5ec1e08 -->
+<!-- bmad-estate-digest: pins=93c97b4b8e3a -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
 
 ## 1. Installed modules and locked sources
 
 Source: `skills-lock.json` (each locked skill's source, ref and content hash),
-`.agents/skills/*/bmod.toml` (each module's record: `[bmod]` `code`, `version` and `skills`) and
-`_bmad/_config/skf-manifest.yaml` (Skill Forge's own record of its install).
-
-- **Skill Forge (skf):** `12.0.0`, installed 2026-12-12T13:50:15.768Z; its 16 skills are laid from its conda package, which `pixi.lock` pins, and `skills-lock.json` holds none of them.
+`.agents/skills/*/bmod.toml` (each module's record: `[bmod]` `code`, `version` and `skills`).
 
 A record with no `skills` key is a module whose one skill is the folder that holds the record, and a
 record folder that is not one of its module's skills is the module's record, never a skill (as
@@ -41,6 +38,7 @@ bmad-method 7.3.0 reads a record).
 | `creative` | 7.3.0 | `bmad-creative-agent-director` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/creative | 1 (the record's own folder) |
 | `founder` | 7.3.0 | `bmad-founder-agent-advisor` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/founder | 1 (the record's own folder) |
 | `method` | 7.3.0 | `bmod-method` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/method | 10 |
+| `skf` | 14.2.0 | `bmod-skf` | `v14.2.0` | github:armelhbobdad/bmad-module-skill-forge/skills | 16 |
 | `tea` | 4.10.3 | `bmod-tea` | `v4.10.3` | github:bmad-code-org/bmad-method-test-architecture-enterprise/skills | 9 |
 | `toolsmith` | 7.3.0 | `bmod-toolsmith` | `v7.3.0` | github:bmad-code-org/BMAD-METHOD/skills/toolsmith | 2 |
 
@@ -56,11 +54,11 @@ In the lock, not in the tree: none.
 
 Source: every git-listed, not-ignored `.agents/skills/*/SKILL.md` (frontmatter `description`), the one
 real tree; each skill's own `bmod.toml` names its module; `skills-lock.json` gives a
-locked skill its ref and content hash; `_bmad/_config/skf-manifest.yaml` names Skill Forge's.
+locked skill its ref and content hash.
 113 skills, each listed once.
 
-A skill `skills-lock.json` does not hold has no ref: Skill Forge's are laid from its conda
-package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
+A skill `skills-lock.json` does not hold has no ref: the estate's own are
+tracked in no lock.
 
 ### Module `core-tools` 7.3.0 (11)
 
@@ -104,6 +102,27 @@ package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
 | `bmad-project-context` | the `skills` list | `v7.3.0` | `7e67e6a64ade` | Set up, adopt, refresh, record pitfalls in, or audit a repository's AGENTS.md so AI agents follow verified commands, policies, conventions, and repo-native standards. Use when the user says "set up AGENTS.md", "audit AGE |
 | `bmad-retrospective` | the `skills` list | `v7.3.0` | `0efe9c614f7f` | Improves the coding agent environment from completed work across a session, story, branch, PR, epic, or project. Use when the user says 'run a retrospective', 'retro this session', 'retro this branch', 'retro the epic', |
 | `bmad-walkthrough` | the `skills` list | `v7.3.0` | `3f24c2116c4f` | Guide a human review of a commit, PR, file, or directory. Use when invoked by name |
+
+### Module `skf` 14.2.0 (16)
+
+| Skill | From | Ref | Hash | Description |
+|---|---|---|---|---|
+| `skf-analyze-source` | the `skills` list | `v14.2.0` | `6c92230cc97b` | Discover what to skill in a large repo and produce recommended skill briefs. Use when the user requests to "analyze source for skills" or "discover skill opportunities." |
+| `skf-audit-skill` | the `skills` list | `v14.2.0` | `bc69bd9134be` | Drift detection between skill and current source code. Use when the user requests to "audit a skill" or "audit skill" for drift. |
+| `skf-brief-skill` | the `skills` list | `v14.2.0` | `e65c0ee5bcfa` | Design a skill scope through guided discovery. Use when the user requests to "create a skill brief" or "brief a skill". |
+| `skf-campaign` | the `skills` list | `v14.2.0` | `27b1397b9e69` | Campaign orchestration for multi-library skill production with dependency tracking, file-based state, and resume. Use when the user asks to "run a campaign" or "orchestrate skills." |
+| `skf-create-skill` | the `skills` list | `v14.2.0` | `aa8c46d678a8` | Compile a skill from a brief. Supports --batch for multiple briefs. Use when the user requests to "create a skill" or "compile a skill." |
+| `skf-create-stack-skill` | the `skills` list | `v14.2.0` | `734b5ece93d9` | Consolidated project stack skill with integration patterns, in code-mode (analyzes manifests) or compose-mode (synthesizes from existing skills + architecture doc). Use when the user requests to "create a stack skill", " |
+| `skf-drop-skill` | the `skills` list | `v14.2.0` | `5ee3ea7ba92f` | Deprecates or purges a skill version or a whole skill, then rebuilds the platform context files. Use when the user requests to "drop a skill" or "remove a skill". |
+| `skf-export-skill` | the `skills` list | `v14.2.0` | `9a18d3ba9ada` | Exports an SKF skill, validating its package, writing its context snippet and updating the managed section in CLAUDE.md, AGENTS.md or .cursorrules. Use when the user requests to "export a skill" or "package a skill." |
+| `skf-forger` | the `skills` list | `v14.2.0` | `1b46131931c6` | Skill compilation specialist, the forge master. Use when the user asks to "talk to Ferris" or requests the "Skill Forge agent." |
+| `skf-init-forge` | the `skills` list | `v14.2.0` | `e1e5cdcdafa2` | Initialize forge environment, detect tools, and set capability tier (Quick/Forge/Forge+/Deep). Use when the user requests to "set up the forge" or "initialize the forge". |
+| `skf-quick-skill` | the `skills` list | `v14.2.0` | `7132bbd967d2` | Fast skill from a package name or GitHub URL, no brief needed. Use when the user requests a "quick skill" or "skill from URL" or "skill from package." |
+| `skf-refine-architecture` | the `skills` list | `v14.2.0` | `148f82f48ba9` | Refines an architecture document against generated skills and a Verify Stack report. Use when the user requests to "refine the architecture against generated skills" or "refine an architecture doc with a VS report." |
+| `skf-rename-skill` | the `skills` list | `v14.2.0` | `feb7eb352c63` | Rename a skill across all its versions, as a transactional copy-verify-delete with platform context rebuild. Use when the user requests to "rename a skill." |
+| `skf-test-skill` | the `skills` list | `v14.2.0` | `c1f5f63a6e95` | Cognitive completeness verification, the quality gate before export. Use when the user requests to "test a skill" or "verify skill completeness." |
+| `skf-update-skill` | the `skills` list | `v14.2.0` | `4ebd4f9f2186` | Smart regeneration preserving [MANUAL] sections after source changes. Use when the user requests to "update a skill" or "regenerate a skill." |
+| `skf-verify-stack` | the `skills` list | `v14.2.0` | `75a3a927f7b0` | Pre-code stack feasibility verification against architecture and PRD documents. Use when the user requests to "verify a tech stack" or "verify stack." |
 
 ### Module `tea` 4.10.3 (9)
 
@@ -158,27 +177,6 @@ package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
 | `release-please` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `d4a961d91459` | Set up and configure Google's release-please for automated versioning, changelog generation, and publishing via GitHub Actions. Covers pipeline creation, Conventional Commits formatting, pre-release workflows, monorepo c |
 | `slides-generator` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `6d01d2dc5cfa` | Generate interactive presentation slides using React + Tailwind, and export to standalone single-file HTML. Triggers on keywords like "slides", "presentation", "PPT", "demo", "benchmark", or when user requests export. Us |
 
-### Skill Forge's, outside the lock (16)
-
-| Skill | Description |
-|---|---|
-| `skf-analyze-source` | Discover what to skill in a large repo and produce recommended skill briefs. Use when the user requests to "analyze source for skills" or "discover skill opportunities." |
-| `skf-audit-skill` | Drift detection between skill and current source code. Use when the user requests to "audit a skill" or "audit skill" for drift. |
-| `skf-brief-skill` | Design a skill scope through guided discovery. Use when the user requests to "create a skill brief" or "brief a skill". |
-| `skf-campaign` | Campaign orchestration — multi-library skill production with dependency tracking, file-based state, and resume. Use when the user asks to "run a campaign" or "orchestrate skills." |
-| `skf-create-skill` | Compile a skill from a brief. Supports --batch for multiple briefs. Use when the user requests to "create a skill" or "compile a skill." |
-| `skf-create-stack-skill` | Consolidated project stack skill with integration patterns — code-mode (analyzes manifests) or compose-mode (synthesizes from existing skills + architecture doc). Use when the user requests to "create a stack skill", "fo |
-| `skf-drop-skill` | Deprecates or purges a skill version or a whole skill, then rebuilds the platform context files. Use when the user requests to "drop a skill" or "remove a skill". |
-| `skf-export-skill` | Exports an SKF skill, validating its package, writing its context snippet and updating the managed section in CLAUDE.md, AGENTS.md or .cursorrules. Use when the user requests to "export a skill" or "package a skill." |
-| `skf-forger` | Skill compilation specialist — the forge master. Use when the user asks to "talk to Ferris" or requests the "Skill Forge agent." |
-| `skf-quick-skill` | Fast skill from a package name or GitHub URL — no brief needed. Use when the user requests a "quick skill" or "skill from URL" or "skill from package." |
-| `skf-refine-architecture` | Refines an architecture document against generated skills and a Verify Stack report. Use when the user requests to "refine the architecture against generated skills" or "refine an architecture doc with a VS report." |
-| `skf-rename-skill` | Rename a skill across all its versions — transactional copy-verify-delete with platform context rebuild. Use when the user requests to "rename a skill." |
-| `skf-setup` | Initialize forge environment, detect tools, and set capability tier (Quick/Forge/Forge+/Deep). Use when the user requests to "set up the forge" or "initialize the forge". |
-| `skf-test-skill` | Cognitive completeness verification — quality gate before export. Use when the user requests to "test a skill" or "verify skill completeness." |
-| `skf-update-skill` | Smart regeneration preserving [MANUAL] sections after source changes. Use when the user requests to "update a skill" or "regenerate a skill." |
-| `skf-verify-stack` | Pre-code stack feasibility verification against architecture and PRD documents. Use when the user requests to "verify a tech stack" or "verify stack." |
-
 ### The estate's own, tracked in no lock (46)
 
 | Skill | Description |
@@ -230,8 +228,6 @@ package, which `pixi.lock` pins, and the estate's own are tracked in no lock.
 | `test-driven-development` | Write failing tests before writing the code that makes them pass. RED-GREEN-REFACTOR cycle. Tests are proof, not afterthoughts. |
 | `using-agent-skills` | Meta-skill for discovering and applying the right engineering skill for any task. Decision tree by development phase. |
 
-Directories under `.agents/skills/` with no `SKILL.md` (not skills): `knowledge`, `shared`.
-
 ## 3. BMAD phases and sequence
 
 Source: each module skill's own `.agents/skills/<skill>/bmod.toml`
@@ -262,6 +258,22 @@ Source: each module skill's own `.agents/skills/<skill>/bmod.toml`
 | `bmad-project-context` | `method` | anytime | — |
 | `bmad-retrospective` | `method` | validate | `bmad-agent-po` |
 | `bmad-walkthrough` | `method` | validate | — |
+| `skf-analyze-source` | `skf` | analyze | `skf-brief-skill` |
+| `skf-audit-skill` | `skf` | validate | — |
+| `skf-brief-skill` | `skf` | analyze | `skf-create-skill` |
+| `skf-campaign` | `skf` | anytime | — |
+| `skf-create-skill` | `skf` | implement | `skf-test-skill`, `skf-create-stack-skill` |
+| `skf-create-stack-skill` | `skf` | implement | `skf-test-skill` |
+| `skf-drop-skill` | `skf` | anytime | — |
+| `skf-export-skill` | `skf` | anytime | `skf-update-skill`, `skf-audit-skill`, `skf-rename-skill`, `skf-drop-skill` |
+| `skf-forger` | `skf` | anytime | — |
+| `skf-init-forge` | `skf` | anytime | `skf-analyze-source`, `skf-brief-skill`, `skf-quick-skill`, `skf-verify-stack`, `skf-campaign` |
+| `skf-quick-skill` | `skf` | implement | `skf-test-skill` |
+| `skf-refine-architecture` | `skf` | plan | — |
+| `skf-rename-skill` | `skf` | anytime | — |
+| `skf-test-skill` | `skf` | validate | `skf-export-skill` |
+| `skf-update-skill` | `skf` | implement | — |
+| `skf-verify-stack` | `skf` | plan | `skf-refine-architecture` |
 | `bmad-tea` | `tea` | — | — |
 | `bmad-tea-automate` | `tea` | — | — |
 | `bmad-tea-evaluate` | `tea` | — | — |
@@ -300,7 +312,7 @@ The register version, the `pixi.toml` floor, the local recipe and the ref `skill
 | `bmad-method` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 7.3.0 | `recipes/bmad-method/recipe.yaml` → 7.3.0 | `skills-lock.json` → 7.3.0 |
 | `bmad-loop` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.13.2 | `skills-lock.json` → 0.13.2 |
 | `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 1.24.0 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 4.10.3 | `skills-lock.json` → 4.10.3 | — |
-| `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `pixi.toml` → 12.0.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | — |
+| `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 2.1.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 13.0.1 | `skills-lock.json` → 14.2.0 | — |
 | `bmad-eval-quality` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 0.2.0.dev0 @3172162f | `pixi.toml` → 10.3.0 | `recipes/bmad-eval-quality/recipe.yaml` → 10.3.0 | — |
 | `bmad-manticore` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 3.1.0.dev0 @c9bcf759 | `recipes/bmad-manticore/recipe.yaml` → 4.0.0 | — | — |
 
@@ -341,8 +353,6 @@ Source: `pixi.toml` — every dependency table that names a `bmad-*` / `mybmad-*
 | `bmad-loop` | `feature.pyforge-marshal.dependencies` | `>=0.13.2` |
 | `bmad-method` | `feature.local-recipes.dependencies` | `>=7.3.0,<8` |
 | `bmad-method` | `feature.python.dependencies` | `>=7.3.0,<8` |
-| `bmad-module-skill-forge` | `feature.local-recipes.target.linux-64.dependencies` | `>=12.0.0,<13` |
-| `bmad-module-skill-forge` | `feature.pyforge-guild.target.linux-64.dependencies` | `>=12.0.0,<13` |
 
 ## 6. Marshal ↔ bmad-loop harness
 

@@ -64,7 +64,8 @@ Operations:
                     a reset or a rerun keeps no stale reason. --pin writes
                     the pin step-03 corrects (empty: null, the latest
                     release); a Tier A pin must be an X.Y.Z version, as
-                    campaign-parse-manifest.py checks it (exit 2 otherwise).
+                    campaign-parse-manifest.py checks it (exit 2 otherwise),
+                    and loses the resolved_ref of the pin it replaces.
                     With --brief-file it also writes that pin to the
                     skill's target in campaign-brief.yaml (its leading
                     comment block kept), after the state write, so the
@@ -82,7 +83,13 @@ Operations:
                     --unattended) is kept; refuses a plan the stages
                     cannot follow (exit 4).
   apply-pins        Write the resolved pins from campaign-validate-pins.py's
-                    output (step-03); refuses output with an invalid pin
+                    output (step-03): a Tier B pin becomes the tag it
+                    resolved to; a Tier A pin stays an X.Y.Z version (an
+                    empty one takes the resolved release's version, when its
+                    tag names one) and its tag goes to resolved_ref. Its
+                    output's `unversioned` lists each Tier A skill whose pin
+                    stays empty, with the release tag it did not use, for
+                    the step to log. Refuses output with an invalid pin
                     (exit 5).
   apply-provenance  Write each commit SHA from campaign-provenance.py's
                     output (step-04); refuses output with an inaccessible
@@ -110,7 +117,10 @@ Operations:
                     those two fields is exit 2, with nothing written.
   set-campaign      Write campaign-level fields: the architecture document
                     path, unattended (--unattended, from campaign resume
-                    --unattended), and the capstone, verification or refinement
+                    --unattended), fail_on_skill_failure
+                    (--fail-on-skill-failure, from a campaign resume or a
+                    campaign that resumes given that flag), and the capstone,
+                    verification or refinement
                     summary read from the sub-skill's result envelope line
                     (a file or `-`; the line's SKF_*_RESULT_JSON: prefix is
                     optional). A success envelope is recorded; an error
@@ -154,6 +164,19 @@ Operations:
                     the completed and failed counts of the state (0 when it
                     cannot be read) and the decision log beside it (null
                     before the campaign workspace exists).
+  finish-payload    Print the payload of the line a finished campaign ends
+                    with, for skf-emit-result-envelope.py emit (read-only),
+                    so a resume that finds nothing left gives that line
+                    again: the --context-file step-11 wrote, when the state
+                    is at stage 10 (step-11 writes it before it records
+                    stage 10, so a payload an archived campaign left is
+                    never read) and the file holds a JSON object. Otherwise
+                    it builds one from the state: status success with the
+                    completed and failed counts and the decision log
+                    beside the state, or, when the state records
+                    fail_on_skill_failure and a skill failed, the
+                    completed-with-failures finish (status
+                    completed-with-failures, halt_reason skills-failed).
   resume            Compute the resume point (read-only): the stage and step
                     file to chain to, from the state and --from.
 
@@ -172,7 +195,7 @@ CLI:
   uv run campaign-state.py init --state-file <p> --targets-file <p|-> --name <name> \\
       [--hard <value>] --soft-target <N> --soft-fallback <N> [--brief-file <p>] \\
       [--directive-path <p>] [--architecture-doc-path <p>] \\
-      [--brief-out <p> [--brief-template <p>] [--notes <text>]]
+      [--brief-out <p> [--brief-template <p>] [--notes <text>]] [--fail-on-skill-failure]
   uv run campaign-state.py set-stage --state-file <p> --stage <N>
   uv run campaign-state.py set-skill --state-file <p> --skill <name> [--skill <name> ...] \\
       [--status <status> [--halt-reason <text>]] [--quality-score <N>] [--skill-path <p>] \\
@@ -186,13 +209,14 @@ CLI:
   uv run campaign-state.py append-workarounds --state-file <p> --skill <name> \\
       (--entry <text> [--entry <text> ...] | --doc-rot-file <p>) [--stage <N>]
   uv run campaign-state.py set-campaign --state-file <p> [--architecture-doc-path <p>] [--unattended] \\
-      [--capstone <p|-> | --no-capstone] [--verification <p|-> | --no-verification] \\
+      [--fail-on-skill-failure] [--capstone <p|-> | --no-capstone] [--verification <p|-> | --no-verification] \\
       [--refinement <p|-> | --no-refinement] \\
       [--no-result capstone|verification|refinement ...] [--stage <N>]
   uv run campaign-state.py recover --state-file <p>
   uv run campaign-state.py archive --state-file <p> --brief-file <p>
   uv run campaign-state.py log --log-file <p> --type <decision|auto|event> --text <entry> [--once]
   uv run campaign-state.py halt-payload --state-file <p> --phase <slug> --halt-reason <class> < <message>
+  uv run campaign-state.py finish-payload --state-file <p> [--context-file <p>]
   uv run campaign-state.py resume --state-file <p> [--from <skill>] [--next]
 
 The backup is always <state-file>.bak.
@@ -216,6 +240,9 @@ Output (one JSON object on stdout):
   halt-payload:
             {"phase", "reason", "halt_reason", "skills_completed",
              "skills_failed", "decision_log"}
+  finish-payload:
+            the --context-file's object, else {"status", ["halt_reason"],
+             "skills_completed", "skills_failed", "decision_log"}
   resume:   {"complete", "stage", "step_file", "reason", "skill",
              "needs_choice", "from_status", "active_other"}
 Errors: {"error", "code", "errors": [...]} on stderr.
@@ -257,12 +284,15 @@ from typing import Any, Callable
 
 import yaml
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 HERE = Path(__file__).resolve().parent
 VALIDATE_SCRIPT = HERE / "campaign-validate-state.py"
 DEPS_SCRIPT = HERE / "campaign-deps.py"
 GATE_SCRIPT = HERE / "campaign-quality-gate.py"
 MANIFEST_SCRIPT = HERE / "campaign-parse-manifest.py"
-BRIEF_TEMPLATE = HERE.parent / "templates" / "campaign-brief-template.yaml"
+BRIEF_TEMPLATE = HERE.parent / "assets" / "campaign-brief-template.yaml"
 STATUSES = ("pending", "active", "completed", "failed", "skipped")
 SETTLED = ("completed", "failed", "skipped")
 # The statuses a skill's halt_reason explains; any other status removes it.
@@ -599,6 +629,8 @@ def op_init(args: argparse.Namespace) -> dict:
         campaign["directive_path"] = args.directive_path
     if args.architecture_doc_path:
         campaign["architecture_doc_path"] = args.architecture_doc_path
+    if args.fail_on_skill_failure:
+        campaign["fail_on_skill_failure"] = True
     campaign["quality_gate"] = {key: gate[key] for key in ("hard", "soft_target", "soft_fallback")}
     # Only the values the seeding brief set go into the new brief: one copied from customize.toml would win
     # over a later override when this brief seeds a campaign again.
@@ -643,7 +675,8 @@ def op_init(args: argparse.Namespace) -> dict:
             "notes": notes if isinstance(notes, str) else "",
         })
     write_atomic(path, dump_state(state))
-    changed = [f"skills={len(skills)}", "campaign.quality_gate"]
+    changed = [f"skills={len(skills)}", "campaign.quality_gate"] + (
+        ["campaign.fail_on_skill_failure=true"] if args.fail_on_skill_failure else [])
     brief_file = Path(args.brief_out) if brief_data is not None else None
     if brief_file is not None:
         write_atomic(brief_file, brief_data)
@@ -754,6 +787,8 @@ def op_set_skill(args: argparse.Namespace) -> dict:
                 _checked_pin(skill, pin)
                 skill["pin"] = pin
                 changed.append(f"{name}.pin={pin if pin is not None else 'null'}")
+                if skill.pop("resolved_ref", None) is not None:
+                    changed.append(f"{name}.resolved_ref=removed")
             for field in ("quality_score", "skill_path", "brief_path"):
                 value = getattr(args, field)
                 if value is not None:
@@ -815,16 +850,50 @@ def op_apply_pins(args: argparse.Namespace) -> dict:
     if invalid:
         raise StateError(EXIT_PIN, "invalid-pin", f"Invalid pin(s): {', '.join(map(str, invalid))}: nothing was written.")
 
-    def change(state: dict, stamp: str, changed: list[str]) -> None:
+    def change(state: dict, stamp: str, changed: list[str]) -> dict:
         skills = _known(state, [r.get("name") for r in results])
+        unversioned = []
         for result in results:
             ref = result.get("resolved_ref")
             skill = skills[result["name"]]
-            if ref and ref != skill.get("pin"):
+            if skill["tier"] == "A":
+                if _apply_tier_a_pin(skill, result, changed):
+                    unversioned.append({"name": result["name"], "tag": ref})
+            elif ref and ref != skill.get("pin"):
                 skill["pin"] = ref
                 changed.append(f"{result['name']}.pin={ref}")
+        return {"unversioned": unversioned}
 
     return mutate(args.state_file, "apply-pins", change, args.stage)
+
+
+def _apply_tier_a_pin(skill: dict, result: dict, changed: list[str]) -> bool:
+    """Keep a Tier A pin an X.Y.Z version, the target_version brief-skill takes, and record its tag apart.
+
+    The pin stays the operator's; an empty one becomes the version of the
+    release the pin stage resolved (campaign-validate-pins.py reads it from
+    `v2.0.3`, `2.0.3` and a tag named after the repository, `ai@4.0.0`), or
+    stays empty when it reads none (`V2.0.3`, or `ai@4.0.0` for a skill not
+    named `ai`, which create-skill would not resolve to that tag), so
+    brief-skill detects the version on the default branch: True then, so the
+    step logs the release tag that was not used. The tag the pin resolved to
+    (`v2.0.3`, `mitt@3.0.1`) goes to `resolved_ref`, the ref
+    campaign-provenance.py reads; a skill with no pin keeps none, so
+    provenance reads the default branch brief-skill reads.
+    """
+    name, pin = skill["name"], skill.get("pin")
+    version = result.get("version")
+    if pin is None and isinstance(version, str) and _module(MANIFEST_SCRIPT).VERSION_RE.match(version):
+        pin = skill["pin"] = version
+        changed.append(f"{name}.pin={pin}")
+    ref = result.get("resolved_ref") if pin is not None else None
+    if ref and ref != skill.get("resolved_ref"):
+        skill["resolved_ref"] = ref
+        changed.append(f"{name}.resolved_ref={ref}")
+    elif not ref and "resolved_ref" in skill:
+        del skill["resolved_ref"]
+        changed.append(f"{name}.resolved_ref=removed")
+    return pin is None and result.get("ref_type") == "tag" and bool(result.get("resolved_ref"))
 
 
 def op_apply_provenance(args: argparse.Namespace) -> dict:
@@ -1027,6 +1096,9 @@ def op_set_campaign(args: argparse.Namespace) -> dict:
         if args.unattended:
             campaign["unattended"] = True
             changed.append("campaign.unattended=true")
+        if args.fail_on_skill_failure:
+            campaign["fail_on_skill_failure"] = True
+            changed.append("campaign.fail_on_skill_failure=true")
         for field, build in SUMMARIES:
             # Each branch decides the stage outcome; a failed one takes its row's halt_reason and exit_code.
             if field in envelopes and not _readable(envelopes[field]):
@@ -1200,6 +1272,31 @@ def op_halt_payload(args: argparse.Namespace) -> dict:
     }
 
 
+def op_finish_payload(args: argparse.Namespace) -> dict:
+    path = Path(args.state_file)
+    state, _raw = read_state(path)
+    campaign = state["campaign"]
+    context = Path(args.context_file) if args.context_file else None
+    if context is not None and campaign.get("current_stage") == FINAL_STAGE and context.is_file():
+        try:
+            stored = json.loads(context.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            stored = None
+        if isinstance(stored, dict):
+            return stored
+    skills = state.get("skills", [])
+    failed = sum(1 for s in skills if s.get("status") == "failed")
+    # --fail-on-skill-failure: the finish step-11 would have written, never a success line over failed skills.
+    flagged = campaign.get("fail_on_skill_failure") is True and failed > 0
+    return {
+        "status": "completed-with-failures" if flagged else "success",
+        **({"halt_reason": "skills-failed"} if flagged else {}),
+        "skills_completed": sum(1 for s in skills if s.get("status") == "completed"),
+        "skills_failed": failed,
+        "decision_log": (path.parent / DECISION_LOG).as_posix(),
+    }
+
+
 def resume_point(state: dict, from_skill: str | None = None, take_next: bool = False) -> dict:
     """Where a resumed campaign continues (see the module docstring)."""
     campaign = state["campaign"]
@@ -1301,8 +1398,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--directive-path", help="campaign directive file")
     p.add_argument("--architecture-doc-path", help="architecture document for verify and refine")
     p.add_argument("--brief-out", help="also write campaign-brief.yaml here, from the same targets")
-    p.add_argument("--brief-template", help="the brief template (default: templates/campaign-brief-template.yaml)")
+    p.add_argument("--brief-template", help="the brief template (default: assets/campaign-brief-template.yaml)")
     p.add_argument("--notes", help="the brief's notes (default: the --brief-file's notes, else empty)")
+    p.add_argument("--fail-on-skill-failure", action="store_true",
+                   help="the campaign's --fail-on-skill-failure: campaign.fail_on_skill_failure true, so the "
+                        "finished campaign's envelope reports completed-with-failures (exit code 14) when a skill "
+                        "failed")
 
     command("set-stage", "write campaign.current_stage", stage="required")
 
@@ -1351,6 +1452,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--architecture-doc-path")
     p.add_argument("--unattended", action="store_true",
                    help="campaign resume --unattended: campaign.unattended true for the rest of the campaign")
+    p.add_argument("--fail-on-skill-failure", action="store_true",
+                   help="--fail-on-skill-failure on a resumed campaign: campaign.fail_on_skill_failure true")
     for field, _build in SUMMARIES:
         group = p.add_mutually_exclusive_group()
         group.add_argument(f"--{field}", help=f"the {field} sub-skill's result envelope line, a file or -")
@@ -1376,6 +1479,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--phase", required=True, help="the kebab slug of the step that halts")
     p.add_argument("--halt-reason", required=True, help="the Exit Codes meaning, such as circular-deps")
 
+    p = command("finish-payload", "print the payload of the line a finished campaign ends with (read-only)",
+                stage=None)
+    p.add_argument("--context-file", help="the _result-context.json step-11 wrote (read at stage 10 only)")
+
     p = command("resume", "compute the resume point (read-only)", stage=None)
     p.add_argument("--from", dest="from_skill", help="resume at this skill")
     p.add_argument("--next", action="store_true", help="with --from at a finished skill: take the next open one")
@@ -1396,6 +1503,7 @@ OPERATIONS = {
     "archive": op_archive,
     "log": op_log,
     "halt-payload": op_halt_payload,
+    "finish-payload": op_finish_payload,
     "resume": op_resume,
 }
 

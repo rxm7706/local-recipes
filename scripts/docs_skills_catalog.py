@@ -5,7 +5,7 @@ CAP-84; the real skill tree since Story 83.14).
 Three real on-disk layouts, all read directly (never imported, never
 assumed -- a skill directory is data, not code):
 
-* a plain skill (`bmad-*`, most curated skills, `skf-setup`): frontmatter
+* a plain skill (`bmad-*`, most curated skills, `skf-forger`): frontmatter
   lives in the directory's own top-level ``SKILL.md``.
 * an SKF-exported skill (`pyforge-*`, `cf-atlas-legacy`): no top-level
   ``SKILL.md`` at all -- an ``active`` symlink names a versioned
@@ -13,7 +13,7 @@ assumed -- a skill directory is data, not code):
   ``active/<dir-name>/SKILL.md`` (verified live 2026-09-24 against
   ``pyforge-doctor`` and ``cf-atlas-legacy``). ``skill-brief.yaml`` at the
   top level is the fallback when that nested file is somehow absent.
-* not a skill at all (`shared/`, `knowledge/`): neither shape resolves --
+* not a skill at all (a folder with neither): neither shape resolves --
   skipped, not a finding.
 
 Only the directories git keeps are read (Story 79.1, spec-pyforge-doctor

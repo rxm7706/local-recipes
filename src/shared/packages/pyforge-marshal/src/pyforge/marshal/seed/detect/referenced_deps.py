@@ -19,8 +19,7 @@ check.
   read ``_bmad/_config/manifest.yaml`` ``installation.version``; a v7 tree
   holds no such file (DW-marshal-139-17-5), so there the first two read the
   method module's record ``.agents/skills/bmod-method/bmod.toml``
-  ``[bmod].version`` and Skill Forge reads its installer's
-  ``_bmad/_config/skf-manifest.yaml`` ``version``;
+  ``[bmod].version`` and Skill Forge reads its own, ``bmod-skf/bmod.toml``;
 * ``copier`` / ``pixi`` / ``tmux`` / ``bmad-loop`` -- ``shutil.which`` +
   one ``--version``/``-V`` subprocess;
 * every other referenced id -- treat ``id`` as the conda package name and
@@ -108,27 +107,18 @@ def _read_bmad_core_version(repo_root: Path) -> str | None:
 
 
 def _read_v7_module_version(repo_root: Path, entry_id: str) -> str | None:
-    """The installed version a v7 tree records (DW-marshal-139-17-5): Skill Forge's installer manifest for
-    ``bmad-skill-forge``, the method module's ``bmod.toml`` for the other two ids."""
+    """The installed version a v7 tree records (DW-marshal-139-17-5): ``bmod.toml`` of Skill Forge's record folder
+    for ``bmad-skill-forge`` (a module of the lock since steward Story 173.1), of the method module's for the other
+    two ids."""
     import tomllib
 
-    if entry_id == "bmad-skill-forge":
-        try:
-            payload = yaml.safe_load(
-                (repo_root / "_bmad" / "_config" / "skf-manifest.yaml").read_text(encoding="utf-8")
-            )
-        except OSError, yaml.YAMLError, UnicodeDecodeError:
-            return None
-        version = payload.get("version") if isinstance(payload, dict) else None
-    else:
-        try:
-            record = tomllib.loads(
-                (repo_root / ".agents" / "skills" / "bmod-method" / "bmod.toml").read_text(encoding="utf-8")
-            )
-        except OSError, tomllib.TOMLDecodeError, UnicodeDecodeError:
-            return None
-        module = record.get("bmod")
-        version = module.get("version") if isinstance(module, dict) else None
+    folder = "bmod-skf" if entry_id == "bmad-skill-forge" else "bmod-method"
+    try:
+        record = tomllib.loads((repo_root / ".agents" / "skills" / folder / "bmod.toml").read_text(encoding="utf-8"))
+    except OSError, tomllib.TOMLDecodeError, UnicodeDecodeError:
+        return None
+    module = record.get("bmod")
+    version = module.get("version") if isinstance(module, dict) else None
     text = str(version).strip() if version is not None else ""
     return text or None
 

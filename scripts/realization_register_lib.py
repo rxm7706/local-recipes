@@ -24,7 +24,6 @@ _ALLOWED_REALIZE_FIRST = frozenset(
         "python",
         "pre-commit",
         "caveman-install",
-        "bmad-module-skill-forge",
         "bmad-loop",
         "helm",
         "gh",

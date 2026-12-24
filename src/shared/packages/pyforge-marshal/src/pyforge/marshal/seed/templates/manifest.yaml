@@ -140,9 +140,10 @@ artifacts:
     path: "n/a"
     applies_to: both
     rationale: >-
-      Skill Forge (_bmad/skf/**, 59 dirs + 16 skf-* skills), installed via
-      `bmad-method install` like bmm/core; also in the never-write set --
-      the largest single omission the 2026-07-31 re-audit found.
+      Skill Forge, a module of the skills lock (its record folder bmod-skf and
+      16 skf-* skills, its scripts under _bmad/skf/scripts/); also in the
+      never-write set -- the largest single omission the 2026-07-31 re-audit
+      found.
     pin: ">=6.11.0"
   - id: bmad-method-wds-expansion
     class: referenced

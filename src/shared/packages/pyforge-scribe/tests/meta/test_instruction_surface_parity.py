@@ -656,14 +656,14 @@ def test_typed_count_guard_reports_a_planted_count_inside_the_block(line: str) -
 #
 # The SKF managed block lives in AGENTS.md only (scribe Story 23.1): CLAUDE.md carries none,
 # skf exports to `other` only, and AGENTS.md says which runners carry governance-currency.
-# skf 3.0 still lists `claude-code` in its platform codes, so a hand reinstall would put the
-# block back into CLAUDE.md; steward's upgrade restores _bmad/skf/config.yaml, and this test
-# reds the regression either way. That AGENTS.md carries the block is mason's assert
+# Skill Forge's own default is `claude-code`, which would put the block back into CLAUDE.md; the
+# pin is `[modules.skf]` `ides` of _bmad/custom/config.toml (steward Story 173.1), and this test
+# reds a change of it. That AGENTS.md carries the block is mason's assert
 # (tests/meta/test_persona_consults_cfe.py), not repeated here.
 
 
 def _skf_config() -> Path:
-    return _repo_root() / "_bmad" / "skf" / "config.yaml"
+    return _repo_root() / "_bmad" / "custom" / "config.toml"
 
 
 def _governance_currency_bullet(agents_text: str) -> str:
@@ -688,7 +688,8 @@ def _skf_end_state_breaks(claude_md: str, skf_ides: object, agents_md: str) -> l
         breaks.append("CLAUDE.md carries an SKF managed block (<!-- SKF:BEGIN); it lives in AGENTS.md only")
     if skf_ides != ["other"]:
         breaks.append(
-            f"_bmad/skf/config.yaml ides is {skf_ides!r}, not ['other']; claude-code puts the block in CLAUDE.md"
+            f"_bmad/custom/config.toml [modules.skf] ides is {skf_ides!r}, not ['other']; claude-code puts the block "
+            "in CLAUDE.md"
         )
     bullet = _governance_currency_bullet(agents_md)
     for runner in ("`detectors-ci`", "`pr-preflight`"):
@@ -697,31 +698,9 @@ def _skf_end_state_breaks(claude_md: str, skf_ides: object, agents_md: str) -> l
     return breaks
 
 
-def _top_level_list(text: str, key: str) -> list[str] | None:
-    """The block or flow list under a top-level ``key:`` of a flat YAML file, read with the stdlib (Story 23.2
-    review follow-up: PyYAML is not a declared scribe dependency). ``None`` when the key is absent."""
-    lines = text.splitlines()
-    for i, line in enumerate(lines):
-        if not line.startswith(f"{key}:"):
-            continue
-        rest = line[len(key) + 1 :].split("#", 1)[0].strip()
-        if rest.startswith("[") and rest.endswith("]"):
-            return [item.strip().strip("'\"") for item in rest[1:-1].split(",") if item.strip()]
-        items: list[str] = []
-        for follow in lines[i + 1 :]:
-            stripped = follow.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            if not follow.startswith((" ", "\t")):
-                break
-            if stripped.startswith("- "):
-                items.append(stripped[2:].split("#", 1)[0].strip().strip("'\""))
-        return items
-    return None
-
-
 def _live_skf_end_state() -> tuple[str, object, str]:
-    ides = _top_level_list(_skf_config().read_text(encoding="utf-8"), "ides")
+    modules = tomllib.loads(_skf_config().read_text(encoding="utf-8"))["modules"]
+    ides = modules.get("skf", {}).get("ides")
     return (_repo_root() / "CLAUDE.md").read_text(encoding="utf-8"), ides, _agents_md().read_text(encoding="utf-8")
 
 

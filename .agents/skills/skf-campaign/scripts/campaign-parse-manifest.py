@@ -23,7 +23,7 @@ Manifest format (one target per line):
 - blank lines and lines starting with `#` are skipped
 - `tier` must be `A` or `B`
 
-Brief format: a campaign-brief.yaml (templates/campaign-brief-template.yaml).
+Brief format: a campaign-brief.yaml (assets/campaign-brief-template.yaml).
 Each `targets[]` entry is checked the same way; `tier` defaults to `A`, `pin`
 to null and `depends_on` to [], and every other field a target carries (a
 language or scope hint) is kept. `pin` must be a string or null (quote a pin
@@ -49,14 +49,20 @@ Every source, each rule taken from the script of the stage that reads it:
 
 `--stack-name <state-file>` instead prints the capstone's `stack_name`: the
 state's campaign name by the rule that names a target from its repository,
-cut so create-stack-skill's `-stack` suffix still fits in 64 characters, or
-null when nothing is left of it.
+less a trailing `-stack`, plus `-campaign`, cut so create-stack-skill's
+`-stack` suffix still fits in 64 characters, or `campaign` when nothing is
+left of it. create-stack-skill then names the capstone
+`<campaign>-campaign-stack`, not `{project_name}-stack`, the project's own
+stack (the campaign name defaults to the project name). With
+`--project-name <name>`, a name that would still give the project's own
+stack (campaign `marketing` in project `marketing-campaign`) takes
+`-capstone` in place of `-campaign`, and `capstone` in place of `campaign`.
 
 CLI:
   uv run campaign-parse-manifest.py <path/to/manifest.txt>
   cat manifest.txt | uv run campaign-parse-manifest.py -
   uv run campaign-parse-manifest.py --brief <path/to/campaign-brief.yaml>
-  uv run campaign-parse-manifest.py --stack-name <path/to/_campaign-state.yaml>
+  uv run campaign-parse-manifest.py --stack-name <path/to/_campaign-state.yaml> [--project-name <name>]
 
 Output (JSON on stdout):
   {"targets": [{"name","repo_url","tier","pin","depends_on", ...}],
@@ -66,7 +72,7 @@ Output (JSON on stdout):
    "tier_inversions": [{"skill","depends_on"}]}
   --brief adds "brief": {"campaign_name","quality_gate","architecture_doc_path",
   "notes"} with only the keys the brief gives.
-  --stack-name prints {"stack_name": "<name>" | null}.
+  --stack-name prints {"stack_name": "<name>"}.
 
 Exit codes:
   0  parsed cleanly (no errors), or the stack name printed
@@ -88,10 +94,16 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 BRIEF_KEYS = ("campaign_name", "quality_gate", "architecture_doc_path", "notes")
 TARGET_KEYS = ("name", "repo_url", "tier", "pin", "depends_on")
-SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "shared" / "scripts"
+SHARED_SCRIPTS = Path(__file__).resolve().parent.parent.parent / "bmod-skf" / "scripts"
 STACK_SUFFIX = "-stack"
+CAPSTONE_SUFFIX = "-campaign"
+# The capstone's suffix when `-campaign` would give the project's own stack.
+ALTERNATE_SUFFIX = "-capstone"
 # An owner or repository segment of a GitHub URL.
 SEGMENT_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
@@ -165,12 +177,36 @@ def is_skill_name(name: str) -> bool:
     return bool(KEBAB_RE.match(name)) and len(name) <= MAX_NAME
 
 
-def stack_name(campaign_name: Any) -> Optional[str]:
-    """The capstone's stack_name: the campaign name as a skill name, short enough
-    for create-stack-skill to append `-stack` within MAX_NAME; None when empty."""
+def _capstone_name(campaign_name: Any, suffix: str) -> str:
     name = name_from_repo(campaign_name if isinstance(campaign_name, str) else "")
-    room = MAX_NAME if name.endswith(STACK_SUFFIX) else MAX_NAME - len(STACK_SUFFIX)
-    return name[:room].rstrip("-") or None
+    if name.endswith(STACK_SUFFIX):
+        name = name[: -len(STACK_SUFFIX)].rstrip("-")
+    base = name[: MAX_NAME - len(suffix) - len(STACK_SUFFIX)].rstrip("-")
+    if base + suffix == name:
+        # A long name already ending in the suffix would come back whole: cut one more.
+        base = base[:-1].rstrip("-")
+    return base + suffix if base else suffix.lstrip("-")
+
+
+def stack_name(campaign_name: Any, project_name: Optional[str] = None) -> str:
+    """The capstone's stack_name: the campaign name as a skill name plus `-campaign`.
+
+    create-stack-skill appends `-stack`, so `acme-web` gives `acme-web-campaign-stack`,
+    not `{project_name}-stack`, the name it gives the project's own stack: a campaign is
+    named after the project unless the operator names it. A trailing `-stack` is dropped
+    (`platform-stack` gives `platform-campaign`), a trailing `-campaign` kept (`my-campaign`
+    gives `my-campaign-campaign`), the name is cut so `<name>-stack` fits in MAX_NAME, and a
+    name with nothing left of it gives `campaign`. Given `project_name`, a name whose
+    `<name>-stack` is still the project's own stack (campaign `marketing` in project
+    `marketing-campaign`) takes `-capstone` instead (`capstone` for the fallback). An empty
+    `project_name` counts as none.
+    """
+    name = _capstone_name(campaign_name, CAPSTONE_SUFFIX)
+    if project_name:  # an empty project name is no project name
+        own = {(project_name + STACK_SUFFIX).casefold(), name_from_repo(project_name) + STACK_SUFFIX}
+        if (name + STACK_SUFFIX).casefold() in own:
+            name = _capstone_name(campaign_name, ALTERNATE_SUFFIX)
+    return name
 
 
 def dependency_problems(skills: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, str]]]:
@@ -254,12 +290,29 @@ class _Collector:
         }
 
 
+# What str.splitlines() also ends a line at, and no editor does.
+_RARE_SEPARATOR_RE = re.compile(r"[\x0b\x0c\x1c-\x1e\x85\u2028\u2029]")
+
+
+def _split_lines(text: str) -> list[str]:
+    """The lines of `text` as an editor numbers them: `str.splitlines()` also ends one at a form feed, a vertical tab
+    or a Unicode separator such as U+2028."""
+    lines = re.split(r"\r\n|\n|\r", text)
+    return lines if lines[-1] else lines[:-1]
+
+
 def parse_manifest_text(text: str) -> Dict[str, Any]:
     found = _Collector()
 
-    for lineno, raw in enumerate(text.splitlines(), start=1):
+    for lineno, raw in enumerate(_split_lines(text), start=1):
         line = raw.strip()
         if not line or line.startswith("#"):
+            continue
+        if rare := _RARE_SEPARATOR_RE.search(line):  # read on, a second entry after it would be lost as extra fields
+            found.error({"line": lineno}, (
+                f"holds the character U+{ord(rare[0]):04X}, which ends no line: take it out, and put each library on "
+                "a line of its own"
+            ))
             continue
 
         body, sep, deps_part = line.partition(";")
@@ -388,7 +441,7 @@ def run(path: str, brief: bool = False) -> int:
     return 1 if result["errors"] else 0
 
 
-def run_stack_name(state_file: str) -> int:
+def run_stack_name(state_file: str, project_name: Optional[str] = None) -> int:
     path = Path(state_file)
     if not path.is_file():
         return _fail("STATE_NOT_FOUND", f"State file not found: {state_file}")
@@ -398,7 +451,7 @@ def run_stack_name(state_file: str) -> int:
         return _fail("STATE_PARSE_ERROR", f"Failed to parse state file: {exc}")
     if not isinstance(state, dict) or not isinstance(state.get("campaign"), dict):
         return _fail("STATE_PARSE_ERROR", "State file has no campaign mapping")
-    _emit({"stack_name": stack_name(state["campaign"].get("name"))})
+    _emit({"stack_name": stack_name(state["campaign"].get("name"), project_name)})
     return 0
 
 
@@ -411,12 +464,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("path", nargs="?", help="path to manifest text file, or `-` for stdin")
     parser.add_argument("--brief", help="path to a campaign-brief.yaml to validate instead")
     parser.add_argument("--stack-name", dest="stack_state", help="path to _campaign-state.yaml whose campaign name gives the stack name")
+    parser.add_argument("--project-name", help="with --stack-name: the project's name, whose own stack the capstone must not take")
     args = parser.parse_args(argv)
     given = [value for value in (args.path, args.brief, args.stack_state) if value is not None]
     if len(given) != 1:
         parser.error("give one of: a manifest path (or `-` for stdin), --brief <file>, or --stack-name <state-file>")
+    if args.project_name is not None and args.stack_state is None:
+        parser.error("--project-name goes with --stack-name only")
     if args.stack_state is not None:
-        return run_stack_name(args.stack_state)
+        return run_stack_name(args.stack_state, args.project_name)
     if args.brief is not None:
         return run(args.brief, brief=True)
     return run(args.path)

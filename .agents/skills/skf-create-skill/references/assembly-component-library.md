@@ -1,6 +1,6 @@
 # Component Library Assembly Overrides
 
-When `scope.type: "component-library"` in the brief AND `component_catalog[]` is available in context, apply these overrides to the standard assembly of `assets/compile-assembly-rules.md`. All other sections remain unchanged.
+When `scope.type: "component-library"` in the brief AND `component_catalog[]` is available in context, apply these overrides to the standard assembly of `shared/references/compile-assembly-rules.md`. All other sections remain unchanged.
 
 **Section 2 (Quick Start), CLI-first override:**
 
@@ -54,7 +54,7 @@ Replace generic types with the top 5 most-used Props interfaces (by component co
 ### {ComponentName}Props
 | Prop | Type | Default | Required |
 |------|------|---------|----------|
-| {prop} | {type} | {default, or an em dash} | {yes/no} |
+| {prop} | {type} | {default, or empty} | {yes/no} |
 ```
 
 Show only the 5 most important Props interfaces inline. Full Props details go in Tier 2.
@@ -72,7 +72,7 @@ Organize by component (not by function). Per component:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| {prop} | {type} | {default} | {JSDoc description, or an em dash} |
+| {prop} | {type} | {default} | {JSDoc description, or none} |
 ```
 
 **context-snippet.md, Component Library format:**
@@ -84,7 +84,7 @@ Organize by component (not by function). Per component:
 |catalog:{SKILL.md#component-catalog} — {N} components: {category(count), ...}
 |variants: {variant list} — {provider wrapping note if applicable}
 |key-props:{SKILL.md#key-types} — {top props interfaces with key fields}
-|gotchas: {detected gotchas}
+|gotchas: {at most 3 pitfalls, separated by `; `}
 ```
 
 **metadata.json, Component Library stats:**

@@ -1,21 +1,16 @@
 ---
 nextStepFile: 'health-check.md'
 outputFile: '{forge_data_folder}/analyze-source-report-{project_name}.md'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
-skillInventoryProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-skill-inventory.py'
-  - '{project-root}/src/shared/scripts/skf-skill-inventory.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
+skillInventoryHelper: '{project-root}/_bmad/skf/scripts/skf-skill-inventory.py'
+composeDescriptionHelper: '{project-root}/_bmad/skf/scripts/skf-compose-description.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1a §0a: Docs-Only Short-Circuit
 
-Reached from `step-auto-scope.md` §0c when the target is a documentation URL (not a repository URL or local path). It validates the URL, writes a minimal brief and analysis report, emits the result envelope, and chains directly to health-check: the standard auto-scope body (§1 through §9 in `step-auto-scope.md`) never runs for a docs-only target. `{coexistence_suffix}`, `{forge_tier}`, `{user_name}`, `{current_date}`, and the classification set upstream in §0/§0c carry into this file.
+Reached from `step-auto-scope.md` §0c when the target is a documentation URL (not a repository URL or local path). It validates the URL, writes a minimal brief and analysis report, emits the result envelope, and chains directly to health-check: the standard auto-scope body (§1 through §9 in `step-auto-scope.md`) never runs for a docs-only target. `{coexistence_suffix}`, `{forge_tier}`, `{author_name}`, `{current_date}`, and the classification set upstream in §0/§0c carry into this file.
 
-## MANDATORY SEQUENCE — §0a
+## MANDATORY SEQUENCE: §0a
 
 Every HARD HALT in this file names its exit code, `halt_reason` and phase. When `{headless_mode}` is true it first prints its envelope on stderr through the shared emitter (`{emitEnvelopeHelper}` and `{run_dir}` come from SKILL.md On Activation): stage `{run_dir}/halt.json` as `{"phase": "<phase>", "reason": "<the halt message>", "halt_reason": "<halt_reason>", "mode": "auto", "source_type": "docs-only"}`, plus `"path"` when the halt names one, then run
 
@@ -38,7 +33,7 @@ curl -sI --max-time 5 {url}
 
 ### 2. Derive skill name from URL domain
 
-**Resolve `{skillInventoryHelper}`** from `{skillInventoryProbeOrder}`; first existing path wins. If neither resolves, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `auto-docs-only:2`): "`skf-skill-inventory.py` is missing. Re-install SKF."
+`{skillInventoryHelper}` is SKF's `skf-skill-inventory.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `auto-docs-only:2`): "`skf-skill-inventory.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
 
 Name the skill with the helper that names every brief. It names a documentation URL after its host (`https://docs.example.com/guide/intro` gives `docs-example-com`), the name §0c's coexistence check compared:
 
@@ -77,7 +72,15 @@ confirmed_units:
 
 ### 4. Write skill brief via canonical writer
 
-**Resolve `{writeSkillBriefHelper}`** from `{writeSkillBriefProbeOrder}`; first existing path wins. If neither resolves, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `auto-docs-only:4`): "`skf-write-skill-brief.py` is missing. Re-install SKF."
+`{writeSkillBriefHelper}` is SKF's `skf-write-skill-brief.py` helper under the module root. If it is missing, HARD HALT (exit code 3, `halt_reason: "resolution-failure"`, phase `auto-docs-only:4`): "`skf-write-skill-brief.py` is missing. Ask the bmad skill to run `bmad setup skf` from the project root."
+
+The brief's description is the one `{composeDescriptionHelper}` (SKF's `skf-compose-description.py` helper under the module root) composes for a target with no local folder:
+
+```bash
+uv run {composeDescriptionHelper} compose --skill-name "{skill_name}" --target "{url}"
+```
+
+Bind `{description}` ← the `description` it prints, used as written: `The {skill_name} skill, from {url}. Use when working with code or content from {url}.` When the helper is missing, write that sentence yourself.
 
 Write the flat context below as `{run_dir}/brief-{skill_name}.json`, a file and never an echo'd string:
 
@@ -89,10 +92,10 @@ Write the flat context below as `{run_dir}/brief-{skill_name}.json`, a file and 
   "source_type":      "docs-only",
   "source_repo":      "{url}",
   "language":         "documentation",
-  "description":      "Skill created from documentation at {url}",
+  "description":      "{description}",
   "forge_tier":       "{forge_tier}",
   "created":          "{current_date}",
-  "created_by":       "{user_name}",
+  "created_by":       "{author_name}",
   "scope_type":       "docs-only",
   "scope_include":    [],
   "scope_exclude":    [],
@@ -134,6 +137,8 @@ The shared emitter writes the result files and prints the envelope; this section
 }
 ```
 
+**On-complete disclosure.** When `{onCompleteCommand}` is non-empty, name it among the run's warnings before the emitter runs, as {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 1 says, so the line and the result file say a hook is set.
+
 Add `"coexistence": "alongside"` when `{coexistence_suffix}` is non-empty ([A]longside was selected in §0c). The `source_type` field signals downstream consumers (BS) to skip repo-based enrichment. Then run:
 
 ```bash
@@ -143,6 +148,8 @@ uv run {emitEnvelopeHelper} emit --workflow skf-analyze-source --run-dir "{run_d
 The emitter stamps the UTC time and the run id into the record, writes `{forge_data_folder}/analyze-source-result-{YYYYMMDD-HHmmss}.json` and its `analyze-source-result-latest.json` copy, and prints the `SKF_ANALYZE_RESULT_JSON:` line on stdout. When `{headless_mode}` is true, bind `{result_envelope_line}` ← the line and do not display it here: the shared health check displays it verbatim as the run's last line (the line the retry below prints when the first run printed none, and empty when neither run printed one). A per-run record that could not be written leaves `result_path` null, and a `-latest` copy that could not be written leaves it set; either adds a `result_file_write_failed` warning to the line, and the run still finishes. If the emitter exits non-zero, correct `result-context.json` from the message on its stderr and run it once more; if it fails again, HARD HALT (exit code 4, `halt_reason: "write-failed"`, phase `auto-docs-only:5`, path `{forge_data_folder}`): "The result contract could not be written: {its message}."
 
 If `{onCompleteCommand}` is non-empty, the line's `result_path` is not null and its `warnings` hold no `result_file_write_failed` entry naming `analyze-source-result-latest.json`, invoke it now from `{project-root}`: `{onCompleteCommand} --result-path="{forge_data_folder}/analyze-source-result-latest.json"`. Display a hook failure; it never fails the run. When `{onCompleteCommand}` is non-empty but `result_path` is null or a `result_file_write_failed` warning names `analyze-source-result-latest.json` (the copy alone failed), skip the hook and say so: "on_complete skipped: `analyze-source-result-latest.json` was not written."
+
+**Say that it ran.** Once the hook has run, display the line {project-root}/_bmad/skf/scripts/shared/references/on-complete-disclosure.md section 2 gives.
 
 ### 6. Chain to health check
 

@@ -8,6 +8,10 @@
 #
 # A ref is a release tag or a full commit, never a branch. `commit` is the commit the ref resolved to when the set
 # was installed; the check holds each lock entry's `commit` to it, so a moved tag shows.
+#
+# `scripts_digest` is the digest of `_bmad/<row name>/scripts/`, which v7 setup copies out of the module's installed
+# skills and agent sessions run. The upgrade duty writes it after setup (`pyforge steward upgrade bmad-core --apply`,
+# each form); do not type it. The check compares it with the folder (steward Story 173.1).
 
 schema = 1
 
@@ -71,6 +75,7 @@ repo = "bmad-code-org/BMAD-METHOD"
 path = "skills/method"
 ref = "v7.3.0"
 commit = "8ab4695d53138a554fb473030fd11cfb47c6dafc"
+scripts_digest = "e856303ecbf621d3740f5fac5496d70c46905d1878dcfafca69eca280d3f3994"
 skills = [
   "bmad-agent-analyst",
   "bmad-agent-architect",
@@ -172,3 +177,34 @@ path = "skills"
 ref = "81fe19ede7ad5c40191267fe455248eed0a06f97"
 commit = "81fe19ede7ad5c40191267fe455248eed0a06f97"
 skills = ["mcp-builder", "multi-repo-git-ops", "release-please", "slides-generator"]
+
+# Skill Forge at v14.2.0: operator ruling 2026-12-24, 'Module-set row at v14 (Recommended)', which overturns ruling
+# 2026-12-07 (y), 'Outside, from conda package'; steward Story 173.1, STEWRD-CAP-193. Its conda package carries the
+# command line and no skill from version 13 on. The installer's code is `skf`. `bmod-skf` is the module's record: it
+# holds the validators, the schemas and the knowledge pages, which setup copies to `_bmad/skf/scripts/`.
+[[source]]
+name = "skf"
+repo = "armelhbobdad/bmad-module-skill-forge"
+path = "skills"
+ref = "v14.2.0"
+commit = "d6b0f03e32eb5345af6172f47f6ae2c5c862ff50"
+scripts_digest = "a4de0ec8e6608fb6fae3c2059446635a74bb7a445d73ad66bb0949251bbcf236"
+skills = [
+  "bmod-skf",
+  "skf-analyze-source",
+  "skf-audit-skill",
+  "skf-brief-skill",
+  "skf-campaign",
+  "skf-create-skill",
+  "skf-create-stack-skill",
+  "skf-drop-skill",
+  "skf-export-skill",
+  "skf-forger",
+  "skf-init-forge",
+  "skf-quick-skill",
+  "skf-refine-architecture",
+  "skf-rename-skill",
+  "skf-test-skill",
+  "skf-update-skill",
+  "skf-verify-stack",
+]

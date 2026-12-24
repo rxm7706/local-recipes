@@ -14,8 +14,9 @@ per-repo errors.
 
 For each skill it resolves `{owner}/{repo}` from the brief's repo_url, reads
 the repository with one REST call, `gh api repos/{owner}/{repo}` (which
-proves access and gives the default branch), picks the ref (the skill's pin,
-or that default branch), and records the commit SHA from
+proves access and gives the default branch), picks the ref (the skill's
+resolved_ref, the tag apply-pins recorded for a Tier A pin, else its pin, else
+that default branch), and records the commit SHA from
 `gh api repos/{owner}/{repo}/commits/{ref}`.
 
 A failed call is classified by gh's exit code and the `(HTTP nnn)` code gh
@@ -60,7 +61,7 @@ import argparse
 import json
 import re
 import shutil
-import subprocess  # noqa: S404 — invoking the user's authenticated `gh` CLI is the point
+import subprocess  # noqa: S404 (invoking the user's authenticated `gh` CLI is the point)
 import sys
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -244,7 +245,7 @@ def run(state_file: str, brief_file: str, runner: Runner = _default_runner) -> i
             fail(err.strip() or f"gh api repos/{owner}/{repo} failed", _classify_error(rc, err))
             continue
 
-        ref = skill.get("pin") or out.strip()
+        ref = skill.get("resolved_ref") or skill.get("pin") or out.strip()
         record["ref"] = ref
 
         rc, out, err = runner(["gh", "api", f"repos/{owner}/{repo}/commits/{ref}", "--jq", ".sha"])
@@ -259,7 +260,7 @@ def run(state_file: str, brief_file: str, runner: Runner = _default_runner) -> i
     inaccessible = [r for r in results if r["status"] != "accessible"]
     systemic_hint: Optional[str] = None
     if inaccessible and len(inaccessible) == len(results):
-        # Every target failed — if they share a class, surface one root cause.
+        # Every target failed; if they share a class, surface one root cause.
         distinct = set(error_classes)
         if len(distinct) == 1:
             systemic_hint = _SYSTEMIC_HINTS.get(next(iter(distinct)))

@@ -53,29 +53,6 @@ station_procedures = [
 # Recipe work: the conda-forge-expert skill and the legacy atlas skill Skill Forge compiled.
 conda_forge = ["conda-forge-expert", "cf-atlas-legacy"]
 
-# Skill Forge's folders, laid from its conda package and kept outside the lock: operator ruling 2026-12-07 (y),
-# 'Outside, from conda package (Recommended)'; CAP-193 holds them (Story 164.7).
-skill_forge = [
-  "knowledge",
-  "shared",
-  "skf-analyze-source",
-  "skf-audit-skill",
-  "skf-brief-skill",
-  "skf-campaign",
-  "skf-create-skill",
-  "skf-create-stack-skill",
-  "skf-drop-skill",
-  "skf-export-skill",
-  "skf-forger",
-  "skf-quick-skill",
-  "skf-refine-architecture",
-  "skf-rename-skill",
-  "skf-setup",
-  "skf-test-skill",
-  "skf-update-skill",
-  "skf-verify-stack",
-]
-
 # The engineering skills committed as one set (Addy Osmani's agent skills, commit 2e08d8ec0e).
 agent_skills = [
   "api-and-interface-design",

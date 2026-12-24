@@ -6,8 +6,6 @@ stateScript: 'scripts/campaign-state.py'
 validateScript: 'scripts/campaign-validate-state.py'
 ---
 
-<!-- Config: communicate in {communication_language}. -->
-
 # Verify
 
 ## STEP GOAL:
@@ -44,7 +42,7 @@ When step 2 finds it, persist the path at once, so the refine stage and any resu
 
 Invoke `skf-verify-stack` with `--headless --architecture-doc <path>`, where `<path>` is the architecture doc §3 resolved.
 
-VS discovers skills from its own configured `{skills_output_folder}`; the campaign does NOT pass individual skill paths. Keep the `SKF_VERIFY_STACK_RESULT_JSON` line it prints for §5: on stdout, or on stderr when VS halts. Its fields are defined once, by `shared/scripts/schemas/skf-verify-stack-result-envelope.v1.json` (in the SKF module: `{project-root}/_bmad/skf/` when installed, `{project-root}/src/` during development).
+VS discovers skills from its own configured `{skills_output_folder}`; the campaign does NOT pass individual skill paths. Keep the `SKF_VERIFY_STACK_RESULT_JSON` line it prints for §5: on stdout, or on stderr when VS halts. Its fields are defined once, by `schemas/skf-verify-stack-result-envelope.v1.json` (in the SKF module root: {project-root}/_bmad/skf/scripts/).
 
 ### §5: Record the VS Outcome and Complete the Stage
 

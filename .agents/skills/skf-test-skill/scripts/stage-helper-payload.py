@@ -71,6 +71,9 @@ import os
 import sys
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 # Folders that hold no workspace member of the repository itself.
 SKIPPED_DIRS = frozenset({
     "node_modules", "bower_components", "jspm_packages", "vendor", "Pods",
@@ -79,7 +82,7 @@ SKIPPED_DIRS = frozenset({
 MAX_ROOT_FILE_BYTES = 1024 * 1024
 SCRIPTS = Path(__file__).resolve().parent
 # skf-detect-workspaces.py's folder, installed and in src/ alike.
-SHARED_SCRIPTS = SCRIPTS.parent.parent / "shared" / "scripts"
+SHARED_SCRIPTS = SCRIPTS.parent.parent / "bmod-skf" / "scripts"
 
 
 class StageError(Exception):

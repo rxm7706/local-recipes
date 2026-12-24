@@ -2,9 +2,9 @@
 
 # Headless Result Envelope
 
-The single-line `SKF_EXPORT_RESULT_JSON: {…}` envelope export-skill emits on non-interactive (`{headless_mode}`) runs. Pipeline consumers parse it to branch on the run's outcome; `shared/scripts/schemas/skf-export-result-envelope.v1.json` describes each field. The shared emitter builds every line from the payload the run passes it on stdin, checks it against that schema and prints it.
+The single-line `SKF_EXPORT_RESULT_JSON: {…}` envelope export-skill emits on non-interactive (`{headless_mode}`) runs. Pipeline consumers parse it to branch on the run's outcome; the module root's `schemas/skf-export-result-envelope.v1.json` describes each field. The shared emitter builds every line from the payload the run passes it on stdin, checks it against that schema and prints it.
 
-`{emitEnvelopeHelper}` is the emitter SKILL.md's On Activation resolved: the first existing path of `{project-root}/_bmad/skf/shared/scripts/skf-emit-result-envelope.py` and `{project-root}/src/shared/scripts/skf-emit-result-envelope.py`. `{run_dir}` is the run folder a headless run created under `{project-root}/_bmad-output/.skf-run/`: its sink holds the auto-decision each gate recorded, which the emitter folds into every line as `headless_decisions`.
+`{emitEnvelopeHelper}` is the emitter SKILL.md's On Activation resolved: {project-root}/_bmad/skf/scripts/skf-emit-result-envelope.py. `{run_dir}` is the run folder a headless run created under `{project-root}/_bmad-output/.skf-run/`: its sink holds the auto-decision each gate recorded, which the emitter folds into every line as `headless_decisions`.
 
 ## Run Folder
 
@@ -19,12 +19,17 @@ Bind `{run_dir}` ← the path it prints. Step 5 deletes it once the run's envelo
 The Run log rule of SKILL.md's Workflow Rules records each warning a step displays as `<code>: <skill>: <detail>`: `<skill>` is the skill the warning names, `-` when it names none, and `<detail>` is the displayed text on one line, with each `'` written as a backtick. A warning about the skill a step is processing, such as "This skill failed its last test" or a gotchas warning, names that skill, and a `'` in `<skill>` is written as a backtick too. The emitter folds them into every line as `warnings`. Each code, where its warning is displayed:
 
 - `unknown_ide`: load-skill §1, each `resolve-targets` warning
-- `test_report_fail`, `test_report_pass_with_drift`, `test_report_inconclusive`, `test_report_no_verdict`, `test_report_not_found`, `test_report_unchecked` and `test_report_warning`: load-skill §4b
+- `test_report_fail`, `test_report_pass_with_drift`, `test_report_inconclusive`, `test_report_no_verdict`, `test_report_halted`, `test_report_not_found`, `test_report_unchecked` and `test_report_warning`: load-skill §4b
 - `export_gate_warnings`: load-skill §5
-- `gotchas_left_off`, `gotchas_carried` and `gotchas_dropped_stale`: generate-snippet §3a
+- `gotchas_left_off`, `gotchas_carried`, `gotchas_dropped_stale`, `gotchas_dropped_wrong` and `gotchas_refutation_unread`: generate-snippet §3a
 - `snippet_trimmed`: generate-snippet §4
+- `snippet_oversized`: token-report §2, a snippet over 1,024 bytes, well above the 600-byte target per skill the report shows for every snippet (advice only: nothing is trimmed, and it never changes `status` or `exit_code`)
 - `orphan_context_malformed`: update-context §3b
 - `managed_section_skipped_integrity`, `managed_section_skipped_deprecated`, `managed_section_skipped_missing_snippet`, `managed_section_skipped_malformed_snippet` and `managed_section_warning`: update-context §4c
+- `claude_md_imports_agents_md`: update-context §8
+- `security_rescan`: update-context §9d, the re-scan of each exported package (advice only: it never changes `status` or `exit_code`)
+
+When the run's customization sets `on_complete`, summary.md §6 also records `on_complete: -: ...` before its emitter, in this form with `-` for the skill, as the shared on-complete disclosure reference says. It names no command and changes no `status` or `exit_code`.
 
 ## Emission rule
 

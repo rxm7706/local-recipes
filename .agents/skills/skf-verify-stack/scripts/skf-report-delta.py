@@ -14,10 +14,10 @@ of the two reports (--previous-report, --current-report): each one sits in a
 table with a pinned header, so reading it has one correct answer too.
 
 Verdict ranking (higher = healthier):
-  * coverage    — Missing(0) < Covered(1). Replaced is intentional removal, not a
+  * coverage:     Missing(0) < Covered(1). Replaced is intentional removal, not a
     gap; Replaced findings are bucketed separately and never scored improved/
     regressed (mirrors their exclusion from the coverage denominator).
-  * integration — Blocked(0) < Risky(1) < Plausible(2) < Verified(3).
+  * integration:  Blocked(0) < Risky(1) < Plausible(2) < Verified(3).
   * evidence tier: T3(0) < T2(1) < T1-low(2) < T1(3); a drop is a regression.
 
 Tiers use one scale, the confidence tiers T1, T1-low, T2 and T3 (case-sensitive),
@@ -123,6 +123,9 @@ import re
 import sys
 from pathlib import Path
 
+# Shipped scripts are consumer files, not a place for interpreter caches.
+sys.dont_write_bytecode = True
+
 COVERAGE_RANK = {"Missing": 0, "Covered": 1}
 COVERAGE_VERDICTS = ("Covered", "Missing", "Replaced")
 INTEGRATION_RANK = {"Blocked": 0, "Risky": 1, "Plausible": 2, "Verified": 3}
@@ -135,12 +138,12 @@ UNKNOWN_TIER = "UNKNOWN_TIER"
 INVALID_REPORT = "INVALID_REPORT"
 HELPER_MISSING = "HELPER_MISSING"
 
-# The shared feasibility-report reader. Installed (under _bmad/skf/ or an
+# The shared feasibility-report reader. Installed (under _bmad/skf/scripts/ or an
 # IDE's skills folder) and in a dev checkout (src/), shared/ sits beside
 # this skill's folder.
 SHARED_READER = (
     Path(__file__).resolve().parent.parent.parent
-    / "shared"
+    / "bmod-skf"
     / "scripts"
     / "skf-validate-feasibility-report.py"
 )

@@ -1,8 +1,8 @@
-# Skill Template — Quick Skill Output
+# Skill Template: Quick Skill Output
 
 ## SKILL.md Section Structure
 
-The following sections should be populated in the generated SKILL.md. Best-effort — not all sections will have data for every skill.
+The following sections should be populated in the generated SKILL.md. Best-effort: not all sections will have data for every skill.
 
 ### Required Sections
 
@@ -10,9 +10,10 @@ The following sections should be populated in the generated SKILL.md. Best-effor
 ---
 name: {skill_name}
 description: >
-  {README-derived description, trigger-optimized for agent discovery.
-  Include what the package does and when to use it.
-  Mention what NOT to use it for if applicable.}
+  {README-derived description, trigger-optimized for agent discovery:
+  what the package does, then a "Use when ..." clause, at least
+  50 characters in all. Mention what NOT to use it for only when the
+  README says so.}
 ---
 
 # {skill_name}
@@ -31,7 +32,7 @@ description: >
 {List of public exports with brief descriptions. For a skills module: each skill with its description, then each menu code with its description, display name and the skill it runs}
 
 ## Usage Patterns
-{Common usage patterns extracted from README examples. For a skills module with module-help.csv: one entry per row, giving the menu code, display name and description, the skill and action it runs, its args, and the skills it follows or precedes}
+{Common usage patterns extracted from README examples. For a skills module with a BMAD v6 module-help.csv: one entry per row, giving the menu code, display name and description, the skill and action it runs, its args, and the skills it follows or precedes}
 ```
 
 ### Optional Sections (include when data available)
@@ -49,7 +50,7 @@ description: >
 
 ## context-snippet.md Format (Vercel-Aligned)
 
-Indexed format targeting ~80-120 tokens per skill:
+Indexed format, with a target of 600 bytes per skill (about 150 tokens), the figure Export Skill's token report measures each snippet against:
 
 ```markdown
 [{skill_name} v{version}]|root: skills/{skill_name}/
@@ -57,7 +58,7 @@ Indexed format targeting ~80-120 tokens per skill:
 |quick-start:{SKILL.md#usage-patterns}
 |api: {top-5 exports with () for functions}
 |key-types:{SKILL.md#key-exports} — {inline summary of most important type values}
-|gotchas: {2-3 most critical pitfalls or breaking changes, inline}
+|gotchas: {at most 3 pitfalls, separated by `; `}
 ```
 
 ## metadata.json Format

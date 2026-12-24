@@ -2404,12 +2404,16 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 102.2: pages_build_stamp.py is invoked as a subprocess from repo root",
         ),
         # Story 164.7 (STEWRD-CAP-193): skill_forge's lookup runs Skill Forge's helper from the root,
-        # which runs v7's resolver over each skill's customize.toml and the team overrides; its verify reads the
-        # laid folders (the packaged source it compares them with is in the untracked Guild environment).
+        # which runs v7's resolver over each skill's customize.toml and the team overrides.
         "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py": (
             (".agents/skills/**", "_bmad/skf/**", "_bmad/scripts/**", "_bmad/custom/**"),
             "Story 164.7: skill_forge.lookup_failures runs _bmad/skf's helper and v7's _bmad/scripts resolver on each "
-            ".agents/skills/skf-* skill and its _bmad/custom override; skill_forge.verify reads .agents/skills/",
+            ".agents/skills/skf-* skill and its _bmad/custom override",
+        ),
+        "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py": (
+            ("_bmad/skf/**", "_bmad/scripts/**", "_bmad/config.toml", "_bmad/custom/**"),
+            "Story 173.1: run_native_path_spot_checks runs Skill Forge's laid preflight at the root, which resolves "
+            "[modules.skf] through v7's _bmad/scripts resolver",
         ),
     },
     "warden_live": {

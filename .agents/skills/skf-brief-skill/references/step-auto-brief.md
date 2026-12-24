@@ -1,20 +1,10 @@
 ---
 nextStepFile: 'step-auto-validate.md'
-validateBriefSchemaProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-validate-brief-schema.py'
-  - '{project-root}/src/shared/scripts/skf-validate-brief-schema.py'
-writeSkillBriefProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-write-skill-brief.py'
-  - '{project-root}/src/shared/scripts/skf-write-skill-brief.py'
-mergeDocUrlsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-merge-doc-urls.py'
-  - '{project-root}/src/shared/scripts/skf-merge-doc-urls.py'
-detectDocsProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-detect-docs.py'
-  - '{project-root}/src/shared/scripts/skf-detect-docs.py'
+validateBriefSchemaHelper: '{project-root}/_bmad/skf/scripts/skf-validate-brief-schema.py'
+writeSkillBriefHelper: '{project-root}/_bmad/skf/scripts/skf-write-skill-brief.py'
+mergeDocUrlsHelper: '{project-root}/_bmad/skf/scripts/skf-merge-doc-urls.py'
+detectDocsHelper: '{project-root}/_bmad/skf/scripts/skf-detect-docs.py'
 ---
-
-<!-- Config: communicate in {communication_language}. -->
 
 # Step 1a: Auto-Brief Generation
 
@@ -24,10 +14,10 @@ To enrich an upstream skill brief (produced by AN auto-scope) with documentation
 
 ## Rules
 
-- Auto-proceed step — no user interaction required
-- This step is conditional — only loaded when `[auto]` flag is present in the pipeline context
+- Auto-proceed step: no user interaction required
+- This step is conditional: only loaded when `[auto]` flag is present in the pipeline context
 - Must produce the same output artifact as the interactive chain: a validated `skill-brief.yaml`
-- Doc detection is best-effort — failures do not halt the pipeline
+- Doc detection is best-effort: failures do not halt the pipeline
 - Keep AN's scope fields as they are: AN derived them from the analysis this route skips.
 - Let the scripts render the YAML and the envelope: one written by hand drifts from the schema.
 
@@ -39,7 +29,7 @@ Read the upstream brief path from `{brief_path}` (passed by the forger from AN's
 
 **IF `{brief_path}` is not set or the file does not exist:** emit the halt envelope first, `uv run {emitEnvelopeHelper} emit-halt --workflow skf-brief-skill --run-dir "{run_dir}" --target stderr --halt-reason input-missing`, then HARD HALT (exit code 2): "**Auto-brief requires an upstream brief: `brief_path` is missing or the file does not exist at `{brief_path}`.**"
 
-**Resolve `{validateBriefSchemaHelper}`** from `{validateBriefSchemaProbeOrder}`; first existing path wins. HALT if no candidate exists.
+`{validateBriefSchemaHelper}` is SKF's `skf-validate-brief-schema.py` helper under the module root. HALT if it is missing.
 
 Validate the upstream brief against the schema:
 
@@ -60,7 +50,7 @@ cat > "{run_dir}/halt-state.json" <<'SKF_JSON'
 SKF_JSON
 ```
 
-Nothing the upstream brief carries is rebuilt or dropped: §4's writer starts from the upstream brief file itself. That covers the top-level fields (`name`, `version`, `source_type`, `source_repo`, `language`, `description`, `forge_tier`, `created`, `created_by`, `source_authority`, `doc_urls`, `target_version`, `target_ref`, `source_ref`, `scripts_intent`, `assets_intent`) and all scope fields: `scope.type`, `scope.include`, `scope.exclude`, `scope.notes`, `scope.rationale`, `scope.amendments`, `scope.tier_a_include`, `scope.registry_path`, `scope.ui_variants`, `scope.demo_patterns`. The sections below read `skill_name` ← `brief.name` (bind `{skill-name}` to it too), `source_repo` ← `brief.source_repo`, `scope_type` ← `brief.scope.type` and `source_type` ← `brief.source_type`.
+Nothing the upstream brief carries is rebuilt or dropped: §4's writer starts from the upstream brief file itself. Only a leading `v` of its `version` and `target_version` goes (a tag pin's: `v2.0.3` is written `2.0.3`, since the version folders hold the release), with a warning in the writer's result. That covers the top-level fields (`name`, `version`, `source_type`, `source_repo`, `language`, `description`, `forge_tier`, `created`, `created_by`, `source_authority`, `doc_urls`, `target_version`, `target_ref`, `source_ref`, `scripts_intent`, `assets_intent`) and all scope fields: `scope.type`, `scope.include`, `scope.exclude`, `scope.notes`, `scope.rationale`, `scope.amendments`, `scope.tier_a_include`, `scope.registry_path`, `scope.ui_variants`, `scope.demo_patterns`. The sections below read `skill_name` ← `brief.name` (bind `{skill-name}` to it too), `source_repo` ← `brief.source_repo`, `scope_type` ← `brief.scope.type` and `source_type` ← `brief.source_type`.
 
 **Docs-only check:** If `source_type` is `docs-only` in the parsed brief, skip §2 (Run Doc Detection) and §3 (Enrich Brief with Detected Docs): the doc URL is already in the brief's `doc_urls`. Log: "Docs-only brief: skipping repo-based doc detection. Doc URLs provided by upstream." Proceed directly to §4 (Write Enriched Brief). All brief fields (`source_type`, `source_authority`, `doc_urls`, `scope_type`) must pass through unmodified.
 
@@ -68,7 +58,7 @@ Nothing the upstream brief carries is rebuilt or dropped: §4's writer starts fr
 
 ### 2. Run Doc Detection
 
-**Resolve `{detectDocsHelper}`** from `{detectDocsProbeOrder}`; first existing path wins. HALT if no candidate exists.
+`{detectDocsHelper}` is SKF's `skf-detect-docs.py` helper under the module root. HALT if it is missing.
 
 Invoke doc detection to discover documentation URLs for the source repo, keeping its JSON in the run folder:
 
@@ -79,12 +69,12 @@ uv run {detectDocsHelper} --repo-url "{source_repo}" > "{run_dir}/detected.json"
 **Handle exit codes:**
 
 - **Exit 0 (found docs):** Proceed to §3, which reads `{run_dir}/detected.json`.
-- **Exit 1 (none found):** Log: "No external documentation found — brief generated from source analysis only." Proceed to §4 with no doc enrichment.
+- **Exit 1 (none found):** Log: "No external documentation found; brief generated from source analysis only." Proceed to §4 with no doc enrichment.
 - **Exit 2 (error):** Log the warning "Doc detection failed: proceeding without doc enrichment." and record it: `uv run {emitEnvelopeHelper} record --run-dir "{run_dir}" --warning "Doc detection failed: proceeding without doc enrichment."`. Go on to §4 without doc enrichment: it is best-effort.
 
 ### 3. Enrich Brief with Detected Docs
 
-**Merge via the canonical helper.** Resolve `{mergeDocUrlsHelper}` from `{mergeDocUrlsProbeOrder}` (first existing path wins; HALT if neither exists). It maps each detected entry to the brief's `{url, label, source}`, reads the upstream brief's `doc_urls` itself and merges the two, so no entry is typed here:
+**Merge via the canonical helper.** `{mergeDocUrlsHelper}` is SKF's `skf-merge-doc-urls.py` helper under the module root; HALT if it is missing. It maps each detected entry to the brief's `{url, label, source}`, reads the upstream brief's `doc_urls` itself and merges the two, so no entry is typed here:
 
 ```bash
 uv run {mergeDocUrlsHelper} --scope-type "{scope_type}" --detected-file "{run_dir}/detected.json" --existing-brief "{brief_path}" > "{run_dir}/doc-urls-merged.json"
@@ -96,9 +86,9 @@ uv run {mergeDocUrlsHelper} --scope-type "{scope_type}" --detected-file "{run_di
 
 ### 4. Write Enriched Brief
 
-**Resolve `{writeSkillBriefHelper}`** from `{writeSkillBriefProbeOrder}`; first existing path wins. HALT if no candidate exists.
+`{writeSkillBriefHelper}` is SKF's `skf-write-skill-brief.py` helper under the module root. HALT if it is missing.
 
-Write the enriched brief through the canonical writer. It starts from the upstream brief file (`--base-brief`), keeps every field and the version it holds, replaces `doc_urls` with the merged list (`--doc-urls-file`), validates the result and writes it atomically:
+Write the enriched brief through the canonical writer. It starts from the upstream brief file (`--base-brief`), keeps every field and the version it holds (less one leading `v`, which it drops with a warning), replaces `doc_urls` with the merged list (`--doc-urls-file`), validates the result and writes it atomically:
 
 ```bash
 uv run {writeSkillBriefHelper} write --target {forge_data_folder}/{skill_name}/skill-brief.yaml --base-brief "{brief_path}" --doc-urls-file "{run_dir}/doc-urls-merged.json" > "{run_dir}/brief-write.json"

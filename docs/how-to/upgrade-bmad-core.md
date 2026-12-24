@@ -30,7 +30,7 @@ On BMAD v7 a move is a change of pinned refs. `docs/governance/bmad-module-set.t
 - You are moving the estate from BMAD v6 to v7, or back. The order around that merge and the way back from it are [Cut over to BMAD v7, and the way back](cut-over-to-bmad-v7.md).
 
 :::caution
-Do not move BMAD skills by editing `.agents/skills/`, the lock or the module set by hand: the lock check (`pixi run -e pyforge-guild skill-lock-check`) holds the three to each other and reds a hand edit. Skill Forge is not in the lock; the apply lays its folders from its conda package, so move its pin in `pixi.toml` and `pixi.lock`, not its folders.
+Do not move BMAD skills by editing `.agents/skills/`, the lock or the module set by hand: the lock check (`pixi run -e pyforge-guild skill-lock-check`) holds the three to each other and reds a hand edit. It also holds the scripts setup copies to `_bmad/<row name>/scripts/`, which agent sessions run, to the digest the apply recorded in the row: a file changed, added or removed there reds it. Skill Forge is a row like any other since steward Story 173.1 (`skf`, from its own repository): move it with `--source skf`.
 :::
 
 :::note
@@ -98,12 +98,12 @@ The apply refuses, before any branch exists, a ref that is a branch name, a dirt
 3. writes each moved row's `commit` from the lock;
 4. runs the estate's setup step (`scripts/bmad_setup.py`) with the tracked answers, and stops if it fails;
 5. runs the override check (`scripts/bmad_override_check.py`), and stops on a render that halts;
-6. lays Skill Forge's folders under `.agents/skills/` from the conda package `pixi.lock` pins, each linked into `.claude/skills/` and `.devin/skills/`; a folder equal to the package in content and in each file's executable bit is left as it is;
+6. writes into each row's `scripts_digest` the digest of the scripts setup laid for that module (`_bmad/<row name>/scripts/`), or takes the line away when setup lays none;
 7. stages the skill folders, the lock and the module set, and runs the lock check with its layout rules, which stops it on any finding.
 
 Two more forms take no `--target`, `--source` or `--target-tree`, and refuse each: `--apply --restore` restores the skill folders from the lock by the Skills CLI's frozen form, and `--apply --update` moves skills by its update form, which names no agent to the CLI (its `update` takes no `-a`). An update can move a skill to a ref no row of the module set names; the lock check then stops the apply and names the skill, so the module set is moved on purpose, never by the update.
 
-The apply leaves the checkout on the review branch with the changes uncommitted. Review the diff, commit, and land it through a pull request like any other change. An apply whose installs change nothing beside the module set is reported as a refusal, not a success. `_bmad/custom/**` may change only by a rename the pre-flight named (setup moves the override to the new name, bytes kept); the scripts `docs/governance/bmad-estate-scripts.toml` lists, and `_bmad/skf/**`, keep their bytes. Any other change fails the apply and is named.
+The apply leaves the checkout on the review branch with the changes uncommitted. Review the diff, commit, and land it through a pull request like any other change. An apply whose installs change nothing beside the module set is reported as a refusal, not a success. `_bmad/custom/**` may change only by a rename the pre-flight named (setup moves the override to the new name, bytes kept); the scripts `docs/governance/bmad-estate-scripts.toml` lists keep their bytes. Any other change fails the apply and is named.
 
 ### 4. Prove it landed
 
@@ -113,7 +113,7 @@ pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init
 
 `prove-landed` (alias `verify`) gives one pass or fail verdict from four rows, in order:
 
-1. `skill-lock-check`: the lock, the module set and the skill folders agree (`scripts/skill_lock_check.py`, with its layout rules).
+1. `skill-lock-check`: the lock, the module set and the skill folders agree, and each module's laid scripts match the digest in its row (`scripts/skill_lock_check.py`, with its layout rules).
 2. `bmad-override-check`: every override renders (`scripts/bmad_override_check.py`). A check that cannot run fails the row: with its exit code when it ends (on a tree where setup has not run, `_bmad/render/.gitignore` is missing and the check exits 2, so run `pixi run -e pyforge-guild bmad-setup` first), and with the reason when it cannot be launched or does not end within 300 seconds.
 3. `ticket-store`: `tickets.py status` answers with no problem, for the program and for each initiative. The row names the folder of each problem.
 4. Each loop home, by marshal's own answer: `marshal homes` lists the homes, and `marshal preflight <slug> --check` judges each one and writes nothing. A failed home's line carries marshal's finding codes. A home marshal passes with warnings passes the gate, and its line says so.
@@ -151,6 +151,8 @@ The move is done when the pre-flight for the new ref reports nothing that stops 
 
 ## Tips
 
-- The v7 apply has run against fixtures only (steward Story 165.1): every program it runs was a stand-in, and no test fetches the target. The next move is its first run with the real Skills CLI, setup and network. The sample in step 1 is the pre-flight run for this page at the installed ref, `v7.3.0`, against a stand-in target built from the installed skill folders; it reported nothing.
+- No test runs the real Skills CLI, setup or the network: every program the tests' apply runs is a stand-in. The apply ran with all three on 2026-12-24 for the row `skf` at `v14.2.0` and exited 0 (steward Story 173.1). The sample in step 1 is the pre-flight run for this page at the installed ref, `v7.3.0`, against a stand-in target built from the installed skill folders; it reported nothing.
+- To install a module the set does not hold yet, write its `[[source]]` row (with the commit its tag resolves to) and the answers its setup questions need, take its names off `docs/governance/estate-skills.toml`, commit, then run the pre-flight and the apply with `--source <row>`. A folder the module no longer ships is yours to remove in the same commit; the lock check names one that stays.
+- In a clone whose BMAD setup never ran, run `pixi run -e pyforge-guild bmad-setup` before any of this, and before you write a new module's answers: setup refuses an answer no installed module asks for, and it writes the gitignored `_bmad/custom/config.user.toml`, which an apply that is the first to write it reports as a change of `_bmad/custom` and is not ok (both seen in a scratch clone, 2026-12-24).
 - The duty never calls the BMAD project switch, and it writes no release catalog: the 6.x catalogs under `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/` are archived: no steward code reads them, and one test of the conda-forge-expert skill still checks their renames.
 - A configuration pin in `_bmad/custom/config.toml` must sit at setup's own key path. The same key at a second path makes skill rendering halt with "ambiguous config value".

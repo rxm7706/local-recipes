@@ -1,5 +1,5 @@
 ---
-nextStepFile: 'external-validators.md'
+nextStepFile: 'step-hard-gate.md'
 outputFile: '{report_file}'
 outputFormatsFile: 'assets/output-section-formats.md'
 coherenceNaiveFile: 'references/coherence-naive.md'
@@ -9,15 +9,11 @@ coherenceAggregationScript: 'scripts/aggregate-coherence.py'
 # hard gate (step 4c) reads and the Gap Report is rendered from.
 ledgerFile: '{forge_version}/test-findings-{run_id}.json'
 gapLedgerScript: 'scripts/gap-ledger.py'
-# Resolve `{scanSkillMdStructureHelper}` to the first existing path (§1): both
+# `{scanSkillMdStructureHelper}` (§1): both
 # modes take their structural facts, export usage counts and reference
 # checks from it, so no step greps SKILL.md by hand.
-scanSkillMdStructureProbeOrder:
-  - '{project-root}/_bmad/skf/shared/scripts/skf-scan-skill-md-structure.py'
-  - '{project-root}/src/shared/scripts/skf-scan-skill-md-structure.py'
+scanSkillMdStructureHelper: '{project-root}/_bmad/skf/scripts/skf-scan-skill-md-structure.py'
 ---
-
-<!-- Config: communicate in {communication_language}. Test report prose in {document_output_language}. -->
 
 # Step 4: Coherence Check
 
@@ -37,7 +33,7 @@ Display the line it prints, as the run's last line, then stop. If the emitter ex
 
 Read `testMode` from `{outputFile}` frontmatter.
 
-**Resolve `{scanSkillMdStructureHelper}`** from `{scanSkillMdStructureProbeOrder}`; first existing path wins. Both modes run it. If no candidate exists, HALT (`halt_reason: "helper-missing"`, phase `coherence-check:scan`). Any command of it below that exits non-zero: HALT with its stderr (`halt_reason: "helper-failed"`, phase `coherence-check:scan`).
+`{scanSkillMdStructureHelper}` is SKF's `skf-scan-skill-md-structure.py` helper under the module root. Both modes run it. If it is missing, HALT (`halt_reason: "helper-missing"`, phase `coherence-check:scan`). Any command of it below that exits non-zero: HALT with its stderr (`halt_reason: "helper-failed"`, phase `coherence-check:scan`).
 
 **IF naive mode → load `{coherenceNaiveFile}` and follow it (§2 and §2b), then continue at §6.**
 **IF contextual mode → load `{coherenceContextualFile}` and follow it (§3 to §5c), then continue at §6.**
@@ -64,7 +60,7 @@ Exit 0: write the format, with the render's output unchanged where it places it,
 
 Then record every coherence gap in the gap ledger `{ledgerFile}`: the hard gate (step 4c) decides from it, and the report step renders the Gap Report from it. `{gapLedgerScript}` (it resolves relative to the skill root) writes the record of each gap a script found from that script's file, with the severity and category the Gap Severity table gives it and a fixed title, Source and Remediation. Run the commands of this run's mode:
 
-- **Naive mode:** the §2.1, §2.2 and §2.5 findings are High `structural` gaps and the §2.3, §2.4 and §2.6 findings Medium `structural` gaps; the §2.7 finding is a Medium `scripts-assets` gap. The scan files give all but §2.5's, with one `--served` for each family §2.1 found served by another heading:
+- **Naive mode:** the §2.1, §2.2 and §2.5 findings are High `structural` gaps and the §2.3, §2.4 and §2.6 findings Medium `structural` gaps; the §2.7 finding is a Medium `scripts-assets` gap, and §2.5's advice an Info `observation` gap. The scan files give all but §2.5's, with one `--served` for each family §2.1 found served by another heading:
 
   ```bash
   uv run {gapLedgerScript} append --ledger "{ledgerFile}" --stage coherence-check --from structure --input "{run_dir}/required-sections.json" --input "{run_dir}/structure.json" --input "{run_dir}/usage-scope.json" [--served <family>]...
@@ -93,10 +89,10 @@ Rely on the JSON of each command:
 
 ### 7. Report Coherence Results
 
-Report the coherence result to the user, then proceed to external validation:
+Report the coherence result to the user, then proceed to the hard gate:
 
-- **Naive mode:** the count of structural issues found (the coherence category is not scored — its weight redistributes to coverage).
-- **Contextual mode:** the reference-validity ratio, the integration-completeness ratio, the combined coherence percentage, and the issue count — full details are in the Coherence Analysis section.
+- **Naive mode:** the count of structural issues found (the coherence category is not scored; its weight redistributes to coverage).
+- **Contextual mode:** the reference-validity ratio, the integration-completeness ratio, the combined coherence percentage, and the issue count; full details are in the Coherence Analysis section.
 
-Append `'coherence-check'` to `stepsCompleted` in the `{outputFile}` frontmatter, then load and execute {nextStepFile}.
+Append `'coherence-check'` to `stepsCompleted` in the `{outputFile}` frontmatter. When it lacks `'external-validators'` (Tessl Review waited for this step, or an older Skill Forge began the run), load and execute `references/external-validators.md`; otherwise load and execute {nextStepFile}.
 

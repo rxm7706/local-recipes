@@ -999,11 +999,12 @@ mypy = ">=2.5.0"
 pre-commit = ">=4.7.0"
 # The active members of recipes/bmad-suite/suite-members.yaml that conda-forge holds, at the pins
 # local-recipes carries: bmad-method comes from the python feature, bmad-loop is pyforge-marshal's
-# run-dep, skill-forge is in the linux-64 table below, and bmad-eval-quality is here. No table of
+# run-dep, and bmad-eval-quality is here. No table of
 # this file names a bmad package that conda-forge lacks (steward Story 173.2, operator ruling of
-# 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The skills of the other two
-# active members come without their conda packages: TEA's from the module set
-# (docs/governance/bmad-module-set.toml, the `tea` row) and manticore's from the studio's own
+# 2026-12-24; tests/meta/test_bmad_packages_come_from_conda_forge.py). The skills of the other three
+# active members come without their conda packages: TEA's and Skill Forge's from the module set
+# (docs/governance/bmad-module-set.toml, the `tea` and `skf` rows; Skill Forge's conda package holds
+# its command line and no skill since version 13, steward Story 173.1) and manticore's from the studio's own
 # install (docs/how-to/manticore-studio.md). TEA's commands left with its package, so warden's
 # optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1).
 bmad-eval-quality = ">=10.3.0"
@@ -1019,7 +1020,6 @@ pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2
 marp-cli = ">=4.2.3"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either: the estate is on nodejs 24 until the finding:nodejs-26-lts items in docs/foundry/upstream-todos.yaml close. Bump both sites together then.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
-bmad-module-skill-forge = ">=12.0.0,<13"  # Story 63.6 (STEWRD-CAP-152): `steward upgrade` re-applies local skill edits from the packaged skf source (release catalog `packaged_source`), and only the Guild env exists at runtime -- mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin (conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on)
 tmux = ">=3.8a_"                    # bmad-loop's spin multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
 codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
 caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
@@ -1395,7 +1395,7 @@ description = "steward Story 164.2 (STEWRD-CAP-192): every override in _bmad/cus
 cmd = "python scripts/bmad_override_check.py"
 
 [feature.guild-tasks.tasks.skill-lock-check]
-description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/, .claude/skills/ and .devin/skills/ to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in .claude/skills/ and .devin/skills/; no name a locked retired.toml lists; every entry locked or on the estate's list. Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
+description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/, .claude/skills/ and .devin/skills/ to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in .claude/skills/ and .devin/skills/; no name a locked retired.toml lists; every entry locked or on the estate's list; the scripts setup lays for a module under _bmad/<row name>/scripts/ equal to the digest the upgrade duty recorded in its row (Story 173.1). Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
 cmd = "python scripts/skill_lock_check.py"
 
 [feature.guild-tasks.tasks.realization-register-check]
@@ -2647,7 +2647,6 @@ graphviz2drawio = ">=1.2.0"       # Convert Graphviz .dot files to draw.io .draw
 mlx = ">=0.32.4"                  # Apple's array framework (Linux build via libblas/lapack)
 mlx-lm = ">=0.32.2"               # noarch — opt-in alternative LLM runner on Linux, parity with macOS dep set
 tmux = ">=3.8_"                  # terminal multiplexer — bmad-loop spawns coding-agent sessions in tmux (docs/specs/bmad-loop-adoption.md)
-bmad-module-skill-forge = ">=12.0.0,<13"  # Skill Forge npx-wrapper CLI (the skf module itself installs into _bmad via bmad-method). linux-64 only here for now (spec-bmad-suite-channel-product); conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on
 ocrmypdf = ">=17.15.1"            # OCR text layer for scanned PDFs. linux-64 only here: ocrmypdf itself is
                                   # noarch, but hard-deps pngquant, which conda-forge ships only on
                                   # linux-64/osx-64 (no osx-arm64, no win-64).

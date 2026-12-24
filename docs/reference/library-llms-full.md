@@ -31,7 +31,8 @@ build rather than conda-forge's own, since the latter's `nodejs >=26.10`
 requirement conflicts with `pyforge-foundry-full`'s libabseil pin as well
 as codegraph's) and 2026-09-26 (version-floor re-sync: 57 floors caught up to
 `pixi.toml` after a `pixi upgrade` pass, prose untouched except the channel moves:
-`bmad-loop`, `caveman-installer`, `codegraph`, `bmad-module-skill-forge`,
+`bmad-loop`, `caveman-installer`, `codegraph`, Skill Forge (out of the lock since
+steward Story 173.1),
 `fastmcp`/`fastmcp-slim`, `kedro-mcp`, `silo` and `openfeature-flagd-api`
 now resolve from conda-forge and their SelfExplainML
 channel pins are gone) and 2026-10-10 (Story 67.9: conda-recipe-manager + dbt-core catalog entries — crm click cap >=8.2.1,<=8.4.1, feedstock PR #46, feedstock PR #44 closed unmerged 2026-09-01, sbom-crm-click-cap; prose only, `llms-full-check` unchanged) and 2026-11-13 (scribe Story 31.4: § 1a's `tornado` entry removed as a ghost — atlas Story 48.3 deleted `pyforge/atlas/views/` and dropped `bokeh`, `tornado` and `starlette` from atlas's nested manifest and `pyproject.toml`; `bokeh` keeps its § 8 entry for the envs that still list it, and the catalog carries no `starlette` entry to reword). Channels:
@@ -723,8 +724,8 @@ Agent2Agent (A2A) & ACP:
 
 All in `local-recipes` unless noted (bmad-method also in the base `python` feature). Every one comes from
 conda-forge: steward Story 173.2 (operator ruling of 2026-12-24) took the bmad packages that only SelfExplainML
-holds out of the lock. TEA's skills, the utility skills and the four labs skills are in the tree through the module
-set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
+holds out of the lock. The skills of TEA and of Skill Forge, the utility skills and the four labs skills are in the
+tree through the module set (`docs/governance/bmad-module-set.toml`), and manticore's are in Herald's studio
 (`docs/how-to/manticore-studio.md`); each set of skills is laid without its conda package. TEA's commands left with
 its package, so warden's optional scanner `tea-test-review` finds none to run (DW-steward-173-2-1). These power the
 planning/dev workflow documented in `CLAUDE.md` and `_bmad-output/`.
@@ -944,7 +945,6 @@ CVEs), `inventory-channel` (conda/PyPI/npm/crates mirrors), `detail-cf-atlas[-vd
 
 Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-test.pypi-dependencies]` removed) and OpenFeature/Liquibase landed on the host. **`factory_boy`** and **`django_coverage_plugin`** are the conda names (not `factory-boy` / `django-coverage-plugin`). **`redis-py`** is the Redis client (never the `redis` conda package). OpenFeature quartet is **SelfExplainML**.
 - **argon2-cffi** (>=25.1.0) — password hashing (Django/allauth).
-- **bmad-module-skill-forge** (>=12.0.0,<13) — BMAD Skill Forge module (conda-forge).
 - **cachebox** (>=5.2.3) — fast in-process cache.
 - **crispy-bootstrap5** (>=2026.9) — django-crispy-forms Bootstrap 5 template pack.
 - **cron-descriptor** (>=2.3.21) — human-readable cron strings (django-celery-beat).
