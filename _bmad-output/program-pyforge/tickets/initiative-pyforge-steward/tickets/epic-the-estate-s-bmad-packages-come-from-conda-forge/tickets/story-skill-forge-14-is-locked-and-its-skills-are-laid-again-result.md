@@ -20,6 +20,7 @@ The build stopped on 2026-12-24 without moving Skill Forge. The conda package `b
 
 - Operator ruling 2026-12-07 (y), "Outside, from conda package (Recommended)", keeps Skill Forge outside the Skills CLI lock and lays it from the conda package. That cannot be done at 13 or later.
 - STEWRD-REQ-83 asks for the `skf-*` folders to equal the locked record's, and STEWRD-REQ-66 for the module tree and sixteen skills to equal the pinned conda package. No 14.0.2 record holds such folders.
+- STEWRD-CAP-193 asks that Skill Forge keep working on a v7 tree with its module tree `_bmad/skf/` outside the lock, each station skill still validating. That holds today at 12.0.0.
 
 ## Verification & AC Proof
 
