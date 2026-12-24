@@ -206,11 +206,11 @@ directory or, with no run, under the loop home's `sessions/`; `MRS-GATE-017` say
 
 **Land** (`marshal land <slug>`) [SRC:src/pyforge/marshal/cli/land.py:L206]: takes one project's wave from passed
 gates to merged: it opens or updates the wave's pull request, reads each required check once, refuses on a red check
-or on a warning nobody acknowledged, and else merges it. It keeps the `loop/<slug>` branch, also where the policy asks
-to delete it (`MRS-LAND-012`) [SRC:src/pyforge/marshal/cli/land.py:L362-L376]. After the merge it commits any deferred
-work it promotes in the root checkout, pushes the `done` marks of the wave's tickets to `origin/main`, and fast-forwards
-the loop home where `landing_resync` is on, the merge strategy is `merge` and no run is live. It merges and pushes, so
-run it when asked.
+or on a warning nobody acknowledged, and else merges it. It keeps the `loop/<slug>` branch, also where the policy or
+`--retire-live-branch` asks to delete it (`MRS-LAND-012`) [SRC:src/pyforge/marshal/cli/land.py:L362-L376]. After the
+merge it commits any deferred work it promotes in the root checkout, pushes the `done` marks of the wave's tickets to
+`origin/main`, and fast-forwards the loop home where `landing_resync` is on, the merge strategy is `merge` and no run is
+live. It merges and pushes, so run it when asked.
 
 **Watch** (`marshal watch`) [SRC:src/pyforge/marshal/cli/watch.py:L153]: what moved since the last look in one run
 (`--project` with `--run`), one station (`--project`) or the fleet (`--fleet`), and when to look again. It writes no
