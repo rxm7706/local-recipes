@@ -38,9 +38,9 @@ that the recipe packages needs no change. `refresh-langchainhub-packaging` is su
 For a fault in a project's code that a recipe could patch round, where neither change has to come first, this page gives
 no rule.
 
-A `feedstock` item's `target.repo` is the conda-forge feedstock that has to change. A package that conda-forge does not
-hold yet has no feedstock, so a `feedstock` item about it names conda-forge's staged-recipes repository instead. A
-`target` of kind `pr-close`, which closes a pull request of ours, goes with `ours`.
+A `feedstock` item's `target.repo` is the conda-forge feedstock whose change would clear the item. A package that
+conda-forge does not hold yet has no feedstock, so a `feedstock` item about it names conda-forge's staged-recipes
+repository instead. A `target` of kind `pr-close`, which closes a pull request of ours, goes with `ours`.
 
 The check holds two of these things, and reports an item that breaks one:
 

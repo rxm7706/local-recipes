@@ -18,7 +18,7 @@ are the first builder's, and `list_items.py` and `lock_users.py` the finishing b
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| V1: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood | `scripts/upstream_todos_check.py:29`, `:31`, `:32` are tuples, compared at `:144`, `:149`, `:185` | `tests/scripts/test_upstream_todos_check.py:154`, which asserts exit 1 at `:168`. Red: `runs.py`, the test file of this tree with the script as at `d0845972`. Green: `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_upstream_todos_check.py -q -p no:cacheprovider` | red: exit 1, `13 failed, 44 passed`. Six of the failures are this test's six cases, with six `TypeError: cannot use` lines. The other seven are agreement cases, below. Green: exit 0, `57 passed` |
+| V1: a list in `state`, `decided_by` or `target.kind` gives a finding and exit 1, by a test that fails on the check as it stood | `scripts/upstream_todos_check.py:29`, `:31`, `:32` are tuples, compared at `:144`, `:149`, `:185` | `tests/scripts/test_upstream_todos_check.py:154`, which asserts exit 1 at `:168`. Red: `runs.py`, the test file of this tree with the script as at `d0845972`. Green: `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_upstream_todos_check.py -q -p no:cacheprovider` | red: exit 1, `13 failed, 44 passed`. Six of the failures are this test's six cases, with six `TypeError: cannot use` lines. The other seven are the five cases of `test_a_feedstock_item_whose_target_is_no_conda_forge_recipe_home` and the two of `test_a_pr_close_target_that_is_not_ours`, under the heading on agreement below. Green: exit 0, `57 passed` |
 | V2: each of the three untested findings has a test that fails with the finding removed | `scripts/upstream_todos_check.py:112`, `:124`, `:128`; tests at `tests/scripts/test_upstream_todos_check.py:173`, `:178`, `:185` | `mutate.py` on this tree: it replaces one `findings.append` with `pass` on a copy and runs the three tests | `7 passed, 50 deselected` with the script as written; `3 failed`, `1 failed` and `3 failed` with the findings at `:112`, `:124` and `:128` removed |
 | V2, before the three tests | the same three findings | `mutate_base.py` takes both the test file and the script from `d0845972`; `runs.py` takes the test file from `d0845972` and the script from this tree | `mutate_base.py`: `33 passed` as written and with each of the three removed. `runs.py`: `1 failed, 32 passed` as written and with each of the three removed; the failing case is `test_known_fix_kinds_pass[feedstock]`, which aims a `feedstock` item at `org/repo` |
 | V3: the how-to says which `fix_kind` an item takes when either fix would clear it | `docs/how-to/track-upstream-todos.md:26`-`:39` | `sed -n 26,39p docs/how-to/track-upstream-todos.md` | `:26`, when a change in the project and one to a recipe would both work, name the one that has to come first. `:28`-`:32`, the operator's three cases ("Copied cap = source", `docs/dreams/pyforge-steward.md:13299`). `:34`-`:36`, the page's own reading, marked as not the operator's words. `:38`-`:39`, no rule for a fault in a project's code that a recipe could patch round: that case of this line is open, see Not covered |
@@ -42,7 +42,8 @@ The first text of this Story said that two items read `source`. One did: `node26
 
 ### A target and its `fix_kind` agree
 
-The `verify` line does not ask for this; the finishing round's brief did. The check reports two disagreements
+The `verify` line does not ask for this. The finishing round's brief asked that an item's `fix_kind` and its
+`target.kind` agree; the rule on `target.repo` is the finishing builder's addition. The check reports two disagreements
 (`scripts/upstream_todos_check.py:187`-`:201`, and the how-to says both at `:45`-`:53`):
 
 - a `feedstock` item whose `target.repo` is neither named like a conda-forge feedstock nor conda-forge's
@@ -74,7 +75,8 @@ on altered copies of the registry, each a change to the moved item:
   dependencies, and the how-to gives no rule for a fault in a project's code that a recipe could patch round (`:38`).
   Whether such a rule is wanted is the operator's to say.
 - The page's reading at `:34`-`:36` is not the operator's wording.
-- `probe_fields.py` puts a list, then a mapping, in each of 18 fields of one item, with `state` `proposed`, `tracking`
+- `probe_fields.py` puts a list, then a mapping, in each of 17 fields of one item (two of them inside `target`) and in the registry's
+  `schema_version`, with `state` `proposed`, `tracking`
   or `retired`, and calls the check: `108 runs, 0 raised` on this tree. It does not try `drafted`, `filed` or
   `resolved`, or a value nested inside `evidence` or `history`.
 - The blockers of the other 15 items were not re-read upstream.
