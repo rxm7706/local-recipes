@@ -144,7 +144,7 @@ python build-locally.py --filter "win*"
 ```bash
 # Native host platform — fast, no Docker
 pixi run -e cfe recipe-build recipes/<name>
-# Same build with no system or user pixi / rattler-build configuration (no mirror):
+# Same build with no rattler or rattler-build configuration loaded (no mirror from them):
 CFE_RATTLER_NO_CONFIG=1 pixi run -e cfe recipe-build recipes/<name>
 
 # Cross-platform (downloadable artifact for staged-recipes platforms the

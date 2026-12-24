@@ -256,13 +256,15 @@ fi
 
 CMD+=(--output-dir "${OUTPUT_DIR}" --test skip)
 
-# CFE_RATTLER_NO_CONFIG=1: build without the system and user pixi / rattler-build
-# configuration, so a mirror or a default channel there cannot change what the
-# build resolves against. Off by default: behind a firewall that mirror is the
-# only route to conda-forge (operator decision of 2026-12-23).
+# CFE_RATTLER_NO_CONFIG=1: build without the rattler and rattler-build
+# configuration (~/.config/rattler/config.toml, ~/.config/rattler-build/config.toml
+# and the system files), so a mirror or a default channel there cannot change what
+# the build resolves against. rattler-build does not read pixi's ~/.pixi/config.toml.
+# Off by default: where a rattler configuration carries a mirror, it is the only
+# route to conda-forge behind a firewall (operator decision of 2026-12-23).
 if [[ "${CFE_RATTLER_NO_CONFIG:-}" == "1" ]]; then
   CMD+=(--no-config)
-  echo "→ --no-config (CFE_RATTLER_NO_CONFIG=1): no pixi or rattler-build configuration is loaded" >&2
+  echo "→ --no-config (CFE_RATTLER_NO_CONFIG=1): no rattler or rattler-build configuration is loaded" >&2
 fi
 
 echo "→ host=${HOST_PLATFORM}  target=${TARGET_PLATFORM}  config=${CONFIG}" >&2

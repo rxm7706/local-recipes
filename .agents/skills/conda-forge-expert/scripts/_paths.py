@@ -126,10 +126,11 @@ RATTLER_NO_CONFIG_ENV = "CFE_RATTLER_NO_CONFIG"
 def rattler_no_config_args() -> list[str]:
     """``["--no-config"]`` when ``CFE_RATTLER_NO_CONFIG`` is ``1``, else ``[]``.
 
-    rattler-build loads the system and user pixi configuration and its own unless it is told not to, so a
-    mirror or a default channel there changes what a build resolves against. That is wanted behind a
-    firewall, where the mirror is the only route to conda-forge, so the switch is off by default (operator
-    decision of 2026-12-23). A build that has to match conda-forge, such as the one before a submission, sets
+    rattler-build loads the shared rattler configuration (``~/.config/rattler/config.toml`` and the system
+    file) and its own unless it is told not to, so a mirror or a default channel there changes what a build
+    resolves against. It does not read pixi's ``~/.pixi/config.toml`` (0.81.0, run on 2026-12-23; its
+    ``--help`` says otherwise). Where a rattler configuration carries a mirror, that is the only route to
+    conda-forge behind a firewall, so the switch is off by default (operator decision of 2026-12-23). A build that has to match conda-forge, such as the one before a submission, sets
     it. ``local_builder.py`` and ``refresh_wave.py`` call this; the shell wrappers ``native-build.sh`` and
     ``cross-build.sh`` read the same variable themselves.
     """

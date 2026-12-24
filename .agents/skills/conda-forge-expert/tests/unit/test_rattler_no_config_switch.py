@@ -1,9 +1,11 @@
 """`CFE_RATTLER_NO_CONFIG=1` makes every build of the skill pass `--no-config`.
 
-rattler-build loads the system and user pixi configuration and its own unless it is
-told not to (0.81.0), so a mirror or a default channel in `~/.pixi/config.toml`
-changes what a local build resolves against. That is wanted behind a firewall and
-is the reason the switch is off by default (operator decision of 2026-12-23). A
+rattler-build loads the shared rattler configuration and its own unless it is told
+not to (0.81.0: `~/.config/rattler/config.toml`, `~/.config/rattler-build/config.toml`
+and the system files; not pixi's `~/.pixi/config.toml`), so a mirror or a default
+channel there changes what a local build resolves against. Where that mirror is the
+only route to conda-forge the configuration has to load, which is the reason the
+switch is off by default (operator decision of 2026-12-23). A
 build that has to match conda-forge, such as the one before a submission, sets the
 switch, and the local builder's result names the configuration rattler-build
 loaded.
