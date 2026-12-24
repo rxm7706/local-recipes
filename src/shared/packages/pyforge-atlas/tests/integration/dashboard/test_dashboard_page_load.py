@@ -13,11 +13,12 @@ that left a range filter's value out failed a healthy page.
 
 It does so over the static fixture data root the browser tests use, where the grounded pages have rows, and over a data
 root that does not exist, where each page owes its honest-empty state and not a failure. Two tests hold the gate itself:
-a loader that raises still answers 200, and the gate fails on it. One runs the live-scan page's submit callback, the one
-other server callback the dashboard defines, with the scan itself replaced.
+a loader that raises still answers 200, and the gate fails on it. One runs the submit callback of one of the two
+live-scan pages, with the scan itself replaced. A filter's own callback and a page's reset callback are not run here.
 
 The request relies on names private to Vizro (``__on_page_load_action_<page id>``, the ``vizro-notifications``
-component), read against Vizro 1.0.1. A release that renames them fails ``post_action`` loudly, on its own assertion.
+component), read against Vizro 1.0.1. A release that renames the action fails ``open_page`` on its own assertion; one
+that renames the notifications component fails the test of the loader that raises.
 """
 
 from __future__ import annotations
@@ -206,7 +207,7 @@ def test_a_healthy_page_with_a_range_filter_opens_with_no_error_notification():
 
 
 def test_the_scan_page_s_submit_callback_fills_its_table_and_its_status(built, bmad_fixture, monkeypatch):
-    """The dashboard's one other server callback: the live-scan page hands the scanned frame to its own table."""
+    """A live-scan page's submit callback hands the scanned frame to the page's own table (`env-inspect` shares the code)."""
     frame = pd.DataFrame({"conda_name": ["stub-row-7"], "version": ["1"]})
     seen: list[tuple[str, str | None]] = []
 

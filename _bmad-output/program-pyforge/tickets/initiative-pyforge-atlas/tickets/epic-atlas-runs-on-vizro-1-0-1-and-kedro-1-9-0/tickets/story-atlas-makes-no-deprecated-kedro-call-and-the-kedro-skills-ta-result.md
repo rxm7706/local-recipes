@@ -35,3 +35,8 @@ review: none
 - Should-fix: `AGENTS.md` of the package still showed `session.run(pipeline_name=...)`. It shows `pipeline_names=[...]`.
 - Note: the test of the tracked skill copy holds its Atlas heading and its recorded version, not the audited body. Left as it is: the three files are unchanged by this branch, and git holds their bytes.
 - Sound, as the reviewer read it: the install task refuses on drift and writes nothing; every hook spec atlas registers is in `cap18.py`.
+
+2026-12-24, a second independent reviewer on `01c91e41`: PASS, nothing blocks.
+
+- Should-fix: "a run is named on both planes" was not true in effect. The span carries the name on the Dagster plane, and is never closed there: `kedro-dagster` calls `after_pipeline_run` with `run_results=None` and no `run_result`, which `AtlasObservabilityHooks.after_pipeline_run` declares, so pluggy raises `HookCallError` (the reviewer ran it with every hook of `settings.HOOKS` and `kedro-dagster`'s real call: no finished span). That is residual (1) of `DW-AD23-2`, open since Story 10.6, with a test that pins the raise. This Story leaves it open and the Dream entry now says so: it changes a hook signature and ten call sites of another Story's tests, and the row has three more residuals.
+- Sound, as the reviewer ran it on a copy: with the fallback removed, three observability tests and the source scan fail; the precedence is `pipeline_names`, then `pipeline_name`, then `__default__`.

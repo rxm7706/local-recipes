@@ -433,7 +433,7 @@ All in `local-recipes`.
 - **dagster** (>=1.13.28) — asset-based data orchestrator: software-defined assets,
   schedules, sensors, partitions, type-checked IO. The estate resolves 1.13.28, not
   conda-forge's newest: dagster-dg-cli and dagster-dg-core 1.13.29 and later require
-  `typer <0.26`, and the estate locks typer 0.27 (`docs/foundry/upstream-todos.yaml`,
+  `typer <0.26`, and the estate locks typer 0.27 and later (`docs/foundry/upstream-todos.yaml`,
   `dagster-dg-typer-cap`).
 - **dagster-webserver** (>=1.13.28) — the Dagster UI (`dagster dev`).
 - **dagster-pipes** (>=1.13.28) — run external-process transform logic (scripts,

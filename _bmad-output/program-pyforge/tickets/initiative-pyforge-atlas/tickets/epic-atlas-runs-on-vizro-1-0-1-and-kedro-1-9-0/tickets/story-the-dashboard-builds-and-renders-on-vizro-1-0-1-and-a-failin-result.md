@@ -38,3 +38,9 @@ review: none
 - Note: the Story's two tasks had no row here. They have one.
 - Note: one test's docstring still said "Vizro 0.1.60 ships neither". It says "Vizro" now.
 - Sound, as the reviewer read it: no removed Vizro name is left in code, and the 22 renamed lines build.
+
+2026-12-24, a second independent reviewer on `01c91e41`: PASS, nothing blocks.
+
+- Should-fix: the module's docstring called the scan submit "the one other server callback the dashboard defines". The dashboard also defines the second scan page's submit, a filter's own callback and a page's reset callback; the docstring says which one is run and which are not.
+- Note: on the fixture data one page builds a filter, a dropdown, so the two gate tests over real pages pass with the state left out too; the range-filter test carries the default-selection check.
+- Sound, as the reviewer ran it on a copy: with `app.py:759` put back, the scan test fails; with the state left out, the range test fails; with one page's table removed, both gate tests fail and name it. `control_values` gives a value for a dropdown, a slider, a date picker and a switch, and leaves no state behind.
