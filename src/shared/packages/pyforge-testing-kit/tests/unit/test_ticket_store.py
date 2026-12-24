@@ -289,6 +289,22 @@ def test_install_tickets_script_copies_the_script_and_its_folder(tmp_path):
     assert (installed.parent / "frontmatter.py").is_file()
 
 
+def test_install_tickets_script_leaves_the_checkout_s_bytecode_behind(tmp_path):
+    """A checkout where something has imported the script holds ``__pycache__`` beside it (running the script writes
+    none). A built estate that commits its whole tree would track that bytecode, which ``skill-lock-check`` refuses
+    under a module's laid scripts."""
+    source = tmp_path / "source"
+    script = planning_store.tickets_script(source)
+    script.parent.mkdir(parents=True)
+    script.write_text("print('tickets')\n", encoding="utf-8")
+    cache = script.parent / "__pycache__"
+    cache.mkdir()
+    (cache / "tickets.cpython-314.pyc").write_bytes(b"bytecode of this machine")
+    installed = install_tickets_script(tmp_path / "built", source)
+    assert installed.is_file()
+    assert not (installed.parent / "__pycache__").exists()
+
+
 def test_install_tickets_script_refuses_a_checkout_without_the_script(tmp_path):
     with pytest.raises(FileNotFoundError, match="no ticket-tree script"):
         install_tickets_script(tmp_path / "built", tmp_path / "empty")
