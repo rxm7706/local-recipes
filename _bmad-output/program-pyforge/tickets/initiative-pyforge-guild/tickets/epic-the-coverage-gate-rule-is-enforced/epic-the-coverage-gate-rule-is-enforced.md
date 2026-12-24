@@ -6,6 +6,7 @@ covers: ["GATCOV-CAP-1", "GATCOV-CAP-2", "GATCOV-CAP-3", "GATCOV-CAP-4"]
 sources: []
 companions: []
 after: []
+status: done
 refined: true
 risk: low
 ---
