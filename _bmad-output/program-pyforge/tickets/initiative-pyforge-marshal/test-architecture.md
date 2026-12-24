@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 4c716f3e7a582688
-story_count: 627
+source_fingerprint: 9976b9bda08d3461
+story_count: 630
 test_file_count: 344
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 627
-- **Epics parsed:** 139
+- **Stories parsed:** 630
+- **Epics parsed:** 140
 - **Test files inventoried:** 344 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4c716f3e7a582688`
+- **Source fingerprint:** `9976b9bda08d3461`
 
 ## Risk Assessment
 
@@ -161,6 +161,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 139: Marshal runs on the ticket tree (spec-pyforge-core:CORE-CAP-16 and spec-pyforge-core:CORE-CAP-17; spec-pyforge-marshal:MARSHL-CAP-307 to spec-pyforge-marshal:MARSHL-CAP-312, and spec-pyforge-marshal:MARSHL-CAP-6, MARSHL-CAP-8, MARSHL-CAP-39, MARSHL-CAP-60, MARSHL-CAP-104, MARSHL-CAP-159, MARSHL-CAP-169, MARSHL-CAP-178, MARSHL-CAP-179, MARSHL-CAP-201, MARSHL-CAP-229, MARSHL-CAP-230, MARSHL-CAP-278, MARSHL-CAP-298 and MARSHL-CAP-303 amended, and spec-pyforge-marshal:MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105 and MARSHL-CAP-106 retiring through Story 139.22; spec-pyforge-testing-charter:TEST-CAP-8, and spec-pyforge-testing-charter:TEST-CAP-2 amended)
 - Epic 140: Marshal's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 141: Marshal dispatches builds to bmad-agent-dev (MARSHL-CAP-313)
+- Epic 142: Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)
 
 ### Low-risk epics
 
@@ -1157,6 +1158,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 141.1 | a dispatch launches bmad-agent-dev in auto mode | none observed |
 | 141.2 | the cursor mdc pilot retires with its build skills | none observed |
 | 141.3 | marshal reads no file of the retired build skills | none observed |
+| 142.1 | a blocked build and a failed review are read from the v7.3.0 result file | none observed |
+| 142.2 | a result file with no `risk` is reviewed in full, and its deferrals reach the... | none observed |
+| 142.3 | the compiled skill and the seed template say what the code does | none observed |
 
 ## Quality Gates
 

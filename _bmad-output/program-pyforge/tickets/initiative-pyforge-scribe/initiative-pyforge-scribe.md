@@ -55,6 +55,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-REQ-26 (FR-59): Scribe shall derive the estate catalog from what the v7 install records ← SCRIBE-CAP-32
 - SCRIBE-REQ-27 (FR-60): Scribe shall give every harness BMAD v7.3.0 knowledge: card, field-guide index, boot how-to, and live surfaces ← SCRIBE-CAP-44
 - SCRIBE-REQ-28 (FR-61): Scribe shall give every harness current conda-forge upstream knowledge: snapshot, operating card, pointers, and a currency check ← SCRIBE-CAP-45
+- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
 - SCRIBE-CAP-1: Scribe shall let a developer or agent capture a decision into team memory with `scribe capture` and, after review, promote a user-local entry with `--promote`.
 - SCRIBE-CAP-2: `scribe graph compile --nightly` shall read the named tool surfaces the team already uses and rebuild the knowledge graph unattended, invalidating a superseded record, never deleting it.
 - SCRIBE-CAP-3: `scribe recall` shall give a developer or agent an answer grounded in the compiled graph, identically for every caller of the same store.

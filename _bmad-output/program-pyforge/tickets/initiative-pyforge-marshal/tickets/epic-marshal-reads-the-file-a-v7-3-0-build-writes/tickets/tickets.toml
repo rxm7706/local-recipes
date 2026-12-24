@@ -1,0 +1,37 @@
+# The entries of Epic 142, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a blocked build and a failed review are read from the v7.3.0 result file"
+description = "Marshal reads a build's status and blocked reason from the result file's frontmatter without the heading `## Auto Run Result`, and reads a review's verdict from the `review` key and the `## Review` heading, where it read `## Review Triage Log`. A plan an earlier build wrote reads as it did."
+verify = "a test with a v7.3.0 result file that reads `blocked` and has no commit fails while the stop reads as stopped from outside and passes after; a test with a failed review under `## Review` fails while the land gate passes it and passes after; the tests that hold a plan's reading pass unchanged; marshal's two suites exit 0"
+covers = ["MARSHL-CAP-314", "MARSHL-REQ-267"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "a result file with no `risk` is reviewed in full, and its deferrals reach the ledger"
+description = "Where v7.3.0 has no twin of a key, marshal takes the careful reading: no `risk` means a full review, and no key asks for a follow-up review. A deferral a build records is carried to the initiative's deferred-work ledger from the file v7.3.0 writes it to."
+verify = "a test holds a result file with no `risk` at full review depth; a test with a deferral in the file v7.3.0 writes fails while no row reaches the ledger and passes after; the module text that says the v7 plan template carries `risk` says what v7.3.0 writes; marshal's two suites exit 0"
+covers = ["MARSHL-REQ-268", "MARSHL-REQ-269"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the compiled skill and the seed template say what the code does"
+description = "The compiled `pyforge-marshal` skill names both causes of the park, says a session's result is in the plan or the result file, and names the seven verbs it left out. Marshal's seed template for the Dream-first section names the result file beside the plan."
+verify = "`test_skill_follows_the_v7_store.py` fails on the skill text as it stood and passes after; the skill's cited lines land on the names they cite; the seed template's test passes with the new wording; marshal's two suites exit 0"
+covers = ["MARSHL-CAP-313"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

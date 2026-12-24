@@ -1,0 +1,49 @@
+# The entries of Epic 173, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Skill Forge 14 is locked, and its skills are laid again"
+description = "The spec of `bmad-module-skill-forge` moves from `>=12.0.0,<13` to `>=14.0.2,<15` at both sites, the pin policy's cap moves to below 15 on the operator's ruling of 2026-12-24, and the lock moves one record, 12.0.0 to 14.0.2. Steward's own step lays the sixteen `skf-*` folders, `shared` and `knowledge` from the locked package; the module tree `_bmad/skf/` and its manifest follow by Skill Forge's own update; each exported station skill still validates."
+verify = "a test that reads `pixi.lock` and the pin policy fails on the lock at 12.0.0 and passes after the move; `python -m pyforge.steward.skill_forge verify` exits 0 on the laid tree; `skill-lock-check` exits 0; `pixi lock --check` exits 0 with the pinned pixi; each of the eight `pyforge-*` station skills passes the check it passed before the move"
+covers = ["STEWRD-REQ-83", "STEWRD-CAP-193"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "the bmad packages only SelfExplainML holds leave the lock"
+description = "TEA's command-line package, `bmad-manticore`, `bmad-suite` and the seven deprecated members leave every dependency table, and the environment `bmad-suite-full` leaves with its feature. The `tea-test-review` lens runs the skill `bmad-tea-test-review` itself, and the pixi task of that name is removed; the provisioning backends that call the removed packages' installers are retired. The roster and every recipe stay."
+verify = "a test that reads `pixi.lock` fails while a `bmad-*` or `mybmad-*` record comes from a channel other than conda-forge and passes after; `pixi lock --check` exits 0 with the pinned pixi; `bmad-estate-check` exits 0 on the regenerated estate page; `steward provision --list-modules` exits 0; the lens file names no command the lock no longer carries"
+covers = ["STEWRD-CAP-214", "STEWRD-REQ-82"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the adoption register and the install texts say what the tree does"
+description = "The register's six rows name the versions the lock and the skills lock hold, and provisioning commands that run. The install playbook, the install matrix, the fresh-clone check, the upgrade duty's native-path checks and the `--module` help move with them, since each requires the others' text."
+verify = "a test fails on a register row whose version differs from the tree's and passes after; `test_fresh_clone_class_path.py` and `test_upgrade_native_path_spot_checks.py` pass against commands that run on the tree; `bmad-estate-check` exits 0 and the estate page's table of sources that disagree names none of the six members; the `--module` help names only rows the module set holds"
+covers = ["STEWRD-REQ-84", "STEWRD-CAP-30"]
+after = [1, 2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "a `.devin/skills` link starts the lanes its `.claude/skills` twin starts"
+description = "The workflows' path filters name `.devin/skills` wherever they name `.claude/skills`, and steward's filter test holds the two equal."
+verify = "`test_skill_path_filters.py` fails on a filter that names `.claude/skills` without its `.devin/skills` twin and passes after; `test_station_tests_trigger_map.py` passes; the local preflight selects the same lanes for a `.devin/skills` link as for its `.claude/skills` twin"
+covers = ["STEWRD-REQ-85", "STEWRD-CAP-191"]
+after = []
+hitl = false
+risk = "low"
+refine = true

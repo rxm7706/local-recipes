@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 39a56f1e7a5e1519
-story_count: 257
+source_fingerprint: 373b1abe92639b54
+story_count: 259
 test_file_count: 155
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 257
-- **Epics parsed:** 86
+- **Stories parsed:** 259
+- **Epics parsed:** 87
 - **Test files inventoried:** 155 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `39a56f1e7a5e1519`
+- **Source fingerprint:** `373b1abe92639b54`
 
 ## Risk Assessment
 
@@ -123,6 +123,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 85: The live writer-lock proof runs on a pull request into another base (spec-pyforge-doctor DOCTOR-CAP-100)
 - Epic 86: Agent-behaviour rules are checked at the merge bar (DOCTOR-CAP-110 to DOCTOR-CAP-112)
 - Epic 87: Doctor runs the specification linter from its own package (DOCTOR-CAP-114)
+- Epic 88: Doctor reads a Story's status from its result file (DOCTOR-CAP-115)
 
 ## Test Inventory
 
@@ -545,6 +546,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 86.2 | no repo document cites a home-directory or private-memory file | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_home_path_citations.py` |
 | 86.3 | each AGENTS.md Policy line names its enforcer | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_policy_enforcers.py` |
 | 87.1 | the specification linter runs from Doctor's package | none observed |
+| 88.1 | the ledger checks see a Story whose status sits in a result file | none observed |
+| 88.2 | spec-lint reads a result-only Story's status | none observed |
 
 ## Quality Gates
 

@@ -468,3 +468,6 @@ Doctor's `docs-currency` source dates each path that a page's `sources:` names b
 
 A gate that reads its judge from an installer's folder goes quiet when the installer drops the file. Success: the linter is a module of `pyforge.doctor`; `spec-lint` measures every initiative on a tree with no `spec_lint.py` under `_bmad/`; no ticket's context names the old path; the linter's findings on this checkout are the ones it gave before the move.
 
+## DOCTOR-CAP-115
+
+A build by BMAD v7.3.0's `bmad-agent-dev` ends in `story-<slug>-result.md`, and five Stories on `main` at `c8d9f0e1` hold their status there with no plan (the station Dream entry of 2026-12-24, "A Story whose status sits in a result file is a Story the ledger checks cannot see"). Success: the reader of plan statuses in git history returns a result-only Story as it returns one with a plan, so `ledger-regression`, `ledger-direction` and marshal's durability check see it; the `done-plan` exemption of `home-path-citations` holds for a done result file; `spec-lint` reads a result-only Story's status. The linter Doctor took from BMAD v7.2.1 stays byte for byte as its digest holds it (DOCTOR-CAP-114); what reads a status for it is Doctor's own code.

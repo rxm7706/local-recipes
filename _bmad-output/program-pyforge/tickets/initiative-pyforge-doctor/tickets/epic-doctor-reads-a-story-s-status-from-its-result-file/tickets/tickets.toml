@@ -1,0 +1,25 @@
+# The entries of Epic 88, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the ledger checks see a Story whose status sits in a result file"
+description = "The reader of plan statuses in git history, which `ledger-regression`, `ledger-direction` and marshal's durability check run, reads `story-<slug>-result.md` as it reads `story-<slug>-plan.md`. The `done-plan` exemption of `home-path-citations` goes by a done result file too."
+verify = "a test that builds a store with a result-only Story fails while the reader returns no row for it and passes after; `ledger-regression` reports a result file whose `done` reads otherwise at HEAD; a test on the live tree finds each result-only Story returned; `home-path-citations` exempts a done result file as it exempts a done plan"
+covers = ["DOCTOR-CAP-115", "DOCTOR-REQ-44"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "spec-lint reads a result-only Story's status"
+description = "The specification linter reads a Story's status from its plan only. It is the copy Doctor holds by its digest, so Doctor's own code beside it supplies the status of a Story that has a result file and no plan, and keeps a result file from being linted as a spec."
+verify = "a done Story with a result file and no plan is skipped as a done Story with a plan is; a result file at `built` or `blocked` is not linted as a spec; the digest test of the linter's copy passes with the copy unchanged; `spec-lint` exits 0 on the live tree"
+covers = ["DOCTOR-CAP-115"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

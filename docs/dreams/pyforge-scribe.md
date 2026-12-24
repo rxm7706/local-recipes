@@ -2108,3 +2108,13 @@ pins move past the versions the snapshot records. Recipe knowledge stays in the 
 points at it and restates no rule. No dump of upstream docs. No new retrieval vendor.
 
 Owner `spec-pyforge-scribe`.
+
+## 2026-12-24 — `AGENTS.md` names a Story's result file, and says `spin` is parked
+
+`AGENTS.md` is the one place the estate's cross-tool contract is written (SCRIBE-CAP-27). Read on 2026-12-24, on `main` at `c8d9f0e1`, two of its lines no longer say what is so. Item 2 of its Dream-first workflow says a Story's plan, `story-<slug>-plan.md`, holds its only status; since BMAD v7.3.0 a build ends in `story-<slug>-result.md`, and five Stories already hold their status there and have no plan. Item 3 offers `marshal factory dispatch` or `spin` as the measured front door; `spin` refuses while the loop homes are parked (MARSHL-CAP-309).
+
+The operator was asked on 2026-12-24 whether the instruction file should change, and answered: "Reword both (Recommended)" (the steward Dream's entry of this date holds the rulings of that day).
+
+So item 2 names the result file beside the plan, and item 3 says `spin` is parked. Marshal's seed template for the same section says the same. Two comments in Scribe's instruction-surface test still say the Skills CLI installs for seven harnesses; it is given three ids while the module set names seven (STEWRD-CAP-213), and the comments say so.
+
+Owner `spec-pyforge-scribe` (Epic 49; SCRIBE-REQ-29; SCRIBE-CAP-27 stands as written).

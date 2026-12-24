@@ -4359,3 +4359,15 @@ Doctor's `spec-lint` gate (DOCTOR-CAP-106, DOCTOR-CAP-107) runs the linter that 
 A gate that goes quiet when an installer removes a file is not a gate. So Doctor runs the linter from its own package: the v7.2.1 file moves there under its upstream licence, the source reads that copy and never the BMAD install, and the tickets that name the old path name the new one. The linter's rules do not change.
 
 Owner `spec-pyforge-doctor` (Epic 87; DOCTOR-CAP-114).
+
+## 2026-12-24 — A Story whose status sits in a result file is a Story the ledger checks cannot see
+
+Since BMAD v7.3.0 a build by `bmad-agent-dev` ends in `story-<slug>-result.md`, where an earlier build wrote `story-<slug>-plan.md`. Read on 2026-12-24, on `main` at `c8d9f0e1`: Doctor's planning-store reader finds plan statuses in git history with a pathspec that ends in `-plan.md` (`sources/store.py`, the grep that `ledger.plan_statuses_at` runs). Five Stories have a result file and no plan (scribe 47.3, steward 170.4 and 172.1 to 172.3), and the reader returns none of them. So `ledger-regression`, which is a gate in CI, `ledger-direction` and marshal's durability check would say nothing if one of those five stopped reading `done`. The `done-plan` exemption of `home-path-citations` goes by the same file name.
+
+The specification linter reads a Story's status from its plan only. It is the copy Doctor took from BMAD v7.2.1 and holds by its digest (DOCTOR-CAP-114), so it is not changed in place: what reads a status for it is Doctor's own code beside it.
+
+The checks that read the ticket tree through the store's joined entries already see a result file: `story-status`, `ticket-trace`, `chain-completeness`, `deferred-work`, `forward-dependency` and `capability-effect`.
+
+So Doctor reads a Story's status from its result file wherever it reads one from a plan, and a test holds each of the five as seen.
+
+Owner `spec-pyforge-doctor` (Epic 88; DOCTOR-CAP-115, DOCTOR-REQ-44).
