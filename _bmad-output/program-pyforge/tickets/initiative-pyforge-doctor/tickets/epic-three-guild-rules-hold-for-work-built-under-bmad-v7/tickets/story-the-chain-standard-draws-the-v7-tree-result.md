@@ -1,7 +1,7 @@
 ---
 title: "the chain standard draws the v7 tree"
 ticket: 3
-status: in-review
+status: done
 deferred:
   - summary: "The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station"
     evidence: >-
@@ -382,3 +382,13 @@ The build also measured `doctor check` CPU, one warm-up and five runs a side, al
 folder): median 3.84 s and 4.37 s on the branch, 3.96 s and 4.33 s at `d0845972`. The budget is 5.0 s.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `f5522862`: FAIL. It found the `verify` line met and the page still stating two things about the tree that are false and that no row recorded: that a capability's line carries a dated `ready` or `shipped` marker, where the markers are a field of the capability id map; and that a Story file sits beside each plan, where a Story file is written only when an entry is pulled. Four minor findings: a citation of the wrong ruling for `superseded`, an override file that still names `bmad-spec`, shapes of a false name that the page's test let through, and the withdrawn Story id in four places.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session, read-only, on `8bb344d1`: PASS, with two minor findings, both corrected in `0c9664c2`. The record said the test reports a name with a line or a function tail, and six shapes the review tried still pass; the page said the initiative tickets hold `Open question:` lines, and five of the nine do. The review measured the two corrected facts on the tree and found them as the page now says, found no rule's meaning moved, found the six new rows' figures and cited lines to hold, and found that a dry run of the fold script's repair step would write a `shipped` marker over the `retired` one of MARSHL-CAP-47.
+
+The row `DW-doctor-89-3-5` said the design for moving a marker was the operator's to rule; the operator ruled on 2026-12-24 (steward Story 174.1), and `0c9664c2` says so in the row.
+
+Verdict: PASS
