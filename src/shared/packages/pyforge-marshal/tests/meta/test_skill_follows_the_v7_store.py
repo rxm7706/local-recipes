@@ -7,8 +7,8 @@ MARSHL-CAP-157, -159, -229, -307, -309, -312 and -313. The compiled skill is the
 ``skill-brief.yaml``. This check holds what both must leave:
 
 * every ``[SRC:<path>:L<m>(-L<n>)]`` citation of the body and of each reference names a file of the package and lines
-  that exist (the ``[AST:...]`` anchors are held by ``test_skf_domain_skill.py``), and a citation of a TOML file lands
-  on a line that sets the key, or the value, the text before it names (Story 142.3);
+  that exist (the ``[AST:...]`` anchors are held by ``test_skf_domain_skill.py``), and a citation of a TOML file covers
+  a line that sets the key, or the value, the text before it names (Story 142.3);
 * the skill and its brief name the station contract where the conversion left it (``pyforge-marshal/contract.md`` in
   the initiative's ticket tree), name no ``planning-artifacts`` path, no sprint-status file, no ``epics.md`` and no
   ``chain-regenerate`` (Story 139.22 removed it) except on a dated line, and write no skill path under a harness folder;
@@ -123,7 +123,8 @@ def reference_link_problems(texts: dict[str, str]) -> list[str]:
 
 
 def src_citation_problems(text: str, package: Path) -> list[str]:
-    """Each ``[SRC:...]`` citation of ``text`` whose file or lines are not in ``package``."""
+    """Each ``[SRC:...]`` citation of ``text`` whose file or lines are not in ``package``, or whose lines of a TOML
+    file set nothing the text names (``_names_a_setting``)."""
     problems: list[str] = []
     for match in _SRC_CITATION.finditer(text):
         rel, first = match["path"], int(match["first"])
