@@ -1335,6 +1335,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-GATE-020": Verdict.GATE_FAILED,
     "MRS-GATE-021": Verdict.GATE_FAILED,
     "MRS-GATE-022": Verdict.GATE_FAILED,
+    "MRS-GATE-023": Verdict.WARN,  # Marshal Story 142.4 (CAP-314): an item of the proof table is NOT VERIFIED.
     # Story 82.9 (found registering the touched-module coverage of `cli/checkpoint.py`):
     # `marshal factory checkpoint`'s three precondition failures -- no dispatch worktree in
     # the journal (001), not inside a git repository (002), no loop home (003). ERROR, the

@@ -419,7 +419,9 @@ rung ``MRS-GATE-007``/``008`` already use: per AD-49's own text, "an
 untraceable or mismatched binding cannot itself be waived to green" --
 the identical closed-lattice reasoning this codebase's other
 ``SCOPE_VIOLATION`` codes already carry, never a ``WARN`` folded into an
-otherwise-green verdict.
+otherwise-green verdict. Since marshal Story 142.4 ``MRS-GATE-010`` also says
+what is missing where a BMAD v7.3.0 build's proof table should be
+(``core.gate.check_proof_table``).
 
 Story 4.2 (teardown reachability and spec-recovery assistance, AD-27/AD-29)
 adds two more codes. ``MRS-TEARDOWN-004`` (``cli/init.py::run_teardown``,
@@ -2084,6 +2086,9 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # top-level frontmatter key and the collapse step cannot pick a single
         # occurrence (ambiguous blame or YAML trial edit failed).
         "MRS-GATE-022",
+        # Marshal Story 142.4 (CAP-314): MRS-GATE-023 -- the build marked an item ``NOT VERIFIED`` in the proof table
+        # of its result file or plan. WARN: the policy's own commands ran, and the build says what it left open.
+        "MRS-GATE-023",
         # Story 34.2 shipped `marshal factory checkpoint` building these three findings
         # without registering them, so every failure path of that command raised
         # `UnregisteredFindingCodeError` out of `Finding(...)` instead of exiting non-zero

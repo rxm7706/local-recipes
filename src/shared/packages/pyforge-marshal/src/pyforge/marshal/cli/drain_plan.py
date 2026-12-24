@@ -429,7 +429,8 @@ def evaluate_story(reads: _StationReads, story: str) -> StoryEvaluation:
     # verification binds to; a ticket with no plan binds as a story with no spec does today.
     binding_text = reads.ticket_text(story, "plan")
     if binding_text is not None:
-        for finding in dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands):
+        file_name = Path(str((reads.ticket(story) or {}).get("plan"))).name
+        for finding in dispatch_prelaunch.spec_binding_findings(binding_text, verify_commands, file_name=file_name):
             refuse(finding.code, finding.message)
     for command in verify_commands:
         problem = _command_shape_problem(command)
