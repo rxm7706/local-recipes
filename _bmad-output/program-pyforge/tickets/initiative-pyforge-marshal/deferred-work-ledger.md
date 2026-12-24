@@ -12074,3 +12074,14 @@ status: open
   severity: high
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-marshal-142-1-2: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md`
+  summary: A v7.3.0 build that stops blocked while its Story still has an earlier build's `-plan.md` completes as stopped from outside: v7.3.0 writes its status into the existing plan, and marshal reads a blocked stop without `## Auto Run Result` from a `-result.md`.
+  evidence: 2026-12-24, read in the code and run as a probe, not seen in a dispatch. v7.3.0 writes `status: blocked` with `blocked_reason` to `<stem>-result.md` or the existing `*-plan.md` (`.agents/skills/bmad-agent-dev/references/factory-contract.md:24`), and its skill folder does not name `## Auto Run Result`. In a file with no such heading, `_blocked_halt_reason` reads the reason where the ticket's file is a `-result.md` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:934`) and gives no signal for a plan (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:936`). The supervisor, run over an exited session that had left such a plan in real git, completed with `stopped_externally`, with the finalize switch on and off; over the same text in a `-result.md` it completed with `blocked`. By the lead's design for marshal Story 142.1 a plan's block reads as it did before that Story, so the Story records this limit and changes no code for it.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:934
+  origin: spec-deferred cc3f5f6139f2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
