@@ -178,6 +178,18 @@ def test_each_bullet_is_one_finding_with_its_continuation_lines(tmp_path: Path) 
     assert found[2].evidence == "Three. `src/a.py:7` ```text ## Review - not a bullet ```"
 
 
+def test_a_fence_a_bullet_opens_with_ends_where_it_closes(tmp_path: Path) -> None:
+    """The closing line of such a fence opens no second one, which would hide the bullets below it."""
+    _build(
+        tmp_path,
+        result=f"{_HEAD}## Follow-ups\n\n- ```text\n  ## Review\n  ```\n  printed by `src/a.py`.\n- Two. `src/b.py`\n",
+    )
+    assert [(f.evidence, f.location) for f in _found(tmp_path)] == [
+        ("```text ## Review ``` printed by `src/a.py`.", "src/a.py"),
+        ("Two. `src/b.py`", "src/b.py"),
+    ]
+
+
 @pytest.mark.parametrize(
     ("bullet", "summary"),
     [

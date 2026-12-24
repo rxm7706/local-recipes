@@ -843,9 +843,9 @@ def classify_review_tier(*, risk: str | None, changed_files: tuple[str, ...]) ->
     plan's frontmatter (``core/spec_low_risk.py::parse_plan_risk``, marshal
     Story 139.9, MARSHL-CAP-310; ``None`` for the result file a BMAD v7.3.0
     build writes, which has no ``risk``: the standard tier, marshal Story
-    142.2), ``changed_files`` from something like a ``VcsPort`` diff -- never gathered here (AD-4): this function does no
-    I/O, no VCS call, no spec-file read, exactly like
-    ``classify_doc_only_declaration`` takes an already-established
+    142.2), ``changed_files`` from something like a ``VcsPort`` diff --
+    never gathered here (AD-4): this function does no I/O, no VCS call, no
+    spec-file read, exactly like ``classify_doc_only_declaration`` takes an already-established
     ``has_uncommitted_changes``. ``changed_files`` is type-checked exactly
     like ``check_scope``'s own identically-shaped parameter.
 

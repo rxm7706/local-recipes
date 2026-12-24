@@ -3968,8 +3968,8 @@ _BULLET_SEVERITY_RE = re.compile(r"\bseverity:\s*(low|medium|high)[.*_\s]*$", re
 
 def _section_bullets(lines: Iterable[str], wanted: Callable[[str], bool]) -> list[tuple[str, str]]:
     """``(heading, text)`` for each top-level bullet of the level-2 sections whose title ``wanted`` accepts, the
-    bullet's lines joined by a blank. A bullet ends at the next one, at a heading, or at an unindented line after a
-    blank one; a nested bullet and a fence inside it are lines of it."""
+    bullet's lines joined by a blank. A bullet ends at the next one, at a heading, at a fence that is not indented into
+    it, or at an unindented line after a blank one; a nested bullet and an indented fence are lines of it."""
     found: list[tuple[str, list[str]]] = []
     heading, fence = "", ""
     offset: int | None = None  # where the open bullet's text starts, None with no bullet open
@@ -3997,6 +3997,7 @@ def _section_bullets(lines: Iterable[str], wanted: Callable[[str], bool]) -> lis
             continue
         elif not inside and (item := _BULLET_ITEM_RE.match(line)):
             offset, text = len(item.group(1)) + len(item.group(2) or " "), item.group(3) or ""
+            fence = opened.group(1) if (opened := _BULLET_FENCE_RE.match(text)) else ""
             if heading:
                 found.append((heading, []))
         elif after_blank and not inside:

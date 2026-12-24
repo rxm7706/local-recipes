@@ -524,7 +524,8 @@ def run_pre_verification_deferred_work_intake(
 ) -> Finding | None:
     """Story 83.2 (spec-83-2): promote this session's deferrals (a plan's
     ``deferred:`` rows; since marshal Story 142.2 a result file's follow-up
-    bullets too) into the tracked ledger on the story branch BEFORE the derived ``deferred-work-check`` runs.
+    bullets too) into the tracked ledger on the story branch BEFORE the
+    derived ``deferred-work-check`` runs.
 
     Returns ``None`` on a clean run or when the intake changed nothing.
     Commits the ledger onto the story branch when ``--fix`` writes new rows."""
