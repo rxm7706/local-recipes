@@ -39,6 +39,8 @@ SPEC_BINDING_REFUSAL_CODE = "MRS-DISP-050"
 def spec_binding_findings(
     spec_text: str | None,
     policy_commands: Sequence[str],
+    *,
+    file_name: str | None = None,
 ) -> tuple[Finding, ...]:
     """The ``MRS-GATE-010`` / ``MRS-GATE-011`` findings the post-session gate
     would report for ``spec_text`` against ``policy_commands`` (pure).
@@ -50,7 +52,13 @@ def spec_binding_findings(
     station's ``verify_commands`` widened with the derived surface guard
     (``dispatch_verify._verify_commands_with_surface_guard``) -- the caller owns
     that widening because the guard constant lives in an adapter, which core may
-    not import (AD-4)."""
+    not import (AD-4).
+
+    Marshal Story 142.4: a file a v7.3.0 build wrote (``spec_binding.read_proof``, by ``file_name`` or by its
+    text) binds to nothing before a launch. Its proof table is what an earlier session ran, and the session to come
+    writes it again."""
+    if spec_text is not None and spec_binding.read_proof(spec_text, file_name) is not None:
+        return ()
     declared = spec_binding.parse_success_signal(spec_text) if spec_text is not None else None
     return gate.check_spec_binding(declared, tuple(policy_commands))
 

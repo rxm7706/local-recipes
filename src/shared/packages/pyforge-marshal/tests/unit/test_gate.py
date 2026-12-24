@@ -621,3 +621,34 @@ def test_text_renders_the_spec_binding_fields():
     )
     assert "has_binding: True" in text
     assert "pytest -q" in text
+
+
+def test_text_renders_the_section_that_was_read_and_each_row_of_a_proof_table():
+    """Marshal Story 142.4 (MARSHL-REQ-270)."""
+    from pyforge.marshal.cli.gate import _render_text
+
+    text = _render_text(
+        {
+            "slug": "acme",
+            "root": "/tmp/acme",
+            "policy_source": None,
+            "scope": "policy-seed-only",
+            "scope_note": "mid-run freezes not visible",
+            "spec_binding": {
+                "story": "2.3",
+                "violations": 0,
+                "has_binding": True,
+                "section": "## Verification & AC Proof",
+                "declared_commands": None,
+                "proof_rows": [
+                    {"id": "REQ-1", "command": "pytest -q", "verified": True},
+                    {"id": "REQ-2", "command": "-", "verified": False},
+                ],
+            },
+        },
+        (),
+    )
+    lines = text.splitlines()
+    assert "  section: ## Verification & AC Proof" in lines
+    assert "  REQ-1: pytest -q" in lines
+    assert "  REQ-2: - (NOT VERIFIED)" in lines

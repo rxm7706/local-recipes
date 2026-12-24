@@ -38,6 +38,14 @@ compute_effective_surface``'s own docstring):
 A malformed bullet (a ``- `` list item with no backtick-quoted command) is
 skipped, not treated as the end of the list or a parse failure for the
 whole section -- the I/O matrix's own "degrades gracefully" row.
+
+Marshal Story 142.4 (MARSHL-REQ-270): a BMAD v7.3.0 build writes neither the
+section nor the list. It records what it ran in the third column of the table
+under ``## Verification & AC Proof``, in its result file or in the plan the
+Story already has (``.agents/skills/bmad-agent-dev/references/finalize.md``).
+``read_proof`` says which reading a file takes, and ``parse_proof_table``
+reads the table. A cell of it is a record of the build, often in prose:
+nothing here runs one.
 """
 
 from __future__ import annotations
@@ -125,3 +133,113 @@ def parse_success_signal(spec_text: str) -> tuple[str, ...] | None:
         # but the regex above did not match) is silently skipped -- the I/O
         # matrix's "malformed bullet" row -- and the loop continues.
     return tuple(commands)
+
+
+# --- marshal Story 142.4: the proof table a BMAD v7.3.0 build writes -----------
+
+_RESULT_FILE_SUFFIX = "-result.md"
+_PROOF_SECTION_RE = re.compile(r"^ {0,3}## Verification & AC Proof[ \t]*$")
+#: A level-1 or level-2 heading ends the section; a deeper one is part of it.
+_SECTION_END_RE = re.compile(r"^ {0,3}##?(?:[ \t]|$)")
+_FENCE_RE = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")
+#: What begins another block right below a table: a quote, a list item, a thematic break or a comment.
+_BLOCK_START_RE = re.compile(r"^ {0,3}(?:>|<!--|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)|([-*_])(?:[ \t]*\1){2,}[ \t]*$)")
+#: A line of a code block that no fence marks.
+_INDENTED_RE = re.compile(r"^(?: {4}| {0,3}\t)")
+_DELIMITER_CELL_RE = re.compile(r":?-+:?")
+#: What v7.3.0 marks an item with that the build did not run.
+_NOT_VERIFIED_RE = re.compile(r"\bNOT\s+VERIFIED\b")
+#: What names no command when a cell holds nothing else: blanks, the marks of emphasis and code, and dashes.
+_NO_COMMAND = (
+    " \t*_`-\N{HYPHEN}\N{NON-BREAKING HYPHEN}\N{FIGURE DASH}\N{EN DASH}\N{EM DASH}\N{HORIZONTAL BAR}\N{MINUS SIGN}"
+)
+
+
+def _lines_outside_fences(text: str) -> list[str]:
+    """The lines of ``text``, a blank one in place of each line of a code fence."""
+    lines: list[str] = []
+    fence: str | None = None
+    for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        opened = _FENCE_RE.match(line)
+        if fence is None and opened is None:
+            lines.append(line)
+            continue
+        if fence is None and opened is not None:
+            fence = opened.group(1)
+        elif opened is not None and fence is not None and opened.group(1).startswith(fence):
+            if not line.strip().strip(fence[0]):
+                fence = None
+        lines.append("")
+    return lines
+
+
+def _cells(line: str) -> list[str]:
+    """The cells of a line of a table; a line with no pipe is one cell. ``\\|`` is a pipe inside a cell."""
+    cells = re.split(r"(?<!\\)\|", line.strip())
+    if not cells[0]:
+        del cells[0]
+    if len(cells) > 1 and not cells[-1]:
+        del cells[-1]
+    return [cell.strip().replace("\\|", "|") for cell in cells]
+
+
+def _is_proof_header(cells: list[str]) -> bool:
+    """Whether the third column is v7.3.0's ``Executed Test / Command``, in any letter case and spacing."""
+    return len(cells) > 2 and re.sub(r"[\s*_`]", "", cells[2]).casefold() == "executedtest/command"
+
+
+def read_proof(text: str, file_name: str | None) -> tuple[bool, tuple[tuple[str, str, str], ...] | None] | None:
+    """The proof of the file a v7.3.0 build wrote: whether it carries ``## Verification & AC Proof``, and the rows of
+    ``parse_proof_table``. ``None`` for any other file, which binds by its ``## Verification``.
+
+    A file is one a v7.3.0 build wrote when it is named ``-result.md``, or carries the section outside a code fence, as
+    a plan such a build updated does."""
+    has_section = any(_PROOF_SECTION_RE.match(line) for line in _lines_outside_fences(text))
+    if has_section or (file_name is not None and file_name.endswith(_RESULT_FILE_SUFFIX)):
+        return has_section, parse_proof_table(text)
+    return None
+
+
+def _row_state(command: str, observed: str) -> str:
+    """``not-verified`` for a row the build marked ``NOT VERIFIED``, which says why it may name no command;
+    ``no-command`` for one whose third cell is empty or only a dash; else ``ran``."""
+    if _NOT_VERIFIED_RE.search(f"{command} | {observed}"):
+        return "not-verified"
+    return "ran" if command.strip(_NO_COMMAND) else "no-command"
+
+
+def parse_proof_table(text: str) -> tuple[tuple[str, str, str], ...] | None:
+    """The rows of each proof table under ``## Verification & AC Proof``, in order; ``None`` when there is no proof
+    table there, and ``()`` when none has a row. Pure, no I/O.
+
+    A row is ``(name, command, state)``: its first cell, or ``row <n>`` of its table when that cell is empty; its third
+    cell; and ``_row_state`` of that cell and the fourth, with any past it, since a bare pipe splits a cell.
+
+    A table is a header line, a delimiter line with as many cells, and the lines below, up to a blank one or one that
+    begins another block, as in GitHub's Markdown: a line with no pipe is a row with one cell. Another table of the
+    section is passed over."""
+    rows: list[tuple[str, str, str]] | None = None
+    in_section = in_table = False
+    above: list[str] = []
+    row_number = 0
+    for line in _lines_outside_fences(text):
+        if _SECTION_END_RE.match(line):
+            in_section, in_table, above = _PROOF_SECTION_RE.match(line) is not None, False, []
+            continue
+        if not in_section:
+            continue
+        cells = _cells(line)
+        if in_table and rows is not None and line.strip() and not _BLOCK_START_RE.match(line):
+            row_number += 1
+            first, _implementation, command = [*cells, "", ""][:3]
+            rows.append((first or f"row {row_number}", command, _row_state(command, " | ".join(cells[3:]))))
+            continue
+        in_table = (
+            _is_proof_header(above)
+            and len(cells) == len(above)
+            and all(_DELIMITER_CELL_RE.fullmatch(cell) for cell in cells)
+        )
+        if in_table:
+            rows, row_number = rows if rows is not None else [], 0
+        above = cells if not _INDENTED_RE.match(line) else []
+    return None if rows is None else tuple(rows)

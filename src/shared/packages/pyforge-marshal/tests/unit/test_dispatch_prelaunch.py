@@ -81,6 +81,31 @@ def test_binding_is_the_post_session_gates_own_verdict() -> None:
         assert prelaunch.spec_binding_findings(text, _POLICY) == expected
 
 
+_PROOF = "## Verification & AC Proof\n\nNothing yet.\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "file_name"),
+    [
+        ("---\nstatus: draft\n---\n", "story-a-ticket-result.md"),
+        (_SPEC_WITH_COMMANDS, "story-a-ticket-result.md"),
+        (_PROOF, "story-a-ticket-result.md"),
+        (_PROOF, "story-a-ticket-plan.md"),
+        (f"{_SPEC_WITH_COMMANDS}\n{_PROOF}", None),
+    ],
+    ids=["by-name", "by-name-with-commands", "by-both", "by-section", "by-section-with-no-name"],
+)
+def test_the_file_of_a_v7_3_0_build_binds_to_nothing_before_a_launch(text: str, file_name: str | None) -> None:
+    """Marshal Story 142.4 (MARSHL-REQ-270): its proof table says what an earlier session ran."""
+    assert prelaunch.spec_binding_findings(text, _POLICY, file_name=file_name) == ()
+
+
+def test_a_plan_s_name_changes_nothing_before_a_launch() -> None:
+    for text in ("---\nstatus: draft\n---\n", _SPEC_WITH_COMMANDS):
+        named = prelaunch.spec_binding_findings(text, _POLICY, file_name="story-a-ticket-plan.md")
+        assert named == prelaunch.spec_binding_findings(text, _POLICY) != ()
+
+
 # --- find_ticket_prose_park (steward Story 165.9 moved these off the v6 variant) ---------------
 
 _STEWARD_BLOCK = (

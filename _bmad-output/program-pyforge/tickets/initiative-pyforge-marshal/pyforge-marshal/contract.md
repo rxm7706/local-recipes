@@ -437,6 +437,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-GATE-020` | `gate-failed` |
 | `MRS-GATE-021` | `gate-failed` |
 | `MRS-GATE-022` | `gate-failed` |
+| `MRS-GATE-023` | `warn` |
 | `MRS-HOMES-001` | `error` |
 | `MRS-HOMES-002` | `error` |
 | `MRS-HOMES-003` | `error` |

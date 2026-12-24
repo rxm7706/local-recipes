@@ -5,6 +5,9 @@ One OUTCOME shape for supervisor and harness-done land-only paths.
 Story 102.1 (CAP-161): every OUTCOME also says how the verdict was reached (``mode``: ``full`` or ``reused``) and,
 when the worktree was clean, which ``head_sha`` it judged -- the fact a later re-landing reads to decide whether the
 verdict still describes the branch. A reused OUTCOME names the full verdict it reused and the exempt-file evidence.
+
+Marshal Story 142.4 (MARSHL-REQ-270): the OUTCOME of a full verification carries its ``spec_binding`` record, which says
+which section of the story's file was read and what it holds.
 """
 
 from __future__ import annotations
@@ -47,6 +50,9 @@ from .core.model import Envelope, Finding
 from .core.policy import resolve_verify_fix_settings
 from .dispatch_verify import verify_fix_loop_enabled
 
+#: Marshal Story 142.4: the key of the binding record in a verification's data and on its OUTCOME.
+SPEC_BINDING_FIELD = "spec_binding"
+
 
 @dataclass(frozen=True)
 class DispatchVerificationJournalEntries:
@@ -79,7 +85,8 @@ def build_dispatch_verification_journal_entries(
     """Build the supervisor's ``dispatch-verification`` INTENT/OUTCOME pair.
 
     Story 102.1: ``mode`` and ``head_sha`` (omitted when ``None``) ride every OUTCOME, and so does the
-    ``gate_digest`` a full verification's ``verify_data`` carries (review fix 1); ``reuse`` carries a reused
+    ``gate_digest`` a full verification's ``verify_data`` carries (review fix 1) and its ``spec_binding`` record
+    (marshal Story 142.4); ``reuse`` carries a reused
     verdict's ``reused_verification_id``, ``reused_head_sha`` and ``reuse_evidence`` onto it, and
     ``carried_scope_advisories`` replaces the advisories the (narrow) findings would give with the reused verdict's
     own; ``reuse_declined`` names why a full verification ran when a reuse was considered."""
@@ -148,16 +155,19 @@ def build_dispatch_verification_journal_entries(
                 if isinstance(verify_data.get(GATE_DIGEST_FIELD), str)
                 else {}
             ),
+            **(
+                {SPEC_BINDING_FIELD: verify_data[SPEC_BINDING_FIELD]}
+                if isinstance(verify_data.get(SPEC_BINDING_FIELD), Mapping)
+                else {}
+            ),
             **(dict(reuse) if reuse is not None else {}),
             **({REUSE_DECLINED_FIELD: dict(reuse_declined)} if reuse_declined is not None else {}),
         },
     )
     counter += 1
-    offload_fields = (
-        frozenset({SCOPE_VIOLATION_ADVISORIES_FIELD, VERIFY_FAILED_COMMANDS_FIELD, REUSE_EVIDENCE_FIELD})
-        if record_failed_commands
-        else frozenset({SCOPE_VIOLATION_ADVISORIES_FIELD, REUSE_EVIDENCE_FIELD})
-    )
+    offload_fields = frozenset({SCOPE_VIOLATION_ADVISORIES_FIELD, REUSE_EVIDENCE_FIELD, SPEC_BINDING_FIELD})
+    if record_failed_commands:
+        offload_fields |= {VERIFY_FAILED_COMMANDS_FIELD}
     return DispatchVerificationJournalEntries(
         intent_entry=intent_entry,
         outcome_entry=outcome_entry,

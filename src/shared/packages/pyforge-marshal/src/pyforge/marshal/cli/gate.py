@@ -142,7 +142,8 @@ parse_success_signal`` extracts the spec's declared commands (pure);
 ``core.gate.check_spec_binding`` compares them against ``effective.
 verify_commands`` (pure) -- the commands this invocation's own policy
 declares, independent of whether this particular run actually executed
-them.
+them. The file a BMAD v7.3.0 build wrote binds by its proof table instead
+(marshal Story 142.4): ``core.gate.bind_story_file`` picks the reading.
 
 **The gate record (Story 82.9, FR-25, AD-34/AD-25 F-25; DW-FU-2-6-2).** Given
 ``--story``, ``evaluate_gate`` also writes a durable, redacted gate record
@@ -1153,14 +1154,16 @@ def evaluate_gate(
                 )
             )
         else:
-            declared_commands = spec_binding.parse_success_signal(spec_text) if spec_text is not None else None
-            binding_findings = gate.check_spec_binding(declared_commands, effective.verify_commands.value)
-            data["spec_binding"] = {
-                "story": str(story_key),
-                "declared_commands": (list(declared_commands) if declared_commands is not None else None),
-                "has_binding": declared_commands is not None,
-                "violations": len(binding_findings),
-            }
+            # Marshal Story 142.4: the name of the ticket's file tells a v7.3.0 result file from a plan; a story of a
+            # checkout from before the move has none.
+            row = dispatch_core.ticket_row(root, project_slug, args.story)
+            spec_name = row.plan.name if row is not None and row.plan is not None else None
+            binding, binding_findings = gate.bind_story_file(
+                spec_binding.parse_success_signal(spec_text) if spec_text is not None else None,
+                spec_binding.read_proof(spec_text, spec_name) if spec_text is not None else None,
+                effective.verify_commands.value,
+            )
+            data["spec_binding"] = {"story": str(story_key), **binding}
             command_findings.extend(binding_findings)
 
     # Story 33.5 (spec-risk-tiered-review-depth enablement): whenever --story
@@ -1443,8 +1446,11 @@ def _render_text(data: Mapping[str, object], findings: tuple[Finding, ...]) -> s
         spec_binding_data = data["spec_binding"]
         lines.append(f"spec binding: {spec_binding_data['story']} -- {spec_binding_data['violations']} violation(s)")
         lines.append(f"  has_binding: {spec_binding_data.get('has_binding')}")
+        lines.append(f"  section: {spec_binding_data.get('section')}")
         for command in spec_binding_data.get("declared_commands") or ():
             lines.append(f"  {command}")
+        for row in spec_binding_data.get("proof_rows") or ():
+            lines.append(f"  {row['id']}: {row['command']}{'' if row['verified'] else ' (NOT VERIFIED)'}")
     if "gate_record" in data:
         # Story 82.9 (AD-14: this text projection carries the same data as --format json).
         lines.append(describe_gate_record(data["gate_record"]))

@@ -796,6 +796,15 @@ def resolve_spec_text_for_story(
         return None
 
 
+def _ticket_file_name(repo_root: Path, project_slug: str, story_key: StoryKey, worktree: Path) -> str | None:
+    """The name of the file ``resolve_spec_text_for_story`` reads in the worktree of a ticket, ``None`` for a story of
+    a checkout from before the move (marshal Story 142.4)."""
+    if dispatch_core.ticket_initiative(repo_root, project_slug) is None:
+        return None
+    path = dispatch_core.ticket_plan_path(worktree, project_slug, render_feed_key(story_key))
+    return path.name if path is not None else None
+
+
 def evaluate_dispatch_verification(
     *,
     project_slug: str,
@@ -1037,13 +1046,12 @@ def evaluate_dispatch_verification(
         # implicit, never a finding (see its own docstring). A spec that does
         # declare one of them still binds: it is among the widened commands.
         # This keeps "what ran" and "what was checked" the same tuple.
-        binding_findings = gate.check_spec_binding(declared_commands, commands)
+        # Marshal Story 142.4: the file a v7.3.0 build wrote binds by its
+        # proof table instead (`gate.bind_story_file`).
+        proof = spec_binding.read_proof(spec_text, _ticket_file_name(repo_root, project_slug, story_key, worktree))
+        binding, binding_findings = gate.bind_story_file(declared_commands, proof, commands)
         findings.extend(binding_findings)
-        data["spec_binding"] = {
-            "story": str(story_key),
-            "declared_commands": (list(declared_commands) if declared_commands is not None else None),
-            "violations": len(binding_findings),
-        }
+        data["spec_binding"] = {"story": str(story_key), **binding}
 
     cross_surface_check_entries: list[dict[str, object]] = []
     if scope_check_completed:
