@@ -14,10 +14,12 @@ Dream-first section claims no watch over ``docs/dreams/`` that marshal has not.
 
 from __future__ import annotations
 
+import re
 from importlib import resources
 from pathlib import Path
 
 import pytest
+from pyforge.core.roster import STATIONS
 
 from pyforge.marshal.seed import fs as seed_fs
 from pyforge.marshal.seed.derive import projects_index
@@ -152,6 +154,14 @@ def test_a_template_that_names_the_plan_names_the_result_file_beside_it(name: st
 @pytest.mark.parametrize("name", _INSTRUCTION_TEMPLATES)
 def test_no_instruction_template_names_the_spec_skill_v7_retired(name: str):
     assert "bmad-spec" not in _template(name)
+
+
+def test_no_template_names_a_station_the_seeded_repository_has_not():
+    others = "|".join(name for name in STATIONS if name != "marshal")
+    files = [entry for entry in _TEMPLATES.iterdir() if entry.name.endswith(".j2")]
+    assert files
+    found = {entry.name: re.findall(rf"(?i)\b(?:{others})\b", entry.read_text(encoding="utf-8")) for entry in files}
+    assert {name: names for name, names in found.items() if names} == {}
 
 
 def test_the_dream_first_template_says_what_marshal_runs_and_who_writes_the_spec():
