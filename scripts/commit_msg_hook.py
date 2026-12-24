@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import functools
 import importlib.util
+import os
 import re
 import subprocess
 import sys
@@ -156,12 +157,12 @@ def is_fixture_email(email: str) -> bool:
     return "." not in domain or any(domain == name or domain.endswith(f".{name}") for name in _RESERVED_DOMAINS)
 
 
-def _git_line(*args: str) -> str | None:
+def _git_line(*args: str, env: dict[str, str] | None = None) -> str | None:
     """One git command's output, or ``None`` when git is unavailable or the command fails. A name git holds in
     another encoding is read with its odd bytes replaced: the address is what this hook judges."""
     try:
         result = subprocess.run(
-            ["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False
+            ["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False, env=env
         )
     except OSError:
         return None
@@ -182,10 +183,13 @@ def _commit_identities() -> list[tuple[str, str]]:
 
 def _email_keys() -> list[str]:
     """Each configuration key that sets an email, one line a key as git reports it: its scope, its file, then the key
-    and its value. The hook does not say which of them gave an address: git's own listing is printed, and no key
-    listed means no configuration sets one."""
-    listed = _git_line("config", "--show-scope", "--show-origin", "--get-regexp", r"^(user|author|committer)\.email$")
-    return [line for line in (listed or "").splitlines() if line]
+    and its value. The hook does not say which of them gave an address; git's own listing is printed. ``GIT_CONFIG``
+    is left out of this one call: ``git config`` reads only the file it names, and a commit does not read it."""
+    env = {name: value for name, value in os.environ.items() if name != "GIT_CONFIG"}
+    listed = _git_line(
+        "config", "--show-scope", "--show-origin", "--get-regexp", r"^(user|author|committer)\.email$", env=env
+    )
+    return [line for line in (listed or "").split("\n") if line]
 
 
 def fixture_identities(identities: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -225,8 +229,8 @@ def main(argv: list[str] | None = None) -> int:
             print("no configuration key sets an email")
         print(
             "correct the identity where it is set and commit again; an address that no key above sets may come from "
-            "the environment, `--author`, the commit being amended or picked, or git's own guess from the login and "
-            "the host name"
+            "the environment, `--author`, a commit being amended, reused or picked (`--reset-author` gives that one "
+            "your own), or git's own guess from the login and the host name"
         )
     return 1 if hits or fixtures else 0
 

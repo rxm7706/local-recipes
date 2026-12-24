@@ -307,6 +307,7 @@ def test_git_refuses_a_commit_under_the_fixture_pair_and_lists_the_repositorys_k
     assert refused.returncode != 0, said
     assert "  author: t@example.com\n" in said and "  committer: t@example.com\n" in said
     assert "  local\tfile:.git/config\tuser.email t@example.com\n" in said
+    assert "no configuration key sets an email" not in said
     log = subprocess.run(["git", "-C", str(repo), "log", "--oneline"], capture_output=True, text=True, env=env)
     assert log.stdout == "", "no commit was made"
 
@@ -331,7 +332,7 @@ def test_git_refuses_a_fixture_author_given_on_the_command_line_and_lists_the_ke
 
 
 def test_git_lists_every_key_that_sets_an_email_with_the_scope_and_file_git_reports(tmp_path: Path) -> None:
-    """A key of the user's own file and two of the repository's: each line carries its own scope and file, so the
+    """A key of the user's own file and three of the repository's: each line carries its own scope and file, so the
     listing is git's and nothing the hook made up."""
     repo, env = _scratch_repo_with_the_hook(tmp_path)
     own = tmp_path / "own-gitconfig"
@@ -339,13 +340,48 @@ def test_git_lists_every_key_that_sets_an_email_with_the_scope_and_file_git_repo
     env = {**env, "GIT_CONFIG_GLOBAL": str(own)}
     _config(repo, env, "user.email", A_REAL_ADDRESS)
     _config(repo, env, "author.email", "t@example.com")
+    _config(repo, env, "committer.email", "t@example.net")
     refused = _commit(repo, env)
     said = refused.stdout + refused.stderr
     assert refused.returncode != 0, said
-    assert "  author: t@example.com\n" in said and "committer:" not in said
+    assert "  author: t@example.com\n" in said and "  committer: t@example.net\n" in said
     assert f"  global\tfile:{own}\tuser.email someone@example.org\n" in said
     assert f"  local\tfile:.git/config\tuser.email {A_REAL_ADDRESS}\n" in said
     assert "  local\tfile:.git/config\tauthor.email t@example.com\n" in said
+    assert "  local\tfile:.git/config\tcommitter.email t@example.net\n" in said
+    assert "no configuration key sets an email" not in said
+
+
+def test_git_lists_the_repositorys_key_though_git_config_is_pointed_at_another_file(tmp_path: Path) -> None:
+    """``GIT_CONFIG`` names the one file ``git config`` reads, and a commit does not read it. The listing is of what
+    the commit read."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "t@example.com")
+    _config(repo, env, "user.name", "t")
+    elsewhere = tmp_path / "elsewhere-gitconfig"
+    elsewhere.write_text("", encoding="utf-8")
+    refused = _commit(repo, {**env, "GIT_CONFIG": str(elsewhere)})
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "  local\tfile:.git/config\tuser.email t@example.com\n" in said
+    assert "no configuration key sets an email" not in said
+
+
+def test_git_refuses_the_empty_address_a_value_of_marks_leaves(tmp_path: Path) -> None:
+    """``<>`` is a value; git strips the marks and writes an empty address, which is no person's."""
+    repo, env = _scratch_repo_with_the_hook(tmp_path)
+    _config(repo, env, "user.email", "<>")
+    _config(repo, env, "user.name", "t")
+    refused = _commit(repo, env)
+    said = refused.stdout + refused.stderr
+    assert refused.returncode != 0, said
+    assert "  author: (empty)\n" in said
+    assert "  local\tfile:.git/config\tuser.email <>\n" in said
+
+
+def test_a_value_holding_a_line_tabulation_is_listed_as_one_line(hook, monkeypatch) -> None:
+    monkeypatch.setattr(hook, "_git_line", lambda *args, env=None: "local\tfile:.git/config\tuser.email a\x0bb@example.com")
+    assert hook._email_keys() == ["local\tfile:.git/config\tuser.email a\x0bb@example.com"]
 
 
 def test_git_says_no_key_sets_an_email_when_none_does(tmp_path: Path) -> None:
