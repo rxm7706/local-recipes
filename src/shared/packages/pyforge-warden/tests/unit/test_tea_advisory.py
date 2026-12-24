@@ -1391,3 +1391,13 @@ def test_a_runner_the_shell_exports_does_not_start_in_this_suite(exported_runner
 
     assert not (exported_runner / "ran.json").exists()
     assert json.loads(capsys.readouterr().out)["advisory"] is None
+
+
+def test_a_scan_that_turns_the_scanner_on_finds_no_exported_runner(exported_runner, monkeypatch, capsys, project):
+    """Red without the line of ``conftest.py``'s ``_no_ambient_optional_scanner`` that removes the runner setting,
+    that line alone: the scan below turns the scanner on itself."""
+    _, report = _scan(monkeypatch, capsys, project)
+
+    assert not (exported_runner / "ran.json").exists()
+    assert [record["skipped"] for record in report["advisory"]] == [True]
+    assert report["advisory"][0]["reason"].startswith(f"no runner is named: set {_RUNNER_SETTING} ")
