@@ -6,11 +6,14 @@ tickets, up to v7.2.1; v7.3.0 ships none. This source runs **the copy Doctor's o
 (``store.packaged_spec_lint_script``, ``pyforge/doctor/bmad_spec_lint/``: v7.2.1's, byte for byte), never the BMAD
 install's and never the judged tree's (Charter §5), through ``cli_bridge.run_argv`` (AD-5, AD-12), once for each initiative
 the store adapter lists (the nine), over the ticket files ``store.lint_tickets`` hands: the initiative ticket and every
-epic and story ticket under it, whatever its status. It never passes ``--fail-on-findings`` and filters no ticket by
-status: the linter itself skips a file whose status, or whose plan's, is ``done`` or ``dropped``, and lists it under
-``files_skipped``; that skip is the linter's rule, not Doctor's. It passes no plan, no file under ``archive-v6/``, no
-deferred-work ledger, no research and no companion folder. Which files it passes is this plan's reading, not the
-operator's words; what ruling (am) asks beyond the linter's reach is the operator's open question.
+epic and story ticket under it. It never passes ``--fail-on-findings``. The linter itself skips a file whose status,
+or whose plan's, is ``done`` or ``dropped``, and lists it under ``files_skipped``; that skip is the linter's rule. It
+reads no result file, so for a story, spike or bug whose status sits in one (BMAD v7.3.0's build writes it in a plan's
+place) Doctor applies the same rule (doctor Story 88.2, DOCTOR-CAP-115): a ticket whose result file reads ``done`` or
+``dropped`` is not handed to the linter and is listed under ``files_skipped`` beside the linter's own. Doctor filters no
+other ticket by status. It passes no plan, no result file, no file under ``archive-v6/``, no deferred-work ledger, no
+research and no companion folder. Which files it passes is this plan's reading, not the operator's words; what ruling
+(am) asks beyond the linter's reach is the operator's open question.
 
 For each initiative: one FAIL ``spec-lint-findings`` whose message leads with the initiative, the total and the count by
 rule, with the count by file and the first 20 findings in its evidence; an initiative with none is one ``spec-lint``
@@ -90,18 +93,22 @@ def _gather(target: Path) -> tuple[Finding, ...]:
     for name in names:
         project = store.project_slug(name)
         try:
-            files = store.lint_tickets(root, name)
+            rows = store.ticket_rows(root, name)
+            files = store.lint_tickets(root, name, rows=rows)
         except store.StoreUnavailable as exc:
             findings.append(store.unevaluable(Source.SPEC_LINT, f"{project}: {exc}"))
             continue
-        if not files:
-            findings.append(_ok(project, 0, []))
+        finished = store.finished_by_result(rows)
+        handed = tuple(path for path in files if path not in finished)
+        left_out = [_relative(str(path), root) for path in files if path in finished]
+        if not handed:
+            findings.append(_ok(project, 0, left_out))
             continue
-        report = _run(script, files)
+        report = _run(script, handed)
         if isinstance(report, str):
             findings.append(_unavailable(project, report))
         else:
-            findings.append(_relay(project, root, report))
+            findings.append(_relay(project, root, report, left_out))
     return tuple(findings)
 
 
@@ -127,10 +134,12 @@ def _run(script: Path, files: tuple[Path, ...]) -> dict[str, Any] | str:
     return report
 
 
-def _relay(project: str, root: Path, report: dict[str, Any]) -> Finding:
+def _relay(project: str, root: Path, report: dict[str, Any], left_out: list[str]) -> Finding:
     """The initiative's one finding: the OK row when the linter found nothing, else one FAIL counting every finding by
-    rule and by file."""
+    rule and by file. ``left_out``, the finished tickets Doctor did not hand the linter, are listed as skipped with the
+    linter's own."""
     skipped = [_relative(str(path), root) for path in report.get(_KEY_SKIPPED, []) if isinstance(path, str)]
+    skipped += left_out
     checked = report.get(_KEY_CHECKED)
     found = [{**item, _KEY_FILE: _relative(str(item.get(_KEY_FILE, "?")), root)} for item in report[_KEY_FINDINGS]]
     if not found:
@@ -162,7 +171,7 @@ def _ok(project: str, checked: int, skipped: list[str]) -> Finding:
         source=Source.SPEC_LINT,
         check=_CHECK_OK,
         status=DoctorStatus.OK,
-        message=f"{project}: no lint finding in {checked} ticket files ({len(skipped)} the linter skips)",
+        message=f"{project}: no lint finding in {checked} ticket files ({len(skipped)} skipped)",
         evidence={"initiative": project, "files_checked": checked, "files_skipped": skipped},
     )
 

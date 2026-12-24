@@ -381,6 +381,19 @@ def test_a_citation_in_a_record_is_counted_and_not_judged(tmp_path: Path) -> Non
     assert "12 citation" in summary.message
 
 
+def test_a_done_story_file_whose_slug_ends_in_result_is_judged(tmp_path: Path) -> None:
+    """A result file names its Story by ``ticket``, as ``store.plans_at_revision`` tells the two apart. A Story file
+    whose own slug ends in ``-result`` names none, so its ``done`` makes it no done record (Story 88.1's review)."""
+    rel = "_bmad-output/program-pyforge/tickets/initiative-pyforge-x/tickets/epic-a/tickets/story-read-a-result.md"
+    cite = f"A note in {_TILDE}notes/plan.md.\n"
+    repo = _repo(tmp_path, {rel: "---\nid: 1\ntype: story\ntitle: A\nstatus: done\n---\n\n" + cite})
+
+    findings = home_path_citations.gather(repo)
+
+    assert [(f.evidence["path"], f.evidence["line"]) for f in _fails(findings)] == [(rel, 8)]
+    assert "done-plan" not in _summary(findings).evidence["records_by_class"]
+
+
 def test_the_same_citation_outside_a_record_is_judged(tmp_path: Path) -> None:
     cite = f"A note in {_TILDE}notes/plan.md.\n"
     files = {

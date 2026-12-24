@@ -98,12 +98,12 @@ _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
 #: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
 #: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
-_RESULT_SUFFIX = "-result.md"
+RESULT_SUFFIX = "-result.md"
 #: How the name of a file that holds a Story's status ends: its plan's, ``<leaf stem>-plan.md``, or its result file's.
-PLAN_SUFFIXES = ("-plan.md", _RESULT_SUFFIX)
+PLAN_SUFFIXES = ("-plan.md", RESULT_SUFFIX)
 #: The frontmatter keys a revision's plans are read for by one ``git grep`` (``plan_grep_argv``).
 _PLAN_GREP_KEYS = ("status", "story", "ticket")
-#: Statuses an epic's entries end in: ``done``, and ``dropped``, which is terminal (operator ruling 2026-12-07 (af)).
+#: Statuses a ticket ends in: ``done``, and ``dropped``, which is terminal (operator ruling 2026-12-07 (af)).
 _ENTRY_TERMINAL = frozenset({"done", "dropped"})
 #: Entry statuses that are no start: an epic none of whose entries has moved past these reads ``backlog``.
 _ENTRY_UNSTARTED = frozenset({"planned", "backlog", "blocked"})
@@ -616,19 +616,38 @@ def ticket_files(repo_root: Path, initiative: str) -> tuple[Path, ...]:
     return tuple(sorted(out))
 
 
-def lint_tickets(repo_root: Path, initiative: str) -> tuple[Path, ...]:
+def lint_tickets(
+    repo_root: Path, initiative: str, *, rows: Iterable[ticket_tree.TicketRow] | None = None
+) -> tuple[Path, ...]:
     """The ticket files of ``initiative`` a linter is handed (doctor Story 83.11): the initiative ticket, each epic's
     ticket (the listed epics in order, then each epic folder no ``[[epic]]`` table lists), then every story, spike and
     bug file ``pyforge.core.ticket_tree`` reads as a ticket (core's one join), sorted, whatever its status. No plan,
-    and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research or companion
-    folder. A ticket file that is not there is left out. Raises ``StoreUnavailable`` as ``entries`` does."""
+    no result file, and nothing else beside the ticket: no ``archive-v6/`` copy, deferred-work ledger, memlog, research
+    or companion folder. A ticket file that is not there is left out. ``rows``, core's rows from ``ticket_rows``, saves a
+    second read of the tree (doctor Story 88.2). Raises ``StoreUnavailable`` as ``entries`` does."""
     root = Path(repo_root)
     ticket = initiative_ticket_path(root, initiative)
     out: list[Path] = [ticket] if ticket is not None else []
     folders = [epic.folder for epic in epics(root, initiative)] + list(unlisted_epic_folders(root, initiative))
     out.extend(own for folder in folders if (own := folder / f"{folder.name}.md").is_file())
-    out.extend(sorted(row.story for row in _rows(root, initiative) if row.story is not None))
+    joined = _rows(root, initiative) if rows is None else rows
+    out.extend(sorted(row.story for row in joined if row.story is not None))
     return tuple(out)
+
+
+def finished_by_result(rows: Iterable[ticket_tree.TicketRow]) -> frozenset[Path]:
+    """The story, spike and bug files among ``rows``, core's rows from ``ticket_rows``, whose status sits in a result
+    file and reads ``done`` or ``dropped`` (doctor Story 88.2, DOCTOR-CAP-115). The specification linter skips such a
+    ticket when a plan holds that status, and reads no result file. The status and the file that holds it are core's
+    one join, so a Story file whose own slug ends in ``-result`` is not taken for a result file."""
+    return frozenset(
+        row.story
+        for row in rows
+        if row.story is not None
+        and row.plan is not None
+        and row.plan.name.endswith(RESULT_SUFFIX)
+        and row.status in _ENTRY_TERMINAL
+    )
 
 
 def checkout_tickets_script(start: Path | None = None) -> Path:
@@ -867,7 +886,7 @@ def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[
                     key, _, value = text.partition(":")
                     if key in _PLAN_GREP_KEYS and key not in values:
                         values[key] = _scalar(value)
-        if rel.endswith(_RESULT_SUFFIX) and not values.get("ticket"):
+        if rel.endswith(RESULT_SUFFIX) and not values.get("ticket"):
             continue
         out.setdefault(hit[0], []).append(
             PlanAtRevision(
