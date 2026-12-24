@@ -60,7 +60,7 @@ tests:
       - mycommand --version
   - package_contents:
       lib:
-        - libmylib${{ shlib_ext }}
+        - mylib                    # libmylib.so, libmylib.dylib, mylib.dll
 ```
 
 Recipes with no `tests:` section are flagged by `optimize_recipe()` with TEST-001. CI will accept them but reviewers will ask for tests.
@@ -258,17 +258,17 @@ tests:
   # Check files exist
   - package_contents:
       lib:
-        - libmylib${{ shlib_ext }}
+        - mylib                    # libmylib.so, libmylib.dylib, mylib.dll
       include:
         - mylib/*.h
       bin:
-        - mytool${{ executable_ext }}
+        - mytool                   # mytool.exe on Windows
 
   # Run test program
   - script:
       - mytool --version
       - if: unix
-        then: test -f $PREFIX/lib/libmylib${{ shlib_ext }}
+        then: test -f $PREFIX/lib/libmylib${{ SHLIB_EXT }}
       - if: win
         then: if not exist %LIBRARY_BIN%\mylib.dll exit 1
 ```
@@ -302,7 +302,7 @@ tests:
 tests:
   - package_contents:
       lib:
-        - libmylib${{ shlib_ext }}
+        - mylib                    # libmylib.so, libmylib.dylib, mylib.dll
 ```
 
 ### Comprehensive Tests

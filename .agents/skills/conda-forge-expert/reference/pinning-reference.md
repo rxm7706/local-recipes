@@ -222,22 +222,16 @@ Automatically add runtime dependencies when package is used.
 
 ### recipe.yaml
 
-```yaml
-build:
-  run_exports:
-    strong:
-      - ${{ pin_subpackage(name, upper_bound="x.x") }}
-    weak:
-      - ${{ pin_subpackage(name, upper_bound="x") }}
-```
-
-Or in requirements section:
+`run_exports` is a key of `requirements`. Under `build` rattler-build refuses the
+recipe (`unknown field 'run_exports'`).
 
 ```yaml
 requirements:
   run_exports:
     strong:
       - ${{ pin_subpackage(name, upper_bound="x.x") }}
+    weak:
+      - ${{ pin_subpackage(name, upper_bound="x") }}
 ```
 
 ### meta.yaml
@@ -335,7 +329,7 @@ python_min:
 outputs:
   - package:
       name: libmypackage
-    build:
+    requirements:
       run_exports:
         - ${{ pin_subpackage("libmypackage", upper_bound="x.x") }}
 
@@ -390,7 +384,7 @@ requirements:
 
 ```yaml
 # recipe.yaml
-build:
+requirements:
   run_exports:
     # Major version compatibility
     - ${{ pin_subpackage(name, upper_bound="x") }}
@@ -405,7 +399,7 @@ build:
 
 ```yaml
 # recipe.yaml
-build:
+requirements:
   run_exports:
     strong:
       - ${{ pin_subpackage(name, exact=true) }}
@@ -626,7 +620,7 @@ requirements:
 ### 2. Pin Libraries by Major.Minor
 
 ```yaml
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 ```
@@ -700,11 +694,11 @@ requirements:
 
 ```yaml
 # Problem: downstream packages don't get runtime dep
-build:
+requirements:
   # No run_exports
 
 # Solution: add run_exports for libraries
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 ```

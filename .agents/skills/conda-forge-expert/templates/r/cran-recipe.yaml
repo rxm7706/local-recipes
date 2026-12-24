@@ -22,14 +22,15 @@ source:
 build:
   number: 0
   noarch: generic
-  rpaths:
-    - lib/R/lib/
-    - lib/
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
 
 requirements:
   build:
     - if: build_platform != target_platform
-      then: cross-r-base ${{ r_base }}
+      then: cross-r-base ${{ r_base }}.*
   host:
     - r-base
     # Add R package dependencies here

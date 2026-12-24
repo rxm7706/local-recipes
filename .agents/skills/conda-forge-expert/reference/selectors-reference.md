@@ -282,7 +282,7 @@ requirements:
 tests:
   - script:
       - if: unix
-        then: test -f $PREFIX/lib/libmylib${{ shlib_ext }}
+        then: test -f $PREFIX/lib/libmylib${{ SHLIB_EXT }}
       - if: win
         then: if not exist %LIBRARY_BIN%\mylib.dll exit 1
 
@@ -338,7 +338,7 @@ context:
   version: "1.0.0"
 
   # Platform-specific extensions
-  shlib_ext: ${{ ".dylib" if osx else ".so" if linux else ".dll" }}
+  lib_suffix: ${{ ".dylib" if osx else ".so" if linux else ".dll" }}
   exec_ext: ${{ "" if unix else ".exe" }}
 
   # Library prefix
@@ -351,7 +351,7 @@ package:
 tests:
   - package_contents:
       lib:
-        - ${{ lib_prefix }}mylib${{ shlib_ext }}
+        - ${{ lib_prefix }}mylib${{ lib_suffix }}
 ```
 
 ## Script Selection

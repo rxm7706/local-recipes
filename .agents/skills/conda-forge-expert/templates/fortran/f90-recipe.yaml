@@ -16,8 +16,6 @@ source:
 
 build:
   number: 0
-  run_exports:
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 requirements:
   build:
@@ -29,14 +27,16 @@ requirements:
   host:
     - libblas
     - liblapack
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - script:
       - if: unix
-        then: test -f $PREFIX/lib/lib${{ name }}${{ shlib_ext }}
+        then: test -f $PREFIX/lib/lib${{ name }}${{ SHLIB_EXT }}
   - package_contents:
       lib:
-        - lib${{ name }}${{ shlib_ext }}
+        - lib${{ name }}${{ SHLIB_EXT }}
 
 about:
   homepage: REPLACE_HOMEPAGE

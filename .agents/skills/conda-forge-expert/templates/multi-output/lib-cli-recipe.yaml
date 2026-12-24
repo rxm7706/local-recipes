@@ -6,7 +6,7 @@ context:
   name: REPLACE_NAME
   version: "REPLACE_VERSION"
 
-package:
+recipe:
   name: ${{ name }}-split
   version: ${{ version }}
 
@@ -14,39 +14,45 @@ source:
   url: https://github.com/REPLACE_ORG/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
-cache:
-  requirements:
-    build:
-      - ${{ compiler("c") }}
-      - ${{ compiler("cxx") }}
-      - ${{ stdlib("c") }}
-      - cmake
-      - ninja
-  build:
-    script:
-      - cmake -B build -G Ninja ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release
-      - cmake --build build
-      - cmake --install build --prefix ${{ PREFIX }}
-
 outputs:
+  # Shared build - a staging output, compiled once; each package output that
+  # names it under `inherit:` gets its files
+  - staging:
+      name: build-cache
+    requirements:
+      build:
+        - ${{ compiler("c") }}
+        - ${{ compiler("cxx") }}
+        - ${{ stdlib("c") }}
+        - cmake
+        - ninja
+    build:
+      script:
+        - cmake -B build -G Ninja ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release
+        - cmake --build build
+        - cmake --install build --prefix ${{ PREFIX }}
+
   # Library output
   - package:
       name: lib${{ name }}
+    inherit: build-cache
     build:
-      run_exports:
-        - ${{ pin_subpackage("lib" ~ name, upper_bound="x.x") }}
       files:
         include:
           - lib/lib${{ name }}*
           - include/${{ name }}/
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage("lib" ~ name, upper_bound="x.x") }}
     tests:
       - package_contents:
           lib:
-            - lib${{ name }}${{ shlib_ext }}
+            - lib${{ name }}${{ SHLIB_EXT }}
 
   # CLI tool output
   - package:
       name: ${{ name }}
+    inherit: build-cache
     build:
       files:
         include:
@@ -60,11 +66,12 @@ outputs:
           - ${{ name }} --help
       - package_contents:
           bin:
-            - ${{ name }}${{ executable_ext }}
+            - ${{ name }}
 
   # Development headers output (optional)
   - package:
       name: ${{ name }}-devel
+    inherit: build-cache
     build:
       files:
         include:

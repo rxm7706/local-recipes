@@ -15,17 +15,17 @@ source:
   # Path segments (first letter, distribution name, sdist stem) are literal;
   # only `${{ version }}` interpolates. Stem may use underscores even when
   # the distribution name uses hyphens.
-  url: https://pypi.org/packages/source/R/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/REPLACE_FIRST_LETTER/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
 build:
   number: 0
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  # Conda-forge floor is Python 3.10 (Aug 2025). Only set a skip if upstream
-  # actually requires a higher floor (e.g. match(python, "<3.11") for tomllib).
+  # conda-forge builds every Python of its pinning. Only set a skip if upstream
+  # actually requires a higher floor (e.g. match(python, "<3.12")).
   # `py < N` is silently ignored by rattler-build v1 — always use match(python, ...).
   # skip:
-  #   - match(python, "<3.11")
+  #   - match(python, "<3.12")
 
 requirements:
   build:
@@ -52,10 +52,10 @@ requirements:
 tests:
   - python:
       imports:
-        - ${{ name | replace("-", "_") }}
+        - REPLACE_IMPORT_NAME
       pip_check: true
   - script:
-      - python -c "from ${{ name | replace('-', '_') }} import __version__; print(__version__)"
+      - python -c "from REPLACE_IMPORT_NAME import __version__; print(__version__)"
 
 about:
   homepage: REPLACE_HOMEPAGE

@@ -16,8 +16,6 @@ source:
 
 build:
   number: 0
-  run_exports:
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 requirements:
   build:
@@ -30,17 +28,19 @@ requirements:
   host:
     # Add library dependencies here
     - zlib
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - script:
       - if: unix
-        then: test -f $PREFIX/lib/lib${{ name }}${{ shlib_ext }}
+        then: test -f $PREFIX/lib/lib${{ name }}${{ SHLIB_EXT }}
       - if: win
         then: if not exist %LIBRARY_BIN%\${{ name }}.dll exit 1
   - package_contents:
       lib:
         - if: unix
-          then: lib${{ name }}${{ shlib_ext }}
+          then: lib${{ name }}${{ SHLIB_EXT }}
         - if: win
           then: ${{ name }}.dll
       include:

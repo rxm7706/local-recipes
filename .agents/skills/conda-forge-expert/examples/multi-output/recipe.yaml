@@ -6,7 +6,7 @@ context:
   name: example-multi
   version: "1.0.0"
 
-package:
+recipe:
   name: ${{ name }}-split
   version: ${{ version }}
 
@@ -14,49 +14,54 @@ source:
   url: https://github.com/example/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 0000000000000000000000000000000000000000000000000000000000000000
 
-# Shared build cache - compiled once, used by all outputs
-cache:
-  requirements:
-    build:
-      - ${{ compiler("c") }}
-      - ${{ compiler("cxx") }}
-      - ${{ stdlib("c") }}
-      - cmake
-      - ninja
-    host:
-      - zlib
-  build:
-    script:
-      - cmake -B build -G Ninja ${CMAKE_ARGS}
-          -DCMAKE_BUILD_TYPE=Release
-          -DBUILD_PYTHON=OFF
-      - cmake --build build
-      - cmake --install build --prefix ${{ PREFIX }}
-
 outputs:
+  # Shared build - a staging output, compiled once; each package output that
+  # names it under `inherit:` gets its files
+  - staging:
+      name: build-cache
+    requirements:
+      build:
+        - ${{ compiler("c") }}
+        - ${{ compiler("cxx") }}
+        - ${{ stdlib("c") }}
+        - cmake
+        - ninja
+      host:
+        - zlib
+    build:
+      script:
+        - cmake -B build -G Ninja ${CMAKE_ARGS}
+            -DCMAKE_BUILD_TYPE=Release
+            -DBUILD_PYTHON=OFF
+        - cmake --build build
+        - cmake --install build --prefix ${{ PREFIX }}
+
   # C/C++ library output
   - package:
       name: lib${{ name }}
+    inherit: build-cache
     build:
-      run_exports:
-        - ${{ pin_subpackage("lib" ~ name, upper_bound="x.x") }}
       files:
         include:
           - lib/lib${{ name }}*
           - include/${{ name }}/
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage("lib" ~ name, upper_bound="x.x") }}
     tests:
       - script:
           - if: unix
-            then: test -f $PREFIX/lib/lib${{ name }}${{ shlib_ext }}
+            then: test -f $PREFIX/lib/lib${{ name }}${{ SHLIB_EXT }}
       - package_contents:
           lib:
-            - lib${{ name }}${{ shlib_ext }}
+            - lib${{ name }}${{ SHLIB_EXT }}
           include:
             - ${{ name }}/*.h
 
   # Python bindings output
   - package:
       name: ${{ name }}
+    inherit: build-cache
     build:
       script:
         - ${{ PYTHON }} -m pip install ./python -vv --no-deps --no-build-isolation
@@ -92,7 +97,7 @@ about:
   description: |
     This example demonstrates a multi-output recipe that builds
     a C++ library and Python bindings as separate packages,
-    using the cache section for shared compilation.
+    using a staging output for shared compilation.
 
 extra:
   feedstock-name: ${{ name }}

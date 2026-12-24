@@ -18,9 +18,10 @@ source:
 build:
   number: 0
   noarch: generic
-  rpaths:
-    - lib/R/lib/
-    - lib/
+  dynamic_linking:
+    rpaths:
+      - lib/R/lib/
+      - lib/
 
 requirements:
   host:

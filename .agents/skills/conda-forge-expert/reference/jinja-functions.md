@@ -39,8 +39,10 @@ Comprehensive guide for templating functions in conda recipes.
 
 | Variable | Linux | macOS | Windows |
 |----------|-------|-------|---------|
-| `shlib_ext` | `.so` | `.dylib` | `.dll` |
-| `executable_ext` | `` | `` | `.exe` |
+| `SHLIB_EXT` | `.so` | `.dylib` | `.dll` |
+
+There is no variable for the executable suffix: under `package_contents.bin` the
+bare name also matches `name.exe` on Windows.
 
 ## Context Section (recipe.yaml)
 

@@ -16,8 +16,6 @@ source:
 
 build:
   number: 0
-  run_exports:
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 requirements:
   build:
@@ -29,12 +27,14 @@ requirements:
     - pkg-config
   host:
     - zlib
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - package_contents:
       lib:
         - if: unix
-          then: lib${{ name }}${{ shlib_ext }}
+          then: lib${{ name }}${{ SHLIB_EXT }}
         - if: win
           then: ${{ name }}.dll
 

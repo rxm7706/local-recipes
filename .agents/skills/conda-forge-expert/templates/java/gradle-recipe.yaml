@@ -29,8 +29,8 @@ tests:
   - script:
       - ${{ name }} --version
   - package_contents:
-      share:
-        - ${{ name }}/${{ name }}.jar
+      files:
+        - share/${{ name }}/${{ name }}.jar
 
 about:
   homepage: REPLACE_HOMEPAGE

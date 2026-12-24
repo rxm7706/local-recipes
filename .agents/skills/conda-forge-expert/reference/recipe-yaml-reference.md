@@ -271,8 +271,11 @@ build:
 
 ### Run Exports
 
+A key of `requirements`, not of `build`: under `build` rattler-build refuses the
+recipe (`unknown field 'run_exports'`).
+
 ```yaml
-build:
+requirements:
   run_exports:
     strong:
       - ${{ pin_subpackage(name, upper_bound="x.x") }}
@@ -423,14 +426,18 @@ tests:
 tests:
   - package_contents:
       lib:
-        - mylib${{ shlib_ext }}
+        - mylib                    # libmylib.so, libmylib.dylib, mylib.dll
       include:
         - mylib/*.h
       bin:
-        - mytool${{ executable_ext }}
+        - mytool                   # mytool.exe on Windows
       site_packages:
         - mypackage/__init__.py
 ```
+
+The keys are `files`, `lib`, `include`, `bin`, `site_packages` and `strict`. A file
+elsewhere in the package goes under `files` with its path from the prefix
+(`share/mypackage/mypackage.jar`).
 
 ### Downstream Test
 
@@ -475,7 +482,7 @@ outputs:
         - ${{ pin_subpackage("libmypackage", upper_bound="x.x") }}
     tests:
       - script:
-          - test -f $PREFIX/lib/libmypackage${{ shlib_ext }}
+          - test -f $PREFIX/lib/libmypackage${{ SHLIB_EXT }}
 
   - package:
       name: mypackage
@@ -495,26 +502,37 @@ outputs:
             - mypackage
 ```
 
-### Cache Section (Shared Build)
+### Staging Output (Shared Build)
+
+A staging output builds once; each package output that names it under `inherit:`
+gets its files. It replaces the top-level `cache:` key, which rattler-build now
+refuses; `rattler-build migrate-recipe` rewrites an old recipe. A recipe with
+`outputs:` names itself under `recipe:`, not `package:`.
 
 ```yaml
-cache:
-  requirements:
-    build:
-      - ${{ compiler("c") }}
-      - ${{ stdlib("c") }}
-      - cmake
-    host:
-      - zlib
-  build:
-    script:
-      - cmake -B build .
-      - cmake --build build
-      - cmake --install build --prefix ${{ PREFIX }}
+recipe:
+  name: mypackage-split
+  version: ${{ version }}
 
 outputs:
+  - staging:
+      name: build-cache
+    requirements:
+      build:
+        - ${{ compiler("c") }}
+        - ${{ stdlib("c") }}
+        - cmake
+      host:
+        - zlib
+    build:
+      script:
+        - cmake -B build .
+        - cmake --build build
+        - cmake --install build --prefix ${{ PREFIX }}
+
   - package:
       name: libmypackage
+    inherit: build-cache
     build:
       files:
         include:
@@ -523,6 +541,7 @@ outputs:
 
   - package:
       name: mypackage-dev
+    inherit: build-cache
     build:
       files:
         include:
@@ -643,8 +662,10 @@ extra:
 
 | Variable | Description |
 |----------|-------------|
-| `shlib_ext` | Shared library extension (.so, .dylib, .dll) |
-| `executable_ext` | Executable extension ("", .exe) |
+| `SHLIB_EXT` | Shared library extension (.so, .dylib, .dll) |
+
+There is no variable for the executable suffix: under `package_contents.bin` the
+bare name also matches `name.exe` on Windows.
 
 ## Filter Functions
 

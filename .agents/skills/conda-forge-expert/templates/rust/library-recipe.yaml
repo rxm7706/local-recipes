@@ -34,9 +34,7 @@ build:
       # - cargo build --release --lib
       # - if: unix
       #   then:
-      #     - install -Dm755 target/release/lib${{ name }}${{ shlib_ext }} ${{ PREFIX }}/lib/lib${{ name }}${{ shlib_ext }}
-  run_exports:
-    - ${{ pin_subpackage(name, upper_bound="x.x") }}
+      #     - install -Dm755 target/release/lib${{ name }}${{ SHLIB_EXT }} ${{ PREFIX }}/lib/lib${{ name }}${{ SHLIB_EXT }}
 
 requirements:
   build:
@@ -44,11 +42,13 @@ requirements:
     - ${{ compiler('c') }}
     - ${{ compiler('rust') }}
     - cargo-bundle-licenses
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
 tests:
   - package_contents:
       lib:
-        - lib${{ name }}${{ shlib_ext }}
+        - lib${{ name }}${{ SHLIB_EXT }}
 
 about:
   homepage: REPLACE_HOMEPAGE

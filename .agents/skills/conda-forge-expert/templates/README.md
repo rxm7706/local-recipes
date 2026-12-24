@@ -46,6 +46,9 @@ Templates use these placeholder patterns:
 | `REPLACE_LICENSE` | SPDX license identifier |
 | `REPLACE_HOMEPAGE` | Project homepage URL |
 | `REPLACE_MAINTAINER` | Your GitHub username |
+| `REPLACE_FIRST_LETTER` | First letter of the PyPI name (a path segment of the source URL) |
+| `REPLACE_SDIST_STEM` | File name stem of the sdist (often the name with underscores) |
+| `REPLACE_IMPORT_NAME` | Top-level import name (often not the distribution name) |
 
 ## Choosing Between Formats
 

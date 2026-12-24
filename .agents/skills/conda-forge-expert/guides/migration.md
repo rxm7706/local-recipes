@@ -346,9 +346,9 @@ build:
       - openssl
 ```
 
-**After:**
+**After** (the key moves from `build` to `requirements`):
 ```yaml
-build:
+requirements:
   run_exports:
     - ${{ pin_subpackage(name, upper_bound="x.x") }}
 
@@ -406,14 +406,14 @@ outputs:
       name: libfoo
     build:
       script: build-lib.sh
-      run_exports:
-        - ${{ pin_subpackage("libfoo", upper_bound="x.x") }}
     requirements:
       build:
         - ${{ compiler("c") }}
+      run_exports:
+        - ${{ pin_subpackage("libfoo", upper_bound="x.x") }}
     tests:
       - script:
-          - test -f $PREFIX/lib/libfoo${{ shlib_ext }}
+          - test -f $PREFIX/lib/libfoo${{ SHLIB_EXT }}
 ```
 
 ## Complex Conversions

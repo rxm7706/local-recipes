@@ -27,7 +27,7 @@ source:
   # (e.g. `py-yaml12` → `py_yaml12-<ver>.tar.gz`); double-check against
   # pypi.org/project/<name>/. `generate_recipe_from_pypi` writes the
   # correct stem automatically.
-  url: https://pypi.org/packages/source/R/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/REPLACE_FIRST_LETTER/REPLACE_NAME/REPLACE_SDIST_STEM-${{ version }}.tar.gz
   sha256: REPLACE_SHA256
 
 build:
@@ -77,12 +77,12 @@ tests:
         # and the `#[pymodule]` declaration in src/lib.rs are authoritative.
         # `generate_recipe_from_pypi` extracts the correct name; verify on
         # hand edits by listing the sdist's __init__.py paths.
-        - ${{ name | replace("-", "_") }}
+        - REPLACE_IMPORT_NAME
       pip_check: true
   # OPT-IN: When the package provides a CLI shim via [project.scripts]:
   # - script:
-  #     - ${{ name }} --version
-  #     - ${{ name }} --help
+  #     - REPLACE_NAME --version
+  #     - REPLACE_NAME --help
 
 about:
   homepage: REPLACE_HOMEPAGE
