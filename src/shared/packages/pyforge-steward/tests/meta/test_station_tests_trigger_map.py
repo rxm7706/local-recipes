@@ -1905,6 +1905,23 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "DOCTOR_CHAIN"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py": _H["DOCTOR_CHAIN"],
+        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py": (
+            (
+                *_PLAN,
+                ".agents/skills/**",
+                ".claude/skills/**",
+                "AGENTS.md",
+                "CLAUDE.md",
+                "_bmad/**",
+                "archive/**",
+                "docs/**",
+                "pixi.toml",
+                "scripts/**",
+                "src/**",
+            ),
+            "guild Story 4.15 (CHNSTN-CAP-9): the module resolves each path, skill and script the chain standard names "
+            "against the checkout, so it reads whichever of these trees the page points into",
+        ),
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_policy_enforcers.py": _H["POLICY_ENFORCERS"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_consistency.py": _H[
             "DOCTOR_CHAIN"
