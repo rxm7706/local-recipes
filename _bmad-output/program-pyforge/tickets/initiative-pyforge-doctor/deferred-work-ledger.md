@@ -5063,3 +5063,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: medium
   status: open
+
+### DW-doctor-2026-12-24-6: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/tickets/epic-the-one-chain-rule-is-enforced/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+  summary: The chain standard's companion promises no deferred-work family named by a topic word after the last fold, and the ledgers hold 33 families named by a word or a lane letter instead of a station
+  evidence: Counted on 2026-12-24 over the eight tracked ledgers, one family for each run of letters an id opens with, station names left out. That gives 33 families with 1,307 rows, 378 of them with a last status of open. `FU` holds 946 rows and `FRR` 206. The rest are AD, AUD, BL, BMAD, BOARD, CANOPY, CC, CHAIN, COVERAGE, CROSS, DASHBOARD, HYGIENE, LEDGER, OM, OPS, PRESENTON, RT, SPRINTPLAN, STATUS, SURFACE, SYNC, VOCAB and the lane letters A to I. A further 448 rows have an id that opens with a number and are not among the 33. The promise is the success clause of CHNSTN-CAP-9 in the companion, and section 6 of the standard says the families were to re-key through the fold map. The stations' folds were on 2026-09-16 and 2026-09-17.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md:133
+  origin: guild Story 4.15, its build, 2026-12-24
+  fix: either re-key the families to station ids through a re-key map for each initiative, or change the clause through `bmad-agent-po` with a memlog decision.
+  severity: low
+  status: open
