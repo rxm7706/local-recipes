@@ -2100,6 +2100,9 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Stories 33.2 and 139.2: _compose_policy layers marshal's tracked policy, in its initiative "
             "folder, over the repo default at the root",
         ),
+        "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_reads_a_blocked_reason_by_its_file_live_tree.py": _H[
+            "TICKET_STORE_AND_SCRIPT"
+        ],
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry.py": _H["STATION_POLICIES"],
         "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_runs_one_ticket.py": (
             ("_bmad/**", "_bmad-output/program-pyforge/**"),

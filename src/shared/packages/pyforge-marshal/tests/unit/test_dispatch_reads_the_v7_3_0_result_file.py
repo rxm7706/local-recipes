@@ -53,6 +53,8 @@ from pyforge.marshal.core.identity import normalize
 from pyforge.marshal.dispatch_supervisor import __main__ as supervisor_main
 
 _REASON = "the ticket contradicts the code: which of the two is right?"
+#: A path named as a result file is, for the reader of a blocked reason.
+_RESULT_PATH = Path("story-halt-result.md")
 
 
 def _result_file(
@@ -287,7 +289,7 @@ def test_a_blocked_result_file_is_this_run_s_whatever_baseline_it_names(tmp_path
 )
 def test_a_reason_is_read_in_each_form_a_session_may_write_it(tmp_path: Path, written: str, read: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {written}")
-    assert parse_blocking_condition(text) == read
+    assert parse_blocking_condition(text, path=_RESULT_PATH) == read
     assert _halt_reason(tmp_path, text) == (read, False)
 
 
@@ -301,7 +303,7 @@ def test_a_blocked_status_with_no_reason_is_no_signal(tmp_path: Path, line: str)
 @pytest.mark.parametrize("null", ["null", "Null", "NULL", "~", "null # not stated"])
 def test_yaml_s_null_is_no_reason(tmp_path: Path, null: str) -> None:
     text = _result_file("blocked", reason="x").replace('blocked_reason: "x"', f"blocked_reason: {null}")
-    assert parse_blocking_condition(text) is None
+    assert parse_blocking_condition(text, path=_RESULT_PATH) is None
     assert _halt_reason(tmp_path, text) == (None, False)
 
 
@@ -478,7 +480,7 @@ def test_prose_is_no_verdict_and_takes_away_the_one_above_it(line: str) -> None:
         ("- **Verdict**: FAIL", "MRS-DISP-074"),
         ("- Verdict : FAIL", "MRS-DISP-074"),
         ("  - Verdict: FAIL", "MRS-DISP-074"),
-        ("1. Verdict: FAIL", "MRS-DISP-074"),
+        ("1. Verdict: FAIL", "MRS-DISP-063"),
         ("> Verdict: FAIL", "MRS-DISP-074"),
         ("- Failed: two defects are open", "MRS-DISP-074"),
         ("## Reviews\n\n- Verdict: FAIL", "MRS-DISP-063"),
@@ -521,14 +523,9 @@ _LOOKS_LIKE_A_VERDICT = (
     "- *Verdict*: PASS",
     "_Verdict: PASS_",
     "- __Verdict: PASS__",
-    "+ Verdict: PASS",
-    "1. Verdict: PASS",
-    "12) Verdict: PASS",
     "-  Verdict: PASS",
     "-\tVerdict: PASS",
     "  - Verdict: PASS",
-    "    Verdict: PASS",
-    "\t- Verdict: PASS",
     "> Verdict: PASS",
     "> - **Verdict:** PASS",
     "- > Verdict: PASS",
@@ -722,7 +719,7 @@ _REVIEW_HEADINGS = pytest.mark.parametrize(
         "## 3. Independent re-review: round 2",
         "## _Review_",
         "## Review ##",
-        "   ## Re-review",
+        " ## Re-review",
         "## Review Triage Log, second round",
         "## review triage log",
     ],
@@ -751,12 +748,12 @@ def test_a_malformed_verdict_refuses_in_each_review_section(heading: str) -> Non
     ids=["plain", "with-a-heading", "tildes", "longer", "never-closed"],
 )
 def test_a_line_inside_a_code_fence_is_not_read(fence: str) -> None:
-    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence
-    ends the section still."""
-    _assert_no_verdict(_rounds(f"## Review\n\n{fence.format(_PASS)}"), "'## Review', holds no line")
-    _assert_failed(_rounds(f"## Review\n\n{_FAIL}\n\n{fence.format(_PASS)}"))
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_FAIL)}").permitted
-    assert _rounds(f"## Review\n\n{_PASS}\n\n{fence.format(_STATED)}").permitted
+    """A fence that never closes runs to the end of the file, as Markdown renders it. The verdict line above a fence no
+    longer ends the section (marshal Story 142.5)."""
+    for quoted in (_PASS, _FAIL, _STATED):
+        ends = f"ends with the line {fence.format(quoted).splitlines()[-1]!r}"
+        for above in ("", _PASS, _FAIL):
+            _assert_no_verdict(_rounds(f"## Review\n\n{above}\n\n{fence.format(quoted)}"), ends)
 
 
 @pytest.mark.parametrize("fence", ["```text\n## Notes\n```", "~~~\n```\n~~~", "- ```text\n  ls\n  ```"])

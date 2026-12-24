@@ -1725,7 +1725,7 @@ def _blocked_reasons(tickets: Sequence[ticket_tree.TicketRow]) -> dict[str, str]
         if found is None or found.count is not ticket_status.Count.BLOCKED or ticket.plan is None:
             continue
         try:
-            reason = dispatch_harness_done.parse_blocking_condition(ticket.plan.read_text(encoding="utf-8"))
+            reason = dispatch_harness_done.parse_blocking_condition(ticket.plan.read_text("utf-8"), path=ticket.plan)
         except OSError:
             continue
         if reason:
