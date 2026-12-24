@@ -37,8 +37,8 @@ byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` 
   `flag-exempt:` value. Carrying both is a defect, and so is carrying neither.
 - **Under BMAD v7:** FTFLAG-CAP-1, reworded on 2026-12-24, also covers every v7 Story of `type: story`
   minted from 2026-12-24; a spike and a bug stay outside it. The gate does not judge those yet: it reads
-  build type `feature`, which v7 never writes, and a result file carries no type. Doctor Story 89.2
-  closes that. Until then, give each such Story a `flag:` block or a `flag-exempt:` value yourself.
+  build type `feature`, which v7 never writes, and a result file carries no type. Doctor Story 89.2,
+  not built yet, closes that. Until then, give each such Story a `flag:` block or a `flag-exempt:` value yourself.
 
 ### Pre-rule and post-rule
 
