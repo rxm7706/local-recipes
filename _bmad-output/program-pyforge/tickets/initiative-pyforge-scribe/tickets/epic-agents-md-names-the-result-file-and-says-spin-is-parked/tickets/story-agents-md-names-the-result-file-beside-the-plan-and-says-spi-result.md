@@ -220,3 +220,22 @@ Not run after this change: `detectors-ci`, the full `pr-preflight` and a spec-su
 `verified:` date was not moved, since the page was not re-verified as a whole.
 
 ## Review
+
+First independent review, 2026-12-24, by a session that had not built the Story, read-only, on `793f994b`: FAIL, on one major finding and three minor ones. The section "Changed after the first review" above says what they were and what was changed.
+
+Verdict: FAIL
+
+Second independent review, 2026-12-24, by another session that had built none of it, read-only, on `7a8b5e73`: PASS, with minor findings.
+
+- `AGENTS.md` changes only in items 2 and 3 of the Dream-first workflow and in behavioural guidelines 6 and 7; its `bmad:context` block is identical to the base's; it is 16,152 bytes. The reviewer ran the parity module (296 passed), the currency and index tests (112 and 19 passed) and steward's trigger-map test (69 passed), and saw the guards of the head fail on the base's text.
+- Of the first review's findings, 1, 2 and 4 are answered and 3 in part.
+- Minor 1: the guards still accept some false sentences. The reviewer's probe returned no finding for "A Story's plan holds its status.", for "moving its plan's `status`." and for "`marshal factory spin` is parked no longer." So line 65 of this file and the comment at line 3004 of the test say the guards catch more than they do.
+- Minor 2: `src/shared/packages/pyforge-marshal/README.md:44` lists `factory spin` without saying it is parked.
+- Minor 3: `docs/reference/agents-md-on-trigger.md:433-434` still calls only the plan the source of record, and this file does not list it among what was left.
+- Minor 4: line 76 of this file, "Guideline 6 still says", is no longer so on the head, since the section on the operator's ruling changed it; the counts at lines 112 and 114 are those of an earlier head.
+- Two smaller points: the team-memory record's line 12 still says a build writes its plan, and line 55 of the execution-branch how-to says more than the Policy line it rests on.
+- `detectors-ci` was not run after `d9f55b8e`; before it, it failed on `docs-currency` and on one `spec-surface` line for herald's README.
+
+None of the second review's findings is fixed by this Story's commits.
+
+Verdict: PASS
