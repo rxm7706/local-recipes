@@ -1,12 +1,13 @@
 1. **No non-trivial work without a Dream + spec.** Before implementing a feature, migration,
    packaging effort, or refactor, a **Dream** must exist in `docs/dreams/<slug>.md`, and BMAD must
-   have produced its **spec** (via `bmad-spec` or the planning chain): the initiative's own file
+   have produced its **spec** (with `bmad-agent-po`): the initiative's own file
    `initiative-<slug>.md` in the planning store (`_bmad-output/program-<program>/tickets/initiative-<slug>/`),
    with its epics and story tickets beside it. Never code from a bare prompt.
 2. **Keep status current** as work proceeds — no matter who does the work (Claude, Cursor, Gemini,
-   Devin, Copilot, a human, or any agentic framework). Each story's plan (`story-<slug>-plan.md`)
-   owns its status, read with `_bmad/method/scripts/tickets.py status`; a build ends at `built`,
-   and only the orchestrator marks a ticket `done`.
-3. **Autonomy.** Marshal (`bmad-agent-dev` in auto mode) can watch `docs/dreams/`, run `bmad-spec` on a new
-   Dream, and drive the build unattended — so "a Dream is written" can trigger "BMAD creates the
-   spec" with no human in the loop.
+   Devin, Copilot, a human, or any agentic framework). A story's status sits in its plan
+   (`story-<slug>-plan.md`) where it has one, else in its result file (`story-<slug>-result.md`),
+   and is read with `_bmad/method/scripts/tickets.py status`; a build ends at `built`, and only the
+   orchestrator marks a ticket `done`.
+3. **Autonomy.** `marshal factory dispatch` builds one ready story unattended: it launches
+   `bmad-agent-dev` in auto mode in a worktree of its own. Writing the Dream, and turning it into the
+   spec with `bmad-agent-po`, comes first; marshal does not start it.
