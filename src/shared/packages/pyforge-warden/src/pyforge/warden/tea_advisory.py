@@ -17,13 +17,20 @@ has also enabled the scanner.
 What the operator takes on
 --------------------------
 
-The skill tells the agent session to run scripts under the scanned project's
-``_bmad/scripts/``, so enabling this scanner on a project means that project's
-code runs in the agent session, with whatever that session can reach. Enable
-it only for a project and a branch whose authors you trust, never for a pull
-request from outside. (The scripts are steps 1 and 4 of
-``.agents/skills/bmad-tea-test-review/SKILL.md``.) Warden does not confine the
-session.
+The scanned project steers the agent session. The skill tells the session to run scripts under the project's
+``_bmad/scripts/``. It tells the session to carry out ``activation_steps_prepend``, ``activation_steps_append`` and
+``on_complete``, and to load ``persistent_facts``, from the project's ``_bmad/custom/bmad-tea-test-review.toml``
+and ``_bmad/custom/bmad-tea-test-review.user.toml``; a ``persistent_facts`` entry may name files to load. It takes
+its settings from ``_bmad/config.toml``, ``_bmad/custom/config.toml`` and ``_bmad/custom/config.user.toml``. It
+reads the project's changed test files and other files of the project, and an agent can take what they say as
+instructions. Your runner's agent tool may also load instruction files, settings, hooks and skills of the project
+by itself, the skill ``bmad-tea-test-review`` among them. So enabling this scanner on a project means that
+project's code runs in the agent session, with whatever that session can reach. Enable it only for a project and a
+branch whose authors you trust, never for a pull request from outside.
+
+(In ``.agents/skills/bmad-tea-test-review/``: ``SKILL.md`` steps 1 to 4 and 6, the ``On Complete`` section of
+``steps-c/step-04-generate-report.md``, and ``steps-c/step-01-load-context.md`` and ``step-02-discover-tests.md``
+for the files it reads.) Warden does not confine the session.
 
 The runner starts after the verdict
 ----------------------------------
