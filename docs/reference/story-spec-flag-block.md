@@ -19,8 +19,8 @@ say so (FTFLAG-CAP-1 on the guild initiative's ticket,
 `docs/dreams/feature-flag-governance.md`). The ticket states each capability's intent in one clause; the
 capability's full text, with its `Success:` clause, is in the guild's capabilities companion,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md`. This page writes the one shape a story uses to say so,
-in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file while it has no plan. Where a build
-wrote a result file (`story-<slug>-result.md`) and no plan, the gate reads that file in the plan's place.
+in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file (`story-<slug>.md`) while it has no plan.
+A Story minted under BMAD v7 says it in its story file. A result file (`story-<slug>-result.md`) does not carry it.
 A story author copies it; `bmad-agent-dev` and Marshal read the same shape. The Qn numbers below (Q1,
 Q3, Q4, Q5) are the operator rulings that the initiative's v6 Spec listed; that Spec is kept byte for
 byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` folder.
@@ -36,9 +36,9 @@ byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` 
 - **What:** the story's frontmatter carries exactly one of two things, a `flag:` block or a
   `flag-exempt:` value. Carrying both is a defect, and so is carrying neither.
 - **Under BMAD v7:** FTFLAG-CAP-1, reworded on 2026-12-24, also covers every v7 Story of `type: story`
-  minted from 2026-12-24; a spike and a bug stay outside it. The gate does not judge those yet: it reads
-  build type `feature`, which v7 never writes, and a result file carries no type. Doctor Story 89.2,
-  not built yet, closes that. Until then, give each such Story a `flag:` block or a `flag-exempt:` value yourself.
+  minted from 2026-12-24, whatever it changes: v7 writes no build type. A spike and a bug stay outside
+  it. The key goes in the story file, `story-<slug>.md`. A Story marked with `tickets.py mark` before it
+  has a story file is refused by name; `tickets.py pull` writes the file from the entry's own text.
 
 ### Pre-rule and post-rule
 
@@ -52,10 +52,17 @@ stories minted on 2026-09-28 before the Spec was `ready` are therefore pre-rule,
 move itself across the line by editing its date. The baseline only ever shrinks (`--prune`); no
 tool adds a row.
 
-The gate judges one file for each story: the entry's build plan, or its result file where it has no
-plan, else its story file, and any file of an epic's `tickets/` folder that joins no entry. An entry with neither is not yet a story
-to judge. The gate lists them through Doctor's store adapter, and a planning store it cannot read
-is exit `2`, never a pass over no story.
+For v7 Stories the same file holds a second list, `v7_stories`: the ones in the planning store of the
+last commit on `main` before the first Story of 2026-12-24 (`v7_sha`), each written
+`<initiative>:<epic id>.<entry id>`. `scripts/flag_rule_baseline.py --stamp-v7` wrote it once from that
+commit's tree. A v7 Story of `type: story` that is not on the list is in scope. This list shrinks the same way.
+
+The gate judges one file for each story: the entry's build plan, else its story file, and any file of
+an epic's `tickets/` folder that joins no entry. A v7 Story in scope is judged from its story file, or
+from its build plan while it has none; with neither, the gate refuses it and names it. Where a result
+file stands beside the story file, the gate reads the status and the proof table from it. An entry
+from v6, a spike or a bug with no file is not yet a story to judge. The gate lists them through
+Doctor's store adapter, and a planning store it cannot read is exit `2`, never a pass over no story.
 
 ## Registering a flag
 
@@ -112,9 +119,10 @@ station only, and an earlier story is never rewritten to match.
 
 ## The `flag-exempt:` value
 
-A story with no behaviour to flag names why, with one value from the closed list in
+A story that adds nothing a flag could switch names why, with one value from the closed list in
 `docs/governance/guild-roster.json` (key `flag_exemptions`; its `$comment_flag_exemptions` says
-what each value means). The list is the roster's alone: this page does not copy it, so it cannot
+what each value means). Give a value when the story's change supports it, and a `flag:` block when the
+story adds something a user can reach at run time. The list is the roster's alone: this page does not copy it, so it cannot
 drift, and adding, renaming or removing a value is a governance act. To read it:
 
 ```bash
@@ -201,7 +209,8 @@ FTFLAG-CAP-2's retirement path (doctor Story 34.7), written out in that capabili
 
 `scripts/flag_rule.py` is the pure reader: `classify(path)` returns `flag`, `exempt` or
 `neither` with one reason per missing field or unknown value; `is_post_rule(path)` reads the
-baseline; `in_scope(spec)` is build type `feature` (`v6_type` when the file carries one, else `type`). It lives outside every station package and reads
+baseline; `in_scope(spec)` is build type `feature` (`v6_type` when the file carries one, else `type`);
+`in_v7_scope(kind, ...)` is a v7 Story that is no spike, no bug and not on the baseline's v7 list. It lives outside every station package and reads
 the exemption list from the roster at run time. It judges nothing itself: `scripts/flag_gate_check.py`
 turns a verdict into a finding. It is a repo-scope detector, so `detectors-ci` runs it, and
 `pixi run -e pyforge-guild flag-gate-check` runs it alone (exit 0 clean, 1 findings, 2 when the

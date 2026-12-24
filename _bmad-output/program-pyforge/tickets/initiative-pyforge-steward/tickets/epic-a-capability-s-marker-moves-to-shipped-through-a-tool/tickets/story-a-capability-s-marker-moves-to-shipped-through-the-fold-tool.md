@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: medium
+flag-exempt: detector-or-gate   # a finding of the cutover check, and the tool's option that moves the marker the finding names
 ---
 
 # a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one

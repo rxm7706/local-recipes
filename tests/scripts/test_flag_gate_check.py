@@ -2675,6 +2675,7 @@ def test_the_live_tree_has_no_unknown_exemption_no_landed_key_missing_and_no_orp
     # It pins the honesty of the tree and the roster.
     owned = {
         flag_gate_check.K_MISSING,
+        flag_gate_check.K_NO_STORY_FILE,  # the same story, with no file to carry the block (doctor Story 89.2)
         flag_gate_check.K_NO_TEST,
         flag_gate_check.K_TEST_MISSING,
         flag_gate_check.K_NOT_TWO_STATE,
@@ -3083,3 +3084,353 @@ def test_a_story_whose_adapter_cannot_be_loaded_is_unknown_exit_2(
     rc, payload = _tree_json(root, capsys)
     assert (rc, payload["verdict"]) == (2, "unknown")
     assert "store adapter" in payload["error"]
+
+
+# --- a Story built under BMAD v7 (doctor Story 89.2, FTFLAG-CAP-1) -----------------------------
+#
+# A v7 entry carries no ``v6_key``. Its Story file names the ticket's kind (`type: story`, `spike` or `bug`), and a
+# build of BMAD v7.3.0 writes a result file that carries a status and no type. ``_v7_store`` builds such a store.
+
+V7_REF = "doctor:89.1"
+
+
+def _v7_store(root: Path, *entries, files: dict[str, str] | None = None):
+    """A store whose doctor Epic 89 holds ``entries``; ``files`` are written into the epic's folder."""
+    epic = kit.Epic(id=89, title="Rules", entries=entries, files=files or {})
+    return kit.build_store(root, (kit.Initiative(name="doctor", epics=(epic,)),))
+
+
+def _result(ticket: int, status: str, body: str = "") -> str:
+    return f"---\ntitle: a story\nticket: {ticket}\nstatus: {status}\n---\n{body}"
+
+
+def _set_v7_baseline(root: Path, refs: object) -> None:
+    path = root / "docs" / "governance" / "flag-rule-baseline.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["v7_stories"] = refs
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def _found(payload: dict) -> list[tuple[str, str]]:
+    return [(f["kind"], f["path"]) for f in payload["findings"]]
+
+
+def test_a_v7_story_with_no_key_is_refused_in_both_modes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(root, kit.Entry(id=1, title="Native", story={}))
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+
+    rc, payload = _tree_json(root, capsys)
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+    message = payload["findings"][0]["message"]
+    assert "`type: story`" in message and "BMAD v7" in message
+    assert "type: feature" not in message
+    assert payload["findings"][0]["station"] == "pyforge-doctor"
+
+    rc, out, _ = _run(root, "--spec", rel, capsys=capsys)
+    assert (rc, json.loads(out)["verdict"], _found(json.loads(out))) == (
+        1,
+        "red",
+        [("flag-missing", rel)],
+    )
+
+
+@pytest.mark.parametrize(
+    ("story", "kinds"),
+    [
+        ({"flag-exempt": "alpha"}, []),
+        ({"flag-exempt": "gamma"}, ["flag-exempt-unknown"]),
+        (
+            {
+                "flag": {
+                    "key": "pyforge.doctor.new",
+                    "provider": "openfeature-file",
+                    "default": "off",
+                    "scope": "global",
+                    "fallback": "the legacy behaviour",
+                    "cleanup": "90 days after ON",
+                }
+            },
+            [],
+        ),
+        ({"flag": {"key": "pyforge.doctor.new"}}, ["flag-missing"]),
+    ],
+    ids=["exempt", "unlisted-exemption", "block", "partial-block"],
+)
+def test_a_v7_storys_key_is_judged_as_a_feature_specs_is(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], story: dict, kinds: list[str]
+):
+    root = _fixture(tmp_path)
+    _v7_store(root, kit.Entry(id=1, title="Native", story=story))
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert (rc, _kinds(payload)) == (1 if kinds else 0, kinds)
+
+
+def test_a_spike_a_bug_and_a_story_minted_before_the_rule_reached_v7_stay_out_of_scope(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Listed", story={}),
+        kit.Entry(id=2, title="A spike", type="spike", story={}),
+        kit.Entry(id=3, title="A bug", type="bug", story={}),
+        kit.Entry(id=4, title="Converted", v6_key="89-4-converted", story={}),
+        kit.Entry(id=5, title="A bare spike", type="spike"),
+        kit.Entry(id=6, title="Minted today", story={}),
+    )
+    _set_v7_baseline(root, [V7_REF])
+
+    rc, payload = _tree_json(root, capsys)
+
+    today = built.story_files["doctor:89.6"].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", today)])
+
+
+def test_a_story_file_cannot_take_itself_out_of_scope(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """The entry's ``v6_key`` says a story came from v6, and the baseline says when a v7 one was minted. A date or a
+    `v6_type` the Story file states about itself moves nothing."""
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(
+            id=1, title="Dated", story={"v6_type": "chore", "created": "2026-09-01"}
+        ),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+
+
+def test_a_v7_story_with_a_result_file_is_judged_from_its_story_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """A result file carries no type and no key. The first Story's own name ends in ``-result.md``, as doctor Story
+    88.1's does, so no file is told from another by its name."""
+    root = _fixture(tmp_path)
+    entries = (
+        kit.Entry(id=1, title="The status sits in a result", story={}),
+        kit.Entry(id=2, title="Keyed", story={"flag-exempt": "alpha"}),
+    )
+    built = _v7_store(
+        root,
+        *entries,
+        files={
+            "tickets/story-the-status-sits-in-a-result-result.md": _result(1, "done"),
+            "tickets/story-keyed-result.md": _result(2, "in-review"),
+        },
+    )
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert rel.endswith("/story-the-status-sits-in-a-result.md")
+
+    rc, payload = _tree_json(root, capsys)
+    assert (rc, _found(payload), payload["specs_judged"]) == (
+        1,
+        [("flag-missing", rel)],
+        2,
+    )
+
+    rc, out, _ = _run(root, "--spec", rel, capsys=capsys)
+    assert (rc, json.loads(out)["verdict"]) == (1, "red")
+
+
+def test_a_v7_story_with_no_file_to_carry_the_key_is_refused_by_name(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """An entry with a result file and no Story file, and an entry with neither, are Stories in the rule's scope: the
+    gate names each one, where it passed both with no word."""
+    root = _fixture(tmp_path)
+    _v7_store(
+        root,
+        kit.Entry(id=1, title="Marked only"),
+        kit.Entry(id=2, title="Bare entry"),
+        kit.Entry(id=3, title="Bare entry of before"),
+        files={"tickets/story-marked-only-result.md": _result(1, "draft")},
+    )
+    _set_v7_baseline(root, ["doctor:89.3"])
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1
+    assert _kinds(payload) == ["flag-story-file-missing"] * 2
+    by_ref = {
+        ref: f
+        for f in payload["findings"]
+        for ref in ("doctor:89.1", "doctor:89.2")
+        if ref in f["message"]
+    }
+    assert by_ref["doctor:89.1"]["path"].endswith("/story-marked-only-result.md")
+    assert by_ref["doctor:89.2"]["path"].endswith("/tickets/tickets.toml#2")
+    assert all("tickets.py pull" in f["message"] for f in payload["findings"])
+
+    rc, out, _ = _run(root, "--spec", by_ref["doctor:89.1"]["path"], capsys=capsys)
+    assert (rc, _kinds(json.loads(out))) == (1, ["flag-story-file-missing"])
+
+
+def test_a_key_in_a_result_file_does_not_stand_in_for_the_story_files(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    keyed = _result(1, "draft").replace("ticket: 1\n", "ticket: 1\nflag-exempt: alpha\n")
+    _v7_store(
+        root,
+        kit.Entry(id=1, title="Marked only"),
+        files={"tickets/story-marked-only-result.md": keyed},
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert (rc, _kinds(payload)) == (1, ["flag-story-file-missing"])
+
+
+def test_a_v7_story_with_a_build_plan_and_no_story_file_is_read_from_its_plan(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Bare plan", plan=kit.Plan(frontmatter={"type": "chore"})),
+        kit.Entry(
+            id=2,
+            title="Keyed plan",
+            plan=kit.Plan(frontmatter={"type": "chore", "flag-exempt": "alpha"}),
+        ),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.plans[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+
+
+def test_a_v7_story_file_that_joins_no_entry_is_in_scope(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Unlisted", story={}, listed=False),
+        kit.Entry(id=2, title="Unlisted bug", type="bug", story={}, listed=False),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+
+
+@pytest.mark.parametrize("status", ["done", "built"])
+def test_a_landed_v7_flagged_story_is_judged_by_the_status_and_the_proof_its_result_file_holds(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], status: str
+):
+    """The Story file holds the block, the result file the status and the `## Verification & AC Proof` section."""
+    root = _landed_root(tmp_path)
+    block = {
+        "key": KEY,
+        "provider": "openfeature-file",
+        "default": {"production": "off", "staging": "on", "dev": "on"},
+        "scope": "global",
+        "fallback": "the legacy behaviour",
+        "cleanup": "90 days after ON",
+    }
+    rel = _write_test(root, KEY, KIT_TEST)
+
+    def _judge(result: str) -> list[str]:
+        _v7_store(
+            root,
+            kit.Entry(id=1, title="Flagged", story={"flag": block}),
+            files={"tickets/story-flagged-result.md": result},
+        )
+        return _kinds(_tree_json(root, capsys)[1])
+
+    proof = f"\n## Verification & AC Proof\n\n| 1 | `python -m pytest {rel} -q` | passed |\n"
+    assert _judge(_result(1, status, proof)) == []
+    assert _judge(_result(1, status)) == ["flag-verification-names-no-test"]
+    assert _judge(_result(1, "in-progress")) == []
+
+    (root / "src/platform/config/flags.json").write_text('{"flags": {}}', encoding="utf-8")
+    assert _judge(_result(1, status, proof)) == ["flag-key-not-in-tree"]
+    assert _judge(_result(1, "in-progress")) == []
+
+
+@pytest.mark.skipif(git is None, reason="git is not on PATH")
+def test_in_a_checkout_a_v7_storys_untracked_file_does_not_carry_its_key(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root, kit.Entry(id=1, title="Native", story={"flag-exempt": "alpha"})
+    )
+    story = built.story_files[V7_REF]
+    subprocess.run([git, "init", "-q", str(root)], check=True)
+    subprocess.run([git, "-C", str(root), "add", "-A"], check=True)
+    assert _tree_json(root, capsys)[0] == 0
+
+    subprocess.run([git, "-C", str(root), "rm", "-q", "--cached", str(story)], check=True)
+    rc, payload = _tree_json(root, capsys)
+    assert (rc, _kinds(payload)) == (1, ["flag-story-file-missing"])
+
+    breakdown = story.parent / "tickets.toml"
+    subprocess.run([git, "-C", str(root), "rm", "-q", "--cached", str(breakdown)], check=True)
+    assert _tree_json(root, capsys)[0] == 0  # an epic not yet tracked holds no story to judge
+
+
+def test_a_baseline_whose_v7_list_is_malformed_is_unknown_exit_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    _v7_store(root, kit.Entry(id=1, title="Native", story={}))
+    _set_v7_baseline(root, "doctor:89.1")
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert (rc, payload["verdict"]) == (2, "unknown")
+    assert "v7_stories" in payload["error"]
+
+
+def test_a_feature_story_of_v6_keeps_its_scope_when_v7_builds_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """A story minted under v6 and built by BMAD v7.3.0 gains a result file, which has no type: read in the story
+    file's place it took a `v6_type: feature` story out of the rule's scope."""
+    root = _fixture(tmp_path)
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="From v6", v6_key="89-1-from-v6", story={"v6_type": "feature"}),
+        kit.Entry(id=2, title="A chore", v6_key="89-2-a-chore", story={"v6_type": "chore"}),
+        files={
+            "tickets/story-from-v6-result.md": _result(1, "done"),
+            "tickets/story-a-chore-result.md": _result(2, "done"),
+        },
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])
+    assert "type: feature" in payload["findings"][0]["message"]
+
+
+def test_a_v7_storys_key_is_read_from_its_story_file_and_not_from_the_plan_beside_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path)
+    keyed = {"flag-exempt": "alpha"}
+    built = _v7_store(
+        root,
+        kit.Entry(id=1, title="Key in the plan", story={}, plan=kit.Plan(frontmatter=keyed)),
+        kit.Entry(id=2, title="Key in the story file", story=keyed, plan=kit.Plan()),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    rel = built.story_files[V7_REF].relative_to(root).as_posix()
+    assert (rc, _found(payload)) == (1, [("flag-missing", rel)])

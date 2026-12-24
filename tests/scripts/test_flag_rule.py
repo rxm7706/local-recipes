@@ -32,13 +32,15 @@ if str(_SCRIPTS_DIR) not in sys.path:
 import flag_rule  # noqa: E402
 import flag_rule_baseline  # noqa: E402
 
-# The Spec's Q2, in order. The roster owns the list; this literal is the oracle's own copy.
+# The Spec's Q2, in order, then the value the operator added on 2026-12-24 (doctor Story 89.2). The roster owns the
+# list; this literal is the oracle's own copy.
 Q2_EXEMPTIONS = [
     "flag-infrastructure",
     "docs-only",
     "recipe-build",
     "planning-ledger-only",
     "detector-or-gate",
+    "no-new-user-surface",
 ]
 
 FLAG_BLOCK = """\
@@ -82,7 +84,7 @@ def _repo(tmp_path: Path, exemptions=("alpha", "beta"), baseline=None) -> Path:
 # --- the roster (AC 1) ---------------------------------------------------------------------
 
 
-def test_roster_flag_exemptions_are_the_five_of_q2_in_order():
+def test_roster_flag_exemptions_are_the_five_of_q2_and_the_sixth_in_order():
     roster = json.loads(
         (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
     )
@@ -96,7 +98,18 @@ def test_roster_comment_names_a_change_a_governance_act():
         (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
     )
 
-    assert "governance act" in " ".join(roster["$comment_flag_exemptions"])
+    comment = " ".join(roster["$comment_flag_exemptions"])
+    assert "governance act" in comment
+    # Each value's meaning is given beside the list (doctor Story 89.2 added the sixth).
+    assert [value for value in roster["flag_exemptions"] if f"{value} (" not in comment] == []
+
+
+def test_the_sixth_exemption_covers_no_capability_in_the_flag_inventory():
+    roster = json.loads(
+        (REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8")
+    )
+
+    assert Q2_EXEMPTIONS[-1] not in roster["flag_retrofit_cover_exemptions"]
 
 
 # --- classify ------------------------------------------------------------------------------
@@ -530,6 +543,30 @@ def test_a_story_files_build_type_is_its_v6_type_not_its_ticket_kind(tmp_path: P
     assert flag_rule.in_scope(story) is True
 
 
+def test_a_v7_story_is_in_scope_unless_the_baseline_lists_it_or_it_came_from_v6():
+    """Doctor Story 89.2 (FTFLAG-CAP-1): under BMAD v7 a Story of `type: story` is in the rule's scope from
+    2026-12-24. The baseline lists the ones of before by reference; a spike and a bug are not in it."""
+    listed = frozenset({"doctor:88.1"})
+
+    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", from_v6=False, listed=listed) is True
+    assert flag_rule.in_v7_scope("story", ref="doctor:88.1", from_v6=False, listed=listed) is False
+    assert flag_rule.in_v7_scope("story", ref="doctor:89.2", from_v6=True, listed=listed) is False
+    for kind in ("spike", "bug"):
+        assert flag_rule.in_v7_scope(kind, ref="doctor:89.2", from_v6=False, listed=listed) is False
+
+
+def test_a_baseline_with_no_v7_list_puts_every_v7_story_in_scope(tmp_path: Path):
+    root = _repo(tmp_path, baseline=[])
+    assert flag_rule.load_v7_baseline(root) == frozenset()
+
+    for malformed in ("doctor:88.1", [1], None):
+        (root / flag_rule.BASELINE_REL).write_text(
+            json.dumps({"specs": [], "v7_stories": malformed}), encoding="utf-8"
+        )
+        with pytest.raises(flag_rule.BaselineUnreadable, match="v7_stories"):
+            flag_rule.load_v7_baseline(root)
+
+
 # --- one declared source, and outside every station ----------------------------------------
 
 
@@ -703,6 +740,105 @@ def test_prune_never_adds_a_path(tmp_path: Path):
 
 def test_prune_without_a_baseline_exits_2(tmp_path: Path):
     assert flag_rule_baseline.main(["--prune"], repo_root=tmp_path) == 2
+
+
+# --- the v7 list (doctor Story 89.2) --------------------------------------------------------
+
+
+def _git(root: Path, *args: str) -> str:
+    identity = ("-c", "user.name=Test", "-c", "user.email=test@example.invalid")
+    return subprocess.run(
+        ["git", *identity, "-C", str(root), *args], capture_output=True, check=True, text=True
+    ).stdout.strip()
+
+
+def _v7_epic(*entries):
+    return (kit.Initiative(name="doctor", epics=(kit.Epic(id=1, title="E", entries=entries),)),)
+
+
+def _v7_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A repository whose first commit holds doctor 1.1 (a v7 Story), 1.2 (a v7 entry with no file), 1.3 (from v6),
+    1.4 (a spike) and 1.5 (a bug), and whose working tree holds 1.6 too; the stamp's commit is the first one."""
+    root = _repo(tmp_path, baseline=["a/pre-rule.md"])
+    before = (
+        kit.Entry(id=1, title="Before", story={}),
+        kit.Entry(id=2, title="Bare before"),
+        kit.Entry(id=3, title="From v6", v6_key="1-3-from-v6", story={}),
+        kit.Entry(id=4, title="Spike", type="spike", story={}),
+        kit.Entry(id=5, title="Bug", type="bug", story={}),
+    )
+    kit.build_store(root, _v7_epic(*before))
+    _git(root, "init", "-q")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "before")
+    monkeypatch.setattr(flag_rule_baseline, "V7_SHA", _git(root, "rev-parse", "HEAD"))
+    kit.build_store(root, _v7_epic(*before, kit.Entry(id=6, title="After", story={})))
+    return root
+
+
+def test_stamp_v7_lists_the_v7_stories_of_the_commits_tree_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    root = _v7_repo(tmp_path, monkeypatch)
+
+    assert flag_rule_baseline.main(["--stamp-v7"], repo_root=root) == 0
+    data = json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))
+    assert data["v7_stories"] == ["doctor:1.1", "doctor:1.2"]
+    assert (data["v7_sha"], data["v7_rule_date"]) == (flag_rule_baseline.V7_SHA, "2026-12-24")
+    assert data["specs"] == ["a/pre-rule.md"]  # the pre-rule list is not touched
+    assert "2 v7 Stories" in capsys.readouterr().out
+
+    before = (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8")
+    assert flag_rule_baseline.main(["--stamp-v7"], repo_root=root) == 1
+    assert "stamped once" in capsys.readouterr().out
+    assert (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8") == before
+
+
+def test_stamp_v7_with_no_such_commit_exits_2_and_writes_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    root = _v7_repo(tmp_path, monkeypatch)
+    monkeypatch.setattr(flag_rule_baseline, "V7_SHA", "0" * 40)
+    before = (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8")
+
+    assert flag_rule_baseline.main(["--stamp-v7"], repo_root=root) == 2
+    assert "0" * 40 in capsys.readouterr().out
+    assert (root / flag_rule.BASELINE_REL).read_text(encoding="utf-8") == before
+
+
+def test_prune_removes_a_v7_story_that_is_gone_and_adds_none(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    root = _v7_repo(tmp_path, monkeypatch)
+    (root / "a").mkdir()
+    (root / "a/pre-rule.md").write_text("", encoding="utf-8")
+    flag_rule_baseline.main(["--stamp-v7"], repo_root=root)
+    capsys.readouterr()
+
+    assert flag_rule_baseline.main(["--prune"], repo_root=root) == 0
+    assert "nothing to remove" in capsys.readouterr().out
+
+    kit.build_store(root, _v7_epic(kit.Entry(id=2, title="Bare before"), kit.Entry(id=6, title="After", story={})))
+    assert flag_rule_baseline.main(["--prune"], repo_root=root) == 0
+    assert "doctor:1.1" in capsys.readouterr().out
+    data = json.loads((root / flag_rule.BASELINE_REL).read_text(encoding="utf-8"))
+    assert (data["v7_stories"], data["specs"]) == (["doctor:1.2"], ["a/pre-rule.md"])
+
+
+def test_the_live_v7_list_is_what_the_stamped_commit_holds():
+    """A hand-added reference is a finding: the list is sorted, holds each reference once, and holds none that the
+    tree of its commit does not give."""
+    data = flag_rule.read_baseline()
+    listed = data["v7_stories"]
+
+    assert (data["v7_sha"], data["v7_rule_date"]) == (flag_rule_baseline.V7_SHA, flag_rule_baseline.V7_RULE_DATE)
+    assert listed == sorted(set(listed))
+    probe = subprocess.run(
+        ["git", "cat-file", "-e", f"{data['v7_sha']}^{{commit}}"], cwd=REPO_ROOT, capture_output=True, check=False
+    )
+    if probe.returncode:
+        pytest.skip(f"commit {data['v7_sha']} is not in this clone")
+    assert sorted(set(listed) - set(flag_rule_baseline.v7_stories_at(REPO_ROOT, data["v7_sha"]))) == []
 
 
 def test_the_live_baseline_records_the_ruling_sha_and_a_sorted_population_each_row_from_a_v6_row():

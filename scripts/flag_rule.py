@@ -1,6 +1,7 @@
 """The flag rule's machine form (doctor Story 34.1, FTFLAG-CAP-1).
 
-Every story of `type: feature` minted on or after the rule date (2026-09-28) carries
+Every story of `type: feature` minted on or after the rule date (2026-09-28), and every
+Story of `type: story` minted under BMAD v7 from 2026-12-24 (doctor Story 89.2), carries
 either a `flag:` block (six fields: key, provider, default, scope, fallback, cleanup; the key
 is `pyforge.<station>.<capability>`, doctor Story 34.7) or a `flag-exempt:` value from the
 closed list in docs/governance/guild-roster.json. This module
@@ -10,11 +11,16 @@ Story 34.2's gate turns a verdict into a finding, and the two named errors below
     classify(path)        -> Classification("flag" | "exempt" | "neither", reasons)
     is_post_rule(path)    -> True when the story is absent from the rule-date baseline
     in_scope(spec)        -> True when the story's build type is `feature` (Q1)
+    in_v7_scope(kind, ..) -> True for a Story minted under BMAD v7 that the baseline's v7 list does not hold
     read_frontmatter(path) -> (mapping, "") or (None, why), for a caller that reads a story once
 
 Since the move to BMAD v7 (doctor Story 83.6) a story is read from its build plan, or from its story file while it
 has no plan; the gate lists both through Doctor's store adapter. A plan's `type` is its build type; a story file's
 `type` names the ticket's kind (`story`), so the build type its v6 story spec declared is read from `v6_type`.
+
+BMAD v7 writes no build type: a Story file says `story`, `spike` or `bug`, and a result file has no type (doctor
+Story 89.2). So a Story of v7 is judged by its kind and by when it was minted, which is read from the baseline too:
+`v7_stories` lists, as `<initiative>:<epic id>.<entry id>`, the v7 Stories in the tree of the commit `v7_sha`.
 
 The exemption list is read from the roster at call time; this file holds no copy of it, and
 a unit test fails one. The baseline (docs/governance/flag-rule-baseline.json) is stamped by
@@ -61,6 +67,11 @@ FLAG_FIELDS = ("key", "provider", "default", "scope", "fallback", "cleanup")
 # Doctor Story 83.6: a story file's `type` is its ticket's kind; the build type its v6 story spec declared is kept here.
 V6_TYPE_FIELD = "v6_type"
 
+# Doctor Story 89.2: the ticket kinds of BMAD v7 that need no key (FTFLAG-CAP-1), and the baseline's list of the v7
+# Stories minted before the rule reached v7.
+V7_KINDS_OUT_OF_SCOPE = frozenset({"spike", "bug"})
+V7_STORIES_FIELD = "v7_stories"
+
 
 class FlagRuleError(Exception):
     """Base of the two named errors Story 34.2 turns into exit 2."""
@@ -71,7 +82,8 @@ class RosterUnreadable(FlagRuleError):
 
 
 class BaselineUnreadable(FlagRuleError):
-    """docs/governance/flag-rule-baseline.json is missing, not JSON, or has no `specs` list."""
+    """docs/governance/flag-rule-baseline.json is missing, not JSON, or has no `specs` list, or its `v7_stories` is
+    no list of strings."""
 
 
 class TreeUnreadable(FlagRuleError):
@@ -166,6 +178,15 @@ def read_baseline(repo_root: Path | None = None) -> dict[str, Any]:
 def load_baseline(repo_root: Path | None = None) -> frozenset[str]:
     """The pre-rule population: the plan or story file of every story whose v6 story spec existed at the ruling SHA."""
     return frozenset(read_baseline(repo_root)["specs"])
+
+
+def load_v7_baseline(repo_root: Path | None = None) -> frozenset[str]:
+    """The v7 Stories minted before the rule reached BMAD v7, each as `<initiative>:<epic id>.<entry id>` (doctor
+    Story 89.2). A baseline without the list holds none, so every v7 Story is in scope."""
+    listed = read_baseline(repo_root).get(V7_STORIES_FIELD, [])
+    if not isinstance(listed, list) or not all(isinstance(ref, str) for ref in listed):
+        raise BaselineUnreadable(f"{BASELINE_REL.as_posix()} `{V7_STORIES_FIELD}` is not a list of strings")
+    return frozenset(listed)
 
 
 def is_post_rule(
@@ -359,6 +380,16 @@ def in_scope(
         return False
     build_type = frontmatter.get(V6_TYPE_FIELD) or frontmatter.get("type", "")
     return str(build_type).strip() == "feature"
+
+
+def in_v7_scope(kind: str, *, ref: str, from_v6: bool, listed: Collection[str]) -> bool:
+    """True for a Story minted under BMAD v7 from 2026-12-24 (FTFLAG-CAP-1; doctor Story 89.2).
+
+    ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``from_v6`` whether the ticket
+    came from a v6 story spec, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
+    and `bug` is read as a Story, so a ticket whose kind is missing or misspelt is judged and not passed over.
+    """
+    return not from_v6 and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed
 
 
 # --- the one tree (Stories 76.1 / 76.2; Story 34.3 reads through here, never a second reader) ---

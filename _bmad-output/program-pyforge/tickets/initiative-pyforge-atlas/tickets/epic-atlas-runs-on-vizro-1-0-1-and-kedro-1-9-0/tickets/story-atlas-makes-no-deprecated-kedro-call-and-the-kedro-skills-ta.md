@@ -8,6 +8,7 @@ after: []
 refined: false
 hitl: false
 risk: low
+flag-exempt: no-new-user-surface   # the MCP runner, the span and two pixi tasks follow Kedro 1.9.0 and kedro-skills 0.3.0; no tool, task or option is added
 ---
 
 # atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's ids
