@@ -125,15 +125,170 @@ Herald, in its own environment, each exit 0: `tests/meta/test_release_comms_rout
 
 - The two halves of steward's suite, `detectors-ci`, `pr-preflight` and `spec_surface_check.py`.
 - The installs themselves: `bmad-method install -m …`, `uv tool install "bmad-loop[tui] @ git+…"`,
-  `npm install eval-quality`, `corepack prepare pnpm@10.26.2`, `pnpm install && pnpm build`,
-  `recipes/mybmad-dashboard/build.sh` and the commands of `docs/how-to/manticore-studio.md`. Their help forms are above;
-  the last two have none.
+  `npm install eval-quality`, `corepack prepare pnpm@10.26.2`, `pnpm install && pnpm build` and
+  `recipes/mybmad-dashboard/build.sh`. The first five have a help form above, and `build.sh` has none: the review ran it,
+  exit 1. The pages named these forms at `749e5296`; the section Review gives the forms they name now.
+- Steps 3 to 6 of `docs/how-to/manticore-studio.md`.
 - `pyforge steward provision --module <row>` on a tree that lacks a skill of the row.
 - `pyforge steward suite pipeline-truth`, which reads the network.
-- What the pages say of npm, of PyPI and of the upstream repositories: each such line carries the date it was read.
+- What the pages say of npm, of PyPI and of the upstream repositories. Some of it carries the date it was read.
 - `test_native_path_spot_checks_live_tree.py` in CI, where the Guild environment is not installed for steward's
   live-tree job: the test skips there.
 - `test_fresh_clone_class_path.py` in the plain virtual environment that `.github/workflows/pyforge-pip-install.yml`
   builds.
 - Whether `docs/reference/roadmap.md` and `docs/reference/github-workflows.md` were stale at `4bf7728a`.
 - The failure `DW-steward-173-3-5` records: its row rests on the code read, not on a run.
+
+## Review
+
+The review of `749e5296` ended `FAIL (code)`. The table gives the second round, with the line numbers of `7874fb4b`; what
+stands above this section is the first round. `$R` is `$S/r2` and `CO` is
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward`.
+
+| Finding | Change (file:line) | Test or command | Red | Green |
+|---|---|---|---|---|
+| F1 | `CO/install-matrix.md:25`, `:37`, `:39`, `:42`; `CO/install-class-playbook.md:22`, `:25`; `CO/adoption-register.md:19`, `:24`; `docs/how-to/manticore-studio.md:48`; `docs/governance/machine-readiness.yaml:356` | `$T/unit/test_provision_install_class_playbook.py:234`, `:241`, `:260`, `:269` | on the three pages and the `machine-readiness.yaml` of `749e5296`: `15 failed, 12 passed`, exit 1 | `28 passed`, exit 0 |
+| F2 | `CO/adoption-register.md:19`, `:23`; `CO/install-class-playbook.md:11`, `:22`, `:44`, `:67`; `CO/install-matrix.md:21`; `docs/reference/bmad-estate-llms-full.md:297` | `$T/unit/test_provision_install_class_playbook.py:178` | the same run | the same run |
+| F3 | `CO/install-matrix.md:57`, `:58`; `CO/install-class-playbook.md:30`, `:80`; `$P/src/pyforge/steward/fresh_clone.py:38` | `$T/unit/test_fresh_clone_class_path.py:64` | on the three pages of `749e5296`: `1 failed, 29 passed`, exit 1 | `30 passed`, exit 0 |
+| F4 | `CO/install-matrix.md:41`; `CO/install-class-playbook.md:26` | `$T/unit/test_provision_install_class_playbook.py:280` | the run of F1 | the run of F1 |
+| F5 | none: the rule at `$T/meta/test_adoption_register.py:634` stands | `$T/meta/test_adoption_register.py:656` | with the mark passed for any member: `4 failed, 1 passed, 18 deselected`, exit 1 | `23 passed`, exit 0 |
+| F6, M7 | `CO/adoption-register.md:21`, `:24`; `CO/install-matrix.md:40`, `:42`; `CO/install-class-playbook.md:24`, `:27`, `:86`; `docs/how-to/manticore-studio.md:26` | `$T/unit/test_provision_install_class_playbook.py:296` | the run of F1 | the run of F1 |
+| M1 | `CO/install-class-playbook.md:46` | `$P/src/pyforge/steward/suite.py:263`, `:1244` read | | |
+| M2 | `$T/meta/test_adoption_register.py:471`, `:517` | `:594` | with the old text of the message: `2 failed, 2 passed, 19 deselected`, exit 1 | `23 passed`, exit 0 |
+| M3 | `$T/meta/test_adoption_register.py:468`; `CO/adoption-register.md:79` to `:85` | `:524`, `:587` | on the register of `749e5296`: `1 failed, 22 deselected`, exit 1, seven rows named; with § 1 alone compared: `1 failed, 2 passed, 20 deselected`, exit 1 | `23 passed`, exit 0 |
+| M4 | `$P/src/pyforge/steward/cli.py:1210` | `$T/unit/test_cli.py:108` | on the `cli.py` of `749e5296`: `3 failed, 47 passed`, exit 1 | `50 passed`, exit 0 |
+| M5 | `.github/workflows/pyforge-pip-install.yml:57`, `:86` | `python $R/workflow_check.py` | with `749e5296`: `{'pull_request': False, 'push': False}`, exit 1 | `{'pull_request': True, 'push': True}`, exit 0 |
+| M6 | `$T/meta/test_station_tests_trigger_map.py:1751` | `:3060` | without the three paths: `3 failed, 69 deselected`, exit 1 | `72 passed`, exit 0 |
+| W1 | `CO/adoption-register.md:68` | the cells of § 4 at `4bf7728a` and here, compared (`$R/base4.txt`, `$R/new4.txt`) | | |
+| W2, W3 | `CO/install-matrix.md:5`; this file, "Not run or not verified" | | | |
+| Leftover 1 | `.agents/skills/bmad-agent-steward/SKILL.md:18`; `CO/adoption-register.md:41` | `$T/meta/test_adoption_register.py`, `test_skill_routing_matches_ad2_for_every_currently_provisioned_row` | on the persona of `749e5296`: `1 failed, 22 passed`, exit 1 | `23 passed`, exit 0 |
+| Leftover 2 | `_bmad/custom/config.toml:31`, `:36`, `:37` | `$T/unit/test_provision_install_class_playbook.py:312` | on the `config.toml` of `749e5296`: `1 failed, 27 passed`, exit 1 | `28 passed`, exit 0 |
+| Leftover 3 | `$P/src/pyforge/steward/cli.py:174`, `:337`, `:1859` | `$T/unit/test_cli.py:94` | the run of M4 | the run of M4 |
+| Leftover 4 | the resolution line of `DW-steward-165-3-2` in `deferred-work-ledger.md` | `git grep -n -E '_SUPPORTED_MODULES\|CondaInstallBackend\|bmad-[a-z-]+-install\|merge-config\|provisioned_by' -- $P/src` | | two lines, `suite.py:248` and `:549`, exit 0 |
+
+### The plan the installer prints (F1)
+
+`unshare -rn node $R/plan.mjs`, which calls `chosenModules` and `moduleCalls` of the locked package, as the review's
+probe does:
+
+```
+-- before: tea alone: -m tea#v4.10.3 (empty tree)
+  NO REF skills add bmad-code-org/BMAD-METHOD/skills/core-tools -s '*'
+  NO REF skills add bmad-code-org/BMAD-METHOD/skills/method -s '*'
+  ref    skills add bmad-code-org/bmad-method-test-architecture-enterprise/skills#v4.10.3 -s '*'
+-- before: tea alone: -m tea#v4.10.3 (this tree)
+  NO REF skills add bmad-code-org/BMAD-METHOD/skills/method -s '*'
+  ref    skills add bmad-code-org/bmad-method-test-architecture-enterprise/skills#v4.10.3 -s '*'
+-- core tools, for the studio: -m core-tools#v7.3.0 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+-- core tools, for the studio: -m core-tools#v7.3.0 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+-- method: -m core-tools#v7.3.0,method#v7.3.0 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+-- method: -m core-tools#v7.3.0,method#v7.3.0 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+-- toolsmith: -m core-tools#v7.3.0,method#v7.3.0,toolsmith#v7.3.0 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/toolsmith#v7.3.0 -s '*'
+-- toolsmith: -m core-tools#v7.3.0,method#v7.3.0,toolsmith#v7.3.0 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/toolsmith#v7.3.0 -s '*'
+-- creative: -m core-tools#v7.3.0,method#v7.3.0,creative#v7.3.0 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/creative#v7.3.0 -s '*'
+-- creative: -m core-tools#v7.3.0,method#v7.3.0,creative#v7.3.0 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/creative#v7.3.0 -s '*'
+-- founder: -m core-tools#v7.3.0,method#v7.3.0,founder#v7.3.0 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/founder#v7.3.0 -s '*'
+-- founder: -m core-tools#v7.3.0,method#v7.3.0,founder#v7.3.0 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/founder#v7.3.0 -s '*'
+-- tea: -m core-tools#v7.3.0,method#v7.3.0,tea#v4.10.3 (empty tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/bmad-method-test-architecture-enterprise/skills#v4.10.3 -s '*'
+-- tea: -m core-tools#v7.3.0,method#v7.3.0,tea#v4.10.3 (this tree)
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/BMAD-METHOD/skills/method#v7.3.0 -s '*'
+  ref    skills add bmad-code-org/bmad-method-test-architecture-enterprise/skills#v4.10.3 -s '*'
+lines without a ref in the forms the pages name: 0
+```
+
+### The build commands (F3)
+
+`native-build.sh` with a stub `rattler-build` first on `PATH` that prints its arguments, then each `build.sh` alone:
+
+```
+$ bash .agents/scripts/conda-forge-expert/native-build.sh recipes/bmad-dashboard
+ build --recipe recipes/bmad-dashboard --variant-config <worktree>/.ci_support/linux64.yaml --output-dir <worktree>/build_artifacts/linux64
+exit 0
+$ bash .agents/scripts/conda-forge-expert/native-build.sh recipes/mybmad-dashboard
+ build --recipe recipes/mybmad-dashboard --variant-config <worktree>/.ci_support/linux64.yaml --output-dir <worktree>/build_artifacts/linux64
+exit 0
+$ bash recipes/bmad-dashboard/build.sh
+recipes/bmad-dashboard/build.sh: line 26: SRC_DIR: unbound variable
+exit 1
+$ bash recipes/mybmad-dashboard/build.sh
+recipes/mybmad-dashboard/build.sh: line 28: SRC_DIR: unbound variable
+exit 1
+```
+
+### The hazards of the base register that are not in this one (F6)
+
+`python $R/cells.py hazards` compares each Hazards cell of `4bf7728a` with this register's.
+
+| Row | Hazard of the base | Reason |
+|---|---|---|
+| 1 | "pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml`" | the code reads the v7 install record first (`$P/src/pyforge/steward/suite.py:781` to `:805`) |
+| 5 | "npm 0.1.0 lacks `score`; exact commit pin load-bearing; `__win` variant missing" | the matrix of `4bf7728a` records each of the three as closed, and `pixi.lock` holds the win-64 build of 10.3.0 |
+| 6 | "replaces `_bmad/scripts/bmad_tea_playwright.py` + 2 meta-tests (equivalence check first)" | the cell now names the equivalence report of 2026-09-07, which passed for none of the eight stations |
+
+### Test files and gates of the second round
+
+Each ran behind `$Q`, on the tree of `7874fb4b` before its commits. Steward, each exit 0: `meta/test_adoption_register.py`
+(23 passed), `unit/test_provision_install_class_playbook.py` (28), `unit/test_fresh_clone_class_path.py` (30),
+`unit/test_upgrade_native_path_spot_checks.py` (10), `unit/test_native_path_spot_checks_live_tree.py` (6),
+`unit/test_cli.py` (50), `meta/test_station_tests_trigger_map.py` with `-n 4` (72),
+`meta/test_cap_citations.py` (23), `meta/test_skill_path_filters.py` (29), `unit/test_estate.py` (40),
+`meta/test_machine_readiness_data.py` (35), `unit/test_machine.py` (219), `unit/test_bootstrap.py` (14),
+`meta/test_no_station_assumes_local_recipes.py` (15), `meta/test_bmad_packages_come_from_conda_forge.py` (6),
+`unit/test_skill_writers_keep_one_tree.py` (43), `unit/test_bmad_v7_conversion.py` (64),
+`unit/test_story_52_1_consume_sidecar.py` (5), `unit/test_suite_wired_class_predicates.py` (33),
+`unit/test_skill_forge_row.py` (8), `unit/test_skill_forge_writes_the_one_tree.py` (3), `unit/test_provision_module.py`
+(83), `unit/test_provision_plugin.py` (8), `unit/test_provision_runner.py` (8), `unit/test_provision_list_modules.py`
+(18), `unit/test_upgrade_prove_landed.py` (67), `unit/test_upgrade_prove_landed_v7_tree.py` (7),
+`meta/test_steward_persona.py` (23) and `meta/test_guild_covers_name_enforcing_work.py` (31).
+
+Each in its station's environment, each exit 0: herald's `meta/test_release_comms_routing.py` (7) and
+`meta/test_slides_generator_routing.py` (6), scribe's `unit/test_catalog_bmad_estate.py` (59) and
+`meta/test_instruction_surface_parity.py` (296), doctor's `unit/test_sources_bmad_config.py` (22), warden's
+`unit/test_tea_advisory.py` (95) and marshal's `meta/test_flag_mandate_overrides.py` (4).
+
+| Command | Exit | Output |
+|---|---|---|
+| `pixi run --frozen -e pyforge-guild docs-currency-check` | 2 | names three pages, `docs/reference/github-workflows.md`, `docs/reference/roadmap.md` and `docs/reference/station-cheat-sheet.md`, each "stale against its generator" |
+| `pixi run --frozen -e pyforge-guild bmad-estate-check` | 0 | `[bmad-estate] ok -- the catalog matches its sources` |
+| `pixi run --frozen -e pyforge-guild lint-types` | 0 | `[precommit-config] ok -- …` |
+| `pixi run --frozen -e pyforge-guild deferred-work-check` | 0 | `[deferred-work] deferred-work: ok -- …` |
+
+### Not run or not verified in the second round
+
+- `pixi run -e cfe recipe-build recipes/<name>`: the `cfe` environment is not installed in this worktree, and no package
+  was built. The run above is of the script that `pixi.toml` gives for the task.
+- `bmad-method install` with any of the forms the pages name; the plan above is what it would run.
+- `npm install -g eval-quality`.
+- The `uninstall` of Skill Forge 14.2.0: its code was read (`tools/cli/commands/uninstall.js`), in the package under
+  `build_artifacts/linux64/linux-64/` of the worktree `local-recipes-wt-bmad-7-3-finish`.
+- Manticore's README at v4.0.0.
+- `test_upgrade_native_path_spot_checks.py` passes on the `upgrade.py` of `749e5296` too (`10 passed`, exit 0): the change
+  there is the text of a citation and a fixture's line.
